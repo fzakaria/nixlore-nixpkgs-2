@@ -1,38 +1,54 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] all-tests: exclude passthru attributes from test discovery
-Date: Sun, 06 Aug 2023 13:51:23 +0000
-Message-ID: <247520.patch.6229f0bc8f4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kernel: fix passthru.tests
+Date: Sun, 06 Aug 2023 13:51:24 +0000
+Message-ID: <247520.patch.a0dcabb6907f@nixpkgs.nixlore.dev>
 In-Reply-To: <247520@nixpkgs.nixlore.dev>
 References: <247520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247520/commits/6229f0bc8f4ae4c988e9d76937e0aaedea067de4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247520/commits/a0dcabb6907f00677af78a12fa90ff73bed31061
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-discoverTests tries to discover some sort of internal function and tries to call
-it with the arguments for that internal function. This poses an issue when you
-want to expose some other functions (i.e. a parameterisation for a test) in
-nixosTests.
+https://github.com/NixOS/nixpkgs/pull/191540 indirectly broke kernel
+passthru.tests; calling the testsForLinuxPackages and testsForKernel functions
+with some args intended for some other exposed test-internal function.
 
-This commit allows a test to pass through arbitrary values via `.passthru`
-without them having discovery applied to them; including functions.
+Organise the passed-through functions under `passthru` to prevent this from
+happening.
 ---
- nixos/tests/all-tests.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/kernel-generic.nix            | 6 ++++--
+ pkgs/os-specific/linux/kernel/generic.nix | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3b4a39f5ff96..70548ebe55d8 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -21,7 +21,7 @@ let
-     if isAttrs val
-     then
-       if hasAttr "test" val then callTest val
--      else mapAttrs (n: s: discoverTests s) val
-+      else mapAttrs (n: s: if n == "passthru" then s else discoverTests s) val
-     else if isFunction val
-       then
-         # Tests based on make-test-python.nix will return the second lambda
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index e4a8e06df1ef..e69dd550289c 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -42,7 +42,9 @@ let
+   };
+ 
+ in mapAttrs (_: lP: testsForLinuxPackages lP) kernels // {
+-  inherit testsForLinuxPackages;
++  passthru = {
++    inherit testsForLinuxPackages;
+ 
+-  testsForKernel = kernel: testsForLinuxPackages (pkgs.linuxPackagesFor kernel);
++    testsForKernel = kernel: testsForLinuxPackages (pkgs.linuxPackagesFor kernel);
++  };
+ }
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index 660521349053..ade256802d6e 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -220,7 +220,7 @@ let
+             + toString (lib.attrNames (if lib.isAttrs args then args else args {}))
+           ) overridableKernel;
+       };
+-    in [ (nixosTests.kernel-generic.testsForKernel overridableKernel) ] ++ kernelTests;
++    in [ (nixosTests.kernel-generic.passthru.testsForKernel overridableKernel) ] ++ kernelTests;
+   };
+ 
+   finalKernel = lib.extendDerivation true passthru kernel;
