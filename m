@@ -1,32 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] buildGoModule: set GOPROXY to go default
-Date: Sun, 06 Aug 2023 19:35:23 +0000
-Message-ID: <247567.patch.3392d56b7289@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] eigenpy: 3.1.0 -> 3.1.1
+Date: Sun, 06 Aug 2023 19:35:24 +0000
+Message-ID: <247567.patch.eb8100ea15fa@nixpkgs.nixlore.dev>
 In-Reply-To: <247567@nixpkgs.nixlore.dev>
 References: <247567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/3392d56b728983d5437cf50b0872515c24b87a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/eb8100ea15fa4aa1fcab5267b7d9f25420556a54
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/go/module.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/eigenpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 09b43063fb96..586af56bd98f 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -87,6 +87,9 @@ let
-       runHook preConfigure
-       export GOCACHE=$TMPDIR/go-cache
-       export GOPATH="$TMPDIR/go"
-+      # fixes 'GOPROXY list is not the empty string, but contains no entries'
-+      # "https://proxy.golang.org,direct" is the go default
-+      export GOPROXY="''${GOPROXY:-"https://proxy.golang.org,direct"}" # respect impureEnvVars
-       cd "${modRoot}"
-       runHook postConfigure
-     '';
+diff --git a/pkgs/development/python-modules/eigenpy/default.nix b/pkgs/development/python-modules/eigenpy/default.nix
+index 8a3a28694e78..24abaebf7bb5 100644
+--- a/pkgs/development/python-modules/eigenpy/default.nix
++++ b/pkgs/development/python-modules/eigenpy/default.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "eigenpy";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "stack-of-tasks";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-+SMTGMsxdCIGZo+pa54pdeDnZOjoDZfEXG7uHy5/Kek=";
++    hash = "sha256-mUwckBelFVRCXp3hspB8WRFFaLVyRsfp6XbqU8HeHvw=";
+   };
+ 
+   strictDeps = true;
