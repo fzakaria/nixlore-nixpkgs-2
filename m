@@ -1,23 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/vte: use vte without any GUI dependencies
-Date: Sun, 06 Aug 2023 22:58:44 +0000
-Message-ID: <244335.rc1285272707@nixpkgs.nixlore.dev>
-In-Reply-To: <244335.rc1283565225@nixpkgs.nixlore.dev>
-References: <244335@nixpkgs.nixlore.dev> <244335.rc1283565225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-jena-fuseki: 4.8.0 -> 4.9.0, add a test
+Date: Sun, 06 Aug 2023 23:17:12 +0000
+Message-ID: <244495.rc1285274483@nixpkgs.nixlore.dev>
+In-Reply-To: <244495.patch.24b792104435@nixpkgs.nixlore.dev>
+References: <244495@nixpkgs.nixlore.dev> <244495.patch.24b792104435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244335#discussion_r1285272707
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244495#discussion_r1285274483
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/vte.nix b/nixos/modules/config/vte.nix
-> @@ -9,7 +7,7 @@ let
->    vteInitSnippet = ''
->      # Show current working directory in VTE terminals window title.
->      # Supports both bash and zsh, requires interactive shell.
-> -    . ${pkgs.vte}/etc/profile.d/vte.sh
-> +    . ${pkgs.vte.override { gtkVersion = null; }}/etc/profile.d/vte.sh
+> diff --git a/pkgs/servers/nosql/apache-jena/fuseki-test.nix b/pkgs/servers/nosql/apache-jena/fuseki-test.nix
+> @@ -0,0 +1,18 @@
+> +{ lib, runCommandNoCC, apache-jena-fuseki, curl }:
 
-[it doesn't work this  way I suppose](https://github.com/NixOS/nixpkgs/blob/5c5bdd7b938b0e055e980faa95f6fab1a2112fab/pkgs/development/libraries/vte/default.nix#L76)
+```suggestion
+{ lib, runCommand, apache-jena-fuseki, curl }:
+```
+This is an alias and breaks eval. Please fix asap!
