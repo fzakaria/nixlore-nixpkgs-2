@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SpriteOvO" <SpriteOvO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdogs-sdl: 1.4.2 -> 1.5.0
-Date: Sun, 06 Aug 2023 16:40:48 +0000
-Message-ID: <247541.patch.4f312b2473ba@nixpkgs.nixlore.dev>
-In-Reply-To: <247541@nixpkgs.nixlore.dev>
-References: <247541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jextract: install with bundle binaries
+Date: Sun, 06 Aug 2023 16:41:38 +0000
+Message-ID: <247542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247541/commits/4f312b2473ba4c4eaa052c81278535e3e107fdf8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247542
+X-GitHub-Login: SpriteOvO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cdogs-sdl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/cdogs-sdl/default.nix b/pkgs/games/cdogs-sdl/default.nix
-index 3db387990ebb..5c74b10ef32a 100644
---- a/pkgs/games/cdogs-sdl/default.nix
-+++ b/pkgs/games/cdogs-sdl/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cdogs-sdl";
--  version = "1.4.2";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     repo = pname;
-     owner = "cxong";
-     rev = version;
--    sha256 = "sha256-KRHwcDUAQ6GzJ20pCINq8t+P4G4cWjbIayDsYM4VBaY=";
-+    sha256 = "sha256-XSq0TK3ZuLOa8JJnp/Qxt16Ru3p35tq5FOo4+tv+c60=";
-   };
- 
-   postPatch = ''
+Fix error
+```
+Exception in thread "main" java.lang.UnsatisfiedLinkError: /usr/lib/libclang.so.15.0.7: libLLVM-15.so: cannot open shared object file: No such file or directory
+        at java.base/jdk.internal.loader.NativeLibraries.load(Native Method)
+        at java.base/jdk.internal.loader.NativeLibraries$NativeLibraryImpl.open(NativeLibraries.java:331)
+        at java.base/jdk.internal.loader.NativeLibraries.loadLibrary(NativeLibraries.java:197)
+        at java.base/jdk.internal.loader.NativeLibraries.loadLibrary(NativeLibraries.java:139)
+        at java.base/jdk.internal.loader.NativeLibraries.findFromPaths(NativeLibraries.java:259)
+        at java.base/jdk.internal.loader.NativeLibraries.loadLibrary(NativeLibraries.java:251)
+        at java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:2437)
+        at java.base/java.lang.Runtime.loadLibrary0(Runtime.java:880)
+        at java.base/java.lang.System.loadLibrary(System.java:2051)
+        at org.openjdk.jextract.clang.libclang.RuntimeHelper.<clinit>(RuntimeHelper.java:65)
+        at org.openjdk.jextract.clang.libclang.constants$0.<clinit>(constants$0.java:46)
+        at org.openjdk.jextract.clang.libclang.Index_h.clang_createIndex$MH(Index_h.java:210)
+        at org.openjdk.jextract.clang.libclang.Index_h.clang_createIndex(Index_h.java:218)
+        at org.openjdk.jextract.clang.LibClang.createIndex(LibClang.java:69)
+        at org.openjdk.jextract.impl.Parser.parse(Parser.java:52)
+        at org.openjdk.jextract.JextractTool.parse(JextractTool.java:116)
+        at org.openjdk.jextract.JextractTool.run(JextractTool.java:466)
+        at org.openjdk.jextract.JextractTool.main(JextractTool.java:174)
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247542
+base-commit: c2596b396ca0a0d9f82fa6e64839b37473008a58
