@@ -1,15 +1,25 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpiod: fix Python bindings
-Date: Sun, 06 Aug 2023 19:58:43 +0000
-Message-ID: <247435.c1666955782@nixpkgs.nixlore.dev>
-In-Reply-To: <247435@nixpkgs.nixlore.dev>
-References: <247435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: 2.9.3 -> 2.10.0
+Date: Sun, 06 Aug 2023 20:04:05 +0000
+Message-ID: <247534.c1666956661@nixpkgs.nixlore.dev>
+In-Reply-To: <247534@nixpkgs.nixlore.dev>
+References: <247534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247435#issuecomment-1666955782
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247534#issuecomment-1666956661
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can add something to the changelog, but most users shouldn't notice any change. The standard way to access the Python bindings was already through `python3Packages.libgpiod`, so users should only notice this change if they manually passed `enablePython` to libgpiod or if they depended on the C library being in the same package as the Python bindings.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-247534-to-release-23.05 origin/release-23.05
+cd .worktree/backport-247534-to-release-23.05
+git checkout -b backport-247534-to-release-23.05
+ancref=$(git merge-base 4ba880f50c0199314d78b1f5ba8c421ad8132118 3555054614dfa8994557d45b495ebc461fccb7ce)
+git cherry-pick -x $ancref..3555054614dfa8994557d45b495ebc461fccb7ce
+```
