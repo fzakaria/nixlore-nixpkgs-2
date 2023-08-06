@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] Merge staging-next into staging
-Date: Sun, 06 Aug 2023 19:34:12 +0000
-Message-ID: <247567.patch.88ce27f3bda6@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3.pkgs.pygit2: remove patches from libgit2 pin
+Date: Sun, 06 Aug 2023 19:34:13 +0000
+Message-ID: <247567.patch.24d382d2c121@nixpkgs.nixlore.dev>
 In-Reply-To: <247567@nixpkgs.nixlore.dev>
 References: <247567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/88ce27f3bda64d0494758aa04e2bf0e011ee93c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247567/commits/24d382d2c121b67d0492c9e847620e8a87f896f4
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 88ce27f3bda64d0494758aa04e2bf0e011ee93c4 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/pygit2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
+index e7360816691d..b92e9a1cd6c1 100644
+--- a/pkgs/development/python-modules/pygit2/default.nix
++++ b/pkgs/development/python-modules/pygit2/default.nix
+@@ -23,6 +23,8 @@ let
+       rev = "v${version}";
+       hash = "sha256-lW3mokVKsbknVj2xsxEbeZH4IdKZ0aIgGutzenS0Eh0=";
+     };
++
++    patches = [];
+   });
+ in
+ 
