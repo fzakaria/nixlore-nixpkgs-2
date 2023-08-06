@@ -1,71 +1,41 @@
-From: "ramirez7" <ramirez7@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "SSL peer certificate or SSH remote key was not OK" after tweaking binary cache settings
-Date: Sun, 06 Aug 2023 20:33:03 +0000
-Message-ID: <247574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dsview: 1.2.2 -> 1.3.0
+Date: Sun, 06 Aug 2023 20:36:44 +0000
+Message-ID: <247575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247574
-X-GitHub-Login: ramirez7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247575
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+Update DSView from 1.2.2 to 1.3.0.
 
-I recently tweaked my IOHK cache settings:
-```diff
-diff --git a/common/iohk-hydra.nix b/common/iohk-hydra.nix
-index 2e3ba38..a89d245 100644
---- a/common/iohk-hydra.nix
-+++ b/common/iohk-hydra.nix
-@@ -2,8 +2,8 @@
-   # Binary Cache for Haskell.nix
-   nix = {
-     settings = {
--      trusted-substituters = [
--        "https://hydra.iohk.io"
-+      substituters = [
-+        "https://cache.log.io"
-       ];
-       trusted-public-keys = [
-         "hydra.iohk.io:f/Ea+s+dFdN+3Y/G+FDgSq+a5NEWhJGzdjvKNGv0/EQ="
-```
-This cache had worked in the past, but now I am getting this error when attempting to use it:
-```
-warning: error: unable to download 'https://cache.log.io/nix-cache-info': SSL peer certificate or SSH remote key was not OK (60); retrying in 278 ms
-warning: error: unable to download 'https://cache.log.io/nix-cache-info': SSL peer certificate or SSH remote key was not OK (60); retrying in 521 ms
-warning: error: unable to download 'https://cache.log.io/nix-cache-info': SSL peer certificate or SSH remote key was not OK (60); retrying in 1158 ms
-warning: error: unable to download 'https://cache.log.io/nix-cache-info': SSL peer certificate or SSH remote key was not OK (60); retrying in 2617 ms
-```
-Aside from this change, the only other thing I've done since the last time the cache worked was bump my `nixos-unstable` ahead and use the non-deprecated Nix settings names.
+The new version is also Qt 6 compatible, so use this opportunity to switch to Qt 6.
 
-### Steps To Reproduce
+## Things done
 
-I'm not sure.
-
-### Expected behavior
-
-Cache should work.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.41, NixOS, 23.11 (Tapir)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247574
+GitHub: https://github.com/NixOS/nixpkgs/pull/247575
+base-commit: e6a2629950506a3df9491ea5b5cd41b326e90f1a
