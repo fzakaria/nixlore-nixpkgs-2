@@ -1,40 +1,37 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] GNOME updates 2023-08-07
-Date: Mon, 07 Aug 2023 05:42:06 +0000
-Message-ID: <247662@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_gnome-console:_44.0_=E2=86=92_44.4?=
+Date: Mon, 07 Aug 2023 05:42:07 +0000
+Message-ID: <247662.patch.b5c809b161d1@nixpkgs.nixlore.dev>
+In-Reply-To: <247662@nixpkgs.nixlore.dev>
+References: <247662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247662/commits/b5c809b161d118bf4fec6ed20e1e1da963618c8a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The only change is https://github.com/GNOME/gvfs/commit/904443888671030e3f2bf2a22806d26f6dbd6159
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.gnome.org/GNOME/console/-/compare/44.0...44.4
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247662
-base-commit: e7b0a6c77ad7225c21a1ffdcf707a303b04c7936
+ .../applications/terminal-emulators/gnome-console/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/gnome-console/default.nix b/pkgs/applications/terminal-emulators/gnome-console/default.nix
+index 460b6426cdfc..bfcc4cc5bc50 100644
+--- a/pkgs/applications/terminal-emulators/gnome-console/default.nix
++++ b/pkgs/applications/terminal-emulators/gnome-console/default.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-console";
+-  version = "44.0";
++  version = "44.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-console/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "0cGv1eyNK9+Eo9sCmwSiQy7Me80kLCp0X+mYakKJiEQ=";
++    sha256 = "uR9E6abAQz6W2ZfzlVhSBtq6xiRzmTo8B1Uv5YiOWo0=";
+   };
+ 
+   nativeBuildInputs = [
