@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bonk: init at 0.3.2
-Date: Sun, 06 Aug 2023 11:48:46 +0000
-Message-ID: <194560.rc1285205758@nixpkgs.nixlore.dev>
-In-Reply-To: <194560.patch.75c8b4cf2889@nixpkgs.nixlore.dev>
-References: <194560@nixpkgs.nixlore.dev> <194560.patch.75c8b4cf2889@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2023 04:25:55 +0000
+Message-ID: <194560.rc1285364431@nixpkgs.nixlore.dev>
+In-Reply-To: <194560.rc1285205758@nixpkgs.nixlore.dev>
+References: <194560@nixpkgs.nixlore.dev> <194560.rc1285205758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194560#discussion_r1285205758
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194560#discussion_r1285364431
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Could you please add `meta.mainProgram` in here ? With attributes sorted alphabetically and if you could remove the `with lib;` as well.
+I am not sure why we need meta.mainProgram when the executable name is same as the pname?
