@@ -1,40 +1,53 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] cloud-hypervisor: 32.0 -> 32.1
-Date: Mon, 07 Aug 2023 12:49:04 +0000
-Message-ID: <247737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-hypervisor: 32.0 -> 32.1
+Date: Mon, 07 Aug 2023 12:49:05 +0000
+Message-ID: <247737.patch.a464ef6bdb3f@nixpkgs.nixlore.dev>
+In-Reply-To: <247737@nixpkgs.nixlore.dev>
+References: <247737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247737/commits/a464ef6bdb3f518b25ed329701b15b597736cc43
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Checked that there are no changes to git deps.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247737
-base-commit: 9ba5e0b04727309ed8583079a3eaefd0290c7a2b
+ pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock  | 2 +-
+ pkgs/applications/virtualization/cloud-hypervisor/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock b/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
+index c93ebc0740ef..bb02da011d7a 100644
+--- a/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
++++ b/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
+@@ -179,7 +179,7 @@ checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+ 
+ [[package]]
+ name = "cloud-hypervisor"
+-version = "32.0.0"
++version = "32.1.0"
+ dependencies = [
+  "anyhow",
+  "api_client",
+diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+index 7cd3e00f3d33..1727b8a6827b 100644
+--- a/pkgs/applications/virtualization/cloud-hypervisor/default.nix
++++ b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cloud-hypervisor";
+-  version = "32.0";
++  version = "32.1";
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-hypervisor";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "aSBzbxL9TOYVQUZBgHI8GHELfx9avRDHh/MWmN+/nY0=";
++    sha256 = "JwsPZrCZZyp9gz/V1KEvLGbRHYMGaQS6zFH8GMLjceI=";
+   };
+ 
+   cargoLock = {
