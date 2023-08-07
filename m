@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python311Packages.notebook_6.5.2_=E2=86=92_?= =?utf-8?q?7.0.1?=
-Date: Mon, 07 Aug 2023 19:08:02 +0000
-Message-ID: <246725.closed.1691435282@nixpkgs.nixlore.dev>
-In-Reply-To: <246725@nixpkgs.nixlore.dev>
-References: <246725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.icoextract: add exe-thumbnailer
+Date: Mon, 07 Aug 2023 19:22:56 +0000
+Message-ID: <247020.merged.1691436176@nixpkgs.nixlore.dev>
+In-Reply-To: <247020@nixpkgs.nixlore.dev>
+References: <247020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246725
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247020
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 72b179874ef591e2618a4ae82e5c0fc590bab3b9.
