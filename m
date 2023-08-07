@@ -1,21 +1,41 @@
-From: "sagehane" <sagehane@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `zig.hook` probably shouldn't rely on `-Dcpu=baseline`
-Date: Mon, 07 Aug 2023 14:41:55 +0000
-Message-ID: <247719.c1668000651@nixpkgs.nixlore.dev>
-In-Reply-To: <247719@nixpkgs.nixlore.dev>
-References: <247719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.platformdirs: 3.9.1 -> 3.10.0
+Date: Mon, 07 Aug 2023 14:44:12 +0000
+Message-ID: <247750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247719#issuecomment-1668000651
-X-GitHub-Login: sagehane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247750
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming that cross-compilation is broken (like I said, I'm not completely sure but it seems like it?), the way to fix it would be make sure the correct target is provided such that compiling to Aarch64 Linux would make the hook pass `-Dtarget=aarch64-linux`. Always specifying the correct `-Dtarget` value would remove the assumption that the host is always the same as build platform.
+## Description of changes
 
-Guix's `zig-build-system` (mentioned above) does this and I think it looks great.
+Update `platformdirs` to its latest version.
+Changelog: https://github.com/platformdirs/platformdirs/compare/3.9.1...3.10.0
 
-And if one wants to be more specific (say, targeting a dev board using A53 cores), one can just do `-Dtarget=aarch64-linux -Dcpu=cortex_a53`.
+## Things done
 
-Also, just found https://github.com/flyx/Zicross and they also seem to use `-Dtarget` for cross compilation.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247750
+base-commit: 597f03076203d0441386033155deac40b64a2f5a
