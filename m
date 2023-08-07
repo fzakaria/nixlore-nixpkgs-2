@@ -1,17 +1,29 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: init at 1.31
-Date: Sat, 29 Jul 2023 07:08:36 +0000
-Message-ID: <206472.c1656581413@nixpkgs.nixlore.dev>
-In-Reply-To: <206472@nixpkgs.nixlore.dev>
-References: <206472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.pytest-postgresql: init at 4.1.1
+Date: Mon, 07 Aug 2023 19:44:28 +0000
+Message-ID: <206074.rc1286322817@nixpkgs.nixlore.dev>
+In-Reply-To: <206074.patch.8f211dba42a9@nixpkgs.nixlore.dev>
+References: <206074@nixpkgs.nixlore.dev> <206074.patch.8f211dba42a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206472#issuecomment-1656581413
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074#discussion_r1286322817
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Oof, I missed the previous releases. That's my bad.)
+> diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  pname = "mirakuru";
+> +  version = "2.4.2";
+> +  format = "pyproject";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ClearcodeHQ";
+> +    repo = "mirakuru";
+> +    rev = "v${version}";
 
-Updated the package to 1.24 and rebased it on top of f1468a99463b4e94ff049263e3fda6efd10fe21d.
+```suggestion
+    rev = "refs/tags/v${version}";
+```
