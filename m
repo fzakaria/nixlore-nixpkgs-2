@@ -1,34 +1,174 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poweralertd: patchPhase -> postPatch
-Date: Mon, 07 Aug 2023 08:19:59 +0000
-Message-ID: <247687.patch.c5a6679de1a7@nixpkgs.nixlore.dev>
-In-Reply-To: <247687@nixpkgs.nixlore.dev>
-References: <247687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Vim plugins: update
+Date: Mon, 07 Aug 2023 08:22:04 +0000
+Message-ID: <247684.c1667415205@nixpkgs.nixlore.dev>
+In-Reply-To: <247684@nixpkgs.nixlore.dev>
+References: <247684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247687/commits/c5a6679de1a79a115e9bbc658450b164753f37ce
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247684#issuecomment-1667415205
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make sure that people can apply patches in their overlays. In fact
-that's what I wanted to do and I was pretty confused why my patch
-didn't work.
----
- pkgs/tools/misc/poweralertd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 247684` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/poweralertd/default.nix b/pkgs/tools/misc/poweralertd/default.nix
-index 4121b0712bd7..58d54f5707ba 100644
---- a/pkgs/tools/misc/poweralertd/default.nix
-+++ b/pkgs/tools/misc/poweralertd/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-     sha256 = "19rw9q4pcqw56nmzjfglfikzx5wwjl4n08awwdhg0jy1k0bm3dvp";
-   };
- 
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace meson.build --replace "systemd.get_pkgconfig_variable('systemduserunitdir')" "'${placeholder "out"}/lib/systemd/user'"
-   '';
- 
+  156 packages built:
+
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.Coqtail
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceVim
+- vimPlugins.aerial-nvim
+- vimPlugins.ale
+- vimPlugins.alpha-nvim
+- vimPlugins.asyncrun-vim
+- vimPlugins.asynctasks-vim
+- vimPlugins.autoclose-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chadtree
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.codeium-vim
+- vimPlugins.comment-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-vim
+- vimPlugins.coq-artifacts
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.denops-vim
+- vimPlugins.deol-nvim
+- vimPlugins.deoplete-fish
+- vimPlugins.deoplete-khard
+- vimPlugins.deoplete-nvim
+- vimPlugins.deoplete-tabnine
+- vimPlugins.diffview-nvim
+- vimPlugins.dressing-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.edge
+- vimPlugins.editorconfig-vim
+- vimPlugins.elixir-tools-nvim
+- vimPlugins.everforest
+- vimPlugins.fcitx-vim
+- vimPlugins.firenvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.gruvbox-nvim
+- vimPlugins.hare-vim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.jellybeans-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazygit-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lspsaga-nvim-original
+- vimPlugins.lualine-nvim
+- vimPlugins.luasnip
+- vimPlugins.lush-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.mkdx
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neorg-telescope
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-jest
+- vimPlugins.nightfly
+- vimPlugins.nvchad
+- vimPlugins.nvim-bqf
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-go
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-gdb
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-scrollview
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-spider
+- vimPlugins.nvim-surround
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.awk
+- vimPlugins.nvim-treesitter-parsers.chatito
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.diff
+- vimPlugins.nvim-treesitter-parsers.elm
+- vimPlugins.nvim-treesitter-parsers.foam
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.gomod
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.ini
+- vimPlugins.nvim-treesitter-parsers.java
+- vimPlugins.nvim-treesitter-parsers.jsonnet
+- vimPlugins.nvim-treesitter-parsers.julia
+- vimPlugins.nvim-treesitter-parsers.pem
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.racket
+- vimPlugins.nvim-treesitter-parsers.rst
+- vimPlugins.nvim-treesitter-parsers.scheme
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-ufo
+- vimPlugins.nvim-web-devicons
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.other-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.quick-scope
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rnvimr
+- vimPlugins.sg-nvim
+- vimPlugins.sonokai
+- vimPlugins.ssr
+- vimPlugins.swift-vim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-sg
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.template-string-nvim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.treesj
+- vimPlugins.ultisnips
+- vimPlugins.unison
+- vimPlugins.vim-fubitive
+- vimPlugins.vim-gruvbox8
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-just
+- vimPlugins.vim-lsc
+- vimPlugins.vim-lsp
+- vimPlugins.vim-matchup
+- vimPlugins.vim-paper
+- vimPlugins.vim-prosession
+- vimPlugins.vim-solarized8
+- vimPlugins.vim-test
+- vimPlugins.vimspector
+- vimPlugins.wiki-vim
+- vimPlugins.yats-vim
