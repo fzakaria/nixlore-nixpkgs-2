@@ -1,39 +1,93 @@
-From: "klchen0112" <klchen0112@users.noreply.github.com>
+From: "klchen0112" <klchen0112@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tidgi: init at 0.9.6
-Date: Mon, 07 Aug 2023 10:32:47 +0000
-Message-ID: <247713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tidgi: init at 0.9.6
+Date: Mon, 07 Aug 2023 10:32:48 +0000
+Message-ID: <247713.patch.b47308d815a8@nixpkgs.nixlore.dev>
+In-Reply-To: <247713@nixpkgs.nixlore.dev>
+References: <247713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247713/commits/b47308d815a81bd02570f65493c8adbe7be5f783
 X-GitHub-Login: klchen0112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[TidGi](https://github.com/tiddly-gittly/TidGi-Desktop) is a cross-platform Note Taking & GTD & Fragment Knowledge Management desktop app powered by [nodejs-TiddlyWiki](https://github.com/Jermolene/TiddlyWiki5#installing-tiddlywiki-on-nodejs), it ship with a lot of tiddlywiki plugins from the [TiddlyWiki community](https://groups.google.com/forum/#!forum/tiddlywiki).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247713
-base-commit: cf1c640dbe05d3cd6465b6d08045b44a68a9a2da
+ maintainers/maintainer-list.nix   |  6 ++++
+ pkgs/by-name/ti/tidgi/package.nix | 50 +++++++++++++++++++++++++++++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tidgi/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f062cf31d069..f730173269af 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10628,6 +10628,12 @@
+     github = "kkoniuszy";
+     githubId = 120419423;
+   };
++  klchen0112 = {
++    name = "klchen0112";
++    email = "klchen0112@gmail.com";
++    github = "klchen0112";
++    githubId = 32459567;
++  };
+   klden = {
+     name = "Kenzyme Le";
+     email = "kl@kenzymele.com";
+diff --git a/pkgs/by-name/ti/tidgi/package.nix b/pkgs/by-name/ti/tidgi/package.nix
+new file mode 100644
+index 000000000000..538b157dbec3
+--- /dev/null
++++ b/pkgs/by-name/ti/tidgi/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  unzip,
++}:
++stdenv.mkDerivation rec {
++  pname = "tidgi";
++  version = "0.9.6";
++
++  src =
++    if stdenv.isAarch64
++    then
++      fetchurl
++      {
++        url = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v${version}/TidGi-darwin-arm64-${version}.zip";
++        sha256 = "sha256-1Z9lxZZWrUVQEhBO/Kt2AS/uNs2XfihdL0iGrguPQ5g=";
++      }
++    else
++      fetchurl
++      {
++        url = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/download/v${version}/TidGi-darwin-x64-${version}.zip";
++        sha256 = "sha256-5jHW/QrgzsGQfX4LvsRebdOJPzYTvhtC5mczxp2wPI8=";
++      };
++
++  dontBuild = true;
++
++  nativeBuildInputs = [unzip];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/Applications"
++    cp -r *.app "$out/Applications"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/tiddly-gittly/TidGi-Desktop/releases/tag/v${version}";
++    description = "Customizable personal knowledge-base and blogging platform with git as backup manager";
++    homepage = "https://github.com/tiddly-gittly/TidGi-Desktop";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [klchen0112];
++    platforms = ["aarch64-darwin" "x86_64-darwin"];
++    sourceProvenance = with lib.sourceTypes; [binaryNativeCode];
++  };
++}
