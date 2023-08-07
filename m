@@ -1,27 +1,15 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dae: init
-Date: Mon, 07 Aug 2023 05:42:06 +0000
-Message-ID: <247358.rc1285397941@nixpkgs.nixlore.dev>
-In-Reply-To: <247358.rc1285237002@nixpkgs.nixlore.dev>
-References: <247358@nixpkgs.nixlore.dev> <247358.rc1285237002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gphotos-sync: relax pyyaml dependency
+Date: Mon, 07 Aug 2023 05:50:55 +0000
+Message-ID: <247395.c1667227261@nixpkgs.nixlore.dev>
+In-Reply-To: <247395@nixpkgs.nixlore.dev>
+References: <247395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247358#discussion_r1285397941
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247395#issuecomment-1667227261
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dae.nix b/nixos/modules/services/networking/dae.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  options = {
-> +    services.dae = {
-> +      enable = lib.options.mkEnableOption (lib.mdDoc "the dae service");
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf config.services.dae.enable {
-> +    environment.systemPackages = [ pkgs.dae ];
-
-Thanks!
+x86_64-darwin remains broken according to ofBorg, contrary to nixpkgs master [on Hydra](https://hydra.nixos.org/build/230366159), but at least the others get fixed this way.
