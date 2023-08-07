@@ -1,29 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyabc: pin wxPython
-Date: Mon, 07 Aug 2023 09:45:23 +0000
-Message-ID: <243787.rc1285635567@nixpkgs.nixlore.dev>
-In-Reply-To: <243787.rc1285476219@nixpkgs.nixlore.dev>
-References: <243787@nixpkgs.nixlore.dev> <243787.rc1285476219@nixpkgs.nixlore.dev>
+Subject: Re: `extra-utils` is not allowed to refer to the following paths `util-linux-2.39-mount`
+Date: Mon, 07 Aug 2023 10:38:32 +0000
+Message-ID: <243820.c1667616011@nixpkgs.nixlore.dev>
+In-Reply-To: <243820@nixpkgs.nixlore.dev>
+References: <243820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1285635567
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243820#issuecomment-1667616011
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
-> @@ -1,7 +1,22 @@
-> [...]
->  
-> -# requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
-> -python39.pkgs.buildPythonApplication {
-> +let
-> +  # requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
-> +  python = python39.override {
-> +    packageOverrides = self: super: {
-> +      # currently broken with 4.2.1
-
-ok found a case to reproduce, at this commit  800013956d54e37c4803a0e6aa2ed57bf29c107a
-
-`nix-build -A awsebcli` without `self = localPython`
+That sounds like you're somehow using unstable util-linux for the stable initramfs generation, and it's not surprising that that would break. You can try confirming this by temporarily setting both nixpkgs to point to the same (doesn't even matter if it's unstable or stable).
