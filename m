@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mandoc: manpath and makewhatis fixes
-Date: Mon, 07 Aug 2023 12:17:27 +0000
-Message-ID: <246923.r1565175883@nixpkgs.nixlore.dev>
-In-Reply-To: <246923@nixpkgs.nixlore.dev>
-References: <246923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fxlinuxprint{,util}: fix src again
+Date: Mon, 07 Aug 2023 12:50:09 +0000
+Message-ID: <246627.merged.1691412609@nixpkgs.nixlore.dev>
+In-Reply-To: <246627@nixpkgs.nixlore.dev>
+References: <246627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246923#pullrequestreview-1565175883
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246627
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good, thanks! Just a couple of suggestions regarding wording and naming as well as some follow up questions
+Merged into master as e8ff79301e1fab1eb9346722e0e6c6b6c8fe4eaf.
