@@ -1,43 +1,42 @@
-From: "Sergei Lukianov" <me@slukjanov.name>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unpoller: 2.7.14 -> 2.7.20
-Date: Mon, 07 Aug 2023 14:39:28 +0000
-Message-ID: <247748.patch.ae4d1b5ed21a@nixpkgs.nixlore.dev>
-In-Reply-To: <247748@nixpkgs.nixlore.dev>
-References: <247748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-shuttle: 0.22.0 -> 0.23.0
+Date: Mon, 07 Aug 2023 14:41:32 +0000
+Message-ID: <247749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247748/commits/ae4d1b5ed21a6e806b343289cf1829950b81d299
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247749
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8b4de3f94e1bbdc2162318de9f9481ca1918221)
----
- pkgs/servers/monitoring/unpoller/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/shuttle-hq/shuttle/compare/v0.22.0...v0.23.0
 
-diff --git a/pkgs/servers/monitoring/unpoller/default.nix b/pkgs/servers/monitoring/unpoller/default.nix
-index 65d8b960781b..973ed9535cd8 100644
---- a/pkgs/servers/monitoring/unpoller/default.nix
-+++ b/pkgs/servers/monitoring/unpoller/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "unpoller";
--  version = "2.7.14";
-+  version = "2.7.20";
- 
-   src = fetchFromGitHub {
-     owner = "unpoller";
-     repo = "unpoller";
-     rev = "v${version}";
--    hash = "sha256-rIAqR13TKHv4i7n8s7QehFlU4C3z/Cgw8lQaKFZcCt0=";
-+    hash = "sha256-6uH437q3a77c+7tH7VdYmdON+M7z4gqY/Wvj1XyT9c8=";
-   };
- 
--  vendorHash = "sha256-fPUwMQQK8D0FA/X4E0yFEIP2ZO0iwyVapYctGCKyMjk=";
-+  vendorHash = "sha256-XclpyB1IBKD/ALn0nbmTugiVlf5GCca+NF2/7uVTHKs=";
- 
-   ldflags = [
-     "-w" "-s"
+Changelog: https://github.com/shuttle-hq/shuttle/releases/tag/v0.23.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247749
+base-commit: 3013bd06cbe7a22c09b2e7942d787b31ca210ce4
