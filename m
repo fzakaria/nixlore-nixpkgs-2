@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mmengine: 0.7.4 -> 0.8.4
-Date: Mon, 07 Aug 2023 23:21:45 +0000
-Message-ID: <247830.c1668696395@nixpkgs.nixlore.dev>
-In-Reply-To: <247830@nixpkgs.nixlore.dev>
-References: <247830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghcHEAD.inline-c-cpp: drop obsolete override
+Date: Mon, 07 Aug 2023 23:25:37 +0000
+Message-ID: <247824.c1668699069@nixpkgs.nixlore.dev>
+In-Reply-To: <247824@nixpkgs.nixlore.dev>
+References: <247824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247830#issuecomment-1668696395
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247824#issuecomment-1668699069
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247830` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.mmcv
-- python310Packages.mmcv.dist
-- python310Packages.mmengine
-- python310Packages.mmengine.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
+These changes do nothing to unbreak inline-c-cpp (GHC < 9.4 works, GHC >= 9.4 is broken), but I think the simplification of the overrides will be a decent enough first step.
