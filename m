@@ -1,17 +1,19 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typioca: 2.4.2 -> 2.5.0
-Date: Mon, 07 Aug 2023 18:52:43 +0000
-Message-ID: <247758.r1565977814@nixpkgs.nixlore.dev>
-In-Reply-To: <247758@nixpkgs.nixlore.dev>
-References: <247758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazygit: 0.40.0 -> 0.40.2
+Date: Mon, 07 Aug 2023 18:53:02 +0000
+Message-ID: <247746.c1668417489@nixpkgs.nixlore.dev>
+In-Reply-To: <247746@nixpkgs.nixlore.dev>
+References: <247746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247758#pullrequestreview-1565977814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247746#issuecomment-1668417489
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 247746` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+  1 package built:
+
+- lazygit
