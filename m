@@ -1,45 +1,42 @@
-From: "usertam" <heiyiutam@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] source-sans: 3.046 -> 3.052
-Date: Mon, 07 Aug 2023 18:31:28 +0000
-Message-ID: <247789.patch.5e96dfeac2ad@nixpkgs.nixlore.dev>
-In-Reply-To: <247789@nixpkgs.nixlore.dev>
-References: <247789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome.gnome-shell: Provide schema compiler path
+Date: Mon, 07 Aug 2023 18:31:32 +0000
+Message-ID: <247790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247789/commits/5e96dfeac2ade4d614a11b4bd634804a6f48893a
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247790
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/source-sans/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/data/fonts/source-sans/default.nix b/pkgs/data/fonts/source-sans/default.nix
-index 1433804ce71d..a3e2d4309066 100644
---- a/pkgs/data/fonts/source-sans/default.nix
-+++ b/pkgs/data/fonts/source-sans/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "source-sans";
--  version = "3.046";
-+  version = "3.052";
- 
-   src = fetchzip {
-     url = "https://github.com/adobe-fonts/source-sans/archive/${version}R.zip";
--    hash = "sha256-nBLEK+T5n1CdZK2zvCWIhF2MxPmiAwL9l55a55yHtgU=";
-+    hash = "sha256-yzbYy/ZS1GGlgJW+ARVWF4tjFqmMq7x+YqSQnojtQBs=";
-   };
- 
-   installPhase = ''
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation rec {
- 
-     install -Dm444 OTF/*.otf -t $out/share/fonts/opentype
-     install -Dm444 TTF/*.ttf -t $out/share/fonts/truetype
--    install -Dm444 VAR/*.otf -t $out/share/fonts/variable
-+    install -Dm444 VF/*.otf -t $out/share/fonts/variable
- 
-     runHook postInstall
-   '';
+This is required for installing extensions containing schemas since GNOME 44.
+
+While at it, also unify the other patched paths.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247790
+base-commit: 0a088cacf85bb884717f42d28233deb2dd05d042
