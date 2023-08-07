@@ -1,27 +1,23 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pagefind: init at 1.0.3
-Date: Mon, 07 Aug 2023 19:25:40 +0000
-Message-ID: <247773.rc1286309195@nixpkgs.nixlore.dev>
-In-Reply-To: <247773@nixpkgs.nixlore.dev>
-References: <247773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-color-manager: add patch for exiv2 0.28
+Date: Mon, 07 Aug 2023 19:27:30 +0000
+Message-ID: <247785.rc1286310579@nixpkgs.nixlore.dev>
+In-Reply-To: <247785.rc1286261216@nixpkgs.nixlore.dev>
+References: <247785@nixpkgs.nixlore.dev> <247785.rc1286261216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773#discussion_r1286309195
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247785#discussion_r1286310579
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ldap/lldap/rustc-wasm.nix b/pkgs/servers/ldap/lldap/rustc-wasm.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +        kernel.name = "unknown";
-> +        abi.name = "unknown";
-> +      };
-> +    };
-> +  };
-> +}).overrideAttrs (attrs: {
-> +  configureFlags = attrs.configureFlags ++ ["--set=build.docs=false"];
-> +})
+> diff --git a/pkgs/desktops/gnome/core/gnome-color-manager/default.nix b/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
+> @@ -28,6 +28,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "1vpxa2zjz3lkq9ldjg0fl65db9s6b4kcs8nyaqfz3jygma7ifg3w";
+>    };
+>  
+> +  patches = [
+> +    ./exiv2-0.28.patch
 
-Good move extracting this. Though I'm wondering if it wouldn't make sense pulling it into `all-packages.nix` and (at least partially) resolving https://github.com/NixOS/nixpkgs/issues/89426 ...
+If it is your patch, it might be a good idea to include the commit header such as the one produced by `git format-patch`  to make the authorship obvious.
