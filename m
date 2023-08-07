@@ -1,95 +1,189 @@
-From: "emilylange" <git@emilylange.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.caddy: remove etag subtest
-Date: Mon, 07 Aug 2023 21:50:09 +0000
-Message-ID: <247823.patch.efdcf6b96c51@nixpkgs.nixlore.dev>
-In-Reply-To: <247823@nixpkgs.nixlore.dev>
-References: <247823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.msal: 1.22.0 -> 1.23.0
+Date: Mon, 07 Aug 2023 21:51:44 +0000
+Message-ID: <247706.c1668624675@nixpkgs.nixlore.dev>
+In-Reply-To: <247706@nixpkgs.nixlore.dev>
+References: <247706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247823/commits/efdcf6b96c51dcda341af79af9e291b53788269a
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247706#issuecomment-1668624675
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Caddy 2.7.x does no longer return etags for files with unix modtimes of
-0 and 1.
-Files in /nix/store have a modtime of 1.
+Result of `nixpkgs-review pr 247706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is something that has been specifically implemented for nix.
+  26 packages marked as broken and skipped:
 
-For now, we decided to remove the test.
-But I might reimplement a similar etag subtest some time in the future.
----
- nixos/tests/caddy.nix | 44 -------------------------------------------
- 1 file changed, 44 deletions(-)
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
 
-diff --git a/nixos/tests/caddy.nix b/nixos/tests/caddy.nix
-index ed88f08739e8..238091ec606f 100644
---- a/nixos/tests/caddy.nix
-+++ b/nixos/tests/caddy.nix
-@@ -22,22 +22,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-       '';
-       services.caddy.enableReload = true;
- 
--      specialisation.etag.configuration = {
--        services.caddy.extraConfig = lib.mkForce ''
--          http://localhost {
--            encode gzip
--
--            file_server
--            root * ${
--              pkgs.runCommand "testdir2" {} ''
--                mkdir "$out"
--                echo changed > "$out/example.html"
--              ''
--            }
--          }
--        '';
--      };
--
-       specialisation.config-reload.configuration = {
-         services.caddy.extraConfig = ''
-           http://localhost:8080 {
-@@ -55,7 +39,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
- 
-   testScript = { nodes, ... }:
-     let
--      etagSystem = "${nodes.webserver.system.build.toplevel}/specialisation/etag";
-       justReloadSystem = "${nodes.webserver.system.build.toplevel}/specialisation/config-reload";
-       multipleConfigs = "${nodes.webserver.system.build.toplevel}/specialisation/multiple-configs";
-     in
-@@ -65,33 +48,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-       webserver.wait_for_open_port(80)
- 
- 
--      def check_etag(url):
--          etag = webserver.succeed(
--              "curl --fail -v '{}' 2>&1 | sed -n -e \"s/^< [Ee][Tt][Aa][Gg]: *//p\"".format(
--                  url
--              )
--          )
--          etag = etag.replace("\r\n", " ")
--          http_code = webserver.succeed(
--              "curl --fail --silent --show-error -o /dev/null -w \"%{{http_code}}\" --head -H 'If-None-Match: {}' {}".format(
--                  etag, url
--              )
--          )
--          assert int(http_code) == 304, "HTTP code is {}, expected 304".format(http_code)
--          return etag
--
--
--      with subtest("check ETag if serving Nix store paths"):
--          old_etag = check_etag(url)
--          webserver.succeed(
--              "${etagSystem}/bin/switch-to-configuration test >&2"
--          )
--          webserver.sleep(1)
--          new_etag = check_etag(url)
--          assert old_etag != new_etag, "Old ETag {} is the same as {}".format(
--              old_etag, new_etag
--          )
--
-       with subtest("config is reloaded on nixos-rebuild switch"):
-           webserver.succeed(
-               "${justReloadSystem}/bin/switch-to-configuration test >&2"
+  17 packages failed to build:
+
+- paperless-ngx
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-contrib-drivers.dist
+- python310Packages.qcodes-loop
+- python310Packages.qcodes-loop.dist
+- python310Packages.qcodes.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes-loop
+- python311Packages.qcodes-loop.dist
+- python311Packages.qcodes.dist
+- tts
+- tts.dist
+
+  122 packages built:
+
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- browsr
+- browsr.dist
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+- openai-full
+- openai-full.dist
+- parsedmarc (python310Packages.parsedmarc)
+- parsedmarc.dist (python310Packages.parsedmarc.dist)
+- pentestgpt
+- pentestgpt.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.adlfs
+- python310Packages.adlfs.dist
+- python310Packages.azure-datalake-store
+- python310Packages.azure-datalake-store.dist
+- python310Packages.azure-identity
+- python310Packages.azure-identity.dist
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.celery-singleton
+- python310Packages.celery-singleton.dist
+- python310Packages.celery.dist
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-beat.dist
+- python310Packages.django-celery-email
+- python310Packages.django-celery-email.dist
+- python310Packages.django-celery-results
+- python310Packages.django-celery-results.dist
+- python310Packages.django-health-check
+- python310Packages.django-health-check.dist
+- python310Packages.django-raster
+- python310Packages.django-raster.dist
+- python310Packages.djmail
+- python310Packages.djmail.dist
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python310Packages.guidance
+- python310Packages.guidance.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.kombu
+- python310Packages.kombu.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.msal
+- python310Packages.msal-extensions
+- python310Packages.msal-extensions.dist
+- python310Packages.msal.dist
+- python310Packages.opencensus-ext-azure
+- python310Packages.opencensus-ext-azure.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.adlfs
+- python311Packages.adlfs.dist
+- python311Packages.azure-datalake-store
+- python311Packages.azure-datalake-store.dist
+- python311Packages.azure-identity
+- python311Packages.azure-identity.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.msal
+- python311Packages.msal-extensions
+- python311Packages.msal-extensions.dist
+- python311Packages.msal.dist
+- python311Packages.opencensus-ext-azure
+- python311Packages.opencensus-ext-azure.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
