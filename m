@@ -1,38 +1,38 @@
 From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.skytemple-files: 1.4.7 -> 1.5.4
-Date: Mon, 07 Aug 2023 15:14:50 +0000
-Message-ID: <247757.patch.13de9df3ed81@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] skytemple: 1.4.7 -> 1.5.4
+Date: Mon, 07 Aug 2023 15:14:51 +0000
+Message-ID: <247757.patch.ff1c16ca6d0e@nixpkgs.nixlore.dev>
 In-Reply-To: <247757@nixpkgs.nixlore.dev>
 References: <247757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247757/commits/13de9df3ed817b927827758d0f56652ce0730a8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247757/commits/ff1c16ca6d0eb0d68c7a19ceae02cfc5bff1bc44
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/skytemple-files/default.nix | 4 ++--
+ pkgs/applications/misc/skytemple/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
-index fb6a49ff6204..349544f1d035 100644
---- a/pkgs/development/python-modules/skytemple-files/default.nix
-+++ b/pkgs/development/python-modules/skytemple-files/default.nix
-@@ -28,13 +28,13 @@
+diff --git a/pkgs/applications/misc/skytemple/default.nix b/pkgs/applications/misc/skytemple/default.nix
+index c1a77d634d35..31845799930d 100644
+--- a/pkgs/applications/misc/skytemple/default.nix
++++ b/pkgs/applications/misc/skytemple/default.nix
+@@ -10,13 +10,13 @@
  
- buildPythonPackage rec {
-   pname = "skytemple-files";
+ python3Packages.buildPythonApplication rec {
+   pname = "skytemple";
 -  version = "1.4.7";
 +  version = "1.5.4";
  
    src = fetchFromGitHub {
      owner = "SkyTemple";
      repo = pname;
-     rev = version;
--    hash = "sha256-SLRZ9ThrH2UWqfr5BbjJKDM/SRkCfMNK70XZT4+Ks7w=";
-+    hash = "sha256-RB+Cp4mL0y59/l7yu0z3jefADHR9/h0rbTZLm7BvJ7k=";
-     fetchSubmodules = true;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-NK0yLxs7/pVpl9LCz6ggYsaUDuEAj6edBEPC+4yCxNM=";
++    hash = "sha256-brt1bNQonAjbqCsMLHgOS8leDb3Y8MWKIxV+BXoJ1lY=";
    };
  
+   buildInputs = [
