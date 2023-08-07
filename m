@@ -1,15 +1,16 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-terminal-exec: Init at 75fa03c9df3c96e16223f23b09f4d47e58a51233
-Date: Mon, 07 Aug 2023 13:44:03 +0000
-Message-ID: <244886.r1565346775@nixpkgs.nixlore.dev>
-In-Reply-To: <244886@nixpkgs.nixlore.dev>
-References: <244886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: 2.7.14 -> 2.7.20
+Date: Mon, 07 Aug 2023 14:39:28 +0000
+Message-ID: <244574.c1667996318@nixpkgs.nixlore.dev>
+In-Reply-To: <244574@nixpkgs.nixlore.dev>
+References: <244574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244886#pullrequestreview-1565346775
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244574#issuecomment-1667996318
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That shell script looks like an insecure pile of hacks. While I'm not opposed to adding it to nixpkgs, let's not include it in NixOS.
+Successfully created backport PR for `release-23.05`:
+- #247748
