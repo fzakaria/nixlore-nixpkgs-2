@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pythonPackages.pytest-postgresql: init at 4.1.1
-Date: Mon, 07 Aug 2023 19:44:45 +0000
-Message-ID: <206074.rc1286323025@nixpkgs.nixlore.dev>
-In-Reply-To: <206074.patch.8f211dba42a9@nixpkgs.nixlore.dev>
-References: <206074@nixpkgs.nixlore.dev> <206074.patch.8f211dba42a9@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2023 19:45:26 +0000
+Message-ID: <206074.rc1286323480@nixpkgs.nixlore.dev>
+In-Reply-To: <206074.rc1286323025@nixpkgs.nixlore.dev>
+References: <206074@nixpkgs.nixlore.dev> <206074.rc1286323025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074#discussion_r1286323025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206074#discussion_r1286323480
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  propagatedBuildInputs = [psutil];
 
-```suggestion
-  nativeBuildInputs = [ setuptools ];
-
-  propagatedBuildInputs = [ psutil ];
-```
+And please do so for the other single-line lists
