@@ -1,39 +1,189 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.publicsuffixlist: 0.10.0.20230804 -> 0.10.0.20230806
-Date: Mon, 07 Aug 2023 10:14:39 +0000
-Message-ID: <247708.patch.be866bcef550@nixpkgs.nixlore.dev>
-In-Reply-To: <247708@nixpkgs.nixlore.dev>
-References: <247708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.msal: 1.22.0 -> 1.23.0
+Date: Mon, 07 Aug 2023 10:19:23 +0000
+Message-ID: <247706.c1667590296@nixpkgs.nixlore.dev>
+In-Reply-To: <247706@nixpkgs.nixlore.dev>
+References: <247706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247708/commits/be866bcef55020251a2dd1f3dce919a63841310c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247706#issuecomment-1667590296
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 247706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 3a46c99691f9..0c70cafa97c6 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "0.10.0.20230804";
-+  version = "0.10.0.20230806";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-J8yeq9CuzXGlqPjGf8hnV0IeI+Wg0Q5GS69/8z+FLp8=";
-+    hash = "sha256-jDDqegAZOG0UTKPbh1H3V+5GrMGU6m2WGesXUEFJHJY=";
-   };
- 
-   passthru.optional-dependencies = {
+  26 packages marked as broken and skipped:
+
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+
+  52 packages failed to build:
+
+- openai-full
+- openai-full.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-contrib-drivers.dist
+- python310Packages.qcodes-loop
+- python310Packages.qcodes-loop.dist
+- python310Packages.qcodes.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-loggers.dist
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.wandb
+- python310Packages.wandb.dist
+- python311Packages.adlfs
+- python311Packages.adlfs.dist
+- python311Packages.azure-datalake-store
+- python311Packages.azure-datalake-store.dist
+- python311Packages.azure-identity
+- python311Packages.azure-identity.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.opencensus-ext-azure
+- python311Packages.opencensus-ext-azure.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes-loop
+- python311Packages.qcodes-loop.dist
+- python311Packages.qcodes.dist
+
+  87 packages built:
+
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- browsr
+- browsr.dist
+- dvc
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist
+- paperless-ngx
+- parsedmarc (python310Packages.parsedmarc)
+- parsedmarc.dist (python310Packages.parsedmarc.dist)
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.adlfs
+- python310Packages.adlfs.dist
+- python310Packages.azure-datalake-store
+- python310Packages.azure-datalake-store.dist
+- python310Packages.azure-identity
+- python310Packages.azure-identity.dist
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.celery-singleton
+- python310Packages.celery-singleton.dist
+- python310Packages.celery.dist
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-beat.dist
+- python310Packages.django-celery-email
+- python310Packages.django-celery-email.dist
+- python310Packages.django-celery-results
+- python310Packages.django-celery-results.dist
+- python310Packages.django-health-check
+- python310Packages.django-health-check.dist
+- python310Packages.django-raster
+- python310Packages.django-raster.dist
+- python310Packages.djmail
+- python310Packages.djmail.dist
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python310Packages.guidance
+- python310Packages.guidance.dist
+- python310Packages.kombu
+- python310Packages.kombu.dist
+- python310Packages.msal
+- python310Packages.msal-extensions
+- python310Packages.msal-extensions.dist
+- python310Packages.msal.dist
+- python310Packages.opencensus-ext-azure
+- python310Packages.opencensus-ext-azure.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.msal
+- python311Packages.msal-extensions
+- python311Packages.msal-extensions.dist
+- python311Packages.msal.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
+- tts
+- tts.dist
