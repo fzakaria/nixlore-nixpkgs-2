@@ -1,60 +1,62 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_032/100]_gnome.gnome-calendar:_44.1_=E2=86=92_45.beta?=
-Date: Mon, 07 Aug 2023 16:43:24 +0000
-Message-ID: <247766.patch.ab719e4f07bd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_033/100]_gjs:_1.77.1_=E2=86=92_1.77.2?=
+Date: Mon, 07 Aug 2023 16:43:25 +0000
+Message-ID: <247766.patch.85327f43f4bf@nixpkgs.nixlore.dev>
 In-Reply-To: <247766@nixpkgs.nixlore.dev>
 References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766/commits/ab719e4f07bd1613f366b2fa37adde1ad85f0086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766/commits/85327f43f4bfa43b45278e82b5a6cfb9ea209b4f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-calendar/-/compare/44.1...45.beta
+https://gitlab.gnome.org/GNOME/gjs/-/compare/1.77.1...1.77.2
 
-geocode-glib_2 dependency no longer needed:
-
-https://github.com/GNOME/gnome-calendar/commit/eff84e9905895cef83a285140296124dff6f689c
+Ported to SpiderMonkey 115.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/apps/gnome-calendar/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/gjs/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-index 3cd8ef3ba313..f3491139ab95 100644
---- a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-@@ -7,7 +7,6 @@
- , wrapGAppsHook4
- , libgweather
- , geoclue2
--, geocode-glib_2
- , gettext
- , libxml2
- , gnome
-@@ -22,11 +21,11 @@
+diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
+index 0306ae046c9f..8f98b5098b27 100644
+--- a/pkgs/development/libraries/gjs/default.nix
++++ b/pkgs/development/libraries/gjs/default.nix
+@@ -9,7 +9,7 @@
+ , gtk3
+ , atk
+ , gobject-introspection
+-, spidermonkey_102
++, spidermonkey_115
+ , pango
+ , cairo
+ , readline
+@@ -31,13 +31,13 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "gjs";
+-  version = "1.77.1";
++  version = "1.77.2";
  
- stdenv.mkDerivation rec {
-   pname = "gnome-calendar";
--  version = "44.1";
-+  version = "45.beta";
+   outputs = [ "out" "dev" "installedTests" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "MKG3OLZwvRJORiRo5nEYf8DbpbnuKvao69nnh0vzt34=";
-+    sha256 = "mXMSqtx636LilvdmKs5n0+FSfkOEbzp5ktBbtjPPNdw=";
+     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-aI4/oXMtvSLpyoYdZzv+eGi6v7wtz4ip/tZ3TUlf1Z0=";
++    sha256 = "sha256-wJUivP4ov/heBmDBdHEOtL8u6/e5fiMX4sEpogoVr9s=";
    };
  
-   nativeBuildInputs = [
-@@ -46,7 +45,6 @@ stdenv.mkDerivation rec {
-     glib
-     libgweather
-     geoclue2
--    geocode-glib_2
-     gsettings-desktop-schemas
-     libadwaita
+   patches = [
+@@ -65,7 +65,7 @@ in stdenv.mkDerivation rec {
+     cairo
+     readline
+     libsysprof-capture
+-    spidermonkey_102
++    spidermonkey_115
    ];
+ 
+   nativeCheckInputs = [
