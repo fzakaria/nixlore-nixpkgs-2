@@ -1,40 +1,58 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bpftune: unstable-2023-07-14 -> unstable-2023-08-02
-Date: Mon, 07 Aug 2023 01:53:36 +0000
-Message-ID: <247628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bpftune: unstable-2023-07-14 -> unstable-2023-08-02
+Date: Mon, 07 Aug 2023 01:53:37 +0000
+Message-ID: <247628.patch.76e655c9b287@nixpkgs.nixlore.dev>
+In-Reply-To: <247628@nixpkgs.nixlore.dev>
+References: <247628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247628/commits/76e655c9b287206783adfc93e8d09a14b3763c26
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/oracle-samples/bpftune/compare/66620152bf8c37ab592e9273fe87e567126801c2...f7e051a011d581a3c667b7f7b769862407d85f04
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247628
-base-commit: 5068bc8fe943bde3c446326da8d0ca9c93d5a682
+ pkgs/os-specific/linux/bpftune/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/bpftune/default.nix b/pkgs/os-specific/linux/bpftune/default.nix
+index da1bd1b384bb..7ad8496647fb 100644
+--- a/pkgs/os-specific/linux/bpftune/default.nix
++++ b/pkgs/os-specific/linux/bpftune/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bpftune";
+-  version = "unstable-2023-07-14";
++  version = "unstable-2023-08-02";
+ 
+   src = fetchFromGitHub {
+     owner = "oracle-samples";
+     repo = "bpftune";
+-    rev = "66620152bf8c37ab592e9273fe87e567126801c2";
+-    hash = "sha256-U0O+F1DBF1xiaUKklwpZORBwF1T9wHM0SPQKUNaxKZk=";
++    rev = "f7e051a011d581a3c667b7f7b769862407d85f04";
++    hash = "sha256-1tfr2vB/XRnpGJVwo2NQkXomz+J6AzvpS1P3rcAyAyI=";
+   };
+ 
+   postPatch = ''
+@@ -32,6 +32,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace include/bpftune/libbpftune.h \
+       --replace /usr/lib64/bpftune/       "$out/lib/bpftune/" \
+       --replace /usr/local/lib64/bpftune/ "$out/lib/bpftune/"
++
++    substituteInPlace src/Makefile sample_tuner/Makefile \
++      --replace 'BPF_INCLUDE := /usr/include' 'BPF_INCLUDE := ${lib.getDev libbpf}/include' \
+   '';
+ 
+   nativeBuildInputs = [
+@@ -50,7 +53,6 @@ stdenv.mkDerivation rec {
+     "prefix=${placeholder "out"}"
+     "confprefix=${placeholder "out"}/etc"
+     "BPFTUNE_VERSION=${version}"
+-    "BPF_INCLUDE=${lib.getDev libbpf}/include"
+     "NL_INCLUDE=${lib.getDev libnl}/include/libnl3"
+   ];
+ 
