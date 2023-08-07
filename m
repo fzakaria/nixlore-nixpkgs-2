@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trompeloeil: 44 -> 45
-Date: Mon, 07 Aug 2023 00:05:57 +0000
-Message-ID: <247607.patch.3067978d8488@nixpkgs.nixlore.dev>
-In-Reply-To: <247607@nixpkgs.nixlore.dev>
-References: <247607@nixpkgs.nixlore.dev>
+Subject: `systemd-networkd-wait-online` with `networking.useNetworkd` broken as of systemd 253.6
+Date: Mon, 07 Aug 2023 00:09:53 +0000
+Message-ID: <247608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247607/commits/3067978d8488ac726a9395617e201895c869fafb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247608
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/trompeloeil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/48fecd04896121f8af12ff33754ef251d4ae6318/nixos/modules/tasks/network-interfaces-systemd.nix#L62-L70
 
-diff --git a/pkgs/development/libraries/trompeloeil/default.nix b/pkgs/development/libraries/trompeloeil/default.nix
-index c247b0cd0fa6..ff43ef249ea8 100644
---- a/pkgs/development/libraries/trompeloeil/default.nix
-+++ b/pkgs/development/libraries/trompeloeil/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trompeloeil";
--  version = "44";
-+  version = "45";
- 
-   src = fetchFromGitHub {
-     owner = "rollbear";
-     repo = "trompeloeil";
-     rev = "v${version}";
--    sha256 = "sha256-dZl1yJwJp7OZL3xoBbz43NWVEhrSgkDYkZB4OEydRXY=";
-+    sha256 = "sha256-oCDsvpH9P5onME/t+o7VGttk1cHUpneODz21/0RkVkk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This configuration has worked fine until https://github.com/systemd/systemd/commit/2f96a29c2c55bdd67cdd8e0b0cfd6971968e4bca, which now makes it so wait-online will indefinitely hang if no managed interfaces are configured that have `RequiredForOnline` set, which our default configuration for `networking.useNetworkd` does not.
+
+@NixOS/systemd (specifically @ElvishJerricco, as the original author of the above configuration), how do we want to handle this?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/247608
