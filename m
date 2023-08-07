@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talosctl: 1.4.6 -> 1.4.7
-Date: Mon, 07 Aug 2023 01:15:40 +0000
-Message-ID: <247619.patch.d1a082bfaa2a@nixpkgs.nixlore.dev>
-In-Reply-To: <247619@nixpkgs.nixlore.dev>
-References: <247619@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] streamdeck-ui: use new repo
+Date: Mon, 07 Aug 2023 01:15:41 +0000
+Message-ID: <247618.patch.58671ffebe52@nixpkgs.nixlore.dev>
+In-Reply-To: <247618@nixpkgs.nixlore.dev>
+References: <247618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247619/commits/d1a082bfaa2a1aed966f37c5d0e6a180f830d349
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247618/commits/58671ffebe524aadbef3abbfa52553ed050ad18f
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/talosctl/default.nix | 6 +++---
+ pkgs/applications/misc/streamdeck-ui/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
-index aca2954e960f..2beb86e4df1e 100644
---- a/pkgs/applications/networking/cluster/talosctl/default.nix
-+++ b/pkgs/applications/networking/cluster/talosctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "talosctl";
--  version = "1.4.6";
-+  version = "1.4.7";
+diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
+index 1c1aa80de79c..d80c82ea8988 100644
+--- a/pkgs/applications/misc/streamdeck-ui/default.nix
++++ b/pkgs/applications/misc/streamdeck-ui/default.nix
+@@ -15,8 +15,8 @@ python3Packages.buildPythonApplication rec {
+   version = "2.0.6";
  
    src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
+-    repo = pname;
+-    owner = "timothycrosley";
++    repo = "streamdeck-linux-gui";
++    owner = "streamdeck-linux-gui";
      rev = "v${version}";
--    hash = "sha256-jC502ju44seg2khHszshRIE66f7cfYTKqssNIFkDxrs=";
-+    hash = "sha256-K5YuT8OTxkkv5k6bW6kFDB3NMmXM1yFGBxId0snShe4=";
+     sha256 = "sha256-5dk+5oefg5R68kv038gsZ2p5ixmpj/vBLBp/V7Sdos8=";
    };
+@@ -100,7 +100,7 @@ python3Packages.buildPythonApplication rec {
  
--  vendorHash = "sha256-XTN8JKssj3a88B+CNF6a4rqsf+tRYkQxFbyHco9r6Y8=";
-+  vendorHash = "sha256-RJhsGjpSHbRXhOr2OkjY7x/Tgw+o7eJ9Ebd+NpW5KFs=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+   meta = with lib; {
+     description = "Linux compatible UI for the Elgato Stream Deck";
+-    homepage = "https://timothycrosley.github.io/streamdeck-ui/";
++    homepage = "https://streamdeck-linux-gui.github.io/streamdeck-linux-gui/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ majiir ];
+   };
