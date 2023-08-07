@@ -1,15 +1,27 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] caddy: 2.6.4 -> 2.7.3; nixosTests.caddy: remove etag subtest
-Date: Mon, 07 Aug 2023 22:44:14 +0000
-Message-ID: <247823.c1668668720@nixpkgs.nixlore.dev>
-In-Reply-To: <247823@nixpkgs.nixlore.dev>
-References: <247823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pagefind: init at 1.0.3
+Date: Mon, 07 Aug 2023 22:49:49 +0000
+Message-ID: <247773.rc1286441103@nixpkgs.nixlore.dev>
+In-Reply-To: <247773.rc1286309195@nixpkgs.nixlore.dev>
+References: <247773@nixpkgs.nixlore.dev> <247773.rc1286309195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247823#issuecomment-1668668720
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773#discussion_r1286441103
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking this over @emilylange :) I've been afk for a bit and hadn't been able to get to the changes in the other PR.
+> diff --git a/pkgs/servers/ldap/lldap/rustc-wasm.nix b/pkgs/servers/ldap/lldap/rustc-wasm.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +        kernel.name = "unknown";
+> +        abi.name = "unknown";
+> +      };
+> +    };
+> +  };
+> +}).overrideAttrs (attrs: {
+> +  configureFlags = attrs.configureFlags ++ ["--set=build.docs=false"];
+> +})
+
+In the short term I still think it's better to expose the rustc-wasm derivation as it's own attribute in all-packges than doing this relative path call package reach
