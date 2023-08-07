@@ -1,41 +1,108 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Mon, 07 Aug 2023 16:42:52 +0000
-Message-ID: <247766@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_001/100]_sysprof:_3.48.0_=E2=86=92_45.beta?=
+Date: Mon, 07 Aug 2023 16:42:53 +0000
+Message-ID: <247766.patch.e5f1221317d4@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766/commits/e5f1221317d4bd41708f1b575edd8ababdf301af
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates GNOME desktop environment and its underlying platform to [45 series](https://release.gnome.org/45), some of the highlights (pain points) are:
+https://gitlab.gnome.org/GNOME/sysprof/-/compare/3.48.0...45.beta
 
-- gnome-shell{,-extensions} now using ESModules
-- gsettings-desktop-schemas 45 dropped window shading support
-- Bumped API version: libmutter-13, sysprof-6, libpeas-2
-- New core apps: loupe 45 and snapshot 45
-- GJS using spidermonkey 115
-- ~~Cairo was bumped from a 4-year-old version (1.16.0) to 1.18.0~~ Done separately in https://github.com/NixOS/nixpkgs/pull/257301
-- xdg-desktop-portal 1.17 reworked how portal implementations are loaded
+New libdex dependency:
 
-Current running evals:
+https://github.com/GNOME/sysprof/commit/d1bcf939220a1d9652ef26246b0eb5c92bec978c
 
-360bbbce42a8215b35f297f42d3c878cdd79b724: https://hydra.nixos.org/eval/1801912?filter=x86_64-linux&compare=1801877
+Dropped pango (pangoft2) dependency:
 
-0edd45851f4dad51e068de409028d795e7a0b93a: https://hydra.nixos.org/eval/1802015?compare=1802011
+https://github.com/GNOME/sysprof/commit/d6539c1bdb88585aa360441975b51bc6f29fb55d
 
-## Test/contribute to this PR
+The libsysprof option is dropped and re-introduced fromt the -analyze and -profile libs:
 
-> This will be merged soon, if you wish to review please do.
+https://github.com/GNOME/sysprof/commit/12e75e4c8c70459aa62bebae9b297be86570662b
+https://github.com/GNOME/sysprof/commit/dbb7833cbff98e24c4ebef10880f122ff351f450
 
-To switch your system to this branch:
+The agent option is merged into tools:
 
-- Pass `-I nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/gnome.tar.gz` flag to `nixos-rebuild`
-- Use `nixos-rebuild build-vm` to create a VM if you don't wish to test on physical machine
-- With flakes, `nix flake update --override-input nixpkgs github:NixOS/nixpkgs/gnome`
+https://github.com/GNOME/sysprof/commit/1fba250444d1ade03c527d86e2a766a63747c161
 
+Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
+Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247766
-base-commit: dc7b3febf8d862328d8704de5c8437d2df442c76
+ .../development/tools/profiling/sysprof/capture.nix |  1 -
+ .../development/tools/profiling/sysprof/default.nix | 13 +++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/profiling/sysprof/capture.nix b/pkgs/development/tools/profiling/sysprof/capture.nix
+index ec5d1a670d03..5aed1c5847b1 100644
+--- a/pkgs/development/tools/profiling/sysprof/capture.nix
++++ b/pkgs/development/tools/profiling/sysprof/capture.nix
+@@ -15,7 +15,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Dagent=false"
+     "-Dsysprofd=none"
+     "-Dgtk=false"
+     "-Dlibsysprof=false"
+diff --git a/pkgs/development/tools/profiling/sysprof/default.nix b/pkgs/development/tools/profiling/sysprof/default.nix
+index 94293fe85295..ded9314c4ccd 100644
+--- a/pkgs/development/tools/profiling/sysprof/default.nix
++++ b/pkgs/development/tools/profiling/sysprof/default.nix
+@@ -8,11 +8,12 @@
+ , json-glib
+ , itstool
+ , libadwaita
++, libdex
++, libpanel
+ , libunwind
+ , libxml2
+ , meson
+ , ninja
+-, pango
+ , pkg-config
+ , polkit
+ , shared-mime-info
+@@ -23,13 +24,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sysprof";
+-  version = "3.48.0";
++  version = "45.beta";
+ 
+   outputs = [ "out" "lib" "dev" ];
+ 
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "B9kIGmbPL7UnU/SP8rha2nXGD/G8GvG9FNiutieXIWg=";
++    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    sha256 = "hdxiGFO8X/6YMq2V0jm4Qz2DDF2tMIzQN7qw9AP4Dxs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,10 +49,11 @@ stdenv.mkDerivation rec {
+     glib
+     gtk4
+     json-glib
+-    pango
+     polkit
+     systemd
+     libadwaita
++    libdex
++    libpanel
+     libunwind
+   ];
+ 
+@@ -64,7 +66,6 @@ stdenv.mkDerivation rec {
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = pname;
+-      versionPolicy = "odd-unstable";
+     };
+   };
+ 
