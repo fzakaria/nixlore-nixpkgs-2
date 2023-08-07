@@ -1,39 +1,20 @@
-From: "darkone23" <darkone23@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: metabase: Problem reading font data (can't send emails from dashboard)
-Date: Thu, 03 Aug 2023 22:05:34 +0000
-Message-ID: <215562.c1664701858@nixpkgs.nixlore.dev>
-In-Reply-To: <215562@nixpkgs.nixlore.dev>
-References: <215562@nixpkgs.nixlore.dev>
+Subject: Re: wine: The Elder Scrolls IV: Oblivion crashes on startup
+Date: Mon, 07 Aug 2023 22:06:23 +0000
+Message-ID: <215831.c1668638322@nixpkgs.nixlore.dev>
+In-Reply-To: <215831@nixpkgs.nixlore.dev>
+References: <215831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215562#issuecomment-1664701858
-X-GitHub-Login: darkone23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/215831#issuecomment-1668638322
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also got this issue when trying to export an excel spreadsheet from a metabase installed on nixOS:
+Reopening because I think it's supposed to launch successfully through `Oblivion.exe`.
 
-```json
-{
-  "via": [
-    {
-      "type": "java.lang.UnsatisfiedLinkError",
-      "message": "no fontmanager in java.library.path: [.]",
-      "at": [
-        "java.lang.ClassLoader",
-        "loadLibrary",
-        "ClassLoader.java",
-        2673
-      ]
-    }
-  ],
-  ...
-  "cause": "no fontmanager in java.library.path: [.]",
-  "_status": 500
-}
-```
+By the way, I found out why there were differences in running the game between Bottles and regular terminal: Bottles was setting PWD to the executable location, and I wasn't doing that through the terminal. Stupid games that require you to do this...
+(The fun thing is that I was writing a whole issue about the differences between Bottles and terminal, because it affects more games than just Oblivion. Then I found out if was this, sigh...)
 
-Maybe the metabase service needs to enable the fontmanager service?
-
-cc @mmahut @schneefux @thoughtpolice
+(#238991 didn't fix the issue, it only fixes `OblivionLauncher.exe`.)
