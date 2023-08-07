@@ -1,15 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kernel: fix passthru.tests
-Date: Mon, 07 Aug 2023 07:45:25 +0000
-Message-ID: <247520.r1564719637@nixpkgs.nixlore.dev>
-In-Reply-To: <247520@nixpkgs.nixlore.dev>
-References: <247520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.jsonschema: add pip test dependency
+Date: Mon, 07 Aug 2023 08:11:08 +0000
+Message-ID: <247311.c1667398422@nixpkgs.nixlore.dev>
+In-Reply-To: <247311@nixpkgs.nixlore.dev>
+References: <247311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247520#pullrequestreview-1564719637
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247311#issuecomment-1667398422
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what to think. I feel like this complication of the `all-tests.nix` code is going to be the final nail in the coffin. Maybe that's ok if it solves the problem at hand and we burn it later.
+> Won't this cause a collision as it is now?
+
+I am honestly not sure why there isn't one. I echoed `$PYTHONPATH`  and ran
+```
+${python.interpreter} -c "import sys;print(sys.path)"
+```
+in the preCheck phase, and neither showed pip more than once. The package still seems to build too. With that said, I also don't mind sitting on this until we can push everything together.
