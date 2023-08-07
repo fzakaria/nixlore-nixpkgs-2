@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fxlinuxprint{,util}: fix src again
-Date: Mon, 07 Aug 2023 12:50:09 +0000
-Message-ID: <246627.merged.1691412609@nixpkgs.nixlore.dev>
-In-Reply-To: <246627@nixpkgs.nixlore.dev>
-References: <246627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grocy: 3.3.0 -> 4.0.0
+Date: Mon, 07 Aug 2023 16:18:37 +0000
+Message-ID: <246713.c1668182049@nixpkgs.nixlore.dev>
+In-Reply-To: <246713@nixpkgs.nixlore.dev>
+References: <246713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246627
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246713#issuecomment-1668182049
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ff79301e1fab1eb9346722e0e6c6b6c8fe4eaf.
+4.0.1 with PHP 8.2 support released yesterday
