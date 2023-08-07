@@ -1,31 +1,27 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "fuzzdk" <fuzzdk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Add maxConcurrentRenewals option
-Date: Mon, 07 Aug 2023 21:28:59 +0000
-Message-ID: <246665.rc1286399022@nixpkgs.nixlore.dev>
-In-Reply-To: <246665.patch.c8142a964edc@nixpkgs.nixlore.dev>
-References: <246665@nixpkgs.nixlore.dev> <246665.patch.c8142a964edc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdiskusage: init at 1.60
+Date: Mon, 07 Aug 2023 21:33:58 +0000
+Message-ID: <246950.rc1286402678@nixpkgs.nixlore.dev>
+In-Reply-To: <246950.rc1284764327@nixpkgs.nixlore.dev>
+References: <246950@nixpkgs.nixlore.dev> <246950.rc1284764327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246665#discussion_r1286399022
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246950#discussion_r1286402678
+X-GitHub-Login: fuzzdk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-> @@ -721,6 +749,19 @@ in {
+> diff --git a/pkgs/tools/misc/xdiskusage/default.nix b/pkgs/tools/misc/xdiskusage/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
->        };
->  
-> +      maxConcurrentRenewals = mkOption {
-> +        type = types.int;
-> +        default = 5;
-> +        description = lib.mdDoc ''
-> +          The maximum number of certificate renewals to run in parallel.
-> +          This is achieved by chaining the services together with Systemd unit
+> +  src = fetchurl {
+> +    urls = [
+> +      "https://xdiskusage.sourceforge.net/${pname}-${version}.tgz"
+> +    ];
+> +    hash = "sha256-e1NtxvG9xtm+x8KblDXCPZ0yv/ig6+4muZZrJz3J9n4=";
+> +  };
+> +
+> +  nativeBuildInputs = [ fltk ];
 
-```suggestion
-          This is achieved by chaining the services together with systemd unit
-```
-
-see [Spelling](https://www.freedesktop.org/wiki/Software/systemd/) ;)
+I think (but may be wrong) it should be nativeBuildInput as it provides the bin/fluid that is used at build time.
