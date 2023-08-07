@@ -1,21 +1,29 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mpv:_0.35.1_=E2=86=92_0.36.0?=
-Date: Mon, 07 Aug 2023 20:49:27 +0000
-Message-ID: <245104.c1668559805@nixpkgs.nixlore.dev>
-In-Reply-To: <245104@nixpkgs.nixlore.dev>
-References: <245104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planner: init at 0.14.91
+Date: Mon, 07 Aug 2023 20:55:13 +0000
+Message-ID: <245149.rc1286376116@nixpkgs.nixlore.dev>
+In-Reply-To: <245149.patch.36034191ac13@nixpkgs.nixlore.dev>
+References: <245149@nixpkgs.nixlore.dev> <245149.patch.36034191ac13@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245104#issuecomment-1668559805
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245149#discussion_r1286376116
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we need to enable `swiftSupport` on darwin, not just aarch64-darwin?
+> diff --git a/pkgs/applications/office/planner/default.nix b/pkgs/applications/office/planner/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Project management tool for the GNOME desktop";
+> +    homepage = "https://wiki.gnome.org/Apps/Planner";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ amiloradovsky ];
+> +    platforms = lib.platforms.linux;
+> +    # could be unix^ but the CI tests neither fail nor complete for two weeks
 
-This was dealt with separately in #245452.
+Let's be **bold** here:
 
-> Fifteen days and a "hey I pinged you on Discourse"?
-
-Can you clarify whether you think fifteen days is too much, too little, or something else? I’m still not entirely sure what the norms are here, but I was previously [told](https://github.com/NixOS/nixpkgs/pull/207505#issuecomment-1374590549) that posting to Discourse is the only effective way to get the attention of reviewers who can actually commit things.
+The Darwin machines are always slow when compiling. Please put `unix` here and let's merge afterwards.
