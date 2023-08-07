@@ -1,27 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyabc: pin wxPython
-Date: Mon, 07 Aug 2023 21:23:31 +0000
-Message-ID: <243787.rc1286395638@nixpkgs.nixlore.dev>
-In-Reply-To: <243787.rc1285597964@nixpkgs.nixlore.dev>
-References: <243787@nixpkgs.nixlore.dev> <243787.rc1285597964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.15.1 -> 7.16.2
+Date: Mon, 07 Aug 2023 23:08:23 +0000
+Message-ID: <243794.closed.1691449703@nixpkgs.nixlore.dev>
+In-Reply-To: <243794@nixpkgs.nixlore.dev>
+References: <243794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1286395638
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243794
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
-> @@ -1,7 +1,22 @@
-> [...]
-> -python39.pkgs.buildPythonApplication {
-> +let
-> +  # requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
-> +  python = python39.override {
-> +    packageOverrides = self: super: {
-> +      # currently broken with 4.2.1
-> +      # https://github.com/jwdj/EasyABC/issues/75
-> +      wxPython = self.wxPython_4_2.overrideAttrs (args: rec {
-
-If I apply this and the other changes I get an infinite recursion :man_shrugging:
+Closed without merging.
