@@ -1,27 +1,19 @@
-From: "fernsehmuell" <fernsehmuell@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostmux: init at 1.4.0
-Date: Mon, 07 Aug 2023 06:42:12 +0000
-Message-ID: <247328.rc1285438012@nixpkgs.nixlore.dev>
-In-Reply-To: <247328.rc1285254567@nixpkgs.nixlore.dev>
-References: <247328@nixpkgs.nixlore.dev> <247328.rc1285254567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dae: init
+Date: Mon, 07 Aug 2023 06:47:01 +0000
+Message-ID: <247358.r1564653457@nixpkgs.nixlore.dev>
+In-Reply-To: <247358@nixpkgs.nixlore.dev>
+References: <247358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247328#discussion_r1285438012
-X-GitHub-Login: fernsehmuell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247358#pullrequestreview-1564653457
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hostmux/default.nix b/pkgs/tools/misc/hostmux/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssh
-> +    tmux
-> +  ];
-> +
-> +  installPhase = ''
+Approved.
 
-fixed it
+:100: all good for me... let's wait the CI.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
