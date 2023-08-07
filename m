@@ -1,84 +1,40 @@
-From: "aleksana" <me@aleksana.moe>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fm: init at unstable-2023-07-25
-Date: Mon, 07 Aug 2023 05:26:51 +0000
-Message-ID: <247658.patch.3907af83872c@nixpkgs.nixlore.dev>
-In-Reply-To: <247658@nixpkgs.nixlore.dev>
-References: <247658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] krop: support qtwayland
+Date: Mon, 07 Aug 2023 05:30:06 +0000
+Message-ID: <247659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247658/commits/3907af83872c48b8d26e92e0c52791679a8e28de
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247659
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/file-managers/fm/default.nix | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/applications/file-managers/fm/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/file-managers/fm/default.nix b/pkgs/applications/file-managers/fm/default.nix
-new file mode 100644
-index 000000000000..9c13e7f42b96
---- /dev/null
-+++ b/pkgs/applications/file-managers/fm/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, wrapGAppsHook4
-+, libadwaita
-+, libpanel
-+, gtksourceview5
-+, poppler
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "fm";
-+  version = "unstable-2023-07-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "euclio";
-+    repo = "fm";
-+    rev = "a0830b5483a48a8b1e40982f20c28dcb5bfe4a6e";
-+    hash = "sha256-uso7j+bf6PF5wiTzSJymSxNNfzqXVcJygkfGdzQl4xA=";
-+  };
-+
-+  cargoHash = "sha256-3IxpnDYbfLI1VAMgqIE4eSkiT9Z6HcC3K6MH6uqD9Ic=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+    libpanel
-+    gtksourceview5
-+    poppler
-+  ];
-+
-+  meta = with lib; {
-+    description = "Small, general purpose file manager built with GTK4";
-+    homepage = "https://github.com/euclio/fm";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ aleksana ];
-+    mainProgram = "fm";
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82263ec20900..6a3f86eadd96 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1740,6 +1740,8 @@ with pkgs;
- 
-   fabs = callPackage ../tools/backup/fabs { };
- 
-+  fm = callPackage ../applications/file-managers/fm { };
-+
-   fm-tune = callPackage ../applications/radio/fm-tune { };
- 
-   fwbuilder = libsForQt5.callPackage ../tools/security/fwbuilder { };
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247659
+base-commit: c2e2ed2008e85cf12ce500bc4c738c3cfb7d2403
