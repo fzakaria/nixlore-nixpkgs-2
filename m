@@ -1,15 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferretdb: 1.6.1 -> 1.7.0
-Date: Mon, 07 Aug 2023 13:44:09 +0000
-Message-ID: <247721.merged.1691415849@nixpkgs.nixlore.dev>
-In-Reply-To: <247721@nixpkgs.nixlore.dev>
-References: <247721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] unpoller: 2.7.13 -> 2.7.14
+Date: Mon, 07 Aug 2023 13:55:09 +0000
+Message-ID: <247742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247721
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247742
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4e6a339a96b967ad6c7903e7381704ab843b1c1.
+Bot-based backport to `release-23.05`, triggered by a label in #240382.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247742
+base-commit: 9ba5e0b04727309ed8583079a3eaefd0290c7a2b
