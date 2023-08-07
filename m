@@ -1,42 +1,135 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typst: 0.6.0 -> 0.7.0
-Date: Mon, 07 Aug 2023 16:44:08 +0000
-Message-ID: <247767@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_077/100]_gnome.gpaste:_44.1_=E2=86=92_45?=
+Date: Mon, 07 Aug 2023 16:44:09 +0000
+Message-ID: <247766.patch.33cb22179266@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247767
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766/commits/33cb22179266ae5d6c6b63e3bcb2606a5a9acc7d
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/typst/typst/compare/v0.6.0...v0.7.0
+https://www.imagination-land.org/posts/2023-09-16-gpaste-45-released.html
+https://github.com/Keruspe/GPaste/compare/v44.1...v45
 
-Changelog: https://github.com/typst/typst/releases/tag/v0.7.0
+Stopped looking for mutter-clutter explicitely:
+https://github.com/Keruspe/GPaste/commit/beb08f386c11f1969eb0c719055c28d8567ba3be
+https://github.com/Keruspe/GPaste/blob/v45/src/gnome-shell/dependencies.js
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
+Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247767
-base-commit: 7a1ae91492211fb943578557c0ec7245b0d9728f
+ pkgs/desktops/gnome/misc/gpaste/default.nix   |  6 +--
+ .../gnome/misc/gpaste/fix-paths.patch         | 41 +++++++++++--------
+ 2 files changed, 25 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/misc/gpaste/default.nix b/pkgs/desktops/gnome/misc/gpaste/default.nix
+index 9c85e3d19383..2051f19a37be 100644
+--- a/pkgs/desktops/gnome/misc/gpaste/default.nix
++++ b/pkgs/desktops/gnome/misc/gpaste/default.nix
+@@ -9,7 +9,6 @@
+ , gcr_4
+ , libadwaita
+ , meson
+-, mutter
+ , ninja
+ , pango
+ , pkg-config
+@@ -19,14 +18,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "44.1";
++  version = "45";
+   pname = "gpaste";
+ 
+   src = fetchFromGitHub {
+     owner = "Keruspe";
+     repo = "GPaste";
+     rev = "v${version}";
+-    sha256 = "sha256-c/q8VTzFOz8nzidPB3qnYw9+AkdKfTdUD4AcxyHKrqo=";
++    sha256 = "sha256-MpoeLXGdLfas/E3x5ojJW5Dd3H8XZORtFaBHgRGJXxg=";
+   };
+ 
+   patches = [
+@@ -61,7 +60,6 @@ stdenv.mkDerivation rec {
+     gtk4
+     gcr_4
+     libadwaita
+-    mutter
+     pango
+   ];
+ 
+diff --git a/pkgs/desktops/gnome/misc/gpaste/fix-paths.patch b/pkgs/desktops/gnome/misc/gpaste/fix-paths.patch
+index 2ec807b61c05..0d73c5560a07 100644
+--- a/pkgs/desktops/gnome/misc/gpaste/fix-paths.patch
++++ b/pkgs/desktops/gnome/misc/gpaste/fix-paths.patch
+@@ -1,42 +1,47 @@
+ diff --git a/src/gnome-shell/extension.js b/src/gnome-shell/extension.js
+-index c8773fd6..9efbed67 100644
++index cb862a30..2bd41363 100644
+ --- a/src/gnome-shell/extension.js
+ +++ b/src/gnome-shell/extension.js
+-@@ -6,6 +6,8 @@
++@@ -10,6 +10,10 @@ import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/ex
++ import checkerBypass from './checkerBypass.js';
++ import { GPasteIndicator } from './indicator.js';
+  
+- const Config = imports.misc.config;
+- 
+-+imports.gi.GIRepository.Repository.prepend_search_path('@typelibPath@');
+++import GIRepository from 'gi://GIRepository';
+++
+++GIRepository.Repository.prepend_search_path('@typelibDir@');
+ +
+- imports.gi.versions.Clutter = Config.LIBMUTTER_API_VERSION;
+- imports.gi.versions.GLib = '2.0';
+- imports.gi.versions.GPaste = '2';
++ export default class GPasteExtension extends Extension {
++     enable() {
++         checkerBypass();
+ diff --git a/src/gnome-shell/prefs.js b/src/gnome-shell/prefs.js
+-index 32244ab2..74b85572 100644
++index 4c0d9bde..5740d8f6 100644
+ --- a/src/gnome-shell/prefs.js
+ +++ b/src/gnome-shell/prefs.js
+-@@ -6,6 +6,8 @@
++@@ -5,8 +5,11 @@
++  */
+  
+- imports.gi.versions.GPasteGtk = '4';
++ import { ExtensionPreferences, gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
+++import GIRepository from 'gi://GIRepository';
+  
+-+imports.gi.GIRepository.Repository.prepend_search_path('@typelibPath@');
++-import GPasteGtk from 'gi://GPasteGtk?version=4';
+++GIRepository.Repository.prepend_search_path('@typelibDir@');
+ +
+- const ExtensionUtils = imports.misc.extensionUtils;
+++const {default: GPasteGtk} = await import('gi://GPasteGtk?version=4');
+  
+- const { GPasteGtk } = imports.gi;
++ export default class GPastePreferences extends ExtensionPreferences {
++     getPreferencesWidget() {
+ diff --git a/src/libgpaste/gpaste/gpaste-settings.c b/src/libgpaste/gpaste/gpaste-settings.c
+-index 7e53eb64..57c399fc 100644
++index 7e53eb64..ee620070 100644
+ --- a/src/libgpaste/gpaste/gpaste-settings.c
+ +++ b/src/libgpaste/gpaste/gpaste-settings.c
+-@@ -1013,7 +1013,11 @@ create_g_settings (void)
++@@ -1013,7 +1013,10 @@ create_g_settings (void)
+      }
+      else
+      {
+ -        return g_settings_new (G_PASTE_SETTINGS_NAME);
+ +        // library used by introspection requires schemas but we cannot set XDG_DATA_DIRS for the library
+-+        GSettingsSchemaSource *schema_source = g_settings_schema_source_new_from_directory ("@gschemasCompiled@", NULL, FALSE, NULL);
+++        g_autoptr (GSettingsSchemaSource) schema_source = g_settings_schema_source_new_from_directory ("@gschemasCompiled@", NULL, FALSE, NULL);
+ +        g_autoptr (GSettingsSchema) schema = g_settings_schema_source_lookup (schema_source, G_PASTE_SETTINGS_NAME, FALSE);
+-+        g_settings_schema_source_unref (schema_source);
+ +        return g_settings_new_full (schema, NULL, NULL);
+      }
+  }
