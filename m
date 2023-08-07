@@ -1,35 +1,116 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: use standard mktexlsr instead of mktexlsr.pl
-Date: Mon, 07 Aug 2023 13:08:13 +0000
-Message-ID: <247738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: use standard mktexlsr instead of mktexlsr.pl
+Date: Mon, 07 Aug 2023 13:08:14 +0000
+Message-ID: <247738.patch.261fef5f23d4@nixpkgs.nixlore.dev>
+In-Reply-To: <247738@nixpkgs.nixlore.dev>
+References: <247738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247738/commits/261fef5f23d436b04d22deaa6f2c93bdbc1bb6a3
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Return to the standard `mktexlsr` distributed by TeX Live, instead of the perl version `mktexlsr.pl`. Very little difference in practice, except that `mktexlsr` always sort its output and it matches the content of `man mktexlsr`.
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - `tests.texlive.binaries`
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247738
-base-commit: 31330030c8967576a97edb4b1f1c3c66d4031a99
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 14 ++++++++------
+ pkgs/tools/typesetting/tex/texlive/default.nix | 13 ++++++-------
+ 2 files changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 8d4c2998d6d4..1821d1c090de 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -30,11 +30,12 @@ let
+     # remove fake derivations (without 'outPath') to avoid undesired build dependencies
+     paths = lib.catAttrs "outPath" pkgList.nonbin;
+ 
+-    nativeBuildInputs = [ (lib.last tl.texlive-scripts.pkgs) ];
++    # mktexlsr
++    nativeBuildInputs = [ (lib.last tl."texlive.infra".pkgs) ];
+ 
+     postBuild = # generate ls-R database
+     ''
+-      mktexlsr --sort "$out"
++      mktexlsr "$out"
+     '';
+   }).overrideAttrs (_: { allowSubstitutes = true; });
+ 
+@@ -88,7 +89,8 @@ in (buildEnv {
+   nativeBuildInputs = [
+     makeWrapper
+     libfaketime
+-    (lib.last tl.texlive-scripts.pkgs) # fmtutil, mktexlsr, updmap
++    (lib.last tl."texlive.infra".pkgs) # mktexlsr
++    (lib.last tl.texlive-scripts.pkgs) # fmtutil, updmap
+     (lib.last tl.texlive-scripts-extra.pkgs) # texlinks
+     perl
+   ];
+@@ -222,8 +224,8 @@ in (buildEnv {
+       "$TEXMFDIST"/tex/generic/config/language.dat.lua > "$TEXMFSYSVAR"/tex/generic/config/language.dat.lua
+     [[ -e "$TEXMFDIST"/web2c/fmtutil.cnf ]] && sed -E -f '${fmtutilSed}' "$TEXMFDIST"/web2c/fmtutil.cnf > "$TEXMFCNF"/fmtutil.cnf
+ 
+-    # make new files visible to kpathsea
+-    mktexlsr --sort "$TEXMFSYSVAR"
++    # create $TEXMFSYSCONFIG database, make new $TEXMFSYSVAR files visible to kpathsea
++    mktexlsr "$TEXMFSYSCONFIG" "$TEXMFSYSVAR"
+   '') +
+     # generate format links (reads fmtutil.cnf to know which ones) *after* the wrappers have been generated
+   ''
+@@ -260,7 +262,7 @@ in (buildEnv {
+     # sort entries to improve reproducibility
+     [[ -f "$TEXMFSYSCONFIG"/web2c/updmap.cfg ]] && sort -o "$TEXMFSYSCONFIG"/web2c/updmap.cfg "$TEXMFSYSCONFIG"/web2c/updmap.cfg
+ 
+-    mktexlsr --sort "$TEXMFSYSCONFIG" "$TEXMFSYSVAR" # to make sure (of what?)
++    mktexlsr "$TEXMFSYSCONFIG" "$TEXMFSYSVAR" # to make sure (of what?)
+   '' +
+     # remove *-sys scripts since /nix/store is readonly
+   ''
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 8dff1469a90d..284811a7a066 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -113,6 +113,7 @@ let
+       ps2eps.extraBuildInputs = [ ghostscript_headless ];
+       pst2pdf.extraBuildInputs = [ ghostscript_headless ];
+       tex4ht.extraBuildInputs = [ ruby ];
++      "texlive.infra".extraBuildInputs = [ coreutils gnused (lib.last tl.kpathsea.pkgs) ];
+       texlive-scripts.extraBuildInputs = [ gnused ];
+       texlive-scripts-extra.extraBuildInputs = [ coreutils findutils ghostscript_headless gnused ];
+       thumbpdf.extraBuildInputs = [ ghostscript_headless ];
+@@ -132,12 +133,8 @@ let
+       # so we add it back to binfiles to generate it from mkPkgBin
+       mptopdf.binfiles = (orig.mptopdf.binfiles or []) ++ [ "mptopdf" ];
+ 
+-      # mktexlsr distributed by texlive.infra has implicit dependencies (e.g. kpsestat)
+-      # the perl one hidden in texlive-scripts is better behaved
+-      "texlive.infra".binfiles = lib.remove "mktexlsr" orig."texlive.infra".binfiles;
+-
+-      # remove man, add mktexlsr
+-      texlive-scripts.binfiles = (lib.remove "man" orig.texlive-scripts.binfiles) ++ [ "mktexlsr" ];
++      # remove man
++      texlive-scripts.binfiles = lib.remove "man" orig.texlive-scripts.binfiles;
+ 
+       # upmendex is "TODO" in bin.nix
+       uptex.binfiles = lib.remove "upmendex" orig.uptex.binfiles;
+@@ -172,7 +169,7 @@ let
+ 
+       texlive-scripts.binlinks = {
+         mktexfmt = "fmtutil";
+-        texhash = "mktexlsr";
++        texhash = (lib.last tl."texlive.infra".pkgs) + "/bin/mktexlsr";
+       };
+ 
+       texlive-scripts-extra.binlinks = {
+@@ -342,9 +339,11 @@ let
+       '';
+ 
+       # make tlmgr believe it can use kpsewhich to evaluate TEXMFROOT
++      # add runtime dependencies to PATH
+       "texlive.infra".postFixup = ''
+         substituteInPlace "$out"/bin/tlmgr \
+           --replace 'if (-r "$bindir/$kpsewhichname")' 'if (1)'
++        sed -i '2iPATH="${lib.makeBinPath overridden."texlive.infra".extraBuildInputs}''${PATH:+:$PATH}"' "$out"/bin/mktexlsr
+       '';
+ 
+       # Patch texlinks.sh back to 2015 version;
