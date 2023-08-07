@@ -1,21 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] numba: Fix build with numpy 1.25
-Date: Mon, 07 Aug 2023 06:15:14 +0000
-Message-ID: <246727.c1667248434@nixpkgs.nixlore.dev>
-In-Reply-To: <246727@nixpkgs.nixlore.dev>
-References: <246727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.ninja-python: replace with a stub implementation
+Date: Mon, 07 Aug 2023 07:11:46 +0000
+Message-ID: <246963.rc1285465136@nixpkgs.nixlore.dev>
+In-Reply-To: <246963.rc1283324197@nixpkgs.nixlore.dev>
+References: <246963@nixpkgs.nixlore.dev> <246963.rc1283324197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246727#issuecomment-1667248434
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246963#discussion_r1285465136
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, weird.  The source doesn't have the same hash anymore?
-```
-$ nix build -f. python3.pkgs.numba.src
-error: hash mismatch in fixed-output derivation '/nix/store/320pzc8l2q8wkpbzk95qgvbv9hbjrspx-source.drv':
-         specified: sha256-9YmIX+ydDA7xcPqjDus1LSrAhsgv6eVpKLZVzX8Cv0w=
-            got:    sha256-Wm1sV4uS/Xkz1BkT2xNmwgBZS0X8YziC6jlbfolXGB8=
-```
+> diff --git a/pkgs/development/python-modules/ninja/stub/ninja/__init__.py b/pkgs/development/python-modules/ninja/stub/ninja/__init__.py
+> @@ -0,0 +1,8 @@
+> +import subprocess
+> +import sys
+> +
+> +def _program(name, args):
+> +    return subprocess.call([name] + args, close_fds=False)
+> +
+> +def ninja():
+> +    raise SystemExit(_program('ninja', sys.argv[1:]))
+
+With regular derivations we do not need to explicitly hardcode because references get compiled in. With Python that does not happen so we need to explicitly hardcode.
