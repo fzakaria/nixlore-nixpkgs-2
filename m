@@ -1,19 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: add schemes "with docs"
-Date: Mon, 07 Aug 2023 19:26:35 +0000
-Message-ID: <247364.c1668456368@nixpkgs.nixlore.dev>
-In-Reply-To: <247364@nixpkgs.nixlore.dev>
-References: <247364@nixpkgs.nixlore.dev>
+Subject: Re: Problems with tailscale and MagicDNS
+Date: Mon, 07 Aug 2023 20:21:39 +0000
+Message-ID: <247377.c1668519414@nixpkgs.nixlore.dev>
+In-Reply-To: <247377@nixpkgs.nixlore.dev>
+References: <247377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247364#issuecomment-1668456368
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247377#issuecomment-1668519414
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd prefer including the docs by default and making the interface for removing them less clunky
+headscale search domains are defined by [`services.headscale.settings.dns_config.domains`](https://search.nixos.org/options?channel=unstable&show=services.headscale.settings.dns_config.domains&from=0&size=50&sort=relevance&type=packages&query=headscale) and I don't have that set, let me give that a try.
 
-That seems excessive: the docs of scheme-full are huge and some packages have texlive as build time dependency, so we'd have to add overrides everywhere.
-
-In the meanwhile, an alternative could be to ship `scheme-full-with-docs` only... ? I can't think of another way to get the binary cache at the moment. (I suppose we agree that we don't care about the source containers.)
+Regarding testing, I've just been testing by trying to access the hostnames in Firefox and trying to SSH in.
