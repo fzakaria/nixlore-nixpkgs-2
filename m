@@ -1,18 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs creates native-lisp directories unconditionally
-Date: Mon, 07 Aug 2023 22:57:22 +0000
-Message-ID: <247804.c1668678372@nixpkgs.nixlore.dev>
-In-Reply-To: <247804@nixpkgs.nixlore.dev>
-References: <247804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazygit: 0.40.0 -> 0.40.2
+Date: Mon, 07 Aug 2023 23:05:15 +0000
+Message-ID: <247746.c1668683872@nixpkgs.nixlore.dev>
+In-Reply-To: <247746@nixpkgs.nixlore.dev>
+References: <247746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247804#issuecomment-1668678372
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247746#issuecomment-1668683872
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ideally, NIX_PROFILES would only include paths that exist in the first
-place, but this is not the case. https://github.com/NixOS/nixpkgs/pull/241518 also seems related.
+> any reason to not add `meta.mainProgram`?
 
-This isn't really possible with the current handling of NIX_PROFILES see this comment: https://github.com/NixOS/nixpkgs/pull/241518#issuecomment-1641782032
+Nah, do you want to add it ? Otherwise I can do it when I get home tonight. I was just in a rush to get the version bumped because it was keeping me from using lazygit with my normal workflow since I use everything as a sub module.
