@@ -1,15 +1,17 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zig 0.11 incompatible with zigHook build flags
-Date: Mon, 07 Aug 2023 10:34:31 +0000
-Message-ID: <247696.closed.1691404471@nixpkgs.nixlore.dev>
-In-Reply-To: <247696@nixpkgs.nixlore.dev>
-References: <247696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trompeloeil: 44 -> 45
+Date: Mon, 07 Aug 2023 10:35:58 +0000
+Message-ID: <247607.r1565045899@nixpkgs.nixlore.dev>
+In-Reply-To: <247607@nixpkgs.nixlore.dev>
+References: <247607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247696
-X-GitHub-Login: booniepepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247607#pullrequestreview-1565045899
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
