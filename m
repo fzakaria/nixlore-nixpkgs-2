@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20230804 -> 0.10.0.20230806
-Date: Mon, 07 Aug 2023 21:35:09 +0000
-Message-ID: <247708.merged.1691444109@nixpkgs.nixlore.dev>
-In-Reply-To: <247708@nixpkgs.nixlore.dev>
-References: <247708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-zsh-completions: unstable-2023-01-30 -> 0.5.0
+Date: Mon, 07 Aug 2023 21:35:20 +0000
+Message-ID: <247818.rc1286403463@nixpkgs.nixlore.dev>
+In-Reply-To: <247818.rc1286393856@nixpkgs.nixlore.dev>
+References: <247818@nixpkgs.nixlore.dev> <247818.rc1286393856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247708
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247818#discussion_r1286403463
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a73f02192d1738393580ac82f5d0e14adb4c6185.
+> diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "0.5.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "nix-community";
+>      repo = "nix-zsh-completions";
+> -    rev = "6a1bfc024481bdba568f2ced65e02f3a359a7692";
+> -    hash = "sha256-aXetjkl5nPuYHHyuX59ywXF+4Xg+PUCV6Y2u+g18gEk=";
+> +    rev = version;
+
+Could you send a example I haven't seen that before :eyes:
