@@ -1,29 +1,44 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dminuoso" <dminuoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] crawl: 0.29 -> 0.30.1
-Date: Sun, 06 Aug 2023 21:00:26 +0000
-Message-ID: <245227.rc1285261853@nixpkgs.nixlore.dev>
-In-Reply-To: <245227.rc1285080111@nixpkgs.nixlore.dev>
-References: <245227@nixpkgs.nixlore.dev> <245227.rc1285080111@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-runner docker executor broken since golang 1.20.6
+Date: Mon, 07 Aug 2023 08:52:19 +0000
+Message-ID: <245365.c1667460763@nixpkgs.nixlore.dev>
+In-Reply-To: <245365@nixpkgs.nixlore.dev>
+References: <245365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245227#discussion_r1285261853
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245365#issuecomment-1667460763
+X-GitHub-Login: dminuoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/crawl/crawl_purify.patch b/pkgs/games/crawl/crawl_purify.patch
-> @@ -1,28 +1,21 @@
-> [...]
-> - #! /bin/sh
-> - 
-> +@@ -7,7 +7,7 @@
-> + # some hard-coded font directories to check. Note: if you are using
-> + # font-config with other directories, you don't need to edit this -- that case
-> + # is handled by the `fc-list` call below.
->  -FONTDIRS="/usr/share/fonts /usr/local/share/fonts /usr/*/lib/X11/fonts"
->  +FONTDIRS="${fontsPath}/share/fonts"
+> The only workaround I came up with so far was to rebuild gitlab-runner with Go 1.20.5 (which has security implications and would not recommend).
 
-You should.
+https://gitlab.com/gitlab-org/gitlab-runner/-/issues/36051#note_1494022403
 
-Usually we use `@var@` plus substituteAll.
+Formally the go support is only up to 1.20.5
+
+
+By the way,
+
+
+```nix
+{ ... }:
+
+let
+  dockerHost = "127.0.0.1:2375";
+in {
+  virtualisation.docker.listenOptions = [
+    "/run/docker.sock"
+    dockerHost
+  ];
+  systemd.services.gitlab-runner.environment.DOCKER_HOST = "tcp://${dockerHost}";
+}
+```
+
+Seems to not work for me. Im still getting 
+
+```
+ERROR: Job failed (system failure): prepare environment: http: invalid Host header (exec.go:71:0s). Check https://docs.gitlab.com/runner/shells/index.html#shell-profile-loading for more information
+
+```
