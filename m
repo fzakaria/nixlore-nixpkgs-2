@@ -1,38 +1,19 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazygit: 0.40.0 -> 0.40.2
-Date: Mon, 07 Aug 2023 14:35:46 +0000
-Message-ID: <247747.patch.37c78886bb64@nixpkgs.nixlore.dev>
-In-Reply-To: <247747@nixpkgs.nixlore.dev>
-References: <247747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazygit: 0.40.0 -> 0.40.2
+Date: Mon, 07 Aug 2023 14:37:31 +0000
+Message-ID: <247746.r1565485752@nixpkgs.nixlore.dev>
+In-Reply-To: <247746@nixpkgs.nixlore.dev>
+References: <247746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247747/commits/37c78886bb64b0510f8b9462bdddbad0fdab2c87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247746#pullrequestreview-1565485752
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/lazygit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
-index f3a44d51a85d..68f894a50376 100644
---- a/pkgs/development/tools/lazygit/default.nix
-+++ b/pkgs/development/tools/lazygit/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "lazygit";
--  version = "0.40.0";
-+  version = "0.40.2";
- 
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-UGIqrdjIP7AyLck1DT38wS48hSn46uZXcMrSehXOui8=";
-+    hash = "sha256-xj5WKAduaJWA3NhWuMsF5EXF91+NTGAXkbdhpeFqLxE=";
-   };
- 
-   vendorHash = null;
+Beat me by a couple of minutes: https://github.com/NixOS/nixpkgs/pull/247747.
+
+Reviewed-by: paveloom <paveloom@users.noreply.github.com>
