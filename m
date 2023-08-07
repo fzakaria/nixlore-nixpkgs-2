@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirtd: added QEMU hook option
-Date: Mon, 07 Aug 2023 07:19:33 +0000
-Message-ID: <247679.c1667322226@nixpkgs.nixlore.dev>
-In-Reply-To: <247679@nixpkgs.nixlore.dev>
-References: <247679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.0.2 -> 1.0.3
+Date: Mon, 07 Aug 2023 07:24:27 +0000
+Message-ID: <247675.c1667328738@nixpkgs.nixlore.dev>
+In-Reply-To: <247675@nixpkgs.nixlore.dev>
+References: <247675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247679#issuecomment-1667322226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247675#issuecomment-1667328738
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 247675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/libvirt-installing-qemu-hook/385/9
+  10 packages built:
+
+- opcua-client-gui
+- opcua-client-gui.dist
+- python310Packages.asyncua
+- python310Packages.asyncua.dist
+- python310Packages.opcua-widgets
+- python310Packages.opcua-widgets.dist
+- python311Packages.asyncua
+- python311Packages.asyncua.dist
+- python311Packages.opcua-widgets
+- python311Packages.opcua-widgets.dist
