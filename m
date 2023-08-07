@@ -1,42 +1,117 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome.gnome-shell: Provide schema compiler path
-Date: Mon, 07 Aug 2023 18:31:32 +0000
-Message-ID: <247790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome.gnome-shell: Provide schema compiler path
+Date: Mon, 07 Aug 2023 18:31:33 +0000
+Message-ID: <247790.patch.7fddcb7d414e@nixpkgs.nixlore.dev>
+In-Reply-To: <247790@nixpkgs.nixlore.dev>
+References: <247790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247790/commits/7fddcb7d414e6f0cd8d214408fd1b95f713e4925
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This is required for installing extensions containing schemas since GNOME 44:
 
-This is required for installing extensions containing schemas since GNOME 44.
+> Error while installing just-perfection-desktop@just-perfection: Failed to execute child process “glib-compile-schemas” (No such file or directory)
 
 While at it, also unify the other patched paths.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This adds `glib.dev` to the GNOME Shell runtime closure but it is just 20 MiB increase to 1.9 GiB.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247790
-base-commit: 0a088cacf85bb884717f42d28233deb2dd05d042
+ .../gnome/core/gnome-shell/default.nix        |  4 +-
+ .../gnome/core/gnome-shell/fix-paths.patch    | 51 ++++++++++++++++---
+ 2 files changed, 46 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index 7528f1bc3a5d..c12e28af953b 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -80,8 +80,10 @@ stdenv.mkDerivation rec {
+     # Hardcode paths to various dependencies so that they can be found at runtime.
+     (substituteAll {
+       src = ./fix-paths.patch;
+-      inherit libgnomekbd unzip;
++      gkbd_keyboard_display = "${lib.getBin libgnomekbd}/bin/gkbd-keyboard-display";
++      glib_compile_schemas = "${glib.dev}/bin/glib-compile-schemas";
+       gsettings = "${glib.bin}/bin/gsettings";
++      unzip = "${lib.getBin unzip}/bin/unzip";
+     })
+ 
+     # Use absolute path for libshew installation to make our patched gobject-introspection
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/fix-paths.patch b/pkgs/desktops/gnome/core/gnome-shell/fix-paths.patch
+index 8b35736ecfcd..e70c4851e9d5 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/fix-paths.patch
++++ b/pkgs/desktops/gnome/core/gnome-shell/fix-paths.patch
+@@ -10,27 +10,62 @@ index de91167c5..1c9965678 100644
+ +ExecStart=@gsettings@ set org.gnome.shell disable-user-extensions true
+  Restart=no
+ diff --git a/js/ui/extensionDownloader.js b/js/ui/extensionDownloader.js
+-index 8bf4646a6..59e88bb4c 100644
++index 197cc1c1c..dd74aa167 100644
+ --- a/js/ui/extensionDownloader.js
+ +++ b/js/ui/extensionDownloader.js
+-@@ -114,7 +114,7 @@ async function extractExtensionArchive(bytes, dir) {
++@@ -110,7 +110,7 @@ async function extractExtensionArchive(bytes, dir) {
+      stream.close_async(GLib.PRIORITY_DEFAULT, null);
+  
+      const unzip = Gio.Subprocess.new(
+ -        ['unzip', '-uod', dir.get_path(), '--', file.get_path()],
+-+        ['@unzip@/bin/unzip', '-uod', dir.get_path(), '--', file.get_path()],
+++        ['@unzip@', '-uod', dir.get_path(), '--', file.get_path()],
+          Gio.SubprocessFlags.NONE);
+      await unzip.wait_check_async(null);
+- }
++ 
++@@ -132,7 +132,7 @@ async function extractExtensionArchive(bytes, dir) {
++     }
++ 
++     const compileSchema = Gio.Subprocess.new(
++-        ['glib-compile-schemas', '--strict', schemasPath.get_path()],
+++        ['@glib_compile_schemas@', '--strict', schemasPath.get_path()],
++         Gio.SubprocessFlags.NONE);
++ 
++     try {
+ diff --git a/js/ui/status/keyboard.js b/js/ui/status/keyboard.js
+-index bc50f3d37..868eb5abf 100644
++index fff4e73c2..92859b099 100644
+ --- a/js/ui/status/keyboard.js
+ +++ b/js/ui/status/keyboard.js
+-@@ -1080,6 +1080,6 @@ class InputSourceIndicator extends PanelMenu.Button {
++@@ -1092,6 +1092,6 @@ class InputSourceIndicator extends PanelMenu.Button {
+          if (xkbVariant.length > 0)
+-             description = '%s\t%s'.format(description, xkbVariant);
++             description = `${description}\t${xkbVariant}`;
+  
+ -        Util.spawn(['gkbd-keyboard-display', '-l', description]);
+-+        Util.spawn(['@libgnomekbd@/bin/gkbd-keyboard-display', '-l', description]);
+++        Util.spawn(['@gkbd_keyboard_display@', '-l', description]);
+      }
+  });
++diff --git a/subprojects/extensions-tool/src/command-install.c b/subprojects/extensions-tool/src/command-install.c
++index 11fb4b6b7..e00e4807b 100644
++--- a/subprojects/extensions-tool/src/command-install.c
+++++ b/subprojects/extensions-tool/src/command-install.c
++@@ -158,7 +158,7 @@ install_extension (const char *bundle,
++ 
++       schemapath = g_file_get_path (schemadir);
++       proc = g_subprocess_new (G_SUBPROCESS_FLAGS_STDERR_SILENCE, &error,
++-                               "glib-compile-schemas", "--strict", schemapath,
+++                               "@glib_compile_schemas@", "--strict", schemapath,
++                                NULL);
++ 
++       if (!g_subprocess_wait_check (proc, NULL, &error))
++diff --git a/subprojects/extensions-tool/src/command-pack.c b/subprojects/extensions-tool/src/command-pack.c
++index f2cfcd51a..2a9a7efdf 100644
++--- a/subprojects/extensions-tool/src/command-pack.c
+++++ b/subprojects/extensions-tool/src/command-pack.c
++@@ -168,7 +168,7 @@ extension_pack_add_schemas (ExtensionPack  *pack,
++ #else
++   dstpath = g_file_get_path (dstdir);
++   proc = g_subprocess_new (G_SUBPROCESS_FLAGS_STDERR_SILENCE, error,
++-                           "glib-compile-schemas", "--strict", dstpath, NULL);
+++                           "@glib_compile_schemas@", "--strict", dstpath, NULL);
++ 
++   if (!g_subprocess_wait_check (proc, NULL, error))
++     return FALSE;
