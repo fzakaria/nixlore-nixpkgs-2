@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.icoextract: add exe-thumbnailer
-Date: Mon, 07 Aug 2023 19:22:56 +0000
-Message-ID: <247020.merged.1691436176@nixpkgs.nixlore.dev>
-In-Reply-To: <247020@nixpkgs.nixlore.dev>
-References: <247020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mpv: 1.0.1 -> 1.0.4
+Date: Mon, 07 Aug 2023 19:54:54 +0000
+Message-ID: <246785.c1668488229@nixpkgs.nixlore.dev>
+In-Reply-To: <246785@nixpkgs.nixlore.dev>
+References: <246785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247020
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246785#issuecomment-1668488229
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b179874ef591e2618a4ae82e5c0fc590bab3b9.
+Sorry about that, it should be fixed by https://github.com/NixOS/nixpkgs/pull/247691
