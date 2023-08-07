@@ -1,26 +1,17 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Mon, 07 Aug 2023 02:30:40 +0000
-Message-ID: <247357.rc1285325703@nixpkgs.nixlore.dev>
-In-Reply-To: <247357.patch.2160abc3eddb@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev> <247357.patch.2160abc3eddb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv-mobile: init at 4.6.0-16; deepin: use opencv-mobile
+Date: Mon, 07 Aug 2023 02:36:29 +0000
+Message-ID: <247327.c1667100003@nixpkgs.nixlore.dev>
+In-Reply-To: <247327@nixpkgs.nixlore.dev>
+References: <247327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1285325703
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247327#issuecomment-1667100003
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31033,6 +31033,12 @@ with pkgs;
->      emacs29-macport
->    ;
->  
-> +  #
-> +  # Warning: Emacs 29.1 is not compatible with many packages (including but not
-> +  # limited to Elisp ones)and also; therefore, the default version will be kept
-> +  # at 28.
-> +  # Link documenting the issue: https://github.com/NixOS/nixpkgs/issues/247627
+These CVEs both occur in the `wechat_qrcode` module, which belongs to [opencv_contrib](https://github.com/opencv/opencv_contrib)
 
-❤️
+opencv-mobile does not contain these modules, at least not affected by [CVE-2023-2618](https://nvd.nist.gov/vuln/detail/CVE-2023-2618)/[CVE-2023-2617](https://nvd.nist.gov/vuln/detail/CVE-2023-2617)
