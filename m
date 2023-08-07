@@ -1,27 +1,40 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pyfuse3: 3.2.3 -> 3.3.0
-Date: Mon, 07 Aug 2023 17:06:41 +0000
-Message-ID: <247571.rc1286168778@nixpkgs.nixlore.dev>
-In-Reply-To: <247571.patch.0dc3b107df04@nixpkgs.nixlore.dev>
-References: <247571@nixpkgs.nixlore.dev> <247571.patch.0dc3b107df04@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pagefind: init at 1.0.3
+Date: Mon, 07 Aug 2023 17:14:31 +0000
+Message-ID: <247773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247571#discussion_r1286168778
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyfuse3/default.nix b/pkgs/development/python-modules/pyfuse3/default.nix
-> @@ -14,17 +14,17 @@
-> [...]
->    pname = "pyfuse3";
-> -  version = "3.2.3";
-> +  version = "3.3.0";
->  
-> -  disabled = pythonOlder "3.5";
-> +  disabled = pythonOlder "3.8";
->  
->    format = "setuptools";
+## Description of changes
 
-Since v3.2.3, seems like this package uses pyproject.toml. Can we make that switch?
+This PR packages [pagefind](https://pagefind.app/) by @cloudcannon ([pagefind source](https://github.com/cloudcannon/pagefind)), which can generate a low-bandwidth search index for nearly any static website. I've tested [the use case documented here](https://pagefind.app/docs/ui-usage/) on a huge HTML soup, and it worked wonders.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247773
+base-commit: b6fb0591e004cb6ffa47ab4edee06da8a38f9500
