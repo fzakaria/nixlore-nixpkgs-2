@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] easyabc: pin wxPython
-Date: Mon, 07 Aug 2023 09:34:18 +0000
-Message-ID: <243787.rc1285622438@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2023 09:45:23 +0000
+Message-ID: <243787.rc1285635567@nixpkgs.nixlore.dev>
 In-Reply-To: <243787.rc1285476219@nixpkgs.nixlore.dev>
 References: <243787@nixpkgs.nixlore.dev> <243787.rc1285476219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1285622438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1285635567
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    packageOverrides = self: super: {
 > +      # currently broken with 4.2.1
 
-can't find example in `<nixpkgs>` to reproduce the issue, so maybe it's not necessary anymore, but was before
+ok found a case to reproduce, at this commit  800013956d54e37c4803a0e6aa2ed57bf29c107a
+
+`nix-build -A awsebcli` without `self = localPython`
