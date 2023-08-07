@@ -1,43 +1,145 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.15.0_=E2=86=92_2.16.0?=
-Date: Mon, 07 Aug 2023 18:24:11 +0000
-Message-ID: <247788@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.15.0_=E2=86=92_2.16.0?=
+Date: Mon, 07 Aug 2023 18:24:12 +0000
+Message-ID: <247788.patch.37fd72b652a9@nixpkgs.nixlore.dev>
+In-Reply-To: <247788@nixpkgs.nixlore.dev>
+References: <247788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247788/commits/37fd72b652a90662cf58e61491c99733203a29cd
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade the Mozilla VPN client from 2.15.0 to 2.16.0. This includes an initial fix for [CVE-2023-4104](https://www.openwall.com/lists/oss-security/2023/08/03/1), among other changes.
-
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.16.0
-https://github.com/mozilla-mobile/mozilla-vpn-client/compare/v2.15.0...v2.16.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247788
-base-commit: 25ced5ec2d2ad862f23758f41e33ba08683a9280
+ pkgs/tools/networking/mozillavpn/default.nix | 44 +++++++-------------
+ 1 file changed, 14 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index 078bd8e316d2..72020b93c013 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -2,9 +2,10 @@
+ , cargo
+ , cmake
+ , fetchFromGitHub
+-, fetchpatch
+ , go
+ , lib
++, libgcrypt
++, libgpg-error
+ , libsecret
+ , pkg-config
+ , polkit
+@@ -24,29 +25,17 @@
+ 
+ let
+   pname = "mozillavpn";
+-  version = "2.15.0";
++  version = "2.16.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-eyYrA8ysfmXxlHNUBkGU9ioYrnbx3L1wP9byNz9L/MA=";
++    hash = "sha256-Yd53QUnoZ+5imt8kWpfGL6mkWeEFvqRrTpSu6efGgOA=";
+   };
+-  patches = [
+-    # Force version downgrade for openssl and openssl-sys crates
+-    (fetchpatch {
+-      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/commit/5911071ea37d12401af32dcdf2a542ca5049bf2f.patch";
+-      hash = "sha256-b3yOgn3Et0sYpqzUUdmlGIbzZSz13Q9HW56hyQqRnHc=";
+-      revert = true;
+-    })
+-    # [2.15] Restore qtglean/Cargo.lock
+-    (fetchpatch {
+-      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/pull/7026/commits/13c1b77ee4249883a33b6ac240b3ca143b485ba1.patch";
+-      hash = "sha256-L4D71zreDMLAIbP4x1as9QdNmMC1snUZSwlkKehg5yM=";
+-    })
+-  ];
++  patches = [ ];
+ 
+-  netfilter-goModules = (buildGoModule {
++  netfilterGoModules = (buildGoModule {
+     inherit pname version src patches;
+     modRoot = "linux/netfilter";
+     vendorHash = "sha256-Cmo0wnl0z5r1paaEf1MhCPbInWeoMhGjnxCxGh0cyO8=";
+@@ -56,19 +45,19 @@ let
+     inherit src patches;
+     name = "${pname}-${version}-extension-bridge";
+     preBuild = "cd extension/bridge";
+-    hash = "sha256-R/9ePEhc4qVgg3WC5ng+cD88K/N3PTnx4QWyaZZfRds=";
++    hash = "sha256-WKnc2nGXJVhzNluh0RFSdmPtGdo2QnNuEJ7r5xJCGi0=";
+   };
+   signatureDeps = rustPlatform.fetchCargoTarball {
+     inherit src patches;
+     name = "${pname}-${version}-signature";
+     preBuild = "cd signature";
+-    hash = "sha256-27g2qnnUrxbThM1cHZquQgWQLWDtZaBnlf8PjvQtBJU=";
++    hash = "sha256-XlOnUB0TO6rrLkWU9eT1sTOcDtJdz4yi/ejKcEfFcFc=";
+   };
+   qtgleanDeps = rustPlatform.fetchCargoTarball {
+     inherit src patches;
+     name = "${pname}-${version}-qtglean";
+     preBuild = "cd qtglean";
+-    hash = "sha256-cW+nf+Dho+eSzOBo3xhxki7NXpg0wd5ZM9OMA6iOUl4=";
++    hash = "sha256-BU++ZWb4Fp8LS2woohuDSD2iYo/3rBO6xgeLzyrdLkU=";
+   };
+ 
+ in
+@@ -76,8 +65,9 @@ stdenv.mkDerivation {
+   inherit pname version src patches;
+ 
+   buildInputs = [
++    libgcrypt
++    libgpg-error
+     libsecret
+-    polkit
+     qt5compat
+     qtbase
+     qtnetworkauth
+@@ -85,6 +75,7 @@ stdenv.mkDerivation {
+     qtwebsockets
+   ];
+   nativeBuildInputs = [
++    cargo
+     cmake
+     go
+     pkg-config
+@@ -92,8 +83,8 @@ stdenv.mkDerivation {
+     python3.pkgs.glean-parser
+     python3.pkgs.pyyaml
+     python3.pkgs.setuptools
++    qttools
+     rustPlatform.cargoSetupHook
+-    cargo
+     rustc
+     wrapQtAppsHook
+   ];
+@@ -117,22 +108,15 @@ stdenv.mkDerivation {
+   dontCargoSetupPostUnpack = true;
+ 
+   postPatch = ''
+-    substituteInPlace src/apps/vpn/platforms/linux/daemon/org.mozilla.vpn.dbus.service --replace /usr/bin/mozillavpn "$out/bin/mozillavpn"
+-
+-    substituteInPlace scripts/addon/build.py \
+-      --replace 'qtbinpath = args.qtpath' 'qtbinpath = "${qttools.dev}/bin"' \
+-      --replace 'rcc = os.path.join(qtbinpath, rcc_bin)' 'rcc = "${qtbase.dev}/libexec/rcc"'
+-
+     substituteInPlace src/apps/vpn/cmake/linux.cmake \
+       --replace '/etc/xdg/autostart' "$out/etc/xdg/autostart" \
+-      --replace '${"$"}{POLKIT_POLICY_DIR}' "$out/share/polkit-1/actions" \
+       --replace '/usr/share/dbus-1' "$out/share/dbus-1" \
+       --replace '${"$"}{SYSTEMD_UNIT_DIR}' "$out/lib/systemd/system"
+ 
+     substituteInPlace extension/CMakeLists.txt \
+       --replace '/etc' "$out/etc"
+ 
+-    ln -s '${netfilter-goModules}' linux/netfilter/vendor
++    ln -s '${netfilterGoModules}' linux/netfilter/vendor
+ 
+     pushd extension/bridge
+     cargoDepsCopy="$extensionBridgeDepsCopy" cargoSetupPostPatchHook
