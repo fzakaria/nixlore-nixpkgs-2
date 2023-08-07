@@ -1,15 +1,19 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vcpkg: init at 2023-08-02
-Date: Sat, 05 Aug 2023 19:40:44 +0000
-Message-ID: <240543.c1666589159@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2023 13:20:03 +0000
+Message-ID: <240543.c1667846450@nixpkgs.nixlore.dev>
 In-Reply-To: <240543@nixpkgs.nixlore.dev>
 References: <240543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240543#issuecomment-1666589159
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240543#issuecomment-1667846450
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased the PR and added @gracicot to the maintainers list
+Hey sorry to leave you without news for a while. I have an idea to make vcpkg much less brittle, and probably on par with the quality that would be expected with a nix package.
+
+Instead of tricking vcpkg into thinking the root is in the home directory, I'm thinking of leaving the root to be in the nix store and telling vcpkg to do filesystem mutation elsewhere. This is possible as far as I know since vcpkg allows to change the location of everything except the license file and the lock file.
+
+The problem is the lock file. An easy solution would be to simply make vcpkg not taking a lock (there's a cmd option for that!), but we could go a step further and implement our own locking with flock or something similar.
