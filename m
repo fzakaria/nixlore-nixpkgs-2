@@ -1,27 +1,27 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
-Date: Mon, 07 Aug 2023 10:29:58 +0000
-Message-ID: <247474.rc1285686355@nixpkgs.nixlore.dev>
-In-Reply-To: <247474.rc1285260961@nixpkgs.nixlore.dev>
-References: <247474@nixpkgs.nixlore.dev> <247474.rc1285260961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conjure: init at 0.1.2
+Date: Mon, 07 Aug 2023 10:41:54 +0000
+Message-ID: <247536.rc1285697034@nixpkgs.nixlore.dev>
+In-Reply-To: <247536.patch.e099e0185b81@nixpkgs.nixlore.dev>
+References: <247536@nixpkgs.nixlore.dev> <247536.patch.e099e0185b81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#discussion_r1285686355
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247536#discussion_r1285697034
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
-> @@ -12,7 +12,7 @@ cmakePcfileCheckPhase() {
+> diff --git a/pkgs/applications/graphics/conjure/default.nix b/pkgs/applications/graphics/conjure/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
->              } 1>&2
->          fi
-> -    done < <(find "${!outputDev}" -iname "*.pc" -print0)
-> +    done < <(find "${!outputDev}" -regextype posix-extended -iregex '.*\.(pc|cmake)' -print0)
->  }
-> 
-> -postFixupHooks+=(cmakePcfileCheckPhase)
-> +postFixupHooks+=(cmakeImproperPrefixUsageCheckPhase)
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Magically transform your images with Conjure";
 
-it finds when prefix is prepended to an absolute path, not sure how to call this hook
+Remove "with Conjure" from description to not repeat the package name?
