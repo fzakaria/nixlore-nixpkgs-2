@@ -1,74 +1,39 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs creates native-lisp directories unconditionally
-Date: Mon, 07 Aug 2023 19:53:19 +0000
-Message-ID: <247804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyfin-mpv-shim: fix build
+Date: Mon, 07 Aug 2023 19:54:29 +0000
+Message-ID: <247805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247804
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247805
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+https://github.com/NixOS/nixpkgs/pull/246785#issuecomment-1668331961
 
-Emacs will try to create a directory structure like
-`share/emacs/native-lisp/29.1-ef7c54ae/` for every path in
-`$NIX_PROFILES`. This seems to be because of the code in
-`pkgs/applications/editors/emacs/site-start.el`.
+## Things done
 
-On NixOS, the `NIX_PROFILES` environment variable may contain invalid
-paths, for example `~/.nix-profile` may not exist. This causes Emacs to
-create the full directory structure for that path. This also causes
-issues if Nix afterwards wants to create `~/.nix-profile` as a symlink
-but it already exists as a directory.
-
-### Steps To Reproduce
-
-```console
-$ for i in $NIX_PROFILES; do file $i; done
-/run/current-system/sw: symbolic link to /nix/store/d2p2vm19a44pf51c4pcjcw8p9hliv6x4-system-path
-/nix/var/nix/profiles/default: symbolic link to /nix/var/nix/profiles/per-user/root/profile
-/etc/profiles/per-user/tom: symbolic link to /etc/static/profiles/per-user/tom
-/home/tom/.nix-profile: cannot open `/home/tom/.nix-profile' (No such file or directory)
-
-$ emacs
-C-x C-e
-
-$ for i in $NIX_PROFILES; do file $i; done
-/run/current-system/sw: symbolic link to /nix/store/d2p2vm19a44pf51c4pcjcw8p9hliv6x4-system-path
-/nix/var/nix/profiles/default: symbolic link to /nix/var/nix/profiles/per-user/root/profile
-/etc/profiles/per-user/tom: symbolic link to /etc/static/profiles/per-user/tom
-/home/tom/.nix-profile: directory
-```
-
-### Expected behavior
-
-The code in `site-start.el` should filter `NIX_PROFILES` down to only
-paths that already exist.
-
-### Additional context
-
-Ideally, `NIX_PROFILES` would only include paths that exist in the first
-place, but this is not the case. #241518 also seems related.
-
-### Notify maintainers
-
-@AndersonTorres
-@adisbladis
-@atemu
-@jwiegley
-@lovek323
-@matthewbauer
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.8, NixOS, 23.11 (Tapir), 23.11.20230807.5a8e924`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247804
+GitHub: https://github.com/NixOS/nixpkgs/pull/247805
+base-commit: 20831fcd9499fa096830b247f25914a98187d751
