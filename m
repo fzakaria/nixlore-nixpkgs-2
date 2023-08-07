@@ -1,40 +1,15 @@
-From: "Janik H" <janik@aq0.de>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-zsh-completions: unstable-2023-01-30 -> 0.5.0
-Date: Mon, 07 Aug 2023 20:54:10 +0000
-Message-ID: <247818.patch.20f42c44e1e6@nixpkgs.nixlore.dev>
-In-Reply-To: <247818@nixpkgs.nixlore.dev>
-References: <247818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: add update script
+Date: Mon, 07 Aug 2023 20:55:54 +0000
+Message-ID: <247573.c1668566487@nixpkgs.nixlore.dev>
+In-Reply-To: <247573@nixpkgs.nixlore.dev>
+References: <247573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247818/commits/20f42c44e1e6bdf5431a3f5d90a087a92eca1422
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247573#issuecomment-1668566487
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nix-community/nix-zsh-completions/compare/6a1bfc024481bdba568f2ced65e02f3a359a7692...0.4.4
----
- pkgs/shells/zsh/nix-zsh-completions/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
-index 5c3c43fc44ab..32565af35be9 100644
---- a/pkgs/shells/zsh/nix-zsh-completions/default.nix
-+++ b/pkgs/shells/zsh/nix-zsh-completions/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nix-zsh-completions";
--  version = "unstable-2023-01-30";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nix-zsh-completions";
--    rev = "6a1bfc024481bdba568f2ced65e02f3a359a7692";
--    hash = "sha256-aXetjkl5nPuYHHyuX59ywXF+4Xg+PUCV6Y2u+g18gEk=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-DKvCpjAeCiUwD5l6PUW7WlEvM0cNZEOk41IiVXoh9D8=";
-   };
- 
-   strictDeps = true;
+Do you know about https://github.com/Mic92/nix-update ? That seems to cover almost all of what you are doing here. You seem to be introducing a lot of complexity for an event that happens very infrequently.
