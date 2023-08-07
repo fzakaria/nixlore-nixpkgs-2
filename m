@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dae: init
-Date: Mon, 07 Aug 2023 06:47:01 +0000
-Message-ID: <247358.r1564653457@nixpkgs.nixlore.dev>
-In-Reply-To: <247358@nixpkgs.nixlore.dev>
-References: <247358@nixpkgs.nixlore.dev>
+Subject: Re: python interpreter ignores `.pth` in certain circumstances on current unstable
+Date: Mon, 07 Aug 2023 07:10:39 +0000
+Message-ID: <247555.c1667309688@nixpkgs.nixlore.dev>
+In-Reply-To: <247555@nixpkgs.nixlore.dev>
+References: <247555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247358#pullrequestreview-1564653457
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247555#issuecomment-1667309688
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:100: all good for me... let's wait the CI.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+It's ignored because when using `nix-shell` you use `PYTHONPATH` and `.pth` are not recursed into through `PYTHONPATH`. For that, the folder containing the `.pth` needs to be part of a site directory (see `site.addsitedir`. We could try changing to `NIX_PYTHONPATH` instead which uses site to process.
