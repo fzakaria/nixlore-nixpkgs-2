@@ -1,76 +1,41 @@
-From: "Mostly Void" <7rat13@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mw: init at unstable-2023-08-04
-Date: Mon, 07 Aug 2023 12:28:02 +0000
-Message-ID: <247731.patch.c91052f6eab3@nixpkgs.nixlore.dev>
-In-Reply-To: <247731@nixpkgs.nixlore.dev>
-References: <247731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hdf5plugin: 4.1.2 -> 4.1.3, fix maintainer
+Date: Mon, 07 Aug 2023 12:29:08 +0000
+Message-ID: <247732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247731/commits/c91052f6eab3d1333689fe0cc69732e957236afc
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247732
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mw/default.nix  | 37 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/tools/text/mw/default.nix
+## Description of changes
 
-diff --git a/pkgs/tools/text/mw/default.nix b/pkgs/tools/text/mw/default.nix
-new file mode 100644
-index 000000000000..c85b01828037
---- /dev/null
-+++ b/pkgs/tools/text/mw/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, buildNpmPackage
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "mw";
-+  version = "unstable-2023-08-04";
-+
-+  src = fetchFromGitHub {
-+    owner = "mark-when";
-+    repo = "mw";
-+    rev = "a8676da1c7812a051456fabcb980c52a72f6e75e";
-+    hash = "sha256-i95WuTH8qY+0PYQA9kOykQL+4d4oB2Hlvg9sfGtDeCo=";
-+  };
-+
-+  npmDepsHash = "sha256-D1hTaoM4j81qrrLMoKJ7OxJTfRoht3/yqgJs95EFxY4=";
-+
-+  # correctly substitute the usage message
-+  postPatch = ''
-+    substituteInPlace src/index.ts  --replace \
-+    '.usage("$0' '.usage("mw'
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/mark-when/mw/blob/${src.rev}/CHANGELOG.md";
-+    description = "Markwhen CLI";
-+    homepage = "https://github.com/mark-when/mw";
-+    license = lib.licenses.mit;
-+    longDescription = ''
-+      Markwhen is an interactive text-to-timeline tool. Write markdown-ish text and it gets converted into a nice looking cascading timeline.
-+    '';
-+    mainProgram = "mw";
-+    maintainers = with lib.maintainers; [ dit7ya ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3f69dc95745..931395dfa8ee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33584,6 +33584,8 @@ with pkgs;
- 
-   mutt-ics = callPackage ../tools/networking/mutt-ics { };
- 
-+  mw = callPackage ../tools/text/mw { };
-+
-   mwic = callPackage ../applications/misc/mwic {
-     pythonPackages = python3Packages;
-   };
+This PR changes the maintainer from bhipple to me.
+I set the wrong maintainer when i introduced hdf5plugin in #211851, as a copy-paste mistake.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247732
+base-commit: a4a9db760a09d251d021109ebd86ca65ea79218d
