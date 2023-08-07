@@ -1,37 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.dvc-studio-client: 0.11.0 -> 0.12.0, python311Packages.dvc-data: 2.11.0 -> 2.12.1
-Date: Mon, 07 Aug 2023 23:26:58 +0000
-Message-ID: <247667.c1668700044@nixpkgs.nixlore.dev>
-In-Reply-To: <247667@nixpkgs.nixlore.dev>
-References: <247667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megapixels: 1.6.1 -> 1.7.0
+Date: Mon, 07 Aug 2023 23:39:33 +0000
+Message-ID: <247781.c1668708850@nixpkgs.nixlore.dev>
+In-Reply-To: <247781@nixpkgs.nixlore.dev>
+References: <247781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247667#issuecomment-1668700044
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247781#issuecomment-1668708850
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-
-  14 packages built:
-
-- dvc
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist
-- python310Packages.dvc-data
-- python310Packages.dvc-data.dist
-- python310Packages.dvc-studio-client
-- python310Packages.dvc-studio-client.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python311Packages.dvc-data
-- python311Packages.dvc-data.dist
-- python311Packages.dvc-studio-client
-- python311Packages.dvc-studio-client.dist
+Hmm, this crashes on my PinePhone when taking a picture, not sure why yet. The version from master works fine. Can anyone else confirm?
