@@ -1,15 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cocotb: 1.7.2 -> 1.8.0
-Date: Mon, 07 Aug 2023 19:23:19 +0000
-Message-ID: <247263.merged.1691436199@nixpkgs.nixlore.dev>
-In-Reply-To: <247263@nixpkgs.nixlore.dev>
-References: <247263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: add schemes "with docs"
+Date: Mon, 07 Aug 2023 19:26:35 +0000
+Message-ID: <247364.c1668456368@nixpkgs.nixlore.dev>
+In-Reply-To: <247364@nixpkgs.nixlore.dev>
+References: <247364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247263
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247364#issuecomment-1668456368
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7f4f3a9d9f2285fdd22368928625f821ebb5732.
+> I'd prefer including the docs by default and making the interface for removing them less clunky
+
+That seems excessive: the docs of scheme-full are huge and some packages have texlive as build time dependency, so we'd have to add overrides everywhere.
+
+In the meanwhile, an alternative could be to ship `scheme-full-with-docs` only... ? I can't think of another way to get the binary cache at the moment. (I suppose we agree that we don't care about the source containers.)
