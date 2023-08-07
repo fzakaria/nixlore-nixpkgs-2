@@ -1,17 +1,25 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Problems with tailscale and MagicDNS
-Date: Mon, 07 Aug 2023 17:29:55 +0000
-Message-ID: <247377.c1668302733@nixpkgs.nixlore.dev>
-In-Reply-To: <247377@nixpkgs.nixlore.dev>
-References: <247377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea-actions-runner: 0.2.3 -> 0.2.5
+Date: Mon, 07 Aug 2023 17:35:51 +0000
+Message-ID: <247397.c1668310059@nixpkgs.nixlore.dev>
+In-Reply-To: <247397@nixpkgs.nixlore.dev>
+References: <247397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247377#issuecomment-1668302733
-X-GitHub-Login: twitchyliquid64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247397#issuecomment-1668310059
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What DNS server are you using in your clients' nix config?
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-systemd-resolvd is probably what you need if you havent got it already.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-247397-to-release-23.05 origin/release-23.05
+cd .worktree/backport-247397-to-release-23.05
+git checkout -b backport-247397-to-release-23.05
+ancref=$(git merge-base 1be476a0c24d455a0b09437f2a8fbc528ab31885 e2b0527318834b3798be16ec98c1024d21de45e1)
+git cherry-pick -x $ancref..e2b0527318834b3798be16ec98c1024d21de45e1
+```
