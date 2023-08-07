@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] nixVersions.nix_2_17: init at 2.17.0
-Date: Mon, 07 Aug 2023 15:15:49 +0000
-Message-ID: <247492.merged.1691421349@nixpkgs.nixlore.dev>
-In-Reply-To: <247492@nixpkgs.nixlore.dev>
-References: <247492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: add schemes "with docs"
+Date: Mon, 07 Aug 2023 15:56:03 +0000
+Message-ID: <247364.r1565677394@nixpkgs.nixlore.dev>
+In-Reply-To: <247364@nixpkgs.nixlore.dev>
+References: <247364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247492
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247364#pullrequestreview-1565677394
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 011567f35433879aae5024fc6ec53f2a0568a6c4.
+We definitely need something like this to resolve binary cache problem for the doc-containers, but I'm not really a huge fan of this approach of adding more pre-combined environments.
+
+I'd prefer including the docs by default and making the interface for removing them less clunky (maybe something like `texlive.combined.scheme-medium.override { withDocs = false; }`, similar to most other derivations in nixpkgs). But this should probably wait until combining becomes essentially free with the format containers.
