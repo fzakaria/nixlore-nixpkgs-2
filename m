@@ -1,17 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mpv: 1.0.1 -> 1.0.4
-Date: Mon, 07 Aug 2023 18:04:50 +0000
-Message-ID: <246785.c1668356490@nixpkgs.nixlore.dev>
-In-Reply-To: <246785@nixpkgs.nixlore.dev>
-References: <246785@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_python311Packages.notebook_6.5.2_=E2=86=92_?= =?utf-8?q?7.0.1?=
+Date: Mon, 07 Aug 2023 19:08:02 +0000
+Message-ID: <246725.closed.1691435282@nixpkgs.nixlore.dev>
+In-Reply-To: <246725@nixpkgs.nixlore.dev>
+References: <246725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246785#issuecomment-1668356490
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246725
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this doesn't take too long, this works too.
-
-I'm not sure how you can easily find packages depending on python-mpv easily without `nixpkgs-review`, though.
+Closed.
