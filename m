@@ -1,100 +1,42 @@
-From: "Red Star Over Earth" <rs0vere@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icalingua-plus-plus: init at 2.9.21
-Date: Mon, 07 Aug 2023 09:53:57 +0000
-Message-ID: <247702.patch.bd9341e29083@nixpkgs.nixlore.dev>
-In-Reply-To: <247702@nixpkgs.nixlore.dev>
-References: <247702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.meshtastic: 2.1.11 -> 2.1.13
+Date: Mon, 07 Aug 2023 09:54:22 +0000
+Message-ID: <247703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247702/commits/bd9341e290834d53f6dff72272d42e1013fac7a0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247703
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../icalingua-plus-plus/default.nix           | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/icalingua-plus-plus/default.nix
+Diff: https://github.com/meshtastic/Meshtastic-python/compare/refs/tags/2.1.11...2.1.13
 
-diff --git a/pkgs/applications/networking/instant-messengers/icalingua-plus-plus/default.nix b/pkgs/applications/networking/instant-messengers/icalingua-plus-plus/default.nix
-new file mode 100644
-index 000000000000..78f9dc8bfbc5
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/icalingua-plus-plus/default.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, appimageTools
-+, electron
-+, makeWrapper
-+, nix-update-script
-+}:
-+
-+let
-+  version = "2.9.21";
-+  srcs = {
-+    x86_64-linux = fetchurl {
-+      url = "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/releases/download/v${version}/Icalingua++-${version}.AppImage";
-+      sha256 = "1cy0nhc81c3w2ki0a2bb5bc67m4kwx0j06033328a83nqa3blv8r";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus/releases/download/v${version}/Icalingua++-${version}-arm64.AppImage";
-+      sha256 = "13b320srcim64faq87gknnwgp2kwllaxws41dq3swbkhkg2yqzn7";
-+    };
-+  };
-+  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+in
-+stdenv.mkDerivation rec {
-+  pname = "icalingua-plus-plus";
-+  inherit version src;
-+
-+  appimageContents = appimageTools.extractType2 {
-+    name = "${pname}-${version}";
-+    inherit src;
-+  };
-+
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin $out/share/${pname} $out/share/applications
-+    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
-+    cp -a ${appimageContents}/icalingua.desktop $out/share/applications/${pname}.desktop
-+    cp -a ${appimageContents}/usr/share/icons $out/share
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Exec=AppRun' 'Exec=${pname}'
-+    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-+      --add-flags $out/share/${pname}/resources/app.asar
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Icalingua-plus-plus/Icalingua-plus-plus";
-+    description = "A client for QQ and more";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ rs0vere ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d337d9f574da..e2f5a27891ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33286,6 +33286,8 @@ with pkgs;
- 
-   iamb = callPackage ../applications/networking/instant-messengers/iamb { };
- 
-+  icalingua-plus-plus = callPackage ../applications/networking/instant-messengers/icalingua-plus-plus { };
-+
-   mblaze = callPackage ../applications/networking/mailreaders/mblaze { };
- 
-   mbrola = callPackage ../applications/audio/mbrola { };
+Changelog: https://github.com/meshtastic/python/releases/tag/2.1.13
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247703
+base-commit: c2596b396ca0a0d9f82fa6e64839b37473008a58
