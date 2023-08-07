@@ -1,54 +1,26 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "python3: splice python within python3Packages.callPackage""
-Date: Mon, 07 Aug 2023 22:30:13 +0000
-Message-ID: <247245.rc1286432186@nixpkgs.nixlore.dev>
-In-Reply-To: <247245.rc1286218692@nixpkgs.nixlore.dev>
-References: <247245@nixpkgs.nixlore.dev> <247245.rc1286218692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.systems.examples: use four component triples for embedded
+Date: Mon, 07 Aug 2023 22:30:45 +0000
+Message-ID: <247490.c1668658057@nixpkgs.nixlore.dev>
+In-Reply-To: <247490@nixpkgs.nixlore.dev>
+References: <247490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247245#discussion_r1286432186
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247490#issuecomment-1668658057
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-> @@ -1,9 +1,9 @@
-> -self: super: with self;
-> +self: dontUse: with self;
+I am OK with the general direction of the compromise, but there is something that needs to be cleared up:
 
-If super had to be used then it won't be possible to deduplicate and inherits would have to be done manually
-```nix
-      keep = self: {
-        inherit (self)
-          condaInstallHook
-          condaUnpackHook
-          eggBuildHook
-          eggInstallHook
-          eggUnpackHook
-          flitBuildHook
-          pipBuildHook
-          pipInstallHook
-          pytestCheckHook
-          pythonCatchConflictsHook
-          pythonImportsCheckHook
-          pythonNamespacesHook
-          pythonOutputDistHook
-          pythonRecompileBytecodeHook
-          pythonRelaxDepsHook
-          pythonRemoveBinBytecodeHook
-          pythonRemoveTestsDirHook
-          setuptoolsBuildHook
-          setuptoolsCheckHook
-          setuptoolsRustBuildHook
-          sphinxHook
-          unittestCheckHook
-          venvShellHook
-          wheelUnpackHook
-          wrapPython
-        ;
-      };
-```
+1. I called that file `examples.nix` because I intended it to be just that: mere *examples* of usage. I wanted people to write down what they wanted from scratch, using the built-in mechanisms to default missing fields to make that ergonomic.
+2. `pkgsCross` was added, which became very popular, but IMO is done totally wrong: only `release.nix` should be enumerating/tabulating known-good configurations. Nixpkgs itself should only know about the current configuration. Making `pkgsCross` part of Nixpkgs such that other packages can refer to it is incorrect.
 
+I get that in the absense of clear signals, things can become de-facto stable in ways that no one planned, but if are going to take steps because this stuff has ossified, we should clean up a few other things to reflect that:
 
-calling twice with self probably won't work when the package actually has a difference between self and super, I don't know when that would be the case here or why using super would be necessary here
+1. Don't call a stable thing "examples"
+2. *maybe* try to move this stuff out of `lib` as it is far more Nixpkgs-specific than the rest of `lib` (that was my mistake all long)
+3. *maybe* deprecate `pkgsCross` and make a different thing for accessing pre-packaged package sets.
+
+BTW in the past, I and others did change things in `example.nix` quite willy nilly, as old kludges could be removed. Maybe the era on that has closed, but I thought i should mention it.
