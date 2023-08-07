@@ -1,34 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/installation-device: allow nix-copy for root/nixos user
-Date: Mon, 07 Aug 2023 14:49:11 +0000
-Message-ID: <247751.patch.1f1a758e9523@nixpkgs.nixlore.dev>
-In-Reply-To: <247751@nixpkgs.nixlore.dev>
-References: <247751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.31 -> 0.32
+Date: Mon, 07 Aug 2023 14:50:20 +0000
+Message-ID: <247722.merged.1691419820@nixpkgs.nixlore.dev>
+In-Reply-To: <247722@nixpkgs.nixlore.dev>
+References: <247722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247751/commits/1f1a758e9523b686833edc797c0076ad8a73b49f
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247722
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For non-interactive installation it's quite handy to be able to nix copy additional dependencies to the system.
-While this is possible for the root user, we cannot easily ssh into it, as we don't allow root login with a password.
-By making nixos a trusted user, we can do "passwd && sudo systemctl start sshd" and than run nixos-anywhere
----
- nixos/modules/profiles/installation-device.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
-index 4120d5919d7d..19e7eb32e833 100644
---- a/nixos/modules/profiles/installation-device.nix
-+++ b/nixos/modules/profiles/installation-device.nix
-@@ -120,5 +120,8 @@ with lib;
-       [PStore]
-       Unlink=no
-     '';
-+
-+    # allow nix-copy to live system
-+    nix.settings.trusted-users = [ "root" "nixos" ];
-   };
- }
+Merged into master as 9c214e307cb28e7dec16ed73f86d679582ac65fd.
