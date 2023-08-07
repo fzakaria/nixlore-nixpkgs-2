@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LiGoldragon" <LiGoldragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: add extraConfigBeforePlugins
-Date: Sun, 06 Aug 2023 02:02:35 +0000
-Message-ID: <222515.c1666677237@nixpkgs.nixlore.dev>
-In-Reply-To: <222515@nixpkgs.nixlore.dev>
-References: <222515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Draft for overlays using flake.nix `outputs.flakeModule`
+Date: Mon, 07 Aug 2023 01:43:23 +0000
+Message-ID: <222155.c1667063033@nixpkgs.nixlore.dev>
+In-Reply-To: <222155@nixpkgs.nixlore.dev>
+References: <222155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222515#issuecomment-1666677237
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222155#issuecomment-1667063033
+X-GitHub-Login: LiGoldragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2501
+Any future work related to this will probably start from #231940
