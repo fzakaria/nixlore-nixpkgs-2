@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flottbot: init at 0.11.0
-Date: Mon, 07 Aug 2023 11:35:44 +0000
-Message-ID: <229444.r1565125911@nixpkgs.nixlore.dev>
-In-Reply-To: <229444@nixpkgs.nixlore.dev>
-References: <229444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.s3transfer: remove unused inputs, fix cross compilation
+Date: Mon, 07 Aug 2023 14:12:39 +0000
+Message-ID: <229067.r1565421479@nixpkgs.nixlore.dev>
+In-Reply-To: <229067@nixpkgs.nixlore.dev>
+References: <229067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229444#pullrequestreview-1565125911
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229067#pullrequestreview-1565421479
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In there is `./result/bin/scripts` which just prints `Hi from Go` which seems like it shouldn't be there.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
