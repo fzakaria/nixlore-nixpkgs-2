@@ -1,45 +1,63 @@
 From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.skytemple-rust: 1.4.0.post0 -> 1.5.3
-Date: Mon, 07 Aug 2023 15:14:48 +0000
-Message-ID: <247757.patch.0fb2e4d5e7fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.explorerscript: 0.1.2 -> 0.1.3
+Date: Mon, 07 Aug 2023 15:14:49 +0000
+Message-ID: <247757.patch.9078796cda8f@nixpkgs.nixlore.dev>
 In-Reply-To: <247757@nixpkgs.nixlore.dev>
 References: <247757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247757/commits/0fb2e4d5e7fe57308b9aebb661ca2aefc50ecda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247757/commits/9078796cda8fa7e3919ea86f7a23c98bfa05a2b5
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/skytemple-rust/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/explorerscript/default.nix  | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-rust/default.nix b/pkgs/development/python-modules/skytemple-rust/default.nix
-index 47bbf831afda..ddf1866a1056 100644
---- a/pkgs/development/python-modules/skytemple-rust/default.nix
-+++ b/pkgs/development/python-modules/skytemple-rust/default.nix
-@@ -13,19 +13,19 @@
+diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
+index b3ecf7a3fce2..dea302fb8f3a 100644
+--- a/pkgs/development/python-modules/explorerscript/default.nix
++++ b/pkgs/development/python-modules/explorerscript/default.nix
+@@ -6,25 +6,37 @@
+ , igraph
+ , pygments
+ , pytestCheckHook
++, pythonRelaxDepsHook
+ }:
  
  buildPythonPackage rec {
-   pname = "skytemple-rust";
--  version = "1.4.0.post0";
-+  version = "1.5.3";
+   pname = "explorerscript";
+-  version = "0.1.2";
++  version = "0.1.3";
  
    src = fetchFromGitHub {
      owner = "SkyTemple";
      repo = pname;
      rev = version;
--    hash = "sha256-aw57B15sDbMcdNPD8MW+O7AdqSSqjlOcuXNSm10GdPM=";
-+    hash = "sha256-Txx8kQNb3ODbaJXfuHERzPx4zGUqYXzy+jbLNaMyf+w=";
+-    sha256 = "sha256-REQYyxB2sb/gG54+OkMw+M4Agg9SWfAyqAhiSNnd3tE=";
++    sha256 = "sha256-0U5n7e/utmgOTBuTypkBMeHZR7lji6lFimSjbC7hVRM=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-SvHrMr5k4afVdU5nvg+bcoHVmzHYyoOYqv7nOSVxRCE=";
-+    hash = "sha256-KQA8dfHnuysx9EUySJXZ/52Hfq6AbALwkBp3B1WJJuc=";
-   };
+   nativeBuildInputs = [
+     antlr4
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    # antlr output is rebuilt in postPatch step.
++    "antlr4-python3-runtime"
++    # igraph > 0.10.4 was marked as incompatible by upstream
++    # due to regression introduced in 0.10.5, which was fixed
++    # in igraph 0.10.6.
++    #
++    # https://github.com/igraph/python-igraph/issues/693
++    "igraph"
+   ];
  
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Foundation ];
+   postPatch = ''
+-    sed -i "s/antlr4-python3-runtime.*/antlr4-python3-runtime',/" setup.py
+     antlr -Dlanguage=Python3 -visitor explorerscript/antlr/{ExplorerScript,SsbScript}.g4
+   '';
+ 
