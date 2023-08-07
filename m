@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pachyderm: 2.6.6 -> 2.6.8
-Date: Mon, 07 Aug 2023 11:54:30 +0000
-Message-ID: <247614.merged.1691409270@nixpkgs.nixlore.dev>
-In-Reply-To: <247614@nixpkgs.nixlore.dev>
-References: <247614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc94x: apply the Cabal cycle patch on aarch64-darwin
+Date: Mon, 07 Aug 2023 11:54:42 +0000
+Message-ID: <247723.c1667716854@nixpkgs.nixlore.dev>
+In-Reply-To: <247723@nixpkgs.nixlore.dev>
+References: <247723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247614
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247723#issuecomment-1667716854
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 847fd5029f621a9e25edb6149c4b6afedc0c2594.
+Cherry-picked as f6f780f129f50df536fb301b9dac554f9744ab4b. Thanks!
