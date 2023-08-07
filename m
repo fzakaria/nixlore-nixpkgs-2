@@ -1,28 +1,19 @@
 From: "elmarx" <elmarx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] OrangePi r1 plus lts
-Date: Mon, 07 Aug 2023 10:26:17 +0000
-Message-ID: <230452.rc1285682852@nixpkgs.nixlore.dev>
-In-Reply-To: <230452.rc1275521852@nixpkgs.nixlore.dev>
-References: <230452@nixpkgs.nixlore.dev> <230452.rc1275521852@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2023 10:33:10 +0000
+Message-ID: <230452.c1667608861@nixpkgs.nixlore.dev>
+In-Reply-To: <230452@nixpkgs.nixlore.dev>
+References: <230452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230452#discussion_r1285682852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230452#issuecomment-1667608861
 X-GitHub-Login: elmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-> @@ -145,6 +146,30 @@ in {
-> [...]
-> +      cp tools/loaderimage tools/trust_merger $out/bin
-> +    '';
-> +
-> +    meta = with lib; {
-> +      homepage = "https://opensource.rock-chips.com/wiki_U-Boot";
-> +      description = "Tools required to create u-boot images for rockchip based boards";
-> +      license = licenses.gpl2;
-> +      maintainers = with maintainers; [ zauberpony ];
+Hey, @samueldr  thanks for your torough review. 
+Yes, u-boot is/was hard to wrap my head around. Although I tried to not do too much "cargo culting" by trial-and-erroring what was really necessary.
+I need to look at each of your comment in detail before I can ask any specific questions :P 
 
-yes, I renamed my github account already a few years ago. 
-What do you think, should I fix/change this with a separate PR, or can I just add a commit to this PR?
+And thanks for your comment @MatthewCroughan , maybe I can throw away most of this PR (or maybe it's not needed at all), that would be great :D
