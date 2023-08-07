@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] quictls: 3.0.9-quic1 -> 3.0.10-quic1
-Date: Mon, 07 Aug 2023 03:22:40 +0000
-Message-ID: <247537.c1667127551@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2023 03:22:42 +0000
+Message-ID: <247537.c1667127569@nixpkgs.nixlore.dev>
 In-Reply-To: <247537@nixpkgs.nixlore.dev>
 References: <247537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247537#issuecomment-1667127551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247537#issuecomment-1667127569
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
