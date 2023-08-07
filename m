@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rauc: 1.10 -> 1.10.1
-Date: Mon, 07 Aug 2023 08:58:19 +0000
-Message-ID: <247647.merged.1691398699@nixpkgs.nixlore.dev>
-In-Reply-To: <247647@nixpkgs.nixlore.dev>
-References: <247647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poweralertd: patchPhase -> postPatch
+Date: Mon, 07 Aug 2023 08:58:44 +0000
+Message-ID: <247687.r1564871466@nixpkgs.nixlore.dev>
+In-Reply-To: <247687@nixpkgs.nixlore.dev>
+References: <247687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247687#pullrequestreview-1564871466
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45d87fc8e16b89d0a5104c3e3605bffec5c3e4e8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
