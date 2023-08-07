@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: kWinFT
-Date: Mon, 07 Aug 2023 05:34:34 +0000
-Message-ID: <244921.closed.1691386474@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2023 05:34:43 +0000
+Message-ID: <244921.closed.1691386483@nixpkgs.nixlore.dev>
 In-Reply-To: <244921@nixpkgs.nixlore.dev>
 References: <244921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
