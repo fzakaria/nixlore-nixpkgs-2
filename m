@@ -1,24 +1,15 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dae: init
-Date: Mon, 07 Aug 2023 06:26:32 +0000
-Message-ID: <247358.rc1285426819@nixpkgs.nixlore.dev>
-In-Reply-To: <247358.rc1285145199@nixpkgs.nixlore.dev>
-References: <247358@nixpkgs.nixlore.dev> <247358.rc1285145199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: set NETDATA_PIPENAME to /run/netdata/ipc
+Date: Mon, 07 Aug 2023 06:27:21 +0000
+Message-ID: <247319.c1667259891@nixpkgs.nixlore.dev>
+In-Reply-To: <247319@nixpkgs.nixlore.dev>
+References: <247319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247358#discussion_r1285426819
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247319#issuecomment-1667259891
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13476,6 +13476,12 @@
->      githubId = 38314551;
->      name = "Peter Okelmann";
->    };
-> +  pokon548 = {
-
-> The maintainers list should be updated in a separate commit (no need for a PR).
-
-It seems already in separate commit now, thanks! :)
+LGTM, thanks!
