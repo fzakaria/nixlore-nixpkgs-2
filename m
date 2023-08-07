@@ -1,69 +1,27 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "amz-x" <amz-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.atomman: 1.4.6 -> unstable-2023-07-28
-Date: Mon, 07 Aug 2023 18:32:31 +0000
-Message-ID: <247791.patch.b199261a2408@nixpkgs.nixlore.dev>
-In-Reply-To: <247791@nixpkgs.nixlore.dev>
-References: <247791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onlyoffice-documentserver: added aarch64-linux support
+Date: Mon, 07 Aug 2023 18:32:48 +0000
+Message-ID: <247769.rc1286259590@nixpkgs.nixlore.dev>
+In-Reply-To: <247769.rc1286187132@nixpkgs.nixlore.dev>
+References: <247769@nixpkgs.nixlore.dev> <247769.rc1286187132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247791/commits/b199261a240843e061372420678b62204193b9be
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247769#discussion_r1286259590
+X-GitHub-Login: amz-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/atomman/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
+> @@ -17,7 +17,10 @@ let
+> [...]
+> -    src = fetchurl {
+> +    src = if stdenv.hostPlatform.system == "aarch64-linux" then fetchurl {
+> +      url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_arm64.deb";
+> +      sha256 = "sha256-JHDdwLAfrH+hKF0c1UqcjwxTdeYFjWVEjzjG8HTcqaA=";
+> +    } else fetchurl {
+>        url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
+>        sha256 = "sha256-FL09EXxQlUZuJMMHYu9tSOH8ARPgzoqAKmQYV6225PU=";
+>      };
 
-diff --git a/pkgs/development/python-modules/atomman/default.nix b/pkgs/development/python-modules/atomman/default.nix
-index 7b32dc9b9ec6..a245c93e3618 100644
---- a/pkgs/development/python-modules/atomman/default.nix
-+++ b/pkgs/development/python-modules/atomman/default.nix
-@@ -11,20 +11,19 @@
- , phonopy
- , potentials
- , pymatgen
--, pytest
- , pytestCheckHook
- , pythonOlder
--, pythonAtLeast
- , requests
- , scipy
- , setuptools
- , toolz
-+, wheel
- , xmltodict
- , pythonRelaxDepsHook
- }:
- 
- buildPythonPackage rec {
--  version = "1.4.6";
-+  version = "unstable-2023-07-28";
-   pname = "atomman";
-   format = "pyproject";
- 
-@@ -33,12 +32,13 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "usnistgov";
-     repo = "atomman";
--    rev = "v${version}";
--    hash = "sha256-tcsxtFbBdMC6+ixzqhnR+5UNwcQmnPQSvuyNA2IYelI=";
-+    rev = "b8af21a9285959d38ee26173081db1b4488401bc";
-+    hash = "sha256-WfB+OY61IPprT6OCVHl8VA60p7lLVkRGuyYX+nm7bbA=";
-   };
- 
-   nativeBuildInputs = [
-     setuptools
-+    wheel
-     pythonRelaxDepsHook
-   ];
- 
-@@ -70,7 +70,6 @@ buildPythonPackage rec {
-     ase
-     phonopy
-     pymatgen
--    pytest
-     pytestCheckHook
-   ];
- 
+@SuperSandro2000 I agree completely, but it is only those two system architectures being supported at the moment and the only other example I could find is the following [package / commit](https://github.com/NixOS/nixpkgs/commit/39f4c0ae138d432a8b5ca77cf804e38ad456e9af).
