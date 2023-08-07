@@ -1,27 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] spyder: 5.4.2 -> 5.4.5
-Date: Mon, 07 Aug 2023 18:40:53 +0000
-Message-ID: <247752.rc1286266414@nixpkgs.nixlore.dev>
-In-Reply-To: <247752.patch.aebf0589bdee@nixpkgs.nixlore.dev>
-References: <247752@nixpkgs.nixlore.dev> <247752.patch.aebf0589bdee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] merkaartor: add patch for exiv2 0.28
+Date: Mon, 07 Aug 2023 18:42:43 +0000
+Message-ID: <247774.c1668406051@nixpkgs.nixlore.dev>
+In-Reply-To: <247774@nixpkgs.nixlore.dev>
+References: <247774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247752#discussion_r1286266414
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247774#issuecomment-1668406051
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-> @@ -41,24 +37,21 @@
-> [...]
->    src = fetchPypi {
->      inherit pname version;
-> -    hash = "sha256-L8zgT7M7N+P5/9FQgf6ab7afUQXC1afzwUjAp6yKxC8=";
-> +    hash = "sha256-+AUpKPjRU1it5HvYutCY/N5fH3okdQjJaYMMLPawwKI=";
->    };
->  
-> -  patches = [
-> -    ./dont-clear-pythonpath.patch
+Result of `nixpkgs-review pr 247774` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Did you forget to remove this patch from git?
+  1 package marked as broken and skipped:
+
+- merkaartor
