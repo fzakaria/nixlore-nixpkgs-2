@@ -1,44 +1,19 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_100/100]_gnome.eog:_45.rc_=E2=86=92_45.0?=
-Date: Mon, 07 Aug 2023 16:44:32 +0000
-Message-ID: <247766.patch.7bd93f764600@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shuttle: 0.22.0 -> 0.23.0
+Date: Mon, 07 Aug 2023 16:44:47 +0000
+Message-ID: <247749.c1668241507@nixpkgs.nixlore.dev>
+In-Reply-To: <247749@nixpkgs.nixlore.dev>
+References: <247749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766/commits/7bd93f764600a0817ce68d99431a5413d51fa15a
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247749#issuecomment-1668241507
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/eog/-/compare/45.rc...45.0
+Result of `nixpkgs-review pr 247749` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Just translations.
+  1 package built:
 
-Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
-Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
----
- pkgs/desktops/gnome/core/eog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/core/eog/default.nix b/pkgs/desktops/gnome/core/eog/default.nix
-index be2baa9dc567..fff06cc586a3 100644
---- a/pkgs/desktops/gnome/core/eog/default.nix
-+++ b/pkgs/desktops/gnome/core/eog/default.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eog";
--  version = "45.rc";
-+  version = "45.0";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-tZuecjh5Av5l0njvRPHUIJXOP522j7GY9AIpjgTVpYA=";
-+    sha256 = "sha256-Bcssmma6FYcPRzWM1MHOZw8X5MiyLgUNYn1yj/iLV7o=";
-   };
- 
-   patches = [
+- cargo-shuttle
