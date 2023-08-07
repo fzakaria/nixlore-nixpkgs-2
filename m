@@ -1,19 +1,19 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nixosSystem: Remove deprecated arguments, deprecate pkgs argument, and add errors to specialArgs
-Date: Mon, 07 Aug 2023 09:52:18 +0000
-Message-ID: <247448.c1667550793@nixpkgs.nixlore.dev>
-In-Reply-To: <247448@nixpkgs.nixlore.dev>
-References: <247448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ea: fix build with rust 1.70
+Date: Mon, 07 Aug 2023 09:59:14 +0000
+Message-ID: <247493.c1667561028@nixpkgs.nixlore.dev>
+In-Reply-To: <247493@nixpkgs.nixlore.dev>
+References: <247493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247448#issuecomment-1667550793
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247493#issuecomment-1667561028
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mostly agree with you roberth
+Result of `nixpkgs-review pr 247493` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Mainly put this out there to get opinions
+  1 package built:
 
-This should definitely merge after #231940
+- ea
