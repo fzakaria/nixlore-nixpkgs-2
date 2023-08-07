@@ -1,27 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conjure: init at 0.1.2
-Date: Mon, 07 Aug 2023 15:12:10 +0000
-Message-ID: <247536.rc1286023952@nixpkgs.nixlore.dev>
-In-Reply-To: <247536.rc1285697034@nixpkgs.nixlore.dev>
-References: <247536@nixpkgs.nixlore.dev> <247536.rc1285697034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] firefox-{beta,devedition}-{,bin-}unwrapped: upgrade to 117.0b3
+Date: Mon, 07 Aug 2023 15:14:41 +0000
+Message-ID: <247411.merged.1691421281@nixpkgs.nixlore.dev>
+In-Reply-To: <247411@nixpkgs.nixlore.dev>
+References: <247411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247536#discussion_r1286023952
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247411
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/conjure/default.nix b/pkgs/applications/graphics/conjure/default.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  dontWrapGApps = true;
-> +
-> +  preFixup = ''
-> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Magically transform your images with Conjure";
-
-I fixed it
+Merged into release-23.05 as 32395f93ad5d18b74eba9d2a95aba688f0cfd9ee.
