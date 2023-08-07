@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-08-06
-Date: Mon, 07 Aug 2023 19:04:12 +0000
-Message-ID: <247512.c1668430269@nixpkgs.nixlore.dev>
-In-Reply-To: <247512@nixpkgs.nixlore.dev>
-References: <247512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.captcha: 0.4 -> 0.5.0
+Date: Mon, 07 Aug 2023 19:06:32 +0000
+Message-ID: <247254.c1668433034@nixpkgs.nixlore.dev>
+In-Reply-To: <247254@nixpkgs.nixlore.dev>
+References: <247254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247512#issuecomment-1668430269
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247254#issuecomment-1668433034
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #247797
+> It adds compatibility with Pillow 10, which is currently in staging-next. Thank you for updating it!
+
+That's why I made the PR.
