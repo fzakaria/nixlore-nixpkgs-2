@@ -1,26 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
-Date: Mon, 07 Aug 2023 22:53:01 +0000
-Message-ID: <247474.rc1286442454@nixpkgs.nixlore.dev>
-In-Reply-To: <247474.rc1285260798@nixpkgs.nixlore.dev>
-References: <247474@nixpkgs.nixlore.dev> <247474.rc1285260798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.versioneer: 0.28 -> 0.29
+Date: Mon, 07 Aug 2023 23:12:20 +0000
+Message-ID: <247209.merged.1691449940@nixpkgs.nixlore.dev>
+In-Reply-To: <247209@nixpkgs.nixlore.dev>
+References: <247209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#discussion_r1286442454
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247209
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
-> @@ -1,9 +1,9 @@
-> -cmakePcfileCheckPhase() {
-> +cmakeImproperPrefixUsageCheckPhase() {
->      while IFS= read -rd $'\0' file; do
->          grepout=$(grep --line-number '}//nix/store' "$file" || true)
->          if [ -n "$grepout" ]; then
->              {
-> -            echo "Broken paths found in a .pc file! $file"
-> +            echo "Broken paths found in a file! $file"
-
-Good name.
+Merged into master as 3a099a65fdd4237197e8f0a48edecc3ebe1856d9.
