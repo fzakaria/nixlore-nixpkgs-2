@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: 2.7.14 -> 2.7.20
-Date: Mon, 07 Aug 2023 14:40:43 +0000
-Message-ID: <244574.c1667998501@nixpkgs.nixlore.dev>
-In-Reply-To: <244574@nixpkgs.nixlore.dev>
-References: <244574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.syrupy: 4.0.2 -> 4.0.7
+Date: Mon, 07 Aug 2023 15:40:50 +0000
+Message-ID: <244560.merged.1691422850@nixpkgs.nixlore.dev>
+In-Reply-To: <244560@nixpkgs.nixlore.dev>
+References: <244560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244574#issuecomment-1667998501
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244560
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+Merged into master as cf1e2f30b2723ae394642211ec22f9e2c8dcfb79.
