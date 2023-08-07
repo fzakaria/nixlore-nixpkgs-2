@@ -1,59 +1,43 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] texlive.tlshell: hardcode revision numbers missing from minimal texlive.tlpdb
-Date: Mon, 07 Aug 2023 19:06:22 +0000
-Message-ID: <247798.patch.5be52ab75730@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] texlive."texlive.infra": include tlmgr and bin.core licenses
+Date: Mon, 07 Aug 2023 19:06:23 +0000
+Message-ID: <247798.patch.3e1277b0520f@nixpkgs.nixlore.dev>
 In-Reply-To: <247798@nixpkgs.nixlore.dev>
 References: <247798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247798/commits/5be52ab75730a83bcb691a53a80d3ef17152782f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247798/commits/3e1277b0520fdd96c220d1777c0aa0ef83337ade
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+texlive.infra includes tlmgr and related TeXLive::* perl modules which are
+licensed under GPL2 or later. It also brings the GPL2 bin.core.
 ---
- pkgs/test/texlive/default.nix                  | 5 +----
- pkgs/tools/typesetting/tex/texlive/default.nix | 6 ++++++
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index 0691dad661d7..d3894eb3fd8b 100644
---- a/pkgs/test/texlive/default.nix
-+++ b/pkgs/test/texlive/default.nix
-@@ -234,9 +234,6 @@
- 
-         # 'Error initialising QuantumRenderer: no suitable pipeline found'
-         "tlcockpit"
--
--        # 'tlmgr: config.guess script does not exist, goodbye'
--        "tlshell"
-       ] ++ lib.optional stdenv.isDarwin "epspdftk";  # wish shebang is a script, not a binary!
- 
-       # (1) binaries requiring -v
-@@ -271,7 +268,7 @@
-         "dt2dv" "dv2dt" "dvi2tty" "dvidvi" "dvispc" "otp2ocp" "outocp" "pmxab"
- 
-         # GUI scripts that accept no argument or crash without a graphics server; please test manualy
--        "epspdftk" "texdoctk" "xasy"
-+        "epspdftk" "texdoctk" "tlshell" "xasy"
- 
-         # requires Cinderella, not open source and not distributed via Nixpkgs
-         "ketcindy"
 diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 7d4eb1728899..6c194e65dcdd 100644
+index 6c194e65dcdd..6f0c6d208453 100644
 --- a/pkgs/tools/typesetting/tex/texlive/default.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -352,6 +352,12 @@ let
-         substituteInPlace "$out"/bin/* --replace java "$interpJava"
-       '';
+@@ -405,6 +405,9 @@ let
+         extraRevision = ".tlpdb${toString tlpdbVersion.revision}";
+         extraVersion = "-tlpdb-${toString tlpdbVersion.revision}";
  
-+      # hardcode revision numbers (since texlive.infra, tlshell are not in either system or user texlive.tlpdb)
-+      tlshell.postFixup = ''
-+        substituteInPlace "$out"/bin/tlshell \
-+          --replace '[dict get $::pkgs texlive.infra localrev]' '${toString overridden."texlive.infra".revision}' \
-+          --replace '[dict get $::pkgs tlshell localrev]' '${toString overridden.tlshell.revision}'
-+      '';
-       #### dependency changes
++        # add license of tlmgr and TeXLive::* perl packages and of bin.core
++        license = [ "gpl2Plus" ] ++ lib.toList bin.core.meta.license.shortName ++ orig."texlive.infra".license or [ ];
++
+         scriptsFolder = "texlive";
+         extraBuildInputs = [ coreutils gnused gnupg (lib.last tl.kpathsea.pkgs) (perl.withPackages (ps: with ps; [ Tk ])) ];
  
-       # it seems to need it to transform fonts
+@@ -654,7 +657,7 @@ in
+             lgpl2 lgpl21 lgpl3 lppl1 lppl12 lppl13a lppl13c mit ofl publicDomain x11 ];
+           scheme-gust = [ artistic1-cl8 asl20 bsd2 bsd3 cc-by-40 cc-by-sa-40 cc0 fdl13Only free gfl gfsl gpl1Only gpl2
+             gpl2Plus gpl3 gpl3Plus knuth lgpl2 lgpl21 lppl1 lppl12 lppl13a lppl13c mit ofl publicDomain x11 ];
+-          scheme-infraonly = [ gpl2 lgpl21 ];
++          scheme-infraonly = [ gpl2 gpl2Plus lgpl21 ];
+           scheme-medium = [ artistic1-cl8 asl20 bsd2 bsd3 cc-by-40 cc-by-sa-20 cc-by-sa-30 cc-by-sa-40 cc0 fdl13Only
+             free gfl gpl1Only gpl2 gpl2Plus gpl3 gpl3Plus isc knuth lgpl2 lgpl21 lgpl3 lppl1 lppl12 lppl13a lppl13c mit ofl
+             publicDomain x11 ];
