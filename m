@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.0.2 -> 1.0.3
-Date: Mon, 07 Aug 2023 07:24:27 +0000
-Message-ID: <247675.c1667328738@nixpkgs.nixlore.dev>
-In-Reply-To: <247675@nixpkgs.nixlore.dev>
-References: <247675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauc: 1.10 -> 1.10.1
+Date: Mon, 07 Aug 2023 07:27:44 +0000
+Message-ID: <247647.r1564713802@nixpkgs.nixlore.dev>
+In-Reply-To: <247647@nixpkgs.nixlore.dev>
+References: <247647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247675#issuecomment-1667328738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247647#pullrequestreview-1564713802
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
-
-- opcua-client-gui
-- opcua-client-gui.dist
-- python310Packages.asyncua
-- python310Packages.asyncua.dist
-- python310Packages.opcua-widgets
-- python310Packages.opcua-widgets.dist
-- python311Packages.asyncua
-- python311Packages.asyncua.dist
-- python311Packages.opcua-widgets
-- python311Packages.opcua-widgets.dist
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>
