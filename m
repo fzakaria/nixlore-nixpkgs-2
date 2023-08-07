@@ -1,20 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SpriteOvO" <SpriteOvO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nixosSystem: Remove deprecated arguments, deprecate pkgs argument, and add errors to specialArgs
-Date: Mon, 07 Aug 2023 07:21:25 +0000
-Message-ID: <247448.r1564699196@nixpkgs.nixlore.dev>
-In-Reply-To: <247448@nixpkgs.nixlore.dev>
-References: <247448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: install with bundle binaries
+Date: Mon, 07 Aug 2023 07:25:31 +0000
+Message-ID: <247542.rc1285478311@nixpkgs.nixlore.dev>
+In-Reply-To: <247542.rc1285292737@nixpkgs.nixlore.dev>
+References: <247542@nixpkgs.nixlore.dev> <247542.rc1285292737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247448#pullrequestreview-1564699196
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247542#discussion_r1285478311
+X-GitHub-Login: SpriteOvO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/java/jextract/default.nix b/pkgs/development/tools/java/jextract/default.nix
+> @@ -87,6 +92,7 @@ stdenv.mkDerivation {
+>      makeWrapper "${jdk20}/bin/java" "$out/bin/jextract" \
+>        --add-flags "--enable-preview" \
+>        --add-flags "--class-path $out/share/java/org.openjdk.jextract-unspecified.jar" \
+> +      --add-flags "-Djava.library.path=${llvmPackages.libclang.lib}/lib" \
 
-- A bit too aggressive on the stable api.
-- Secondarily: don't tolerate error conditions with just a warning.
-
-Also seems like a good idea to finish https://github.com/NixOS/nixpkgs/pull/231940 before triggering deployment tool maintainers to look at their `nixpkgs.*` situation.
+Do you mean 'to this PR'?
