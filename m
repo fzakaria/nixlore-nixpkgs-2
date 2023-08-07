@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-jena-fuseki: 4.8.0 -> 4.9.0, add a test
-Date: Mon, 07 Aug 2023 09:21:32 +0000
-Message-ID: <244495.rc1285607918@nixpkgs.nixlore.dev>
-In-Reply-To: <244495.rc1285274483@nixpkgs.nixlore.dev>
-References: <244495@nixpkgs.nixlore.dev> <244495.rc1285274483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] setup-hooks/strip: print strip stderr if command fails
+Date: Mon, 07 Aug 2023 15:23:28 +0000
+Message-ID: <244400.c1668083621@nixpkgs.nixlore.dev>
+In-Reply-To: <244400@nixpkgs.nixlore.dev>
+References: <244400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244495#discussion_r1285607918
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244400#issuecomment-1668083621
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/apache-jena/fuseki-test.nix b/pkgs/servers/nosql/apache-jena/fuseki-test.nix
-> @@ -0,0 +1,18 @@
-> +{ lib, runCommandNoCC, apache-jena-fuseki, curl }:
-
-https://github.com/NixOS/nixpkgs/pull/247699
+https://github.com/NixOS/nixpkgs/pull/247759
