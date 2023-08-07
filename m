@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: 3.8.0 -> 3.8.1
-Date: Mon, 07 Aug 2023 22:41:04 +0000
-Message-ID: <247704.c1668666203@nixpkgs.nixlore.dev>
-In-Reply-To: <247704@nixpkgs.nixlore.dev>
-References: <247704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Several packages: adding missing `mainProgram` entry
+Date: Mon, 07 Aug 2023 22:42:27 +0000
+Message-ID: <247813.merged.1691448147@nixpkgs.nixlore.dev>
+In-Reply-To: <247813@nixpkgs.nixlore.dev>
+References: <247813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247704#issuecomment-1668666203
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247813
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 73cbbbffee3ce97f684be619b308bd4ca067c0ae.
