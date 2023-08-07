@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nanomq:_0.18.2_=E2=86=92_0.20.8?=
-Date: Mon, 07 Aug 2023 19:33:35 +0000
-Message-ID: <244685.c1668464748@nixpkgs.nixlore.dev>
-In-Reply-To: <244685@nixpkgs.nixlore.dev>
-References: <244685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cirq-core: 1.1.0 -> 1.2.0
+Date: Mon, 07 Aug 2023 19:54:38 +0000
+Message-ID: <244788.c1668487947@nixpkgs.nixlore.dev>
+In-Reply-To: <244788@nixpkgs.nixlore.dev>
+References: <244788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244685#issuecomment-1668464748
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244788#issuecomment-1668487947
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests are failing on ofborg but not on my machine. Are they flaky or time sensitive?
+With the sympy update, this is broken in staging-next now. Do you mind if I cherry-pick the disabled test part to fix the issue in the meantime?
