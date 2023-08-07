@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homepage-dashboard: 0.6.27 -> 0.6.28
-Date: Mon, 07 Aug 2023 01:59:16 +0000
-Message-ID: <247629.patch.927854f9b1ec@nixpkgs.nixlore.dev>
-In-Reply-To: <247629@nixpkgs.nixlore.dev>
-References: <247629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] streamdeck-ui: 2.0.6 -> 3.0.1
+Date: Mon, 07 Aug 2023 02:03:16 +0000
+Message-ID: <247618.c1667076630@nixpkgs.nixlore.dev>
+In-Reply-To: <247618@nixpkgs.nixlore.dev>
+References: <247618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247629/commits/927854f9b1ec28333dd15b81a8319a78294be22a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247618#issuecomment-1667076630
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/homepage-dashboard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Ran `nixpkgs-review`:
+```
+1 package failed to build:
+python311Packages.pyside6
 
-diff --git a/pkgs/servers/homepage-dashboard/default.nix b/pkgs/servers/homepage-dashboard/default.nix
-index 7004baa50fa5..44af271d5dd4 100644
---- a/pkgs/servers/homepage-dashboard/default.nix
-+++ b/pkgs/servers/homepage-dashboard/default.nix
-@@ -13,13 +13,13 @@
- 
- buildNpmPackage rec {
-   pname = "homepage-dashboard";
--  version = "0.6.27";
-+  version = "0.6.28";
- 
-   src = fetchFromGitHub {
-     owner = "benphelps";
-     repo = "homepage";
-     rev = "v${version}";
--    hash = "sha256-VD6JxhEUpvPXYfXQIx9sbojPNds+s2aVF3DW4Fru/DQ=";
-+    hash = "sha256-ghS5RL6wKdyJg4HxS31lol7QlFiZRXDAgn6rijy9XV8=";
-   };
- 
-   npmDepsHash = "sha256-3sjMWQ40FqdTfx1QkMoIwpIGWRQKPOqOKfPVDWzjz3w=";
+7 packages built:
+python310Packages.pyside6 python310Packages.shiboken6 python311Packages.shiboken6 smb3-foundry streamdeck-ui streamdeck-ui.dist syncplay
+```
+```
+Traceback (most recent call last):
+  File "/build/pyside-setup-everywhere-src-6.5/setup.py", line 32, in <module>
+    from build_scripts.main import get_package_version, check_allowed_python_version
+  File "/build/pyside-setup-everywhere-src-6.5/build_scripts/main.py", line 11, in <module>
+    from packaging.version import parse as parse_version
+ModuleNotFoundError: No module named 'packaging'
+/nix/store/7aprjn0yf6p06krg4087sxvilfp4c8yy-stdenv-linux/setup: line 144: pop_var_context: head of shell_variables not a function context
+```
