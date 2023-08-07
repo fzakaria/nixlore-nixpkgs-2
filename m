@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.authlib: 1.2.0 -> 1.2.1
-Date: Mon, 07 Aug 2023 21:35:21 +0000
-Message-ID: <247673.merged.1691444121@nixpkgs.nixlore.dev>
-In-Reply-To: <247673@nixpkgs.nixlore.dev>
-References: <247673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Neovide 0.11.0
+Date: Mon, 07 Aug 2023 21:37:39 +0000
+Message-ID: <247821.c1668608175@nixpkgs.nixlore.dev>
+In-Reply-To: <247821@nixpkgs.nixlore.dev>
+References: <247821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247673
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247821#issuecomment-1668608175
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00345950f6e70af77e779531a441b23e80c6941e.
+Hi, I updated the packages also. Only a few minutes after your PR:
+https://github.com/NixOS/nixpkgs/pull/247822
+
+I appreciate, if you also maintain this packages. I would stay with my PR and afterwards you can add yourself as maintainer.
