@@ -1,49 +1,40 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hdf5plugin: 4.1.2 -> 4.1.3
-Date: Mon, 07 Aug 2023 12:29:09 +0000
-Message-ID: <247732.patch.b9bdcfc441a0@nixpkgs.nixlore.dev>
-In-Reply-To: <247732@nixpkgs.nixlore.dev>
-References: <247732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keymapper: init at 2.6.2
+Date: Mon, 07 Aug 2023 12:29:18 +0000
+Message-ID: <247733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247732/commits/b9bdcfc441a0f1b8aa94bdbe47a60512eddeb4f4
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247733
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrong maintainer was added in #211851, due to a copy-paste mistake.
----
- pkgs/development/python-modules/hdf5plugin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
-index 2d7b3b98c233..5d231b2b0a60 100644
---- a/pkgs/development/python-modules/hdf5plugin/default.nix
-+++ b/pkgs/development/python-modules/hdf5plugin/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "hdf5plugin";
--  version = "4.1.2";
-+  version = "4.1.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "silx-kit";
-     repo = "hdf5plugin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ooRZTZaHutr6tdMm8mbpukjmH9yfgWCf5lrFc6AJVpw=";
-+    hash = "sha256-0emCZ+r5dCRBT2xaNsgYskcGcLF/9Jf6K7FFi/PA+60=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     '';
-     homepage = "http://www.silx.org/doc/hdf5plugin/latest/";
-     license = licenses.mit;
--    maintainers = with maintainers; [ bhipple ];
-+    maintainers = with maintainers; [ pbsds ];
-   };
- 
- }
+https://github.com/houmain/keymapper
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247733
+base-commit: c72480119a620e6dd3a90a3a3440831686ce514e
