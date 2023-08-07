@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harmonia: 0.7.0 -> 0.7.1
-Date: Mon, 07 Aug 2023 09:39:12 +0000
-Message-ID: <247698.c1667531358@nixpkgs.nixlore.dev>
-In-Reply-To: <247698@nixpkgs.nixlore.dev>
-References: <247698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] mu: 1.10.4 -> 1.10.5
+Date: Mon, 07 Aug 2023 09:46:16 +0000
+Message-ID: <247695.r1564959390@nixpkgs.nixlore.dev>
+In-Reply-To: <247695@nixpkgs.nixlore.dev>
+References: <247695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247698#issuecomment-1667531358
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247695#pullrequestreview-1564959390
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
