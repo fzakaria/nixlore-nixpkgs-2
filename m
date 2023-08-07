@@ -1,226 +1,146 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] trinitycore_355, trinitycore_434, trinitycore_rolling: init at various
-Date: Mon, 07 Aug 2023 18:05:31 +0000
-Message-ID: <247779.patch.9c18ffcd837e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] trinitycore: add an update script
+Date: Mon, 07 Aug 2023 18:05:32 +0000
+Message-ID: <247779.patch.0e7422ac34ba@nixpkgs.nixlore.dev>
 In-Reply-To: <247779@nixpkgs.nixlore.dev>
 References: <247779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247779/commits/9c18ffcd837e1872c126470808aec72208589056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247779/commits/0e7422ac34bab8014dc2738fa3bba27d0ab4b209
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This brings a TrinityCore expression tailored for any branch, e.g. it will work
-out of the box for supported variants from TC but also derived works I assume.
-
-This is upstreaming of
-https://github.com/mweinelt/nur-packages/tree/master/pkgs/servers/games/trinitycore with hexa explicit permission.
 ---
- pkgs/servers/trinitycore/335.nix     |  8 +++
- pkgs/servers/trinitycore/434.nix     |  9 +++
- pkgs/servers/trinitycore/default.nix |  6 ++
- pkgs/servers/trinitycore/generic.nix | 85 ++++++++++++++++++++++++++++
- pkgs/servers/trinitycore/rolling.nix |  7 +++
- pkgs/servers/trinitycore/update.py   | 24 ++++++++
- pkgs/top-level/all-packages.nix      |  5 ++
- 7 files changed, 144 insertions(+)
- create mode 100644 pkgs/servers/trinitycore/335.nix
- create mode 100644 pkgs/servers/trinitycore/434.nix
- create mode 100644 pkgs/servers/trinitycore/default.nix
- create mode 100644 pkgs/servers/trinitycore/generic.nix
- create mode 100644 pkgs/servers/trinitycore/rolling.nix
- create mode 100755 pkgs/servers/trinitycore/update.py
+ pkgs/servers/trinitycore/update.py | 113 +++++++++++++++++++++++++----
+ 1 file changed, 99 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/servers/trinitycore/335.nix b/pkgs/servers/trinitycore/335.nix
-new file mode 100644
-index 000000000000..41097d64c549
---- /dev/null
-+++ b/pkgs/servers/trinitycore/335.nix
-@@ -0,0 +1,8 @@
-+{ callPackage, ... } @ args:
-+
-+callPackage ./generic.nix (args // rec {
-+  version = "TDB335.23061";
-+  commit = "40d1f7a2e8fa54b3c9432b4432d6df968ec60cc4";
-+  branch = "3.3.5";
-+  hash = "sha256-gpA0/6mDjTDu3cwwqEPnmbSa2LhNPttuqXLTlzhxjro=";
-+})
-diff --git a/pkgs/servers/trinitycore/434.nix b/pkgs/servers/trinitycore/434.nix
-new file mode 100644
-index 000000000000..cbefe12680ff
---- /dev/null
-+++ b/pkgs/servers/trinitycore/434.nix
-@@ -0,0 +1,9 @@
-+{ callPackage, ... } @ args:
-+
-+callPackage ./generic.nix (args // {
-+  owner = "The-Cataclysm-Preservation-Project";
-+  version = "TDB434.22011";
-+  commit = "1a1f0b767dcbb75a526b8f8213e7360f14fa2b7d";
-+  sha256 = "0286xcfbvs0bknpwkx7wn9i93r96afgv137rwww6cvhnx8lapya0";
-+  broken = true; # requires openssl<3
-+})
-diff --git a/pkgs/servers/trinitycore/default.nix b/pkgs/servers/trinitycore/default.nix
-new file mode 100644
-index 000000000000..1833862a16b1
---- /dev/null
-+++ b/pkgs/servers/trinitycore/default.nix
-@@ -0,0 +1,6 @@
-+{ lib, callPackage }:
-+{
-+  trinitycore_335 = callPackage ./335.nix { };
-+  trinitycore_434 = callPackage ./434.nix { };
-+  trinitycore_rolling = callPackage ./rolling.nix { };
-+}
-diff --git a/pkgs/servers/trinitycore/generic.nix b/pkgs/servers/trinitycore/generic.nix
-new file mode 100644
-index 000000000000..2072f25b1d3a
---- /dev/null
-+++ b/pkgs/servers/trinitycore/generic.nix
-@@ -0,0 +1,85 @@
-+{ llvmPackages_16
-+, lib
-+, fetchFromGitHub
-+
-+# build time
-+, cmake
-+, git
-+
-+# runtime
-+, boost
-+, bzip2
-+, icu
-+, libmysqlclient
-+, mariadb
-+, readline
-+
-+# version specifics
-+, version
-+, owner ? "TrinityCore"
-+, repo ? "TrinityCore"
-+, rev ? version
-+, hash
-+
-+# genrev
-+, branch ? "master"
-+, commit
-+
-+# patches
-+, extraPatches ? []
-+, broken ? false
-+, ...
-+}:
-+
-+llvmPackages_16.stdenv.mkDerivation {
-+  pname = "TrinityCore";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    inherit owner repo rev hash;
-+  };
-+
-+  patches = extraPatches;
-+
-+  postPatch = ''
-+    substituteInPlace cmake/genrev.cmake \
-+      --replace "set(rev_hash \"unknown\")" "set(rev_hash \"${commit}\")" \
-+      --replace "set(rev_branch \"Archived\")" "set(rev_branch \"${branch}\")"
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    git
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    bzip2
-+    icu
-+    libmysqlclient
-+    readline
-+  ];
-+
-+  cmakeFlags = [
-+    "-DWITHOUT_GIT=YES"
-+    "-DMYSQL_HOME=${libmysqlclient}/lib/mysql"
-+    "-DMYSQL_INCLUDE_DIR=${libmysqlclient.dev}/include/mysql"
-+    # Necessary for worldserver performing database manipulations
-+    "-DMYSQL_EXECUTABLE=${mariadb}/bin/mysql"
-+  ];
-+
-+  postInstall = ''
-+    cp -Rv ../sql $out/sql
-+  '';
-+
-+  passthru.updateScript = [ ./update.py branch ];
-+
-+  meta = with lib; {
-+    description = "TrinityCore Open Source MMO Framework";
-+    downloadPage = "https://github.com/TrinityCore/TrinityCore";
-+    homepage = "https://www.trinitycore.org";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ raitobezarius hexa ];
-+    inherit broken;
-+  };
-+}
-diff --git a/pkgs/servers/trinitycore/rolling.nix b/pkgs/servers/trinitycore/rolling.nix
-new file mode 100644
-index 000000000000..ad8abb847d9b
---- /dev/null
-+++ b/pkgs/servers/trinitycore/rolling.nix
-@@ -0,0 +1,7 @@
-+{ callPackage, ... } @ args:
-+
-+callPackage ./generic.nix (args // {
-+  version = "TDB1007.23041";
-+  commit = "1b588502e3afddb2312514d4ac9d87a9640e7dfd";
-+  sha256 = "sha256-fqDsF6owdy6FRSS8BF9Z9ShrorM0dF5ilLBF18ghtt0=";
-+})
 diff --git a/pkgs/servers/trinitycore/update.py b/pkgs/servers/trinitycore/update.py
-new file mode 100755
-index 000000000000..b6e0dc29e420
---- /dev/null
+index b6e0dc29e420..9ea8ff650f5c 100755
+--- a/pkgs/servers/trinitycore/update.py
 +++ b/pkgs/servers/trinitycore/update.py
-@@ -0,0 +1,24 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -p nix-prefetch-git -p jq -p python3 -i python3
-+from subprocess import run, PIPE
-+import fileinput
-+import json
-+import re
-+
-+
-+owner = "vmangos"
-+repo = "core"
-+
-+response = run(["nix-prefetch-git", f"git://github.com/{owner}/{repo}.git"], stdout=PIPE)
-+
-+document = json.loads(response.stdout)
-+
-+rev = document["rev"]
-+sha256 = document["sha256"]
-+datetime = document["date"].split("T")[0]
-+version = f"unstable-{date}"
-+
-+with fileinput.FileInput("default.nix", inplace=True) as file:
-+    for line in file:
-+        line = re.sub("
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86a49cf828e1..7fcf31a3a4dd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28559,6 +28559,11 @@ with pkgs;
+@@ -1,24 +1,109 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -p nix-prefetch-git -p jq -p python3 -i python3
+-from subprocess import run, PIPE
++#!nix-shell -p nix-prefetch-git -p jq -p "python3.withPackages (ps: [ ps.pygithub ])" -i python3
++from subprocess import run, PIPE, check_output
++from github import Github, GitRelease, GitTag
+ import fileinput
+-import json
+ import re
++from dataclasses import dataclass
++import os
++import sys
  
-   trinity = callPackage ../os-specific/linux/trinity { };
++@dataclass
++class TDB:
++    url: str
++    name: str
++    tarball_hash: str
  
-+  inherit (callPackage ../servers/trinitycore { })
-+    trinitycore_335
-+    trinitycore_434
-+    trinitycore_rolling;
+-owner = "vmangos"
+-repo = "core"
++@dataclass
++class TCRelease:
++    tarball_url: str
++    commit: str
++    version: str
++    branch: str
+ 
+-response = run(["nix-prefetch-git", f"git://github.com/{owner}/{repo}.git"], stdout=PIPE)
++    def is_compatible_with(self, other_branch: str) -> bool:
++        return self.branch == other_branch
+ 
+-document = json.loads(response.stdout)
++    @property
++    def tarball_hash(self) -> str:
++        return nix_prefetch_url(self.tarball_url)
+ 
+-rev = document["rev"]
+-sha256 = document["sha256"]
+-datetime = document["date"].split("T")[0]
+-version = f"unstable-{date}"
+ 
+-with fileinput.FileInput("default.nix", inplace=True) as file:
+-    for line in file:
+-        line = re.sub("
++supported_branches = ("335", "434", "master")
+ 
++branches_override = {
++    "434": {
++        "owner": "The-Cataclysm-Preservation-Project"
++    },
++    "master": {
++        "wow_branch": "1017"
++    }
++}
 +
-   trino-cli = callPackage ../development/tools/database/trino-cli { };
- 
-   trinsic-cli = callPackage ../tools/admin/trinsic-cli {
++def nix_prefetch_url(url: str, algo: str = 'sha256') -> str:
++    print(f'nix-prefetch-url {url}')
++    out = check_output(['nix-prefetch-url', '--type', algo, '--unpack', url])
++    out = out.decode('utf-8').rstrip()
++    sri = check_output(["nix", "hash", "to-sri", f"{algo}:{out}"])
++    return sri.decode('utf-8').rstrip()
++
++def parse_tdb_title(title: str):
++    """
++    >>> parse_tdb_title("TDB 335.62")
++    335
++    >>> parse_tdb_title("TDB 1015.23071")
++    1015
++    >>> parse_tdb_title("TDB335.78")
++    335
++    """
++    return title.lower().lstrip("tdb").split(".")[0]
++
++def parse_tc_release(release: GitRelease, tags: list[GitTag]) -> TCRelease:
++    tag = next((t for t in tags if t.name == release.tag_name))
++
++    return TCRelease(
++        tarball_url=release.tarball_url,
++        commit=tag.commit.sha,
++        version=release.tag_name,
++        branch=parse_tdb_title(release.title)
++    )
++
++def update_branch(github: Github, branch_version: str):
++    # 1. get all releases
++    branch_override = branches_override.get(branch_version, {})
++    wow_branch = branch_override.get("wow_branch", branch_version)
++    branch_filename = branch_override.get("branch_filename", f"{branch_version}.nix")
++    owner = branch_override.get("owner", "TrinityCore")
++    repo_name = branch_override.get("repo", "TrinityCore")
++    repo = github.get_repo(f"{owner}/{repo_name}")
++    last_release = [rl for rl in repo.get_releases() if rl.title.startswith(f'TDB {wow_branch}')][0]
++    last_tags = list(repo.get_tags())
++    # 2. parse all TDB releases and filter them
++    tc_release = parse_tc_release(last_release, last_tags)
++    # 3. update this current branch with this release
++    print(f'updating to {tc_release.version}')
++    tarball_hash = tc_release.tarball_hash
++    with fileinput.FileInput(branch_filename, inplace=True) as file:
++        for line in file:
++            result = re.sub(r'^  version = ".+";', f'  version = "{tc_release.version}";', line)
++            result = re.sub(r'^  commit = ".+";', f'  commit = "{tc_release.commit}";', result)
++            result = re.sub(r'^  hash = ".+";', f'  hash = "{tarball_hash}";', result)
++            print(result, end='')
++
++def main():
++    login_or_token = None
++    selected_branch = sys.argv[1] if len(sys.argv) >= 2 else None
++    if (token := os.environ.get('GITHUB_TOKEN')) is not None:
++        login_or_token = token
++    github = Github(login_or_token=login_or_token)
++
++    if selected_branch is None:
++        for branch in supported_branches:
++            print(f'updating {branch}')
++            update_branch(github, branch)
++    else:
++        print(f'updating {selected_branch}')
++        update_branch(github, selected_branch)
++
++if __name__ == '__main__':
++    main()
