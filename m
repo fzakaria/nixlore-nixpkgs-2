@@ -1,21 +1,21 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Mon, 07 Aug 2023 01:07:36 +0000
-Message-ID: <247357.c1667040413@nixpkgs.nixlore.dev>
-In-Reply-To: <247357@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib.systems.examples: use four component triples for embedded
+Date: Mon, 07 Aug 2023 01:07:47 +0000
+Message-ID: <247490.c1667040507@nixpkgs.nixlore.dev>
+In-Reply-To: <247490@nixpkgs.nixlore.dev>
+References: <247490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1667040413
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247490#issuecomment-1667040507
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Please remove the redundant commits.
-> 
-> They contain useful documentation. Also, it deserves an issue.
+> I'm happy to fix upstream packages further.
 
-Wouldn't that be better off as a source code comment in the top level packages declaration? Right there where the next person might be tempted to upgrade the default emacs version?
+How are you going to fix the precompiled binaries that ARM publishes?
 
-I agree that it's useful to keep the comment, but I don't usually go about perusing every historical commit touching a file to see if a change I'm planning on introducing might have been attempted and reverted. If the information is important enough to let other people know (which I agree it is), well... isn't that's what comments are for after all? :D
+Are you volunteering to fix all the breakage from moving all of our platforms (including `x86_64-linux`) to fully canonical triples?
+
+This has not been thought through.
