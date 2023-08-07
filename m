@@ -1,17 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 1.0.0-beta.5 -> 1.0.0-beta.6
-Date: Mon, 07 Aug 2023 07:31:59 +0000
-Message-ID: <247636.r1564720607@nixpkgs.nixlore.dev>
-In-Reply-To: <247636@nixpkgs.nixlore.dev>
-References: <247636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.numba: fix source hash, and explain upstream .gitattributes
+Date: Mon, 07 Aug 2023 07:32:04 +0000
+Message-ID: <247678.merged.1691393524@nixpkgs.nixlore.dev>
+In-Reply-To: <247678@nixpkgs.nixlore.dev>
+References: <247678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247636#pullrequestreview-1564720607
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247678
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dywedir <dywedir@users.noreply.github.com>
+Merged into staging-next as d23097a8185820e5a13ec93b35daef9b75a076bb.
