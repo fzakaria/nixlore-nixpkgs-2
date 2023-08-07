@@ -1,27 +1,27 @@
-From: "justinlime" <justinlime@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrrtest: init at 2.1.0
-Date: Mon, 07 Aug 2023 10:43:25 +0000
-Message-ID: <247396.rc1285698354@nixpkgs.nixlore.dev>
-In-Reply-To: <247396.rc1285273459@nixpkgs.nixlore.dev>
-References: <247396@nixpkgs.nixlore.dev> <247396.rc1285273459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
+Date: Mon, 07 Aug 2023 11:19:03 +0000
+Message-ID: <247474.rc1285731619@nixpkgs.nixlore.dev>
+In-Reply-To: <247474.rc1285260961@nixpkgs.nixlore.dev>
+References: <247474@nixpkgs.nixlore.dev> <247474.rc1285260961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247396#discussion_r1285698354
-X-GitHub-Login: justinlime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#discussion_r1285731619
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/video/vrrtest/default.nix b/pkgs/tools/video/vrrtest/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
+> @@ -12,7 +12,7 @@ cmakePcfileCheckPhase() {
 > [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    mainProgram = "vrrtest";
-> +    description = "Tool testing variable refresh rates";
-> +    homepage = "https://github.com/Nixola/VRRTest";
-> +    license = licenses.zlib;
-> +    platforms = platforms.all;
+>              } 1>&2
+>          fi
+> -    done < <(find "${!outputDev}" -iname "*.pc" -print0)
+> +    done < <(find "${!outputDev}" -regextype posix-extended -iregex '.*\.(pc|cmake)' -print0)
+>  }
+> 
+> -postFixupHooks+=(cmakePcfileCheckPhase)
+> +postFixupHooks+=(cmakeImproperPrefixUsageCheckPhase)
 
-Done
+Fine. I was just trying to understand it.
