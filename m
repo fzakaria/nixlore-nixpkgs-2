@@ -1,44 +1,57 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "Joerie de Gram" <j.de.gram@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] kicad: 7.0.2 -> 7.0.6
-Date: Mon, 07 Aug 2023 20:45:55 +0000
-Message-ID: <247816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kicad: 7.0.2 -> 7.0.6
+Date: Mon, 07 Aug 2023 20:45:56 +0000
+Message-ID: <247816.patch.122318ad41d6@nixpkgs.nixlore.dev>
+In-Reply-To: <247816@nixpkgs.nixlore.dev>
+References: <247816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247816/commits/122318ad41d606af5393cc8fd70123fbdd7c1800
 X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport of (multiple) bugfix updates already in master. There's a small leftover diff to master, but those changes seem related to tests - presumably when the derivation is used to build the development version of Kicad.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Additional note
-
-@evils - you seem to have committed recent minor version bumps on master, could you tag future similar PRs for backporting?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247816
-base-commit: 19e8c15d08060861e218a161dfb83ca0669dff8c
+ .../science/electronics/kicad/versions.nix    | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
+index 2c8161188819..f52e6aa89048 100644
+--- a/pkgs/applications/science/electronics/kicad/versions.nix
++++ b/pkgs/applications/science/electronics/kicad/versions.nix
+@@ -3,23 +3,23 @@
+ {
+   "kicad" = {
+     kicadVersion = {
+-      version =			"7.0.2";
++      version =			"7.0.6";
+       src = {
+-        rev =			"6a45011f421d65a241e1df4a2dc720819922f343";
+-        sha256 =		"0san7pjgvd8niwrki722qb6y46r71rlyspqp43pmkiz55dmz52zx";
++        rev =			"c1a1259ded090202d87d49f4eb4e42f367764622";
++        sha256 =		"1bifg73id0grn37a4n5wpq440z9xz14q0fvkva5vajx0xfd34llv";
+       };
+     };
+     libVersion = {
+-      version =			"7.0.2";
++      version =			"7.0.6";
+       libSources = {
+-        symbols.rev =		"22ed11504c140fded542eeb104cdb02e0a65672e";
+-        symbols.sha256 =	"0aah92rb8yx00z0xwx9z7xn5rrw4cc3z35gr7c0bnb49hiak01jc";
+-        templates.rev =		"331068741c80fee8195646d3dee40f3b840495e7";
++        symbols.rev =		"b591556d93f52d3394b45f3f4c7d1b89f0caacc7";
++        symbols.sha256 =	"0p60dvig7xx8svzsgp871r0aix2m95bmzg3snz372nmgnza2nnvf";
++        templates.rev =		"39d8fccb7400713f3f917799d8b770ad3e786963";
+         templates.sha256 =	"1qi20mrsfn4fxmr1fyphmil2i9p2nzmwk5rlfchc5aq2194nj3lq";
+-        footprints.rev =	"e187e2dfa9bd04d91cad0d875049ab56780b6e32";
+-        footprints.sha256 =	"1qrdznfd4a6kzwd4aaijkpyjy0xnrmi66isq9z52652a8s6ja48v";
+-        packages3d.rev =	"6374ae3db8b43a4d779185b7017fcfe0e1f32590";
+-        packages3d.sha256 =	"1nkk4325jh89vh52ykfnf9pz1k3jk5017gz6r2cia2v4b3jadi31";
++        footprints.rev =	"5fca0686ef0d6c4a9eafb307e346c7b9444e8045";
++        footprints.sha256 =	"0fqnviaxsai0xwyq8xq5ks26j4vd390ns6h6lr0fx2ikv1ghaml5";
++        packages3d.rev =	"6acf40ee68422ea952c3ba8078bbe4cc05d64bff";
++        packages3d.sha256 =	"0dmssyhqd94d9wj8w7g7xjan560b2rwcs540sgl0rc77cw2jify8";
+       };
+     };
+   };
