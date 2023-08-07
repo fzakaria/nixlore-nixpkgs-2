@@ -1,23 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.systems.examples: use four component triples for embedded
-Date: Mon, 07 Aug 2023 22:10:23 +0000
-Message-ID: <247490.rc1286422681@nixpkgs.nixlore.dev>
-In-Reply-To: <247490.rc1286413826@nixpkgs.nixlore.dev>
-References: <247490@nixpkgs.nixlore.dev> <247490.rc1286413826@nixpkgs.nixlore.dev>
+Subject: Re: sway-contrib has changed repo
+Date: Mon, 07 Aug 2023 22:16:23 +0000
+Message-ID: <247231.c1668646822@nixpkgs.nixlore.dev>
+In-Reply-To: <247231@nixpkgs.nixlore.dev>
+References: <247231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247490#discussion_r1286422681
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247231#issuecomment-1668646822
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -80,7 +80,7 @@ in lib.init bootStages ++ [
->               (hostPlatform.isLinux && !buildPlatform.isLinux)
->               [ buildPackages.patchelf ]
->          ++ lib.optional
-> -             (let f = p: !p.isx86 || builtins.elem p.libc [ "musl" "wasilibc" "relibc" ] || p.isiOS || p.isGenode;
-> +             (let f = p: !p.isx86 || builtins.elem p.libc [ "musl" "wasilibc" "relibc" ] || p.isiOS || p.isGenode || p.isNone;
+>  I guess nixpkgs-wayland is slightly ahead, and we'll have this problem when nixos-unstable updates sway.
 
-This is the change that most needs to be double-checked.  I'll do that if the general approach is agreeable to you.
+Yes, that's a nixpkgs-wayland problem/regression/bug. Nixpkgs is still fine. We just have to update the package before the next Sway update but it might indeed be best to do this in advance.
