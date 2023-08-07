@@ -1,27 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "justinlime" <justinlime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conjure: init at 0.1.2
-Date: Mon, 07 Aug 2023 10:41:54 +0000
-Message-ID: <247536.rc1285697034@nixpkgs.nixlore.dev>
-In-Reply-To: <247536.patch.e099e0185b81@nixpkgs.nixlore.dev>
-References: <247536@nixpkgs.nixlore.dev> <247536.patch.e099e0185b81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrrtest: init at 2.1.0
+Date: Mon, 07 Aug 2023 10:42:55 +0000
+Message-ID: <247396.rc1285697901@nixpkgs.nixlore.dev>
+In-Reply-To: <247396.rc1285273311@nixpkgs.nixlore.dev>
+References: <247396@nixpkgs.nixlore.dev> <247396.rc1285273311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247536#discussion_r1285697034
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247396#discussion_r1285697901
+X-GitHub-Login: justinlime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/conjure/default.nix b/pkgs/applications/graphics/conjure/default.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/tools/video/vrrtest/default.nix b/pkgs/tools/video/vrrtest/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +  dontWrapGApps = true;
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "vrrtest";
+> +  version = "2.1.0";
 > +
-> +  preFixup = ''
-> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Magically transform your images with Conjure";
+> +  src = fetchFromGitHub {
+> +    owner = "Nixola";
+> +    repo = "VRRTest";
+> +    rev = "79bd724e24f551471a9f86513e3bd4f820ac1739";
 
-Remove "with Conjure" from description to not repeat the package name?
+Done
