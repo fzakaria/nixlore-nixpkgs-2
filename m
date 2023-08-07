@@ -1,13 +1,13 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bonk: init at 0.3.2
-Date: Mon, 07 Aug 2023 04:25:55 +0000
-Message-ID: <194560.rc1285364431@nixpkgs.nixlore.dev>
+Date: Mon, 07 Aug 2023 05:29:01 +0000
+Message-ID: <194560.rc1285391398@nixpkgs.nixlore.dev>
 In-Reply-To: <194560.rc1285205758@nixpkgs.nixlore.dev>
 References: <194560@nixpkgs.nixlore.dev> <194560.rc1285205758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194560#discussion_r1285364431
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194560#discussion_r1285391398
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-I am not sure why we need meta.mainProgram when the executable name is same as the pname?
+Haha, see this https://github.com/NixOS/nixpkgs/pull/246386
