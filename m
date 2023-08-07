@@ -1,118 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] spyder: 5.4.2 -> 5.4.5
-Date: Mon, 07 Aug 2023 14:54:37 +0000
-Message-ID: <247752.patch.aebf0589bdee@nixpkgs.nixlore.dev>
-In-Reply-To: <247752@nixpkgs.nixlore.dev>
-References: <247752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frogmouth: 0.8.0 -> 0.9.0
+Date: Mon, 07 Aug 2023 14:55:33 +0000
+Message-ID: <247753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247752/commits/aebf0589bdee4d622773e927486c90b0d82003c3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247753
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/spyder/default.nix         | 14 ++++-------
- .../spyder/dont-clear-pythonpath.patch        | 24 -------------------
- 2 files changed, 4 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/development/python-modules/spyder/dont-clear-pythonpath.patch
+Diff: https://github.com/Textualize/frogmouth/compare/v0.8.0...v0.9.0
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index c1de80fc5161..aa2412b344d6 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -7,19 +7,16 @@
- , cloudpickle
- , cookiecutter
- , diff-match-patch
--, flake8
- , intervaltree
- , jedi
- , jellyfish
- , keyring
- , matplotlib
--, mccabe
- , nbconvert
- , numpy
- , numpydoc
- , psutil
- , pygments
--, pylint
- , pylint-venv
- , pyls-spyder
- , pyopengl
-@@ -28,7 +25,6 @@
- , python-lsp-server
- , pyxdg
- , pyzmq
--, pycodestyle
- , qdarkstyle
- , qstylizer
- , qtawesome
-@@ -41,24 +37,21 @@
- , textdistance
- , three-merge
- , watchdog
-+, yapf
- }:
- 
- buildPythonPackage rec {
-   pname = "spyder";
--  version = "5.4.2";
-+  version = "5.4.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-L8zgT7M7N+P5/9FQgf6ab7afUQXC1afzwUjAp6yKxC8=";
-+    hash = "sha256-/9p/8avjy1c3Dwos9Byx03kfVrRofVQus+Ae5beFnmo=";
-   };
- 
--  patches = [
--    ./dont-clear-pythonpath.patch
--  ];
--
-   nativeBuildInputs = [
-     pyqtwebengine.wrapQtAppsHook
-   ];
-@@ -99,6 +92,7 @@ buildPythonPackage rec {
-     textdistance
-     three-merge
-     watchdog
-+    yapf
-   ] ++ python-lsp-server.optional-dependencies.all;
- 
-   # There is no test for spyder
-diff --git a/pkgs/development/python-modules/spyder/dont-clear-pythonpath.patch b/pkgs/development/python-modules/spyder/dont-clear-pythonpath.patch
-deleted file mode 100644
-index cb2a37930715..000000000000
---- a/pkgs/development/python-modules/spyder/dont-clear-pythonpath.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--Don't remove sys.path entries that come from PYTHONPATH, or else the app cannot
--be used in Nixpkgs.
--
--Author: Bjørn Forsman <bjorn.forsman@gmail.com>
--diff -uNr spyder-5.4.0.orig/spyder/app/start.py spyder-5.4.0/spyder/app/start.py
----- spyder-5.4.0.orig/spyder/app/start.py	2022-08-30 02:02:28.000000000 +0200
--+++ spyder-5.4.0/spyder/app/start.py	2023-01-02 11:38:28.138744879 +0100
--@@ -6,16 +6,8 @@
-- # (see spyder/__init__.py for details)
-- # -----------------------------------------------------------------------------
-- 
---# Remove PYTHONPATH paths from sys.path before other imports to protect against
---# shadowed standard libraries.
-- import os
-- import sys
---if os.environ.get('PYTHONPATH'):
---    for path in os.environ['PYTHONPATH'].split(os.pathsep):
---        try:
---            sys.path.remove(path.rstrip(os.sep))
---        except ValueError:
---            pass
-- 
-- # Standard library imports
-- import ctypes
+Changelog: https://github.com/Textualize/frogmouth/blob/v0.9.0/ChangeLog.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247753
+base-commit: 9c214e307cb28e7dec16ed73f86d679582ac65fd
