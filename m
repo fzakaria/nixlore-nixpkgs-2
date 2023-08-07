@@ -1,19 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rust: hooks: fix cross compilation
-Date: Mon, 07 Aug 2023 01:03:09 +0000
-Message-ID: <247442.c1667037992@nixpkgs.nixlore.dev>
-In-Reply-To: <247442@nixpkgs.nixlore.dev>
-References: <247442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprdim: 2.0.1 -> 2.1.0
+Date: Mon, 07 Aug 2023 01:03:44 +0000
+Message-ID: <247554.r1564416350@nixpkgs.nixlore.dev>
+In-Reply-To: <247554@nixpkgs.nixlore.dev>
+References: <247554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247442#issuecomment-1667037992
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247554#pullrequestreview-1564416350
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:tada: :tada: :tada: 
+Approved.
 
-pkgsCross.aarch64-multiplatform.python3Packages.adblock on x86_64-linux — [Success](https://github.com/NixOS/nixpkgs/pull/247442/checks?check_run_id=15661915572)
-
-:tada: :tada: :tada:
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
