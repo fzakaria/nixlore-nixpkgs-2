@@ -1,34 +1,23 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "sagehane" <sagehane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: remove suggestion about the order of arguments
-Date: Mon, 07 Aug 2023 13:31:52 +0000
-Message-ID: <247424.rc1285873273@nixpkgs.nixlore.dev>
-In-Reply-To: <247424@nixpkgs.nixlore.dev>
-References: <247424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zigHook: support zig 0.11
+Date: Mon, 07 Aug 2023 13:32:41 +0000
+Message-ID: <247437.c1667867587@nixpkgs.nixlore.dev>
+In-Reply-To: <247437@nixpkgs.nixlore.dev>
+References: <247437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247424#discussion_r1285873273
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247437#issuecomment-1667867587
+X-GitHub-Login: sagehane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -196,7 +196,20 @@
-> [...]
-> +  6. options (e.g. `extraModules`);
-> +  7. Boolean flags (e.g. `enableSDL`);
-> +  8. `buildPackages`;
-> +  9. Darwin-related arguments (e.g. `darwin`, `IOKit`, `Metal`).
-> +
-> +  Each item is optional, in the sense it should not be included when not needed (e.g. if there is no need for `buildPackages`, then it should not be included).
-> +
-> +  Inside each item of the hierarchy above, the arguments should be in "ASCIIbetical" order, (e.g. `SDL` comes before `Xaw3d`, that comes before `alsa-lib`, that comes before `assemblyscript`).
+There's a flaw in this approach to support Zig 0.11. If the `.preferred_optimize_mode` field is defined to something, the build system won't accept `-Drelease-<mode>=true` and instead only accept `-Doptimize=true`.
 
-```suggestion
-  Inside each item of the hierarchy above, the arguments should be in "ASCIIbetical" order.
-  Example:`SDL`, `Xaw3d`, `alsa-lib`, `assemblyscript`.
-```
+Using the `zigHook` for such projects would fail as Zig rejects unknown flags. Thankfully, I don't think any Zig package in Nixpkgs defines this field yet.
 
-Just make a concrete example, avoid filling words that don't convey information - that it easier to scan. 
+Also, not all projects have their preferred optimisation mode as Safe. As such, I think it would be best to:
+1. Set the default optimisation flag is set to `-Doptimize=true` and make it easily override-able.
+2. Have the maintainer override the default optimisation flag on a per-package basis when the upstream doesn't provide one.
 
-Is there a particular reason for this oddly specific convention though?
+I say this because, unless there is a reason to think otherwise, it's safe to assume the upstream devs know what the best optimisation mode is for their own project.
