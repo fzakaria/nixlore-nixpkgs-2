@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [next] libgit2_1_6: init at 1.6.4
-Date: Mon, 07 Aug 2023 14:38:14 +0000
-Message-ID: <247408.merged.1691419094@nixpkgs.nixlore.dev>
-In-Reply-To: <247408@nixpkgs.nixlore.dev>
-References: <247408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conjure: init at 0.1.2
+Date: Mon, 07 Aug 2023 15:12:10 +0000
+Message-ID: <247536.rc1286023952@nixpkgs.nixlore.dev>
+In-Reply-To: <247536.rc1285697034@nixpkgs.nixlore.dev>
+References: <247536@nixpkgs.nixlore.dev> <247536.rc1285697034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247408
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247536#discussion_r1286023952
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2d99077c50d8e8aa3601936176cceeadd769cb19.
+> diff --git a/pkgs/applications/graphics/conjure/default.nix b/pkgs/applications/graphics/conjure/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Magically transform your images with Conjure";
+
+I fixed it
