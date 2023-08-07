@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea-actions-runner: 0.2.3 -> 0.2.5
-Date: Mon, 07 Aug 2023 17:35:51 +0000
-Message-ID: <247397.c1668310059@nixpkgs.nixlore.dev>
-In-Reply-To: <247397@nixpkgs.nixlore.dev>
-References: <247397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openstacksdk: 1.3.1 -> 1.4.0
+Date: Mon, 07 Aug 2023 17:40:23 +0000
+Message-ID: <247320.r1565865025@nixpkgs.nixlore.dev>
+In-Reply-To: <247320@nixpkgs.nixlore.dev>
+References: <247320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247397#issuecomment-1668310059
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247320#pullrequestreview-1565865025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-247397-to-release-23.05 origin/release-23.05
-cd .worktree/backport-247397-to-release-23.05
-git checkout -b backport-247397-to-release-23.05
-ancref=$(git merge-base 1be476a0c24d455a0b09437f2a8fbc528ab31885 e2b0527318834b3798be16ec98c1024d21de45e1)
-git cherry-pick -x $ancref..e2b0527318834b3798be16ec98c1024d21de45e1
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
