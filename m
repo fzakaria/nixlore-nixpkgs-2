@@ -1,40 +1,91 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pagefind: init at 1.0.3
-Date: Mon, 07 Aug 2023 17:14:31 +0000
-Message-ID: <247773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustc-wasm32: init at 1.70.0
+Date: Mon, 07 Aug 2023 17:14:32 +0000
+Message-ID: <247773.patch.f23952856444@nixpkgs.nixlore.dev>
+In-Reply-To: <247773@nixpkgs.nixlore.dev>
+References: <247773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773/commits/f23952856444fe39fad622a0db9eae55cd0f6fe8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR packages [pagefind](https://pagefind.app/) by @cloudcannon ([pagefind source](https://github.com/cloudcannon/pagefind)), which can generate a low-bandwidth search index for nearly any static website. I've tested [the use case documented here](https://pagefind.app/docs/ui-usage/) on a huge HTML soup, and it worked wonders.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247773
-base-commit: b6fb0591e004cb6ffa47ab4edee06da8a38f9500
+ pkgs/servers/ldap/lldap/default.nix | 20 ++------------------
+ pkgs/top-level/all-packages.nix     | 16 ++++++++++++++++
+ 2 files changed, 18 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+index 44678a71db1e..3527f33f060d 100644
+--- a/pkgs/servers/ldap/lldap/default.nix
++++ b/pkgs/servers/ldap/lldap/default.nix
+@@ -7,6 +7,7 @@
+ , nixosTests
+ , rustPlatform
+ , rustc
++, rustc-wasm32
+ , stdenv
+ , wasm-bindgen-cli
+ , wasm-pack
+@@ -15,23 +16,6 @@
+ 
+ let
+ 
+-  # replace with upstream wasm rustc, after resolution of
+-  # https://github.com/NixOS/nixpkgs/issues/89426
+-  rustc-wasm = (rustc.override {
+-    stdenv = stdenv.override {
+-      targetPlatform = stdenv.targetPlatform // {
+-        parsed = {
+-          cpu.name = "wasm32";
+-          vendor.name = "unknown";
+-          kernel.name = "unknown";
+-          abi.name = "unknown";
+-        };
+-      };
+-    };
+-  }).overrideAttrs (attrs: {
+-    configureFlags = attrs.configureFlags ++ ["--set=build.docs=false"];
+-  });
+-
+   wasm-bindgen-84 = wasm-bindgen-cli.override {
+     version = "0.2.84";
+     hash = "sha256-0rK+Yx4/Jy44Fw5VwJ3tG243ZsyOIBBehYU54XP/JGk=";
+@@ -71,7 +55,7 @@ let
+     pname = commonDerivationAttrs.pname + "-frontend";
+ 
+     nativeBuildInputs = [
+-      wasm-pack wasm-bindgen-84 binaryen which rustc-wasm rustc-wasm.llvmPackages.lld
++      wasm-pack wasm-bindgen-84 binaryen which rustc-wasm32 rustc-wasm32.llvmPackages.lld
+     ];
+ 
+     buildPhase = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b9bb66eb682f..8e9cddabc6fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16864,6 +16864,22 @@ with pkgs;
+ 
+   inherit (rustPackages) cargo cargo-auditable cargo-auditable-cargo-wrapper clippy rustc rustPlatform;
+ 
++  # https://github.com/NixOS/nixpkgs/issues/89426
++  rustc-wasm32 = (rustc.override {
++    stdenv = stdenv.override {
++      targetPlatform = stdenv.targetPlatform // {
++        parsed = {
++          cpu.name = "wasm32";
++          vendor.name = "unknown";
++          kernel.name = "unknown";
++          abi.name = "unknown";
++        };
++      };
++    };
++  }).overrideAttrs (old: {
++    configureFlags = old.configureFlags ++ ["--set=build.docs=false"];
++  });
++
+   makeRustPlatform = callPackage ../development/compilers/rust/make-rust-platform.nix { };
+ 
+   buildRustCrate = callPackage ../build-support/rust/build-rust-crate { };
