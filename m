@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] glibc: 2.37-39 -> 2.38-23
-Date: Mon, 07 Aug 2023 07:41:13 +0000
-Message-ID: <247401.c1667353125@nixpkgs.nixlore.dev>
-In-Reply-To: <247401@nixpkgs.nixlore.dev>
-References: <247401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kernel: fix passthru.tests
+Date: Mon, 07 Aug 2023 07:45:25 +0000
+Message-ID: <247520.r1564719637@nixpkgs.nixlore.dev>
+In-Reply-To: <247520@nixpkgs.nixlore.dev>
+References: <247520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247401#issuecomment-1667353125
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247520#pullrequestreview-1564719637
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased the commit to `staging-next`, so that we have a more certain comparison base and created https://hydra.nixos.org/jobset/nixpkgs/pr-247401-glibc-2.38 (x86_64-linux only, for now)
+Not sure what to think. I feel like this complication of the `all-tests.nix` code is going to be the final nail in the coffin. Maybe that's ok if it solves the problem at hand and we burn it later.
