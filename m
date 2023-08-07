@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sagemaker: 2.173.0 -> 2.175.0
-Date: Mon, 07 Aug 2023 13:43:56 +0000
-Message-ID: <247741.patch.f49a188bb462@nixpkgs.nixlore.dev>
-In-Reply-To: <247741@nixpkgs.nixlore.dev>
-References: <247741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.6.1 -> 1.7.0
+Date: Mon, 07 Aug 2023 13:44:09 +0000
+Message-ID: <247721.merged.1691415849@nixpkgs.nixlore.dev>
+In-Reply-To: <247721@nixpkgs.nixlore.dev>
+References: <247721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247741/commits/f49a188bb462063d361f129ff5e3bec78efde88d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247721
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index c45a72916467..ab2d25c2b50f 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.173.0";
-+  version = "2.175.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "aws";
-     repo = "sagemaker-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Fzkw37bRBbCD7VBIsN4Qkk6dI0Qh4Gvt5TJbnoUuPCs=";
-+    hash = "sha256-7wITaGTHazC34bUF78ZFXFQYz48g1fZlPE8jvIBvE9w=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as a4e6a339a96b967ad6c7903e7381704ab843b1c1.
