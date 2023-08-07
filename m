@@ -1,15 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.icoextract: add exe-thumbnailer
-Date: Mon, 07 Aug 2023 00:32:41 +0000
-Message-ID: <247020.r1564405162@nixpkgs.nixlore.dev>
-In-Reply-To: <247020@nixpkgs.nixlore.dev>
-References: <247020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] add mpiCheckPhaseHook
+Date: Mon, 07 Aug 2023 00:37:12 +0000
+Message-ID: <246867.c1667025561@nixpkgs.nixlore.dev>
+In-Reply-To: <246867@nixpkgs.nixlore.dev>
+References: <246867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247020#pullrequestreview-1564405162
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246867#issuecomment-1667025561
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Did _most_ of a rebuild on macos 10.15, didn't spot any new failures..
