@@ -1,38 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] merkaartor: add patch for exiv2 0.28
-Date: Mon, 07 Aug 2023 17:30:03 +0000
-Message-ID: <247774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] merkaartor: add patch for exiv2 0.28
+Date: Mon, 07 Aug 2023 17:30:04 +0000
+Message-ID: <247774.patch.c35ae8c34f68@nixpkgs.nixlore.dev>
+In-Reply-To: <247774@nixpkgs.nixlore.dev>
+References: <247774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247774/commits/c35ae8c34f689a3cdd1c8507410f79714493f69c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247774
-base-commit: 6fca6f9d5b7c8a8bb872445e20a4294a6b025596
+ pkgs/applications/misc/merkaartor/default.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/merkaartor/default.nix b/pkgs/applications/misc/merkaartor/default.nix
+index eda540427bbd..c8ac515571c7 100644
+--- a/pkgs/applications/misc/merkaartor/default.nix
++++ b/pkgs/applications/misc/merkaartor/default.nix
+@@ -1,9 +1,10 @@
+-{ mkDerivation
+-, lib
++{ lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , qmake
+ , qttools
++, wrapQtAppsHook
+ , qttranslations
+ , gdal
+ , proj
+@@ -15,7 +16,7 @@
+ , withZbar ? false, zbar
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "merkaartor";
+   version = "0.19.0";
+ 
+@@ -23,10 +24,18 @@ mkDerivation rec {
+     owner = "openstreetmap";
+     repo = "merkaartor";
+     rev = version;
+-    sha256 = "sha256-I3QNCXzwhEFa8aOdwl3UJV8MLZ9caN9wuaaVrGFRvbQ=";
++    hash = "sha256-I3QNCXzwhEFa8aOdwl3UJV8MLZ9caN9wuaaVrGFRvbQ=";
+   };
+ 
+-  nativeBuildInputs = [ qmake qttools ];
++  patches = [
++    (fetchpatch {
++      name = "exiv2-0.28.patch";
++      url = "https://github.com/openstreetmap/merkaartor/commit/1e20d2ccd743ea5f8c2358e4ae36fead8b9390fd.patch";
++      hash = "sha256-aHjJLKYvqz7V0QwUIg0SbentBe+DaCJusVqy4xRBVWo=";
++    })
++  ];
++
++  nativeBuildInputs = [ qmake qttools wrapQtAppsHook ];
+ 
+   buildInputs = [ gdal proj qtsvg qtwebengine ]
+     ++ lib.optional withGeoimage exiv2
