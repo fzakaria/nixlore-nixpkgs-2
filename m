@@ -1,21 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.systems.examples: use four component triples for embedded
-Date: Mon, 07 Aug 2023 01:07:47 +0000
-Message-ID: <247490.c1667040507@nixpkgs.nixlore.dev>
-In-Reply-To: <247490@nixpkgs.nixlore.dev>
-References: <247490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turso-cli: init at 0.79.0
+Date: Mon, 07 Aug 2023 01:08:21 +0000
+Message-ID: <247244.rc1285294198@nixpkgs.nixlore.dev>
+In-Reply-To: <247244.rc1285161387@nixpkgs.nixlore.dev>
+References: <247244@nixpkgs.nixlore.dev> <247244.rc1285161387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247490#issuecomment-1667040507
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247244#discussion_r1285294198
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm happy to fix upstream packages further.
+> diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "turso-cli";
+> +    rev = "v${version}";
+> +    hash = "sha256-5ucStAFe3lZgnGMI0fRw1E4T60+9nglNbZnzrjRmRgk=";
+> +  };
+> +
+> +  vendorHash = "sha256-+F9I6+f7Sm5qhBAoXCMKjV/jFY0fyVIk0NKBQNNI+qM=";
+> +
+> +  doCheck = false;
 
-How are you going to fix the precompiled binaries that ARM publishes?
-
-Are you volunteering to fix all the breakage from moving all of our platforms (including `x86_64-linux`) to fully canonical triples?
-
-This has not been thought through.
+Ok, can you please add a comment here explaining in one sentence why they are disabled?
