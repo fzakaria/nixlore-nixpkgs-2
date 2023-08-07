@@ -1,15 +1,28 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minimal-bootstrap.gcc46: init at 4.6.4
-Date: Mon, 07 Aug 2023 08:34:48 +0000
-Message-ID: <247583.merged.1691397288@nixpkgs.nixlore.dev>
-In-Reply-To: <247583@nixpkgs.nixlore.dev>
-References: <247583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.asyncua: 1.0.2 -> 1.0.3
+Date: Mon, 07 Aug 2023 08:36:08 +0000
+Message-ID: <247675.c1667436194@nixpkgs.nixlore.dev>
+In-Reply-To: <247675@nixpkgs.nixlore.dev>
+References: <247675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247583
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247675#issuecomment-1667436194
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d646a138aafe38f3d84cba2d068e4dc0ec561f0.
+Result of `nixpkgs-review pr 247675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- opcua-client-gui
+- opcua-client-gui.dist
+- python310Packages.asyncua
+- python310Packages.asyncua.dist
+- python310Packages.opcua-widgets
+- python310Packages.opcua-widgets.dist
+- python311Packages.asyncua
+- python311Packages.asyncua.dist
+- python311Packages.opcua-widgets
+- python311Packages.opcua-widgets.dist
