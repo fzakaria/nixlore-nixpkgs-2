@@ -1,26 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
-Date: Mon, 07 Aug 2023 20:31:55 +0000
-Message-ID: <247474.rc1286359111@nixpkgs.nixlore.dev>
-In-Reply-To: <247474.rc1285260798@nixpkgs.nixlore.dev>
-References: <247474@nixpkgs.nixlore.dev> <247474.rc1285260798@nixpkgs.nixlore.dev>
+Subject: Re: Problems with tailscale and MagicDNS
+Date: Mon, 07 Aug 2023 20:39:11 +0000
+Message-ID: <247377.c1668548392@nixpkgs.nixlore.dev>
+In-Reply-To: <247377@nixpkgs.nixlore.dev>
+References: <247377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#discussion_r1286359111
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247377#issuecomment-1668548392
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
-> @@ -1,9 +1,9 @@
-> -cmakePcfileCheckPhase() {
-> +cmakeImproperPrefixUsageCheckPhase() {
->      while IFS= read -rd $'\0' file; do
->          grepout=$(grep --line-number '}//nix/store' "$file" || true)
->          if [ -n "$grepout" ]; then
->              {
-> -            echo "Broken paths found in a .pc file! $file"
-> +            echo "Broken paths found in a file! $file"
-
-OK then. Let's make the message more greppable.
+Well, I've set `services.headscale.settings.dns_config.domains = [ "elnu.com" ]` on the headscale server (which is the base domain, headscale is running at `headscale.elnu.com`). I've tried setting `networking.search = [ "elnu.com" ]` as well and it's not making any difference. Any ideas?
