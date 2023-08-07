@@ -1,17 +1,24 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
-Date: Sun, 06 Aug 2023 23:24:47 +0000
-Message-ID: <246897.c1667002682@nixpkgs.nixlore.dev>
-In-Reply-To: <246897@nixpkgs.nixlore.dev>
-References: <246897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.icoextract: add exe-thumbnailer
+Date: Mon, 07 Aug 2023 00:31:43 +0000
+Message-ID: <247020.rc1285286737@nixpkgs.nixlore.dev>
+In-Reply-To: <247020.patch.14bfde910dd7@nixpkgs.nixlore.dev>
+References: <247020@nixpkgs.nixlore.dev> <247020.patch.14bfde910dd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1667002682
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247020#discussion_r1285286737
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The issue is that if the bootloader or another OS (when you dual boot) modifies files on the ESP, these modifications are not accounted for when you mirror the ESP via the mechanism from this PR. If you just rsync the entire ESP to a different location, you also copy these modifications.
+> diff --git a/pkgs/development/python-modules/icoextract/default.nix b/pkgs/development/python-modules/icoextract/default.nix
+> @@ -22,10 +22,15 @@ buildPythonPackage rec {
+>      "icoextract"
+>    ];
+>  
+> +  postInstall = ''
+> +    mkdir -p $out/share/thumbnailers
+> +    substituteAll ${./exe-thumbnailer.thumbnailer} $out/share/thumbnailers/exe-thumbnailer.thumbnailer
 
-not if the modifications are done to the slave...
+There is a reason to not copy from source https://github.com/jlu5/icoextract/blob/master/exe-thumbnailer.thumbnailer ?
