@@ -1,18 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] caddy: 2.6.4 -> 2.7.3; nixosTests.caddy: remove etag subtest
-Date: Mon, 07 Aug 2023 21:50:07 +0000
-Message-ID: <247823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] caddy: 2.6.4 -> 2.7.3
+Date: Mon, 07 Aug 2023 21:50:08 +0000
+Message-ID: <247823.patch.014c015367fe@nixpkgs.nixlore.dev>
+In-Reply-To: <247823@nixpkgs.nixlore.dev>
+References: <247823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247823/commits/014c015367fe216b9abdac9a9cc979488a2eac55
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
-
-Supersedes #246859 due to inactivity.
 
 2.7.0-2.7.2 have been skipped due to bugs in the release.
 
@@ -22,28 +20,39 @@ https://github.com/caddyserver/caddy/releases/tag/v2.7.1
 https://github.com/caddyserver/caddy/releases/tag/v2.7.0
 
 diff: https://github.com/caddyserver/caddy/compare/v2.6.4...v2.7.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247823
-base-commit: c72480119a620e6dd3a90a3a3440831686ce514e
+ pkgs/servers/caddy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/caddy/default.nix b/pkgs/servers/caddy/default.nix
+index 4bd159f2c7e4..5d604885edcf 100644
+--- a/pkgs/servers/caddy/default.nix
++++ b/pkgs/servers/caddy/default.nix
+@@ -7,12 +7,12 @@
+ , installShellFiles
+ }:
+ let
+-  version = "2.6.4";
++  version = "2.7.3";
+   dist = fetchFromGitHub {
+     owner = "caddyserver";
+     repo = "dist";
+     rev = "v${version}";
+-    hash = "sha256-SJO1q4g9uyyky9ZYSiqXJgNIvyxT5RjrpYd20YDx8ec=";
++    hash = "sha256-fQhujBYyl2p3cdqyf+LVebPBGxXn2lKMB/dsvTo5+NM=";
+   };
+ in
+ buildGoModule {
+@@ -23,10 +23,10 @@ buildGoModule {
+     owner = "caddyserver";
+     repo = "caddy";
+     rev = "v${version}";
+-    hash = "sha256-3a3+nFHmGONvL/TyQRqgJtrSDIn0zdGy9YwhZP17mU0=";
++    hash = "sha256-KezKMpx3M7rdKXEWf5XUSXqY5SEimACkv3OB/4XccCE=";
+   };
+ 
+-  vendorHash = "sha256-toi6efYZobjDV3YPT9seE/WZAzNaxgb1ioVG4txcuXM=";
++  vendorHash = "sha256-mTHEM+0yakKiy4ZFi+2qakjSlKFyRkbjeXOXdvx+9lA=";
+ 
+   subPackages = [ "cmd/caddy" ];
+ 
