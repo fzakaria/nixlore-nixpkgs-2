@@ -1,21 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-jena-fuseki: 4.8.0 -> 4.9.0, add a test
-Date: Mon, 07 Aug 2023 07:00:41 +0000
-Message-ID: <244495.rc1285455071@nixpkgs.nixlore.dev>
-In-Reply-To: <244495.rc1285274483@nixpkgs.nixlore.dev>
-References: <244495@nixpkgs.nixlore.dev> <244495.rc1285274483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] setup-hooks/strip: print strip stderr if command fails
+Date: Mon, 07 Aug 2023 07:25:44 +0000
+Message-ID: <244400.c1667330430@nixpkgs.nixlore.dev>
+In-Reply-To: <244400@nixpkgs.nixlore.dev>
+References: <244400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244495#discussion_r1285455071
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244400#issuecomment-1667330430
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/apache-jena/fuseki-test.nix b/pkgs/servers/nosql/apache-jena/fuseki-test.nix
-> @@ -0,0 +1,18 @@
-> +{ lib, runCommandNoCC, apache-jena-fuseki, curl }:
+This invocation if `mktemp` creates the file in the current directory, which is bad practice.  We should add `"--tmpdir=$TMPDIR"` or make the template absolute.
 
-Wait but OfBorg passed? Does this need fixing in staging-next or master?
-
-(Separately, ambiguous runCommand being chosen as the name while explicit runCommandNoCC being phased out is a pity)
+_I noticed because one package did `cd $src` during installing, which is a read-only path..._
