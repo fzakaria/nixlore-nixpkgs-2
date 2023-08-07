@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keymapper: init at 2.6.2
-Date: Mon, 07 Aug 2023 14:34:53 +0000
-Message-ID: <247733.r1565476719@nixpkgs.nixlore.dev>
-In-Reply-To: <247733@nixpkgs.nixlore.dev>
-References: <247733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] mu: 1.10.5 -> 1.10.6
+Date: Mon, 07 Aug 2023 14:35:36 +0000
+Message-ID: <247734.r1565480356@nixpkgs.nixlore.dev>
+In-Reply-To: <247734@nixpkgs.nixlore.dev>
+References: <247734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247733#pullrequestreview-1565476719
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247734#pullrequestreview-1565480356
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
