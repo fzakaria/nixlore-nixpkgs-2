@@ -1,17 +1,19 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source-serif: 4.004 -> 4.005
-Date: Mon, 07 Aug 2023 19:01:27 +0000
-Message-ID: <247792.r1565989795@nixpkgs.nixlore.dev>
-In-Reply-To: <247792@nixpkgs.nixlore.dev>
-References: <247792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.116.1 -> 0.117.0
+Date: Mon, 07 Aug 2023 19:03:02 +0000
+Message-ID: <247756.c1668428964@nixpkgs.nixlore.dev>
+In-Reply-To: <247756@nixpkgs.nixlore.dev>
+References: <247756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247792#pullrequestreview-1565989795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247756#issuecomment-1668428964
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 247756` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+  1 package built:
+
+- hugo
