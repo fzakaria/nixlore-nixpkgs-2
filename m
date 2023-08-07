@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tiredofit" <tiredofit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] jing-trang: copy resolver.jar to output
-Date: Mon, 07 Aug 2023 15:13:01 +0000
-Message-ID: <247556.merged.1691421181@nixpkgs.nixlore.dev>
-In-Reply-To: <247556@nixpkgs.nixlore.dev>
-References: <247556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzip3: 1.3.1 -> 1.3.2
+Date: Mon, 07 Aug 2023 20:21:50 +0000
+Message-ID: <247558.r1566096546@nixpkgs.nixlore.dev>
+In-Reply-To: <247558@nixpkgs.nixlore.dev>
+References: <247558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247556
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247558#pullrequestreview-1566096546
+X-GitHub-Login: tiredofit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as d7040eed44a48e044d169f0636930c3719b5b4ca.
+Approved.
+
+Reviewed-by: tiredofit <tiredofit@users.noreply.github.com>
