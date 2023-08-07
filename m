@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib.systems.examples: use four component triples for embedded
-Date: Sun, 06 Aug 2023 23:57:45 +0000
-Message-ID: <247490.c1667009905@nixpkgs.nixlore.dev>
-In-Reply-To: <247490@nixpkgs.nixlore.dev>
-References: <247490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-cli: 1.14.17 -> 1.14.23
+Date: Mon, 07 Aug 2023 00:36:38 +0000
+Message-ID: <247519.merged.1691368598@nixpkgs.nixlore.dev>
+In-Reply-To: <247519@nixpkgs.nixlore.dev>
+References: <247519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247490#issuecomment-1667009905
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247519
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I lean heavily towards this approach. If we discover further issues I'm happy to fix upstream packages further.
-
-To me the basic truth is that if we don't proactively weed out the accidental complexity that is out there, no one else will. So yes we're pioneering, and there are risks, but someone has got to.
+Merged into master as 5a8e9243812ba528000995b294292d3b5e120947.
