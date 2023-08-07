@@ -1,92 +1,22 @@
-From: "Mostly Void" <7rat13@gmail.com>
+From: "sagehane" <sagehane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bws: init at 0.3.0
-Date: Mon, 07 Aug 2023 13:09:19 +0000
-Message-ID: <247739.patch.92f913236615@nixpkgs.nixlore.dev>
-In-Reply-To: <247739@nixpkgs.nixlore.dev>
-References: <247739@nixpkgs.nixlore.dev>
+Subject: Re: `zig.hook` probably shouldn't rely on `-Dcpu=baseline`
+Date: Mon, 07 Aug 2023 13:12:50 +0000
+Message-ID: <247719.c1667835280@nixpkgs.nixlore.dev>
+In-Reply-To: <247719@nixpkgs.nixlore.dev>
+References: <247719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247739/commits/92f91323661546184f11b1492c2fb8e714cd62b4
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247719#issuecomment-1667835280
+X-GitHub-Login: sagehane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bws/default.nix | 53 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/tools/security/bws/default.nix
+Ah, sorry, I must have missed the comment here:
+https://github.com/NixOS/nixpkgs/blob/6acf0bf645f8826940bc7aca9efd46fbdae69eae/pkgs/development/compilers/zig/setup-hook.sh#L3-L21
 
-diff --git a/pkgs/tools/security/bws/default.nix b/pkgs/tools/security/bws/default.nix
-new file mode 100644
-index 000000000000..5c3987319109
---- /dev/null
-+++ b/pkgs/tools/security/bws/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, oniguruma
-+, openssl
-+, stdenv
-+, darwin
-+, python3
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "bws";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "bitwarden";
-+    repo = "sdk";
-+    rev = "bws-v${version}";
-+    hash = "sha256-o+tmO9E881futhA/fN6+EX2yEBKnKUmKk/KilIt5vYY=";
-+  };
-+
-+  cargoHash = "sha256-nmsAfXNn1nqmqHzGD7jl2JNrif/nJycCJZWZYjv7G4c=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs =
-+    [
-+      oniguruma
-+      openssl
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      darwin.apple_sdk.frameworks.Security
-+    ];
-+
-+  env = {
-+    PYO3_PYTHON = "${python3}/bin/python3";
-+    RUSTONIG_SYSTEM_LIBONIG = true;
-+  };
-+
-+  buildAndTestSubdir = "crates/bws";
-+
-+  meta = {
-+    changelog = "https://github.com/bitwarden/sdk/blob/${src.rev}/CHANGELOG.md";
-+    description = "Bitwarden Secrets Manager CLI";
-+    homepage = "https://github.com/bitwarden/sdk";
-+    license = lib.licenses.unfree; # BITWARDEN SOFTWARE DEVELOPMENT KIT LICENSE AGREEMENT
-+    mainProgram = "bws";
-+    maintainers = with lib.maintainers; [ dit7ya ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3f69dc95745..6fec4d7e3ae5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4336,6 +4336,8 @@ with pkgs;
- 
-   bwbasic = callPackage ../development/interpreters/bwbasic { };
- 
-+  bws = callPackage ../tools/security/bws { };
-+
-   byobu = callPackage ../tools/misc/byobu {
-     # Choices: [ tmux screen ];
-     textual-window-manager = tmux;
+>Hopefully they [the necessary features] will be implemented in future releases of Zig. When this happens, this flagset should be revisited accordingly.
+
+With this in mind, I guess my issue is kind of meaningless because it's true that the code will have to change in the foreseeable future and people can worry about it then.
+
+But sure, let me rephrase what I was trying to say. I think it would still be more preferable to properly pass a target triple than relying on `-Dcpu=baseline`. I'm not quite sure how cross-compilation works on Nix (still trying to figure out https://nixos.org/manual/nixpkgs/stable/#chap-cross), but wouldn't `-Dcpu=baseline` cross-compile use the `buildPlatform` instead of the `hostPlatform` as the target and thus always fail?
