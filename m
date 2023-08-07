@@ -1,28 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "locnide" <locnide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] capstone: 4.0.2 -> 5.0.1
-Date: Mon, 07 Aug 2023 17:36:46 +0000
-Message-ID: <245527.rc1286197573@nixpkgs.nixlore.dev>
-In-Reply-To: <245527@nixpkgs.nixlore.dev>
-References: <245527@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_xanmod_latest.ddcci-driver
+Date: Mon, 07 Aug 2023 18:58:30 +0000
+Message-ID: <245395.c1668423796@nixpkgs.nixlore.dev>
+In-Reply-To: <245395@nixpkgs.nixlore.dev>
+References: <245395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245527#discussion_r1286197573
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245395#issuecomment-1668423796
+X-GitHub-Login: locnide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/capstone/capstone4.nix b/pkgs/development/python-modules/capstone/capstone4.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +, setuptools
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "capstone";
-> +  version = lib.getVersion capstone_4;
-> +
-> +  src = capstone_4.src;
+> mr is [available](https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/merge_requests/13) so it's a matter of fetching and patching
 
-```suggestion
+Hello, how do you make an overlay for a kernel module ?
+
+I’ve tried 
+
+```nix
+  nixpkgs.overlays = [
+    (self: super: {
+      linuxPackages_zen = super.linuxPackages_zen.extend (kself: ksuper: {
+        ddcci_driver = ksuper.ddcci-driver.overrideAttrs (oldAttrs: {
+          patches =
+            (oldAttrs.patches or [])
+            ++ [
+              (super.fetchpatch {
+                url = "https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/merge_requests/13.patch";
+                hash = lib.fakeHash;
+              })
+            ];
+        });
+      });
+    })
+  ];
+
 ```
+but can’t get it to work (it doesn’t change the package nor fetch the patch). I’ve searched for examples or tutorials but haven’t found any :confused:
