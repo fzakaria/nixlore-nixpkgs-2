@@ -1,19 +1,15 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vcpkg: init at 2023-08-02
-Date: Mon, 07 Aug 2023 13:20:03 +0000
-Message-ID: <240543.c1667846450@nixpkgs.nixlore.dev>
-In-Reply-To: <240543@nixpkgs.nixlore.dev>
-References: <240543@nixpkgs.nixlore.dev>
+Subject: Re: uwsgi 2.0.21: python plugin doesn't work
+Date: Mon, 07 Aug 2023 13:25:20 +0000
+Message-ID: <240391.c1667854682@nixpkgs.nixlore.dev>
+In-Reply-To: <240391@nixpkgs.nixlore.dev>
+References: <240391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240543#issuecomment-1667846450
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240391#issuecomment-1667854682
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey sorry to leave you without news for a while. I have an idea to make vcpkg much less brittle, and probably on par with the quality that would be expected with a nix package.
-
-Instead of tricking vcpkg into thinking the root is in the home directory, I'm thinking of leaving the root to be in the nix store and telling vcpkg to do filesystem mutation elsewhere. This is possible as far as I know since vcpkg allows to change the location of everything except the license file and the lock file.
-
-The problem is the lock file. An easy solution would be to simply make vcpkg not taking a lock (there's a cmd option for that!), but we could go a step further and implement our own locking with flock or something similar.
+Was this fixed? Should I open a PR?
