@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Waf: refactor
-Date: Mon, 07 Aug 2023 09:16:51 +0000
-Message-ID: <243758.rc1285602523@nixpkgs.nixlore.dev>
-In-Reply-To: <243758.rc1285384261@nixpkgs.nixlore.dev>
-References: <243758@nixpkgs.nixlore.dev> <243758.rc1285384261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyabc: pin wxPython
+Date: Mon, 07 Aug 2023 09:34:18 +0000
+Message-ID: <243787.rc1285622438@nixpkgs.nixlore.dev>
+In-Reply-To: <243787.rc1285476219@nixpkgs.nixlore.dev>
+References: <243787@nixpkgs.nixlore.dev> <243787.rc1285476219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243758#discussion_r1285602523
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1285622438
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/waf/setup-hook.sh b/pkgs/development/tools/build-managers/waf/setup-hook.sh
-> @@ -38,15 +42,11 @@ wafConfigurePhase() {
+> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
+> @@ -1,7 +1,22 @@
 > [...]
-> -fi
-> -
->  wafBuildPhase () {
->      runHook preBuild
 >  
->      # set to empty if unset
-> -    : ${wafFlags=}
-> +    : "${wafFlags=}"
+> -# requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
+> -python39.pkgs.buildPythonApplication {
+> +let
+> +  # requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
+> +  python = python39.override {
+> +    packageOverrides = self: super: {
+> +      # currently broken with 4.2.1
 
-Shellcheck complained about the previous form.
+can't find example in `<nixpkgs>` to reproduce the issue, so maybe it's not necessary anymore, but was before
