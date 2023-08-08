@@ -1,40 +1,45 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <k@galkowski.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl.pkgs.nsb-cga: add missing dependency on sb-cga
-Date: Tue, 08 Aug 2023 23:25:25 +0000
-Message-ID: <248039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbcl.pkgs.nsb-cga: add missing dependency on sb-cga
+Date: Tue, 08 Aug 2023 23:25:26 +0000
+Message-ID: <248039.patch.0e814ccf803d@nixpkgs.nixlore.dev>
+In-Reply-To: <248039@nixpkgs.nixlore.dev>
+References: <248039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248039/commits/0e814ccf803dfc08e5e270b502bf386fa5884bb8
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix #248034
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248039
-base-commit: 90470003541507c3a419c84a9f22f5f78e1acbdc
+ pkgs/development/lisp-modules/packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+index 61f57f076266..5d26f33f45e5 100644
+--- a/pkgs/development/lisp-modules/packages.nix
++++ b/pkgs/development/lisp-modules/packages.nix
+@@ -799,6 +799,22 @@ let
+     ];
+   };
+ 
++  sb-cga = build-asdf-system {
++    pname = "sb-cga";
++    version = "1.0.1";
++    src = pkgs.fetchFromGitHub {
++      owner = "nikodemus";
++      repo = "sb-cga";
++      rev = "9a554ea1c01cac998ff7eaa5f767bc5bcdc4c094";
++      sha256 = "sha256-iBM+VXu6JRqGmeIFzfXbGot+elvangmfSpDB7DjFpPg";
++    };
++    lispLibs = [ super.alexandria ];
++  };
++
++  nsb-cga = super.nsb-cga.overrideLispAttrs (oa: {
++    lispLibs = oa.lispLibs ++ [ self.sb-cga ];
++  });
++
+   });
+ 
+ in packages
