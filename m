@@ -1,15 +1,25 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.purs-tidy: add meta.mainProgram
-Date: Tue, 08 Aug 2023 08:39:59 +0000
-Message-ID: <247768.c1669177453@nixpkgs.nixlore.dev>
-In-Reply-To: <247768@nixpkgs.nixlore.dev>
-References: <247768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages.hahomematic: 2023.7.3 -> 2023.8.2
+Date: Tue, 08 Aug 2023 08:42:42 +0000
+Message-ID: <247885.c1669181802@nixpkgs.nixlore.dev>
+In-Reply-To: <247885@nixpkgs.nixlore.dev>
+References: <247885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247768#issuecomment-1669177453
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247885#issuecomment-1669181802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I'll merge this once it passes ofborg eval.
+Result of `nixpkgs-review pr 247885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python310Packages.hahomematic
+- python310Packages.hahomematic.dist
+
+  2 packages built:
+
+- python311Packages.hahomematic
+- python311Packages.hahomematic.dist
