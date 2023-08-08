@@ -1,64 +1,40 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot use a different xdg desktop portal with hyprland
-Date: Tue, 08 Aug 2023 15:16:56 +0000
-Message-ID: <247952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] arp-scan: set meta.mainProgram
+Date: Tue, 08 Aug 2023 15:22:10 +0000
+Message-ID: <247953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247952
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Setting `programs.hyprland.portalPackage` to a pkg that isn't `xdg-desktop-portal-hyprland` causes the following error when applying the Nixos configuration:
+## Description of changes
 
-```
-error: function 'anonymous lambda' called with unexpected argument 'hyprland-share-picker'
-```
+#246386
 
-This seems to be caused by this override: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/hyprland.nix#L9-L13
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-Set the following in your Nixos Configuration, using the unstable channel:
-
-```nix
-programs.hyprland = {
-  enable = true;   
-  portalPackage = pkgs.xdg-desktop-portal-wlr;
-};
-```
-
-### Expected behavior
-
-The specified package, `xdg-desktop-portal-wlr`, is used as xdg portal and the nixos configuration switch completes successfully.
-
-### Additional context
-
-I looked into doing this because the default portal for hyprland does not work anymore with screen sharing a window or region, and only works with a full screen. This stopped working when I switched from 23.05 to unstable. [I reported this issue upstream](https://github.com/hyprwm/xdg-desktop-portal-hyprland/issues/74) but I am unable to use a different portal due to this Nix issue.
-
-I guess it would also be good to understand if that screen share problem is a Nix problem and not an upstream one.
-
-### Notify maintainers
-
-I think @fufexan maintains hyperland on Nix.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.43, NixOS, 23.11 (Tapir), 23.11pre511168.5a8e9243812b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"home-manager, nixos"`
- - channels(fazo): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247952
+GitHub: https://github.com/NixOS/nixpkgs/pull/247953
+base-commit: fba2eab4c00006d2e1b0ff1bf11b31f38e38962d
