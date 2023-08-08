@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{jax,jaxlib}: update to 0.4.14
-Date: Tue, 08 Aug 2023 08:03:25 +0000
-Message-ID: <246712.c1669117027@nixpkgs.nixlore.dev>
-In-Reply-To: <246712@nixpkgs.nixlore.dev>
-References: <246712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmp: 6.2.1 -> 6.3.0
+Date: Tue, 08 Aug 2023 08:20:54 +0000
+Message-ID: <246850.r1566762860@nixpkgs.nixlore.dev>
+In-Reply-To: <246850@nixpkgs.nixlore.dev>
+References: <246850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246712#issuecomment-1669117027
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246850#pullrequestreview-1566762860
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked array_record packaging, so we are downloading a x86_64-linux wheel which definitely won't work on aarch64-linux.
+Approved.
+
+Built on:
+- [x] `x86_64-linux` workstation packageset
+- [x] `powerpc64le-linux` workstation packageset
+- [x] `aarch64-linux` laptop packageset (cross from `x86_64-linux`)
+- [x] `mips64el-linux` mixed `n32`/`64` router packageset (cross from `x86_64-linux`)
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
