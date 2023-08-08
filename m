@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spike: don't assume naming of cross C compiler
-Date: Tue, 08 Aug 2023 14:20:46 +0000
-Message-ID: <247924.merged.1691504446@nixpkgs.nixlore.dev>
-In-Reply-To: <247924@nixpkgs.nixlore.dev>
-References: <247924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-bootstrap5: init at 23.3
+Date: Tue, 08 Aug 2023 14:20:57 +0000
+Message-ID: <247896.merged.1691504457@nixpkgs.nixlore.dev>
+In-Reply-To: <247896@nixpkgs.nixlore.dev>
+References: <247896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247924
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247896
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75a8378befebd4e5d0add0983750576c7871b6ee.
+Merged into master as 31ad2720603835dbf3765a8c6fef85b9fc336ce0.
