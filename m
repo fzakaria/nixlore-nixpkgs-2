@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meta.hydraPlatforms: allow patterns
-Date: Sun, 06 Aug 2023 05:00:39 +0000
-Message-ID: <212194.closed.1691298039@nixpkgs.nixlore.dev>
-In-Reply-To: <212194@nixpkgs.nixlore.dev>
-References: <212194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nextcloud: Move options into now freeForm extraOptions
+Date: Tue, 08 Aug 2023 10:25:53 +0000
+Message-ID: <212430.c1669347880@nixpkgs.nixlore.dev>
+In-Reply-To: <212430@nixpkgs.nixlore.dev>
+References: <212430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212194
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212430#issuecomment-1669347880
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fyi I may need a few days until I get to review this, so please wait before considering a merge :)
