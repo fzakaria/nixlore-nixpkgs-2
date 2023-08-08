@@ -1,18 +1,27 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nim2: init 2.0.0
-Date: Tue, 08 Aug 2023 11:39:27 +0000
-Message-ID: <246800.c1669451317@nixpkgs.nixlore.dev>
-In-Reply-To: <246800@nixpkgs.nixlore.dev>
-References: <246800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: Add maxConcurrentRenewals option
+Date: Tue, 08 Aug 2023 12:28:45 +0000
+Message-ID: <246665.rc1287046159@nixpkgs.nixlore.dev>
+In-Reply-To: <246665.rc1286993884@nixpkgs.nixlore.dev>
+References: <246665@nixpkgs.nixlore.dev> <246665.rc1286993884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800#issuecomment-1669451317
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246665#discussion_r1287046159
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-spry 0.9.0 fails to build due to:
-```
-/nix/store/j4kxh4xxlb58dwl99qippw9mwdp5dx1w-snappy-0.1.0/snappy.nim(482, 3) Error: undeclared identifier: 'shallowCopy'
-```
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -428,6 +428,34 @@ let
+> [...]
+> +      conf = certConfigs."${cert}";
+> +      # Same logic for leader as in accountTargets definition
+> +      leader = builtins.head accountGroupedCerts."${conf.accountHash}";
+> +    in {
+> +      name = "acme-${cert}";
+> +      value = mkMerge [
+> +        conf.renewService
+> +        (optionalAttrs (iPaired < numCerts && leader.cert != cert) {
+
+Ah yes that's a bug. 0 should result in no relations
