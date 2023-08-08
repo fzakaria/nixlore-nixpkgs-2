@@ -1,17 +1,29 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-device: allow nix-copy for root/nixos user
-Date: Tue, 08 Aug 2023 04:05:02 +0000
-Message-ID: <247751.r1566435849@nixpkgs.nixlore.dev>
-In-Reply-To: <247751@nixpkgs.nixlore.dev>
-References: <247751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirtd: added QEMU hook option
+Date: Tue, 08 Aug 2023 04:10:00 +0000
+Message-ID: <247679.rc1286574375@nixpkgs.nixlore.dev>
+In-Reply-To: <247679.patch.f38bae46dbe2@nixpkgs.nixlore.dev>
+References: <247679@nixpkgs.nixlore.dev> <247679.patch.f38bae46dbe2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247751#pullrequestreview-1566435849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247679#discussion_r1286574375
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -337,6 +345,17 @@ in
+> [...]
+>            ln -s --force ${ovmfpackage}/FV/OVMF_VARS.fd /run/${dirName}/nix-ovmf/
+>          '')}
+> +
+> +        ${if cfg.qemu.hook != null then ''
+> +          # copy qemu hook script
+> +          mkdir -p /var/lib/libvirt/hooks
+> +          chmod 755 /var/lib/libvirt/hooks
+> +          cp -f ${cfg.qemu.hook} /var/lib/libvirt/hooks/qemu
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+```suggestion
+          ln -sf ${cfg.qemu.hook} /var/lib/libvirt/hooks/qemu
+```
