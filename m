@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libextractor: add patch for exiv2 0.28
-Date: Tue, 08 Aug 2023 13:56:58 +0000
-Message-ID: <247884.merged.1691503018@nixpkgs.nixlore.dev>
-In-Reply-To: <247884@nixpkgs.nixlore.dev>
-References: <247884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Populate meta.pkgConfigModules for more packages
+Date: Tue, 08 Aug 2023 13:58:35 +0000
+Message-ID: <247939.rc1287167279@nixpkgs.nixlore.dev>
+In-Reply-To: <247939.rc1287138822@nixpkgs.nixlore.dev>
+References: <247939@nixpkgs.nixlore.dev> <247939.rc1287138822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247884
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247939#discussion_r1287167279
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6bdba9c9438c380575d5e157cd0385f60f13957.
+> diff --git a/pkgs/development/libraries/libdatrie/default.nix b/pkgs/development/libraries/libdatrie/default.nix
+> @@ -42,5 +42,6 @@ stdenv.mkDerivation rec {
+>      license = licenses.lgpl21Plus;
+>      platforms = platforms.unix;
+>      maintainers = with maintainers; [ ];
+> +    pkgConfigModules = [ "datrie-2.0" ];
+
+Oh, we are only checking whether the attribute exists …
