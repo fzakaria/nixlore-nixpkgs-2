@@ -1,40 +1,58 @@
-From: "Intuinewin" <Intuinewin@users.noreply.github.com>
+From: "Antoine Labarussias" <antoinelabarussias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: 1.2.15.828.g79f41970 -> 1.2.17.834.g26ee1129
-Date: Tue, 08 Aug 2023 13:15:52 +0000
-Message-ID: <247940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: 1.2.15.828.g79f41970 -> 1.2.17.834.g26ee1129
+Date: Tue, 08 Aug 2023 13:15:53 +0000
+Message-ID: <247940.patch.07cfdb2219bc@nixpkgs.nixlore.dev>
+In-Reply-To: <247940@nixpkgs.nixlore.dev>
+References: <247940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247940/commits/07cfdb2219bc32de7c2eb41b81090d356c0afbb0
 X-GitHub-Login: Intuinewin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates Spotify to 1.2.17.834.g26ee1129 for Darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247940
-base-commit: 6e4f56287ae27866891299507fdb48c936d06f74
+ pkgs/applications/audio/spotify/darwin.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotify/darwin.nix b/pkgs/applications/audio/spotify/darwin.nix
+index 69c260a7bdb1..25899ad16783 100644
+--- a/pkgs/applications/audio/spotify/darwin.nix
++++ b/pkgs/applications/audio/spotify/darwin.nix
+@@ -9,17 +9,17 @@
+ stdenv.mkDerivation {
+   inherit pname;
+ 
+-  version = "1.2.15.828.g79f41970";
++  version = "1.2.17.834.g26ee1129";
+ 
+   src = if stdenv.isAarch64 then (
+     fetchurl {
+-      url = "https://web.archive.org/web/20230710021420/https://download.scdn.co/SpotifyARM64.dmg";
+-      sha256 = "sha256-1X0Mln47uYs5l1t+5BFBk5lLnXZgnSqZLX41yA91I0s=";
++      url = "https://web.archive.org/web/20230808124344/https://download.scdn.co/SpotifyARM64.dmg";
++      sha256 = "sha256-u22hIffuCT6DwN668TdZXYedY9PSE7ZnL+ITK78H7FI=";
+     })
+   else (
+     fetchurl {
+-      url = "https://web.archive.org/web/20230710021726/https://download.scdn.co/Spotify.dmg";
+-      sha256 = "sha256-CmKZx8Ad0w6STBN0O4Sc4XqidOM6fCl74u2sI8w+Swk=";
++      url = "https://web.archive.org/web/20230808124637/https://download.scdn.co/Spotify.dmg";
++      sha256 = "sha256-aaYMbZpa2LvyBeXmEAjrRYfYqbudhJHR/hvCNTsNQmw=";
+     });
+ 
+   nativeBuildInputs = [ undmg ];
+@@ -27,8 +27,12 @@ stdenv.mkDerivation {
+   sourceRoot = ".";
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/Applications
+     cp -r *.app $out/Applications
++
++    runHook postInstall
+   '';
+ 
+   meta = meta // {
