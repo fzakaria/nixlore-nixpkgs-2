@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] termusic: 0.7.10 -> 0.7.11
-Date: Tue, 08 Aug 2023 20:19:30 +0000
-Message-ID: <247425.rc1287648679@nixpkgs.nixlore.dev>
-In-Reply-To: <247425.rc1287549342@nixpkgs.nixlore.dev>
-References: <247425@nixpkgs.nixlore.dev> <247425.rc1287549342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elinks: use gentoo patch to fix perl 5.38.0 support
+Date: Tue, 08 Aug 2023 20:31:57 +0000
+Message-ID: <247547.c1670266793@nixpkgs.nixlore.dev>
+In-Reply-To: <247547@nixpkgs.nixlore.dev>
+References: <247547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425#discussion_r1287648679
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247547#issuecomment-1670266793
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
-> @@ -1,31 +1,38 @@
-> [...]
->  , alsa-lib
->  , darwin
->  }:
->  
->  rustPlatform.buildRustPackage rec {
->    pname = "termusic";
-> -  version = "0.7.10";
-> +  version = "v0.7.11";
-
-Ok got it. I fully agree.
+Awesome, thank you @doronbehar for tending to the ramifications of the Perl update, and thank you @vcunat for the quick merge! :-)
