@@ -1,45 +1,60 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor-browser-bundle-bin: deprecate useHardenedMalloc
-Date: Tue, 08 Aug 2023 23:33:02 +0000
-Message-ID: <248040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser-bundle-bin: deprecate useHardenedMalloc
+Date: Tue, 08 Aug 2023 23:33:03 +0000
+Message-ID: <248040.patch.4823d1bf38a9@nixpkgs.nixlore.dev>
+In-Reply-To: <248040@nixpkgs.nixlore.dev>
+References: <248040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248040/commits/4823d1bf38a937f0d7482bd399e0e535681e48c6
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #146401
-
-Providing a different memory allocator via `LD_PRELOAD` doesn't even (fully) work because Firefox statically links jemalloc (see [bugzilla](https://bugzilla.mozilla.org/show_bug.cgi?id=1668674)). The only way around this is building Firefox with `--disable-jemalloc` and Tor Browser's official builds don't do this.
-
-I think it would actually be best just to remove the `useHardenedMalloc` option altogether.
-This PR sets the default value of `useHardenedMalloc` to `false` and adds a deprecation warning.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Set useHardenedMalloc to false by default & add deprecation warning.
+graphene-hardened-malloc cannot fully replace Tor Browser's statically linked jemalloc & can cause issues.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248040
-base-commit: f7505dcd226f9cf9f558c8b303659f6476b65a97
+ .../browsers/tor-browser-bundle-bin/default.nix       | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index ee31f79a5752..4cece29ef949 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -47,7 +47,7 @@
+ # Hardening
+ , graphene-hardened-malloc
+ # Whether to use graphene-hardened-malloc
+-, useHardenedMalloc ? true
++, useHardenedMalloc ? null
+ 
+ # Whether to disable multiprocess support
+ , disableContentSandbox ? false
+@@ -56,7 +56,10 @@
+ , extraPrefs ? ""
+ }:
+ 
+-let
++lib.warnIf (useHardenedMalloc != null)
++  "tor-browser-bundle-bin: useHardenedMalloc is deprecated and enabling it can cause issues"
++
++(let
+   libPath = lib.makeLibraryPath libPkgs;
+ 
+   libPkgs = [
+@@ -268,7 +271,7 @@ stdenv.mkDerivation rec {
+     GeoIPv6File $TBB_IN_STORE/TorBrowser/Data/Tor/geoip6
+     EOF
+ 
+-    WRAPPER_LD_PRELOAD=${lib.optionalString useHardenedMalloc
++    WRAPPER_LD_PRELOAD=${lib.optionalString (useHardenedMalloc == true)
+       "${graphene-hardened-malloc}/lib/libhardened_malloc.so"}
+ 
+     WRAPPER_XDG_DATA_DIRS=${lib.concatMapStringsSep ":" (x: "${x}/share") [
+@@ -477,4 +480,4 @@ stdenv.mkDerivation rec {
+     license = licenses.free;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+   };
+-}
++})
