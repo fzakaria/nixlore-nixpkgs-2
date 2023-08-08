@@ -1,40 +1,43 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wasmer: 4.0.0 -> 4.2.0
-Date: Tue, 08 Aug 2023 02:13:35 +0000
-Message-ID: <247847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wasmer: 4.0.0 -> 4.1.1
+Date: Tue, 08 Aug 2023 02:13:36 +0000
+Message-ID: <247847.patch.399f01d509b0@nixpkgs.nixlore.dev>
+In-Reply-To: <247847@nixpkgs.nixlore.dev>
+References: <247847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247847/commits/399f01d509b0a53d8e1486ea94215378783acc46
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wasmerio/wasmer/compare/refs/tags/v4.0.0...v4.2.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/wasmerio/wasmer/compare/refs/tags/v4.0.0...v4.1.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247847
-base-commit: 2941ef946217b2a0da24b81340131bc5c36c4054
+ pkgs/development/interpreters/wasmer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+index f5a334c4165c..2ee833136af9 100644
+--- a/pkgs/development/interpreters/wasmer/default.nix
++++ b/pkgs/development/interpreters/wasmer/default.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmer";
+-  version = "4.0.0";
++  version = "4.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wasmerio";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-vpIvoKvIqXgJ6MtuqM3dryR8nxLB/diLyQYcuGkZDLU=";
++    hash = "sha256-862XDe/kmqlInu6bBvAsuR+6nYZ2Bsg+CApl1z0Epzo=";
+   };
+ 
+-  cargoHash = "sha256-1Gx8MLPAA/LV9jdK8gkztcsjltju0ousETLEiTEAaEo=";
++  cargoHash = "sha256-mDTFJwQ4ONQXJGg54w0P2HUBzNjgeq+i/nFI952Ozow=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
