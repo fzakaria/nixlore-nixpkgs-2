@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: p11-kit (cross-compilation from x86_64 to aarch64)
-Date: Tue, 08 Aug 2023 05:42:27 +0000
-Message-ID: <245969.closed.1691473347@nixpkgs.nixlore.dev>
-In-Reply-To: <245969@nixpkgs.nixlore.dev>
-References: <245969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-defer: init at unstable-2022-06-13
+Date: Tue, 08 Aug 2023 05:49:43 +0000
+Message-ID: <245899.c1668947737@nixpkgs.nixlore.dev>
+In-Reply-To: <245899@nixpkgs.nixlore.dev>
+References: <245899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245969
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245899#issuecomment-1668947737
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1051
