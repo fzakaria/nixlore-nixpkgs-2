@@ -1,18 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "cd155" <cd155@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dolphin file manager doesn't create PDF and DJVU thumbnails
-Date: Mon, 17 Jul 2023 23:17:52 +0000
-Message-ID: <153983.c1639022684@nixpkgs.nixlore.dev>
-In-Reply-To: <153983@nixpkgs.nixlore.dev>
-References: <153983@nixpkgs.nixlore.dev>
+Subject: Re: `buildFHSUserEnv` doesn't works with nix-shell shebang `-i` pattern
+Date: Tue, 08 Aug 2023 19:49:51 +0000
+Message-ID: <153693.c1670216526@nixpkgs.nixlore.dev>
+In-Reply-To: <153693@nixpkgs.nixlore.dev>
+References: <153693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153983#issuecomment-1639022684
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/153693#issuecomment-1670216526
+X-GitHub-Login: cd155
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, logs (with `QT_LOGGING_RULES="org.kde.dolphin=true"`) unfortunately aren't useful at all:
-```
-org.kde.dolphin: Failed to generate hover sequence preview #n for file "file:///path/to/file.pdf" (attempt n/3)
-```
+Do you know if anyone has figured out a workaround for this problem?
