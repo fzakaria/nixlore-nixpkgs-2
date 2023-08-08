@@ -1,28 +1,15 @@
-From: "ISibboI" <ISibboI@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: coreutils not on scope at install-grub.pl
-Date: Tue, 08 Aug 2023 13:17:17 +0000
-Message-ID: <241356.c1669597718@nixpkgs.nixlore.dev>
+Date: Tue, 08 Aug 2023 14:49:45 +0000
+Message-ID: <241356.c1669771117@nixpkgs.nixlore.dev>
 In-Reply-To: <241356@nixpkgs.nixlore.dev>
 References: <241356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-1669597718
-X-GitHub-Login: ISibboI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-1669771117
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the guidance! I have now changed line 209 in `/nix/store/ka7qp6wsjzss72x0zrswh7rp42f4rv97-nixos-install/bin/nixos-install` from
-`umount -R "$mountPoint" && rmdir "$mountPoint"`
-to
-` umount -R "$mountPoint" && echo "now doing rmdir in nixos-install" && rmdir "$mountPoint" && echo "rmdir in nixos-install was successful"`
-
-Now my log ends with:
-```
-now doing rmdir in nixos-install
-/nix/var/nix/profiles/system/sw/bin/bash: line 10: rmdir: command not found
-```
-
-So clearly, the offending `rmdir` is the one in `nixos-install` at line 209.
-
-How do I get coreutils in scope for that one?
+You can add `pkgs.coreutils` [here](https://github.com/NixOS/nixpkgs/blob/bcb02bd1a55d589a813013c9f30d5ae33ee4c09e/nixos/modules/installer/tools/tools.nix#L26)
