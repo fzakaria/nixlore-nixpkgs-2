@@ -1,15 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmp: 6.2.1 -> 6.3.0
-Date: Tue, 08 Aug 2023 08:21:01 +0000
-Message-ID: <246850.merged.1691482861@nixpkgs.nixlore.dev>
-In-Reply-To: <246850@nixpkgs.nixlore.dev>
-References: <246850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.dvc, dvc, dvc-with-remotes: move to python-modules since dvclive depends on it
+Date: Tue, 08 Aug 2023 08:28:34 +0000
+Message-ID: <247019.c1669158123@nixpkgs.nixlore.dev>
+In-Reply-To: <247019@nixpkgs.nixlore.dev>
+References: <247019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246850
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247019#issuecomment-1669158123
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 35dad375a1aeb22b80e1e98849dd078c3081ebd8.
+Result of `nixpkgs-review pr 247019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
