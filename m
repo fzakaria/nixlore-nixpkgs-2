@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upspin: init at unstable-2023-02-05
-Date: Tue, 08 Aug 2023 06:31:22 +0000
-Message-ID: <224850.merged.1691476282@nixpkgs.nixlore.dev>
-In-Reply-To: <224850@nixpkgs.nixlore.dev>
-References: <224850@nixpkgs.nixlore.dev>
+Subject: Re: more-exhaustive stdenv-exercising expression (non-Hydra)
+Date: Tue, 08 Aug 2023 08:30:03 +0000
+Message-ID: <225048.c1669160866@nixpkgs.nixlore.dev>
+In-Reply-To: <225048@nixpkgs.nixlore.dev>
+References: <225048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224850
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225048#issuecomment-1669160866
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fa3ab255cc06650c7af686f78365ce5a57dc785.
+Closed by https://github.com/NixOS/nixpkgs/pull/243321
