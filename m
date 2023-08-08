@@ -1,21 +1,27 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: neovim-nightly (darwin)
-Date: Tue, 08 Aug 2023 07:10:01 +0000
-Message-ID: <229275.c1669032526@nixpkgs.nixlore.dev>
-In-Reply-To: <229275@nixpkgs.nixlore.dev>
-References: <229275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flottbot: init at 0.11.0
+Date: Tue, 08 Aug 2023 09:56:06 +0000
+Message-ID: <229444.rc1286891051@nixpkgs.nixlore.dev>
+In-Reply-To: <229444.rc1285741567@nixpkgs.nixlore.dev>
+References: <229444@nixpkgs.nixlore.dev> <229444.rc1285741567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229275#issuecomment-1669032526
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229444#discussion_r1286891051
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Roberto (the `lpeg` maintainer) never got back to me.
+> diff --git a/pkgs/applications/networking/flottbot/default.nix b/pkgs/applications/networking/flottbot/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    sha256 = "538c2SkyOYmm84yM0svbPeJtSIMHRI6mot8MIP5wBfc=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-6j1nQBlFqd78v/CNV7ivwYZ5CEzGh+An6xcQr4dAkAs=";
+> +
+> +  subPackages = [ ];
+> +
+> +  doCheck = false; # Tries to do some networking :(
 
-Since I'm not a MacOS user, I won't be putting any more effort into this.
-
-I suggest you [reach out to him](https://www.inf.puc-rio.br/~roberto/) and send him a patch based on @nifoc's workaround.
-
-If it doesn't get accepted, you could create a `liblpeg` package in `nixpkgs`.
+Don't really remember. Maybe they removed/fixed that test case in `0.12.0`. I'll try agian.
