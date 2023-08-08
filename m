@@ -1,41 +1,38 @@
-From: "Janik H" <janik@aq0.de>
+From: "TheTallestJJ" <TheTallestJJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-zsh-completions: unstable-2023-01-30 -> 0.5.0
-Date: Tue, 08 Aug 2023 12:41:58 +0000
-Message-ID: <247934.patch.7991f984ad40@nixpkgs.nixlore.dev>
-In-Reply-To: <247934@nixpkgs.nixlore.dev>
-References: <247934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zbctl: 8.0.6 -> 8.2.11
+Date: Tue, 08 Aug 2023 12:42:00 +0000
+Message-ID: <247935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247934/commits/7991f984ad40e598d4b0d7518206f95381039735
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247935
+X-GitHub-Login: TheTallestJJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nix-community/nix-zsh-completions/compare/6a1bfc024481bdba568f2ced65e02f3a359a7692...0.4.4
-(cherry picked from commit 20f42c44e1e6bdf5431a3f5d90a087a92eca1422)
----
- pkgs/shells/zsh/nix-zsh-completions/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
-index 5c3c43fc44ab..32565af35be9 100644
---- a/pkgs/shells/zsh/nix-zsh-completions/default.nix
-+++ b/pkgs/shells/zsh/nix-zsh-completions/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "nix-zsh-completions";
--  version = "unstable-2023-01-30";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "nix-zsh-completions";
--    rev = "6a1bfc024481bdba568f2ced65e02f3a359a7692";
--    hash = "sha256-aXetjkl5nPuYHHyuX59ywXF+4Xg+PUCV6Y2u+g18gEk=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-DKvCpjAeCiUwD5l6PUW7WlEvM0cNZEOk41IiVXoh9D8=";
-   };
- 
-   strictDeps = true;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247935
+base-commit: 432f8cb2e590e30569e45aea33ec60ef9dac3d63
