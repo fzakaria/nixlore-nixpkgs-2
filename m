@@ -1,43 +1,62 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] ast-grep: 0.10.0 -> 0.11.0
-Date: Tue, 08 Aug 2023 07:08:43 +0000
-Message-ID: <247870.patch.5e1c46c2daa1@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] rsbkb: 1.1 -> 1.2
+Date: Tue, 08 Aug 2023 07:08:44 +0000
+Message-ID: <247870.patch.8a22de0a8486@nixpkgs.nixlore.dev>
 In-Reply-To: <247870@nixpkgs.nixlore.dev>
 References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/5e1c46c2daa1f8168725c330870144708df204c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/8a22de0a84861ff6be372009bffb5165967b1593
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/development/tools/misc/ast-grep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/text/rsbkb/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/ast-grep/default.nix b/pkgs/development/tools/misc/ast-grep/default.nix
-index 6eef36d3c1c8..40924e195de5 100644
---- a/pkgs/development/tools/misc/ast-grep/default.nix
-+++ b/pkgs/development/tools/misc/ast-grep/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/tools/text/rsbkb/default.nix b/pkgs/tools/text/rsbkb/default.nix
+index 19ec2bcf7b14..fd02babac0b0 100644
+--- a/pkgs/tools/text/rsbkb/default.nix
++++ b/pkgs/tools/text/rsbkb/default.nix
+@@ -1,29 +1,29 @@
+-{ lib,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  enableAppletSymlinks ? true,
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, enableAppletSymlinks ? true
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "ast-grep";
--  version = "0.10.0";
-+  version = "0.11.0";
+   pname = "rsbkb";
+-  version = "1.1";
++  version = "1.2";
  
    src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     rev = version;
--    hash = "sha256-Il7VJyp4iIo8KrFHRoE4QptgzlJGKr+Npp2IkjDx/vc=";
-+    hash = "sha256-chx37D0y05nIlXmP4SsWvsO+36BV7drTYpJCgMIl5xA=";
+     owner = "trou";
+     repo = "rsbkb";
+     rev = "release-${version}";
+-    hash = "sha256-SqjeH0eOo+upSfPWh2IW75p1VHMqmzAbCchDrXhvMxs=";
++    hash = "sha256-Y6YTjEbefNUPcl6rNYWVZLGZYTUPr5pvfLabS+zDWqA=";
    };
+-  cargoSha256 = "N3Xlw2JzTjqWLiVNCZaomsWQl330kGVlwdz4Gf05TGU=";
++
++  cargoHash = "sha256-RMX+ZdPaqtqRJvhHFJJrPZnBGwQwZSCXNg1oNo+v2+8=";
  
--  cargoHash = "sha256-KReLBqdXtef20tULasw47wrm5k+qUBwo8tPiOTvD9cQ=";
-+  cargoHash = "sha256-VfuBee2F2FxhcTE1JwosFgQI9+stzDuOHfpLv25rcNw=";
+   # Setup symlinks for all the utilities,
+   # busybox style
+-  postInstall = lib.optionalString enableAppletSymlinks
+-    ''
++  postInstall = lib.optionalString enableAppletSymlinks ''
+     cd $out/bin || exit 1
+     path="$(realpath --canonicalize-missing ./rsbkb)"
+     for i in $(./rsbkb list) ; do ln -s $path $i ; done
+-    '';
++  '';
  
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+   meta = with lib; {
+     description = "Command line tools to encode/decode things";
