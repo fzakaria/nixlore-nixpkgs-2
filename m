@@ -1,42 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.aesara: 2.8.12 -> 2.9.1
-Date: Tue, 08 Aug 2023 08:37:59 +0000
-Message-ID: <247892.patch.ec0d4a948656@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.aeppl: 0.1.4 -> 0.1.5
+Date: Tue, 08 Aug 2023 08:38:00 +0000
+Message-ID: <247892.patch.c4a8d6ace524@nixpkgs.nixlore.dev>
 In-Reply-To: <247892@nixpkgs.nixlore.dev>
 References: <247892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247892/commits/ec0d4a94865610ceea1f0a2d06d6a001af51cea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247892/commits/c4a8d6ace5243859ef29a229f3a9a3f2c4513ca0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aesara/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/aesara-devs/aeppl/compare/refs/tags/v0.1.4...v0.1.5
 
-diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
-index 1d6abad17b49..4e1435133f77 100644
---- a/pkgs/development/python-modules/aesara/default.nix
-+++ b/pkgs/development/python-modules/aesara/default.nix
-@@ -23,16 +23,16 @@
+Changelog: https://github.com/aesara-devs/aeppl/releases/tag/v0.1.5
+---
+ pkgs/development/python-modules/aeppl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aeppl/default.nix b/pkgs/development/python-modules/aeppl/default.nix
+index f2ef99998a5f..1633be12bb97 100644
+--- a/pkgs/development/python-modules/aeppl/default.nix
++++ b/pkgs/development/python-modules/aeppl/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "aesara";
--  version = "2.8.12";
-+  version = "2.9.1";
-   format = "pyproject";
+   pname = "aeppl";
+-  version = "0.1.4";
++  version = "0.1.5";
+   format = "setuptools";
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "aesara-devs";
-     repo = "aesara";
-     rev = "refs/tags/rel-${version}";
--    hash = "sha256-lRc0IGpxkSnVeziFOYX7f99P7WNvz1KHy73qMPrU24I=";
-+    hash = "sha256-eanFkEiuPzm4InLd9dFmoLs/IOofObn9NIzaqzINdMQ=";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-y2JQxHztLEORoqVikOD/pSF5+WJRo/f8XyZKVDx2Ybs=";
++    hash = "sha256-mqBbXwWJwQA2wSHuEdBeXQMfTIcgwYEjpq8AVmOjmHM=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
