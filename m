@@ -1,34 +1,42 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nix-channel: only try to remove the nix-channel binary if it exists
-Date: Tue, 08 Aug 2023 09:47:47 +0000
-Message-ID: <247902.patch.5b9258b84dda@nixpkgs.nixlore.dev>
-In-Reply-To: <247902@nixpkgs.nixlore.dev>
-References: <247902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] airgeddon: 11.11 -> 11.20
+Date: Tue, 08 Aug 2023 09:48:03 +0000
+Message-ID: <247903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247902/commits/5b9258b84dda6db8eff1510b85fa16813116c7aa
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247903
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It may not be there if `system.disableInstallerTools = true`.
+Diff: https://github.com/v1s1t0r1sh3r3/airgeddon/compare/refs/tags/v11.11...v11.20
 
-(cherry picked from commit b825f65c90107d5ae49cb5fdcd0c52532f60fc42)
+Changelog: https://github.com/v1s1t0r1sh3r3/airgeddon/blob/v11.20/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/config/nix-channel.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index bac3969bcc03..fead36e3f43d 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -86,7 +86,7 @@ in
-       '';
- 
-     environment.extraSetup = mkIf (!cfg.channel.enable) ''
--      rm $out/bin/nix-channel
-+      rm --force $out/bin/nix-channel
-     '';
- 
-     # NIX_PATH has a non-empty default according to Nix docs, so we don't unset
+GitHub: https://github.com/NixOS/nixpkgs/pull/247903
+base-commit: 9331708da6f6596e1e702a98c43dd7685156683a
