@@ -1,72 +1,40 @@
-From: =?utf-8?q?Kier=C3=A1n_Meinhardt?= <kmein@posteo.de>
+From: "foolnotion" <foolnotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.visualizer: init at unstable-2021-07-10
-Date: Tue, 08 Aug 2023 19:00:03 +0000
-Message-ID: <247990.patch.7f588939355d@nixpkgs.nixlore.dev>
-In-Reply-To: <247990@nixpkgs.nixlore.dev>
-References: <247990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boilr: init at 1.9.4
+Date: Tue, 08 Aug 2023 19:05:32 +0000
+Message-ID: <247991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247990/commits/7f588939355d41902aa6949e0d1bb734505a40e5
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247991
+X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/mpv/scripts/default.nix             |  1 +
- .../video/mpv/scripts/visualizer.nix          | 34 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/video/mpv/scripts/visualizer.nix
+## Description of changes
 
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index 1a2bb9260840..62c4e8bf9aa0 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -20,6 +20,7 @@ lib.recurseIntoAttrs
-     thumbfast = callPackage ./thumbfast.nix { };
-     thumbnail = callPackage ./thumbnail.nix { };
-     uosc = callPackage ./uosc.nix { };
-+    visualizer = callPackage ./visualizer.nix { };
-     vr-reversal = callPackage ./vr-reversal.nix { };
-     webtorrent-mpv-hook = callPackage ./webtorrent-mpv-hook.nix { };
-     cutter = callPackage ./cutter.nix { };
-diff --git a/pkgs/applications/video/mpv/scripts/visualizer.nix b/pkgs/applications/video/mpv/scripts/visualizer.nix
-new file mode 100644
-index 000000000000..a248b63d503a
---- /dev/null
-+++ b/pkgs/applications/video/mpv/scripts/visualizer.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+stdenvNoCC.mkDerivation {
-+  pname = "visualizer";
-+  version = "unstable-2021-07-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "mfcc64";
-+    repo = "mpv-scripts";
-+    rev = "a0cd87eeb974a4602c5d8086b4051b5ab72f42e1";
-+    sha256 = "1xgd1nd117lpj3ppynhgaa5sbkfm7l8n6c9a2fy8p07is2dkndrq";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/mpv/scripts
-+    cp visualizer.lua $out/share/mpv/scripts
-+    runHook postInstall
-+  '';
-+
-+  passthru.scriptName = "visualizer.lua";
-+
-+  meta = with lib; {
-+    description = "various audio visualization";
-+    homepage = "https://github.com/mfcc64/mpv-scripts";
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [kmein];
-+  };
-+}
+BoilR is a utility which automatically adds games to the Steam library. This PR adds boiler for `x86_64-linux`. It may be possible to run it on other platforms but I have no way of testing that.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247991
+base-commit: af796de7d1e6bbda6049a3732ff881b3ad518b6b
