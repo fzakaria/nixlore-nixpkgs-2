@@ -1,40 +1,52 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.wheel-filename: fix up build dependencies
-Date: Tue, 08 Aug 2023 06:26:21 +0000
-Message-ID: <247864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.wheel-filename: fix up build dependencies
+Date: Tue, 08 Aug 2023 06:26:22 +0000
+Message-ID: <247864.patch.b65a16c6147d@nixpkgs.nixlore.dev>
+In-Reply-To: <247864@nixpkgs.nixlore.dev>
+References: <247864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247864/commits/b65a16c6147d6ebce0e4e425a85d2b6fa6a9625a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This cleans up a dependency pin on wheel ~= 0.32 by pulling in a patch from upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247864
-base-commit: e63386d6bf07c4fd0a4ce5e7530f58b416b96e74
+ .../python-modules/wheel-filename/default.nix         | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/python-modules/wheel-filename/default.nix b/pkgs/development/python-modules/wheel-filename/default.nix
+index e874894b1323..1937d7710f3c 100644
+--- a/pkgs/development/python-modules/wheel-filename/default.nix
++++ b/pkgs/development/python-modules/wheel-filename/default.nix
+@@ -1,9 +1,11 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+@@ -20,8 +22,17 @@ buildPythonPackage rec {
+     hash = "sha256-M3XGHG733X5qKuMS6mvFSFHYOwWPaBMXw+w0eYo6ByE=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "remove-wheel-dependency-constraint.patch";
++      url = "https://github.com/jwodder/wheel-filename/commit/11cfa57c8a32fa2a52fb5fe537859997bb642e75.patch";
++      hash = "sha256-ssePCVlJuHPJpPyFET3FnnWRlslLnZbnfn42g52yVN4=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     setuptools
++    wheel
+   ];
+ 
+   nativeCheckInputs = [
