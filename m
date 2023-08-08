@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GENDRAUD" <GENDRAUD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libquotient: Add myself as maintainer
-Date: Tue, 08 Aug 2023 21:50:59 +0000
-Message-ID: <248022.merged.1691531459@nixpkgs.nixlore.dev>
-In-Reply-To: <248022@nixpkgs.nixlore.dev>
-References: <248022@nixpkgs.nixlore.dev>
+Subject: Package request: xTuring
+Date: Tue, 08 Aug 2023 21:53:06 +0000
+Message-ID: <248030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248022
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248030
+X-GitHub-Login: GENDRAUD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26c2759ca5c403c40052677429d47a3de1a15a3b.
+**python package  to test and evaluate LLM**
+
+**Metadata**
+
+* homepage URL: https://xturing.stochastic.ai/
+* source URL: https://github.com/stochasticai/xTuring
+* license: apache 2 license
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248030
