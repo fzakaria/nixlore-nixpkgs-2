@@ -1,27 +1,21 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dataclass-wizard: init at 0.22.2
-Date: Tue, 08 Aug 2023 18:14:37 +0000
-Message-ID: <247421.rc1287490151@nixpkgs.nixlore.dev>
-In-Reply-To: <247421.rc1287262035@nixpkgs.nixlore.dev>
-References: <247421@nixpkgs.nixlore.dev> <247421.rc1287262035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchzip: cleanup and improve metrics
+Date: Tue, 08 Aug 2023 18:54:50 +0000
+Message-ID: <247527.c1670131661@nixpkgs.nixlore.dev>
+In-Reply-To: <247527@nixpkgs.nixlore.dev>
+References: <247527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247421#discussion_r1287490151
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527#issuecomment-1670131661
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dataclass-wizard/default.nix b/pkgs/development/python-modules/dataclass-wizard/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    "date_times_with_custom_pattern"
-> +    "from_dict_handles_identical_cased_json_keys"
-> +  ];
-> +
-> +  pythonImportsCheck = [ "dataclass_wizard" ];
-> +
-> +  meta = with lib; {
-> +    description = "This library provides a set of simple, yet elegant wizarding tools for interacting with the Python dataclasses module.";
+Okay, so, apparently OfBorg's `gc-heapSize` in evaluation result is just very noisy. Applying 9437e4da350a43ff94c3dd06fdf2d20683dd2581, which is basically a noop (since the condition is never `true`), improved everything, except `gc-heapSize`, which got worse. It is also noisy on my machine, but not that noisy. But I'm not evaluating everything, my evaluations usually take 14GiB of RAM, OfBorg's ~41GiB. So, it makes sense it's about 4x as noisy.
 
-whoops, thanks.
+Compare:
+https://github.com/NixOS/nixpkgs/runs/15715151966
+https://github.com/NixOS/nixpkgs/runs/15717732275
+
+So, this is done, I think.
