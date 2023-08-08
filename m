@@ -1,15 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: 4.1.2 -> 4.1.3, fix maintainer
-Date: Tue, 08 Aug 2023 14:17:31 +0000
-Message-ID: <247732.c1669709171@nixpkgs.nixlore.dev>
-In-Reply-To: <247732@nixpkgs.nixlore.dev>
-References: <247732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghcHEAD.inline-c-cpp: drop obsolete override
+Date: Tue, 08 Aug 2023 14:18:20 +0000
+Message-ID: <247824.rc1287194675@nixpkgs.nixlore.dev>
+In-Reply-To: <247824.rc1286886429@nixpkgs.nixlore.dev>
+References: <247824@nixpkgs.nixlore.dev> <247824.rc1286886429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247732#issuecomment-1669709171
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247824#discussion_r1287194675
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.hdf5plugin
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.2.x.nix
+> @@ -102,11 +102,6 @@ self: super: {
+>    # https://github.com/protolude/protolude/issues/127#issuecomment-1428807874
+>    protolude = doJailbreak super.protolude;
+>  
+> -  # https://github.com/fpco/inline-c/pull/131
+> -  inline-c-cpp =
+> -    (if isDarwin then appendConfigureFlags ["--ghc-option=-fcompact-unwind"] else x: x)
+> -    super.inline-c-cpp;
+
+Okay that means we just have to drop the override for GHC HEAD and leave the rest as is.
