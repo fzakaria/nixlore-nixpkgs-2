@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Python package set bootstrap update
-Date: Sun, 06 Aug 2023 20:05:27 +0000
-Message-ID: <232451.closed.1691352327@nixpkgs.nixlore.dev>
-In-Reply-To: <232451@nixpkgs.nixlore.dev>
-References: <232451@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rustdesk-server
+Date: Tue, 08 Aug 2023 10:05:41 +0000
+Message-ID: <232445.c1669318703@nixpkgs.nixlore.dev>
+In-Reply-To: <232445@nixpkgs.nixlore.dev>
+References: <232445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232451
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232445#issuecomment-1669318703
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/243556
