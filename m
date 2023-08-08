@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-defer: init at unstable-2022-06-13
-Date: Tue, 08 Aug 2023 05:49:43 +0000
-Message-ID: <245899.c1668947737@nixpkgs.nixlore.dev>
-In-Reply-To: <245899@nixpkgs.nixlore.dev>
-References: <245899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dnscrypt-wrapper fixes
+Date: Tue, 08 Aug 2023 08:34:27 +0000
+Message-ID: <245852.merged.1691483667@nixpkgs.nixlore.dev>
+In-Reply-To: <245852@nixpkgs.nixlore.dev>
+References: <245852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245899#issuecomment-1668947737
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245852
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1051
+Merged into master as ccc33bd3d70cfd8fec50576a626173c296ebee60.
