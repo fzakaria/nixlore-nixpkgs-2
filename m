@@ -1,60 +1,64 @@
 From: "Francois-Rene Rideau" <fare@tunes.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] gerbilPackages-unstable.gerbil-utils: 2020-10-18 -> 2023-07-22
-Date: Tue, 08 Aug 2023 01:12:35 +0000
-Message-ID: <247840.patch.94518a101f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] gerbilPackages-unstable.gerbil-poo: 2020-10-17 -> 2023-04-28
+Date: Tue, 08 Aug 2023 01:12:36 +0000
+Message-ID: <247840.patch.9dac3760b151@nixpkgs.nixlore.dev>
 In-Reply-To: <247840@nixpkgs.nixlore.dev>
 References: <247840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247840/commits/94518a101f080c851c20ba0f0b757484e36e572d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247840/commits/9dac3760b151d09e5f18e3727b3812048e29d854
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/gerbil/gerbil-utils.nix         | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+ .../compilers/gerbil/gerbil-poo.nix           | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/compilers/gerbil/gerbil-utils.nix b/pkgs/development/compilers/gerbil/gerbil-utils.nix
-index 9a31b6a96c74..4e7042fe4f3c 100644
---- a/pkgs/development/compilers/gerbil/gerbil-utils.nix
-+++ b/pkgs/development/compilers/gerbil/gerbil-utils.nix
-@@ -1,25 +1,26 @@
--{ lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
-+{ lib, fetchFromGitHub, ... }:
+diff --git a/pkgs/development/compilers/gerbil/gerbil-poo.nix b/pkgs/development/compilers/gerbil/gerbil-poo.nix
+index fd9878015509..20c790c7ba87 100644
+--- a/pkgs/development/compilers/gerbil/gerbil-poo.nix
++++ b/pkgs/development/compilers/gerbil/gerbil-poo.nix
+@@ -1,27 +1,28 @@
+-{ pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
++{ lib, fetchFromGitHub, gerbilPackages, ... }:
 +
  {
-   pname = "gerbil-utils";
--  version = "unstable-2020-10-18";
--  git-version = "0.2-36-g8b481b7";
-+  version = "unstable-2023-07-22";
-+  git-version = "0.2-198-g2fb01ce";
-+  softwareName = "Gerbil-utils";
-   gerbil-package = "clan";
+   pname = "gerbil-poo";
++  version = "unstable-2023-04-28";
++  git-version = "0.0-106-g418b582";
++  softwareName = "Gerbil-POO";
+   gerbil-package = "clan/poo";
+-  version = "unstable-2020-10-17";
+-  git-version = "0.0-35-g44d490d";
 -  gerbil = gerbil-unstable;
+-  gerbilInputs = with gerbil-support.gerbilPackages-unstable; [gerbil-utils gerbil-crypto];
+-  buildInputs = [];
 -  gambit-params = gambit-support.unstable-params;
    version-path = "version";
--  softwareName = "Gerbil-utils";
+-  softwareName = "Gerbil-POO";
++
++  gerbilInputs = with gerbilPackages; [ gerbil-utils ];
 +
    pre-src = {
      fun = fetchFromGitHub;
      owner = "fare";
-     repo = "gerbil-utils";
--    rev = "8b481b787e13e07e14d0718d670aab016131a090";
--    sha256 = "0br8k5b2wcv4wcp65r2bfhji3af2qgqjspf41syqslq9awx47f3m";
-+    rev = "2fb01ce0b302f232f5c4daf4987457b6357d609d";
-+    sha256 = "127q98gk1x6y1nlkkpnbnkz989ybpszy7aiy43hzai2q6xn4nv72";
+     repo = "gerbil-poo";
+-    rev = "44d490d95b9d1b5d54eaedf2602419af8e086837";
+-    sha256 = "082ndpy281saybcnp3bdidcibkk2ih6glrkbb5fdj1524ban4d0k";
++    rev = "418b582ae72e1494cf3a5f334d31d4f6503578f5";
++    sha256 = "0qdzs7l6hp45dji5bc3879k4c8k9x6cj4qxz68cskjhn8wrc5lr8";
    };
 -  meta = {
 +
 +  meta = with lib; {
-     description = "Gerbil Clan: Community curated Collection of Common Utilities";
-     homepage    = "https://github.com/fare/gerbil-utils";
--    license     = lib.licenses.lgpl21;
+     description = "Gerbil POO: Prototype Object Orientation for Gerbil Scheme";
+     homepage    = "https://github.com/fare/gerbil-poo";
+-    license     = lib.licenses.asl20;
 -    platforms   = lib.platforms.unix;
 -    maintainers = with lib.maintainers; [ fare ];
-+    license     = licenses.lgpl21;
++    license     = licenses.asl20;
 +    platforms   = platforms.unix;
 +    maintainers = with maintainers; [ fare ];
    };
