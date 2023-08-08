@@ -1,40 +1,46 @@
-From: "glennpratt" <glennpratt@users.noreply.github.com>
+From: "Glenn Pratt" <glennpratt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pulumi: 3.72.2 -> 3.77.1
-Date: Tue, 08 Aug 2023 03:36:05 +0000
-Message-ID: <247857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pulumi: 3.72.2 -> 3.77.1
+Date: Tue, 08 Aug 2023 03:36:06 +0000
+Message-ID: <247857.patch.e2683e010a5a@nixpkgs.nixlore.dev>
+In-Reply-To: <247857@nixpkgs.nixlore.dev>
+References: <247857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247857/commits/e2683e010a5abed194cc5dfb379203b3de34c163
 X-GitHub-Login: glennpratt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://repology.org/project/pulumi/versions
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247857
-base-commit: 844ffa82bbe2a2779c86ab3a72ff1b4176cec467
+ pkgs/tools/admin/pulumi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
+index 7f724d8b4c7e..6e4feb3e01ef 100644
+--- a/pkgs/tools/admin/pulumi/default.nix
++++ b/pkgs/tools/admin/pulumi/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildGoModule rec {
+   pname = "pulumi";
+-  version = "3.72.2";
++  version = "3.77.1";
+ 
+   # Used in pulumi-language packages, which inherit this prop
+   sdkVendorHash = "sha256-S8eb2V7ZHhQ0xas+88lwxjL50+22dbyJ0aM60dAtb5k=";
+@@ -23,12 +23,12 @@ buildGoModule rec {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-g/8l/ebtb1Gs6TKtg0joe55TyWj1/SAiA4Ds1NHKLFI=";
++    hash = "sha256-PZqtCwgA020C6etw/9ChDvn7wFtBpk/pypNBZStDfCQ=";
+     # Some tests rely on checkout directory name
+     name = "pulumi";
+   };
+ 
+-  vendorHash = "sha256-eOxlTsvC/B+YTFlmT7MtiBBSJIntI4vogdiZ1gOkehw=";
++  vendorHash = "sha256-rApXZUwbrcnXCohhM6Dc7L5AUC4qtmQEG3FM6vkFTMc=";
+ 
+   sourceRoot = "${src.name}/pkg";
+ 
