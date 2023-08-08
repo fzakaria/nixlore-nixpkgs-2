@@ -1,45 +1,42 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "frlan" <frlan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3Packages.python-telegram-bot
-Date: Tue, 08 Aug 2023 16:53:29 +0000
-Message-ID: <247967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] homebank: 5.6.5 -> 5.6.6
+Date: Tue, 08 Aug 2023 16:56:39 +0000
+Message-ID: <247968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247967
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247968
+X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build `python3Packages.python-telegram-bot` from `nixos-unstable-small`
+This MR updates homebank to latest bugfix release of 5.6 branch
 
-### Build log
+The ChangeLog can be found at http://homebank.free.fr/ChangeLog
 
-https://gist.github.com/surfaceflinger/8a97d395fa7c677ba02135955b608c7f
+## Things done
 
-### Additional context
-
-I guess [httpx](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/httpx/default.nix) is too new? :)
-
-### Notify maintainers
-
-@veprbl @pingiun
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.42-hardened1, NixOS, 23.11 (Tapir), 23.11.20230805.b109c7f`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/247967
+GitHub: https://github.com/NixOS/nixpkgs/pull/247968
+base-commit: f197c389de014bc81e076da86127f68ace759846
