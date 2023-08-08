@@ -1,58 +1,28 @@
-From: "tboerger" <tboerger@users.noreply.github.com>
+From: "ISibboI" <ISibboI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
-Date: Tue, 08 Aug 2023 11:12:00 +0000
-Message-ID: <241313.c1669414371@nixpkgs.nixlore.dev>
-In-Reply-To: <241313@nixpkgs.nixlore.dev>
-References: <241313@nixpkgs.nixlore.dev>
+Subject: Re: coreutils not on scope at install-grub.pl
+Date: Tue, 08 Aug 2023 13:17:17 +0000
+Message-ID: <241356.c1669597718@nixpkgs.nixlore.dev>
+In-Reply-To: <241356@nixpkgs.nixlore.dev>
+References: <241356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#issuecomment-1669414371
-X-GitHub-Login: tboerger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-1669597718
+X-GitHub-Login: ISibboI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With aflake like the following I'm finally able to use molecule installed via Nix. So generally the packages seem to work as expected.
+Thanks for the guidance! I have now changed line 209 in `/nix/store/ka7qp6wsjzss72x0zrswh7rp42f4rv97-nixos-install/bin/nixos-install` from
+`umount -R "$mountPoint" && rmdir "$mountPoint"`
+to
+` umount -R "$mountPoint" && echo "now doing rmdir in nixos-install" && rmdir "$mountPoint" && echo "rmdir in nixos-install was successful"`
 
+Now my log ends with:
 ```
-{
-  description = "Nix flake for development";
-
-  inputs = {
-    nixpkgs = {
-      url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    };
-
-    moleculepkgs = {
-      url = "github:dawidd6/nixpkgs/molecule";
-    };
-
-    utils = {
-      url = "github:numtide/flake-utils";
-    };
-  };
-
-  outputs = { self, nixpkgs, moleculepkgs, utils, ... }@inputs:
-    utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        molecule-plugins = moleculepkgs.legacyPackages.${system}.python3Packages.molecule-plugins;
-        molecule = moleculepkgs.legacyPackages.${system}.molecule;
-
-      in
-      {
-        devShell = pkgs.mkShell {
-          buildInputs = with pkgs; [
-            ansible
-            ansible-doctor
-            ansible-lint
-            ansible-later
-
-            molecule
-            molecule-plugins
-          ];
-        };
-      }
-    );
-}
+now doing rmdir in nixos-install
+/nix/var/nix/profiles/system/sw/bin/bash: line 10: rmdir: command not found
 ```
+
+So clearly, the offending `rmdir` is the one in `nixos-install` at line 209.
+
+How do I get coreutils in scope for that one?
