@@ -1,37 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] clojure: 1.11.1.1347 -> 1.11.1.1356
+Subject: [PATCH 1/1] python311Packages.aiocache: 0.12.1 -> 0.12.2
 Date: Tue, 08 Aug 2023 07:08:27 +0000
-Message-ID: <247870.patch.d7c643b3b5af@nixpkgs.nixlore.dev>
-In-Reply-To: <247870@nixpkgs.nixlore.dev>
-References: <247870@nixpkgs.nixlore.dev>
+Message-ID: <247871.patch.20e39d862b6b@nixpkgs.nixlore.dev>
+In-Reply-To: <247871@nixpkgs.nixlore.dev>
+References: <247871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/d7c643b3b5af3bb953e253e1cf4353a07070f50d
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247871/commits/20e39d862b6bd859f4c58ba40c45bc4f4ad33ecd
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/aio-libs/aiocache/compare/refs/tags/v0.12.1...v0.12.2
+
+Changelog: https://github.com/aio-libs/aiocache/releases/tag/v0.12.2
 ---
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
+ pkgs/development/python-modules/aiocache/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 18984e2b774c..b1b36f0211ef 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/aiocache/default.nix b/pkgs/development/python-modules/aiocache/default.nix
+index 3a98fc5aca5b..215a4029daca 100644
+--- a/pkgs/development/python-modules/aiocache/default.nix
++++ b/pkgs/development/python-modules/aiocache/default.nix
+@@ -8,7 +8,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clojure";
--  version = "1.11.1.1347";
-+  version = "1.11.1.1356";
+ buildPythonPackage rec {
+   pname = "aiocache";
+-  version = "0.12.1";
++  version = "0.12.2";
+   format = "setuptools";
  
-   src = fetchurl {
-     # https://clojure.org/releases/tools
-     url = "https://download.clojure.org/install/clojure-tools-${finalAttrs.version}.tar.gz";
--    hash = "sha256-1ebAPk64tJt/Cpt3pKfMTN50YABKPflqG055f4Quv+M=";
-+    hash = "sha256-Gshzo0ill96R+15DuFEdHo2bx3ePuRIuYXJfNF9jkIM=";
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-/ruB8/5/oWGlTldOXkgdsPU+mQlXOL1qRcikElEHYNQ=";
++    hash = "sha256-yvXDNJL8uxReaU81klVWudJwh1hmvg5GeeILcNpm/YA=";
    };
  
-   nativeBuildInputs = [
+   passthru.optional-dependencies = {
