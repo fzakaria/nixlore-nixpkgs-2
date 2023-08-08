@@ -1,42 +1,62 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] uwc: 1.0.4 -> 1.0.5
+Subject: [PATCH 1/1] python311Packages.alexapy: 1.26.8 -> 1.26.9
 Date: Tue, 08 Aug 2023 07:08:38 +0000
-Message-ID: <247870.patch.f3c8f334ebfe@nixpkgs.nixlore.dev>
-In-Reply-To: <247870@nixpkgs.nixlore.dev>
-References: <247870@nixpkgs.nixlore.dev>
+Message-ID: <247872.patch.33836f610fcf@nixpkgs.nixlore.dev>
+In-Reply-To: <247872@nixpkgs.nixlore.dev>
+References: <247872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/f3c8f334ebfe26c8a86a583470d2a06896acfcbd
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247872/commits/33836f610fcfba92cab749531805241f26c69f43
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/uwc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://gitlab.com/keatontaylor/alexapy/-/compare/refs/tags/v1.26.8...v1.26.9
 
-diff --git a/pkgs/tools/text/uwc/default.nix b/pkgs/tools/text/uwc/default.nix
-index 14fe74723a3b..dc34ecfacff2 100644
---- a/pkgs/tools/text/uwc/default.nix
-+++ b/pkgs/tools/text/uwc/default.nix
-@@ -2,16 +2,16 @@
+Changelog: https://gitlab.com/keatontaylor/alexapy/-/blob/refs/tags/v1.26.9/CHANGELOG.md
+---
+ .../development/python-modules/alexapy/default.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
+index 559e00e3c81c..d5e6f93ebefd 100644
+--- a/pkgs/development/python-modules/alexapy/default.nix
++++ b/pkgs/development/python-modules/alexapy/default.nix
+@@ -8,7 +8,6 @@
+ , certifi
+ , cryptography
+ , fetchFromGitLab
+-, fetchpatch
+ , poetry-core
+ , pyotp
+ , pythonOlder
+@@ -20,7 +19,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "uwc";
--  version = "1.0.4";
-+  version = "1.0.5";
+ buildPythonPackage rec {
+   pname = "alexapy";
+-  version = "1.26.8";
++  version = "1.26.9";
+   format = "pyproject";
  
-   src = fetchFromGitLab {
-     owner = "dead10ck";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1ywqq9hrrm3frvd2sswknxygjlxi195kcy7g7phwq63j7hkyrn50";
-+    hash = "sha256-x2mijB1GkxdraFroG1+PiBzWKPjsaAeoDt0HFL2v93I=";
+   disabled = pythonOlder "3.10";
+@@ -29,18 +28,9 @@ buildPythonPackage rec {
+     owner = "keatontaylor";
+     repo = "alexapy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-AjtSEqUbJ5e/TZIYMX+pwBSH35tEVrfCA6H/55yrZsk=";
++    hash = "sha256-mDh4kYwRXpvVCh+nBmQblmlmgG98P6+UmgG4ZioQ68M=";
    };
  
--  cargoSha256 = "04pslga3ff766cpb73n6ivzmqfa0hm19gcla8iyv6p59ddsajh3q";
-+  cargoHash = "sha256-0IvOaQaXfdEz5tlXh5gTbnZG9QZSWDVHGOqYq8aWOIc=";
- 
-   doCheck = true;
- 
+-  patches = [
+-    # Switch to poetry-core, https://gitlab.com/keatontaylor/alexapy/-/merge_requests/342
+-    (fetchpatch {
+-      name = "switch-poetry-core.patch";
+-      url = "https://gitlab.com/keatontaylor/alexapy/-/commit/843daec4ba1fb219f1c4f4a6ca01c9af73014e53.patch";
+-      hash = "sha256-wlCq0/NJx4Adh/o61FSMWMQU99PZkJ0U2yqxqOfvAa8=";
+-    })
+-  ];
+-
+   pythonRelaxDeps = [
+     "aiofiles"
+   ];
