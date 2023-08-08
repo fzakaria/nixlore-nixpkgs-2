@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] frr: fix cross compilation and add advanced options
-Date: Tue, 08 Aug 2023 15:28:10 +0000
-Message-ID: <244670.rc1287292492@nixpkgs.nixlore.dev>
+Date: Tue, 08 Aug 2023 15:28:21 +0000
+Message-ID: <244670.rc1287292751@nixpkgs.nixlore.dev>
 In-Reply-To: <244670.patch.e80f51a51493@nixpkgs.nixlore.dev>
 References: <244670@nixpkgs.nixlore.dev> <244670.patch.e80f51a51493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244670#discussion_r1287292492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244670#discussion_r1287292751
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,8 @@ Content-Transfer-Encoding: 8bit
 > +{ lib
 > +, stdenv
 > +, frr_source
+> +, frr_version
 
 ```suggestion
-, frrSource
+, frrVersion
 ```
