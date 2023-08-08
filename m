@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Tue, 08 Aug 2023 10:50:35 +0000
-Message-ID: <247357.rc1286946960@nixpkgs.nixlore.dev>
-In-Reply-To: <247357.rc1286602727@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev> <247357.rc1286602727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: split tex output for use with texlive.combine
+Date: Tue, 08 Aug 2023 11:08:56 +0000
+Message-ID: <247359.c1669410536@nixpkgs.nixlore.dev>
+In-Reply-To: <247359@nixpkgs.nixlore.dev>
+References: <247359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1286946960
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247359#issuecomment-1669410536
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -34,55 +35,88 @@ let
-> [...]
->      pname = "emacs-mac";
->      version = "28.2";
->      variant = "macport";
-> +    rev = "emacs-28.2-mac-9.1";
-> +    hash = "sha256-Ne2jQ2nVLNiQmnkkOXVc5AkLVkTpm8pFC7VNY2gQjPE=";
-> +  in import ./generic.nix {
-> +    inherit pname version variant;
-> +
-
-Do that after you've figured it out. Until then, this code is to remain legible by humans, not bots.
+Thanks for your guidance.
