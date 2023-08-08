@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gthumb, cinnamon.pix: Fix build with exiv2 0.28
-Date: Tue, 08 Aug 2023 07:38:23 +0000
-Message-ID: <247865.merged.1691480303@nixpkgs.nixlore.dev>
-In-Reply-To: <247865@nixpkgs.nixlore.dev>
-References: <247865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-08-03 -> 2023-08-05
+Date: Tue, 08 Aug 2023 07:40:21 +0000
+Message-ID: <247873.c1669079603@nixpkgs.nixlore.dev>
+In-Reply-To: <247873@nixpkgs.nixlore.dev>
+References: <247873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247865
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247873#issuecomment-1669079603
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e3941778f8fcd55fc4c2e52bc4ebf1da1594419.
+Result of `nixpkgs-review pr 247873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- exploitdb
