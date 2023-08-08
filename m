@@ -1,43 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "xaerru" <xaerru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.aeppl: 0.1.4 -> 0.1.5
-Date: Tue, 08 Aug 2023 08:38:00 +0000
-Message-ID: <247892.patch.c4a8d6ace524@nixpkgs.nixlore.dev>
-In-Reply-To: <247892@nixpkgs.nixlore.dev>
-References: <247892@nixpkgs.nixlore.dev>
+Subject: Enabling hardware.opengl crashes xorg with bus error
+Date: Tue, 08 Aug 2023 08:39:50 +0000
+Message-ID: <247893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247892/commits/c4a8d6ace5243859ef29a229f3a9a3f2c4513ca0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247893
+X-GitHub-Login: xaerru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aesara-devs/aeppl/compare/refs/tags/v0.1.4...v0.1.5
+### Describe the bug
+After updating the flake(after a long time) and rebooting. startx crashed. But after disabling `hardware.opengl` it didn't crash. But I want it to work with opengl because I use alacritty.  
 
-Changelog: https://github.com/aesara-devs/aeppl/releases/tag/v0.1.5
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable `hardware.opengl`
+2. Reboot
+3. startx
+
+### Expected behavior
+Should not crash with opengl enabled.
+
+### Additional context
+Xorg.0.log: https://pastebin.com/bJ1mDZjv
+hardware.opengl config: https://pastebin.com/29nYs8UY
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.8, NixOS, 23.11 (Tapir), 23.11.20230807.5a8e924`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(xaerru): `"nixos-22.11"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/development/python-modules/aeppl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aeppl/default.nix b/pkgs/development/python-modules/aeppl/default.nix
-index f2ef99998a5f..1633be12bb97 100644
---- a/pkgs/development/python-modules/aeppl/default.nix
-+++ b/pkgs/development/python-modules/aeppl/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "aeppl";
--  version = "0.1.4";
-+  version = "0.1.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "aesara-devs";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-y2JQxHztLEORoqVikOD/pSF5+WJRo/f8XyZKVDx2Ybs=";
-+    hash = "sha256-mqBbXwWJwQA2wSHuEdBeXQMfTIcgwYEjpq8AVmOjmHM=";
-   };
- 
-   propagatedBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/247893
