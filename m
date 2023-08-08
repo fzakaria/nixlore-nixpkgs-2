@@ -1,31 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] linux: 4.14.320 -> 4.14.321
-Date: Tue, 08 Aug 2023 21:17:40 +0000
-Message-ID: <248024.patch.a83027422783@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] linux: 4.19.289 -> 4.19.290
+Date: Tue, 08 Aug 2023 21:17:41 +0000
+Message-ID: <248024.patch.95d474560de9@nixpkgs.nixlore.dev>
 In-Reply-To: <248024@nixpkgs.nixlore.dev>
 References: <248024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248024/commits/a830274227831bbfd30bff721f9afdb00d36e23e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248024/commits/95d474560de9e6a93c9a80b4a57bbddb5c90ae18
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
-index 5d759c36acfe..b285ab30f342 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.19.nix b/pkgs/os-specific/linux/kernel/linux-4.19.nix
+index e71cdee98da8..938a790abaeb 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.19.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "4.14.320";
-+  version = "4.14.321";
+-  version = "4.19.289";
++  version = "4.19.290";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = versions.pad 3 version;
@@ -33,7 +33,7 @@ index 5d759c36acfe..b285ab30f342 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "09bn18jvazkc55bqdjbxy8fbca7vjhi9xl2h02w0sq3f1jf6g0pd";
-+    sha256 = "058p6ba24gx0q1fxyf5gnbnl49r82iaz97z01h7c4z2lgba2pqyh";
+-    sha256 = "1cx33aa9v2071gixvp68pqpp4vxcx61dqg04rf6xns1qg48p93qi";
++    sha256 = "1kqflbf78aamnbdc2v973qk9ymignl1cy6q0rpw865brgm5y59cz";
    };
  } // (args.argsOverride or {}))
