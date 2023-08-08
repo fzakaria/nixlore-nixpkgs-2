@@ -1,41 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.array-record:_set_meta.platforms_as?= =?utf-8?q?_the_wheel_is_x86=5F=E2=80=A6?=
-Date: Tue, 08 Aug 2023 08:13:23 +0000
-Message-ID: <247888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.array-record: set meta.platforms as the wheel is x86_64-linux only
+Date: Tue, 08 Aug 2023 08:13:24 +0000
+Message-ID: <247888.patch.dc4ab40f468d@nixpkgs.nixlore.dev>
+In-Reply-To: <247888@nixpkgs.nixlore.dev>
+References: <247888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247888/commits/dc4ab40f468d995f020e5722012a80fccd72f25b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…64-linux only
-
-## Description of changes
-Found in https://github.com/NixOS/nixpkgs/pull/246712
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247888
-base-commit: b98f6d907267322ac712928545c2cedb653173e6
+ pkgs/development/python-modules/array-record/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/array-record/default.nix b/pkgs/development/python-modules/array-record/default.nix
+index 98362396de58..f278c34fbe1d 100644
+--- a/pkgs/development/python-modules/array-record/default.nix
++++ b/pkgs/development/python-modules/array-record/default.nix
+@@ -39,5 +39,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/google/array_record";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ GaetanLepage ];
++    platforms = [ "x86_64-linux" ];
+   };
+ }
