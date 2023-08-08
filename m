@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] containerlab: 0.42.0 -> 0.43.0, containerlab: add shell completions
-Date: Tue, 08 Aug 2023 09:37:50 +0000
-Message-ID: <245729.merged.1691487470@nixpkgs.nixlore.dev>
-In-Reply-To: <245729@nixpkgs.nixlore.dev>
-References: <245729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/sslh: update and refactor for RFC42
+Date: Tue, 08 Aug 2023 09:52:14 +0000
+Message-ID: <245855.c1669297149@nixpkgs.nixlore.dev>
+In-Reply-To: <245855@nixpkgs.nixlore.dev>
+References: <245855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245729
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245855#issuecomment-1669297149
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9331708da6f6596e1e702a98c43dd7685156683a.
+Wow, that seems way overkill. In comparison, mine is a lot simpler purely Nix implementation of the conversion, it does not handle special ints and arrays, but they could be added in the same way, if needed.
