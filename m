@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum: 1.3.0.20160104 -> unstable-2021-12-09
-Date: Tue, 08 Aug 2023 22:09:47 +0000
-Message-ID: <247998.merged.1691532587@nixpkgs.nixlore.dev>
-In-Reply-To: <247998@nixpkgs.nixlore.dev>
-References: <247998@nixpkgs.nixlore.dev>
+Subject: Package request: leptosfmt
+Date: Tue, 08 Aug 2023 22:25:46 +0000
+Message-ID: <248032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247998
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248032
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90470003541507c3a419c84a9f22f5f78e1acbdc.
+**Project description**
+
+A formatter for the leptos `view!` macro. Leptos is a Rust wasm framework.
+
+**Metadata**
+
+* homepage URL: https://github.com/bram209/leptosfmt
+* source URL: https://github.com/bram209/leptosfmt
+* license: mit, apache
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248032
