@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mullvad-browser: 12.5.1 -> 12.5.2
-Date: Tue, 08 Aug 2023 23:03:04 +0000
-Message-ID: <247688.c1670425792@nixpkgs.nixlore.dev>
-In-Reply-To: <247688@nixpkgs.nixlore.dev>
-References: <247688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arm-trusted-firmware: tell Makefile how our C compilers are named
+Date: Tue, 08 Aug 2023 23:08:19 +0000
+Message-ID: <247922.r1568447148@nixpkgs.nixlore.dev>
+In-Reply-To: <247922@nixpkgs.nixlore.dev>
+References: <247922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247688#issuecomment-1670425792
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247922#pullrequestreview-1568447148
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2515
+Cross-compiled all targets, and tested native and cross build of `armTrustedFirmwareTools`.
+
+Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
