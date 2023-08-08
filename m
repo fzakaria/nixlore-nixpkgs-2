@@ -1,219 +1,40 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ragnarwm: init at 1.3.1
-Date: Tue, 08 Aug 2023 09:57:58 +0000
-Message-ID: <247909.patch.0482394fe0eb@nixpkgs.nixlore.dev>
-In-Reply-To: <247909@nixpkgs.nixlore.dev>
-References: <247909@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pygrok: enable on darwin
+Date: Tue, 08 Aug 2023 09:58:56 +0000
+Message-ID: <247910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247909/commits/0482394fe0eb4d3eba91bded8e1d9dbef1bb7c64
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247910
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/x11/window-managers/default.nix  |  1 +
- .../services/x11/window-managers/ragnarwm.nix | 33 +++++++++
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/ragnarwm.nix                      | 32 ++++++++
- .../window-managers/ragnarwm/default.nix      | 73 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 6 files changed, 142 insertions(+)
- create mode 100644 nixos/modules/services/x11/window-managers/ragnarwm.nix
- create mode 100644 nixos/tests/ragnarwm.nix
- create mode 100644 pkgs/applications/window-managers/ragnarwm/default.nix
+## Description of changes
 
-diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
-index ce1d4115f225..e180f2693e0c 100644
---- a/nixos/modules/services/x11/window-managers/default.nix
-+++ b/nixos/modules/services/x11/window-managers/default.nix
-@@ -35,6 +35,7 @@ in
-     ./openbox.nix
-     ./pekwm.nix
-     ./notion.nix
-+    ./ragnarwm.nix
-     ./ratpoison.nix
-     ./sawfish.nix
-     ./smallwm.nix
-diff --git a/nixos/modules/services/x11/window-managers/ragnarwm.nix b/nixos/modules/services/x11/window-managers/ragnarwm.nix
-new file mode 100644
-index 000000000000..0843b872dba5
---- /dev/null
-+++ b/nixos/modules/services/x11/window-managers/ragnarwm.nix
-@@ -0,0 +1,33 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.xserver.windowManager.ragnarwm;
-+in
-+{
-+  ###### interface
-+
-+  options = {
-+    services.xserver.windowManager.ragnarwm = {
-+      enable = mkEnableOption (lib.mdDoc "ragnarwm");
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.ragnarwm;
-+        defaultText = literalExpression "pkgs.ragnarwm";
-+        description = lib.mdDoc ''
-+          The ragnar package to use.
-+        '';
-+      };
-+    };
-+  };
-+
-+  ###### implementation
-+
-+  config = mkIf cfg.enable {
-+    services.xserver.displayManager.sessionPackages = [ cfg.package ];
-+    environment.systemPackages = [ cfg.package ];
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ sigmanificient ];
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 06d63b4f2d07..0e06e3997c41 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -667,6 +667,7 @@ in {
-   rabbitmq = handleTest ./rabbitmq.nix {};
-   radarr = handleTest ./radarr.nix {};
-   radicale = handleTest ./radicale.nix {};
-+  ragnarwm = handleTest ./ragnarwm.nix {};
-   rasdaemon = handleTest ./rasdaemon.nix {};
-   readarr = handleTest ./readarr.nix {};
-   redis = handleTest ./redis.nix {};
-diff --git a/nixos/tests/ragnarwm.nix b/nixos/tests/ragnarwm.nix
-new file mode 100644
-index 000000000000..f7c588b92008
---- /dev/null
-+++ b/nixos/tests/ragnarwm.nix
-@@ -0,0 +1,32 @@
-+import ./make-test-python.nix ({ lib, ...} : {
-+  name = "ragnarwm";
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+  };
-+
-+  nodes.machine = { pkgs, lib, ... }: {
-+    imports = [ ./common/x11.nix ./common/user-account.nix ];
-+    test-support.displayManager.auto.user = "alice";
-+    services.xserver.displayManager.defaultSession = lib.mkForce "ragnar";
-+    services.xserver.windowManager.ragnarwm.enable = true;
-+
-+    # Setup the default terminal of Ragnar
-+    environment.systemPackages = [ pkgs.alacritty ];
-+  };
-+
-+  testScript = ''
-+    with subtest("ensure x starts"):
-+        machine.wait_for_x()
-+        machine.wait_for_file("/home/alice/.Xauthority")
-+        machine.succeed("xauth merge ~alice/.Xauthority")
-+
-+    with subtest("ensure we can open a new terminal"):
-+        # Sleeping a bit before the test, as it may help for sending keys
-+        machine.sleep(2)
-+        machine.send_key("meta_l-ret")
-+        machine.wait_for_window(r"alice.*?machine")
-+        machine.sleep(2)
-+        machine.screenshot("terminal")
-+  '';
-+})
-diff --git a/pkgs/applications/window-managers/ragnarwm/default.nix b/pkgs/applications/window-managers/ragnarwm/default.nix
-new file mode 100644
-index 000000000000..528ae2bf7b80
---- /dev/null
-+++ b/pkgs/applications/window-managers/ragnarwm/default.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, writeText
-+, fontconfig
-+, libX11
-+, libXft
-+, libXcursor
-+, libXcomposite
-+, conf ? null
-+, nixosTests
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ragnarwm";
-+  version = "1.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "cococry";
-+    repo = "Ragnar";
-+    rev = finalAttrs.version;
-+    hash = "sha256-SZWhmFNmS2oLdO9BnPzimoind1452v/EEQzadc5A+bI";
-+  };
-+
-+  prePatch = ''
-+    substituteInPlace Makefile \
-+      --replace '/usr/bin' "$out/bin" \
-+      --replace '/usr/share' "$out/share"
-+  '';
-+
-+  postPatch =
-+    let
-+      configFile =
-+        if lib.isDerivation conf || builtins.isPath conf
-+        then conf else writeText "config.h" conf;
-+    in
-+    lib.optionalString (conf != null) "cp ${configFile} config.h";
-+
-+  buildInputs = [
-+    fontconfig
-+    libX11
-+    libXft
-+    libXcursor
-+    libXcomposite
-+  ];
-+
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-+  enableParallelBuilding = true;
-+
-+  preInstall = ''
-+    mkdir -p $out/bin
-+    mkdir -p $out/share/applications
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 $out/share/applications/ragnar.desktop $out/share/xsessions/ragnar.desktop
-+  '';
-+
-+  passthru = {
-+    tests.ragnarwm = nixosTests.ragnarwm;
-+    providedSessions = [ "ragnar" ];
-+  };
-+
-+  meta = with lib; {
-+    description = "Minimal, flexible & user-friendly X tiling window manager";
-+    homepage = "https://ragnar-website.vercel.app";
-+    changelog = "https://github.com/cococry/Ragnar/releases/tag/${finalAttrs.version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ sigmanificient ];
-+    mainProgram = "ragnar";
-+    platforms = platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2639afba28ae..a0c90ddf29fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33926,6 +33926,8 @@ with pkgs;
- 
-   qemacs = callPackage ../applications/editors/qemacs { };
- 
-+  ragnarwm = callPackage ../applications/window-managers/ragnarwm {};
-+
-   rime-cli = callPackage ../applications/office/rime-cli { };
- 
-   roxctl = callPackage ../applications/networking/cluster/roxctl {
+Pygrok works fine on Darwin.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247910
+base-commit: 69d4b019e2c1d9d4d4fb073bc5db5f01c5f912de
