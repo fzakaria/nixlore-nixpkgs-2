@@ -1,15 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate
-Date: Tue, 08 Aug 2023 17:48:24 +0000
-Message-ID: <245388.c1670047940@nixpkgs.nixlore.dev>
-In-Reply-To: <245388@nixpkgs.nixlore.dev>
-References: <245388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hologram: pull patch to fix tests
+Date: Tue, 08 Aug 2023 19:13:53 +0000
+Message-ID: <245152.c1670153976@nixpkgs.nixlore.dev>
+In-Reply-To: <245152@nixpkgs.nixlore.dev>
+References: <245152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245388#issuecomment-1670047940
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245152#issuecomment-1670153976
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now has a continuation in  #247977.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1053
