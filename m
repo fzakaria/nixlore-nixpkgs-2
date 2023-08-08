@@ -1,32 +1,29 @@
 From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.0.2 -> 4.0.3
-Date: Tue, 08 Aug 2023 21:02:40 +0000
-Message-ID: <248018.r1568205387@nixpkgs.nixlore.dev>
-In-Reply-To: <248018@nixpkgs.nixlore.dev>
-References: <248018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u2ps: init at 1.2
+Date: Tue, 08 Aug 2023 21:06:51 +0000
+Message-ID: <248008.rc1287690455@nixpkgs.nixlore.dev>
+In-Reply-To: <248008.patch.95a20b3f39be@nixpkgs.nixlore.dev>
+References: <248008@nixpkgs.nixlore.dev> <248008.patch.95a20b3f39be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248018#pullrequestreview-1568205387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248008#discussion_r1287690455
 X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/text/u2ps/default.nix b/pkgs/tools/text/u2ps/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [ ghostscript_headless ];
+> +
+> +  meta = with lib; {
+> +    description = "Unicode text to postscript converter.";
+> +    longDescription = ''
+> +      U2ps is text to postscript converter similar to a2ps,
 
-Result of `nixpkgs-review pr 248018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+U2ps is **a** text to postscript converter similar to a2ps ...
 
-  10 packages built:
-
-- weechat
-- weechat-unwrapped
-- weechat-unwrapped.guile
-- weechat-unwrapped.lua
-- weechat-unwrapped.man
-- weechat-unwrapped.perl
-- weechat-unwrapped.php
-- weechat-unwrapped.python
-- weechat-unwrapped.ruby
-- weechat-unwrapped.tcl
-
-Reviewed-by: ius <ius@users.noreply.github.com>
+EDIT: also drop the period in `description` ([reference](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?plain=1#L45))
