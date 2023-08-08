@@ -1,65 +1,39 @@
-From: "Colin" <colin@uninsane.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gtk4: compile schemas even when cross compiling
-Date: Tue, 08 Aug 2023 01:49:38 +0000
-Message-ID: <247844.patch.7a1c5e3a5d1f@nixpkgs.nixlore.dev>
-In-Reply-To: <247844@nixpkgs.nixlore.dev>
-References: <247844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ima-evm-utils: fix cross compilation, set strictDeps
+Date: Tue, 08 Aug 2023 01:50:30 +0000
+Message-ID: <247845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247844/commits/7a1c5e3a5d1ff82c8afa659c7f903d5309d5de6a
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247845
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk/4.x.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index b7e8c13ccca6..0503ac199f90 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, buildPackages
- , substituteAll
- , fetchurl
- , pkg-config
-@@ -7,6 +8,7 @@
- , graphene
- , gi-docgen
- , meson
-+, mesonEmulatorHook
- , ninja
- , python3
- , makeWrapper
-@@ -45,6 +47,7 @@
- , wayland-scanner
- , xineramaSupport ? stdenv.isLinux
- , cupsSupport ? stdenv.isLinux
-+, compileSchemas ? stdenv.hostPlatform.emulatorAvailable buildPackages
- , cups
- , AppKit
- , Cocoa
-@@ -99,6 +102,8 @@ stdenv.mkDerivation rec {
-     sassc
-     gi-docgen
-     libxml2 # for xmllint
-+  ] ++ lib.optionals (compileSchemas && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
-   ] ++ lib.optionals waylandSupport [
-     wayland-scanner
-   ] ++ setupHooks;
-@@ -190,6 +195,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   postPatch = ''
-+    # this conditional gates the installation of share/gsettings-schemas/.../glib-2.0/schemas/gschemas.compiled.
-+    substituteInPlace meson.build \
-+      --replace 'if not meson.is_cross_build()' 'if ${lib.boolToString compileSchemas}'
-+
-     files=(
-       build-aux/meson/gen-demo-header.py
-       demos/gtk-demo/geninclude.py
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] riscv64-linux (cross)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247845
+base-commit: 85963eba3a76ff2ae4928b9d5de45cbfe9eee2d8
