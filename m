@@ -1,17 +1,30 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.05] go_1_19: 1.19.10 -> 1.19.12
-Date: Tue, 08 Aug 2023 19:24:46 +0000
-Message-ID: <247034.r1567994649@nixpkgs.nixlore.dev>
-In-Reply-To: <247034@nixpkgs.nixlore.dev>
-References: <247034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.qcodes: add build and test dependencies and fix constraints
+Date: Tue, 08 Aug 2023 21:26:11 +0000
+Message-ID: <246912.c1670329563@nixpkgs.nixlore.dev>
+In-Reply-To: <246912@nixpkgs.nixlore.dev>
+References: <246912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247034#pullrequestreview-1567994649
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246912#issuecomment-1670329563
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 246912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ius <ius@users.noreply.github.com>
+  12 packages built:
+
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-contrib-drivers.dist
+- python310Packages.qcodes-loop
+- python310Packages.qcodes-loop.dist
+- python310Packages.qcodes.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes-loop
+- python311Packages.qcodes-loop.dist
+- python311Packages.qcodes.dist
