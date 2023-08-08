@@ -1,66 +1,66 @@
-From: "Francois-Rene Rideau" <fare@tunes.org>
+From: "Alex Plotnick" <afp@mukn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] gerbilPackages-unstable.smug-gerbil: 2019-12-24 -> 2020-12-12
-Date: Tue, 08 Aug 2023 01:12:41 +0000
-Message-ID: <247840.patch.f4320c3dbb5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] gerbilPackages-unstable.ftw: init at 2022-01-14
+Date: Tue, 08 Aug 2023 01:12:42 +0000
+Message-ID: <247840.patch.d676fab367b1@nixpkgs.nixlore.dev>
 In-Reply-To: <247840@nixpkgs.nixlore.dev>
 References: <247840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247840/commits/f4320c3dbb5fafa46bb1c28a916e44dae91ab6f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247840/commits/d676fab367b1653898d71aaa3573de14fbcd8e44
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/gerbil/smug-gerbil.nix          | 31 ++++++++-----------
- 1 file changed, 13 insertions(+), 18 deletions(-)
+ pkgs/development/compilers/gerbil/ftw.nix     | 27 +++++++++++++++++++
+ .../compilers/gerbil/gerbil-support.nix       |  2 +-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/gerbil/ftw.nix
 
-diff --git a/pkgs/development/compilers/gerbil/smug-gerbil.nix b/pkgs/development/compilers/gerbil/smug-gerbil.nix
-index 1b6923451e68..518ec0238f6b 100644
---- a/pkgs/development/compilers/gerbil/smug-gerbil.nix
-+++ b/pkgs/development/compilers/gerbil/smug-gerbil.nix
-@@ -1,30 +1,25 @@
--{ pkgs, lib, fetchFromGitHub, gerbil-unstable, gerbil-support, gambit-support }:
-+{ lib, fetchFromGitHub, ... }:
+diff --git a/pkgs/development/compilers/gerbil/ftw.nix b/pkgs/development/compilers/gerbil/ftw.nix
+new file mode 100644
+index 000000000000..2f2c9956826d
+--- /dev/null
++++ b/pkgs/development/compilers/gerbil/ftw.nix
+@@ -0,0 +1,27 @@
++{ lib, fetchFromGitHub, gerbilPackages, ... }:
 +
- {
-   pname = "smug-gerbil";
--  version = "unstable-2019-12-24";
--  git-version = "95d60d4";
--  gerbil-package = "drewc/smug";
--  gerbil = gerbil-unstable;
--  gerbilInputs = [];
--  buildInputs = [];
--  gambit-params = gambit-support.unstable-params;
--  version-path = ""; #"version";
-+  version = "unstable-2020-12-12";
-+  git-version = "0.4.20";
-   softwareName = "Smug-Gerbil";
-+  gerbil-package = "drewc/smug";
++{
++  pname = "ftw";
++  version = "unstable-2022-01-14";
++  git-version = "8ba16b3";
++  softwareName = "FTW: For The Web!";
++  gerbil-package = "drewc/ftw";
 +
-   pre-src = {
-     fun = fetchFromGitHub;
-     owner = "drewc";
-     repo = "smug-gerbil";
--    rev = "95d60d486c1603743c6d3c525e6d5f5761b984e5";
--    sha256 = "0ys07z78gq60z833si2j7xa1scqvbljlx1zb32vdf32f1b27c04j";
-+    rev = "cf23a47d0891aa9e697719309d04dd25dd1d840b";
-+    sha256 = "13fdijd71m3fzp9fw9xp6ddgr38q1ly6wnr53salp725w6i4wqid";
-   };
--  meta = {
++  gerbilInputs = with gerbilPackages; [ gerbil-utils ];
++
++  pre-src = {
++    fun = fetchFromGitHub;
++    owner = "drewc";
++    repo = "ftw";
++    rev = "8ba16b3c1cdc2150df5af8ef3c92040ef8b563b9";
++    sha256 = "153i6whm5jfcj9s1qpxz03sq67969lq11brssyjc3yv3wyb1b07h";
++  };
 +
 +  meta = with lib; {
-     description = "Super Monadic Über Go-into : Parsers and Gerbil Scheme";
-     homepage    = "https://github.com/drewc/smug-gerbil";
--    license     = lib.licenses.mit;
--    platforms   = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ fare ];
++    description = "Simple web handlers for Gerbil Scheme";
++    homepage    = "https://github.com/drewc/ftw";
 +    license     = licenses.mit;
 +    platforms   = platforms.unix;
 +    maintainers = with maintainers; [ fare ];
-   };
--  buildScript = ''
--    for i in primitive simple tokens smug ; do gxc -O $i.ss ; done
--  '';
- }
++  };
++}
+diff --git a/pkgs/development/compilers/gerbil/gerbil-support.nix b/pkgs/development/compilers/gerbil/gerbil-support.nix
+index b628c6a48f34..e4b85fe5b54e 100644
+--- a/pkgs/development/compilers/gerbil/gerbil-support.nix
++++ b/pkgs/development/compilers/gerbil/gerbil-support.nix
+@@ -3,7 +3,7 @@
+   with pkgs.gerbil-support; {
+ 
+   prePackages-unstable =
+-    let pks = [ ./gerbil-libp2p.nix ./smug-gerbil.nix
++    let pks = [ ./gerbil-libp2p.nix ./smug-gerbil.nix ./ftw.nix
+                 ./gerbil-utils.nix ./gerbil-crypto.nix ./gerbil-poo.nix
+                 ./gerbil-persist.nix ./gerbil-ethereum.nix ];
+         call = pkg: callPackage pkg prePackage-defaults;
