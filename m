@@ -1,41 +1,40 @@
-From: "Jade" <jade@witchof.space>
+From: "Marigold-infrabot" <Marigold-infrabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xivlauncher: added optional gamemode support
-Date: Tue, 08 Aug 2023 18:36:04 +0000
-Message-ID: <247984.patch.00f250f6915b@nixpkgs.nixlore.dev>
-In-Reply-To: <247984@nixpkgs.nixlore.dev>
-References: <247984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ligo: 0.69.0 -> 0.71.1
+Date: Tue, 08 Aug 2023 18:37:39 +0000
+Message-ID: <247985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247984/commits/00f250f6915b245391dfad6ccb101f750fe63486
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247985
+X-GitHub-Login: Marigold-infrabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/xivlauncher/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes 
 
-diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
-index f98771ec0fbf..b8a82a59faed 100644
---- a/pkgs/games/xivlauncher/default.nix
-+++ b/pkgs/games/xivlauncher/default.nix
-@@ -1,6 +1,8 @@
--{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages, SDL2, libsecret, glib, gnutls, aria2, steam, gst_all_1
-+{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages, SDL2, libsecret, gamemode, glib, gnutls, aria2, steam, gst_all_1
- , copyDesktopItems, makeDesktopItem, makeWrapper
--, useSteamRun ? true }:
-+, useSteamRun ? true
-+, withGameMode ? false
-+}:
- 
- let
-   rev = "1.0.4";
-@@ -42,6 +44,7 @@ in
-     postFixup = lib.optionalString useSteamRun (let
-       steam-run = (steam.override {
-         extraPkgs = pkgs: [ pkgs.libunwind ];
-+        extraLibraries = pkgs: (lib.optionals withGameMode [ gamemode ]);
-       }).run;
-     in ''
-       substituteInPlace $out/bin/XIVLauncher.Core \
+Update ligo version to latest one 
+
+###### Things done 
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.05 Release Notes (or backporting 22.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2305-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247985
+base-commit: aca019905a3fe451c77a50d39dfcc6daa04e7aa7
