@@ -1,63 +1,17 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: fix build on Darwin
-Date: Tue, 08 Aug 2023 09:57:28 +0000
-Message-ID: <247908.patch.dde54f0b2df3@nixpkgs.nixlore.dev>
-In-Reply-To: <247908@nixpkgs.nixlore.dev>
-References: <247908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.mkDerivation: add option to only propagate known pkgConfigModules
+Date: Tue, 08 Aug 2023 09:57:33 +0000
+Message-ID: <247760.c1669305824@nixpkgs.nixlore.dev>
+In-Reply-To: <247760@nixpkgs.nixlore.dev>
+References: <247760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247908/commits/dde54f0b2df3c2c727e104d70443befbe60d57fe
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247760#issuecomment-1669305824
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/paperless-ngx/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> This will definitely nudge me into adding pkgConfigModules all over nixpkgs.
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index fcba8248f390..0a372705ea0d 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , fetchFromGitHub
- , buildNpmPackage
- , nixosTests
-@@ -14,6 +15,7 @@
- , unpaper
- , poppler_utils
- , liberation_ttf
-+, xcbuild
- }:
- 
- let
-@@ -53,6 +55,8 @@ let
- 
-     nativeBuildInputs = [
-       python3
-+    ] ++ lib.optionals stdenv.isDarwin [
-+      xcbuild
-     ];
- 
-     postPatch = ''
-@@ -279,6 +283,8 @@ python.pkgs.buildPythonApplication rec {
-     "testNormalOperation"
-   ];
- 
-+  doCheck = !stdenv.isDarwin;
-+
-   passthru = {
-     inherit python path frontend;
-     tests = { inherit (nixosTests) paperless; };
-@@ -289,7 +295,7 @@ python.pkgs.buildPythonApplication rec {
-     homepage = "https://docs.paperless-ngx.com/";
-     changelog = "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v${version}";
-     license = licenses.gpl3Only;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ lukegb gador erikarvstedt leona ];
-   };
- }
+It would be great if we could default to true for this!
