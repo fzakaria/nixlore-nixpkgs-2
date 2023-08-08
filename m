@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-23.05] Kernels for 2023-08-09
-Date: Tue, 08 Aug 2023 21:32:23 +0000
-Message-ID: <248025.merged.1691530343@nixpkgs.nixlore.dev>
-In-Reply-To: <248025@nixpkgs.nixlore.dev>
-References: <248025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add jgarcia
+Date: Tue, 08 Aug 2023 21:34:51 +0000
+Message-ID: <247972.c1670339664@nixpkgs.nixlore.dev>
+In-Reply-To: <247972@nixpkgs.nixlore.dev>
+References: <247972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248025
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247972#issuecomment-1670339664
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 509fedf65e9951e047398f8880a1e625193a8089.
+> Yes, please also fix the commit title, that'd be much appreciated!
+
+I'm just going to close this and submit a new request as it's way easier.
