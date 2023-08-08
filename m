@@ -1,40 +1,65 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] libgcc: configureFlags: minimize
-Date: Tue, 08 Aug 2023 09:37:00 +0000
-Message-ID: <247900.patch.fa0ebe80f1e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] libgcc: gccConfigureFlags: minimize, fix
+Date: Tue, 08 Aug 2023 09:37:01 +0000
+Message-ID: <247900.patch.8c37dae9adf2@nixpkgs.nixlore.dev>
 In-Reply-To: <247900@nixpkgs.nixlore.dev>
 References: <247900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247900/commits/fa0ebe80f1e7b3d872b3814bfcb25f991217a5ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247900/commits/8c37dae9adf2c73cbd750566fef244398d5f87e9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of these flags were unnecessary.
+This commit minimizes libgcc's gccConfigureFlags, and -- importantly
+-- includes the three flags needed in order to prevent
+`inhibit_libc` from becoming active.
 ---
- pkgs/development/libraries/gcc/libgcc/default.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ .../libraries/gcc/libgcc/default.nix          | 31 ++++++-------------
+ 1 file changed, 10 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
-index 929e7e47f17f..d3d91616f6b6 100644
+index d3d91616f6b6..dd67c2c28da5 100644
 --- a/pkgs/development/libraries/gcc/libgcc/default.nix
 +++ b/pkgs/development/libraries/gcc/libgcc/default.nix
-@@ -128,15 +128,9 @@ in stdenvNoLibs.mkDerivation (finalAttrs: {
+@@ -5,29 +5,18 @@
  
-   configurePlatforms = [ "build" "host" ];
-   configureFlags = [
--    "--disable-dependency-tracking"
--    # $CC cannot link binaries, let alone run then
-     "cross_compiling=true"
--    # Do not have dynamic linker without libc
--    "--enable-static"
--    "--disable-shared"
+ let
+   gccConfigureFlags = gcc.cc.configureFlags ++ [
+-    "--build=${stdenvNoLibs.buildPlatform.config}"
+-    "--host=${stdenvNoLibs.buildPlatform.config}"
+-    "--target=${stdenvNoLibs.hostPlatform.config}"
 -
--    # Avoid dependency on gcc.
-     "--disable-gcov"
+-    "--disable-bootstrap"
+-    "--disable-multilib" "--with-multilib-list="
+-    "--enable-languages=c"
+-
+     "--disable-fixincludes"
+     "--disable-intl"
+-    "--disable-lto"
+-    "--disable-libatomic"
+-    "--disable-libbacktrace"
+-    "--disable-libcpp"
+-    "--disable-libssp"
+-    "--disable-libquadmath"
+-    "--disable-libgomp"
+-    "--disable-libvtv"
+-    "--disable-vtable-verify"
+-
+-    "--with-system-zlib"
+-  ] ++ lib.optional (stdenvNoLibs.hostPlatform.libc == "glibc")
+-       "--with-glibc-version=${glibc.version}";
++    "--enable-threads=posix"
 +    "--with-glibc-version=${glibc.version}"
-   ];
++
++    # these are required in order to prevent inhibit_libc=true,
++    # which will cripple libgcc's unwinder; see:
++    #  https://github.com/NixOS/nixpkgs/issues/213453#issuecomment-1616346163
++    "--with-headers=${lib.getDev glibc}/include"
++    "--with-native-system-header-dir=${lib.getDev glibc}${glibc.incdir or "/include"}"
++    "--with-build-sysroot=/"
++  ];
  
-   makeFlags = [ "MULTIBUILDTOP:=../" ];
+ in stdenvNoLibs.mkDerivation (finalAttrs: {
+   pname = "libgcc";
