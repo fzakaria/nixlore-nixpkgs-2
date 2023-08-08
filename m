@@ -1,19 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libquotient: 0.7.2 -> 0.8.0
-Date: Tue, 08 Aug 2023 21:08:48 +0000
-Message-ID: <243257.c1670310958@nixpkgs.nixlore.dev>
+Date: Tue, 08 Aug 2023 22:47:50 +0000
+Message-ID: <243257.c1670414790@nixpkgs.nixlore.dev>
 In-Reply-To: <243257@nixpkgs.nixlore.dev>
 References: <243257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243257#issuecomment-1670310958
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243257#issuecomment-1670414790
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me, both build on master.
+Result of `nixpkgs-review pr 243257` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's unfortunate... neochat is only updated when all other kde packages are updated as far as I know, right @NixOS/qt-kde ? I am not sure about quaternion though.
+  2 packages built:
 
-There's a new release of neochat, but no new kde apps release (or whatever it is called), so I'm not sure how to proceed here.
+- libsForQt5.neochat (plasma5Packages.neochat)
+- quaternion
