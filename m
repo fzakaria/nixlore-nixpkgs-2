@@ -1,27 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Add maxConcurrentRenewals option
-Date: Tue, 08 Aug 2023 12:28:45 +0000
-Message-ID: <246665.rc1287046159@nixpkgs.nixlore.dev>
-In-Reply-To: <246665.rc1286993884@nixpkgs.nixlore.dev>
-References: <246665@nixpkgs.nixlore.dev> <246665.rc1286993884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Connector: 1.35 -> 1.47, fix test
+Date: Tue, 08 Aug 2023 13:12:36 +0000
+Message-ID: <246984.c1669589802@nixpkgs.nixlore.dev>
+In-Reply-To: <246984@nixpkgs.nixlore.dev>
+References: <246984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246665#discussion_r1287046159
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246984#issuecomment-1669589802
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-> @@ -428,6 +428,34 @@ let
-> [...]
-> +      conf = certConfigs."${cert}";
-> +      # Same logic for leader as in accountTargets definition
-> +      leader = builtins.head accountGroupedCerts."${conf.accountHash}";
-> +    in {
-> +      name = "acme-${cert}";
-> +      value = mkMerge [
-> +        conf.renewService
-> +        (optionalAttrs (iPaired < numCerts && leader.cert != cert) {
-
-Ah yes that's a bug. 0 should result in no relations
+@GrahamcOfBorg build perlPackages.Connector
