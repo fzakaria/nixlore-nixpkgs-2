@@ -1,49 +1,31 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] sad: 0.4.22 -> 0.4.23
-Date: Tue, 08 Aug 2023 07:08:41 +0000
-Message-ID: <247870.patch.d04e4797e444@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] ast-grep: added cafkafk as maintainer
+Date: Tue, 08 Aug 2023 07:08:42 +0000
+Message-ID: <247870.patch.28f665d9b250@nixpkgs.nixlore.dev>
 In-Reply-To: <247870@nixpkgs.nixlore.dev>
 References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/d04e4797e4446705aae9e88613e12411830af017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/28f665d9b250af1ae4f0053bee11f80b70c19984
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/tools/text/sad/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/ast-grep/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/sad/default.nix b/pkgs/tools/text/sad/default.nix
-index 9225fd98b86c..da4ff0804b11 100644
---- a/pkgs/tools/text/sad/default.nix
-+++ b/pkgs/tools/text/sad/default.nix
-@@ -1,20 +1,23 @@
- { lib
- , fetchFromGitHub
- , rustPlatform
-+, python3
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sad";
--  version = "0.4.22";
-+  version = "0.4.23";
- 
-   src = fetchFromGitHub {
-     owner = "ms-jpq";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-v1fXEC+bV561cewH17x+1anhfXstGBOHG5rHvhYIvLo=";
-+    hash = "sha256-LNMc+3pXx7VyNq0dws+s13ZA3+f8aJzgbAxzI71NKx0=";
+diff --git a/pkgs/development/tools/misc/ast-grep/default.nix b/pkgs/development/tools/misc/ast-grep/default.nix
+index 47d7db0390a6..6eef36d3c1c8 100644
+--- a/pkgs/development/tools/misc/ast-grep/default.nix
++++ b/pkgs/development/tools/misc/ast-grep/default.nix
+@@ -33,6 +33,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://ast-grep.github.io/";
+     changelog = "https://github.com/ast-grep/ast-grep/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ montchr lord-valen ];
++    maintainers = with maintainers; [ montchr lord-valen cafkafk ];
    };
- 
--  cargoSha256 = "sha256-krQTa9R3hmMVKLoBgnbCw+aSQu9HUXfA3XflB8AZv6w=";
-+  cargoHash = "sha256-UjXJmH4UI5Vey2rBy57CI1r13bpGYhIozEoOoyoRDLQ=";
-+
-+  nativeBuildInputs = [ python3 ];
- 
-   # fix for compilation on aarch64
-   # see https://github.com/NixOS/nixpkgs/issues/145726
+ }
