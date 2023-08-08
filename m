@@ -1,50 +1,42 @@
-From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tuxpaint: netpbm for tuxpaint-import
-Date: Tue, 08 Aug 2023 19:45:26 +0000
-Message-ID: <248007.patch.b08692668f61@nixpkgs.nixlore.dev>
-In-Reply-To: <248007@nixpkgs.nixlore.dev>
-References: <248007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] u2ps: init at 1.2
+Date: Tue, 08 Aug 2023 19:49:08 +0000
+Message-ID: <248008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248007/commits/b08692668f619d65ade5e2c3b3b3ceae5c970c33
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248008
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/tuxpaint/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/tuxpaint/default.nix b/pkgs/games/tuxpaint/default.nix
-index 159fe6c571dc..62c31b371016 100644
---- a/pkgs/games/tuxpaint/default.nix
-+++ b/pkgs/games/tuxpaint/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, SDL2, SDL2_gfx, SDL2_image, SDL2_ttf, SDL2_mixer
- , SDL2_Pango, libpng, freetype, pango, libimagequant, cairo, librsvg, gettext
--, libpaper, fribidi, pkg-config, gperf, imagemagick
-+, libpaper, fribidi, pkg-config, gperf, imagemagick, netpbm, makeWrapper
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     SDL2 SDL2_gfx SDL2_image SDL2_ttf SDL2_mixer SDL2_Pango libpng cairo
-     libimagequant librsvg gettext libpaper fribidi pkg-config gperf
--    imagemagick pango freetype
-+    imagemagick pango freetype makeWrapper
-   ];
-   hardeningDisable = [ "format" ];
-   makeFlags = [ "GPERF=${gperf}/bin/gperf"
-@@ -45,6 +45,10 @@ stdenv.mkDerivation rec {
-     cd tuxpaint-stamps-*
-     make install-all PREFIX=$out
-     rm -rf $out/share/tuxpaint/stamps/military
-+
-+    # Requirements for tuxpaint-import
-+    wrapProgram $out/bin/tuxpaint-import \
-+    --prefix PATH : ${lib.makeBinPath [ netpbm ]}
-   '';
- 
-   enableParallelBuilding = true;
+u2ps is text to postscript converter similar to a2ps, with emphasis on Unicode support.
+
+It is stable and has few dependencies and should not be difficult to maintain in Nixpkgs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248008
+base-commit: 8e9cf11742aec2d4d59a9e83991402030c9550e0
