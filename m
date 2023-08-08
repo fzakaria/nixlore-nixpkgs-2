@@ -1,19 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "shenlebantongying" <shenlebantongying@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crypto-tracker: init at 0.1.8
-Date: Tue, 08 Aug 2023 16:22:28 +0000
-Message-ID: <247806.r1567694163@nixpkgs.nixlore.dev>
-In-Reply-To: <247806@nixpkgs.nixlore.dev>
-References: <247806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict-ng: fix crash due to GLib error
+Date: Tue, 08 Aug 2023 16:23:20 +0000
+Message-ID: <247957.r1567695515@nixpkgs.nixlore.dev>
+In-Reply-To: <247957@nixpkgs.nixlore.dev>
+References: <247957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247806#pullrequestreview-1567694163
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247957#pullrequestreview-1567695515
+X-GitHub-Login: shenlebantongying
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM :+1:
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+Reviewed-by: shenlebantongying <shenlebantongying@users.noreply.github.com>
