@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.hasPkgConfigModules: allow checking multiple pkg-config mods
-Date: Tue, 08 Aug 2023 14:24:46 +0000
-Message-ID: <247920.rc1287203676@nixpkgs.nixlore.dev>
-In-Reply-To: <247920.rc1287049512@nixpkgs.nixlore.dev>
-References: <247920@nixpkgs.nixlore.dev> <247920.rc1287049512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc946: init at 9.4.6
+Date: Tue, 08 Aug 2023 14:25:45 +0000
+Message-ID: <247915.merged.1691504745@nixpkgs.nixlore.dev>
+In-Reply-To: <247915@nixpkgs.nixlore.dev>
+References: <247915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247920#discussion_r1287203676
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247915
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-> @@ -30,18 +29,20 @@ runCommand testName {
-> [...]
-> -      echo "$version" > $out
-> -    else
-> -      echo "These modules were available in the input propagation closure:"
-> -      pkg-config --list-all
-> -      echo "❌ pkg-config module $moduleName was not found"
-> -      false
-> -    fi
-> +    for moduleName in ${lib.escapeShellArgs moduleNames}; do
-
-Sorry to bother you with this then, but all lgtm!
+Merged into haskell-updates as 0a96f3ee2538f1839dbdca58a78943ad368e5ffa.
