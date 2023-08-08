@@ -1,22 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flask-api: 3.0.post1 -> 3.1
-Date: Tue, 08 Aug 2023 07:54:24 +0000
-Message-ID: <247869.c1669103955@nixpkgs.nixlore.dev>
-In-Reply-To: <247869@nixpkgs.nixlore.dev>
-References: <247869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crypto-tracker: init at 0.1.8
+Date: Tue, 08 Aug 2023 07:54:41 +0000
+Message-ID: <247806.rc1286747259@nixpkgs.nixlore.dev>
+In-Reply-To: <247806.patch.cfebc50c3b19@nixpkgs.nixlore.dev>
+References: <247806@nixpkgs.nixlore.dev> <247806.patch.cfebc50c3b19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247869#issuecomment-1669103955
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247806#discussion_r1286747259
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/crypto-tracker/default.nix b/pkgs/tools/misc/crypto-tracker/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    rev    = "v${version}";
+> +    sha256 = "sha256-8tTaXpHZWcDq0Jfa9Hf258VYwfimLhYjCAzD4X/Ow0s=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-ORdDrZ61u76mz2oZyxfdf7iuo9SnuQeDxESt9lORhgQ=";
+> +
+> +  meta = with lib; {
+> +    description = "This is a simple script written in Go to retrieve the latest price for several cryptocurrencies using the CoinMarketCap API";
 
-  4 packages built:
-
-- python310Packages.flask-api
-- python310Packages.flask-api.dist
-- python311Packages.flask-api
-- python311Packages.flask-api.dist
+_Nitpick_: I'd personally condense it to: _Program to retrieve the latest price for several cryptocurrencies using the CoinMarketCap API_
