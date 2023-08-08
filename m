@@ -1,15 +1,15 @@
-From: "1sixth" <1sixth@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: chromium darwin support
-Date: Tue, 08 Aug 2023 12:51:15 +0000
-Message-ID: <247855.c1669553124@nixpkgs.nixlore.dev>
-In-Reply-To: <247855@nixpkgs.nixlore.dev>
-References: <247855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tango-controls: init at 9.4.2
+Date: Tue, 08 Aug 2023 12:52:49 +0000
+Message-ID: <247936.c1669557045@nixpkgs.nixlore.dev>
+In-Reply-To: <247936@nixpkgs.nixlore.dev>
+References: <247936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247855#issuecomment-1669553124
-X-GitHub-Login: 1sixth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247936#issuecomment-1669557045
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check out <https://github.com/NixOS/nixpkgs/pull/244152>.
+@ofborg build tango-controls
