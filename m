@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible: 8.1.0 -> 8.2.0
-Date: Tue, 08 Aug 2023 19:31:52 +0000
-Message-ID: <245711.merged.1691523112@nixpkgs.nixlore.dev>
-In-Reply-To: <245711@nixpkgs.nixlore.dev>
-References: <245711@nixpkgs.nixlore.dev>
+Subject: Re: trace: warning: qt5 now uses makeScopeWithSplicing which does not have "overrideScope'", use "overrideScope".
+Date: Tue, 08 Aug 2023 23:13:40 +0000
+Message-ID: <245679.c1670433625@nixpkgs.nixlore.dev>
+In-Reply-To: <245679@nixpkgs.nixlore.dev>
+References: <245679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245711
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245679#issuecomment-1670433625
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a99518c45cc6464a122724ac837faf991a2bfc1.
+duplicate https://github.com/NixOS/nixpkgs/issues/242320
