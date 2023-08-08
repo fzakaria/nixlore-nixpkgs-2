@@ -1,40 +1,40 @@
-From: "Frank Lanitz" <frank@frank.uvena.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homebank: 5.6.5 -> 5.6.6
-Date: Tue, 08 Aug 2023 16:56:40 +0000
-Message-ID: <247968.patch.cd1eadd73bae@nixpkgs.nixlore.dev>
-In-Reply-To: <247968@nixpkgs.nixlore.dev>
-References: <247968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-pubsub: 2.18.1 -> 2.18.2
+Date: Tue, 08 Aug 2023 17:00:37 +0000
+Message-ID: <247969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247968/commits/cd1eadd73bae4fe8dd9e7a244396ef45af6e7001
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247969
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/homebank/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/googleapis/python-pubsub/blob/v2.18.2/CHANGELOG.md
 
-diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
-index e82aa82edd1d..6fad7082ec75 100644
---- a/pkgs/applications/office/homebank/default.nix
-+++ b/pkgs/applications/office/homebank/default.nix
-@@ -3,14 +3,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "homebank";
--  version = "5.6.5";
-+  version = "5.6.6";
-   src = fetchurl {
-     url = "http://homebank.free.fr/public/sources/homebank-${version}.tar.gz";
--    hash = "sha256-tUlN/Ph9eoVyaWoq+ioESWunnjhXzT47GKwDvRttLKg=";
-+    hash = "sha256-ZW/N8YUU8r7SYY/+hqVYrqYW/KQqtuChfQJxXftl3A4=";
-   };
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook intltool ];
--  buildInputs = [ gtk libofx libsoup gnome.adwaita-icon-theme ];
-+  buildInputs = [ gtk libofx libsoup gnome.adwaita-icon-theme];
- 
-   meta = with lib; {
-     description = "Free, easy, personal accounting for everyone";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247969
+base-commit: 34d676d2202eaa33cee43ddc556089f2ad1f6cf8
