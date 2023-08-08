@@ -1,27 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "fazo96" <fazo96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildMavenPackage: refactor
-Date: Tue, 08 Aug 2023 02:38:15 +0000
-Message-ID: <246393.rc1286538085@nixpkgs.nixlore.dev>
-In-Reply-To: <246393.patch.e0f32f89449c@nixpkgs.nixlore.dev>
-References: <246393@nixpkgs.nixlore.dev> <246393.patch.e0f32f89449c@nixpkgs.nixlore.dev>
+Subject: Re: Allow unlocking of keyring from greetd
+Date: Tue, 08 Aug 2023 06:53:18 +0000
+Message-ID: <246197.c1669011458@nixpkgs.nixlore.dev>
+In-Reply-To: <246197@nixpkgs.nixlore.dev>
+References: <246197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246393#discussion_r1286538085
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246197#issuecomment-1669011458
+X-GitHub-Login: fazo96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-> @@ -44,6 +44,13 @@ stdenv.mkDerivation (rec {
->      outputHashMode = "recursive";
->      outputHash = mvnHash;
->    } // mvnFetchExtraArgs);
-> +in
-> +stdenv.mkDerivation (builtins.removeAttrs args [ "mvnFetchExtraArgs" ] // {
-> +  inherit fetchedMavenDeps;
-> +
-> +  nativeBuildInputs = args.nativeBuildInputs or [ ] ++ [
-
-Can't believe this was missing.
-probably should be a default argument to the function though so we can override it.
+I have had success with `security.pam.services.greetd.enableGnomeKeyring = true`
