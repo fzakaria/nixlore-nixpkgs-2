@@ -1,45 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] edge-runtime: 1.8.1 -> 1.10.0
-Date: Tue, 08 Aug 2023 07:08:29 +0000
-Message-ID: <247870.patch.c26c708048cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] gomatrix: use sri hash
+Date: Tue, 08 Aug 2023 07:08:30 +0000
+Message-ID: <247870.patch.df3761499166@nixpkgs.nixlore.dev>
 In-Reply-To: <247870@nixpkgs.nixlore.dev>
 References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/c26c708048cdafdffe8d3ca84b8f72b1037cb69f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/df37614991669315b62da68add5574f2a85e53e0
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/edge-runtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/gomatrix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/edge-runtime/default.nix b/pkgs/development/web/edge-runtime/default.nix
-index b5115aca9fb1..071d16b5f8f1 100644
---- a/pkgs/development/web/edge-runtime/default.nix
-+++ b/pkgs/development/web/edge-runtime/default.nix
-@@ -11,7 +11,7 @@
- 
- let
-   pname = "edge-runtime";
--  version = "1.8.1";
-+  version = "1.10.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -20,11 +20,11 @@ rustPlatform.buildRustPackage {
-     owner = "supabase";
-     repo = pname;
+diff --git a/pkgs/applications/misc/gomatrix/default.nix b/pkgs/applications/misc/gomatrix/default.nix
+index c903f1ba1bbe..2b9ee3a15553 100644
+--- a/pkgs/applications/misc/gomatrix/default.nix
++++ b/pkgs/applications/misc/gomatrix/default.nix
+@@ -8,10 +8,10 @@ buildGoModule rec {
+     owner = "GeertJohan";
+     repo = "gomatrix";
      rev = "v${version}";
--    hash = "sha256-B8XsH2aOvd87nxUGpSpaNnpTIY0tKDWh7RkXoJcBjrs=";
-+    hash = "sha256-AWdgqL7Io4v3Z4XNS5JDDGuUeSqsNpF/NpJQ7h5oJZs=";
-     fetchSubmodules = true;
+-    sha256 = "1wq55rvpyz0gjn8kiwwj49awsmi86zy1fdjcphzgb7883xalgr2m";
++    hash = "sha256-VeRHVR8InfU+vEw2F/w3KFbNVSKS8ziRlQ98f3cuBfM=";
    };
  
--  cargoHash = "sha256-I8BC13WUlBdT6OxTD2t0Aw5qYXpUyOa0MYUB8H2XNx8=";
-+  cargoHash = "sha256-AIwMoqbnCl4DFX0gSGblkV8DgtruwXPw8ngHeBDD6Dw=";
+-  vendorSha256 = "1yw0gph4zfg8w4343882l6b9lggwyak2zz8ic1l1m2m44p3aq169";
++  vendorHash = "sha256-yQSsxiWkihpoYBH9L6by/D2alqECoUEG4ei5T+B9gPs=";
  
-   nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook ];
+   doCheck = false;
  
