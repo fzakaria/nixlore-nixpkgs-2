@@ -1,65 +1,220 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] glibcCross: use a libgcc built separately from gcc
-Date: Tue, 08 Aug 2023 09:36:51 +0000
-Message-ID: <247900@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] libgcc: (re)init at 12.3.0
+Date: Tue, 08 Aug 2023 09:36:52 +0000
+Message-ID: <247900.patch.f445f64207c4@nixpkgs.nixlore.dev>
+In-Reply-To: <247900@nixpkgs.nixlore.dev>
+References: <247900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247900/commits/f445f64207c41c8cb0f6bae31296ac10a561928f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Summary
+This commit restores the pkgs/development/libraries/gcc/libgcc
+package, which was deleted by commit 9818d120be614c478f569c21d4b9d358632e651e.
 
-This PR completely and finally solves the gcc<->glibc circular `buildInputs` problem, for cross compilation.  The same technique can be applied to native builds in the future.
-
-Closes #213453
-
-### Motivation
-
-Prior to this PR, we had the following circular `buildInputs` problem:
-
-1. gcc has glibc in its `buildInputs`
-   - a compiled copy of glibc must be present before building gcc; if it isn't, gcc cripples     itself (`inhibit_libc`) and refuses to build libgcc_s.so
-
-2. glibc has libgcc_s.so in its `buildInputs`
-   - glibc `dlopen()`s libgcc_s.so in order to implement POSIX          thread cancellation.  For security reasons [`glibc` requires that the path to `libgcc_s.so` is hardwired into `glibc` at compile time](https://github.com/NixOS/nixpkgs/blob/7553d0fe29801938bcb280bb324b579ef9016aea/pkgs/development/libraries/glibc/default.nix#L69-L88), so it's technically not a true dynamic link -- it just pretends to be one.
-
-3. libgcc_s.so is built in the same derivation as gcc
-   - libgcc_s.so is built as part of the gcc build          process
-
-We must cut one of these three links in the loop.
-
-### Previous Attempts
-
-Previously https://github.com/NixOS/nixpkgs/pull/238154 had attempted to cut link (1) by building `gcc` without `glibc`, and using the `libgcc_s` which emerges from that build.  Unfortunately this just doesn't work.  GCC's configure script extracts quite a lot of information from the glibc headers (which are a build artifact -- you can't just copy them out of the source tarball) and various `./configure`-driven linking attempts.  If `glibc` isn't around at build time you wind up with a `libgcc_s.so` that is missing various unwinder features (see https://github.com/NixOS/nixpkgs/issues/213453 for the most problematic one).
-
-Musl "cuts" link (2), or rather never creates it in the first place.  ["Cancellation cleanup handling in musl has no relationship to C++ exceptions and unwinding... glibc implements cancellation as an exception"](https://wiki.musl-libc.org/functional-differences-from-glibc.html#Thread-cancellation).  IMHO Musl made the smarter decision here.  It is incredibly rare to find a codebase that uses both POSIX thread cancellation *and* C++ exceptions.  I have never seen a codebase that uses both *and* expects them to be aware of each other, and I would be astonished if one existed.  Glibc paid an immense cost in complexity for something nobody has ever used.
-
-### Changes Made
-
-This PR cuts  link (3): instead of building libgcc_s.so as part of gcc, we build  it separately from gcc.  Now there is a strict acyclic graph of `buildInputs`:
-```
- gccWithoutTargetLibc
- |
- +--->glibc-nolibgcc
- |    |
- |    v
- +--->libgcc
- |    |
- |    v
- +--->glibc
- |    |
- |    v
- +--->gcc
-```
-In other words, there's a simple linear `buildInputs` chain `glibc-nolibgcc` `->` `libgcc` `->` `glibc` `->` `gcc` where all four packages are compiled by (and therefore have as a `(native)BuildInput`) `gccWithoutTargetLibc`.
-
-`gccWithoutTargetLibc` and `glibc-nolibgcc` are strictly bootstrapping artifacts; nothing else has them as a `buildInput` and they shouldn't appear in the closure of any final deployment packages.  `glibc-nolibgcc` lacks `libgcc_s.so`, so it will segfault if you try to use it with POSIX thread cancellation.  Fortunately all we need from it is (a) its headers (`lib.getDev`) and (b) to use it in the `./configure` script for `libgcc`.
-
-When translated over to the native bootstrap, `xgcc` takes the place of `gccWithoutTargetLibc`, and the "first `glibc`" (we build two of them) takes the place of `glibc-nolibgcc`.  At that point our native and cross bootstrap have the same overall architecture, and it becomes possible to merge them (at last!)
-
+We need to be able to build libgcc separately from gcc in order to
+avoid a circular dependency.  Nixpkgs is unusual -- unlike any other
+distribution, it cannot tolerate circular dependencies between
+dynamically linked libraries.  Because of this, upstream is
+extremely unsympathetic to the trouble that the glibc<->gcc circular
+dependency causes for us; if we don't solve it ourselves it will not
+be solved.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247900
-base-commit: b91a4d8db46ea70cf37a4acf3c3818a2b791ddfe
+ .../libraries/gcc/libgcc/default.nix          | 156 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |   1 -
+ pkgs/top-level/all-packages.nix               |   4 +
+ 3 files changed, 160 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/gcc/libgcc/default.nix
+
+diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
+new file mode 100644
+index 000000000000..835956055448
+--- /dev/null
++++ b/pkgs/development/libraries/gcc/libgcc/default.nix
+@@ -0,0 +1,156 @@
++{ lib, stdenvNoLibs, buildPackages
++, gcc, glibc
++, libiberty
++}:
++
++stdenvNoLibs.mkDerivation rec {
++  pname = "libgcc";
++  inherit (gcc.cc) src version;
++
++  outputs = [ "out" "dev" ];
++
++  strictDeps = true;
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  nativeBuildInputs = [ libiberty ];
++
++  postUnpack = ''
++    mkdir -p ./build
++    buildRoot=$(readlink -e "./build")
++  '';
++
++  postPatch = ''
++    sourceRoot=$(readlink -e "./libgcc")
++  '';
++
++  hardeningDisable = [ "pie" ];
++
++  preConfigure = ''
++    cd "$buildRoot"
++  ''
++
++  # Drop in libiberty, as external builds are not expected
++  + ''
++    (
++      mkdir -p build-${stdenvNoLibs.buildPlatform.config}/libiberty/
++      cd build-${stdenvNoLibs.buildPlatform.config}/libiberty/
++      ln -s ${buildPackages.libiberty}/lib/libiberty.a ./
++    )
++  ''
++  # A few misc bits of gcc need to be built.
++  #
++  #  - We "shift" the tools over to fake platforms perspective from the previous
++  #    stage.
++  #
++  #  - We define GENERATOR_FILE so nothing bothers looking for GNU GMP.
++  #
++  #  - We remove the `libgcc.mvar` deps so that the bootstrap xgcc isn't built.
++  + ''
++    mkdir -p "$buildRoot/gcc"
++    cd "$buildRoot/gcc"
++    (
++      export AS_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$AS_FOR_BUILD
++      export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CC_FOR_BUILD
++      export CPP_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CPP_FOR_BUILD
++      export CXX_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CXX_FOR_BUILD
++      export LD_FOR_BUILD=${buildPackages.stdenv.cc.bintools}/bin/$LD_FOR_BUILD
++
++      export AS=$AS_FOR_BUILD
++      export CC=$CC_FOR_BUILD
++      export CPP=$CPP_FOR_BUILD
++      export CXX=$CXX_FOR_BUILD
++      export LD=$LD_FOR_BUILD
++
++      export AS_FOR_TARGET=${stdenvNoLibs.cc}/bin/$AS
++      export CC_FOR_TARGET=${stdenvNoLibs.cc}/bin/$CC
++      export CPP_FOR_TARGET=${stdenvNoLibs.cc}/bin/$CPP
++      export LD_FOR_TARGET=${stdenvNoLibs.cc.bintools}/bin/$LD
++
++      export NIX_CFLAGS_COMPILE_FOR_BUILD+=' -DGENERATOR_FILE=1'
++
++      "$sourceRoot/../gcc/configure" $gccConfigureFlags
++
++      sed -e 's,libgcc.mvars:.*$,libgcc.mvars:,' -i Makefile
++
++      make \
++        config.h \
++        libgcc.mvars \
++        tconfig.h \
++        tm.h \
++        options.h \
++        insn-constants.h \
++        insn-modes.h
++    )
++    mkdir -p "$buildRoot/gcc/include"
++  ''
++  # Preparing to configure + build libgcc itself
++  + ''
++    mkdir -p "$buildRoot/gcc/${stdenvNoLibs.hostPlatform.config}/libgcc"
++    cd "$buildRoot/gcc/${stdenvNoLibs.hostPlatform.config}/libgcc"
++    configureScript=$sourceRoot/configure
++    chmod +x "$configureScript"
++
++    export AS_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$AS_FOR_BUILD
++    export CC_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CC_FOR_BUILD
++    export CPP_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CPP_FOR_BUILD
++    export CXX_FOR_BUILD=${buildPackages.stdenv.cc}/bin/$CXX_FOR_BUILD
++    export LD_FOR_BUILD=${buildPackages.stdenv.cc.bintools}/bin/$LD_FOR_BUILD
++
++    export AS=${stdenvNoLibs.cc}/bin/$AS
++    export CC=${stdenvNoLibs.cc}/bin/$CC
++    export CPP=${stdenvNoLibs.cc}/bin/$CPP
++    export CXX=${stdenvNoLibs.cc}/bin/$CXX
++    export LD=${stdenvNoLibs.cc.bintools}/bin/$LD
++
++    export AS_FOR_TARGET=${stdenvNoLibs.cc}/bin/$AS_FOR_TARGET
++    export CC_FOR_TARGET=${stdenvNoLibs.cc}/bin/$CC_FOR_TARGET
++    export CPP_FOR_TARGET=${stdenvNoLibs.cc}/bin/$CPP_FOR_TARGET
++    export LD_FOR_TARGET=${stdenvNoLibs.cc.bintools}/bin/$LD_FOR_TARGET
++  '';
++
++  gccConfigureFlags = [
++    "--build=${stdenvNoLibs.buildPlatform.config}"
++    "--host=${stdenvNoLibs.buildPlatform.config}"
++    "--target=${stdenvNoLibs.hostPlatform.config}"
++
++    "--disable-bootstrap"
++    "--disable-multilib" "--with-multilib-list="
++    "--enable-languages=c"
++
++    "--disable-fixincludes"
++    "--disable-intl"
++    "--disable-lto"
++    "--disable-libatomic"
++    "--disable-libbacktrace"
++    "--disable-libcpp"
++    "--disable-libssp"
++    "--disable-libquadmath"
++    "--disable-libgomp"
++    "--disable-libvtv"
++    "--disable-vtable-verify"
++
++    "--with-system-zlib"
++  ] ++ lib.optional (stdenvNoLibs.hostPlatform.libc == "glibc")
++       "--with-glibc-version=${glibc.version}";
++
++  configurePlatforms = [ "build" "host" ];
++  configureFlags = [
++    "--disable-dependency-tracking"
++    # $CC cannot link binaries, let alone run then
++    "cross_compiling=true"
++    # Do not have dynamic linker without libc
++    "--enable-static"
++    "--disable-shared"
++
++    # Avoid dependency on gcc.
++    "--disable-gcov"
++  ];
++
++  makeFlags = [ "MULTIBUILDTOP:=../" ];
++
++  postInstall = ''
++    moveToOutput "lib/gcc/${stdenvNoLibs.hostPlatform.config}/${version}/include" "$dev"
++    mkdir -p "$out/lib" "$dev/include"
++    ln -s "$out/lib/gcc/${stdenvNoLibs.hostPlatform.config}/${version}"/* "$out/lib"
++    ln -s "$dev/lib/gcc/${stdenvNoLibs.hostPlatform.config}/${version}/include"/* "$dev/include/"
++  '';
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 04273984e81d..1dc91abc1938 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -879,7 +879,6 @@ mapAliases ({
+   liberation_ttf_v1_from_source = throw "'liberation_ttf_v1_from_source' has been renamed to/replaced by 'liberation_ttf_v1'"; # Converted to throw 2022-02-22
+   liberation_ttf_v2_from_source = throw "'liberation_ttf_v2_from_source' has been renamed to/replaced by 'liberation_ttf_v2'"; # Converted to throw 2022-02-22
+   liberationsansnarrow = throw "'liberationsansnarrow' has been renamed to/replaced by 'liberation-sans-narrow'"; # Converted to throw 2022-02-22
+-  libgcc = throw "libgcc was removed, use gcc.cc.libgcc if needed"; # added 2023-05-13
+   libgksu = throw "libgksu has been removed"; # Added 2022-01-16
+   libgme = game-music-emu; # Added 2022-07-20
+   libgnome_keyring = throw "'libgnome_keyring' has been renamed to/replaced by 'libgnome-keyring'"; # Converted to throw 2022-02-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1613c7a2f075..1b6f36b8d2af 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18911,6 +18911,10 @@ with pkgs;
+ 
+   librarian-puppet-go = callPackage ../development/tools/librarian-puppet-go { };
+ 
++  libgcc = callPackage ../development/libraries/gcc/libgcc {
++    stdenvNoLibs = gccStdenvNoLibs; # cannot be built with clang it seems
++  };
++
+   # This is for e.g. LLVM libraries on linux.
+   gccForLibs =
+     if stdenv.targetPlatform == stdenv.hostPlatform && targetPackages.stdenv.cc.isGNU
