@@ -1,46 +1,40 @@
-From: "voidzero" <voidzero@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitea: using remote postgres server does not work
-Date: Tue, 08 Aug 2023 19:50:12 +0000
-Message-ID: <248009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.polygon3: rename from Polygon3
+Date: Tue, 08 Aug 2023 19:53:37 +0000
+Message-ID: <248010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248009
-X-GitHub-Login: voidzero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248010
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I've installed a gitea server with the following settings among other things, which I expected would use my remotely configured postgresql server. However, the database.host setting seems to be ignored and has installed a local postgresql server instead, and gitea is using that instead of using the remote server.
+For https://github.com/NixOS/nixpkgs/issues/245383.
 
-Maybe there is something else that needs to be set before I can use the remote server, but it is unclear to me what that should be.
+## Things done
 
-Settings:
-
-```
-services.gitea = {
-  enable = true;
-  appName = "Toot toot Gitea";
-  database = {
-    host = "postgresql.localdomain";
-    type = "postgres";
-    passwordFile = config.age.secrets.giteadbpw.path;
-  };
-  stateDir = "/keep/gitea";
-  settings = {
-    database = {
-      LOG_SQL = false;
-    };
-
-```
-
-### Notify maintainers
-
-🍀 @srhb @Ma27 @theHedgehog0 🍀 
-
-Much thanks,
--voidzero
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248009
+GitHub: https://github.com/NixOS/nixpkgs/pull/248010
+base-commit: 564e47d76149653d073b9cfa642ab33dd04ab8b2
