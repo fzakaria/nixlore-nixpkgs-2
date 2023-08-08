@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: remove maintainer
-Date: Tue, 08 Aug 2023 02:37:54 +0000
-Message-ID: <247846.merged.1691462274@nixpkgs.nixlore.dev>
-In-Reply-To: <247846@nixpkgs.nixlore.dev>
-References: <247846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weston: 12.0.1 -> 12.0.2
+Date: Tue, 08 Aug 2023 02:38:15 +0000
+Message-ID: <247817.r1566384418@nixpkgs.nixlore.dev>
+In-Reply-To: <247817@nixpkgs.nixlore.dev>
+References: <247817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247846
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247817#pullrequestreview-1566384418
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03c2319cafaec64995f0fa1a92d1cdd80c23a37d.
+Approved.
+
+https://gitlab.freedesktop.org/wayland/weston/-/compare/12.0.1...12.0.2
+
+Reviewed-by: wineee <wineee@users.noreply.github.com>
