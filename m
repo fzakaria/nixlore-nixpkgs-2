@@ -1,46 +1,23 @@
-From: "Martin Wimpress" <martin@wimpress.org>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.mwprocapture: 1.3.0.4328 -> 1.3.0.4373
-Date: Tue, 08 Aug 2023 09:22:33 +0000
-Message-ID: <247897.patch.7f1f7e041b08@nixpkgs.nixlore.dev>
-In-Reply-To: <247897@nixpkgs.nixlore.dev>
-References: <247897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubikey-manager: rework packaging
+Date: Tue, 08 Aug 2023 09:22:49 +0000
+Message-ID: <247883.c1669245612@nixpkgs.nixlore.dev>
+In-Reply-To: <247883@nixpkgs.nixlore.dev>
+References: <247883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247897/commits/7f1f7e041b0876797f9c5b8a7c96fe238fad217b
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247883#issuecomment-1669245612
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/mwprocapture/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 247883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
-index 681307a00b29..9185f50674ff 100644
---- a/pkgs/os-specific/linux/mwprocapture/default.nix
-+++ b/pkgs/os-specific/linux/mwprocapture/default.nix
-@@ -12,12 +12,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mwprocapture";
--  subVersion = "4328";
-+  subVersion = "4373";
-   version = "1.3.0.${subVersion}-${kernel.version}";
- 
-   src = fetchurl {
-     url = "https://www.magewell.com/files/drivers/ProCaptureForLinux_${subVersion}.tar.gz";
--    sha256 = "197l86ad52ijmmq5an6891gd1chhkxqiagamcchirrky4c50qs36";
-+    sha256 = "sha256-/6q+6CTlgkHOgq1PF8dSPfl/xm/UFczr/AGkac2mXZ8=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.magewell.com/";
-     description = "Linux driver for the Magewell Pro Capture family";
-     license = licenses.unfreeRedistributable;
--    maintainers = with maintainers; [ MP2E ];
-+    maintainers = with maintainers; [ flexiondotorg MP2E ];
-     platforms = platforms.linux;
-   };
- }
+  5 packages built:
+
+- gen-oath-safe
+- yubikey-manager
+- yubikey-manager.dist
+- yubioath-flutter
+- yubioath-flutter.debug
