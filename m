@@ -1,40 +1,81 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] schemacrawler: init at 16.20.4
-Date: Tue, 08 Aug 2023 10:08:10 +0000
-Message-ID: <247912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] schemacrawler: init at 16.20.4
+Date: Tue, 08 Aug 2023 10:08:11 +0000
+Message-ID: <247912.patch.f6c1d1d593ce@nixpkgs.nixlore.dev>
+In-Reply-To: <247912@nixpkgs.nixlore.dev>
+References: <247912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247912/commits/f6c1d1d593ce67c826336a3962cd4e77a8f3c471
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added Schemacrawler.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247912
-base-commit: 959d8a84bff0f9bff8525b9b074085269ddf5d79
+ .../tools/schemacrawler/default.nix           | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/tools/schemacrawler/default.nix
+
+diff --git a/pkgs/development/tools/schemacrawler/default.nix b/pkgs/development/tools/schemacrawler/default.nix
+new file mode 100644
+index 000000000000..7db69d7a1561
+--- /dev/null
++++ b/pkgs/development/tools/schemacrawler/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchzip
++, jre
++, makeWrapper
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "schemacrawler";
++  version = "16.20.4";
++
++  src = fetchzip {
++    url = "https://github.com/schemacrawler/SchemaCrawler/releases/download/v${finalAttrs.version}/schemacrawler-${finalAttrs.version}-bin.zip";
++    hash = "sha256-wNvFutxB34gjBCwVPIj/5jjjk0/IjH0EbD++FxxuweM=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp -r {config,lib} $out/
++
++    makeWrapper ${jre}/bin/java $out/bin/schemacrawler \
++      --add-flags "-cp $out/lib/*:$out/config" \
++      --add-flags schemacrawler.Main
++
++    runHook postInstall
++  '';
++
++  preferLocalBuild = true;
++
++  meta = with lib; {
++    description = "Database schema discovery and comprehension tool";
++    homepage = "https://www.schemacrawler.com/";
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++    license = with licenses; [ epl10 gpl3Only lgpl3Only ];
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ elohmeier ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2639afba28ae..fda8733d69b7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12851,6 +12851,8 @@ with pkgs;
+ 
+   schema2ldif = callPackage ../tools/text/schema2ldif { };
+ 
++  schemacrawler = callPackage ../development/tools/schemacrawler { };
++
+   sharedown = callPackage ../tools/misc/sharedown { };
+ 
+   shen-sbcl = callPackage ../development/interpreters/shen-sbcl { };
