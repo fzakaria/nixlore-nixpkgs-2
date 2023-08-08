@@ -1,15 +1,17 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UE5 (Unreal Engine 5 Game Engine)
-Date: Tue, 04 Jul 2023 20:10:47 +0000
-Message-ID: <124963.c1620687343@nixpkgs.nixlore.dev>
-In-Reply-To: <124963@nixpkgs.nixlore.dev>
-References: <124963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
+Date: Tue, 08 Aug 2023 12:13:29 +0000
+Message-ID: <124602.c1669497373@nixpkgs.nixlore.dev>
+In-Reply-To: <124602@nixpkgs.nixlore.dev>
+References: <124602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-1620687343
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#issuecomment-1669497373
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried it, doesn't seem to work with Wayland atm. :cry:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/where-did-you-get-stuck-in-the-nix-ecosystem-tell-me-your-story/31415/13
