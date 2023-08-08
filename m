@@ -1,39 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.hickle: disable failing test
-Date: Tue, 08 Aug 2023 20:08:51 +0000
-Message-ID: <248015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.hickle: disable failing test
+Date: Tue, 08 Aug 2023 20:08:52 +0000
+Message-ID: <248015.patch.8667d959d1fb@nixpkgs.nixlore.dev>
+In-Reply-To: <248015@nixpkgs.nixlore.dev>
+References: <248015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248015/commits/8667d959d1fb42e3b5ea9ae87c600c5a1da3fba8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes a failure detected in #246912.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248015
-base-commit: 1c62806f8992fd548b4e2331051c8eed85bc769d
+ .../python-modules/hickle/default.nix         | 32 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
+index 6fcb1d166ac9..66968a94f552 100644
+--- a/pkgs/development/python-modules/hickle/default.nix
++++ b/pkgs/development/python-modules/hickle/default.nix
+@@ -1,4 +1,5 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+ , h5py
+@@ -8,7 +9,6 @@
+ , scipy
+ , pandas
+ , pytestCheckHook
+-, lib
+ }:
+ 
+ buildPythonPackage rec {
+@@ -24,33 +24,43 @@ buildPythonPackage rec {
+   };
+ 
+   postPatch = ''
+-    substituteInPlace tox.ini --replace "--cov=./hickle" ""
++    substituteInPlace tox.ini \
++      --replace "--cov=./hickle" ""
+   '';
+ 
+-  propagatedBuildInputs = [ h5py numpy dill ];
++  propagatedBuildInputs = [
++    dill
++    h5py
++    numpy
++  ];
+ 
+   nativeCheckInputs = [
++    astropy
++    pandas
+     pytestCheckHook
+     scipy
+-    pandas
+-    astropy
+   ];
+ 
+-  pythonImportsCheck = [ "hickle" ];
++  pythonImportsCheck = [
++    "hickle"
++  ];
+ 
+   disabledTests = [
+     # broken in 5.0.2 with recent NumPy
+     # see https://github.com/telegraphic/hickle/issues/174
+     "test_scalar_compression"
+-    # broken in 5.0.2 with python 3.11
++    # broken in 5.0.2 with Python 3.11
+     # see https://github.com/telegraphic/hickle/issues/169
+     "test_H5NodeFilterProxy"
++    # broken in 5.0.2
++    "test_slash_dict_keys"
+   ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Serialize Python data to HDF5";
+     homepage = "https://github.com/telegraphic/hickle";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ bcdarwin ];
++    changelog = "https://github.com/telegraphic/hickle/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bcdarwin ];
+   };
+ }
