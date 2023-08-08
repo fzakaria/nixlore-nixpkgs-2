@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.steamship: 2.17.18 -> 2.17.22
-Date: Tue, 08 Aug 2023 08:45:28 +0000
-Message-ID: <246728.merged.1691484328@nixpkgs.nixlore.dev>
-In-Reply-To: <246728@nixpkgs.nixlore.dev>
-References: <246728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mautrix-whatsapp: init
+Date: Tue, 08 Aug 2023 08:47:52 +0000
+Message-ID: <246842.c1669190326@nixpkgs.nixlore.dev>
+In-Reply-To: <246842@nixpkgs.nixlore.dev>
+References: <246842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246728
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246842#issuecomment-1669190326
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9557dc5318883d6fc2e2ba4426c6fb4a6871eeee.
+Thanks a lot for your work and sorry for my slow replies !
+
+Someone has test https://gitlab.com/coffeetables/nix-matrix-appservices/-/tree/main ? It seems that would be nice to integrate https://github.com/NixOS/nixpkgs/pull/114419
+
+Have great day
