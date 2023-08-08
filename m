@@ -1,40 +1,112 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.setuptools-git-versioning: init at 1.13.5
-Date: Tue, 08 Aug 2023 20:25:48 +0000
-Message-ID: <248019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.setuptools-git-versioning: init at 1.13.5
+Date: Tue, 08 Aug 2023 20:25:49 +0000
+Message-ID: <248019.patch.f67491fb14c6@nixpkgs.nixlore.dev>
+In-Reply-To: <248019@nixpkgs.nixlore.dev>
+References: <248019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248019/commits/f67491fb14c6749c87036259cef1e3cb35e32f41
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is used by several projects as a build-time dependency, and I would like to package it to give us options about how we should handle those cases. I did see https://github.com/dolfinus/setuptools-git-versioning/issues/77, and I'm not sure what the best way is yet.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248019
-base-commit: ec8866254a2a4296cd11cedc109f728ac6539a8e
+ .../setuptools-git-versioning/default.nix     | 73 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/setuptools-git-versioning/default.nix
+
+diff --git a/pkgs/development/python-modules/setuptools-git-versioning/default.nix b/pkgs/development/python-modules/setuptools-git-versioning/default.nix
+new file mode 100644
+index 000000000000..b280650436b4
+--- /dev/null
++++ b/pkgs/development/python-modules/setuptools-git-versioning/default.nix
+@@ -0,0 +1,73 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, build
++, coverage
++, git
++, packaging
++, pytestCheckHook
++, pytest-rerunfailures
++, pythonOlder
++, setuptools
++, toml
++, wheel
++}:
++
++buildPythonPackage rec {
++  pname = "setuptools-git-versioning";
++  version = "1.13.5";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "dolfinus";
++    repo = "setuptools-git-versioning";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-MAHB6hMAcMo1+HCc6g7xQUD2sG+TLjM/6Oa/BKuXpRc=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    packaging
++    setuptools
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    toml
++  ];
++
++  pythonImportsCheck = [
++    "setuptools_git_versioning"
++  ];
++
++  nativeCheckInputs = [
++    build
++    coverage
++    git
++    pytestCheckHook
++    pytest-rerunfailures
++    toml
++  ];
++
++  preCheck = ''
++    # so that its built binary is accessible by tests
++    export PATH="$out/bin:$PATH"
++  '';
++
++  # limit tests because the full suite takes several minutes to run
++  pytestFlagsArray = [ "-m" "important" ];
++
++  disabledTests = [
++    # runs an isolated build that uses internet to download dependencies
++    "test_config_not_used"
++  ];
++
++  meta = with lib; {
++    description = "Use git repo data (latest tag, current commit hash, etc) for building a version number according PEP-440";
++    homepage = "https://github.com/dolfinus/setuptools-git-versioning";
++    changelog = "https://github.com/dolfinus/setuptools-git-versioning/blob/${src.rev}/CHANGELOG.rst";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tjni ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6ed68c04b692..8060fbf25fce 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11490,6 +11490,8 @@ self: super: with self; {
+ 
+   setuptools-git = callPackage ../development/python-modules/setuptools-git { };
+ 
++  setuptools-git-versioning = callPackage ../development/python-modules/setuptools-git-versioning { };
++
+   setuptools-lint = callPackage ../development/python-modules/setuptools-lint { };
+ 
+   setuptools-rust = callPackage ../development/python-modules/setuptools-rust { };
