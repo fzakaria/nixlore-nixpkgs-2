@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qscintilla: 2.13.2 -> 2.14.0
-Date: Tue, 08 Aug 2023 19:38:41 +0000
-Message-ID: <248002.closed.1691523521@nixpkgs.nixlore.dev>
-In-Reply-To: <248002@nixpkgs.nixlore.dev>
-References: <248002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homebank: 5.6.5 -> 5.6.6
+Date: Tue, 08 Aug 2023 19:38:57 +0000
+Message-ID: <247968.merged.1691523537@nixpkgs.nixlore.dev>
+In-Reply-To: <247968@nixpkgs.nixlore.dev>
+References: <247968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248002
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247968
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 95bb477912ac3377b3ddd63337f91265738c1776.
