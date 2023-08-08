@@ -1,38 +1,49 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] CODEOWNERS: Add myself to the newly added files
-Date: Tue, 08 Aug 2023 07:08:40 +0000
-Message-ID: <247870.patch.b0f61e3da26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] sad: 0.4.22 -> 0.4.23
+Date: Tue, 08 Aug 2023 07:08:41 +0000
+Message-ID: <247870.patch.d04e4797e444@nixpkgs.nixlore.dev>
 In-Reply-To: <247870@nixpkgs.nixlore.dev>
 References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/b0f61e3da26a3bda576852817f1f62fb6894f077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/d04e4797e4446705aae9e88613e12411830af017
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/CODEOWNERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/text/sad/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 45bc58a9def7..303c09abb20a 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -63,6 +63,15 @@
- /.github/PULL_REQUEST_TEMPLATE.md @infinisil
- /doc/contributing/ @fricklerhandwerk @infinisil
- /doc/contributing/contributing-to-documentation.chapter.md @jtojnar @fricklerhandwerk @infinisil
-+/lib/README.md @infinisil
-+/doc/README.md @infinisil
-+/nixos/README.md @infinisil
-+/pkgs/README.md @infinisil
-+/maintainers/README.md @infinisil
-+
-+# User-facing development documentation
-+/doc/development.md @infinisil
-+/doc/development @infinisil
+diff --git a/pkgs/tools/text/sad/default.nix b/pkgs/tools/text/sad/default.nix
+index 9225fd98b86c..da4ff0804b11 100644
+--- a/pkgs/tools/text/sad/default.nix
++++ b/pkgs/tools/text/sad/default.nix
+@@ -1,20 +1,23 @@
+ { lib
+ , fetchFromGitHub
+ , rustPlatform
++, python3
+ }:
  
- # NixOS Internals
- /nixos/default.nix                                    @infinisil
+ rustPlatform.buildRustPackage rec {
+   pname = "sad";
+-  version = "0.4.22";
++  version = "0.4.23";
+ 
+   src = fetchFromGitHub {
+     owner = "ms-jpq";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-v1fXEC+bV561cewH17x+1anhfXstGBOHG5rHvhYIvLo=";
++    hash = "sha256-LNMc+3pXx7VyNq0dws+s13ZA3+f8aJzgbAxzI71NKx0=";
+   };
+ 
+-  cargoSha256 = "sha256-krQTa9R3hmMVKLoBgnbCw+aSQu9HUXfA3XflB8AZv6w=";
++  cargoHash = "sha256-UjXJmH4UI5Vey2rBy57CI1r13bpGYhIozEoOoyoRDLQ=";
++
++  nativeBuildInputs = [ python3 ];
+ 
+   # fix for compilation on aarch64
+   # see https://github.com/NixOS/nixpkgs/issues/145726
