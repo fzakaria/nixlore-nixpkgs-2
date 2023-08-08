@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] optimism: init at 1.1.1
-Date: Tue, 08 Aug 2023 07:46:32 +0000
-Message-ID: <247447.merged.1691480792@nixpkgs.nixlore.dev>
-In-Reply-To: <247447@nixpkgs.nixlore.dev>
-References: <247447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchzip: cleanup and improve metrics
+Date: Tue, 08 Aug 2023 09:35:14 +0000
+Message-ID: <247527.rc1286866565@nixpkgs.nixlore.dev>
+In-Reply-To: <247527.rc1285764074@nixpkgs.nixlore.dev>
+References: <247527@nixpkgs.nixlore.dev> <247527.rc1285764074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247447
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527#discussion_r1286866565
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ece6cc4c4d9f3ec8a09bbdf0489fd45b8badf4e.
+> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+> @@ -7,41 +7,34 @@
+> [...]
+> +, extraPostFetch ? ""
+>  
+> +# Optionally move the contents of the unpacked tree up one level.
+> +#, stripRoot ? true
+> +# Allows to set the extension for the intermediate downloaded
+> +# file. This can be used as a hint for the unpackCmdHooks to select
+> +# an appropriate unpacking tool.
+> +#, extension ? null
+
+True.
