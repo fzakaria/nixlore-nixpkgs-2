@@ -1,35 +1,46 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.{webkit2gtk3-javascriptscore,gi-webkit2}: Populate pkg-config based on metadata
-Date: Tue, 08 Aug 2023 13:20:09 +0000
-Message-ID: <247941.patch.c9ac4ccecbc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.jsaddle-webkit2gtk: allow-newer: aeson, text
+Date: Tue, 08 Aug 2023 13:20:10 +0000
+Message-ID: <247941.patch.9fda0fb7ecb7@nixpkgs.nixlore.dev>
 In-Reply-To: <247941@nixpkgs.nixlore.dev>
 References: <247941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247941/commits/c9ac4ccecbc56ed58a01192462c1d232050bc0c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247941/commits/9fda0fb7ecb7a8771382a8d1f57f94b28e6c57a4
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-nix.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-common.nix           | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index ec4fd44237f7..22608fd6985b 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1314,7 +1314,10 @@ self: super: builtins.intersectAttrs super {
-   sydtest = dontCheck super.sydtest;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b1f9c39d4fa8..892e04884369 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1438,7 +1438,6 @@ self: super: {
+     });
+   };
  
-   # Prevent argv limit being exceeded when invoking $CC.
--  gi-javascriptcore = overrideCabal {
-+  inherit (lib.mapAttrs (_: overrideCabal {
-     __onlyPropagateKnownPkgConfigModules = true;
--  } super.gi-javascriptcore;
-+    }) super)
-+      gi-javascriptcore
-+      webkit2gtk3-javascriptcore
-+      gi-webkit2;
- }
+-  # 2023-06-24: too strict upper bound on bytestring
+   jsaddle-webkit2gtk =
+     appendPatches [
+       (pkgs.fetchpatch {
+@@ -1455,7 +1454,14 @@ self: super: {
+         stripLen = 1;
+         includes = [ "jsaddle-webkit2gtk.cabal" ];
+       })
+-    ] super.jsaddle-webkit2gtk;
++    ]
++    (overrideCabal (old: {
++      postPatch = old.postPatch or "" + ''
++        sed -i 's/aeson.*,/aeson,/' jsaddle-webkit2gtk.cabal
++        sed -i 's/text.*,/text,/' jsaddle-webkit2gtk.cabal
++      '';
++    })
++    super.jsaddle-webkit2gtk);
+ 
+   # 2022-03-16: lens bound can be loosened https://github.com/ghcjs/jsaddle-dom/issues/19
+   jsaddle-dom = overrideCabal (old: {
