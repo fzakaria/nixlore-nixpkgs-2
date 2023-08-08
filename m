@@ -1,15 +1,19 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: "nanonyme" <nanonyme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dt: init at 1.2.3
-Date: Tue, 08 Aug 2023 19:44:31 +0000
-Message-ID: <247714.c1670210405@nixpkgs.nixlore.dev>
-In-Reply-To: <247714@nixpkgs.nixlore.dev>
-References: <247714@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Buildstream (1 and 2)
+Date: Tue, 08 Aug 2023 19:44:53 +0000
+Message-ID: <248000.c1670210833@nixpkgs.nixlore.dev>
+In-Reply-To: <248000@nixpkgs.nixlore.dev>
+References: <248000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247714#issuecomment-1670210405
-X-GitHub-Login: booniepepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248000#issuecomment-1670210833
+X-GitHub-Login: nanonyme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `longDescription` and squashed everything
+Note that this implies shipping buildbox stack
+* buildbox-common
+* buildbox-casd
+* buildbox-fuse (technically optional but highly recommended for maximum reproducibility of builds and staging performance reasons)
+* buildbox-run-bubblewrap
