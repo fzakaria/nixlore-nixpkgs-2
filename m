@@ -1,35 +1,28 @@
-From: "chewblacka" <jgarcia3788@yahoo.co.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update maintainer-list.nix
-Date: Tue, 08 Aug 2023 17:06:39 +0000
-Message-ID: <247972.patch.086f55eaaafa@nixpkgs.nixlore.dev>
-In-Reply-To: <247972@nixpkgs.nixlore.dev>
-References: <247972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-pubsub: 2.18.1 -> 2.18.2
+Date: Tue, 08 Aug 2023 17:07:23 +0000
+Message-ID: <247969.c1669996383@nixpkgs.nixlore.dev>
+In-Reply-To: <247969@nixpkgs.nixlore.dev>
+References: <247969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247972/commits/086f55eaaafad482b15e621126d8720a68e14c1a
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247969#issuecomment-1669996383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added jgarcia to list of maintainers
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 247969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6a656e281a8d..18d99e74a1d0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7845,6 +7845,11 @@
-     githubId = 31008330;
-     name = "Jann Marc Villablanca";
-   };
-+  jgarcia = {
-+    github = "chewblacka";
-+    githubId = 18430320;
-+    name = "John Garcia";
-+  };
-   jgart = {
-     email = "jgart@dismail.de";
-     github = "jgarte";
+  10 packages built:
+
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.nest
+- python310Packages.google-cloud-pubsub
+- python310Packages.google-cloud-pubsub.dist
+- python310Packages.google-nest-sdm
+- python310Packages.google-nest-sdm.dist
+- python311Packages.google-cloud-pubsub
+- python311Packages.google-cloud-pubsub.dist
+- python311Packages.google-nest-sdm
+- python311Packages.google-nest-sdm.dist
