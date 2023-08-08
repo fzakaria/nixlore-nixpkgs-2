@@ -1,38 +1,44 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] krename: add patch for exiv2 0.28
-Date: Tue, 08 Aug 2023 15:51:01 +0000
-Message-ID: <247960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] krename: add patch for exiv2 0.28
+Date: Tue, 08 Aug 2023 15:51:02 +0000
+Message-ID: <247960.patch.c6e3e4b93e69@nixpkgs.nixlore.dev>
+In-Reply-To: <247960@nixpkgs.nixlore.dev>
+References: <247960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247960/commits/c6e3e4b93e69720c4d42aaf0459e552a722d1604
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247960
-base-commit: b0b00f0e28cec9c0c2c8f950b22e256c718ae0de
+ pkgs/applications/misc/krename/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/krename/default.nix b/pkgs/applications/misc/krename/default.nix
+index 7972f78834da..6d575709208e 100644
+--- a/pkgs/applications/misc/krename/default.nix
++++ b/pkgs/applications/misc/krename/default.nix
+@@ -1,5 +1,5 @@
+ {
+-  mkDerivation, fetchurl, lib,
++  mkDerivation, fetchurl, fetchpatch, lib,
+   extra-cmake-modules, kdoctools, wrapGAppsHook,
+   kconfig, kinit, kjsembed, taglib, exiv2, podofo,
+   kcrash
+@@ -17,6 +17,14 @@ in mkDerivation rec {
+     sha256 = "sha256-sjxgp93Z9ttN1/VaxV/MqKVY+miq+PpcuJ4er2kvI+0=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix-build-with-exiv2-0.28.patch";
++      url = "https://invent.kde.org/utilities/krename/-/commit/e7dd767a9a1068ee1fe1502c4d619b57d3b12add.patch";
++      hash = "sha256-JpLVbegRHJbXi/Z99nZt9kgNTetBi+L9GfKv5s3LAZw=";
++    })
++  ];
++
+   buildInputs = [ taglib exiv2 podofo ];
+ 
+   nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
