@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.nclib: 1.0.3 -> 1.0.5
-Date: Tue, 08 Aug 2023 01:26:41 +0000
-Message-ID: <247842.c1668776211@nixpkgs.nixlore.dev>
-In-Reply-To: <247842@nixpkgs.nixlore.dev>
-References: <247842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gifski: fix tests by running them in debug mode
+Date: Tue, 08 Aug 2023 01:29:18 +0000
+Message-ID: <247700.c1668777785@nixpkgs.nixlore.dev>
+In-Reply-To: <247700@nixpkgs.nixlore.dev>
+References: <247700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247842#issuecomment-1668776211
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247700#issuecomment-1668777785
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes https://github.com/NixOS/nixpkgs/pull/246142
+> While we're here, could you add `meta.mainProgram`?
+
+Done, thank you for reviewing!
