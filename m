@@ -1,15 +1,29 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: init at 0.2.5
-Date: Tue, 08 Aug 2023 14:50:17 +0000
-Message-ID: <244632.c1669772055@nixpkgs.nixlore.dev>
-In-Reply-To: <244632@nixpkgs.nixlore.dev>
-References: <244632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frr: fix cross compilation and add advanced options
+Date: Tue, 08 Aug 2023 15:27:08 +0000
+Message-ID: <244670.rc1287291144@nixpkgs.nixlore.dev>
+In-Reply-To: <244670.patch.e80f51a51493@nixpkgs.nixlore.dev>
+References: <244670@nixpkgs.nixlore.dev> <244670.patch.e80f51a51493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244632#issuecomment-1669772055
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244670#discussion_r1287291144
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason the nvtop source is listed separately in this package? Could we not use the one that is already in nixpkgs? That may be one place to start
+> diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+> @@ -66,21 +108,69 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # otherwise in cross-compilation: "configure: error: no working python version found"
+> +  depsBuildBuild = [
+> +    buildPackages.python3
+> +  ];
+> +
+> +  # cross-compiling: clippy is compiled with the build host toolchain, split it out to ease
+> +  # navigation in dependency hell
+> +  clippy-helper = buildPackages.callPackage ./clippy-helper.nix { frr_version = version; frr_source=src; };
+
+```suggestion
+  clippy-helper = buildPackages.callPackage ./clippy-helper.nix { frrVersion = version; frrSource = src; };
+```
