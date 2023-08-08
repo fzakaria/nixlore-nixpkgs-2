@@ -1,15 +1,19 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gambit 4.9.5
-Date: Tue, 08 Aug 2023 00:51:58 +0000
-Message-ID: <246241.c1668754910@nixpkgs.nixlore.dev>
-In-Reply-To: <246241@nixpkgs.nixlore.dev>
-References: <246241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytools: 2023.1 -> 2023.1.1
+Date: Tue, 08 Aug 2023 01:21:32 +0000
+Message-ID: <246297.r1566337097@nixpkgs.nixlore.dev>
+In-Reply-To: <246297@nixpkgs.nixlore.dev>
+References: <246297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246241#issuecomment-1668754910
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246297#pullrequestreview-1566337097
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll be removing POP from the gerbil nix configuration and using more primitive ways to extend my private nix configurations. Not worth the fight.
+Approved.
+
+Diff: https://github.com/inducer/pytools/compare/v2023.1...v2023.1.1
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
