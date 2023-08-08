@@ -1,29 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Tue, 08 Aug 2023 18:18:38 +0000
-Message-ID: <246577.rc1287494714@nixpkgs.nixlore.dev>
-In-Reply-To: <246577.rc1287418281@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev> <246577.rc1287418281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.05] go_1_19: 1.19.10 -> 1.19.12
+Date: Tue, 08 Aug 2023 19:24:46 +0000
+Message-ID: <247034.r1567994649@nixpkgs.nixlore.dev>
+In-Reply-To: <247034@nixpkgs.nixlore.dev>
+References: <247034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1287494714
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247034#pullrequestreview-1567994649
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/16/libunwind/default.nix b/pkgs/development/compilers/llvm/16/libunwind/default.nix
-> @@ -40,6 +40,11 @@ stdenv.mkDerivation rec {
->      cd ../runtimes
->    '';
->  
-> +  postInstall = lib.optionalString (enableShared) ''
-> +    # libcxxabi wants to link to libunwind_shared.so (?).
-> +    ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
-> +  '';
-> +
+Approved.
 
-Condition now reads:
-```nix
-postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
-```
+Reviewed-by: ius <ius@users.noreply.github.com>
