@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libksba: 1.6.3 -> 1.6.4
-Date: Tue, 08 Aug 2023 21:12:39 +0000
-Message-ID: <248023.patch.e647b4f55cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <248023@nixpkgs.nixlore.dev>
-References: <248023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u2ps: init at 1.2
+Date: Tue, 08 Aug 2023 21:14:29 +0000
+Message-ID: <248008.rc1287696298@nixpkgs.nixlore.dev>
+In-Reply-To: <248008.rc1287690913@nixpkgs.nixlore.dev>
+References: <248008@nixpkgs.nixlore.dev> <248008.rc1287690913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248023/commits/e647b4f55cd2f93fd09f8a08ff2a4e778e747bbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248008#discussion_r1287696298
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libksba/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/text/u2ps/default.nix b/pkgs/tools/text/u2ps/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, autoconf
 
-diff --git a/pkgs/development/libraries/libksba/default.nix b/pkgs/development/libraries/libksba/default.nix
-index d7f5aa24c155..9b1716ecc6df 100644
---- a/pkgs/development/libraries/libksba/default.nix
-+++ b/pkgs/development/libraries/libksba/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libksba";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/libksba/libksba-${version}.tar.bz2";
--    hash = "sha256-P3LGjbMJceu/FDZ1J3GUI/Ck1fgQP8n0ocAan6RA3lw=";
-+    hash = "sha256-u7Q/AyuRZNhseB/+QiE6g79PL+6RRV7fpGVFIbiwO2s=";
-   };
- 
-   outputs = [ "out" "dev" "info" ];
+Removed.
