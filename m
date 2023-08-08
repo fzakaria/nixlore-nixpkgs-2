@@ -1,30 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.kirigami-addons: 0.8.0 -> 0.9.0
-Date: Tue, 08 Aug 2023 20:46:20 +0000
-Message-ID: <243495.r1568168569@nixpkgs.nixlore.dev>
-In-Reply-To: <243495@nixpkgs.nixlore.dev>
-References: <243495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libquotient: 0.7.2 -> 0.8.0
+Date: Tue, 08 Aug 2023 21:08:48 +0000
+Message-ID: <243257.c1670310958@nixpkgs.nixlore.dev>
+In-Reply-To: <243257@nixpkgs.nixlore.dev>
+References: <243257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243495#pullrequestreview-1568168569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243257#issuecomment-1670310958
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+For me, both build on master.
 
-`nix-build -A libsForQt5.kirigami-addons https://github.com/r-ryantm/nixpkgs/archive/bb26a6708688722026da296038bd1e2193e77515.tar.gz`
+That's unfortunate... neochat is only updated when all other kde packages are updated as far as I know, right @NixOS/qt-kde ? I am not sure about quaternion though.
 
-worked for me.
-
-I also test-build these:
-
-* tokodon
-* spacebar
-* neochat
-* kalendar
-
-from this PR.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+There's a new release of neochat, but no new kde apps release (or whatever it is called), so I'm not sure how to proceed here.
