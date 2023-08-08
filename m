@@ -1,38 +1,129 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/opensnitch: add test
-Date: Tue, 08 Aug 2023 20:01:45 +0000
-Message-ID: <248011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/opensnitch: add test
+Date: Tue, 08 Aug 2023 20:01:46 +0000
+Message-ID: <248011.patch.5e6e949e8459@nixpkgs.nixlore.dev>
+In-Reply-To: <248011@nixpkgs.nixlore.dev>
+References: <248011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248011/commits/5e6e949e84593e7fc87cdf6fc4b0a37e015a7265
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248011
-base-commit: 2eb9cd6547ae07e374756085974a1aa6cf7c5bf0
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/opensnitch.nix                  | 62 +++++++++++++++++++++
+ pkgs/tools/networking/opensnitch/daemon.nix | 10 +++-
+ 3 files changed, 70 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/tests/opensnitch.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 530447b99786..34531340c965 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -571,6 +571,7 @@ in {
+   openresty-lua = handleTest ./openresty-lua.nix {};
+   opensmtpd = handleTest ./opensmtpd.nix {};
+   opensmtpd-rspamd = handleTest ./opensmtpd-rspamd.nix {};
++  opensnitch = handleTest ./opensnitch.nix {};
+   openssh = handleTest ./openssh.nix {};
+   octoprint = handleTest ./octoprint.nix {};
+   openstack-image-metadata = (handleTestOn ["x86_64-linux"] ./openstack-image.nix {}).metadata or {};
+diff --git a/nixos/tests/opensnitch.nix b/nixos/tests/opensnitch.nix
+new file mode 100644
+index 000000000000..d84e4e0a935b
+--- /dev/null
++++ b/nixos/tests/opensnitch.nix
+@@ -0,0 +1,62 @@
++import ./make-test-python.nix ({ pkgs, ... }: {
++  name = "opensnitch";
++
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ onny ];
++  };
++
++  nodes = {
++    server =
++      { ... }: {
++        networking.firewall.allowedTCPPorts = [ 80 ];
++        services.caddy = {
++          enable = true;
++          virtualHosts."localhost".extraConfig = ''
++            respond "Hello, world!"
++          '';
++        };
++      };
++
++    clientBlocked =
++      { ... }: {
++        services.opensnitch = {
++          enable = true;
++          settings.DefaultAction = "deny";
++        };
++      };
++
++    clientAllowed =
++      { ... }: {
++        services.opensnitch = {
++          enable = true;
++          settings.DefaultAction = "deny";
++          rules = {
++            opensnitch = {
++              name = "curl";
++              enabled = true;
++              action = "allow";
++              duration = "always";
++              operator = {
++                type ="simple";
++                sensitive = false;
++                operand = "process.path";
++                data = "${pkgs.curl}/bin/curl";
++              };
++            };
++          };
++        };
++      };
++  };
++
++  testScript = ''
++    start_all()
++    server.wait_for_unit("caddy.service")
++    server.wait_for_open_port(80)
++
++    clientBlocked.wait_for_unit("opensnitchd.service")
++    clientBlocked.fail("curl http://server")
++
++    clientAllowed.wait_for_unit("opensnitchd.service")
++    clientAllowed.succeed("curl http://server")
++  '';
++})
+diff --git a/pkgs/tools/networking/opensnitch/daemon.nix b/pkgs/tools/networking/opensnitch/daemon.nix
+index 86bc8a604142..67bf77df2bb5 100644
+--- a/pkgs/tools/networking/opensnitch/daemon.nix
++++ b/pkgs/tools/networking/opensnitch/daemon.nix
+@@ -13,6 +13,7 @@
+ , protoc-gen-go-grpc
+ , testers
+ , opensnitch
++, nixosTests
+ }:
+ 
+ buildGoModule rec {
+@@ -69,9 +70,12 @@ buildGoModule rec {
+       --prefix PATH : ${lib.makeBinPath [ iptables ]}
+   '';
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = opensnitch;
+-    command = "opensnitchd -version";
++  passthru.tests = {
++    inherit (nixosTests) opensnitch;
++    version = testers.testVersion {
++      package = opensnitch;
++      command = "opensnitchd -version";
++    };
+   };
+ 
+   meta = with lib; {
