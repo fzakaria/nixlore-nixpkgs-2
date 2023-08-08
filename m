@@ -1,15 +1,19 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "kkimdev" <kkimdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crypto-tracker: init at 0.1.8
-Date: Tue, 08 Aug 2023 03:07:57 +0000
-Message-ID: <247806.r1566402110@nixpkgs.nixlore.dev>
-In-Reply-To: <247806@nixpkgs.nixlore.dev>
-References: <247806@nixpkgs.nixlore.dev>
+Subject: Package request: chromium darwin support
+Date: Tue, 08 Aug 2023 03:12:24 +0000
+Message-ID: <247855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247806#pullrequestreview-1566402110
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247855
+X-GitHub-Login: kkimdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+chromium package (https://search.nixos.org/packages?channel=23.05&show=chromium&from=0&size=50&sort=relevance&type=packages&query=chromium) is missing darwin architectures
+
+aarch64-darwin
+x86_64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/247855
