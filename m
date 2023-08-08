@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-gpib: init at 4.3.6
-Date: Tue, 08 Aug 2023 12:52:14 +0000
-Message-ID: <245677.merged.1691499134@nixpkgs.nixlore.dev>
-In-Reply-To: <245677@nixpkgs.nixlore.dev>
-References: <245677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-auth-ldap: 4.3.0 -> 4.4.0
+Date: Tue, 08 Aug 2023 16:36:47 +0000
+Message-ID: <245614.merged.1691512607@nixpkgs.nixlore.dev>
+In-Reply-To: <245614@nixpkgs.nixlore.dev>
+References: <245614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245677
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245614
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 777fcd15e2aad6d51531d82c275188dbb5091167.
+Merged into master as 5fbfa2a1454f6b23977e0be7c97f667d7a3a6edb.
