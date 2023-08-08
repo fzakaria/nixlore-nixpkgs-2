@@ -1,101 +1,38 @@
-From: "Mostly Void" <7rat13@gmail.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lpython: init at 0.19.0
-Date: Tue, 08 Aug 2023 18:59:53 +0000
-Message-ID: <247989.patch.166ee6a07a80@nixpkgs.nixlore.dev>
-In-Reply-To: <247989@nixpkgs.nixlore.dev>
-References: <247989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.visualizer: init at unstable-2021-07-10
+Date: Tue, 08 Aug 2023 19:00:02 +0000
+Message-ID: <247990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247989/commits/166ee6a07a80b764b7a66425e87294388de98668
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247990
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/lpython/default.nix          | 62 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/interpreters/lpython/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/lpython/default.nix b/pkgs/development/interpreters/lpython/default.nix
-new file mode 100644
-index 000000000000..4e7164ad79c3
---- /dev/null
-+++ b/pkgs/development/interpreters/lpython/default.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, fetchFromGitHub
-+, cmake
-+, stdenv
-+, bison
-+, llvmPackages
-+, python3
-+, rapidjson
-+, re2c
-+, zlib
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "lpython";
-+  version = "0.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "lcompilers";
-+    repo = "lpython";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-mT/RkeDhJg2EP5QzimWDL43xaY57/DBaJeWLpiLvesg=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace build0.sh --replace "ci/version.sh" "echo ${finalAttrs.version} > version"
-+  '';
-+
-+  cmakeFlags = [
-+    "-DLPYTHON_BUILD_ALL=ON"
-+    "-DWITH_FMT=ON"
-+    "-DWITH_JSON=ON"
-+    "-DWITH_LLVM=ON"
-+    "-DWITH_LSP=ON"
-+  ] ++ lib.optionals (stdenv.isLinux) [ "-DZLIB_LIBRARY=${zlib}/lib/libz.so" ];
-+
-+  preConfigure = ''
-+    sh build0.sh
-+  '';
-+
-+  buildInputs = [
-+    zlib
-+    rapidjson
-+  ];
-+
-+  nativeBuildInputs = [
-+    bison
-+    cmake
-+    llvmPackages.llvm
-+    python3
-+    re2c
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "High performance typed Python compiler";
-+    homepage = "https://lpython.org";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "lpython";
-+    maintainers = with lib.maintainers; [ dit7ya ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ead406f346d..573c18604890 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9744,6 +9744,8 @@ with pkgs;
- 
-   lpcnetfreedv = callPackage ../development/libraries/lpcnetfreedv { };
- 
-+  lpython = callPackage ../development/interpreters/lpython { };
-+
-   lsd = callPackage ../tools/misc/lsd { };
- 
-   lsdvd = callPackage ../tools/cd-dvd/lsdvd { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247990
+base-commit: de24b1e3b1d97805d76f8c7ca7b3fb2d864bfe9e
