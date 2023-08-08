@@ -1,54 +1,41 @@
-From: "linsui" <linsui@inbox.lv>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] fcitx5-with-addons: add withConfigtool option
-Date: Tue, 08 Aug 2023 07:09:42 +0000
-Message-ID: <247870.patch.6750d3cbdd59@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] pam_rssh: unstable-2023-03-18 -> 1.1.0
+Date: Tue, 08 Aug 2023 07:09:43 +0000
+Message-ID: <247870.patch.661d2a9275a1@nixpkgs.nixlore.dev>
 In-Reply-To: <247870@nixpkgs.nixlore.dev>
 References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/6750d3cbdd596505c54ffda9da634f0b39b1f0e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/661d2a9275a14082e92d37942b93331e3dcce8a2
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/z4yx/pam_rssh/compare/92c240bd079e9711c7afa8bacfcf01de48f42577...v1.1.0
 ---
- pkgs/tools/inputmethods/fcitx5/with-addons.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/pam_rssh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-index 9268147b96be..e2870dc1f561 100644
---- a/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-@@ -2,6 +2,7 @@
- , symlinkJoin
- , makeBinaryWrapper
- , fcitx5
-+, withConfigtool ? true
- , fcitx5-configtool
- , fcitx5-qt
- , fcitx5-gtk
-@@ -11,7 +12,13 @@
- symlinkJoin {
-   name = "fcitx5-with-addons-${fcitx5.version}";
+diff --git a/pkgs/os-specific/linux/pam_rssh/default.nix b/pkgs/os-specific/linux/pam_rssh/default.nix
+index 51cba4d84200..d19457bf3762 100644
+--- a/pkgs/os-specific/linux/pam_rssh/default.nix
++++ b/pkgs/os-specific/linux/pam_rssh/default.nix
+@@ -9,7 +9,7 @@
  
--  paths = [ fcitx5 fcitx5-configtool fcitx5-qt fcitx5-gtk ] ++ addons;
-+  paths = [
-+    fcitx5
-+    fcitx5-qt
-+    fcitx5-gtk
-+  ] ++ lib.optionals withConfigtool [
-+    fcitx5-configtool
-+  ] ++ addons;
+ rustPlatform.buildRustPackage {
+   pname = "pam_rssh";
+-  version = "unstable-2023-03-18";
++  version = "1.1.0";
  
-   nativeBuildInputs = [ makeBinaryWrapper ];
+   src = fetchFromGitHub {
+     owner = "z4yx";
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage {
+     fetchSubmodules = true;
+   };
  
-@@ -22,7 +29,7 @@ symlinkJoin {
-       --suffix PATH : "$out/bin" \
-       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}"
+-  cargoHash = "sha256-/AQqjmAGgvnpVWyoK3ymZ1gNAhTSN30KQEiqv4G+zx8=";
++  cargoHash = "sha256-QMyMqsjZ91WimIaaSCXtbRScS3BoB+yFtHjx3xViq7U=";
  
--    ${lib.optionalString (fcitx5-configtool != null)''
-+    ${lib.optionals withConfigtool ''
-       # Configtool call libexec/fcitx5-qt5-gui-wrapper for gui addons in FCITX_ADDON_DIRS
-       wrapProgram $out/bin/fcitx5-config-qt --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5"
-     ''}
+   nativeBuildInputs = [
+     pkg-config
