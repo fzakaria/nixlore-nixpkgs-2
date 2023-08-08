@@ -1,84 +1,38 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.flask-session: 0.4.0 -> 0.5.0
-Date: Tue, 08 Aug 2023 07:16:28 +0000
-Message-ID: <247875.patch.fa2742617bba@nixpkgs.nixlore.dev>
-In-Reply-To: <247875@nixpkgs.nixlore.dev>
-References: <247875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gthumb: add patch for exiv2 0.28
+Date: Tue, 08 Aug 2023 07:17:12 +0000
+Message-ID: <247876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247875/commits/fa2742617bbaecfbd2ed727308fe3473b0ebc7e2
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247876
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-session/default.nix  | 45 ++++++++++++++-----
- 1 file changed, 35 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flask-session/default.nix b/pkgs/development/python-modules/flask-session/default.nix
-index e34e302e6e0c..a777bf0920ab 100644
---- a/pkgs/development/python-modules/flask-session/default.nix
-+++ b/pkgs/development/python-modules/flask-session/default.nix
-@@ -1,26 +1,51 @@
--{ lib, fetchPypi, buildPythonPackage, pytestCheckHook, flask, cachelib }:
-+{ lib
-+, fetchFromGitHub
-+, buildPythonPackage
-+, flit-core
-+, flask
-+, cachelib
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "Flask-Session";
--  version = "0.4.0";
-+  version = "0.5.0";
-+  format = "pyproject";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-ye1UMh+oxMoBMv/TNpWCdZ7aclL7SzvuSA5pDRukH0Y=";
-+  src = fetchFromGitHub {
-+    owner = "pallets-eco";
-+    repo = "flask-session";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-t8w6ZS4gBDpnnKvL3DLtn+rRLQNJbrT2Hxm4f3+a3Xc=";
-   };
- 
--  propagatedBuildInputs = [ flask cachelib ];
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  propagatedBuildInputs = [
-+    flask
-+    cachelib
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   # The rest of the tests require database servers and optional db connector dependencies
--  pytestFlagsArray = [ "-k" "'null_session or filesystem_session'" ];
-+  pytestFlagsArray = [
-+    "-k"
-+    "'null_session or filesystem_session'"
-+  ];
- 
--  pythonImportsCheck = [ "flask_session" ];
-+  pythonImportsCheck = [
-+    "flask_session"
-+  ];
- 
-   meta = with lib; {
-     description = "A Flask extension that adds support for server-side sessions";
--    homepage = "https://github.com/fengsp/flask-session";
-+    homepage = "https://github.com/pallets-eco/flask-session";
-+    changelog = "https://github.com/pallets-eco/flask-session/releases/tag/${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ zhaofengli ];
-   };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/247876
+base-commit: 9042b00dec489678e5a38b1c4452e24e8513cd17
