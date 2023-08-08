@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pox: 0.3.2 -> 0.3.3
-Date: Tue, 08 Aug 2023 01:32:36 +0000
-Message-ID: <245470.merged.1691458356@nixpkgs.nixlore.dev>
-In-Reply-To: <245470@nixpkgs.nixlore.dev>
-References: <245470@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mpv:_0.35.1_=E2=86=92_0.36.0?=
+Date: Tue, 08 Aug 2023 02:47:14 +0000
+Message-ID: <245104.c1668827552@nixpkgs.nixlore.dev>
+In-Reply-To: <245104@nixpkgs.nixlore.dev>
+References: <245104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245470
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245104#issuecomment-1668827552
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bea583df5f549d656f5af43f7c6e70b5c100cc8e.
+Sorry, didn't notice this PR when I merged #245452 or else I would've also reviewed this PR.
