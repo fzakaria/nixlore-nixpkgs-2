@@ -1,40 +1,41 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "Jade" <jade@witchof.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xivlauncher: added optional gamemode support
-Date: Tue, 08 Aug 2023 18:36:03 +0000
-Message-ID: <247984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xivlauncher: added optional gamemode support
+Date: Tue, 08 Aug 2023 18:36:04 +0000
+Message-ID: <247984.patch.00f250f6915b@nixpkgs.nixlore.dev>
+In-Reply-To: <247984@nixpkgs.nixlore.dev>
+References: <247984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247984/commits/00f250f6915b245391dfad6ccb101f750fe63486
 X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-XIVLauncher is hardcoded to look for gamemode in /usr/lib so the library must be added to the Steam FHS. Included as an optional feature, as it doesn't make sense to have this available if the gamemode service is not enabled.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247984
-base-commit: c9a4aa0cd93d9c73a50015d9df19ee65e5f793f8
+ pkgs/games/xivlauncher/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
+index f98771ec0fbf..b8a82a59faed 100644
+--- a/pkgs/games/xivlauncher/default.nix
++++ b/pkgs/games/xivlauncher/default.nix
+@@ -1,6 +1,8 @@
+-{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages, SDL2, libsecret, glib, gnutls, aria2, steam, gst_all_1
++{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages, SDL2, libsecret, gamemode, glib, gnutls, aria2, steam, gst_all_1
+ , copyDesktopItems, makeDesktopItem, makeWrapper
+-, useSteamRun ? true }:
++, useSteamRun ? true
++, withGameMode ? false
++}:
+ 
+ let
+   rev = "1.0.4";
+@@ -42,6 +44,7 @@ in
+     postFixup = lib.optionalString useSteamRun (let
+       steam-run = (steam.override {
+         extraPkgs = pkgs: [ pkgs.libunwind ];
++        extraLibraries = pkgs: (lib.optionals withGameMode [ gamemode ]);
+       }).run;
+     in ''
+       substituteInPlace $out/bin/XIVLauncher.Core \
