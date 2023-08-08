@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] lib/tests/triples.nix: add test suite and fix our parser so it passes
-Date: Mon, 07 Aug 2023 22:06:28 +0000
-Message-ID: <235230.c1668638382@nixpkgs.nixlore.dev>
-In-Reply-To: <235230@nixpkgs.nixlore.dev>
-References: <235230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-junos-tynany-exporter: init at 1.2.0
+Date: Tue, 08 Aug 2023 13:56:32 +0000
+Message-ID: <235423.c1669671666@nixpkgs.nixlore.dev>
+In-Reply-To: <235423@nixpkgs.nixlore.dev>
+References: <235423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235230#issuecomment-1668638382
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235423#issuecomment-1669671666
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it affects this PR, but I proposed a further GNU config cleanup in https://lists.gnu.org/archive/html/config-patches/2023-08/msg00006.html
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2511
