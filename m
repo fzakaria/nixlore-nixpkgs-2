@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebank: 5.6.5 -> 5.6.6
-Date: Tue, 08 Aug 2023 19:38:57 +0000
-Message-ID: <247968.merged.1691523537@nixpkgs.nixlore.dev>
-In-Reply-To: <247968@nixpkgs.nixlore.dev>
-References: <247968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add jgarcia
+Date: Tue, 08 Aug 2023 19:39:42 +0000
+Message-ID: <247972.c1670203599@nixpkgs.nixlore.dev>
+In-Reply-To: <247972@nixpkgs.nixlore.dev>
+References: <247972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247968
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247972#issuecomment-1670203599
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95bb477912ac3377b3ddd63337f91265738c1776.
+Yes, please also fix the commit title, that'd be much appreciated!
