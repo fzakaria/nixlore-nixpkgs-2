@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-translate: 3.11.3 -> 3.12.0
-Date: Tue, 08 Aug 2023 17:21:28 +0000
-Message-ID: <247971.c1670015851@nixpkgs.nixlore.dev>
-In-Reply-To: <247971@nixpkgs.nixlore.dev>
-References: <247971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] kicad: 7.0.2 -> 7.0.6
+Date: Tue, 08 Aug 2023 17:21:37 +0000
+Message-ID: <247816.c1670016033@nixpkgs.nixlore.dev>
+In-Reply-To: <247816@nixpkgs.nixlore.dev>
+References: <247816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247971#issuecomment-1670015851
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247816#issuecomment-1670016033
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> (you could have just cherry-picked updates and squashed them, or ran `update.sh stable`)
 
-  8 packages built:
+Right, indeed I manually copypasted the diff to master because I didn't feel like cherry picking multiple commits.
 
-- python310Packages.google-cloud-translate
-- python310Packages.google-cloud-translate.dist
-- python310Packages.wagtail-localize
-- python310Packages.wagtail-localize.dist
-- python311Packages.google-cloud-translate
-- python311Packages.google-cloud-translate.dist
-- python311Packages.wagtail-localize
-- python311Packages.wagtail-localize.dist
+Was unaware the `update.sh` script also supports updating stable only. Updated the PR to use `update.sh` output instead.
