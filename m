@@ -1,21 +1,19 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: Add note about how to commit new maintainers-list.nix entry
-Date: Tue, 08 Aug 2023 20:43:56 +0000
-Message-ID: <248013.r1568163547@nixpkgs.nixlore.dev>
-In-Reply-To: <248013@nixpkgs.nixlore.dev>
-References: <248013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsForQt5.kirigami-addons: Add myself as maintainer
+Date: Tue, 08 Aug 2023 20:48:59 +0000
+Message-ID: <248021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#pullrequestreview-1568163547
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248021
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, beat me to it.
+## Description of changes
 
-Two remarks:
+I'd like to add my maintainership here because I am using KDE software daily and would like to keep this package up to date.
 
-1. `<your github handle>`: just `handle` I think, see [this remark](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix#L21) - it doesn't have to be a GitHub username (not all GH names are valid attribute anyway, I think?)
-
-2. Related: I wonder whether it should be explicit about submitting it as a separate commit. I think it makes sense and I see many reviewers request this, but on the other hand most committers/the GitHub default end up creating a merge commit, thus hiding said commit?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248021
+base-commit: 6bf8b8b600d24779d283e3ec526e317a82910a7e
