@@ -1,32 +1,32 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] linux: 5.15.124 -> 5.15.125
-Date: Tue, 08 Aug 2023 21:31:38 +0000
-Message-ID: <248025.patch.fdc8c6e18c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] linux: 5.4.251 -> 5.4.252
+Date: Tue, 08 Aug 2023 21:31:39 +0000
+Message-ID: <248025.patch.29deadcc068d@nixpkgs.nixlore.dev>
 In-Reply-To: <248025@nixpkgs.nixlore.dev>
 References: <248025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248025/commits/fdc8c6e18c159c86068582d8d71a7b7b4b93a509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248025/commits/29deadcc068d7e15c6a14ba2966ee699310b1f80
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ab4872bd8d6c8d72315b8edc97ff744d18b3624f)
+(cherry picked from commit ffb73b8a9dcf9c6a89e1b2ba2ab50b7e806c8c32)
 ---
- pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-index f57635d8a2a0..ec49d21fab7f 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.4.nix b/pkgs/os-specific/linux/kernel/linux-5.4.nix
+index 5f3afdab8c2e..eda901585455 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.4.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.15.124";
-+  version = "5.15.125";
+-  version = "5.4.251";
++  version = "5.4.252";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = versions.pad 3 version;
@@ -34,7 +34,7 @@ index f57635d8a2a0..ec49d21fab7f 100644
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1v927z1grqwcwj6769qm14828fzjzi58lsd86al2l0ddc016l0q0";
-+    sha256 = "1izyv1ibiy4dapwb8745dshfbb9b6xqyz77l6mhkmlkcnx33h3qm";
+-    sha256 = "1jhqnazgiyz1vvrhnq5byl3h1mxrr3555fpiz4byycc1sqz9bd5w";
++    sha256 = "0rw2b1rr3rb5498rv1zmj0ml3p67awrvd2ch66kp80wl4dsmhy1s";
    };
- } // (args.argsOverride or { }))
+ } // (args.argsOverride or {}))
