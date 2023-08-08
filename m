@@ -1,53 +1,29 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Populate meta.pkgConfigModules for more packages
-Date: Tue, 08 Aug 2023 13:07:44 +0000
-Message-ID: <247939@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] libdatrie: add meta.pkgConfigModules annotation
+Date: Tue, 08 Aug 2023 13:07:45 +0000
+Message-ID: <247939.patch.1d551bd1fcee@nixpkgs.nixlore.dev>
+In-Reply-To: <247939@nixpkgs.nixlore.dev>
+References: <247939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247939/commits/1d551bd1fceeced6c2fb73ed55b95398dec7b604
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- libdatrie: add meta.pkgConfigModules annotation
-- libepoxy: add meta.pkgConfigModules annotation
-- libpsl: add meta.pkgConfigModules annotation
-- libsoup: add meta.pkgConfigModules annotation
-- libxkbcommon: add meta.pkgConfigModules annotation
-- sqlite: add meta.pkgConfigModules annotation
-- libsysprof-capture: add meta.pkgConfigModules annotation
-- xorg.libxcb: add meta.pkgConfigModules annotation
-- xorg.libXdmcp: add meta.pkgConfigModules annotation
-- xorg.libXtst: add meta.pkgConfigModules annotation
-
-A continuation of #247907.
-
-/cc @sternenseemann
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247939
-base-commit: c6bdba9c9438c380575d5e157cd0385f60f13957
+ pkgs/development/libraries/libdatrie/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/libdatrie/default.nix b/pkgs/development/libraries/libdatrie/default.nix
+index 8ea080ef10af..765efe573a64 100644
+--- a/pkgs/development/libraries/libdatrie/default.nix
++++ b/pkgs/development/libraries/libdatrie/default.nix
+@@ -42,5 +42,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl21Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ ];
++    pkgConfigModules = [ "datrie-0.2" ];
+   };
+ }
