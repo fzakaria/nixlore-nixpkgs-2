@@ -1,219 +1,41 @@
-From: "ajs124" <git@ajs124.de>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] flatcam: 8.5 -> unstable-2022-02-02
-Date: Tue, 08 Aug 2023 19:37:02 +0000
-Message-ID: <248004.patch.5c871eef7691@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flatcam: Rename input Rtree -> rtree
+Date: Tue, 08 Aug 2023 19:37:03 +0000
+Message-ID: <248004.patch.4e6726f97b61@nixpkgs.nixlore.dev>
 In-Reply-To: <248004@nixpkgs.nixlore.dev>
 References: <248004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248004/commits/5c871eef7691b9502e1cd9aab414ef02ff113ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248004/commits/4e6726f97b61108e6cc9784aa70d69a98e054a5d
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt4 -> qt5
-
-(cherry picked from commit 9ab75e0f1ca9cae1d52cf994f7e46c8748e234ba)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- .../science/electronics/flatcam/default.nix   | 133 ++++++++++--------
- .../science/electronics/flatcam/release.patch |  13 --
- pkgs/top-level/all-packages.nix               |   2 +-
- 3 files changed, 75 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/applications/science/electronics/flatcam/release.patch
+ pkgs/applications/science/electronics/flatcam/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/science/electronics/flatcam/default.nix b/pkgs/applications/science/electronics/flatcam/default.nix
-index 338823bbf386..5332eb291d6f 100644
+index 5332eb291d6f..2235cf0b4a33 100644
 --- a/pkgs/applications/science/electronics/flatcam/default.nix
 +++ b/pkgs/applications/science/electronics/flatcam/default.nix
-@@ -1,83 +1,98 @@
- { lib
--, stdenv
--, python3
--, fetchPypi
- , fetchFromBitbucket
--, fetchpatch
--, substituteAll
--, geos
-+, buildPythonApplication
-+, pyqt5
-+, matplotlib
-+, numpy
-+, cycler
-+, python-dateutil
-+, kiwisolver
-+, six
-+, setuptools
-+, dill
-+, Rtree
-+, pyopengl
-+, vispy
-+, ortools
-+, svg-path
-+, simplejson
-+, shapely
-+, freetype-py
-+, fonttools
-+, rasterio
-+, lxml
-+, ezdxf
-+, qrcode
-+, reportlab
-+, svglib
-+, gdal
-+, pyserial
-+, python3
- }:
- 
--let
--  python = python3.override {
--    packageOverrides = self: super: {
--      shapely = super.shapely.overridePythonAttrs (old: rec {
--        version = "1.8.4";
--        src = fetchPypi {
--          pname = "Shapely";
--          inherit version;
--          hash = "sha256-oZXlHKr6IYKR8suqP+9p/TNTyT7EtlsqRyLEz0DDGYw=";
--        };
--        # Environment variable used in shapely/_buildcfg.py
--        GEOS_LIBRARY_PATH = "${geos}/lib/libgeos_c${stdenv.hostPlatform.extensions.sharedLibrary}";
--        patches = [
--          # Patch to search form GOES .so/.dylib files in a Nix-aware way
--          (substituteAll {
--            src = ./shapely-library-paths.patch;
--            libgeos_c = GEOS_LIBRARY_PATH;
--            libc = lib.optionalString (!stdenv.isDarwin) "${stdenv.cc.libc}/lib/libc${stdenv.hostPlatform.extensions.sharedLibrary}.6";
--          })
--        ];
--      });
--    };
--  };
--in
--python.pkgs.buildPythonApplication rec {
-+buildPythonApplication rec {
-   pname = "flatcam";
--  version = "8.5";
-+  version = "unstable-2022-02-02";
- 
-   src = fetchFromBitbucket {
-     owner = "jpcgt";
-     repo = pname;
--    rev = "533afd6a1772857cb633c011b5e0a15b60b1e92e"; # 8.5 with Red Hat packaging.
--    sha256 = "199kiiml18k34z1zhk2hbhibphmnv0kb11kxiajq52alps0mjb3m";
-+    rev = "ebf5cb9e3094362c4b0774a54cf119559c02211d"; # beta branch as of 2022-02-02
-+    hash = "sha256-QKkBPEM+HVYmSZ83b4JRmOmCMp7C3EUqbJKPqUXMiKE=";
-   };
- 
--  propagatedBuildInputs = with python.pkgs; [
-+  format = "other";
-+
-+  dontBuild = true;
-+
-+  propagatedBuildInputs = [
-+    pyqt5
-     matplotlib
-     numpy
--    packaging
--    pyqt4
--    rtree
--    scipy
--    setuptools
--    shapely
--    simplejson
-+    cycler
-+    python-dateutil
-+    kiwisolver
+@@ -10,7 +10,7 @@
+ , six
+ , setuptools
+ , dill
+-, Rtree
++, rtree
+ , pyopengl
+ , vispy
+ , ortools
+@@ -55,7 +55,7 @@ buildPythonApplication rec {
      six
-+    setuptools
-+    dill
-+    Rtree
-+    pyopengl
-+    vispy
-+    ortools
-     svg-path
-+    simplejson
-+    shapely
-+    freetype-py
-+    fonttools
-+    rasterio
-+    lxml
-+    ezdxf
-+    qrcode
-+    reportlab
-+    svglib
-+    gdal
-+    pyserial
-   ];
- 
--  packaging_fix_pull_request_patch = fetchpatch {
--    name = "packaging_fix_pull_request.patch";
--    url = "https://bitbucket.org/trepetti/flatcam/commits/5591ed889d1f48a5190fe237b562cb932cb5876c/raw";
--    sha256 = "19rhjdrf1n1q29cgpcry6pl2kl90zq0d613hhkwdir9bhq5bkknp";
--  };
-+  preInstall = ''
-+    patchShebangs .
- 
--  patches = [
--    packaging_fix_pull_request_patch
--    ./release.patch
--  ];
-+    sed -i "s|/usr/local/bin|$out/bin|" Makefile
- 
--  postPatch = ''
--    substituteInPlace setup.py --replace "'shapely>=1.3'" "'shapely>=1.3',"
-+    mkdir -p $out/share/{flatcam,applications}
-+    mkdir -p $out/bin
-   '';
- 
--  # Only non-GUI tests can be run deterministically in the Nix build environment.
--  checkPhase = ''
--    python -m unittest tests.test_excellon
--    python -m unittest tests.test_gerber_buffer
--    python -m unittest tests.test_paint
--    python -m unittest tests.test_pathconnect
-+  installFlags = [
-+    "USER_ID=0"
-+    "LOCAL_PATH=/build/source/."
-+    "INSTALL_PATH=${placeholder "out"}/share/flatcam"
-+    "APPS_PATH=${placeholder "out"}/share/applications"
-+  ];
-+
-+  postInstall = ''
-+    sed -i "s|python3|${python3.withPackages (_: propagatedBuildInputs)}/bin/python3|" $out/bin/flatcam-beta
-+    mv $out/bin/flatcam{-beta,}
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/science/electronics/flatcam/release.patch b/pkgs/applications/science/electronics/flatcam/release.patch
-deleted file mode 100644
-index 945228e35bab..000000000000
---- a/pkgs/applications/science/electronics/flatcam/release.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/FlatCAMVersion.py b/FlatCAMVersion.py
--index ba9e04a5..2c64d5a6 100644
----- a/FlatCAMVersion.py
--+++ b/FlatCAMVersion.py
--@@ -16,7 +16,7 @@ version = {
--     "number": 8.5,
--     "date": (2016, 7, 1),  # Year, Month, Day
--     "name": None,
---    "release": False,
--+    "release": True,
-- }
-- 
-- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3a2e7ac1389..cf571bb8b475 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39534,7 +39534,7 @@ with pkgs;
- 
-   diylc = callPackage ../applications/science/electronics/diylc { };
- 
--  flatcam = callPackage ../applications/science/electronics/flatcam { };
-+  flatcam = python3.pkgs.callPackage ../applications/science/electronics/flatcam { };
- 
-   flopoco = callPackage ../applications/science/electronics/flopoco { };
- 
+     setuptools
+     dill
+-    Rtree
++    rtree
+     pyopengl
+     vispy
+     ortools
