@@ -1,33 +1,50 @@
 From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tuxpaint.stamps: 2022.06.04 -> 2023.07.20
-Date: Tue, 08 Aug 2023 19:45:25 +0000
-Message-ID: <248007.patch.fe5f8d294338@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tuxpaint: netpbm for tuxpaint-import
+Date: Tue, 08 Aug 2023 19:45:26 +0000
+Message-ID: <248007.patch.b08692668f61@nixpkgs.nixlore.dev>
 In-Reply-To: <248007@nixpkgs.nixlore.dev>
 References: <248007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248007/commits/fe5f8d294338ed213259fd3533bbc223a158ab57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248007/commits/b08692668f619d65ade5e2c3b3b3ceae5c970c33
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tuxpaint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/games/tuxpaint/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/games/tuxpaint/default.nix b/pkgs/games/tuxpaint/default.nix
-index 1d7543199d2d..159fe6c571dc 100644
+index 159fe6c571dc..62c31b371016 100644
 --- a/pkgs/games/tuxpaint/default.nix
 +++ b/pkgs/games/tuxpaint/default.nix
-@@ -30,8 +30,8 @@ stdenv.mkDerivation rec {
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, SDL2, SDL2_gfx, SDL2_image, SDL2_ttf, SDL2_mixer
+ , SDL2_Pango, libpng, freetype, pango, libimagequant, cairo, librsvg, gettext
+-, libpaper, fribidi, pkg-config, gperf, imagemagick
++, libpaper, fribidi, pkg-config, gperf, imagemagick, netpbm, makeWrapper
+ }:
  
-   # stamps
-   stamps = fetchurl {
--    url = "mirror://sourceforge/project/tuxpaint/tuxpaint-stamps/2022-06-04/tuxpaint-stamps-2022.06.04.tar.gz";
--    sha256 = "sha256-hCBlV2+uVUNY4A5R1xpJJhamSQsStZIigGdHfCh6C/g=";
-+    url = "mirror://sourceforge/project/tuxpaint/tuxpaint-stamps/2023-07-20/tuxpaint-stamps-2023.07.20.tar.gz";
-+    sha256 = "sha256-D7QgYXRRdZpN3Ni/4lXoXCtsJORT+T2hHaLUFpgDeEI=";
-   };
+ stdenv.mkDerivation rec {
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     SDL2 SDL2_gfx SDL2_image SDL2_ttf SDL2_mixer SDL2_Pango libpng cairo
+     libimagequant librsvg gettext libpaper fribidi pkg-config gperf
+-    imagemagick pango freetype
++    imagemagick pango freetype makeWrapper
+   ];
+   hardeningDisable = [ "format" ];
+   makeFlags = [ "GPERF=${gperf}/bin/gperf"
+@@ -45,6 +45,10 @@ stdenv.mkDerivation rec {
+     cd tuxpaint-stamps-*
+     make install-all PREFIX=$out
+     rm -rf $out/share/tuxpaint/stamps/military
++
++    # Requirements for tuxpaint-import
++    wrapProgram $out/bin/tuxpaint-import \
++    --prefix PATH : ${lib.makeBinPath [ netpbm ]}
+   '';
  
-   postInstall = ''
+   enableParallelBuilding = true;
