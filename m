@@ -1,73 +1,47 @@
 From: "Gerg-L" <GregLeyda@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dash: Add meta.mainProgram and cleanup
-Date: Tue, 08 Aug 2023 00:59:51 +0000
-Message-ID: <247838.patch.c0790c094cd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] picom: Add meta.mainProgram and remove rec
+Date: Tue, 08 Aug 2023 00:59:52 +0000
+Message-ID: <247838.patch.2ed62c15fb34@nixpkgs.nixlore.dev>
 In-Reply-To: <247838@nixpkgs.nixlore.dev>
 References: <247838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247838/commits/c0790c094cd59b3104912404e915ce57eabfcc17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247838/commits/2ed62c15fb34c25f578c5078656046e3f42de2b5
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/dash/default.nix | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+ pkgs/applications/window-managers/picom/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/dash/default.nix b/pkgs/shells/dash/default.nix
-index ff4656f6650f..6bdbd1798e3d 100644
---- a/pkgs/shells/dash/default.nix
-+++ b/pkgs/shells/dash/default.nix
-@@ -8,13 +8,13 @@
- , dash
+diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
+index ddcab1095719..b5eda761ab33 100644
+--- a/pkgs/applications/window-managers/picom/default.nix
++++ b/pkgs/applications/window-managers/picom/default.nix
+@@ -30,14 +30,14 @@
+ , withDebug ? false
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "dash";
-   version = "0.5.12";
+   pname = "picom";
+   version = "10.2";
  
-   src = fetchurl {
--    url = "http://gondor.apana.org.au/~herbert/dash/files/${pname}-${version}.tar.gz";
--    sha256 = "sha256-akdKxG6LCzKRbExg32lMggWNMpfYs4W3RQgDDKSo8oo=";
-+    url = "http://gondor.apana.org.au/~herbert/dash/files/dash-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-akdKxG6LCzKRbExg32lMggWNMpfYs4W3RQgDDKSo8oo=";
+   src = fetchFromGitHub {
+     owner = "yshui";
+     repo = "picom";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-C+icJXTkE+XMaU7N6JupsP8xhmRVggX9hY1P7za0pO0=";
+     fetchSubmodules = true;
    };
- 
-   strictDeps = true;
-@@ -31,22 +31,23 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
--    homepage = "http://gondor.apana.org.au/~herbert/dash/";
--    description = "A POSIX-compliant implementation of /bin/sh that aims to be as small as possible";
--    platforms = platforms.unix;
--    license = with licenses; [ bsd3 gpl2 ];
--  };
--
-   passthru = {
-     shellPath = "/bin/dash";
-     tests = {
--      "execute-simple-command" = runCommand "${pname}-execute-simple-command" { } ''
-+      "execute-simple-command" = runCommand "dash-execute-simple-command" { } ''
-         mkdir $out
--        ${dash}/bin/dash -c 'echo "Hello World!" > $out/success'
-+        ${lib.getExe dash} -c 'echo "Hello World!" > $out/success'
-         [ -s $out/success ]
-         grep -q "Hello World" $out/success
-       '';
-     };
+@@ -113,5 +113,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/yshui/picom";
+     maintainers = with maintainers; [ ertes twey thiagokokada ];
+     platforms = platforms.linux;
++    mainProgram = "picom";
    };
 -}
-+
-+  meta = with lib; {
-+    homepage = "http://gondor.apana.org.au/~herbert/dash/";
-+    description = "A POSIX-compliant implementation of /bin/sh that aims to be as small as possible";
-+    platforms = platforms.unix;
-+    license = with licenses; [ bsd3 gpl2 ];
-+    mainProgram = "dash";
-+  };
 +})
