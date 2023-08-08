@@ -1,17 +1,19 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wordpress: Webserver Caddy default SSL support
-Date: Fri, 21 Jul 2023 15:49:20 +0000
-Message-ID: <195097.r1541402143@nixpkgs.nixlore.dev>
-In-Reply-To: <195097@nixpkgs.nixlore.dev>
-References: <195097@nixpkgs.nixlore.dev>
+Subject: Re: Journalctl spam with 1/sec 'cupsd[1394]: Expiring subscriptions'
+Date: Tue, 08 Aug 2023 19:37:04 +0000
+Message-ID: <195090.c1670198901@nixpkgs.nixlore.dev>
+In-Reply-To: <195090@nixpkgs.nixlore.dev>
+References: <195090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195097#pullrequestreview-1541402143
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195090#issuecomment-1670198901
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there are a few people longing for this fix: https://discourse.nixos.org/t/wordpress-caddy-https-is-not-working/19870/4
+Upstream received a fix in https://github.com/OpenPrinting/cups/pull/767.
 
-can we get it merged? I can assist with testing
+https://github.com/OpenPrinting/cups/commit/3c23d4740ca5e44aeae507f5e022f69159148d4a
+
+It's very new so not yet released.
