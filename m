@@ -1,62 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.alexapy: 1.26.8 -> 1.26.9
-Date: Tue, 08 Aug 2023 07:08:38 +0000
-Message-ID: <247872.patch.33836f610fcf@nixpkgs.nixlore.dev>
-In-Reply-To: <247872@nixpkgs.nixlore.dev>
-References: <247872@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] touchegg: 2.0.16 -> 2.0.17
+Date: Tue, 08 Aug 2023 07:08:39 +0000
+Message-ID: <247870.patch.a9e28f712b26@nixpkgs.nixlore.dev>
+In-Reply-To: <247870@nixpkgs.nixlore.dev>
+References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247872/commits/33836f610fcfba92cab749531805241f26c69f43
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/a9e28f712b2630555e59f005e3d7aeb5d2e21582
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/keatontaylor/alexapy/-/compare/refs/tags/v1.26.8...v1.26.9
-
-Changelog: https://gitlab.com/keatontaylor/alexapy/-/blob/refs/tags/v1.26.9/CHANGELOG.md
+https://github.com/JoseExposito/touchegg/compare/2.0.16...2.0.17
 ---
- .../development/python-modules/alexapy/default.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/tools/inputmethods/touchegg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alexapy/default.nix b/pkgs/development/python-modules/alexapy/default.nix
-index 559e00e3c81c..d5e6f93ebefd 100644
---- a/pkgs/development/python-modules/alexapy/default.nix
-+++ b/pkgs/development/python-modules/alexapy/default.nix
-@@ -8,7 +8,6 @@
- , certifi
- , cryptography
- , fetchFromGitLab
--, fetchpatch
- , poetry-core
- , pyotp
- , pythonOlder
-@@ -20,7 +19,7 @@
+diff --git a/pkgs/tools/inputmethods/touchegg/default.nix b/pkgs/tools/inputmethods/touchegg/default.nix
+index ff9786cfe3ba..de30b853670a 100644
+--- a/pkgs/tools/inputmethods/touchegg/default.nix
++++ b/pkgs/tools/inputmethods/touchegg/default.nix
+@@ -18,13 +18,13 @@
  
- buildPythonPackage rec {
-   pname = "alexapy";
--  version = "1.26.8";
-+  version = "1.26.9";
-   format = "pyproject";
+ stdenv.mkDerivation rec {
+   pname = "touchegg";
+-  version = "2.0.16";
++  version = "2.0.17";
  
-   disabled = pythonOlder "3.10";
-@@ -29,18 +28,9 @@ buildPythonPackage rec {
-     owner = "keatontaylor";
-     repo = "alexapy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AjtSEqUbJ5e/TZIYMX+pwBSH35tEVrfCA6H/55yrZsk=";
-+    hash = "sha256-mDh4kYwRXpvVCh+nBmQblmlmgG98P6+UmgG4ZioQ68M=";
+   src = fetchFromGitHub {
+     owner = "JoseExposito";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-/0XeFW0cdS1/UaE/z2FROwk2dTyZMqXjiBzt62x8f8o=";
++    sha256 = "sha256-he6ERl6ZNWuD5StUqQWsUjeJ35nD0b8KddIAvntqlOI=";
    };
  
--  patches = [
--    # Switch to poetry-core, https://gitlab.com/keatontaylor/alexapy/-/merge_requests/342
--    (fetchpatch {
--      name = "switch-poetry-core.patch";
--      url = "https://gitlab.com/keatontaylor/alexapy/-/commit/843daec4ba1fb219f1c4f4a6ca01c9af73014e53.patch";
--      hash = "sha256-wlCq0/NJx4Adh/o61FSMWMQU99PZkJ0U2yqxqOfvAa8=";
--    })
--  ];
--
-   pythonRelaxDeps = [
-     "aiofiles"
-   ];
+   patches = lib.optionals withPantheon [
