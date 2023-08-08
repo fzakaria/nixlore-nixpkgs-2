@@ -1,106 +1,43 @@
-From: "linsui" <linsui555@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] nixos/fcitx5: add settings
-Date: Tue, 08 Aug 2023 07:09:36 +0000
-Message-ID: <247870.patch.30bb15152e0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python311Packages.yfinance: 0.2.27 -> 0.2.28
+Date: Tue, 08 Aug 2023 07:09:37 +0000
+Message-ID: <247870.patch.56b3d41655a9@nixpkgs.nixlore.dev>
 In-Reply-To: <247870@nixpkgs.nixlore.dev>
 References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/30bb15152e0ee83d9be9be77b08af267966bb31c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/56b3d41655a93f7deca35e4b7dd4818821ba8982
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/i18n/input-method/fcitx5.nix | 57 ++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+Diff: https://github.com/ranaroussi/yfinance/compare/refs/tags/0.2.27...0.2.28
 
-diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
-index b72f4be9b57a..36022b2af824 100644
---- a/nixos/modules/i18n/input-method/fcitx5.nix
-+++ b/nixos/modules/i18n/input-method/fcitx5.nix
-@@ -6,6 +6,7 @@ let
-   im = config.i18n.inputMethod;
-   cfg = im.fcitx5;
-   fcitx5Package = pkgs.fcitx5-with-addons.override { inherit (cfg) addons; };
-+  settingsFormat = pkgs.formats.ini { };
- in
- {
-   options = {
-@@ -40,6 +41,44 @@ in
-         '';
-         description = lib.mdDoc "Quick phrase files.";
-       };
-+      settings = {
-+        globalOptions = lib.mkOption {
-+          type = lib.types.submodule {
-+            freeformType = settingsFormat.type;
-+          };
-+          default = { };
-+          description = lib.mdDoc ''
-+            The global options in `config` file in ini format.
-+          '';
-+        };
-+        inputMethod = lib.mkOption {
-+          type = lib.types.submodule {
-+            freeformType = settingsFormat.type;
-+          };
-+          default = { };
-+          description = lib.mdDoc ''
-+            The input method configure in `profile` file in ini format.
-+          '';
-+        };
-+        addons = lib.mkOption {
-+          type = with lib.types; (attrsOf anything);
-+          default = { };
-+          description = lib.mdDoc ''
-+            The addon configures in `conf` folder in ini format with global sections.
-+            Each item is written to the corresponding file.
-+          '';
-+          example = literalExpression "{ pinyin.globalSection.EmojiEnabled = \"True\"; }";
-+        };
-+      };
-+      ignoreUserConfig = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = lib.mdDoc ''
-+          Ignore the user configures. **Warning**: When this is enabled, the
-+          user config files are totally ignored and the user dict can't be saved
-+          and loaded.
-+        '';
-+      };
-     };
+Changelog: https://github.com/ranaroussi/yfinance/blob/0.2.28/CHANGELOG.rst
+---
+ pkgs/development/python-modules/yfinance/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
+index f224c551e462..7e9812fbf29a 100644
+--- a/pkgs/development/python-modules/yfinance/default.nix
++++ b/pkgs/development/python-modules/yfinance/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "yfinance";
+-  version = "0.2.27";
++  version = "0.2.28";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "ranaroussi";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-hsSu2EnkCb/IUoLsW0HZHI4wtOUSdjRU8MmHGRuiY+g=";
++    hash = "sha256-kTbQnpha4OHu5Xguo6v90uFpcXY1e8JJsJUo4ZbaCfk=";
    };
  
-@@ -61,12 +100,30 @@ in
-         (name: value: lib.nameValuePair ("share/fcitx5/data/quickphrase.d/${name}.mb") value)
-         cfg.quickPhraseFiles))
-     ];
-+    environment.etc =
-+      let
-+        optionalFile = p: f: v: lib.optionalAttrs (v != { }) {
-+          "xdg/fcitx5/${p}".text = f v;
-+        };
-+      in
-+      lib.attrsets.mergeAttrsList [
-+        (optionalFile "config" (lib.generators.toINI { }) sts.globalOptions)
-+        (optionalFile "profile" (lib.generators.toINI { }) sts.inputMethod)
-+        (lib.concatMapAttrs
-+          (name: value: optionalFile
-+            "conf/${name}.conf"
-+            (lib.generators.toINIWithGlobalSection { })
-+            value)
-+          sts.addons)
-+      ];
- 
-     environment.variables = {
-       GTK_IM_MODULE = "fcitx";
-       QT_IM_MODULE = "fcitx";
-       XMODIFIERS = "@im=fcitx";
-       QT_PLUGIN_PATH = [ "${fcitx5Package}/${pkgs.qt6.qtbase.qtPluginPrefix}" ];
-+    } // lib.optionalAttrs cfg.ignoreUserConfig {
-+      SKIP_FCITX_USER_PATH = "1";
-     };
-   };
- }
+   propagatedBuildInputs = [
