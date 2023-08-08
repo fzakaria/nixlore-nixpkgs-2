@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.dvc-studio-client: 0.11.0 -> 0.12.0, python311Packages.dvc-data: 2.11.0 -> 2.12.1
-Date: Tue, 08 Aug 2023 06:29:56 +0000
-Message-ID: <247667.merged.1691476196@nixpkgs.nixlore.dev>
-In-Reply-To: <247667@nixpkgs.nixlore.dev>
-References: <247667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bellows: 0.35.8 -> 0.35.9
+Date: Tue, 08 Aug 2023 06:36:12 +0000
+Message-ID: <247862.r1566569514@nixpkgs.nixlore.dev>
+In-Reply-To: <247862@nixpkgs.nixlore.dev>
+References: <247862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247862#pullrequestreview-1566569514
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab5299fb0d89a28bc4365b99a47d233ef9341fd8.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
