@@ -1,17 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.astroid: add wheel and pip dependencies
-Date: Tue, 08 Aug 2023 12:24:50 +0000
-Message-ID: <247258.r1567176684@nixpkgs.nixlore.dev>
-In-Reply-To: <247258@nixpkgs.nixlore.dev>
-References: <247258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
+Date: Tue, 08 Aug 2023 12:26:22 +0000
+Message-ID: <247474.rc1287043440@nixpkgs.nixlore.dev>
+In-Reply-To: <247474.rc1285260798@nixpkgs.nixlore.dev>
+References: <247474@nixpkgs.nixlore.dev> <247474.rc1285260798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247258#pullrequestreview-1567176684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#discussion_r1287043440
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
+> @@ -1,9 +1,9 @@
+> -cmakePcfileCheckPhase() {
+> +cmakeImproperPrefixUsageCheckPhase() {
+>      while IFS= read -rd $'\0' file; do
+>          grepout=$(grep --line-number '}//nix/store' "$file" || true)
+>          if [ -n "$grepout" ]; then
+>              {
+> -            echo "Broken paths found in a .pc file! $file"
+> +            echo "Broken paths found in a file! $file"
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Is this a "redirect to stderr"?
