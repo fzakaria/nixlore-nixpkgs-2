@@ -1,42 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urlscan: 1.0.0 -> 1.0.1
-Date: Tue, 08 Aug 2023 09:47:23 +0000
-Message-ID: <247901.patch.1313c5c101a3@nixpkgs.nixlore.dev>
-In-Reply-To: <247901@nixpkgs.nixlore.dev>
-References: <247901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] nixos/nix-channel: only try to remove the nix-channel binary if it exists
+Date: Tue, 08 Aug 2023 09:47:45 +0000
+Message-ID: <247902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247901/commits/1313c5c101a3205c8bd83dab055e03b329962bce
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247902
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/firecat53/urlscan/compare/refs/tags/1.0.0...1.0.1
+Bot-based backport to `release-23.05`, triggered by a label in #245038.
 
-Changelog: https://github.com/firecat53/urlscan/releases/tag/1.0.1
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
 ---
- pkgs/applications/misc/urlscan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/urlscan/default.nix b/pkgs/applications/misc/urlscan/default.nix
-index 6b95a9b97340..ce70c5e9e599 100644
---- a/pkgs/applications/misc/urlscan/default.nix
-+++ b/pkgs/applications/misc/urlscan/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "urlscan";
--  version = "1.0.0";
-+  version = "1.0.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "firecat53";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-IvCdc4f784hBM+TEa0zIACz/1/FUnEpGxHUGiS85tt8=";
-+    hash = "sha256-OzcoOIgEiadWrsUPIxBJTuZQYjScJBYKyqCu1or6fz8=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+GitHub: https://github.com/NixOS/nixpkgs/pull/247902
+base-commit: 8fa39adf946a4470610b38fd7aff0a73ad4356c3
