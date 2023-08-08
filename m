@@ -1,65 +1,26 @@
-From: "happysalada" <raphael@megzari.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atuin: 15.0.0 -> 16.0.0
-Date: Tue, 08 Aug 2023 06:46:43 +0000
-Message-ID: <247867.patch.55ae7110134e@nixpkgs.nixlore.dev>
-In-Reply-To: <247867@nixpkgs.nixlore.dev>
-References: <247867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Update Gambit, Gerbil, Glow
+Date: Tue, 08 Aug 2023 06:47:09 +0000
+Message-ID: <247840.rc1286667001@nixpkgs.nixlore.dev>
+In-Reply-To: <247840.patch.d676fab367b1@nixpkgs.nixlore.dev>
+References: <247840@nixpkgs.nixlore.dev> <247840.patch.d676fab367b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247867/commits/55ae7110134e7b677104c3d0921d62f56e782884
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247840#discussion_r1286667001
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/atuin/default.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/compilers/gerbil/ftw.nix b/pkgs/development/compilers/gerbil/ftw.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, fetchFromGitHub, gerbilPackages, ... }:
+> +
+> +{
+> +  pname = "ftw";
+> +  version = "unstable-2022-01-14";
+> +  git-version = "8ba16b3";
+> +  softwareName = "FTW: For The Web!";
+> +  gerbil-package = "drewc/smug";
 
-diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
-index b0c8f63a8c48..8d773f62a4ba 100644
---- a/pkgs/tools/misc/atuin/default.nix
-+++ b/pkgs/tools/misc/atuin/default.nix
-@@ -11,20 +11,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "atuin";
--  version = "15.0.0";
-+  version = "16.0.0";
- 
-   src = fetchFromGitHub {
--    owner = "ellie";
--    repo = pname;
-+    owner = "atuinsh";
-+    repo = "atuin";
-     rev = "v${version}";
--    hash = "sha256-BX1WpvJMcfpepsRX0U6FJBL5/+mpUyTZxm65BbbZLJA=";
-+    hash = "sha256-Kh6aaWYV+ZG7Asvw5JdGsV+nxD+xvvQab5wLIedcQcQ=";
-   };
- 
-   # TODO: unify this to one hash because updater do not support this
-   cargoHash =
-     if stdenv.isLinux
--    then "sha256-EnIR+BXw8oYlv3dpYy4gAkN/zckRI8KEAbbR9wPmMq4="
--    else "sha256-hHcahzrIuXIgOv+sx0HbC9f5guTcTr6L4eeLoiQsAzA=";
-+    then "sha256-Ami88ScGj58jCCat4MMDvjZtV5WglmrlggpQfo+LPjs="
-+    else "sha256-HQMZ9w1C6go16XGrPNniQZliIQ/5yAp2w/uUwAOQTM0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -41,9 +41,14 @@ rustPlatform.buildRustPackage rec {
-     inherit (nixosTests) atuin;
-   };
- 
-+  checkFlags = [
-+    # tries to make a network access
-+    "--skip=registration"
-+  ];
-+
-   meta = with lib; {
-     description = "Replacement for a shell history which records additional commands context with optional encrypted synchronization between machines";
--    homepage = "https://github.com/ellie/atuin";
-+    homepage = "https://github.com/atuinsh/atuin";
-     license = licenses.mit;
-     maintainers = with maintainers; [ SuperSandro2000 sciencentistguy _0x4A6F ];
-   };
+Stupid question: elsewhere pname and gerbil-package are related but not here, what is going on?
