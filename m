@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.referencing: 0.30.0 -> 0.30.2
-Date: Tue, 08 Aug 2023 07:40:56 +0000
-Message-ID: <247880.patch.d2771c2a8bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <247880@nixpkgs.nixlore.dev>
-References: <247880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.gitignore-parser: 0.1.5 -> 0.1.6
+Date: Tue, 08 Aug 2023 07:41:06 +0000
+Message-ID: <247881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247880/commits/d2771c2a8bbd68f11308fa2cfff920c7aa4cd842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247881
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-jsonschema/referencing/compare/refs/tags/v0.30.0...v0.30.2
+Diff: https://github.com/mherrmann/gitignore_parser/compare/refs/tags/v0.1.5...v0.1.6
 
-Changelog: https://github.com/python-jsonschema/referencing/blob/0.30.2/CHANGELOG.rst
+Changelog: https://github.com/mherrmann/gitignore_parser/releases/tag/v0.1.6
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/referencing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/referencing/default.nix b/pkgs/development/python-modules/referencing/default.nix
-index 37e418f3ea44..dc09aa3594a4 100644
---- a/pkgs/development/python-modules/referencing/default.nix
-+++ b/pkgs/development/python-modules/referencing/default.nix
-@@ -15,7 +15,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "referencing";
--    version = "0.30.0";
-+    version = "0.30.2";
-     format = "pyproject";
- 
-     disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ let
-       repo = "referencing";
-       rev = "refs/tags/v${version}";
-       fetchSubmodules = true;
--      hash = "sha256-nJSnZM3gg2+yfFAnOJzzXsmIEQdNf5ypt5R0O60NphA=";
-+      hash = "sha256-C2gKjoaMcUWz/QOsqpv4TkozQyI+zEIQf3GMf5w40aw=";
-     };
- 
-     SETUPTOOLS_SCM_PRETEND_VERSION = version;
+GitHub: https://github.com/NixOS/nixpkgs/pull/247881
+base-commit: 9e3941778f8fcd55fc4c2e52bc4ebf1da1594419
