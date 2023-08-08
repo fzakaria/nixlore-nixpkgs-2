@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlscan: 1.0.0 -> 1.0.1
-Date: Tue, 08 Aug 2023 20:15:14 +0000
-Message-ID: <247901.merged.1691525714@nixpkgs.nixlore.dev>
-In-Reply-To: <247901@nixpkgs.nixlore.dev>
-References: <247901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshguard: 2.4.2 -> 2.4.3
+Date: Tue, 08 Aug 2023 20:15:26 +0000
+Message-ID: <247891.merged.1691525726@nixpkgs.nixlore.dev>
+In-Reply-To: <247891@nixpkgs.nixlore.dev>
+References: <247891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247891
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 703465bfb51849ed74ed55d80a1e85a5bb13c38c.
+Merged into master as 222b7fab3939271eb6a53cc884116632ab92e223.
