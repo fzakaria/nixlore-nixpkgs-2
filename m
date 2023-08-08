@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] testers.hasPkgConfigModules: allow checking multiple pkg-config mods
-Date: Tue, 08 Aug 2023 14:19:38 +0000
-Message-ID: <247920.rc1287196403@nixpkgs.nixlore.dev>
+Date: Tue, 08 Aug 2023 14:20:24 +0000
+Message-ID: <247920.rc1287197493@nixpkgs.nixlore.dev>
 In-Reply-To: <247920.rc1287049512@nixpkgs.nixlore.dev>
 References: <247920@nixpkgs.nixlore.dev> <247920.rc1287049512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247920#discussion_r1287196403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247920#discussion_r1287197493
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    fi
 > +    for moduleName in ${lib.escapeShellArgs moduleNames}; do
 
-Yeah, it's a `passAsFile`.
+Oh that might not actually be a store level thing though.
