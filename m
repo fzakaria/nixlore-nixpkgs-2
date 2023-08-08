@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.msal: 1.22.0 -> 1.23.0
-Date: Tue, 08 Aug 2023 21:29:53 +0000
-Message-ID: <247706.c1670334072@nixpkgs.nixlore.dev>
-In-Reply-To: <247706@nixpkgs.nixlore.dev>
-References: <247706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Kernels for 2023-08-09
+Date: Tue, 08 Aug 2023 21:31:00 +0000
+Message-ID: <248024.c1670335422@nixpkgs.nixlore.dev>
+In-Reply-To: <248024@nixpkgs.nixlore.dev>
+References: <248024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247706#issuecomment-1670334072
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248024#issuecomment-1670335422
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`qcodes` failure fixed in #246912.
+`nixosTests.latestKernel.login` works, I'm going to merge because security.
