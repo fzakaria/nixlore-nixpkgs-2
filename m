@@ -1,28 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Tue, 08 Aug 2023 10:16:59 +0000
-Message-ID: <247357.rc1286913572@nixpkgs.nixlore.dev>
-In-Reply-To: <247357.rc1286602727@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev> <247357.rc1286602727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
+Date: Tue, 08 Aug 2023 10:21:13 +0000
+Message-ID: <247474.rc1286917806@nixpkgs.nixlore.dev>
+In-Reply-To: <247474.rc1285260798@nixpkgs.nixlore.dev>
+References: <247474@nixpkgs.nixlore.dev> <247474.rc1285260798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1286913572
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#discussion_r1286917806
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -34,55 +35,88 @@ let
-> [...]
->      pname = "emacs-mac";
->      version = "28.2";
->      variant = "macport";
-> +    rev = "emacs-28.2-mac-9.1";
-> +    hash = "sha256-Ne2jQ2nVLNiQmnkkOXVc5AkLVkTpm8pFC7VNY2gQjPE=";
-> +  in import ./generic.nix {
-> +    inherit pname version variant;
-> +
+> diff --git a/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
+> @@ -1,9 +1,9 @@
+> -cmakePcfileCheckPhase() {
+> +cmakeImproperPrefixUsageCheckPhase() {
+>      while IFS= read -rd $'\0' file; do
+>          grepout=$(grep --line-number '}//nix/store' "$file" || true)
+>          if [ -n "$grepout" ]; then
+>              {
+> -            echo "Broken paths found in a .pc file! $file"
+> +            echo "Broken paths found in a file! $file"
 
-I'm figuring out how to automate the acquisition and generation of these values.
-And concentrating them on this `let` makes it easy.
+what is the meaning of `>$2` here?
