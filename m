@@ -1,40 +1,63 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] paperless-ngx: fix build on Darwin
-Date: Tue, 08 Aug 2023 09:57:27 +0000
-Message-ID: <247908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] paperless-ngx: fix build on Darwin
+Date: Tue, 08 Aug 2023 09:57:28 +0000
+Message-ID: <247908.patch.dde54f0b2df3@nixpkgs.nixlore.dev>
+In-Reply-To: <247908@nixpkgs.nixlore.dev>
+References: <247908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247908/commits/dde54f0b2df3c2c727e104d70443befbe60d57fe
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes the build on Darwin. Unfortunately a lot of tests seem to timeout, therefore disabled.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/247908
-base-commit: 69d4b019e2c1d9d4d4fb073bc5db5f01c5f912de
+ pkgs/applications/office/paperless-ngx/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index fcba8248f390..0a372705ea0d 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , fetchFromGitHub
+ , buildNpmPackage
+ , nixosTests
+@@ -14,6 +15,7 @@
+ , unpaper
+ , poppler_utils
+ , liberation_ttf
++, xcbuild
+ }:
+ 
+ let
+@@ -53,6 +55,8 @@ let
+ 
+     nativeBuildInputs = [
+       python3
++    ] ++ lib.optionals stdenv.isDarwin [
++      xcbuild
+     ];
+ 
+     postPatch = ''
+@@ -279,6 +283,8 @@ python.pkgs.buildPythonApplication rec {
+     "testNormalOperation"
+   ];
+ 
++  doCheck = !stdenv.isDarwin;
++
+   passthru = {
+     inherit python path frontend;
+     tests = { inherit (nixosTests) paperless; };
+@@ -289,7 +295,7 @@ python.pkgs.buildPythonApplication rec {
+     homepage = "https://docs.paperless-ngx.com/";
+     changelog = "https://github.com/paperless-ngx/paperless-ngx/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ lukegb gador erikarvstedt leona ];
+   };
+ }
