@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffnet: 1.2.1 -> 1.2.2
-Date: Tue, 08 Aug 2023 20:22:48 +0000
-Message-ID: <247961.merged.1691526168@nixpkgs.nixlore.dev>
-In-Reply-To: <247961@nixpkgs.nixlore.dev>
-References: <247961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qscreenshot: 1.0 -> unstable-2021-10-18
+Date: Tue, 08 Aug 2023 20:23:49 +0000
+Message-ID: <247997.r1568125022@nixpkgs.nixlore.dev>
+In-Reply-To: <247997@nixpkgs.nixlore.dev>
+References: <247997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247961
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247997#pullrequestreview-1568125022
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5627735a7c9e6ffc35ca3c66d97c6731cb8eeefb.
+IMHO, moving a package from a released version to an unreleased one requires justification in the commit message. I'm generally against it but won't block merging.
