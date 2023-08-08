@@ -1,21 +1,39 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-bars: init at 2023-08-08
+Subject: [PATCH 6/7] linux: 6.1.43 -> 6.1.44
 Date: Tue, 08 Aug 2023 21:17:45 +0000
-Message-ID: <247982.rc1287698636@nixpkgs.nixlore.dev>
-In-Reply-To: <247982.patch.f4ef1153c6a2@nixpkgs.nixlore.dev>
-References: <247982@nixpkgs.nixlore.dev> <247982.patch.f4ef1153c6a2@nixpkgs.nixlore.dev>
+Message-ID: <248024.patch.9eab5c9b9e9a@nixpkgs.nixlore.dev>
+In-Reply-To: <248024@nixpkgs.nixlore.dev>
+References: <248024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247982#discussion_r1287698636
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248024/commits/9eab5c9b9e9a2b107bb86e5bb835fef6b3caf9c2
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-bars/default.nix b/pkgs/applications/version-management/git-bars/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, lib, fetchFromGitHub, python3Packages, git }:
-> +
-> +python3Packages.buildPythonApplication rec {
+---
+ pkgs/os-specific/linux/kernel/linux-6.1.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Your derivation doesn't require `rec` as far as I can tell?
+diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
+index a99218168a63..92692d57af03 100644
+--- a/pkgs/os-specific/linux/kernel/linux-6.1.nix
++++ b/pkgs/os-specific/linux/kernel/linux-6.1.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "6.1.43";
++  version = "6.1.44";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = versions.pad 3 version;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
+-    sha256 = "02588pl1z8jxgxpa03rsdyg5pr0r3v0aylzp8r5ykm32193lhli4";
++    sha256 = "19d1fdvdp8lc5mvlcawd8hcpzjh7pdr5gq6fczhjl20xw4gx8l9f";
+   };
+ } // (args.argsOverride or { }))
