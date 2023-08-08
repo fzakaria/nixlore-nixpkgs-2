@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-pubsub: 2.18.1 -> 2.18.2
-Date: Tue, 08 Aug 2023 20:11:49 +0000
-Message-ID: <247969.merged.1691525509@nixpkgs.nixlore.dev>
-In-Reply-To: <247969@nixpkgs.nixlore.dev>
-References: <247969@nixpkgs.nixlore.dev>
+Subject: Zig Issue Tracking
+Date: Tue, 08 Aug 2023 20:13:49 +0000
+Message-ID: <248016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247969
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248016
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb04fc16d71bb0c54edae9935210e2ce17d11ad9.
+Some issues arose around Nixpkgs and Zig: cross-compilation, reproducibility, code refactoring etc.
+
+## Links
+
+https://github.com/NixOS/nixpkgs/pull/247714
+
+https://github.com/NixOS/nixpkgs/issues/247719
+
+https://github.com/NixOS/nixpkgs/pull/247437
+
+https://github.com/NixOS/nixpkgs/issues/224266
+
+https://github.com/NixOS/nixpkgs/issues/185665
+
+https://github.com/NixOS/nixpkgs/issues/214356
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248016
