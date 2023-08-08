@@ -1,39 +1,38 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] touchegg: 2.0.16 -> 2.0.17
-Date: Tue, 08 Aug 2023 07:08:39 +0000
-Message-ID: <247870.patch.a9e28f712b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] CODEOWNERS: Add myself to the newly added files
+Date: Tue, 08 Aug 2023 07:08:40 +0000
+Message-ID: <247870.patch.b0f61e3da26a@nixpkgs.nixlore.dev>
 In-Reply-To: <247870@nixpkgs.nixlore.dev>
 References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/a9e28f712b2630555e59f005e3d7aeb5d2e21582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/b0f61e3da26a3bda576852817f1f62fb6894f077
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/JoseExposito/touchegg/compare/2.0.16...2.0.17
 ---
- pkgs/tools/inputmethods/touchegg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/CODEOWNERS | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/tools/inputmethods/touchegg/default.nix b/pkgs/tools/inputmethods/touchegg/default.nix
-index ff9786cfe3ba..de30b853670a 100644
---- a/pkgs/tools/inputmethods/touchegg/default.nix
-+++ b/pkgs/tools/inputmethods/touchegg/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 45bc58a9def7..303c09abb20a 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -63,6 +63,15 @@
+ /.github/PULL_REQUEST_TEMPLATE.md @infinisil
+ /doc/contributing/ @fricklerhandwerk @infinisil
+ /doc/contributing/contributing-to-documentation.chapter.md @jtojnar @fricklerhandwerk @infinisil
++/lib/README.md @infinisil
++/doc/README.md @infinisil
++/nixos/README.md @infinisil
++/pkgs/README.md @infinisil
++/maintainers/README.md @infinisil
++
++# User-facing development documentation
++/doc/development.md @infinisil
++/doc/development @infinisil
  
- stdenv.mkDerivation rec {
-   pname = "touchegg";
--  version = "2.0.16";
-+  version = "2.0.17";
- 
-   src = fetchFromGitHub {
-     owner = "JoseExposito";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-/0XeFW0cdS1/UaE/z2FROwk2dTyZMqXjiBzt62x8f8o=";
-+    sha256 = "sha256-he6ERl6ZNWuD5StUqQWsUjeJ35nD0b8KddIAvntqlOI=";
-   };
- 
-   patches = lib.optionals withPantheon [
+ # NixOS Internals
+ /nixos/default.nix                                    @infinisil
