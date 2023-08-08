@@ -1,22 +1,19 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nim2: init 2.0.0
-Date: Tue, 08 Aug 2023 09:53:35 +0000
-Message-ID: <246800.rc1286888075@nixpkgs.nixlore.dev>
-In-Reply-To: <246800.patch.1ead66e74dfe@nixpkgs.nixlore.dev>
-References: <246800@nixpkgs.nixlore.dev> <246800.patch.1ead66e74dfe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-sensor-proxy: support cross compilation
+Date: Tue, 08 Aug 2023 09:55:27 +0000
+Message-ID: <246947.r1566938694@nixpkgs.nixlore.dev>
+In-Reply-To: <246947@nixpkgs.nixlore.dev>
+References: <246947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800#discussion_r1286888075
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246947#pullrequestreview-1566938694
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
-> @@ -1,12 +1,25 @@
->  { lib
-> +, buildNimPackage
->  , fetchFromGitHub
->  , nimPackages
+Approved.
 
-nimPackages seems no longer used.
+LGTM
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
