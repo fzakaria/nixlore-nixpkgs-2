@@ -1,21 +1,58 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coreutils not on scope at install-grub.pl
-Date: Tue, 08 Aug 2023 09:58:09 +0000
-Message-ID: <241356.c1669306768@nixpkgs.nixlore.dev>
-In-Reply-To: <241356@nixpkgs.nixlore.dev>
-References: <241356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
+Date: Tue, 08 Aug 2023 11:12:00 +0000
+Message-ID: <241313.c1669414371@nixpkgs.nixlore.dev>
+In-Reply-To: <241313@nixpkgs.nixlore.dev>
+References: <241313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241356#issuecomment-1669306768
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#issuecomment-1669414371
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @xaverdh @rnhmjoj is there anything more I can provide to help resolve this? I would also be interested in fixing it myself via a pull request, but I would need some guidance, since this would be my first contribution to NixOS.
+With aflake like the following I'm finally able to use molecule installed via Nix. So generally the packages seem to work as expected.
 
-I think a good point to start would be to follow the instructions originally directed at me.
+```
+{
+  description = "Nix flake for development";
 
-Run the scripts manually (or mark all with set -x) to see which one it actually fails.
+  inputs = {
+    nixpkgs = {
+      url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    };
 
-A good start already is to have a relatively simple setup to reproduce the error, like you do.
+    moleculepkgs = {
+      url = "github:dawidd6/nixpkgs/molecule";
+    };
+
+    utils = {
+      url = "github:numtide/flake-utils";
+    };
+  };
+
+  outputs = { self, nixpkgs, moleculepkgs, utils, ... }@inputs:
+    utils.lib.eachDefaultSystem (system:
+      let
+        pkgs = nixpkgs.legacyPackages.${system};
+        molecule-plugins = moleculepkgs.legacyPackages.${system}.python3Packages.molecule-plugins;
+        molecule = moleculepkgs.legacyPackages.${system}.molecule;
+
+      in
+      {
+        devShell = pkgs.mkShell {
+          buildInputs = with pkgs; [
+            ansible
+            ansible-doctor
+            ansible-lint
+            ansible-later
+
+            molecule
+            molecule-plugins
+          ];
+        };
+      }
+    );
+}
+```
