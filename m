@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysptk: 0.2.0 -> 0.2.1
-Date: Tue, 08 Aug 2023 17:19:50 +0000
-Message-ID: <245151.c1670013890@nixpkgs.nixlore.dev>
-In-Reply-To: <245151@nixpkgs.nixlore.dev>
-References: <245151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate
+Date: Tue, 08 Aug 2023 17:48:24 +0000
+Message-ID: <245388.c1670047940@nixpkgs.nixlore.dev>
+In-Reply-To: <245388@nixpkgs.nixlore.dev>
+References: <245388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245151#issuecomment-1670013890
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245388#issuecomment-1670047940
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.pysptk python311Packages.pysptk.passthru.tests
+This now has a continuation in  #247977.
