@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python310Packages.django-classy-tags: 4.0.0 -> 4.1.0
-Date: Tue, 08 Aug 2023 07:09:40 +0000
-Message-ID: <247870.patch.887665e9cc88@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] fcitx5: use makeBinaryWrapper
+Date: Tue, 08 Aug 2023 07:09:41 +0000
+Message-ID: <247870.patch.f38a3fd6bd6a@nixpkgs.nixlore.dev>
 In-Reply-To: <247870@nixpkgs.nixlore.dev>
 References: <247870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/887665e9cc881af5e22e6b65edb001171a29e97c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247870/commits/f38a3fd6bd6a017b3ecfcd6b58bbf3b92dd9fbf1
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/django-classy-tags/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/with-addons.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-classy-tags/default.nix b/pkgs/development/python-modules/django-classy-tags/default.nix
-index 06a336be0814..c5db8fe8fca6 100644
---- a/pkgs/development/python-modules/django-classy-tags/default.nix
-+++ b/pkgs/development/python-modules/django-classy-tags/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+index cf8e72f1f70d..9268147b96be 100644
+--- a/pkgs/tools/inputmethods/fcitx5/with-addons.nix
++++ b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , symlinkJoin
+-, makeWrapper
++, makeBinaryWrapper
+ , fcitx5
+ , fcitx5-configtool
+ , fcitx5-qt
+@@ -13,14 +13,14 @@ symlinkJoin {
  
- buildPythonPackage rec {
-   pname = "django-classy-tags";
--  version = "4.0.0";
-+  version = "4.1.0";
-   format = "setuptools";
+   paths = [ fcitx5 fcitx5-configtool fcitx5-qt fcitx5-gtk ] ++ addons;
  
-   disabled = pythonOlder "3.7";
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeBinaryWrapper ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-25/Hxe0I3CYZzEwZsZUUzawT3bYYJ4qwcJTGJtKO7w0=";
-+    hash = "sha256-yNnRqi+m5xxNhm303RHSOmm40lu7dQskkKF7Fhd07lk=";
-   };
+   postBuild = ''
+     wrapProgram $out/bin/fcitx5 \
+       --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
+       --suffix XDG_DATA_DIRS : "$out/share" \
+       --suffix PATH : "$out/bin" \
+-      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}
++      --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}"
  
-   propagatedBuildInputs = [
+     ${lib.optionalString (fcitx5-configtool != null)''
+       # Configtool call libexec/fcitx5-qt5-gui-wrapper for gui addons in FCITX_ADDON_DIRS
