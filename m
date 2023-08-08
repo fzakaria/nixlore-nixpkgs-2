@@ -1,28 +1,18 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Add maxConcurrentRenewals option
-Date: Tue, 08 Aug 2023 11:38:44 +0000
-Message-ID: <246665.rc1286993884@nixpkgs.nixlore.dev>
-In-Reply-To: <246665.patch.c8142a964edc@nixpkgs.nixlore.dev>
-References: <246665@nixpkgs.nixlore.dev> <246665.patch.c8142a964edc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] nim2: init 2.0.0
+Date: Tue, 08 Aug 2023 11:39:27 +0000
+Message-ID: <246800.c1669451317@nixpkgs.nixlore.dev>
+In-Reply-To: <246800@nixpkgs.nixlore.dev>
+References: <246800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246665#discussion_r1286993884
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800#issuecomment-1669451317
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-> @@ -428,6 +428,34 @@ let
-> [...]
-> +      conf = certConfigs."${cert}";
-> +      # Same logic for leader as in accountTargets definition
-> +      leader = builtins.head accountGroupedCerts."${conf.accountHash}";
-> +    in {
-> +      name = "acme-${cert}";
-> +      value = mkMerge [
-> +        conf.renewService
-> +        (optionalAttrs (iPaired < numCerts && leader.cert != cert) {
-
-Do we require a setting of `maxConcurrentRenewals` that disables concurrency limits altogether? When setting `maxConcurrentRenewals = 0`, which achieves this behaviour in #244511, each service receives a `After=` relationship towards itself.
-While the services still appear to run fine and now have no concurrency limit, this is a bit awkward.
+spry 0.9.0 fails to build due to:
+```
+/nix/store/j4kxh4xxlb58dwl99qippw9mwdp5dx1w-snappy-0.1.0/snappy.nim(482, 3) Error: undeclared identifier: 'shallowCopy'
+```
