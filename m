@@ -1,15 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "tiredofit" <tiredofit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc: 9.4.5 -> 9.4.6
-Date: Tue, 08 Aug 2023 14:49:59 +0000
-Message-ID: <247949.merged.1691506199@nixpkgs.nixlore.dev>
-In-Reply-To: <247949@nixpkgs.nixlore.dev>
-References: <247949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crypto-tracker: init at 0.1.8
+Date: Tue, 08 Aug 2023 14:51:38 +0000
+Message-ID: <247806.rc1287242481@nixpkgs.nixlore.dev>
+In-Reply-To: <247806.rc1286747259@nixpkgs.nixlore.dev>
+References: <247806@nixpkgs.nixlore.dev> <247806.rc1286747259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247949
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247806#discussion_r1287242481
+X-GitHub-Login: tiredofit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d0cdaabcf9f988799baf6990216f94051207462f.
+> diff --git a/pkgs/tools/misc/crypto-tracker/default.nix b/pkgs/tools/misc/crypto-tracker/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    rev    = "v${version}";
+> +    sha256 = "sha256-8tTaXpHZWcDq0Jfa9Hf258VYwfimLhYjCAzD4X/Ow0s=";
+> +  };
+> +
+> +  vendorSha256 = "sha256-ORdDrZ61u76mz2oZyxfdf7iuo9SnuQeDxESt9lORhgQ=";
+> +
+> +  meta = with lib; {
+> +    description = "This is a simple script written in Go to retrieve the latest price for several cryptocurrencies using the CoinMarketCap API";
+
+I agree with this recommendation.
