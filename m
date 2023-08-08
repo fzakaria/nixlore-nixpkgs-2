@@ -1,20 +1,15 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] josm: add update script
-Date: Tue, 08 Aug 2023 07:19:28 +0000
-Message-ID: <246258.c1669044754@nixpkgs.nixlore.dev>
-In-Reply-To: <246258@nixpkgs.nixlore.dev>
-References: <246258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nclib: 1.0.2 -> 1.0.5
+Date: Tue, 08 Aug 2023 07:32:15 +0000
+Message-ID: <246142.closed.1691479935@nixpkgs.nixlore.dev>
+In-Reply-To: <246142@nixpkgs.nixlore.dev>
+References: <246142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246258#issuecomment-1669044754
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246142
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw. this may be obsolete if we could use [nix-update](https://github.com/Mic92/nix-update) for this (fails currently):
-```
-nix-update josm --url https://github.com/JOSM/josm
-```
-
-This fails currently, probably because of some known [limitations](https://github.com/Mic92/nix-update#known-bugs) we ran into. I'll try to figure out what that is in the future and - once resolved that issues - close this PR.
+Closed without merging.
