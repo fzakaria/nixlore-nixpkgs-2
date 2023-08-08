@@ -1,19 +1,25 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] wolfssl: add patch for CVE-2023-3724
-Date: Tue, 08 Aug 2023 20:55:56 +0000
-Message-ID: <246451.r1568189731@nixpkgs.nixlore.dev>
-In-Reply-To: <246451@nixpkgs.nixlore.dev>
-References: <246451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/invoiceplane allow caddy to run on specified port
+Date: Tue, 08 Aug 2023 21:01:09 +0000
+Message-ID: <246056.rc1287685462@nixpkgs.nixlore.dev>
+In-Reply-To: <246056.patch.4aa59a9f158b@nixpkgs.nixlore.dev>
+References: <246056@nixpkgs.nixlore.dev> <246056.patch.4aa59a9f158b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246451#pullrequestreview-1568189731
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246056#discussion_r1287685462
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
+> @@ -79,6 +79,12 @@ let
+>              adjusted as required.
+>            '';
+>          };
+> +        port = mkOption {
+> +          type = types.int;
 
-LGTM (upstream patch, builds fine)
-
-Reviewed-by: ius <ius@users.noreply.github.com>
+```suggestion
+          type = types.port;
+```
