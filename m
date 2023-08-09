@@ -1,15 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "justinlime" <justinlime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "linux-firmware: 20230625 -> unstable-2023-07-24"
-Date: Wed, 09 Aug 2023 17:07:43 +0000
-Message-ID: <247184.c1671825857@nixpkgs.nixlore.dev>
-In-Reply-To: <247184@nixpkgs.nixlore.dev>
-References: <247184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrrtest: init at 2.1.0
+Date: Wed, 09 Aug 2023 17:26:24 +0000
+Message-ID: <247396.c1671850961@nixpkgs.nixlore.dev>
+In-Reply-To: <247396@nixpkgs.nixlore.dev>
+References: <247396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247184#issuecomment-1671825857
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247396#issuecomment-1671850961
+X-GitHub-Login: justinlime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually 20230804 doesn't work, maybe I missed something during testing (but it booted earlier today and nixpkgs commit hash didn't change, so maybe it's a heisenbug on new firmware)... I'll try bisecting linux-firmware
+> Ping me 36 hours to merge.
+
+Ping
