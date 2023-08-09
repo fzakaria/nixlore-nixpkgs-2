@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] termusic: 0.7.10 -> 0.7.11
-Date: Wed, 09 Aug 2023 17:30:18 +0000
-Message-ID: <247425.c1671855990@nixpkgs.nixlore.dev>
-In-Reply-To: <247425@nixpkgs.nixlore.dev>
-References: <247425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xrdp: add support for audio
+Date: Wed, 09 Aug 2023 18:19:16 +0000
+Message-ID: <247256.c1671919158@nixpkgs.nixlore.dev>
+In-Reply-To: <247256@nixpkgs.nixlore.dev>
+References: <247256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425#issuecomment-1671855990
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#issuecomment-1671919158
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the review and patience with my noob mistakes pray
+Result of `nixpkgs-review pr 247256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's perfectly fine, we are here for helping newcomers :)
+  1 test built:
+
+- nixosTests.xrdp
