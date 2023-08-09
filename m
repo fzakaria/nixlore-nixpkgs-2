@@ -1,17 +1,23 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pydeck: 0.7.1 -> 0.8.0
-Date: Wed, 09 Aug 2023 09:55:56 +0000
-Message-ID: <247508.r1569184198@nixpkgs.nixlore.dev>
-In-Reply-To: <247508@nixpkgs.nixlore.dev>
-References: <247508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] xrdp: add support for audio
+Date: Wed, 09 Aug 2023 10:04:18 +0000
+Message-ID: <247256.rc1288253087@nixpkgs.nixlore.dev>
+In-Reply-To: <247256.rc1287545854@nixpkgs.nixlore.dev>
+References: <247256@nixpkgs.nixlore.dev> <247256.rc1287545854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247508#pullrequestreview-1569184198
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1288253087
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
+> @@ -180,6 +196,8 @@ in
+>      users.groups.xrdp = {};
+>  
+>      security.pam.services.xrdp-sesman = { allowNullPassword = true; startSession = true; };
+> +
+> +    warnings = lib.optional (!config.hardware.pulseaudio.enable) "xrdp: pulseaudio is not enabled, sessions will have no audio";
 
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+Considering that the user may use a PulseAudio emulation layer (like `pipewire-pulse`), having this warning looks like a bad idea.
