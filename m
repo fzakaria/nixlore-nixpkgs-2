@@ -1,17 +1,19 @@
-From: "justinlime" <justinlime@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrrtest: init at 2.1.0
-Date: Wed, 09 Aug 2023 17:26:24 +0000
-Message-ID: <247396.c1671850961@nixpkgs.nixlore.dev>
-In-Reply-To: <247396@nixpkgs.nixlore.dev>
-References: <247396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] termusic: 0.7.10 -> 0.7.11
+Date: Wed, 09 Aug 2023 17:26:32 +0000
+Message-ID: <247425.r1570207929@nixpkgs.nixlore.dev>
+In-Reply-To: <247425@nixpkgs.nixlore.dev>
+References: <247425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247396#issuecomment-1671850961
-X-GitHub-Login: justinlime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425#pullrequestreview-1570207929
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ping me 36 hours to merge.
+Approved.
 
-Ping
+The changes LGTM, let's wait for the CI and merge this.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
