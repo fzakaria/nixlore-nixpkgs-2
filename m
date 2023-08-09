@@ -1,57 +1,43 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babashka: make rlwrap optional in wrapper
-Date: Wed, 09 Aug 2023 21:33:54 +0000
-Message-ID: <248207.patch.2baf2502ea9f@nixpkgs.nixlore.dev>
-In-Reply-To: <248207@nixpkgs.nixlore.dev>
-References: <248207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dotnet-sdk: 6.0.412 -> 6.0.413, dotnet-sdk_7: 7.0.306 -> 7.0.400
+Date: Wed, 09 Aug 2023 21:33:57 +0000
+Message-ID: <248208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207/commits/2baf2502ea9f136659d9d67c0767e13c83963809
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248208
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #246839
----
- .../interpreters/babashka/wrapped.nix            | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/babashka/wrapped.nix b/pkgs/development/interpreters/babashka/wrapped.nix
-index 64c4acff066c..4b77eddab03c 100644
---- a/pkgs/development/interpreters/babashka/wrapped.nix
-+++ b/pkgs/development/interpreters/babashka/wrapped.nix
-@@ -1,12 +1,22 @@
--{ stdenv
-+{ stdenvNoCC
-+, lib
- , babashka-unwrapped
- , clojure
- , makeWrapper
- , rlwrap
- 
- , jdkBabashka ? clojure.jdk
-+
-+  # rlwrap is a small utility to allow the editing of keyboard input, see
-+  # https://book.babashka.org/#_repl
-+  #
-+  # NOTE In some cases, rlwrap prints some extra empty lines. That behavior can
-+  # break some babashka scripts. For this reason, it is disabled by default. See:
-+  # https://github.com/NixOS/nixpkgs/issues/246839
-+  # https://github.com/NixOS/nixpkgs/pull/248207
-+, withRlwrap ? false
- }:
--stdenv.mkDerivation (finalAttrs: {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "babashka";
-   inherit (babashka-unwrapped) version meta doInstallCheck installCheckPhase;
- 
-@@ -27,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
-         --set-default DEPS_CLJ_TOOLS_DIR $out/clojure_tools \
-         --set-default JAVA_HOME ${jdkBabashka}
- 
-+    '' +
-+    lib.optionalString withRlwrap ''
-       substituteInPlace $out/bin/bb \
-         --replace '"${unwrapped-bin}"' '"${rlwrap}/bin/rlwrap" "${unwrapped-bin}"'
-     '';
+https://github.com/dotnet/core/releases/tag/v7.0.10
+https://github.com/dotnet/core/releases/tag/v6.0.21
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@NixOS/dotnet
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248208
+base-commit: bf2b51adf0a0755d1fb3a26442eb4e44ced6fe5d
