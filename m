@@ -1,15 +1,19 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goldendict-ng: fix crash due to GLib error
-Date: Wed, 09 Aug 2023 02:40:57 +0000
-Message-ID: <247957.c1670570555@nixpkgs.nixlore.dev>
-In-Reply-To: <247957@nixpkgs.nixlore.dev>
-References: <247957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgnomeplatform: Backport cursor fix for Qt6 apps
+Date: Wed, 09 Aug 2023 02:41:01 +0000
+Message-ID: <248053.c1670570605@nixpkgs.nixlore.dev>
+In-Reply-To: <248053@nixpkgs.nixlore.dev>
+References: <248053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247957#issuecomment-1670570555
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248053#issuecomment-1670570605
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it's indeed double double wrapped. I think it's because both `wrapQtAppsHook` and `wrapGAppsHook` are used here. But both hooks are necessary for this package. Is there a way to fix this issue?
+Grepped all usage of `cursorThemeChanged`.
+
+(I have some interest to actually land this PR after doing more testing, with https://github.com/NixOS/nixpkgs/pull/245166#issuecomment-1670562575 I think this eventually will be abandoned anyway :woman_shrugging:)
+
+Edit: Tested a matrix of GNOME Xorg, GNOME Wayland, Pantheon / Qt5, Qt6
