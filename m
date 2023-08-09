@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Waf: refactor
-Date: Wed, 09 Aug 2023 15:07:51 +0000
-Message-ID: <243758.rc1288686612@nixpkgs.nixlore.dev>
-In-Reply-To: <243758.rc1288535545@nixpkgs.nixlore.dev>
-References: <243758@nixpkgs.nixlore.dev> <243758.rc1288535545@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 15:10:26 +0000
+Message-ID: <243758.rc1288691700@nixpkgs.nixlore.dev>
+In-Reply-To: <243758.rc1288537330@nixpkgs.nixlore.dev>
+References: <243758@nixpkgs.nixlore.dev> <243758.rc1288537330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243758#discussion_r1288686612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243758#discussion_r1288691700
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -1,3 +1,36 @@
 > [...]
 > +
-> +## Variables controlling wafHook
+> +### `wafFlags` {#wafFlags}
 > +
-> +### `wafPath` {#wafPath}
+> +Controls the flags passed to waf tool during build and install phases.
 > +
-> +Location of the `waf` tool. It defaults to `./waf`, to honor software projects that include it directly inside their source trees.
+> +### `dontAddWafCrossFlags` {#dontAddWafCrossFlags}
 > +
-> +If `wafPath` doesn't exist, then `wafHook` will copy the `waf` provided from Nixpkgs to it.
+> +When set to `true`, don't add cross compilation flags during configure phase.
 
-According to the hook script (and reflected by this documentation), wafPath is set to `./waf` when not set by the user. So, that suggestion would be redundant.
+It was present in the script already.
 
-Further, the hook script does not try to find a "hardcoded" path, it only verifies if `wafPath` exists.
-
-It is useful when, by any reason, the upstream-provided waf is not desired: just set `wafPath = ./nixpkgs-waf` and be happy.
+But you have a good point. I will push a warning on this documentation about this lack of cross-compilation support.
