@@ -1,30 +1,17 @@
-From: "algorithmiker" <algorithmiker@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Use wrapGAppsHook
-Date: Sun, 06 Aug 2023 10:35:56 +0000
-Message-ID: <239570.c1666808657@nixpkgs.nixlore.dev>
-In-Reply-To: <239570@nixpkgs.nixlore.dev>
-References: <239570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_rpi4,linuxKernel.kernels.linux_rpi3,linuxKernel.kernels.linux_rpi2,linuxKernel.kernels.linux_rpi1: Disable KUNIT when building the Raspberry Pi kernel
+Date: Wed, 09 Aug 2023 10:14:24 +0000
+Message-ID: <239633.c1671050160@nixpkgs.nixlore.dev>
+In-Reply-To: <239633@nixpkgs.nixlore.dev>
+References: <239633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239570#issuecomment-1666808657
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239633#issuecomment-1671050160
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, but it is unrelated and just a warning specific to KDE.
+See #247826 
 
-On Sat, 5 Aug 2023, 16:18 hacker1024, ***@***.***> wrote:
-
-> @gilice <https://github.com/gilice> I am not able to replicate that issue
-> in FluffyChat. Does it still occur?
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/239570#issuecomment-1666518557>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AY34H4ZX34NUGSNTSK7RMS3XTZI45ANCNFSM6AAAAAAZSOYQJI>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+Maybe can you retarget this to nixos 23.05, since a raspberry pi kernel specific change would be welcome there (to not risk causing regressions in other kernels)
