@@ -1,45 +1,42 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saleae-logic-2: 2.4.7 -> 2.4.9
-Date: Wed, 09 Aug 2023 00:32:05 +0000
-Message-ID: <248045.patch.8ed4a02a9546@nixpkgs.nixlore.dev>
-In-Reply-To: <248045@nixpkgs.nixlore.dev>
-References: <248045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] repgrep: 0.14.2 -> 0.14.3
+Date: Wed, 09 Aug 2023 00:35:48 +0000
+Message-ID: <248046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248045/commits/8ed4a02a95469a8c5c5a57988a6e866098a12fe1
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248046
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/saleae-logic-2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/acheronfail/repgrep/compare/0.14.2...0.14.3
 
-diff --git a/pkgs/development/tools/misc/saleae-logic-2/default.nix b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-index 565027f718cd..bd12125d83bd 100644
---- a/pkgs/development/tools/misc/saleae-logic-2/default.nix
-+++ b/pkgs/development/tools/misc/saleae-logic-2/default.nix
-@@ -1,10 +1,10 @@
- { lib, fetchurl, makeDesktopItem, appimageTools }:
- let
-   name = "saleae-logic-2";
--  version = "2.4.7";
-+  version = "2.4.9";
-   src = fetchurl {
--    url = "https://downloads.saleae.com/logic2/Logic-${version}-master.AppImage";
--    hash = "sha256-dMt8XWLatLNothU9oTJqYrBGNZZs0L5dXRMKP9ZeM6E=";
-+    url = "https://downloads.saleae.com/logic2/Logic-${version}-linux-x64.AppImage";
-+    hash = "sha256-zM5XztFv+A7cNMqNPGAO5i0B45w6AMyRL4OR+tG03JY=";
-   };
-   desktopItem = makeDesktopItem {
-     inherit name;
-@@ -25,7 +25,7 @@ appimageTools.wrapType2 {
-     in
-       ''
-         mkdir -p $out/etc/udev/rules.d
--        cp ${appimageContents}/resources/linux/99-SaleaeLogic.rules $out/etc/udev/rules.d/
-+        cp ${appimageContents}/resources/linux-x64/99-SaleaeLogic.rules $out/etc/udev/rules.d/
-         mkdir -p $out/share/pixmaps
-         ln -s ${desktopItem}/share/applications $out/share/
-         cp ${appimageContents}/usr/share/icons/hicolor/256x256/apps/Logic.png $out/share/pixmaps/Logic.png
+Changelog: https://github.com/acheronfail/repgrep/blob/0.14.3/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248046
+base-commit: d250621e5a0513274dc8daec7385b09384313c68
