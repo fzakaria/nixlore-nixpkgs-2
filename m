@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
-Date: Wed, 09 Aug 2023 05:55:38 +0000
-Message-ID: <231989.rc1287983776@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 05:59:32 +0000
+Message-ID: <231989.rc1287986195@nixpkgs.nixlore.dev>
 In-Reply-To: <231989.rc1287931232@nixpkgs.nixlore.dev>
 References: <231989@nixpkgs.nixlore.dev> <231989.rc1287931232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#discussion_r1287983776
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#discussion_r1287986195
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pytestCheckHook
 > +    pytest-runner
 
-with
-```
-substituteInPlace setup.py \
-  --replace "'pytest-runner'," ""
-```
+Updated the PR. Thanks
