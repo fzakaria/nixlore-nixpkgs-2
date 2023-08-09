@@ -1,15 +1,17 @@
-From: "TotalChaos05" <TotalChaos05@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypaper: init at 1.2
-Date: Wed, 09 Aug 2023 17:56:19 +0000
-Message-ID: <248147.c1671889955@nixpkgs.nixlore.dev>
-In-Reply-To: <248147@nixpkgs.nixlore.dev>
-References: <248147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add myself as a code owner of the contributing documentation
+Date: Wed, 09 Aug 2023 18:01:33 +0000
+Message-ID: <248166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248147#issuecomment-1671889955
-X-GitHub-Login: TotalChaos05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248166
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it should be fixed now, do i need to rename the pr because i added me as a maintainer?
+I want to take ownership of this part of the documentation, especially with the cleanup in https://github.com/NixOS/nixpkgs/pull/245243. Doing so before that PR is merged also allows me to get notified about any potential future merge conflicts before they happen.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248166
+base-commit: 195975b1387b69ac5566338819298d7abc595ac3
