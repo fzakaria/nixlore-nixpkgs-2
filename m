@@ -1,15 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leptosfmt: init at 0.1.12
-Date: Wed, 09 Aug 2023 20:43:12 +0000
-Message-ID: <248148.merged.1691613792@nixpkgs.nixlore.dev>
-In-Reply-To: <248148@nixpkgs.nixlore.dev>
-References: <248148@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_muse_3.1.1_=E2=86=92_4.1.0?=
+Date: Wed, 09 Aug 2023 20:44:08 +0000
+Message-ID: <248196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248148
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248196
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 697d536087725659f0e047918b57082dcc5e258a.
+- Package name: muse-sequencer
+- Latest released version: 4.1.0
+- Current version on the unstable channel: 3.1.1
+- Current version on the stable/release channel: 3.1.1
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**  
+No idea who the maintainer is:  
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/audio/muse/default.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248196
