@@ -1,15 +1,25 @@
-From: "alxsimon" <alxsimon@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bwa-mem2: init at version 2.2.1
-Date: Wed, 09 Aug 2023 19:27:52 +0000
-Message-ID: <248172.c1672022114@nixpkgs.nixlore.dev>
-In-Reply-To: <248172@nixpkgs.nixlore.dev>
-References: <248172@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.seaborn
+Date: Wed, 09 Aug 2023 19:30:05 +0000
+Message-ID: <248181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248172#issuecomment-1672022114
-X-GitHub-Login: alxsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248181
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I need to limit the platform to x86_64-linux, I'll modify when I have time.
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. Checkout `nixpkgs` on commit `nixos-unstable 41c7605718399dcfa53dd7083793b6ae3bc969ff`
+2. In the repository, run `nix build .#python3Packages.seaborn`
+3. The test fails (see attached log)
+[seaborn.log](https://github.com/NixOS/nixpkgs/files/12306240/seaborn.log)
+
+### Notify maintainers
+@FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248181
