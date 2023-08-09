@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustdesk-server: 1.1.8 -> 1.1.8-2
-Date: Wed, 09 Aug 2023 01:24:09 +0000
-Message-ID: <248055.patch.188d8ca2873b@nixpkgs.nixlore.dev>
-In-Reply-To: <248055@nixpkgs.nixlore.dev>
-References: <248055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.mwprocapture: 1.3.0.4328 -> 1.3.0.4373
+Date: Wed, 09 Aug 2023 01:27:05 +0000
+Message-ID: <247897.c1670523265@nixpkgs.nixlore.dev>
+In-Reply-To: <247897@nixpkgs.nixlore.dev>
+References: <247897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248055/commits/188d8ca2873ba84cce020e81529e32ea94216439
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247897#issuecomment-1670523265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rustdesk-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/servers/rustdesk-server/default.nix b/pkgs/servers/rustdesk-server/default.nix
-index 20f3b525e546..dbb35e7b9476 100644
---- a/pkgs/servers/rustdesk-server/default.nix
-+++ b/pkgs/servers/rustdesk-server/default.nix
-@@ -13,13 +13,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustdesk-server";
--  version = "1.1.8";
-+  version = "1.1.8-2";
- 
-   src = fetchFromGitHub {
-     owner = "rustdesk";
-     repo = "rustdesk-server";
-     rev = version;
--    hash = "sha256-KzIylbPe+YN513UNFuisvDAIe4kICGYDUrfURDOw/no=";
-+    hash = "sha256-aPV7JPAurRBcLY2OaeDCJBNYQ220GgBewrR1SmSbtpU=";
-   };
- 
-   cargoLock = {
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2516
