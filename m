@@ -1,23 +1,19 @@
 From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.crytic-compile: 0.3.3 -> 0.3.4
-Date: Wed, 09 Aug 2023 07:57:15 +0000
-Message-ID: <247944.rc1288098377@nixpkgs.nixlore.dev>
-In-Reply-To: <247944.rc1288094439@nixpkgs.nixlore.dev>
-References: <247944@nixpkgs.nixlore.dev> <247944.rc1288094439@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 07:58:43 +0000
+Message-ID: <247944.c1670853547@nixpkgs.nixlore.dev>
+In-Reply-To: <247944@nixpkgs.nixlore.dev>
+References: <247944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247944#discussion_r1288098377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247944#issuecomment-1670853547
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-> @@ -19,7 +19,7 @@ buildPythonPackage rec {
->      owner = "crytic";
->      repo = "crytic-compile";
->      rev = "refs/tags/${version}";
-> -    hash = "sha256-Nx3eKy/0BLg82o3qDHjxcHXtpX3KDdnBKYwCuTLWRUE=";
-> +    hash = "sha256-b1mAiua+9twXRN6sETednmH24TzZAKOiIIxDSA4mrlc=";
+> Hash mismatch, please update it.
 
-Thank you! Indeed, I think the upstream changed their artifact. I was probably too fast.
+done.
+
+I guess if upstream change their artifact with the same rev reference, the nixpkgs cache would unfortunately not detect this error?
