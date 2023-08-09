@@ -1,55 +1,55 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gopass-jsonapi: 1.15.5 -> 1.15.7
-Date: Wed, 09 Aug 2023 22:15:16 +0000
-Message-ID: <248218.patch.4ff2823dbf98@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gopass-summon-provider: 1.15.5 -> 1.15.7
+Date: Wed, 09 Aug 2023 22:15:17 +0000
+Message-ID: <248218.patch.6dd19a726725@nixpkgs.nixlore.dev>
 In-Reply-To: <248218@nixpkgs.nixlore.dev>
 References: <248218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248218/commits/4ff2823dbf986d60c7b788bd5e50060917669c0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248218/commits/6dd19a7267254477fdc5340b8623e3b618e23532
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gopasspw/gopass-jsonapi/compare/v1.15.5...v1.15.7
+Diff: https://github.com/gopasspw/gopass-summon-provider/compare/v1.15.5...v1.15.7
 
-Changelog: https://github.com/gopasspw/gopass-jsonapi/blob/v1.15.7/CHANGELOG.md
+Changelog: https://github.com/gopasspw/gopass-summon-provider/blob/v1.15.7/CHANGELOG.md
 ---
- pkgs/tools/security/gopass/jsonapi.nix | 9 +++++----
+ pkgs/tools/security/gopass/summon.nix | 9 +++++----
  1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/jsonapi.nix b/pkgs/tools/security/gopass/jsonapi.nix
-index 6617a43e7f21..f7c0cd0ebdf9 100644
---- a/pkgs/tools/security/gopass/jsonapi.nix
-+++ b/pkgs/tools/security/gopass/jsonapi.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/tools/security/gopass/summon.nix b/pkgs/tools/security/gopass/summon.nix
+index 8001fa09ac67..eb264b752d08 100644
+--- a/pkgs/tools/security/gopass/summon.nix
++++ b/pkgs/tools/security/gopass/summon.nix
+@@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "gopass-jsonapi";
+   pname = "gopass-summon-provider";
 -  version = "1.15.5";
 +  version = "1.15.7";
  
    src = fetchFromGitHub {
      owner = "gopasspw";
-     repo = "gopass-jsonapi";
+     repo = "gopass-summon-provider";
      rev = "v${version}";
--    hash = "sha256-ZSX5g1agmnPU8Nlmptr3GVrjtPPKbDxouSjz9ulSW44=";
-+    hash = "sha256-lwY5uc6eKqXO8FbvzlrpQY0y5AEcV0RQFvvnE+At6z0=";
+-    hash = "sha256-ZAXdazhRqg9TbWWbftz9og3H7LTHenLlpFPIgZQHd/Q=";
++    hash = "sha256-JoSNWgwTnFQbnrwGIk6L5SwQeNg0RfLMULceqFF/XnA=";
    };
  
--  vendorHash = "sha256-JWOBGTJFzihoznYFzcgjayAzNof6Ob5u3Jfx2a6zwEk=";
-+  vendorHash = "sha256-BKwgP22l4t4jaAHHh+ZD/2nroCtAp/A6DqHt+9HZzKw=";
+-  vendorHash = "sha256-BXzXpG1Dy25IBf8EzgzOnFcbEvQGVhO8jgR/t6IKgPw=";
++  vendorHash = "sha256-gb9AZBh5oUAiuCXbsvkmYxcHRNd9KLYq35nMd4iabKw=";
  
    subPackages = [ "." ];
  
-@@ -34,7 +34,8 @@ buildGoModule rec {
+@@ -33,7 +33,8 @@ buildGoModule rec {
  
    meta = with lib; {
-     description = "Enables communication with gopass via JSON messages";
+     description = "Gopass Summon Provider";
 -    homepage = "https://www.gopass.pw/";
-+    homepage = "https://github.com/gopasspw/gopass-jsonapi";
-+    changelog = "https://github.com/gopasspw/gopass-jsonapi/blob/v${version}/CHANGELOG.md";
++    homepage = "https://github.com/gopasspw/gopass-summon-provider";
++    changelog = "https://github.com/gopasspw/gopass-summon-provider/blob/v${version}/CHANGELOG.md";
      license = licenses.mit;
-     maintainers = with maintainers; [ maxhbr ];
+     maintainers = with maintainers; [ sikmir ];
    };
