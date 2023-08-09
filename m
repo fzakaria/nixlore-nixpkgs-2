@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-gtk-theme: fix tweak names
-Date: Wed, 09 Aug 2023 00:42:39 +0000
-Message-ID: <246961.c1670491959@nixpkgs.nixlore.dev>
-In-Reply-To: <246961@nixpkgs.nixlore.dev>
-References: <246961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtstyleplugin-kvantum: fix loading builtin themes on Qt 6
+Date: Wed, 09 Aug 2023 00:55:13 +0000
+Message-ID: <246977.r1568547130@nixpkgs.nixlore.dev>
+In-Reply-To: <246977@nixpkgs.nixlore.dev>
+References: <246977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246961#issuecomment-1670491959
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246977#pullrequestreview-1568547130
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review-december/1711/15
+Reviewed-by: romildo <romildo@users.noreply.github.com>
