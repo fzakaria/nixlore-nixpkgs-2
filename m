@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-component: unstable-2023-07-28 -> unstable-2023-08-03
-Date: Wed, 09 Aug 2023 22:26:47 +0000
-Message-ID: <248198.merged.1691620007@nixpkgs.nixlore.dev>
-In-Reply-To: <248198@nixpkgs.nixlore.dev>
-References: <248198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.22.1 -> 2.22.2
+Date: Wed, 09 Aug 2023 22:27:09 +0000
+Message-ID: <248219.r1570676416@nixpkgs.nixlore.dev>
+In-Reply-To: <248219@nixpkgs.nixlore.dev>
+References: <248219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248198
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248219#pullrequestreview-1570676416
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 537881264677bf0e0d85228fc1dba0f23d922e40.
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
