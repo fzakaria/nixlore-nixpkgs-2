@@ -1,40 +1,115 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manticoresearch: 6.0.4 -> 6.2.0
-Date: Wed, 09 Aug 2023 16:10:20 +0000
-Message-ID: <248157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manticoresearch: 6.0.4 -> 6.2.0
+Date: Wed, 09 Aug 2023 16:10:21 +0000
+Message-ID: <248157.patch.1b1c7d6b57cd@nixpkgs.nixlore.dev>
+In-Reply-To: <248157@nixpkgs.nixlore.dev>
+References: <248157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248157/commits/1b1c7d6b57cd31cdb3b632316503a7bc3a27ffa2
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates manticoresearch to its latest version: https://github.com/manticoresoftware/manticoresearch/releases/tag/6.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248157
-base-commit: c25960f7e89535622359790c03bcd9abfed7c298
+ .../search/manticoresearch/default.nix        | 38 ++++++++++++++++---
+ 1 file changed, 33 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/search/manticoresearch/default.nix b/pkgs/servers/search/manticoresearch/default.nix
+index 442ebe751b2d..d7fe93a214b1 100644
+--- a/pkgs/servers/search/manticoresearch/default.nix
++++ b/pkgs/servers/search/manticoresearch/default.nix
+@@ -11,17 +11,19 @@
+ , mariadb-connector-c
+ , re2
+ , nlohmann_json
++, testers
++, manticoresearch
+ }:
+ 
+ let
+   columnar = stdenv.mkDerivation (finalAttrs: {
+     pname = "columnar";
+-    version = "c18-s6"; # see NEED_COLUMNAR_API/NEED_SECONDARY_API in Manticore's GetColumnar.cmake
++    version = "c21-s10"; # see NEED_COLUMNAR_API/NEED_SECONDARY_API in Manticore's cmake/GetColumnar.cmake
+     src = fetchFromGitHub {
+       owner = "manticoresoftware";
+       repo = "columnar";
+       rev = finalAttrs.version;
+-      hash = "sha256-/HGh1Wktb65oXKCjGxMl+8kNwEEfPzGT4UxGoGS4+8c=";
++      hash = "sha256-TGFGFfoyHnPSr2U/9dpqFLUN3Dt2jDQrTF/xxDY4pdE=";
+     };
+     nativeBuildInputs = [ cmake ];
+     cmakeFlags = [ "-DAPI_ONLY=ON" ];
+@@ -32,16 +34,33 @@ let
+       platforms = lib.platforms.all;
+     };
+   });
++  uni-algo = stdenv.mkDerivation (finalAttrs: {
++    pname = "uni-algo";
++    version = "0.7.2";
++    src = fetchFromGitHub {
++      owner = "manticoresoftware";
++      repo = "uni-algo";
++      rev = "v${finalAttrs.version}";
++      hash = "sha256-+V9w4UJ+3KsyZUYht6OEzms60mBHd8FewVc7f21Z9ww=";
++    };
++    nativeBuildInputs = [ cmake ];
++    meta = {
++      description = "Unicode Algorithms Implementation for C/C++";
++      homepage = "https://github.com/manticoresoftware/uni-algo";
++      license = lib.licenses.mit;
++      platforms = lib.platforms.all;
++    };
++  });
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "manticoresearch";
+-  version = "6.0.4";
++  version = "6.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "manticoresoftware";
+     repo = "manticoresearch";
+     rev = finalAttrs.version;
+-    hash = "sha256-enSK3hlGUtrPVA/qF/AFiDJN8CbaTHCzYadBorZLE+c=";
++    hash = "sha256-KmBIQa5C71Y/1oa3XiPfmb941QDU2rWo7Bl5QlAo+yA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -58,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libstemmer
+     mariadb-connector-c
+     nlohmann_json
++    uni-algo
+     re2
+   ];
+ 
+@@ -66,7 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # supply our own packages rather than letting manticore download dependencies during build
+     sed -i 's/^with_get/with_menu/' CMakeLists.txt
+-    sed -i 's/include(GetNLJSON)/find_package(nlohmann_json)/' CMakeLists.txt
++    sed -i 's/get_dep \( nlohmann_json .* \)/find_package(nlohmann_json)/' CMakeLists.txt
++    sed -i 's/get_dep \( uni-algo .* \)/find_package(uni-algo)/' CMakeLists.txt
+   '';
+ 
+   cmakeFlags = [
+@@ -76,9 +97,16 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DMYSQL_LIB=${mariadb-connector-c.out}/lib/mariadb/libmysqlclient.a"
+   ];
+ 
++  passthru.tests.version = testers.testVersion {
++    inherit (finalAttrs) version;
++    package = manticoresearch;
++    command = "searchd --version";
++  };
++
+   meta = {
+     description = "Easy to use open source fast database for search";
+     homepage = "https://manticoresearch.com";
++    changelog = "https://github.com/manticoresoftware/manticoresearch/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.gpl2;
+     mainProgram = "searchd";
+     maintainers = [ lib.maintainers.jdelStrother ];
