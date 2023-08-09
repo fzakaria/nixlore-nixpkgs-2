@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidfuzz-cpp: 1.11.3 -> 2.0.0
-Date: Wed, 09 Aug 2023 18:28:53 +0000
-Message-ID: <237170.closed.1691605733@nixpkgs.nixlore.dev>
-In-Reply-To: <237170@nixpkgs.nixlore.dev>
-References: <237170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: 0.17.11 -> 0.18.0 + unmark broken on aarch64-linux
+Date: Wed, 09 Aug 2023 21:54:02 +0000
+Message-ID: <237495.c1672208234@nixpkgs.nixlore.dev>
+In-Reply-To: <237495@nixpkgs.nixlore.dev>
+References: <237495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237170
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237495#issuecomment-1672208234
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hm, this is broken for me on x86_64-linux
