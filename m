@@ -1,32 +1,27 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: fix requirements
-Date: Wed, 09 Aug 2023 15:40:51 +0000
-Message-ID: <247691.r1569934869@nixpkgs.nixlore.dev>
-In-Reply-To: <247691@nixpkgs.nixlore.dev>
-References: <247691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
+Date: Wed, 09 Aug 2023 15:53:28 +0000
+Message-ID: <247977.rc1288782959@nixpkgs.nixlore.dev>
+In-Reply-To: <247977.rc1288233788@nixpkgs.nixlore.dev>
+References: <247977@nixpkgs.nixlore.dev> <247977.rc1288233788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247691#pullrequestreview-1569934869
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1288782959
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
+> @@ -16,38 +16,45 @@
+> [...]
+> +in
+> +
+>  rustPlatform.buildRustPackage rec {
+>    pname = "proxmox-backup-client";
+> -  version = "3.0.1";
+> +  inherit version;
+>  
+> -  srcs = [
 
-I can confirm that it fixes the build.
-
-Tested by running the program, works like a charm.
-
-Question: is there an issue upstream? Because upstream is going to stumble upon that issue.
-
----
-
-Result of `nixpkgs-review pr 247691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+@AndersonTorres I don't understand, can you explain what you expect me to change here?
