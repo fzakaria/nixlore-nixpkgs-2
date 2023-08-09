@@ -1,33 +1,15 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "ISibboI" <ISibboI@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.reticulate: fallback to python3 from nixpkgs
-Date: Wed, 09 Aug 2023 14:33:35 +0000
-Message-ID: <244612.rc1288599038@nixpkgs.nixlore.dev>
-In-Reply-To: <244612.patch.cd55dd727e31@nixpkgs.nixlore.dev>
-References: <244612@nixpkgs.nixlore.dev> <244612.patch.cd55dd727e31@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails if /mnt is not empty
+Date: Wed, 09 Aug 2023 15:21:59 +0000
+Message-ID: <244643.c1671617127@nixpkgs.nixlore.dev>
+In-Reply-To: <244643@nixpkgs.nixlore.dev>
+References: <244643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244612#discussion_r1288599038
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244643#issuecomment-1671617127
+X-GitHub-Login: ISibboI
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -1321,6 +1321,16 @@ let
-> [...]
->      });
-> 
-> +    reticulate = old.reticulate.overrideAttrs (_: {
-> +      preConfigure = ''
-> +        if [ ! -z ''${python+x} ] ; then
-> +          substituteInPlace R/zzz.R --replace \
-> +            ".onLoad <- function(libname, pkgname) {" \
-> +            ".onLoad <- function(libname, pkgname) { Sys.setenv(RETICULATE_PYTHON='$python/bin/python');"
-
-can we change this to:
-
-```
-Sys.setenv(RETICULATE_PYTHON=Sys.getenv("RETICULATE_PYTHON", unset='$python/bin/python'))
-```
-
-the current way the user can override the env var in the R session only after loading reticulate and only from within the R session. The alternative way they can specify before loading reticulate and even from outside the R session.
+Please see #241356. The changes made in #246746 now simply hide that issue. Not sure if that was intended, since now, if the `rmdir` problem exists, but `/mnt` is empty, it won't be removed as intended.
