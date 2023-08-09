@@ -1,17 +1,16 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: deprecate useHardenedMalloc
-Date: Wed, 09 Aug 2023 20:55:29 +0000
-Message-ID: <248040.c1672136465@nixpkgs.nixlore.dev>
-In-Reply-To: <248040@nixpkgs.nixlore.dev>
-References: <248040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] kicad: 7.0.2 -> 7.0.6
+Date: Wed, 09 Aug 2023 21:00:04 +0000
+Message-ID: <247816.c1672142161@nixpkgs.nixlore.dev>
+In-Reply-To: <247816@nixpkgs.nixlore.dev>
+References: <247816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248040#issuecomment-1672136465
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247816#issuecomment-1672142161
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Last time I was involved in a deprecation process, it was not backported. However that was not for a fix of functionality, unlike in this case. So maybe it is allowed to backport the deprecation in this case (but not the feature removal/breaking change)?
-
-If it's possible I'd like to backport the change of the default as well as the deprecation warning, since Tor Browser really shouldn't be used with hardenedmalloc imo. In that case there would also be no need for a release notes entry since it affects the current release.
+looks like that reused the lines (with old whitespace) as the commits didn't change
+you can do `update.sh clean stable` to redo the stable part from scratch
