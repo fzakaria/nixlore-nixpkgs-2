@@ -1,40 +1,30 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mu: fix deprecation warning (mainProgram)
-Date: Wed, 09 Aug 2023 19:35:29 +0000
-Message-ID: <248183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mu: fix deprecation warning (main-program)
+Date: Wed, 09 Aug 2023 19:35:30 +0000
+Message-ID: <248183.patch.bea77f9a7139@nixpkgs.nixlore.dev>
+In-Reply-To: <248183@nixpkgs.nixlore.dev>
+References: <248183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248183/commits/bea77f9a71398ed22a900eb23477de2e7f9260bc
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix deprecation waring:
-```
-trace: warning: getExe: Package "mu-1.10.6" does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, specify the full path to the program, such as "${lib.getBin foo}/bin/bar".
-```
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248183
-base-commit: cd6d4800edca7c9765f40a4416569911d7952b30
+ pkgs/tools/networking/mu/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
+index 3259373c8603..4ed161ba355f 100644
+--- a/pkgs/tools/networking/mu/default.nix
++++ b/pkgs/tools/networking/mu/default.nix
+@@ -61,6 +61,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.djcbsoftware.nl/code/mu/";
+     changelog = "https://github.com/djcb/mu/releases/tag/v${version}";
+     maintainers = with maintainers; [ antono chvp peterhoeg ];
++    mainProgram = "mu";
+     platforms = platforms.unix;
+   };
+ }
