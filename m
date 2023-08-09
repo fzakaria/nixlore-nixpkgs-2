@@ -1,20 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thonny: 4.0.2 -> 4.1.1
-Date: Wed, 09 Aug 2023 08:06:26 +0000
-Message-ID: <246089.c1670864369@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 08:08:02 +0000
+Message-ID: <246089.r1568987556@nixpkgs.nixlore.dev>
 In-Reply-To: <246089@nixpkgs.nixlore.dev>
 References: <246089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246089#issuecomment-1670864369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246089#pullrequestreview-1568987556
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246089` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM, thanks!
 
-- thonny
-- thonny.dist
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
