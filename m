@@ -1,27 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyabc: pin wxPython
-Date: Wed, 09 Aug 2023 05:22:41 +0000
-Message-ID: <243787.rc1287962118@nixpkgs.nixlore.dev>
-In-Reply-To: <243787.rc1285476219@nixpkgs.nixlore.dev>
-References: <243787@nixpkgs.nixlore.dev> <243787.rc1285476219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Waf: refactor
+Date: Wed, 09 Aug 2023 09:38:11 +0000
+Message-ID: <243758.c1670998050@nixpkgs.nixlore.dev>
+In-Reply-To: <243758@nixpkgs.nixlore.dev>
+References: <243758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1287962118
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243758#issuecomment-1670998050
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
-> @@ -1,7 +1,22 @@
-> [...]
->  
-> -# requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
-> -python39.pkgs.buildPythonApplication {
-> +let
-> +  # requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
-> +  python = python39.override {
-> +    packageOverrides = self: super: {
-> +      # currently broken with 4.2.1
-
-@FRidh can you comment if `self = python;` still necessary ? I tried a bunch of packages in nixpkgs, and they all evaluate to same derivation without `self`
+Now ofborg's evaluation even fails. Let's put things back to were they were, were things mostly work. Cross compilation should be supported first by waf upstream, and I don't see it mentioned in the [waf book](https://waf.io/book/), so perhaps we should mention that in the documentation as well.
