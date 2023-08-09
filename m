@@ -1,20 +1,19 @@
-From: "chasecaleb" <chasecaleb@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: IntelliJ Bundled Markdown Plugin Broken
-Date: Tue, 08 Aug 2023 18:56:37 +0000
-Message-ID: <247148.c1670133818@nixpkgs.nixlore.dev>
-In-Reply-To: <247148@nixpkgs.nixlore.dev>
-References: <247148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_16.compiler-rt: fix static build on Darwin
+Date: Wed, 09 Aug 2023 08:07:38 +0000
+Message-ID: <247066.r1568986896@nixpkgs.nixlore.dev>
+In-Reply-To: <247066@nixpkgs.nixlore.dev>
+References: <247066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247148#issuecomment-1670133818
-X-GitHub-Login: chasecaleb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247066#pullrequestreview-1568986896
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this as well. Another way to check:
-1. Open IntelliJ IDEA's settings (`ctrl+alt+s`)
-2. On left-hand menu, go to Languages & Frameworks -> Markdown
-3. Top of the Markdown settings area says "There are no available preview providers"
+Approved.
 
-Also when running `idea-ultimate` from a terminal, this line of output looks suspicious: `2023-08-08 14:33:07,722 [   5709]   WARN - #c.i.u.j.JBCefApp - JCEF: minimum supported API version is 1.12, current is 1.10 (Use JBR bundled with the IDE)` (I'm using the default JBR, for the record).
+LGTM. Thank you!
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
