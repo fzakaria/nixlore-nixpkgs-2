@@ -1,17 +1,23 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.22.1 -> 2.22.2
-Date: Wed, 09 Aug 2023 22:27:09 +0000
-Message-ID: <248219.r1570676416@nixpkgs.nixlore.dev>
-In-Reply-To: <248219@nixpkgs.nixlore.dev>
-References: <248219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Improve the documentation of `lib.extends` and how it relates to overlays
+Date: Wed, 09 Aug 2023 22:27:48 +0000
+Message-ID: <248220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248219#pullrequestreview-1570676416
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248220
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
+`lib.extends` is the part of Nixpkgs that actually implements how overlays work, but its documentation was rather poor. This is an attempt to improve it.
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+This also relates to @roberth's suggested improvements to the `lib.fix` documentation in https://github.com/NixOS/nixpkgs/pull/242318 and @amjoseph-nixpkgs's suggested improvements to the `extends` documentation in https://github.com/NixOS/nixpkgs/pull/245825.
+
+## Things done
+- [x] Built the documentation and checked that it looks alright.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248220
+base-commit: 537881264677bf0e0d85228fc1dba0f23d922e40
