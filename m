@@ -1,19 +1,22 @@
-From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc94x: apply the Cabal cycle patch on aarch64-darwin
-Date: Wed, 09 Aug 2023 17:44:03 +0000
-Message-ID: <247723.c1671874174@nixpkgs.nixlore.dev>
-In-Reply-To: <247723@nixpkgs.nixlore.dev>
-References: <247723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Add note about how to commit new maintainers-list.nix entry
+Date: Wed, 09 Aug 2023 17:45:26 +0000
+Message-ID: <248013.rc1288967308@nixpkgs.nixlore.dev>
+In-Reply-To: <248013.patch.aa25691630cb@nixpkgs.nixlore.dev>
+References: <248013@nixpkgs.nixlore.dev> <248013.patch.aa25691630cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247723#issuecomment-1671874174
-X-GitHub-Login: SamirTalwar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#discussion_r1288967308
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, here's the difference: the following patch is only added to GHC 9.4.4 and 9.4.5: https://github.com/NixOS/nixpkgs/blob/195975b1387b69ac5566338819298d7abc595ac3/pkgs/development/compilers/ghc/9.4.5.nix#L193-L200
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -61,6 +61,8 @@ Pull requests should not be squash merged in order to keep complete commit messa
+>  This means that, when addressing review comments in order to keep the pull request in an always mergeable status, you will sometimes need to rewrite your branch's history and then force-push it with `git push --force-with-lease`.
+>  Useful git commands that can help a lot with this are `git commit --patch --amend` and `git rebase --interactive`. For more details consult the git man pages or online resources like [git-rebase.io](https://git-rebase.io/) or [The Pro Git Book](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History).
+> 
+> +If you add yourself as maintainer, use `maintainers: add <handle>` as commit message ([see also](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers).
 
-Any objection to adding it to all 9.4.x versions?
-
-I will also generate a new patch file that patches perfectly, but I'd prefer not to make two, especially as that patch above seems prudent regardless of GHC version.
+This should be integrated into the above section under "Format the commit messages in the following way:"
