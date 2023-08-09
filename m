@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cupy: 12.1.0 -> 12.2.0
-Date: Wed, 09 Aug 2023 16:58:22 +0000
-Message-ID: <248161.patch.e9791e85ecf1@nixpkgs.nixlore.dev>
-In-Reply-To: <248161@nixpkgs.nixlore.dev>
-References: <248161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki-bin: pass command-line arguments through anki-wrapper
+Date: Wed, 09 Aug 2023 17:13:07 +0000
+Message-ID: <248162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248161/commits/e9791e85ecf14a2db5081637795592479b7866f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248162
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cupy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
-index 656447e2ef4c..e5de149fca14 100644
---- a/pkgs/development/python-modules/cupy/default.nix
-+++ b/pkgs/development/python-modules/cupy/default.nix
-@@ -17,13 +17,13 @@ let
-   inherit (cudaPackages) cudatoolkit cudnn cutensor nccl;
- in buildPythonPackage rec {
-   pname = "cupy";
--  version = "12.1.0";
-+  version = "12.2.0";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9tMZic2y2WWB2hKCLiixAvKeJUQnGVwgF+rDJ4abcyA=";
-+    hash = "sha256-+V/9Cv6sthewSP4Cjt4HuX3J6VrKFhCgIrHz0gqaAn4=";
-   };
- 
-   # See https://docs.cupy.dev/en/v10.2.0/reference/environment.html. Seting both
+Pass command-line arguments through the anki-wrapper script.  See #248061.
+
+I tested this locally (on nixos-unstable), and it seems to work as expected.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248162
+base-commit: e04428a3a8e4e672314011c07d56c18b62e34e89
