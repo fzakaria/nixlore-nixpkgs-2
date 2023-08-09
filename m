@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyunpack: init at 0.3
-Date: Thu, 03 Aug 2023 21:06:57 +0000
-Message-ID: <190968.c1664649158@nixpkgs.nixlore.dev>
-In-Reply-To: <190968@nixpkgs.nixlore.dev>
-References: <190968@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 08:14:45 +0000
+Message-ID: <190968.rc1288119204@nixpkgs.nixlore.dev>
+In-Reply-To: <190968.patch.2644f7e83c3e@nixpkgs.nixlore.dev>
+References: <190968@nixpkgs.nixlore.dev> <190968.patch.2644f7e83c3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190968#issuecomment-1664649158
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190968#discussion_r1288119204
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/pyunpack/default.nix b/pkgs/development/python-modules/pyunpack/default.nix
+> @@ -0,0 +1,61 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchPypi
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2494
+```suggestion
+```
+Please remove unused inputs.
