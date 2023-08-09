@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.django-debug-toolbar: 3.8.1 -> 4.1
-Date: Wed, 09 Aug 2023 05:31:12 +0000
-Message-ID: <248088.patch.ef53a1651c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.django-debug-toolbar: update disabled
+Date: Wed, 09 Aug 2023 05:31:13 +0000
+Message-ID: <248088.patch.34fe16d3a28b@nixpkgs.nixlore.dev>
 In-Reply-To: <248088@nixpkgs.nixlore.dev>
 References: <248088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248088/commits/ef53a1651c985eca87e59ea63efd9b8699ce16a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248088/commits/34fe16d3a28b491b5e672907ab535923a0d19f72
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-debug-toolbar/default.nix b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-index 9f54b9b9ede5..9f6b45f3a776 100644
+index 9f6b45f3a776..c57e2911daf8 100644
 --- a/pkgs/development/python-modules/django-debug-toolbar/default.nix
 +++ b/pkgs/development/python-modules/django-debug-toolbar/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-debug-toolbar";
--  version = "3.8.1";
-+  version = "4.1";
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   version = "4.1";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "jazzband";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-GlEw25wem8iwwm3rYLk6TFEAIzC1pYjpSHdAkHwtFcE=";
-+    hash = "sha256-UgnWA2JicL6xsnIF5WaWCRIdXEJbwiE89tqiueczEfE=";
-   };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "jazzband";
+@@ -59,5 +59,5 @@ buildPythonPackage rec {
+     changelog = "https://django-debug-toolbar.readthedocs.io/en/latest/changes.html";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ yuu ];
+-};
++  };
+ }
