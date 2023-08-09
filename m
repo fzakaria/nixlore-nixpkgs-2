@@ -1,15 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq_kernel: init at 1.6.0
-Date: Sun, 06 Aug 2023 00:56:55 +0000
-Message-ID: <171202.c1666661088@nixpkgs.nixlore.dev>
-In-Reply-To: <171202@nixpkgs.nixlore.dev>
-References: <171202@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-settings terminated by signal SIGSEGV
+Date: Wed, 09 Aug 2023 14:19:43 +0000
+Message-ID: <171361.c1671430806@nixpkgs.nixlore.dev>
+In-Reply-To: <171361@nixpkgs.nixlore.dev>
+References: <171361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171202#issuecomment-1666661088
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171361#issuecomment-1671430806
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @jonringer, I'm hoping to find a reviewer for this and a few other Jupyter-related PRs. I saw you committed the initial IRuby PR so I was wondering if you could take a look here?
+@doronbehar That trace appears to be working as intended, its using the patched glvnd loader.
+
+Could it be that your issue is actually https://github.com/NixOS/nixpkgs/issues/248119?
