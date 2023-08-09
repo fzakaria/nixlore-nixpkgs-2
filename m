@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "LyonSyonII" <LyonSyonII@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] miru: init at 3.11.6
-Date: Wed, 09 Aug 2023 14:34:35 +0000
-Message-ID: <238429.c1671509872@nixpkgs.nixlore.dev>
-In-Reply-To: <238429@nixpkgs.nixlore.dev>
-References: <238429@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 14:43:14 +0000
+Message-ID: <238429.rc1288627233@nixpkgs.nixlore.dev>
+In-Reply-To: <238429.rc1288600288@nixpkgs.nixlore.dev>
+References: <238429@nixpkgs.nixlore.dev> <238429.rc1288600288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#issuecomment-1671509872
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#discussion_r1288627233
+X-GitHub-Login: LyonSyonII
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You probably also want to add a desktop icon since this is a gui application.
+> diff --git a/pkgs/applications/video/miru/default.nix b/pkgs/applications/video/miru/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +      substituteInPlace $out/share/applications/${pname}.desktop --replace 'Exec=AppRun' 'Exec=${pname}'
+> +    '';
+> +
+> +  meta = with lib; {
+> +    inherit description;
+> +    inherit homepage;
+> +    inherit license;
+> +    platforms = [ "x86_64-linux" ];
+
+It's an AppImage, I don't know if those work in macos.
