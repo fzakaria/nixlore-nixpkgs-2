@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "foolnotion" <foolnotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boilr: init at 1.9.4
-Date: Wed, 09 Aug 2023 13:51:56 +0000
-Message-ID: <247991.rc1288518864@nixpkgs.nixlore.dev>
-In-Reply-To: <247991@nixpkgs.nixlore.dev>
-References: <247991@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 13:55:35 +0000
+Message-ID: <247991.rc1288524207@nixpkgs.nixlore.dev>
+In-Reply-To: <247991.rc1288518864@nixpkgs.nixlore.dev>
+References: <247991@nixpkgs.nixlore.dev> <247991.rc1288518864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247991#discussion_r1288518864
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247991#discussion_r1288524207
+X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    licenses = with lib.licenses; [ asl20 mit];
 > +    platforms = platforms.all;
 
-specify explicitly supported platforms. I doubt this is really buildable on all (https://github.com/NixOS/nixpkgs/blob/master/lib/systems/doubles.nix)
+would it be better to just not specify the platform? according to the manual:
+
+> If no platform is specified, the package does not have prebuilt binaries
