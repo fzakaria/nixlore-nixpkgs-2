@@ -1,17 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: default to zig 0.11
-Date: Wed, 09 Aug 2023 17:35:41 +0000
-Message-ID: <248153.r1570222121@nixpkgs.nixlore.dev>
-In-Reply-To: <248153@nixpkgs.nixlore.dev>
-References: <248153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waypaper: init at 1.2
+Date: Wed, 09 Aug 2023 17:35:52 +0000
+Message-ID: <248147.rc1288955009@nixpkgs.nixlore.dev>
+In-Reply-To: <248147.patch.76bf7dbefad6@nixpkgs.nixlore.dev>
+References: <248147@nixpkgs.nixlore.dev> <248147.patch.76bf7dbefad6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248153#pullrequestreview-1570222121
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248147#discussion_r1288955009
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/waypaper/default.nix b/pkgs/applications/misc/waypaper/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+> +  '';
+> +
+> +  meta = with lib; {
+> +    changelog = "https://github.com/anufrievroman/waypaper/releases/tag/${version}";
 
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+```suggestion
+    changelog = "https://github.com/anufrievroman/waypaper/releases/tag/${finalAttrs.version}";
+```
