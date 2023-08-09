@@ -1,40 +1,64 @@
-From: "tennox" <tennox@users.noreply.github.com>
+From: "Manu [tennox]" <tennox+git@txlab.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openai-whisper-cpp: update to latest upstream/master
-Date: Wed, 09 Aug 2023 21:20:31 +0000
-Message-ID: <248204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [openai-whisper-cpp] update to latest upstream/master
+Date: Wed, 09 Aug 2023 21:20:32 +0000
+Message-ID: <248204.patch.4ce19f210e4b@nixpkgs.nixlore.dev>
+In-Reply-To: <248204@nixpkgs.nixlore.dev>
+References: <248204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248204/commits/4ce19f210e4b38c8213e5fff473bcef2a6ca531d
 X-GitHub-Login: tennox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-It's not a release yet, but they added some features like speaker detection, so I built the latest, and figured the patch needed to change, so I thought submitting a draft PR might be appropriate :thinking:
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248204
-base-commit: c6901916a9a7cabb9598f3b88a534be976b51b94
+ pkgs/tools/audio/openai-whisper-cpp/default.nix           | 6 +++---
+ pkgs/tools/audio/openai-whisper-cpp/download-models.patch | 8 ++++----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+index f6d83690824f..30505d9710c3 100644
+--- a/pkgs/tools/audio/openai-whisper-cpp/default.nix
++++ b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "whisper-cpp";
+-  version = "1.4.0";
++  version = "1.4.3-ALPHA-a4bb2df3";
+ 
+   src = fetchFromGitHub {
+     owner = "ggerganov";
+     repo = "whisper.cpp";
+-    rev = "refs/tags/v${version}" ;
+-    hash = "sha256-176MpooVQrq1dXC62h8Yyyhw6IjCA50tp1J4DQPSePQ=";
++    rev = "a4bb2df36aeb4e6cfb0c1ca9fbcf749ef39cc852";
++    hash = "sha256-AaENGQcdxCjqp0+sZwv4CUXYn7EKyb2KxUD4s3SkI8k=";
+   };
+ 
+   # The upstream download script tries to download the models to the
+diff --git a/pkgs/tools/audio/openai-whisper-cpp/download-models.patch b/pkgs/tools/audio/openai-whisper-cpp/download-models.patch
+index 39cb00c3a0c3..5ce11c1b7adc 100644
+--- a/pkgs/tools/audio/openai-whisper-cpp/download-models.patch
++++ b/pkgs/tools/audio/openai-whisper-cpp/download-models.patch
+@@ -21,15 +21,15 @@ index 749b409..831f4c0 100755
+  # Whisper models
+  models=( "tiny.en" "tiny" "base.en" "base" "small.en" "small" "medium.en" "medium" "large-v1" "large" )
+  
+-@@ -54,8 +42,6 @@ fi
++@@ -60,7 +60,7 @@ fi
+  
+  printf "Downloading ggml model $model from '$src' ...\n"
+  
+--cd $models_path
+--
++-cd "$models_path"
+++#cd "$models_path" - DISABLED BY NIXPKGS PATCH
++ 
+  if [ -f "ggml-$model.bin" ]; then
+      printf "Model $model already exists. Skipping download.\n"
+-     exit 0
+ @@ -77,7 +63,7 @@ if [ $? -ne 0 ]; then
+      exit 1
+  fi
