@@ -1,15 +1,17 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `NIXPKGS_ALLOW_UNFREE` doesn't work with `nix shell`
-Date: Wed, 09 Aug 2023 11:27:09 +0000
-Message-ID: <248037.closed.1691580429@nixpkgs.nixlore.dev>
-In-Reply-To: <248037@nixpkgs.nixlore.dev>
-References: <248037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbouncer: 1.19.1 -> 1.20.0
+Date: Wed, 09 Aug 2023 11:56:20 +0000
+Message-ID: <247946.r1569383865@nixpkgs.nixlore.dev>
+In-Reply-To: <247946@nixpkgs.nixlore.dev>
+References: <247946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248037
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247946#pullrequestreview-1569383865
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: 1000101 <1000101@users.noreply.github.com>
