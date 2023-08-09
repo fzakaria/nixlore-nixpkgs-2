@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] jabref: fix gapps wrapper
-Date: Wed, 09 Aug 2023 13:54:57 +0000
-Message-ID: <245190.merged.1691589297@nixpkgs.nixlore.dev>
-In-Reply-To: <245190@nixpkgs.nixlore.dev>
-References: <245190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] Clean up contributing documentation
+Date: Wed, 09 Aug 2023 17:56:14 +0000
+Message-ID: <245243.c1671889857@nixpkgs.nixlore.dev>
+In-Reply-To: <245243@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245190
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#issuecomment-1671889857
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 2b5530f38621185e58db996bbbb306655b65ee83.
+@matthiasbeyer https://github.com/NixOS/nixpkgs/pull/248013#issuecomment-1671881712
