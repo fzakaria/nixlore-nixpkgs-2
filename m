@@ -1,30 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] terraform-providers: update 2023-08-09
-Date: Wed, 09 Aug 2023 03:23:21 +0000
-Message-ID: <248075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] terraform-providers.alicloud: 1.208.1 -> 1.209.0
+Date: Wed, 09 Aug 2023 03:23:22 +0000
+Message-ID: <248075.patch.531d4202b797@nixpkgs.nixlore.dev>
+In-Reply-To: <248075@nixpkgs.nixlore.dev>
+References: <248075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248075/commits/531d4202b7971c1340ce2cf2c1b39921ee261133
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
-
-https://github.com/NixOS/nixpkgs/actions/runs/5804390057
-
-These providers failed to update:
-```
-
-```
-
-Check that all providers build with:
-```
-@ofborg build terraform.full
-```
-If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248075
-base-commit: 43b03482680169dab7ed2f60f370fb23178cbd78
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 3c3958f66613..b0aa4d3ac5a0 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -46,11 +46,11 @@
+     "vendorHash": "sha256-6oPftQghM0h0pgc04Rm4PD8OZ/z+dEdcsIqWPPbSgbM="
+   },
+   "alicloud": {
+-    "hash": "sha256-0qPmUmQ+CGRyah2GXUADAt3HPietpAahQ9ze6Ip6yvE=",
++    "hash": "sha256-hE93VV29Whh2POUz15Hcx8aq/78cw7NXDn+xUhrEA+E=",
+     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
+     "owner": "aliyun",
+     "repo": "terraform-provider-alicloud",
+-    "rev": "v1.208.1",
++    "rev": "v1.209.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
+   },
