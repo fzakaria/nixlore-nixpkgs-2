@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mitsutaka" <mitsutaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiled: 1.10.1 -> 1.10.2
-Date: Wed, 09 Aug 2023 02:05:15 +0000
-Message-ID: <248057.patch.d0b6d10945a5@nixpkgs.nixlore.dev>
-In-Reply-To: <248057@nixpkgs.nixlore.dev>
-References: <248057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcomix: 2.1.0 -> 2.2.1
+Date: Wed, 09 Aug 2023 02:06:25 +0000
+Message-ID: <248058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248057/commits/d0b6d10945a5538a196ee816e06344f4cc8bf82d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248058
+X-GitHub-Login: mitsutaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tiled/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index 6f1b267f9615..4a57523f1b03 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -20,13 +20,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "tiled";
--  version = "1.10.1";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "mapeditor";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zrDka6yXJ++UuGFepn8glQ1r7ufBcjsnNZuH+jnkJw0=";
-+    sha256 = "sha256-4Ykr60u2t5cyIZdpFHiRirXg2FqSLCzJzsdvw6r/LK8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config qbs wrapQtAppsHook ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Since pillow has been bumped to 10.0.0 by https://github.com/NixOS/nixpkgs/commit/bdf1a96570808dc9e11cfbb1ffa5b8a7ff001e2d, mcomix can not recognize
+ pillow 10.0.0 as higher than 6.0.0 [link](https://www.mail-archive.com/search?l=debian-bugs-dist@lists.debian.org&q=subject:%22Bug%231040801%5C%3A+mcomix%5C%3A+pillow+10.0.0+not+recognized+as+higher+than+6.0.0%22&o=newest). mcomix [2.2.0](https://sourceforge.net/p/mcomix/git/ci/2.2.0/tree/ChangeLog) solved the bug.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248058
+base-commit: 99651564e6697e2b6355cf8ae6ee0d3c525b565d
