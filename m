@@ -1,27 +1,42 @@
-From: "klchen0112" <klchen0112@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] plexamp: add darwin pkgs
-Date: Wed, 09 Aug 2023 14:27:11 +0000
-Message-ID: <248091.rc1288582916@nixpkgs.nixlore.dev>
-In-Reply-To: <248091.rc1288437416@nixpkgs.nixlore.dev>
-References: <248091@nixpkgs.nixlore.dev> <248091.rc1288437416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt6.qtbase: fix macdeployqt would not find qmlimportscanner
+Date: Wed, 09 Aug 2023 14:33:50 +0000
+Message-ID: <248149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248091#discussion_r1288582916
-X-GitHub-Login: klchen0112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248149
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/plexamp/darwin.nix b/pkgs/applications/audio/plexamp/darwin.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +            sha256 = "sha256-gXJySo/8LwDkyR0mJNou5BD+7oxx6Crmcatf/uyMTjQ=";
-> +          }
-> +      );
-> +
-> +  dontPatch = true;
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +  dontFixup = true;
+## Description of changes
 
-sorry, t I'm not very familiar with building a nixpkg
+The qmlimportscanner tool is provided by qtdeclarative. Because of the modularized installation in Nix, it can not be found via the usual mechanisms.  Also, hard-coding it like we do for Qt5 would also not work, as it would require making qtbase depend on qtdeclarative.
+
+Here we add an option to provide its location via the environment. While this means macdeployqt does not work out of the box, it provides a workaround for users.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248149
+base-commit: 50b06dc5cb684f7d9b11cb335afb83a6c0c02762
