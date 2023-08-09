@@ -1,41 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc2go: 0.4.1 -> 0.5.0
-Date: Wed, 09 Aug 2023 22:04:14 +0000
-Message-ID: <248216.patch.bcaa85f4a60b@nixpkgs.nixlore.dev>
-In-Reply-To: <248216@nixpkgs.nixlore.dev>
-References: <248216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_azure-cli:_2.50.0_=E2=86=92_2.51.0?=
+Date: Wed, 09 Aug 2023 22:07:09 +0000
+Message-ID: <248187.c1672223467@nixpkgs.nixlore.dev>
+In-Reply-To: <248187@nixpkgs.nixlore.dev>
+References: <248187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248216/commits/bcaa85f4a60badc2d0301ea75a19e617de40d7b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248187#issuecomment-1672223467
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/doc2go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@wegank is there any for me to reproduce the issue locally, Ofborg uses a specific command that is more specific than a `nix-build -A azure-cli` inside the nixpkgs directory ?
 
-diff --git a/pkgs/development/tools/doc2go/default.nix b/pkgs/development/tools/doc2go/default.nix
-index 0635c7ba1040..92a2e09ee446 100644
---- a/pkgs/development/tools/doc2go/default.nix
-+++ b/pkgs/development/tools/doc2go/default.nix
-@@ -5,15 +5,15 @@
- 
- buildGoModule rec {
-   pname = "doc2go";
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "abhinav";
-     repo = "doc2go";
-     rev = "v${version}";
--    hash = "sha256-iypcjj6FFsus9mrafLBX0u7bHnzs718aEWC5dO3q0es=";
-+    hash = "sha256-CFqr1laPxKNhaluGmwW7apxLQqkAFKVznDKezH8gjx0=";
-   };
--  vendorHash = "sha256-IMqYCVGsspYigTmYNHD1b6Sgzxl47cdiCs+rq4C3Y08=";
-+  vendorHash = "sha256-2WvlH69iYqIA3d9aFVec8TZL+pMJItoNKSoDBL/NNyg=";
- 
-   ldflags = [ "-s" "-w" "-X main._version=${version}" ];
- 
+I've also seen a little issue for #246367 (probably not related to the Ofborg built failure), the support for Python 3.7 was dropped, it is necessary to have Python 3.8, I will probably make another PR to fix this with the documentation that deprecated Python 3.7
+
+I'm not sure if @jonringer will be able to review this PR, the previous one was reviewed by others reviewers and was merged.
