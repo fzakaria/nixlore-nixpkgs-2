@@ -1,80 +1,17 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abseil-cpp_202308: init at 20230802.0
-Date: Wed, 09 Aug 2023 02:25:38 +0000
-Message-ID: <248064.patch.2e9514b773c2@nixpkgs.nixlore.dev>
-In-Reply-To: <248064@nixpkgs.nixlore.dev>
-References: <248064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granted: 0.14.0 -> 0.14.2
+Date: Wed, 09 Aug 2023 02:27:34 +0000
+Message-ID: <248056.r1568609074@nixpkgs.nixlore.dev>
+In-Reply-To: <248056@nixpkgs.nixlore.dev>
+References: <248056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248064/commits/2e9514b773c2551e3a670ea15f1e48dfb30d97af
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248056#pullrequestreview-1568609074
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/abseil-cpp/202308.nix           | 42 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/libraries/abseil-cpp/202308.nix
+Approved.
 
-diff --git a/pkgs/development/libraries/abseil-cpp/202308.nix b/pkgs/development/libraries/abseil-cpp/202308.nix
-new file mode 100644
-index 000000000000..dbde04e6679f
---- /dev/null
-+++ b/pkgs/development/libraries/abseil-cpp/202308.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, gtest
-+, static ? stdenv.hostPlatform.isStatic
-+, cxxStandard ? null
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "abseil-cpp";
-+  version = "20230802.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "abseil";
-+    repo = "abseil-cpp";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-yILAsAERUDMbRWh8t4o6W74YiswvGIHSyBAIuLVbzxY=";
-+  };
-+
-+  cmakeFlags = [
-+    "-DABSL_BUILD_TEST_HELPERS=ON"
-+    "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
-+    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
-+  ] ++ lib.optionals (cxxStandard != null) [
-+    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
-+  ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [ gtest ];
-+
-+  meta = with lib; {
-+    description = "An open-source collection of C++ code designed to augment the C++ standard library";
-+    homepage = "https://abseil.io/";
-+    license = licenses.asl20;
-+    platforms = platforms.all;
-+    maintainers = [ maintainers.andersk ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44cb19e7e491..93b53e23a3d9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20228,6 +20228,7 @@ with pkgs;
-   abseil-cpp_202103 = callPackage ../development/libraries/abseil-cpp/202103.nix { };
-   abseil-cpp_202206 = callPackage ../development/libraries/abseil-cpp/202206.nix { };
-   abseil-cpp_202301 = callPackage ../development/libraries/abseil-cpp/202301.nix { };
-+  abseil-cpp_202308 = callPackage ../development/libraries/abseil-cpp/202308.nix { };
-   abseil-cpp = abseil-cpp_202301;
- 
-   accountsservice = callPackage ../development/libraries/accountsservice { };
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
