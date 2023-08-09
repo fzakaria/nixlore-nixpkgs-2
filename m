@@ -1,40 +1,104 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <sam@jurabio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.minichain: init at 0.3.3
-Date: Wed, 09 Aug 2023 20:41:06 +0000
-Message-ID: <248195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.minichain: init at 0.3.3
+Date: Wed, 09 Aug 2023 20:41:07 +0000
+Message-ID: <248195.patch.bbccb5e32f04@nixpkgs.nixlore.dev>
+In-Reply-To: <248195@nixpkgs.nixlore.dev>
+References: <248195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248195/commits/bbccb5e32f0458bb7c3b5ae3919e827867669622
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package https://github.com/srush/MiniChain.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248195
-base-commit: f7505dcd226f9cf9f558c8b303659f6476b65a97
+ .../python-modules/minichain/default.nix      | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/minichain/default.nix
+
+diff --git a/pkgs/development/python-modules/minichain/default.nix b/pkgs/development/python-modules/minichain/default.nix
+new file mode 100644
+index 000000000000..39113a58ec41
+--- /dev/null
++++ b/pkgs/development/python-modules/minichain/default.nix
+@@ -0,0 +1,65 @@
++{ buildPythonPackage
++, eliot
++, fetchPypi
++, google-search-results
++, jinja2
++, lib
++, manifest-ml
++, openai
++, pytestCheckHook
++, pythonRelaxDepsHook
++}:
++
++buildPythonPackage rec {
++  pname = "minichain";
++  version = "0.3.3";
++
++  # See https://github.com/srush/MiniChain/issues/23 and https://github.com/NixOS/nixpkgs/issues/248185 as to why we
++  # don't fetchFromGitHub.
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-+mju1Mz/aojROpiOVzv6WoRNTrhgCub4yyYLEWcHWh0=";
++  };
++
++  # See https://github.com/srush/MiniChain/issues/24.
++  postPatch = ''
++    substituteInPlace ./minichain/__init__.py --replace "from .gradio import GradioConf, show" ""
++  '';
++
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++
++  pythonRemoveDeps = [
++    # Only used in the examples:
++    "datasets"
++    "faiss-cpu"
++    "jinja2-highlight"
++    "trio"
++
++    # Not used anywhere:
++    "eliot-tree"
++
++    # Not yet packaged in nixpkgs:
++    "gradio"
++  ];
++
++  # Some of these could be made optional. Certain packages are used by certain backends.
++  propagatedBuildInputs = [
++    eliot
++    google-search-results
++    jinja2
++    manifest-ml
++    openai
++  ];
++
++  pythonImportsCheck = [ "minichain" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "A tiny library for coding with large language models";
++    homepage = "https://srush-minichain.hf.space";
++    changelog = "https://github.com/srush/MiniChain/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b4757bf750eb..ce68d4fc61a5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6514,6 +6514,8 @@ self: super: with self; {
+     inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox CoreAudio;
+   };
+ 
++  minichain = callPackage ../development/python-modules/minichain { };
++
+   minidb = callPackage ../development/python-modules/minidb { };
+ 
+   minidump = callPackage ../development/python-modules/minidump { };
