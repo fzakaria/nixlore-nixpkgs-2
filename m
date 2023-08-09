@@ -1,15 +1,27 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] nixos/nextcloud: improve documentation of `adminuser`-option
-Date: Wed, 09 Aug 2023 12:01:57 +0000
-Message-ID: <247948.merged.1691582517@nixpkgs.nixlore.dev>
-In-Reply-To: <247948@nixpkgs.nixlore.dev>
-References: <247948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
+Date: Wed, 09 Aug 2023 12:09:09 +0000
+Message-ID: <247977.rc1288384806@nixpkgs.nixlore.dev>
+In-Reply-To: <247977.rc1288233788@nixpkgs.nixlore.dev>
+References: <247977@nixpkgs.nixlore.dev> <247977.rc1288233788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247948
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1288384806
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as a3cf428ddfa5cc84f7b92a6b33a975f593662e68.
+> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
+> @@ -16,38 +16,45 @@
+> [...]
+> +in
+> +
+>  rustPlatform.buildRustPackage rec {
+>    pname = "proxmox-backup-client";
+> -  version = "3.0.1";
+> +  inherit version;
+>  
+> -  srcs = [
+
+Well, the only alternative I see to not do `let ... in` is to do `elemAt` over `srcs` when referencing instead, but that would be even more ugly, and less efficient.
