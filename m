@@ -1,19 +1,27 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cataclysm-dda-git: 2022-08-20 -> 2023-08-09-1243
-Date: Wed, 09 Aug 2023 22:54:37 +0000
-Message-ID: <248163.r1570738513@nixpkgs.nixlore.dev>
-In-Reply-To: <248163@nixpkgs.nixlore.dev>
-References: <248163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: make rlwrap optional in wrapper
+Date: Wed, 09 Aug 2023 23:00:31 +0000
+Message-ID: <248207.rc1289337574@nixpkgs.nixlore.dev>
+In-Reply-To: <248207.patch.2baf2502ea9f@nixpkgs.nixlore.dev>
+References: <248207@nixpkgs.nixlore.dev> <248207.patch.2baf2502ea9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248163#pullrequestreview-1570738513
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207#discussion_r1289337574
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/interpreters/babashka/wrapped.nix b/pkgs/development/interpreters/babashka/wrapped.nix
+> @@ -1,10 +1,12 @@
+> [...]
+> +, lib
+>  , babashka-unwrapped
+>  , clojure
+>  , makeWrapper
+>  , rlwrap
+>  
+>  , jdkBabashka ? clojure.jdk
+> +, enableRlwrap ? false
 
-This currently sets `VERSION` to `git-2023-08-09-1243-cdda-exp`.
-
-Upstream sets the version string in experimentals to just the short git hash, but we can probably get away with setting `VERSION` directly to `version` ([here](https://github.com/NixOS/nixpkgs/blob/0bde9c606262d80cce97802886dfe89d78c0c813/pkgs/games/cataclysm-dda/git.nix#L31)), without the `git` and `cdda-exp` bits.
+Enable looks like it is something that babashka itself offers. I think `withRlwrap` would fit better here.
