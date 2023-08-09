@@ -1,42 +1,75 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cataclysm-dda-git: 2022-08-20 -> 2023-08-09-1243
-Date: Wed, 09 Aug 2023 17:33:19 +0000
-Message-ID: <248163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cataclysm-dda-git: 2022-08-20 -> 2023-08-09-1243
+Date: Wed, 09 Aug 2023 17:33:20 +0000
+Message-ID: <248163.patch.b65fcf161e67@nixpkgs.nixlore.dev>
+In-Reply-To: <248163@nixpkgs.nixlore.dev>
+References: <248163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248163/commits/b65fcf161e671f814bb5c569561d6c5775ddc685
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using the official experimental build tag.
-
-https://github.com/rardiol/nixpkgs/pull/new/cataclysm-dda-git
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248163
-base-commit: e4ab0f76cdde2f4f1848a0b27cbbbd707c68cd0f
+ pkgs/games/cataclysm-dda/git.nix               | 10 +++++-----
+ pkgs/games/cataclysm-dda/locale-path-git.patch | 18 ++++++++++++++++++
+ 2 files changed, 23 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/games/cataclysm-dda/locale-path-git.patch
+
+diff --git a/pkgs/games/cataclysm-dda/git.nix b/pkgs/games/cataclysm-dda/git.nix
+index c7090838b862..1a43d265bb6c 100644
+--- a/pkgs/games/cataclysm-dda/git.nix
++++ b/pkgs/games/cataclysm-dda/git.nix
+@@ -2,9 +2,9 @@
+ , tiles ? true, Cocoa
+ , debug ? false
+ , useXdgDir ? false
+-, version ? "2022-08-20"
+-, rev ? "f65b2bc4c6dea24bd9a993b8df146e5698e7e36f"
+-, sha256 ? "sha256-00Tp9OmsM39PYwAJXKKRS9zmn7KsGQ9s1eVmEqghkpw="
++, version ? "2023-08-09-1243"
++, rev ? "cdda-experimental-2023-08-09-1243"
++, sha256 ? "sha256-pdnvtVE6qkigut2CFuSrPrtiP02EvkOWWnRgfKjn9fo="
+ }:
+ 
+ let
+@@ -24,11 +24,11 @@ let
+ 
+     patches = [
+       # Unconditionally look for translation files in $out/share/locale
+-      ./locale-path.patch
++      ./locale-path-git.patch
+     ];
+ 
+     makeFlags = common.makeFlags ++ [
+-      "VERSION=git-${version}-${lib.substring 0 8 src.rev}"
++      "VERSION=${version}"
+     ];
+ 
+     meta = common.meta // {
+diff --git a/pkgs/games/cataclysm-dda/locale-path-git.patch b/pkgs/games/cataclysm-dda/locale-path-git.patch
+new file mode 100644
+index 000000000000..9e79a7823633
+--- /dev/null
++++ b/pkgs/games/cataclysm-dda/locale-path-git.patch
+@@ -0,0 +1,18 @@
++diff --git a/src/translations.cpp b/src/translations.cpp
++index 76bdfd0..6dd6109 100644
++--- a/src/translations.cpp
+++++ b/src/translations.cpp
++@@ -61,13 +61,11 @@ std::string locale_dir()
++ #define CATA_IS_ON_BSD
++ #endif
++ 
++-#if !defined(__ANDROID__) && ((defined(__linux__) || defined(CATA_IS_ON_BSD) || (defined(MACOSX) && !defined(TILES))))
++     if( !PATH_INFO::base_path().empty() ) {
++         loc_dir = PATH_INFO::base_path() + "share/locale";
++     } else {
++         loc_dir = PATH_INFO::langdir();
++     }
++-#endif
++ #endif // LOCALIZE
++     return loc_dir;
++ }
