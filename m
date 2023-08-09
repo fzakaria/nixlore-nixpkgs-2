@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libspatialite: 5.0.1 -> 5.1.0
-Date: Tue, 08 Aug 2023 23:59:39 +0000
-Message-ID: <247563.c1670463351@nixpkgs.nixlore.dev>
-In-Reply-To: <247563@nixpkgs.nixlore.dev>
-References: <247563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyglet: 2.0.8 -> 2.0.9
+Date: Wed, 09 Aug 2023 00:00:10 +0000
+Message-ID: <248031.merged.1691539210@nixpkgs.nixlore.dev>
+In-Reply-To: <248031@nixpkgs.nixlore.dev>
+References: <248031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247563#issuecomment-1670463351
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248031
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures, macos 10.15.
+Merged into master as 7c68941104c439d9a403c5d8df2dd7f8577d4dc2.
