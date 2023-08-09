@@ -1,40 +1,109 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.async-timeout: rename folder to match attribute name
-Date: Wed, 09 Aug 2023 04:22:35 +0000
-Message-ID: <248083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.async-timeout: rename folder to match attribute name
+Date: Wed, 09 Aug 2023 04:22:36 +0000
+Message-ID: <248083.patch.750b5a3211ea@nixpkgs.nixlore.dev>
+In-Reply-To: <248083@nixpkgs.nixlore.dev>
+References: <248083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248083/commits/750b5a3211ea7b33c07d52b852190c5833580b6b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-For https://github.com/NixOS/nixpkgs/issues/245383.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248083
-base-commit: 0632b86af62ef9fb7fdda5474ab619a83b9fecf8
+ .../python-modules/async-timeout/default.nix  | 31 +++++++++++++++++++
+ .../python-modules/async_timeout/default.nix  | 31 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 32 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/development/python-modules/async-timeout/default.nix
+ delete mode 100644 pkgs/development/python-modules/async_timeout/default.nix
+
+diff --git a/pkgs/development/python-modules/async-timeout/default.nix b/pkgs/development/python-modules/async-timeout/default.nix
+new file mode 100644
+index 000000000000..55297bea9cbd
+--- /dev/null
++++ b/pkgs/development/python-modules/async-timeout/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, typing-extensions
++}:
++
++buildPythonPackage rec {
++  pname = "async-timeout";
++  version = "4.0.2";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-IWPhZA3bUreoyA0KZ6CFh+XSRcycVTp0qEcFa8KXaxU=";
++  };
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
++  # Circular dependency on aiohttp
++  doCheck = false;
++
++  meta = {
++    description = "Timeout context manager for asyncio programs";
++    homepage = "https://github.com/aio-libs/async_timeout/";
++    license = lib.licenses.asl20;
++  };
++}
+diff --git a/pkgs/development/python-modules/async_timeout/default.nix b/pkgs/development/python-modules/async_timeout/default.nix
+deleted file mode 100644
+index 2a67ed1d6710..000000000000
+--- a/pkgs/development/python-modules/async_timeout/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ lib
+-, fetchPypi
+-, buildPythonPackage
+-, pythonOlder
+-, typing-extensions
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "async-timeout";
+-  version = "4.0.2";
+-
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "2163e1640ddb52b7a8c80d0a67a08587e5d245cc9c553a74a847056bc2976b15";
+-  };
+-
+-  propagatedBuildInputs = [
+-    typing-extensions
+-  ];
+-
+-  # Circular dependency on aiohttp
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Timeout context manager for asyncio programs";
+-    homepage = "https://github.com/aio-libs/async_timeout/";
+-    license = lib.licenses.asl20;
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ca9ab2d49599..dc3dc098e164 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -776,7 +776,7 @@ self: super: with self; {
+ 
+   asynctest = callPackage ../development/python-modules/asynctest { };
+ 
+-  async-timeout = callPackage ../development/python-modules/async_timeout { };
++  async-timeout = callPackage ../development/python-modules/async-timeout { };
+ 
+   async-tkinter-loop = callPackage ../development/python-modules/async-tkinter-loop { };
+ 
