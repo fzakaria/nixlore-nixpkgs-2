@@ -1,17 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nim2: init 2.0.0
-Date: Wed, 09 Aug 2023 08:33:39 +0000
-Message-ID: <246800.c1670902372@nixpkgs.nixlore.dev>
-In-Reply-To: <246800@nixpkgs.nixlore.dev>
-References: <246800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: bootstrap from 1.21
+Date: Wed, 09 Aug 2023 09:25:58 +0000
+Message-ID: <246935.r1569130534@nixpkgs.nixlore.dev>
+In-Reply-To: <246935@nixpkgs.nixlore.dev>
+References: <246935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246800#issuecomment-1670902372
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246935#pullrequestreview-1569130534
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> spry 0.9.0 fails to build due to: Error: undeclared identifier: 'shallowCopy'
+Approved.
 
-`nim2Packages.spry` isn't going to build, but `nimPackages.spry` does.
+diff LGTM, if I encounter any issues I'll let you know
+
+Also now we could probably drop go 1.18.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
