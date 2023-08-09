@@ -1,13 +1,13 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teavpn2: init at unstable-2023-07-25
-Date: Wed, 09 Aug 2023 08:54:25 +0000
-Message-ID: <247271.rc1288168538@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 08:59:31 +0000
+Message-ID: <247271.rc1288175287@nixpkgs.nixlore.dev>
 In-Reply-To: <247271.rc1288147774@nixpkgs.nixlore.dev>
 References: <247271@nixpkgs.nixlore.dev> <247271.rc1288147774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247271#discussion_r1288168538
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247271#discussion_r1288175287
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ ludovicopiero ];
 > +    platforms = [ "x86_64-linux" ];
 
-Oh yeah, the creator of the package just confirmed that it works on any x86 family. So, should I use platforms.linux here?
+Yes, let's set `platforms.linux` and see the ofborg results.
