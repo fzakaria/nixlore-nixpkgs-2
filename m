@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.protego: 0.2.1 -> 0.3.0
-Date: Wed, 09 Aug 2023 23:09:27 +0000
-Message-ID: <248225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.protego: 0.2.1 -> 0.3.0
+Date: Wed, 09 Aug 2023 23:09:28 +0000
+Message-ID: <248225.patch.6760bcd1ab5c@nixpkgs.nixlore.dev>
+In-Reply-To: <248225@nixpkgs.nixlore.dev>
+References: <248225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248225/commits/6760bcd1ab5cdae6044fd40c1cd7240f7c1402ed
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,53 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/scrapy/protego/compare/0.2.1...0.3.0
 
 Changelog: https://github.com/scrapy/protego/blob/0.3.0/CHANGELOG.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248225
-base-commit: c1ac598475b0b4ca3f15078eda4cd29087c2a901
+ .../python-modules/protego/default.nix        | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/protego/default.nix b/pkgs/development/python-modules/protego/default.nix
+index 6db79056d302..7ff0690f3a58 100644
+--- a/pkgs/development/python-modules/protego/default.nix
++++ b/pkgs/development/python-modules/protego/default.nix
+@@ -1,29 +1,30 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, six
+-, pytest
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "Protego";
+-  version = "0.2.1";
++  pname = "protego";
++  version = "0.3.0";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-32ZtQwTat3Ti3J/rIIuxrI1x6lzuwS9MmeujD71kL/I=";
++    inherit version;
++    pname = "Protego";
++    hash = "sha256-BCKL/95Ma8ujHPZSm6LP1uG3CAj9wdLLQwG+ayjWxWg=";
+   };
+-  propagatedBuildInputs = [ six ];
+ 
+-  nativeCheckInputs = [ pytest ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  checkPhase = ''
+-    pytest tests
+-  '';
++  pythonImportsCheck = [ "protego" ];
+ 
+   meta = with lib; {
+     description = "A pure-Python robots.txt parser with support for modern conventions";
+     homepage = "https://github.com/scrapy/protego";
++    changelog = "https://github.com/scrapy/protego/blob/${version}/CHANGELOG.rst";
+     license = licenses.bsd3;
+     maintainers = [ maintainers.marsam ];
+   };
