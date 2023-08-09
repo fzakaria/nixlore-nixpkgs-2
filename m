@@ -1,15 +1,15 @@
-From: "kwbauson" <kwbauson@users.noreply.github.com>
+From: "rfay" <rfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runner: allow adding custom runner name suffix
-Date: Tue, 01 Aug 2023 15:11:52 +0000
-Message-ID: <210576.closed.1690902712@nixpkgs.nixlore.dev>
-In-Reply-To: <210576@nixpkgs.nixlore.dev>
-References: <210576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ddev: init at 1.21.4
+Date: Wed, 09 Aug 2023 18:18:55 +0000
+Message-ID: <210579.c1671918727@nixpkgs.nixlore.dev>
+In-Reply-To: <210579@nixpkgs.nixlore.dev>
+References: <210579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210576
-X-GitHub-Login: kwbauson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210579#issuecomment-1671918727
+X-GitHub-Login: rfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jgonyea I'm happy to help you get this going again.
