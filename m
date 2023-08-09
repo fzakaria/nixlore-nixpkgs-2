@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sum-rock" <sum-rock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Documentation: nixpkgs manual: move Python reference to the top of Python chapter
-Date: Wed, 09 Aug 2023 15:52:41 +0000
-Message-ID: <247117.c1671675687@nixpkgs.nixlore.dev>
-In-Reply-To: <247117@nixpkgs.nixlore.dev>
-References: <247117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromedriver: fix update script
+Date: Wed, 09 Aug 2023 16:46:12 +0000
+Message-ID: <247128.c1671783999@nixpkgs.nixlore.dev>
+In-Reply-To: <247128@nixpkgs.nixlore.dev>
+References: <247128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117#issuecomment-1671675687
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247128#issuecomment-1671783999
+X-GitHub-Login: sum-rock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are specifically these parts moved to FAQ? This seems to reframe content into question form.
+Would love to see this merged. With chromedriver's version being behind the current release, our headless tests are not able to run on local development machines.
