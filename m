@@ -1,17 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Waf: refactor
-Date: Wed, 09 Aug 2023 11:38:01 +0000
-Message-ID: <243758.c1671164289@nixpkgs.nixlore.dev>
-In-Reply-To: <243758@nixpkgs.nixlore.dev>
-References: <243758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyabc: pin wxPython
+Date: Wed, 09 Aug 2023 11:44:45 +0000
+Message-ID: <243787.rc1288358167@nixpkgs.nixlore.dev>
+In-Reply-To: <243787.rc1283068262@nixpkgs.nixlore.dev>
+References: <243787@nixpkgs.nixlore.dev> <243787.rc1283068262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243758#issuecomment-1671164289
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1288358167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. using a separate attribute allows opting between the pure `waf` experience and a more batteries-included `wafHook`
-2. many projects that use waf include a copy of waf inside their sources. To honor this, the hook verifies if the upstream source already included this, obviating the compilation of waf.
-3. about cross compilation, I believe it needs some extra tooling, maybe a module. However I have found only wtools (https://github.com/NixOS/nixpkgs/issues/248127)
+> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
+> @@ -16,8 +16,18 @@ python39.pkgs.buildPythonApplication {
+> [...]
+> +    (wxPython_4_2.overrideAttrs (args: rec {
+> +      version = "4.2.0";
+> +      src = fetchPypi {
+> +        inherit version;
+> +        pname = "wxPython";
+> +        hash = "sha256-ZjzrxFCdfl0RNRiGX+J093+VQ0xdV7w4btWNZc7thsc=";
+> +      };
+> +    }))
+
+> I don't follow... I _do_ want a different specific version of wxpython here, otherwise easyabc breaks.
+
+some other dependency could also use it and we want to make sure that we only use one wxpython for everything
