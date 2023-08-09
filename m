@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.polars: 0.18.0 -> 0.18.13
-Date: Wed, 09 Aug 2023 22:40:25 +0000
-Message-ID: <248214.c1672274087@nixpkgs.nixlore.dev>
-In-Reply-To: <248214@nixpkgs.nixlore.dev>
-References: <248214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "invidious: unstable-2023-06-06 -> unstable-2023-07-05"
+Date: Wed, 09 Aug 2023 22:40:55 +0000
+Message-ID: <248186.merged.1691620855@nixpkgs.nixlore.dev>
+In-Reply-To: <248186@nixpkgs.nixlore.dev>
+References: <248186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248214#issuecomment-1672274087
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248186
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.polars
+Merged into master as bc4839e0b845a78c2ca53eb996ef4a96ecdc7b58.
