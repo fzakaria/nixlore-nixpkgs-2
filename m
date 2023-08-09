@@ -1,13 +1,13 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
-Date: Wed, 09 Aug 2023 05:48:09 +0000
-Message-ID: <231989.rc1287978761@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 05:55:38 +0000
+Message-ID: <231989.rc1287983776@nixpkgs.nixlore.dev>
 In-Reply-To: <231989.rc1287931232@nixpkgs.nixlore.dev>
 References: <231989@nixpkgs.nixlore.dev> <231989.rc1287931232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#discussion_r1287978761
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#discussion_r1287983776
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    pytestCheckHook
 > +    pytest-runner
 
-How can we remove that from postPatch?
+with
+```
+substituteInPlace setup.py \
+  --replace "'pytest-runner'," ""
+```
