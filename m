@@ -1,43 +1,40 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.hyperpyyaml: mark broken
-Date: Wed, 09 Aug 2023 09:39:03 +0000
-Message-ID: <248109.patch.f24e6920409f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.speechbrain: 0.5.14 -> 0.5.15
+Date: Wed, 09 Aug 2023 09:39:04 +0000
+Message-ID: <248109.patch.f1724c5dc1ee@nixpkgs.nixlore.dev>
 In-Reply-To: <248109@nixpkgs.nixlore.dev>
 References: <248109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248109/commits/f24e6920409f24daee6b3a42cb9e2d463e01f594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248109/commits/f1724c5dc1eefc9afe352491864f654965622316
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hyperpyyaml/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/speechbrain/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hyperpyyaml/default.nix b/pkgs/development/python-modules/hyperpyyaml/default.nix
-index d66d16dc42f3..4e59a0ce771b 100644
---- a/pkgs/development/python-modules/hyperpyyaml/default.nix
-+++ b/pkgs/development/python-modules/hyperpyyaml/default.nix
-@@ -1,9 +1,9 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchFromGitHub
--, lib
--, pytestCheckHook
- , pyyaml
- , ruamel-yaml
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/speechbrain/default.nix b/pkgs/development/python-modules/speechbrain/default.nix
+index e0a72e331f06..4875019258ea 100644
+--- a/pkgs/development/python-modules/speechbrain/default.nix
++++ b/pkgs/development/python-modules/speechbrain/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-@@ -35,5 +35,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/speechbrain/HyperPyYAML/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ GaetanLepage ];
-+    # hyperpyyaml is not compatible with the too new version of `ruaml-yaml`
-+    broken = true;
+   pname = "speechbrain";
+-  version = "0.5.14";
++  version = "0.5.15";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "speechbrain";
+     repo = "speechbrain";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-r1q7JO+H7ynfrzlihRTY0PtMGmvwm98BHUZV534ABXw=";
++    hash = "sha256-d0+3bry69ML65JR8XDppG8RO200ZTTHyd7PrTP7SJkk=";
    };
- }
+ 
+   propagatedBuildInputs = [
