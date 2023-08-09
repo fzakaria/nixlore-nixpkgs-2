@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] requestly: init at 1.5.6
-Date: Mon, 07 Aug 2023 05:27:45 +0000
-Message-ID: <242276.merged.1691386065@nixpkgs.nixlore.dev>
-In-Reply-To: <242276@nixpkgs.nixlore.dev>
-References: <242276@nixpkgs.nixlore.dev>
+Subject: Re: `qt5 now uses makeScopeWithSplicing which does not have "overrideScope'"` warning during `nix search`
+Date: Wed, 09 Aug 2023 09:48:24 +0000
+Message-ID: <242320.c1671012340@nixpkgs.nixlore.dev>
+In-Reply-To: <242320@nixpkgs.nixlore.dev>
+References: <242320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242276
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242320#issuecomment-1671012340
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2e2ed2008e85cf12ce500bc4c738c3cfb7d2403.
+PR https://github.com/NixOS/nixpkgs/pull/245905 is a proposed fix. I'm closing this one in favor of issue https://github.com/NixOS/nixpkgs/issues/245679 which Github should close automatically if PR https://github.com/NixOS/nixpkgs/pull/245905 is merged.
