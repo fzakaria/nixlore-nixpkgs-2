@@ -1,15 +1,15 @@
-From: "TotalChaos05" <TotalChaos05@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypaper: init at 1.2
-Date: Wed, 09 Aug 2023 17:27:29 +0000
-Message-ID: <248147.c1671852365@nixpkgs.nixlore.dev>
-In-Reply-To: <248147@nixpkgs.nixlore.dev>
-References: <248147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: default to zig 0.11
+Date: Wed, 09 Aug 2023 17:29:52 +0000
+Message-ID: <248153.r1570212870@nixpkgs.nixlore.dev>
+In-Reply-To: <248153@nixpkgs.nixlore.dev>
+References: <248153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248147#issuecomment-1671852365
-X-GitHub-Login: TotalChaos05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248153#pullrequestreview-1570212870
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should all be fixed now, thanks for the review !
+LGTM. Though I think we can consider also adding `zig_0_10Hook`, or simply adding `setupHook` to all `zig` expressions, and use simply `zig` instead of `zigHook` in all of these expressions.
