@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vintagestory: add vintagestory-experimental to all-packages
-Date: Wed, 09 Aug 2023 05:36:07 +0000
-Message-ID: <247641.c1670704076@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 05:37:31 +0000
+Message-ID: <247641.closed.1691559451@nixpkgs.nixlore.dev>
 In-Reply-To: <247641@nixpkgs.nixlore.dev>
 References: <247641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247641#issuecomment-1670704076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247641
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is needed, it's not built by hydra and its a temporary thing. Just do override it yourself.
+Closed without merging.
