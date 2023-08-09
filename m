@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
-Date: Wed, 09 Aug 2023 14:04:56 +0000
-Message-ID: <247977.rc1288539282@nixpkgs.nixlore.dev>
-In-Reply-To: <247977.rc1288233788@nixpkgs.nixlore.dev>
-References: <247977@nixpkgs.nixlore.dev> <247977.rc1288233788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11_production: 535.86.05-> 535.98
+Date: Wed, 09 Aug 2023 14:13:04 +0000
+Message-ID: <247993.r1569702908@nixpkgs.nixlore.dev>
+In-Reply-To: <247993@nixpkgs.nixlore.dev>
+References: <247993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1288539282
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247993#pullrequestreview-1569702908
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
-> @@ -16,38 +16,45 @@
-> [...]
-> +in
-> +
->  rustPlatform.buildRustPackage rec {
->    pname = "proxmox-backup-client";
-> -  version = "3.0.1";
-> +  inherit version;
->  
-> -  srcs = [
+Approved.
 
-I concur with both of you, making a decision is challenging here. Yet, from my years of experience, I've observed that when we say, '_We can revisit this later_,' it often translates to it never actually being addressed.
+LGTM
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
