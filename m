@@ -1,91 +1,41 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyditz: use python3Packages
-Date: Wed, 09 Aug 2023 02:37:14 +0000
-Message-ID: <248065.patch.2a0b0e3d781b@nixpkgs.nixlore.dev>
-In-Reply-To: <248065@nixpkgs.nixlore.dev>
-References: <248065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.xknxproject: fix up build dependencies
+Date: Wed, 09 Aug 2023 02:40:40 +0000
+Message-ID: <248066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248065/commits/2a0b0e3d781b46872c26ab7df5027225aec6b94d
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248066
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pyditz/cerberus.nix | 19 -------------------
- pkgs/applications/misc/pyditz/default.nix  | 10 ++++------
- pkgs/top-level/all-packages.nix            |  2 +-
- 3 files changed, 5 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/applications/misc/pyditz/cerberus.nix
+## Description of changes
 
-diff --git a/pkgs/applications/misc/pyditz/cerberus.nix b/pkgs/applications/misc/pyditz/cerberus.nix
-deleted file mode 100644
-index 4da032bafeee..000000000000
---- a/pkgs/applications/misc/pyditz/cerberus.nix
-+++ /dev/null
-@@ -1,19 +0,0 @@
--{ lib, buildPythonPackage, fetchPypi, pytest-runner, pytest }:
--
--buildPythonPackage rec {
--  pname = "Cerberus";
--  version = "1.1";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "1pxzr8sfm2hc5s96m9k044i44nwkva70n0ypr6a35v73zn891cx5";
--  };
--
--  nativeCheckInputs = [ pytest-runner pytest ];
--
--  meta = with lib; {
--    homepage = "http://python-cerberus.org/";
--    description = "Lightweight, extensible schema and data validation tool for Python dictionaries";
--    license = licenses.mit;
--  };
--}
-diff --git a/pkgs/applications/misc/pyditz/default.nix b/pkgs/applications/misc/pyditz/default.nix
-index 87d8deb03e61..9fda9dee0949 100644
---- a/pkgs/applications/misc/pyditz/default.nix
-+++ b/pkgs/applications/misc/pyditz/default.nix
-@@ -2,23 +2,21 @@
- 
- with pythonPackages;
- 
--let
--  cerberus_1_1 = callPackage ./cerberus.nix { };
--in buildPythonApplication rec {
-+buildPythonApplication rec {
-   pname = "pyditz";
-   version = "0.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "da0365ae9064e30c4a27526fb0d7a802fda5c8651cda6990d17be7ede89a2551";
-+    hash = "sha256-2gNlrpBk4wxKJ1JvsNeoAv2lyGUc2mmQ0Xvn7eiaJVE=";
-   };
-   nativeBuildInputs = [ setuptools-scm ];
--  propagatedBuildInputs = [ pyyaml six jinja2 cerberus_1_1 ];
-+  propagatedBuildInputs = [ pyyaml six jinja2 cerberus ];
- 
-   nativeCheckInputs = [ unittestCheckHook ];
- 
-   meta = with lib; {
--    homepage = "https://pythonhosted.org/pyditz/";
-+    homepage = "https://pypi.org/project/pyditz/";
-     description = "Drop-in replacement for the Ditz distributed issue tracker";
-     maintainers = [ maintainers.ilikeavocadoes ];
-     license = licenses.lgpl2;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 44cb19e7e491..80a16863595d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12073,7 +12073,7 @@ with pkgs;
-   teapot = callPackage ../applications/office/teapot { };
- 
-   pyditz = callPackage ../applications/misc/pyditz {
--    pythonPackages = python27Packages;
-+    pythonPackages = python3Packages;
-   };
- 
-   py-spy = darwin.apple_sdk_11_0.callPackage ../development/tools/py-spy { };
+1. Pull in a patch upstream that unpins setuptools.
+2. Add wheel to nativeBuildInputs. This is implicit right now but I am working on making it explicit.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248066
+base-commit: 65b150bc1f969de98a86bac3c5a678754397ce66
