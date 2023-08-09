@@ -1,19 +1,19 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
-Date: Wed, 09 Aug 2023 09:51:53 +0000
-Message-ID: <246897.c1671017483@nixpkgs.nixlore.dev>
-In-Reply-To: <246897@nixpkgs.nixlore.dev>
-References: <246897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.jupytext: 1.14.1 -> 1.15.0
+Date: Wed, 09 Aug 2023 10:02:02 +0000
+Message-ID: <246804.r1569194793@nixpkgs.nixlore.dev>
+In-Reply-To: <246804@nixpkgs.nixlore.dev>
+References: <246804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1671017483
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246804#pullrequestreview-1569194793
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could always go with the nuclear option...
+Approved.
 
-Wipe each ESP every time
+I reviewed the change and looked through the changelog. This LGTM.
 
-Edit: this is a joke... Mostly
+Reviewed-by: tjni <tjni@users.noreply.github.com>
