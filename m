@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nil: 2023-05-09 -> 2023-08-09
-Date: Wed, 09 Aug 2023 16:14:46 +0000
-Message-ID: <248158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nil: 2023-05-09 -> 2023-08-09
+Date: Wed, 09 Aug 2023 16:14:47 +0000
+Message-ID: <248158.patch.784b4a8b70ec@nixpkgs.nixlore.dev>
+In-Reply-To: <248158@nixpkgs.nixlore.dev>
+References: <248158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248158/commits/784b4a8b70ec5f2809e7be0b058c943349b64ac1
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/oxalica/nil/compare/2023-05-09...2023-08-09
 
 Changelog: https://github.com/oxalica/nil/releases/tag/2023-08-09
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248158
-base-commit: c25960f7e89535622359790c03bcd9abfed7c298
+ .../tools/language-servers/nil/default.nix         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/nil/default.nix b/pkgs/development/tools/language-servers/nil/default.nix
+index 6b3976dfa16b..19822d2977fc 100644
+--- a/pkgs/development/tools/language-servers/nil/default.nix
++++ b/pkgs/development/tools/language-servers/nil/default.nix
+@@ -1,24 +1,24 @@
+-{ lib, rustPlatform, fetchFromGitHub, nix, nix-update-script }:
++{ lib, rustPlatform, fetchFromGitHub, nixVersions, nix-update-script }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nil";
+-  version = "2023-05-09";
++  version = "2023-08-09";
+ 
+   src = fetchFromGitHub {
+     owner = "oxalica";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-Xg3Cux5wQDatXRvQWsVD0YPfmxfijjG8+gxYqgoT6JE=";
++    hash = "sha256-fZ8KfBMcIFO/R7xaWtB85SFeuUjb9SCH8fxYBnY8068=";
+   };
+ 
+-  cargoHash = "sha256-N7flQRIc0CXTuKjy9tVZapu+CXUT4rg66VLLT/vMUoc=";
+-
+-  CFG_RELEASE = version;
++  cargoHash = "sha256-lyKPmzuZB9rCBI9JxhxlyDtNHLia8FXGnSgV+D/dwgo=";
+ 
+   nativeBuildInputs = [
+-    (lib.getBin nix)
++    (lib.getBin nixVersions.unstable)
+   ];
+ 
++  env.CFG_RELEASE = version;
++
+   # might be related to https://github.com/NixOS/nix/issues/5884
+   preBuild = ''
+     export NIX_STATE_DIR=$(mktemp -d)
