@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btrfs-assistant: init at 1.8
-Date: Wed, 09 Aug 2023 11:27:01 +0000
-Message-ID: <245930.r1569312957@nixpkgs.nixlore.dev>
-In-Reply-To: <245930@nixpkgs.nixlore.dev>
-References: <245930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grocy: add package option
+Date: Wed, 09 Aug 2023 11:43:53 +0000
+Message-ID: <245593.c1671172028@nixpkgs.nixlore.dev>
+In-Reply-To: <245593@nixpkgs.nixlore.dev>
+References: <245593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245930#pullrequestreview-1569312957
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245593#issuecomment-1671172028
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Please squash the commits together
