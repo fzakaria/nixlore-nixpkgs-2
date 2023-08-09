@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] terraform-providers.ibm: 1.55.0 -> 1.56.0
-Date: Wed, 09 Aug 2023 03:23:23 +0000
-Message-ID: <248075.patch.6a1dd6797d99@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] terraform-providers.sumologic: 2.24.0 -> 2.25.0
+Date: Wed, 09 Aug 2023 03:23:24 +0000
+Message-ID: <248075.patch.60aaddf08d90@nixpkgs.nixlore.dev>
 In-Reply-To: <248075@nixpkgs.nixlore.dev>
 References: <248075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248075/commits/6a1dd6797d9912e871e4bab0034248deb4443a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248075/commits/60aaddf08d900bbc8a0a8f8f67167a384340d3a6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b0aa4d3ac5a0..96d4384aafaa 100644
+index 96d4384aafaa..10c699353a85 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -583,13 +583,13 @@
-     "vendorHash": null
+@@ -1088,11 +1088,11 @@
+     "vendorHash": "sha256-fgvNdBwkz+YHOrLRQSe1D+3/VUhttKkJGzV6cg57g8s="
    },
-   "ibm": {
--    "hash": "sha256-XSB0bwkFiNdeVje/pCnNDDjbiroJBckSNqEFlDuctdM=",
-+    "hash": "sha256-FxMBZQYYSOq1Y5jm+HPIsVA1RMv8jhPWIKHd9HV/f3g=",
-     "homepage": "https://registry.terraform.io/providers/IBM-Cloud/ibm",
-     "owner": "IBM-Cloud",
-     "repo": "terraform-provider-ibm",
--    "rev": "v1.55.0",
-+    "rev": "v1.56.0",
+   "sumologic": {
+-    "hash": "sha256-v4CnT51YUN7p0PdfiUJf7YAlI2pz/zkzTiNFsIWhwUU=",
++    "hash": "sha256-R2t754J438nDkifE0zEtYO5q6g6N4CVQdZn9DoBiuVQ=",
+     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
+     "owner": "SumoLogic",
+     "repo": "terraform-provider-sumologic",
+-    "rev": "v2.24.0",
++    "rev": "v2.25.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-+HYfQoJWyZizoe/g5cycmSjaStRwbRuYfXRYVOgRqCM="
-+    "vendorHash": "sha256-djpo+9BxWUptKRephw0by4xtPABEjsnCqwcbZoRNIug="
+     "vendorHash": "sha256-iNBM4Y24vDGPKyb5cppSogk145F0/pAFmOzEeiWgfLI="
    },
-   "icinga2": {
-     "hash": "sha256-Y/Oq0aTzP+oSKPhHiHY9Leal4HJJm7TNDpcdqkUsCmk=",
