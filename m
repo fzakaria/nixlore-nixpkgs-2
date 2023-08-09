@@ -1,17 +1,15 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgbouncer: 1.19.1 -> 1.20.0
-Date: Wed, 09 Aug 2023 11:56:20 +0000
-Message-ID: <247946.r1569383865@nixpkgs.nixlore.dev>
-In-Reply-To: <247946@nixpkgs.nixlore.dev>
-References: <247946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] nixos/nextcloud: improve documentation of `adminuser`-option
+Date: Wed, 09 Aug 2023 12:01:57 +0000
+Message-ID: <247948.merged.1691582517@nixpkgs.nixlore.dev>
+In-Reply-To: <247948@nixpkgs.nixlore.dev>
+References: <247948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247946#pullrequestreview-1569383865
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247948
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 1000101 <1000101@users.noreply.github.com>
+Merged into release-23.05 as a3cf428ddfa5cc84f7b92a6b33a975f593662e68.
