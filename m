@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: disable KUnit
-Date: Wed, 09 Aug 2023 07:54:07 +0000
-Message-ID: <247826.merged.1691567647@nixpkgs.nixlore.dev>
-In-Reply-To: <247826@nixpkgs.nixlore.dev>
-References: <247826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.crytic-compile: 0.3.3 -> 0.3.4
+Date: Wed, 09 Aug 2023 07:54:50 +0000
+Message-ID: <247944.r1568964349@nixpkgs.nixlore.dev>
+In-Reply-To: <247944@nixpkgs.nixlore.dev>
+References: <247944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247826
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247944#pullrequestreview-1568964349
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80be2b22b0b604902f2e36e7b216b39103662f09.
+Changes requested.
+
+Hash mismatch, please update it.
