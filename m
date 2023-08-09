@@ -1,51 +1,50 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ueberzugpp: 2.8.9 -> 2.9.0
-Date: Wed, 09 Aug 2023 10:43:53 +0000
-Message-ID: <248121.patch.f6b85728fb84@nixpkgs.nixlore.dev>
-In-Reply-To: <248121@nixpkgs.nixlore.dev>
-References: <248121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.62 -> 9.2.63
+Date: Wed, 09 Aug 2023 10:49:31 +0000
+Message-ID: <248098.c1671097139@nixpkgs.nixlore.dev>
+In-Reply-To: <248098@nixpkgs.nixlore.dev>
+References: <248098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248121/commits/f6b85728fb84c4d695a5a9309e231bdfcf27b803
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248098#issuecomment-1671097139
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/ueberzugpp/default.nix | 15 ++-------------
- 1 file changed, 2 insertions(+), 13 deletions(-)
+Result of `nixpkgs-review pr 248098` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/ueberzugpp/default.nix b/pkgs/tools/graphics/ueberzugpp/default.nix
-index a840209e652b..83332d47ae3d 100644
---- a/pkgs/tools/graphics/ueberzugpp/default.nix
-+++ b/pkgs/tools/graphics/ueberzugpp/default.nix
-@@ -30,26 +30,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ueberzugpp";
--  version = "2.8.9";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "jstkdng";
-     repo = "ueberzugpp";
-     rev = "v${version}";
--    hash = "sha256-RW2dKueidFM/RkGfOAorHukGVm1srbuAlyUP/r+JWi0=";
-+    hash = "sha256-n1cSHHPCx6igJmBxAbny7gntZQk4cMb358zx7f2lMi8=";
-   };
- 
--  # error: no member named 'ranges' in namespace 'std'
--  postPatch = lib.optionalString withoutStdRanges ''
--    for f in src/canvas/chafa.cpp src/canvas/iterm2/iterm2.cpp src/terminal.cpp; do
--      sed -i "1i #include <range/v3/algorithm/for_each.hpp>" $f
--      sed -i "2i #include <range/v3/algorithm/reverse.hpp>" $f
--      substituteInPlace $f \
--        --replace "#include <ranges>" "" \
--        --replace "std::ranges" "ranges"
--    done
--  '';
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [
+  32 packages built:
+
+- python310Packages.ailment
+- python310Packages.ailment.dist
+- python310Packages.angr
+- python310Packages.angr.dist
+- python310Packages.angrcli
+- python310Packages.angrcli.dist
+- python310Packages.angrop
+- python310Packages.angrop.dist
+- python310Packages.archinfo
+- python310Packages.archinfo.dist
+- python310Packages.claripy
+- python310Packages.claripy.dist
+- python310Packages.cle
+- python310Packages.cle.dist
+- python310Packages.pyvex
+- python310Packages.pyvex.dist
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
