@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix rocksdb rpath on macos
-Date: Wed, 09 Aug 2023 20:41:59 +0000
-Message-ID: <248100.c1672119193@nixpkgs.nixlore.dev>
-In-Reply-To: <248100@nixpkgs.nixlore.dev>
-References: <248100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leptosfmt: init at 0.1.12
+Date: Wed, 09 Aug 2023 20:43:12 +0000
+Message-ID: <248148.merged.1691613792@nixpkgs.nixlore.dev>
+In-Reply-To: <248148@nixpkgs.nixlore.dev>
+References: <248148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248100#issuecomment-1672119193
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248148
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Problem is this also does it for the `rocksdb_7_10` package and `rocksdb_6_23`, which have `librocksdb.7.dylib` and `librocksdb.6.dylib` respectively. I think you'll have to sniff the major version.
+Merged into master as 697d536087725659f0e047918b57082dcc5e258a.
