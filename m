@@ -1,27 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boilr: init at 1.9.4
-Date: Wed, 09 Aug 2023 13:58:22 +0000
-Message-ID: <247991.rc1288529209@nixpkgs.nixlore.dev>
-In-Reply-To: <247991.rc1288518864@nixpkgs.nixlore.dev>
-References: <247991@nixpkgs.nixlore.dev> <247991.rc1288518864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
+Date: Wed, 09 Aug 2023 13:59:43 +0000
+Message-ID: <247977.rc1288531609@nixpkgs.nixlore.dev>
+In-Reply-To: <247977.rc1288233788@nixpkgs.nixlore.dev>
+References: <247977@nixpkgs.nixlore.dev> <247977.rc1288233788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247991#discussion_r1288529209
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1288531609
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/boilr/default.nix b/pkgs/games/boilr/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
+> @@ -16,38 +16,45 @@
 > [...]
-> +  dontPatchELF = true;
+> +in
 > +
-> +  meta = with lib; {
-> +    description =
-> +      "BoilR automatically adds (almost) all your games to your Steam library (including image art)";
-> +    homepage = "https://github.com/PhilipK/BoilR";
-> +    licenses = with lib.licenses; [ asl20 mit];
-> +    platforms = platforms.all;
+>  rustPlatform.buildRustPackage rec {
+>    pname = "proxmox-backup-client";
+> -  version = "3.0.1";
+> +  inherit version;
+>  
+> -  srcs = [
 
-no, then hydra won't cache it at all
+The main concern remains: treewides should not go over their proposal.
