@@ -1,39 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "vamega" <vamega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-icon-theme: 7.3.0 -> 7.3.1
-Date: Wed, 09 Aug 2023 03:08:30 +0000
-Message-ID: <248073.patch.8d90ea59136a@nixpkgs.nixlore.dev>
-In-Reply-To: <248073@nixpkgs.nixlore.dev>
-References: <248073@nixpkgs.nixlore.dev>
+Subject: Build failure: janet
+Date: Wed, 09 Aug 2023 03:11:40 +0000
+Message-ID: <248074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248073/commits/8d90ea59136ab2432eb2462848470e23c79059db
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248074
+X-GitHub-Login: vamega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/icons/releases/tag/7.3.1
----
- .../pantheon/artwork/elementary-icon-theme/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-index 8fbf7ccde4ff..ff93bb62379d 100644
---- a/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-+++ b/pkgs/desktops/pantheon/artwork/elementary-icon-theme/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "elementary-icon-theme";
--  version = "7.3.0";
-+  version = "7.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "icons";
-     rev = version;
--    sha256 = "sha256-4ZXqIMXyb9MLd6EHmPn672Dbw992GYYU64oB+4p6jXY=";
-+    sha256 = "sha256-3qvbpY1O8E3sX+66yBoZXEOeWQrgyNu2rOT6PPbli58=";
-   };
- 
-   nativeBuildInputs = [
+Steps to reproduce the behavior:
+1. build `janet` on an apple silicon darwin machine.
+
+### Build log
+
+[Gist with build log here](https://gist.github.com/vamega/fc419d50f12caa409d09a3bd58f926bf)
+
+Obtained via `bzcat /nix/var/log/nix/drvs/h9/pmqy5s1lll5i9ww6a55mnd435zq6fj-janet-1.29.1.drv.bz2 | pbcopy`
+
+### Additional context
+
+I know this wasn't an issue a month ago, but haven't bisected this to be able to pinpoint when this started happening.
+
+### Notify maintainers
+
+@andrewchambers  @peterhoeg
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.5.0, macOS 13.4`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(varunmadiath): `"darwin, home-manager, nixpkgs"`
+ - channels(root): `"darwin, nixpkgs-22.05pre383150.aab77df33af"`
+ - nixpkgs: `/Users/madiath/.nix-defexpr/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248074
