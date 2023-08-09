@@ -1,27 +1,17 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teavpn2: init at unstable-2023-07-25
-Date: Wed, 09 Aug 2023 09:52:46 +0000
-Message-ID: <247271.rc1288239668@nixpkgs.nixlore.dev>
-In-Reply-To: <247271.rc1288149086@nixpkgs.nixlore.dev>
-References: <247271@nixpkgs.nixlore.dev> <247271.rc1288149086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pydeck: 0.7.1 -> 0.8.0
+Date: Wed, 09 Aug 2023 09:55:56 +0000
+Message-ID: <247508.r1569184198@nixpkgs.nixlore.dev>
+In-Reply-To: <247508@nixpkgs.nixlore.dev>
+References: <247508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247271#discussion_r1288239668
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247508#pullrequestreview-1569184198
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/teavpn2/nix.patch b/pkgs/tools/networking/teavpn2/nix.patch
-> @@ -0,0 +1,14 @@
-> [...]
-> ++++ b/src/teavpn2/net/linux/iface.c
-> +@@ -327,7 +327,8 @@ static __cold __always_inline const char *find_ip_cmd(void)
-> + 		"/usr/sbin/ip",
-> + 		"/usr/local/bin/ip",
-> + 		"/usr/local/sbin/ip",
-> +-		"/data/data/com.termux/files/usr/bin/ip"
-> ++		"/data/data/com.termux/files/usr/bin/ip",
-> ++		"/run/current-system/sw/bin/ip"
+Approved.
 
-Tested both substituteAll and the postPatch, It's building and running.
+Reviewed-by: tjni <tjni@users.noreply.github.com>
