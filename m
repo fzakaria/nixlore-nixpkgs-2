@@ -1,33 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "TotalChaos05" <TotalChaos05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.lspsaga-nvim-original: mark as deprecated
-Date: Wed, 09 Aug 2023 14:06:08 +0000
-Message-ID: <248146.patch.a2f6d8db5205@nixpkgs.nixlore.dev>
-In-Reply-To: <248146@nixpkgs.nixlore.dev>
-References: <248146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] waypaper: init at 1.2
+Date: Wed, 09 Aug 2023 14:06:52 +0000
+Message-ID: <248147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248146/commits/a2f6d8db5205160e093855d326420d59b1dea32b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248147
+X-GitHub-Login: TotalChaos05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/deprecated.json | 4 ++++
- 1 file changed, 4 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/deprecated.json b/pkgs/applications/editors/vim/plugins/deprecated.json
-index 8340e91aeed6..473a981c1764 100644
---- a/pkgs/applications/editors/vim/plugins/deprecated.json
-+++ b/pkgs/applications/editors/vim/plugins/deprecated.json
-@@ -11,6 +11,10 @@
-         "date": "2020-03-27",
-         "new": "vim-gist"
-     },
-+    "lspsaga-nvim-original": {
-+        "date": "2023-08-08",
-+        "new": "lspsaga-nvim"
-+    },
-     "lua-dev-nvim": {
-         "date": "2022-10-20",
-         "new": "neodev-nvim"
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248147
+base-commit: fa1d4611cc2ce41d7b93c4a8e8db0efaaf286475
