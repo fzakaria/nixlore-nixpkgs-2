@@ -1,29 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
-Date: Wed, 09 Aug 2023 19:36:41 +0000
-Message-ID: <247977.rc1289110140@nixpkgs.nixlore.dev>
-In-Reply-To: <247977.rc1288233788@nixpkgs.nixlore.dev>
-References: <247977@nixpkgs.nixlore.dev> <247977.rc1288233788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad-browser: 12.5.1 -> 12.5.2
+Date: Wed, 09 Aug 2023 19:38:52 +0000
+Message-ID: <247688.r1570418693@nixpkgs.nixlore.dev>
+In-Reply-To: <247688@nixpkgs.nixlore.dev>
+References: <247688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1289110140
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247688#pullrequestreview-1570418693
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
-> @@ -16,38 +16,45 @@
-> [...]
-> +in
-> +
->  rustPlatform.buildRustPackage rec {
->    pname = "proxmox-backup-client";
-> -  version = "3.0.1";
-> +  inherit version;
->  
-> -  srcs = [
+Approved.
 
-> For now I will allow this usage of "let against rec".
+LGTM. Both mirror URLs work and browsing works too.
 
-I don't disagree with the technical reason but what makes you think you hold the authority to decide that yourself, you wording just sounds very unfriendly and alternative less.
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>
