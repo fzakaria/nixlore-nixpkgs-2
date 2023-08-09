@@ -1,19 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: disable KUnit
-Date: Wed, 09 Aug 2023 07:00:00 +0000
-Message-ID: <247826.r1568875060@nixpkgs.nixlore.dev>
-In-Reply-To: <247826@nixpkgs.nixlore.dev>
-References: <247826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.lspsaga-nvim: change upstream provider and delete unnecessary duplicate
+Date: Wed, 09 Aug 2023 07:03:19 +0000
+Message-ID: <247916.c1670783128@nixpkgs.nixlore.dev>
+In-Reply-To: <247916@nixpkgs.nixlore.dev>
+References: <247916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247826#pullrequestreview-1568875060
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247916#issuecomment-1670783128
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Disabling globally sounds more reasonable. LGTM
-
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+@figsoda should we add now removed `lspsaga-nvim-original` to `deprecated.json` ? Or make an alias to `lspsaga-nvim` ?
