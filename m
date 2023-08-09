@@ -1,22 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nbqa: init at 1.7.0
-Date: Wed, 09 Aug 2023 13:38:21 +0000
-Message-ID: <245670.c1671345072@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 13:44:55 +0000
+Message-ID: <245670.r1569599897@nixpkgs.nixlore.dev>
 In-Reply-To: <245670@nixpkgs.nixlore.dev>
 References: <245670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670#issuecomment-1671345072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245670#pullrequestreview-1569599897
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 245670` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM
 
-- blacken-docs
-- blacken-docs.dist
-- nbqa
-- nbqa.dist
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
