@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.jupyter-packaging: fix tests with setuptools 67.5.0+
-Date: Wed, 09 Aug 2023 03:45:13 +0000
-Message-ID: <246919.c1670608396@nixpkgs.nixlore.dev>
-In-Reply-To: <246919@nixpkgs.nixlore.dev>
-References: <246919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.josepy: fix tests with setuptools 67.5.0+
+Date: Wed, 09 Aug 2023 03:45:14 +0000
+Message-ID: <246920.c1670608403@nixpkgs.nixlore.dev>
+In-Reply-To: <246920@nixpkgs.nixlore.dev>
+References: <246920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246919#issuecomment-1670608396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246920#issuecomment-1670608403
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
