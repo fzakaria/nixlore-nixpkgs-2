@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.62 -> 9.2.63
-Date: Wed, 09 Aug 2023 11:06:33 +0000
-Message-ID: <248098.merged.1691579193@nixpkgs.nixlore.dev>
-In-Reply-To: <248098@nixpkgs.nixlore.dev>
-References: <248098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guacamole-{client, server}: 1.5.2 -> 1.5.3
+Date: Wed, 09 Aug 2023 11:07:47 +0000
+Message-ID: <248111.merged.1691579267@nixpkgs.nixlore.dev>
+In-Reply-To: <248111@nixpkgs.nixlore.dev>
+References: <248111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248098
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248111
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ae97d9a19ce89b61a4877b1c8097d0dac6456e3.
+Merged into master as a14013769370b021e23200e7199d8cfaeb97098a.
