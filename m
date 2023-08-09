@@ -1,22 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.flask-admin: pillow 10 compatibility
-Date: Wed, 09 Aug 2023 05:43:54 +0000
-Message-ID: <248085.c1670709819@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 05:57:31 +0000
+Message-ID: <248085.r1568799235@nixpkgs.nixlore.dev>
 In-Reply-To: <248085@nixpkgs.nixlore.dev>
 References: <248085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248085#issuecomment-1670709819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248085#pullrequestreview-1568799235
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248085` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM, thanks!
 
-- python310Packages.flask-admin
-- python310Packages.flask-admin.dist
-- python311Packages.flask-admin
-- python311Packages.flask-admin.dist
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
