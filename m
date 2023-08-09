@@ -1,15 +1,15 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Documentation: nixpkgs manual: move Python reference to the top of Python chapter
-Date: Wed, 09 Aug 2023 10:29:47 +0000
-Message-ID: <247117.c1671070863@nixpkgs.nixlore.dev>
-In-Reply-To: <247117@nixpkgs.nixlore.dev>
-References: <247117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add "systemd" udev TAG to `/dev/{kvm,sev}`
+Date: Wed, 09 Aug 2023 12:21:55 +0000
+Message-ID: <247107.c1671225036@nixpkgs.nixlore.dev>
+In-Reply-To: <247107@nixpkgs.nixlore.dev>
+References: <247107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247117#issuecomment-1671070863
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247107#issuecomment-1671225036
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh and @mweinelt, friendly ping: do you find anything problematic with these changes?
+cc @NixOS/systemd
