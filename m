@@ -1,15 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waypaper: init at 1.2
-Date: Wed, 09 Aug 2023 18:07:58 +0000
-Message-ID: <248147.r1570268057@nixpkgs.nixlore.dev>
-In-Reply-To: <248147@nixpkgs.nixlore.dev>
-References: <248147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocaml-protoc-plugin: init at 4.3.1
+Date: Wed, 09 Aug 2023 18:08:05 +0000
+Message-ID: <248155.rc1288997877@nixpkgs.nixlore.dev>
+In-Reply-To: <248155.patch.bb810b125328@nixpkgs.nixlore.dev>
+References: <248155@nixpkgs.nixlore.dev> <248155.patch.bb810b125328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248147#pullrequestreview-1570268057
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248155#discussion_r1288997877
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    dune-site
+> +    ppx_expect
+> +    protobuf
+> +  ];
+> +  doCheck = true;
+> +  nativeCheckInputs = [ protobuf ];
+> +
+> +  meta = {
+
+please add yourself as a maintainer.
