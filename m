@@ -1,28 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-contrib: switch source to new separate repo
-Date: Wed, 09 Aug 2023 20:12:02 +0000
-Message-ID: <247578.rc1289143387@nixpkgs.nixlore.dev>
-In-Reply-To: <247578.rc1289006201@nixpkgs.nixlore.dev>
-References: <247578@nixpkgs.nixlore.dev> <247578.rc1289006201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: deprecate useHardenedMalloc
+Date: Wed, 09 Aug 2023 20:18:42 +0000
+Message-ID: <248040.r1570436710@nixpkgs.nixlore.dev>
+In-Reply-To: <248040@nixpkgs.nixlore.dev>
+References: <248040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247578#discussion_r1289143387
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248040#pullrequestreview-1570436710
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/sway/contrib.nix b/pkgs/applications/window-managers/sway/contrib.nix
-> @@ -81,12 +88,17 @@ inactive-windows-transparency = python3Packages.buildPythonApplication rec {
->    propagatedBuildInputs = [ python3Packages.i3ipc ];
->  
->    installPhase = ''
-> -    install -Dm 0755 $src/contrib/${lname}.py $out/bin/${lname}.py
-> +    install -Dm 0755 $src/${lname}.py $out/bin/${lname}.py
->    '';
->  
-> -  meta = sway-unwrapped.meta // {
+> Is there some documentation about the deprecation process?
 
-fair point, i did so
-and i've set `meta.mainProgram` for the `inactive-windows-transparency.py`
-(or is it preferred to remove the `.py` in this case?)
+I'm not aware of a universal guideline, so here's just my personal opinion:
+
+> Is it fine to backport this deprecation warning?
+
+Last time I was involved in a deprecation process, it was not backported. However that was not for a fix of functionality, unlike in this case. So maybe it is allowed to backport the deprecation in this case (but not the feature removal/breaking change)?
+
+> And maybe fully remove it before 23.11 gets released.
+
+Last time I was involved in a deprecation process, the feature was removed only *after* the next release. I set myself a bookmark and reminder to not forget to remove the deprecated feature at that time.
+
+I'm not sure if it is needed, but you might also add a changelog/release notes entry documenting the (breaking) change.
