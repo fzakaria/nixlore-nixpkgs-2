@@ -1,147 +1,82 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] build-support/php: add `composerNoDev`, `composerNoPlugins` and `composerNoScripts` attributes
-Date: Wed, 09 Aug 2023 19:45:02 +0000
-Message-ID: <248184.patch.3eb168da9243@nixpkgs.nixlore.dev>
-In-Reply-To: <248184@nixpkgs.nixlore.dev>
-References: <248184@nixpkgs.nixlore.dev>
+Subject: pythonRelaxDepsHook fails to remove dependencies when `pythonRemoveDeps = true;`
+Date: Wed, 09 Aug 2023 19:51:31 +0000
+Message-ID: <248185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248184/commits/3eb168da9243989a63dfd4e2c17c52f8c133247b
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248185
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/php/build-composer-project.nix  | 13 +++++++++++--
- .../php/build-composer-repository.nix              |  7 +++++++
- .../php/hooks/composer-install-hook.sh             | 14 +++++++++-----
- .../php/hooks/composer-repository-hook.sh          | 11 +++++++----
- 4 files changed, 34 insertions(+), 11 deletions(-)
+### Describe the bug
+`pythonRelaxDepsHook` is failing to remove requirements as requested by the setting of `pythonRemoveDeps`.
 
-diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
-index b0be330205fa..6aecf4345773 100644
---- a/pkgs/build-support/php/build-composer-project.nix
-+++ b/pkgs/build-support/php/build-composer-project.nix
-@@ -7,9 +7,13 @@ let
-       phpDrv = finalAttrs.php or php;
-       composer = finalAttrs.composer or phpDrv.packages.composer;
-       composer-local-repo-plugin = callPackage ./pkgs/composer-local-repo-plugin.nix { };
--      composerLock = finalAttrs.composerLock or null;
-     in
-     {
-+      composerLock = previousAttrs.composerLock or null;
-+      composerNoDev = previousAttrs.composerNoDev or true;
-+      composerNoPlugins = previousAttrs.composerNoPlugins or true;
-+      composerNoScripts = previousAttrs.composerNoScripts or true;
-+
-       nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
-         composer
-         composer-local-repo-plugin
-@@ -50,8 +54,13 @@ let
-       '';
- 
-       composerRepository = phpDrv.mkComposerRepository {
--        inherit composer composer-local-repo-plugin composerLock;
-+        inherit composer composer-local-repo-plugin;
-         inherit (finalAttrs) patches pname src vendorHash version;
-+
-+        composerLock = previousAttrs.composerLock or null;
-+        composerNoDev = previousAttrs.composerNoDev or true;
-+        composerNoPlugins = previousAttrs.composerNoPlugins or true;
-+        composerNoScripts = previousAttrs.composerNoScripts or true;
-       };
- 
-       meta = previousAttrs.meta or { } // {
-diff --git a/pkgs/build-support/php/build-composer-repository.nix b/pkgs/build-support/php/build-composer-repository.nix
-index 86362f151f09..30b0b48de751 100644
---- a/pkgs/build-support/php/build-composer-repository.nix
-+++ b/pkgs/build-support/php/build-composer-repository.nix
-@@ -25,7 +25,14 @@ let
-     assert (lib.assertMsg (previousAttrs ? vendorHash) "mkComposerRepository expects vendorHash argument.");
-     assert (lib.assertMsg (previousAttrs ? version) "mkComposerRepository expects version argument.");
-     assert (lib.assertMsg (previousAttrs ? pname) "mkComposerRepository expects pname argument.");
-+    assert (lib.assertMsg (previousAttrs ? composerNoDev) "mkComposerRepository expects composerNoDev argument.");
-+    assert (lib.assertMsg (previousAttrs ? composerNoPlugins) "mkComposerRepository expects composerNoPlugins argument.");
-+    assert (lib.assertMsg (previousAttrs ? composerNoScripts) "mkComposerRepository expects composerNoScripts argument.");
-     {
-+      composerNoDev = previousAttrs.composerNoDev or true;
-+      composerNoPlugins = previousAttrs.composerNoPlugins or true;
-+      composerNoScripts = previousAttrs.composerNoScripts or true;
-+
-       name = "${previousAttrs.pname}-${previousAttrs.version}-composer-repository";
- 
-       # See https://github.com/NixOS/nix/issues/6660
-diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
-index 2d5c90ea3b2f..9f23b90fa401 100644
---- a/pkgs/build-support/php/hooks/composer-install-hook.sh
-+++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
-@@ -1,6 +1,8 @@
--declare composerHomeDir
- declare composerRepository
- declare version
-+declare composerNoDev
-+declare composerNoPlugins
-+declare composerNoScripts
- 
- preConfigureHooks+=(composerInstallConfigureHook)
- preBuildHooks+=(composerInstallBuildHook)
-@@ -59,8 +61,9 @@ composerInstallBuildHook() {
-       --no-ansi \
-       --no-install \
-       --no-interaction \
--      --no-plugins \
--      --no-scripts \
-+      ${composerNoDev:+--no-dev} \
-+      ${composerNoPlugins:+--no-plugins} \
-+      ${composerNoScripts:+--no-scripts} \
-       update
- 
-     echo "Finished composerInstallBuildHook"
-@@ -88,8 +91,9 @@ composerInstallInstallHook() {
-     composer \
-       --no-ansi \
-       --no-interaction \
--      --no-scripts \
--      --no-plugins \
-+      ${composerNoDev:+--no-dev} \
-+      ${composerNoPlugins:+--no-plugins} \
-+      ${composerNoScripts:+--no-scripts} \
-       install
- 
-     # Remove packages.json, we don't need it in the store.
-diff --git a/pkgs/build-support/php/hooks/composer-repository-hook.sh b/pkgs/build-support/php/hooks/composer-repository-hook.sh
-index 707c94452256..057acf1fcc30 100644
---- a/pkgs/build-support/php/hooks/composer-repository-hook.sh
-+++ b/pkgs/build-support/php/hooks/composer-repository-hook.sh
-@@ -1,6 +1,8 @@
--declare composerHomeDir
- declare composerLock
- declare version
-+declare composerNoDev
-+declare composerNoPlugins
-+declare composerNoScripts
- 
- preConfigureHooks+=(composerRepositoryConfigureHook)
- preBuildHooks+=(composerRepositoryBuildHook)
-@@ -20,8 +22,9 @@ composerRepositoryConfigureHook() {
-             --no-ansi \
-             --no-install \
-             --no-interaction \
--            --no-plugins \
--            --no-scripts \
-+            ${composerNoDev:+--no-dev} \
-+            ${composerNoPlugins:+--no-plugins} \
-+            ${composerNoScripts:+--no-scripts} \
-             update
-         echo "Using an autogenerated composer.lock file."
-     fi
-@@ -38,7 +41,7 @@ composerRepositoryBuildHook() {
-     # The command 'build-local-repo' is provided by the Composer plugin
-     # nix-community/composer-local-repo-plugin.
-     COMPOSER_CACHE_DIR=/dev/null \
--    composer-local-repo-plugin --no-ansi build-local-repo -r repository
-+    composer-local-repo-plugin --no-ansi build-local-repo ${composerNoDev:+--no-dev} -r repository
- 
-     echo "Finished composerRepositoryBuildHook"
- }
+### Steps To Reproduce
+Attempt to build
+```nix
+{ buildPythonPackage
+, fetchFromGitHub
+, pythonRelaxDepsHook
+}:
+
+buildPythonPackage rec {
+  pname = "minichain";
+  version = "unstable-2023-08-09";
+
+  src = fetchFromGitHub {
+    owner = "srush";
+    repo = pname;
+    rev = "b79ebc51bdedb836c9265eec2fcc21cd60b17327";
+    hash = "sha256-h41Cdl78u92eZVYh3wbnqGmd3BcQOB2KPlOjc8Zf45Q=";
+  };
+
+  nativeBuildInputs = [ pythonRelaxDepsHook ];
+
+  # Neither or these work:
+  # pythonRemoveDeps = [ "datasets" ];
+  pythonRemoveDeps = true;
+}
+```
+Upon building:
+```
+...
+Finished executing setuptoolsBuildPhase
+installing
+Executing pipInstallPhase
+/build/source/dist /build/source
+Processing ./minichain-0.3.1-py3-none-any.whl
+ERROR: Could not find a version that satisfies the requirement datasets (from minichain) (from versions: none)
+ERROR: No matching distribution found for datasets
+```
+Tested on e1cf47876a2ee94302f0055892fb6e3c4433fb45.
+
+### Expected behavior
+`pythonRelaxDepsHook` to remove the dependencies as https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonrelaxdepshook-using-pythonrelaxdepshook specifies.
+
+### Screenshots
+n/a
+
+### Additional context
+n/a
+
+### Notify maintainers
+Latest committers to python-relax-deps-hook.sh: @delroth @thiagokokada @FRidh
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯   nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0-153-generic, Ubuntu, 20.04.6 LTS (Focal Fossa), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(samuelainsworth): `"home-manager-22.11.tar.gz, nixgl"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248185
