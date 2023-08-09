@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.werkzeug: 2.2.3 -> 2.3.6
-Date: Wed, 09 Aug 2023 00:32:22 +0000
-Message-ID: <245145.r1568530358@nixpkgs.nixlore.dev>
-In-Reply-To: <245145@nixpkgs.nixlore.dev>
-References: <245145@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_qgnomeplatform:_0.8.4_=E2=86=92_0.9.1?=
+Date: Wed, 09 Aug 2023 01:42:29 +0000
+Message-ID: <245166.c1670532331@nixpkgs.nixlore.dev>
+In-Reply-To: <245166@nixpkgs.nixlore.dev>
+References: <245166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245145#pullrequestreview-1568530358
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245166#issuecomment-1670532331
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good!
+- #248053
