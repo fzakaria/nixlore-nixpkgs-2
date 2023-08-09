@@ -1,27 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Waf: refactor
-Date: Wed, 09 Aug 2023 17:26:03 +0000
-Message-ID: <243758.rc1288942194@nixpkgs.nixlore.dev>
-In-Reply-To: <243758.rc1288550645@nixpkgs.nixlore.dev>
-References: <243758@nixpkgs.nixlore.dev> <243758.rc1288550645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] haskell.compiler.ghc*: fix cross-built native GHC
+Date: Wed, 09 Aug 2023 18:50:38 +0000
+Message-ID: <243619.rc1289056629@nixpkgs.nixlore.dev>
+In-Reply-To: <243619.rc1288287050@nixpkgs.nixlore.dev>
+References: <243619@nixpkgs.nixlore.dev> <243619.rc1288287050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243758#discussion_r1288942194
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243619#discussion_r1289056629
+X-GitHub-Login: AlexandreTunstall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/waf.section.md b/doc/hooks/waf.section.md
-> @@ -1,3 +1,36 @@
-> [...]
-> +- `prefixKey`
-> +- `configureTargets`
-> +- `enableParallelBuilding`
-> +- `enableParallelInstalling`
-> +- `buildFlags`
-> +- `buildTargets`
-> +- `installFlags`
-> +- `installTargets`
+> diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
+> @@ -250,6 +251,9 @@ stdenv.mkDerivation (rec {
+>  
+>    postPatch = "patchShebangs .";
+>  
+> +  # GHC is unable to build a cross-compiler without this set.
 
-I read now the rest of `waf/setup-hook.sh`, and I don't see a reason why would we support for instance both `installFlags` and `wafFlags`. How about supporting only `wafInstallFlags` and `wafBuildFlags`?
+Unfortunately I have no idea myself.
+
+I figured out it was needed by diffing the environment variables between `stdenv.mkDerivation` and `pkgsBuildTarget.stdenv.mkDerivation` (IIRC).
