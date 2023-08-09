@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] xrdp: add support for audio
-Date: Wed, 09 Aug 2023 10:06:53 +0000
-Message-ID: <247256.rc1288256085@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 10:07:39 +0000
+Message-ID: <247256.rc1288256914@nixpkgs.nixlore.dev>
 In-Reply-To: <247256.rc1287538192@nixpkgs.nixlore.dev>
 References: <247256@nixpkgs.nixlore.dev> <247256.rc1287538192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1288256085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1288256914
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # the purpose of this derivation is to get the nearest possible environment used in pulseaudio
 > +  # and export this data
 
-We could have a separate output for PulseAudio here, e.g.: `dev` for those cases.
-
-Looks like a better alternative than the current one.
+We actually already have a `dev` output in `pulseaudio`. Does it work here?
