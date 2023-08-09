@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dex2jar: 2.0 -> 2.1
-Date: Wed, 09 Aug 2023 10:07:42 +0000
-Message-ID: <244283.merged.1691575662@nixpkgs.nixlore.dev>
-In-Reply-To: <244283@nixpkgs.nixlore.dev>
-References: <244283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picosnitch: 0.12.0 -> 0.14.0
+Date: Wed, 09 Aug 2023 21:52:42 +0000
+Message-ID: <244415.c1672205443@nixpkgs.nixlore.dev>
+In-Reply-To: <244415@nixpkgs.nixlore.dev>
+References: <244415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244283
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244415#issuecomment-1672205443
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0742aa67bbba4f26185ec31d2df438be3e7be1e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2518
