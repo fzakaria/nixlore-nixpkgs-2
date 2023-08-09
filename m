@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 23.3.5.9 -> 23.3.8.21
-Date: Wed, 09 Aug 2023 09:37:24 +0000
-Message-ID: <247827.c1670996959@nixpkgs.nixlore.dev>
-In-Reply-To: <247827@nixpkgs.nixlore.dev>
-References: <247827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
+Date: Wed, 09 Aug 2023 09:47:42 +0000
+Message-ID: <247977.rc1288233788@nixpkgs.nixlore.dev>
+In-Reply-To: <247977.patch.eaafc0f7eabf@nixpkgs.nixlore.dev>
+References: <247977@nixpkgs.nixlore.dev> <247977.patch.eaafc0f7eabf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247827#issuecomment-1670996959
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1288233788
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #248108
+> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
+> @@ -16,38 +16,45 @@
+> [...]
+> +in
+> +
+>  rustPlatform.buildRustPackage rec {
+>    pname = "proxmox-backup-client";
+> -  version = "3.0.1";
+> +  inherit version;
+>  
+> -  srcs = [
+
+Why?
