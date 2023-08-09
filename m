@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-junos-tynany-exporter: init at 1.2.0
-Date: Tue, 08 Aug 2023 13:56:32 +0000
-Message-ID: <235423.c1669671666@nixpkgs.nixlore.dev>
-In-Reply-To: <235423@nixpkgs.nixlore.dev>
-References: <235423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: init 3.22, 3.23 and 3.24
+Date: Wed, 09 Aug 2023 21:28:06 +0000
+Message-ID: <235392.c1672175561@nixpkgs.nixlore.dev>
+In-Reply-To: <235392@nixpkgs.nixlore.dev>
+References: <235392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235423#issuecomment-1669671666
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235392#issuecomment-1672175561
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I apologize for not looking for an existing PR when I opened #244539. 
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2511
+That PR has already been merged to staging, so this one should be updated to add 3.24 only.
+I think we should skip 3.22, we probably don't want anyone to depend on that version in particular by now.
