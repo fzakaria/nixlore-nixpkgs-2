@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Ch1keen" <Ch1keen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kzones: 0.5 -> 0.6, use finalAttrs
-Date: Wed, 09 Aug 2023 14:45:03 +0000
-Message-ID: <247685.merged.1691592303@nixpkgs.nixlore.dev>
-In-Reply-To: <247685@nixpkgs.nixlore.dev>
-References: <247685@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: peek & peek is deprecated
+Date: Wed, 09 Aug 2023 15:02:08 +0000
+Message-ID: <247656.c1671583123@nixpkgs.nixlore.dev>
+In-Reply-To: <247656@nixpkgs.nixlore.dev>
+References: <247656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247685
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247656#issuecomment-1671583123
+X-GitHub-Login: Ch1keen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6338d16648addb7d15897e4fafe86d6d0cba42c5.
+The command `nix-shell -I nixpkgs=. -p peek` successfully builds the peek package after I fetch the latest commit!
+
+When the commit is available in `nixos-unstable` branch and there is no error when I run the same command(`nix-shell -p peek`) again, I'll close this issue.
