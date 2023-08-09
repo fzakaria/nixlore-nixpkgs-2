@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdf5plugin: 4.1.2 -> 4.1.3, fix maintainer
-Date: Wed, 09 Aug 2023 19:22:26 +0000
-Message-ID: <247732.c1672015011@nixpkgs.nixlore.dev>
-In-Reply-To: <247732@nixpkgs.nixlore.dev>
-References: <247732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
+Date: Wed, 09 Aug 2023 19:36:41 +0000
+Message-ID: <247977.rc1289110140@nixpkgs.nixlore.dev>
+In-Reply-To: <247977.rc1288233788@nixpkgs.nixlore.dev>
+References: <247977@nixpkgs.nixlore.dev> <247977.rc1288233788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247732#issuecomment-1672015011
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1289110140
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some testing. pytestCheckHook tries to test the wrong files, and when directed at `test/` it fails to run the tests. The current check on the other hand does the same as the [upstream ci](https://github.com/silx-kit/hdf5plugin/blob/main/.github/workflows/ci.yml#L109).
+> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
+> @@ -16,38 +16,45 @@
+> [...]
+> +in
+> +
+>  rustPlatform.buildRustPackage rec {
+>    pname = "proxmox-backup-client";
+> -  version = "3.0.1";
+> +  inherit version;
+>  
+> -  srcs = [
+
+> For now I will allow this usage of "let against rec".
+
+I don't disagree with the technical reason but what makes you think you hold the authority to decide that yourself, you wording just sounds very unfriendly and alternative less.
