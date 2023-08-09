@@ -1,15 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdiskusage: init at 1.60
-Date: Wed, 09 Aug 2023 21:17:19 +0000
-Message-ID: <246950.merged.1691615839@nixpkgs.nixlore.dev>
-In-Reply-To: <246950@nixpkgs.nixlore.dev>
-References: <246950@nixpkgs.nixlore.dev>
+Subject: Re: Wrapped babashka caused compatibility issues
+Date: Wed, 09 Aug 2023 21:34:30 +0000
+Message-ID: <246839.c1672183439@nixpkgs.nixlore.dev>
+In-Reply-To: <246839@nixpkgs.nixlore.dev>
+References: <246839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246950
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246839#issuecomment-1672183439
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6901916a9a7cabb9598f3b88a534be976b51b94.
+@sg-qwt 
+see https://github.com/NixOS/nixpkgs/pull/248207
