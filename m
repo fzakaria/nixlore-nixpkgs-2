@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_azure-cli:_2.50.0_=E2=86=92_2.51.0?=
-Date: Wed, 09 Aug 2023 21:24:28 +0000
-Message-ID: <248187.c1672171526@nixpkgs.nixlore.dev>
-In-Reply-To: <248187@nixpkgs.nixlore.dev>
-References: <248187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.9.1 -> 7.10.0
+Date: Wed, 09 Aug 2023 21:25:39 +0000
+Message-ID: <248193.merged.1691616339@nixpkgs.nixlore.dev>
+In-Reply-To: <248193@nixpkgs.nixlore.dev>
+References: <248193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248187#issuecomment-1672171526
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248193
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build azure-cli azure-cli.passthru.tests
+Merged into master as 7a979f6d0bec01fb8d28afea9c0e24f3120b1db5.
