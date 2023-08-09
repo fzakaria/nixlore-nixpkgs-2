@@ -1,27 +1,16 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xrdp: add support for audio
-Date: Wed, 09 Aug 2023 10:07:39 +0000
-Message-ID: <247256.rc1288256914@nixpkgs.nixlore.dev>
-In-Reply-To: <247256.rc1287538192@nixpkgs.nixlore.dev>
-References: <247256@nixpkgs.nixlore.dev> <247256.rc1287538192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teavpn2: init at unstable-2023-07-25
+Date: Wed, 09 Aug 2023 10:10:30 +0000
+Message-ID: <247271.c1671044552@nixpkgs.nixlore.dev>
+In-Reply-To: <247271@nixpkgs.nixlore.dev>
+References: <247271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247256#discussion_r1288256914
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247271#issuecomment-1671044552
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/xrdp/pulseaudio-module-xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/pulseaudio-module-xrdp/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +, pkg-config
-> +}:
-> +
-> +let
-> +
-> +  # this plugin requires some files from pulseaudio that are only available after configure phase
-> +  # the purpose of this derivation is to get the nearest possible environment used in pulseaudio
-> +  # and export this data
-
-We actually already have a `dev` output in `pulseaudio`. Does it work here?
+Are you interested in writing a test to check the behavior of the package?
+It is not necessary to include it in this PR.
