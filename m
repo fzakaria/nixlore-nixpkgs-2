@@ -1,29 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
-Date: Wed, 09 Aug 2023 16:50:38 +0000
-Message-ID: <247977.rc1288894163@nixpkgs.nixlore.dev>
-In-Reply-To: <247977.rc1288233788@nixpkgs.nixlore.dev>
-References: <247977@nixpkgs.nixlore.dev> <247977.rc1288233788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dt: init at 1.2.3
+Date: Wed, 09 Aug 2023 17:12:32 +0000
+Message-ID: <247714.c1671833089@nixpkgs.nixlore.dev>
+In-Reply-To: <247714@nixpkgs.nixlore.dev>
+References: <247714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1288894163
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247714#issuecomment-1671833089
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
-> @@ -16,38 +16,45 @@
-> [...]
-> +in
-> +
->  rustPlatform.buildRustPackage rec {
->    pname = "proxmox-backup-client";
-> -  version = "3.0.1";
-> +  inherit version;
->  
-> -  srcs = [
+> I think you should make `zig_0_11` the default `zig`, and override the packages that really have no choice but to use an older zig inside them
 
-> `rec` can't be removed there, the code below uses `pname`.
-
-So factor it under the let too.
+#248153
