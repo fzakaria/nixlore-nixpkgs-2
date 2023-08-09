@@ -1,40 +1,115 @@
-From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
+From: "Guillaume Desforges" <guillaume.desforges.pro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] marp-cli: init at 3.2.0
-Date: Wed, 09 Aug 2023 09:20:24 +0000
-Message-ID: <248107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marp-cli: init at 3.2.0
+Date: Wed, 09 Aug 2023 09:20:25 +0000
+Message-ID: <248107.patch.189923f35110@nixpkgs.nixlore.dev>
+In-Reply-To: <248107@nixpkgs.nixlore.dev>
+References: <248107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248107/commits/189923f35110445cd133e221feded078698aa649
 X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the latest release of Marp, a tool to transform markdown into slideshows (HTML, PDF, ...)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248107
-base-commit: bc1e02d1bae1de0bf2b59b55abacb847197ff338
+ pkgs/tools/typesetting/marp/default.nix | 76 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/tools/typesetting/marp/default.nix
+
+diff --git a/pkgs/tools/typesetting/marp/default.nix b/pkgs/tools/typesetting/marp/default.nix
+new file mode 100644
+index 000000000000..574159a76fa1
+--- /dev/null
++++ b/pkgs/tools/typesetting/marp/default.nix
+@@ -0,0 +1,76 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchYarnDeps
++, makeWrapper
++, nodejs
++, prefetch-yarn-deps
++, yarn
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "marp-cli";
++  version = "3.2.0";
++
++  src = fetchFromGitHub {
++    owner = "marp-team";
++    repo = "marp-cli";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-bx5mq5KI85qUct/9Hr6mby6dWmRkmpVbiIw+M8PZas8=";
++  };
++
++  offlineCache = fetchYarnDeps {
++    yarnLock = "${finalAttrs.src}/yarn.lock";
++    hash = "sha256-BogCt7ezmWxv2YfhljHYoBf47/FHR0qLZosjnoQhqgs=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    nodejs
++    prefetch-yarn-deps
++    yarn
++  ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    export HOME=$(mktemp -d)
++    yarn config --offline set yarn-offline-mirror $offlineCache
++    fixup-yarn-lock yarn.lock
++    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
++    patchShebangs node_modules
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    yarn --offline build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    yarn --offline --production install
++
++    mkdir -p $out/lib/node_modules/@marp-team/marp-cli
++    cp -r lib node_modules marp-cli.js $out/lib/node_modules/@marp-team/marp-cli/
++
++    makeWrapper "${nodejs}/bin/node" "$out/bin/marp" \
++      --add-flags "$out/lib/node_modules/@marp-team/marp-cli/marp-cli.js"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "About A CLI interface for Marp and Marpit based converters";
++    homepage = "https://github.com/marp-team/marp-cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ GuillaumeDesforges ];
++    platforms = nodejs.meta.platforms;
++    mainProgram = "marp";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5411d1d64494..a553deb4ae8c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5732,6 +5732,8 @@ with pkgs;
+ 
+   marlin-calc = callPackage ../tools/misc/marlin-calc { };
+ 
++  marp-cli = callPackage ../tools/typesetting/marp { };
++
+   masscan = callPackage ../tools/security/masscan { };
+ 
+   massren = callPackage ../tools/misc/massren { };
