@@ -1,41 +1,44 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kool: 2.1.0 -> 2.1.1
-Date: Wed, 09 Aug 2023 13:57:47 +0000
-Message-ID: <248141.patch.efa532e530ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kool: add version test
+Date: Wed, 09 Aug 2023 13:57:48 +0000
+Message-ID: <248141.patch.1c5c22ec136c@nixpkgs.nixlore.dev>
 In-Reply-To: <248141@nixpkgs.nixlore.dev>
 References: <248141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248141/commits/efa532e530ad62a3c96e8e1734634af22332dd2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248141/commits/1c5c22ec136c65f8b14c5d42180375e9870aaa19
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kool-dev/kool/compare/2.1.0...2.1.1
-
-Changelog: https://github.com/kool-dev/kool/releases/tag/2.1.1
 ---
- pkgs/development/tools/misc/kool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/misc/kool/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/tools/misc/kool/default.nix b/pkgs/development/tools/misc/kool/default.nix
-index 6da5586ca177..a435655fd5c4 100644
+index a435655fd5c4..370aebb3aca6 100644
 --- a/pkgs/development/tools/misc/kool/default.nix
 +++ b/pkgs/development/tools/misc/kool/default.nix
-@@ -5,13 +5,13 @@
+@@ -1,6 +1,8 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, testers
++, kool
+ }:
  
  buildGoModule rec {
-   pname = "kool";
--  version = "2.1.0";
-+  version = "2.1.1";
+@@ -22,6 +24,12 @@ buildGoModule rec {
+     "-X=kool-dev/kool/commands.version=${version}"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "kool-dev";
-     repo = "kool";
-     rev = version;
--    hash = "sha256-dMmokaFPzunpCdkJFVc3422SEKZNIOi8nzRB99Gi5Tg=";
-+    hash = "sha256-Gtw+47EQVPxiW9xjY/cWlE4aJ1aYYhpvsVQzt0EnI8I=";
-   };
- 
-   vendorHash = "sha256-8t+OZB9jrlOVHLURPmtz0ent6COEOVMFfObe2LH1jRM=";
++  passthru.tests = {
++    version = testers.testVersion {
++      package = kool;
++    };
++  };
++
+   meta = with lib; {
+     description = "From local development to the cloud: development workflow made easy";
+     homepage = "https://kool.dev";
