@@ -1,22 +1,21 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] invidious: unstable-2023-06-06 -> unstable-2023-08-07
-Date: Wed, 09 Aug 2023 20:58:34 +0000
-Message-ID: <246447.rc1289189182@nixpkgs.nixlore.dev>
-In-Reply-To: <246447.rc1285271418@nixpkgs.nixlore.dev>
-References: <246447@nixpkgs.nixlore.dev> <246447.rc1285271418@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 21:18:28 +0000
+Message-ID: <246447.c1672163684@nixpkgs.nixlore.dev>
+In-Reply-To: <246447@nixpkgs.nixlore.dev>
+References: <246447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447#discussion_r1289189182
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447#issuecomment-1672163684
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/invidious.nix b/nixos/tests/invidious.nix
-> @@ -8,6 +8,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->    nodes.machine = { config, lib, pkgs, ... }: {
->      services.invidious = {
->        enable = true;
-> +      settings.hmac_key = "required-key";
+Update for the record on why we were living in different realities here: unstable, for anyone not breaking on a hash mismatch, is running stale code from unstable-2023-06-06 which is before the change to a mandatory hmac_key setting.
 
-I've got a mostly working version for this now. I'll test some more things and then push it, most likely tomorrow.
+`services.invidious.enable = true;` by itself *does* in fact work for current versions on nixos/nixpkgs.
+
+So this PR *is* in fact a good time to slow down and properly address the new config requirement.
+
+Sorry for my part in the confusion here.
