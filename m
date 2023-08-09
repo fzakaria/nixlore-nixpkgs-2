@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra: drop rardiol maintainership
-Date: Wed, 09 Aug 2023 18:54:33 +0000
-Message-ID: <248164.merged.1691607273@nixpkgs.nixlore.dev>
-In-Reply-To: <248164@nixpkgs.nixlore.dev>
-References: <248164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.speechbrain: 0.5.14 -> 0.5.15
+Date: Wed, 09 Aug 2023 18:55:43 +0000
+Message-ID: <248109.r1570342447@nixpkgs.nixlore.dev>
+In-Reply-To: <248109@nixpkgs.nixlore.dev>
+References: <248109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248164
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248109#pullrequestreview-1570342447
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd6d4800edca7c9765f40a4416569911d7952b30.
+Approved.
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>
