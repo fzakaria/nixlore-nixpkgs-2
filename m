@@ -1,15 +1,15 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `BUILD FAILED: Component #:SB-CGA not found, required by #<SYSTEM "nsb-cga">` issue while trying to use `sbclPackages.ncurses-clone-for-lem`
-Date: Wed, 09 Aug 2023 07:25:40 +0000
-Message-ID: <248034.c1670810494@nixpkgs.nixlore.dev>
-In-Reply-To: <248034@nixpkgs.nixlore.dev>
-References: <248034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.crytic-compile: 0.3.3 -> 0.3.4
+Date: Wed, 09 Aug 2023 07:27:04 +0000
+Message-ID: <247944.c1670812388@nixpkgs.nixlore.dev>
+In-Reply-To: <247944@nixpkgs.nixlore.dev>
+References: <247944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248034#issuecomment-1670810494
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247944#issuecomment-1670812388
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c is it possible for me to access the new changes in my current Nix derivation? And if so, how can I access it?
+@NixOS/ofborg  build echidna python310Packages.crytic-compile python311Packages.crytic-compile python311Packages.slither-analyzer
