@@ -1,27 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: mostly noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 3
-Date: Wed, 09 Aug 2023 15:53:28 +0000
-Message-ID: <247977.rc1288782959@nixpkgs.nixlore.dev>
-In-Reply-To: <247977.rc1288233788@nixpkgs.nixlore.dev>
-References: <247977@nixpkgs.nixlore.dev> <247977.rc1288233788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubikey-manager: rework packaging
+Date: Wed, 09 Aug 2023 16:40:19 +0000
+Message-ID: <247883.merged.1691599219@nixpkgs.nixlore.dev>
+In-Reply-To: <247883@nixpkgs.nixlore.dev>
+References: <247883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247977#discussion_r1288782959
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247883
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/proxmox-backup-client/default.nix b/pkgs/applications/backup/proxmox-backup-client/default.nix
-> @@ -16,38 +16,45 @@
-> [...]
-> +in
-> +
->  rustPlatform.buildRustPackage rec {
->    pname = "proxmox-backup-client";
-> -  version = "3.0.1";
-> +  inherit version;
->  
-> -  srcs = [
-
-@AndersonTorres I don't understand, can you explain what you expect me to change here?
+Merged into master as e04428a3a8e4e672314011c07d56c18b62e34e89.
