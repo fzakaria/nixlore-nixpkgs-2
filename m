@@ -1,55 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "FrothyMarrow" <FrothyMarrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] gopass-summon-provider: 1.15.5 -> 1.15.7
-Date: Wed, 09 Aug 2023 22:15:17 +0000
-Message-ID: <248218.patch.6dd19a726725@nixpkgs.nixlore.dev>
-In-Reply-To: <248218@nixpkgs.nixlore.dev>
-References: <248218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spicetify-cli: 2.22.1 -> 2.22.2
+Date: Wed, 09 Aug 2023 22:16:00 +0000
+Message-ID: <248219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248218/commits/6dd19a7267254477fdc5340b8623e3b618e23532
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248219
+X-GitHub-Login: FrothyMarrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gopasspw/gopass-summon-provider/compare/v1.15.5...v1.15.7
+## Description of changes
 
-Changelog: https://github.com/gopasspw/gopass-summon-provider/blob/v1.15.7/CHANGELOG.md
+https://github.com/spicetify/spicetify-cli/releases/tag/v2.22.2
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/gopass/summon.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/security/gopass/summon.nix b/pkgs/tools/security/gopass/summon.nix
-index 8001fa09ac67..eb264b752d08 100644
---- a/pkgs/tools/security/gopass/summon.nix
-+++ b/pkgs/tools/security/gopass/summon.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gopass-summon-provider";
--  version = "1.15.5";
-+  version = "1.15.7";
- 
-   src = fetchFromGitHub {
-     owner = "gopasspw";
-     repo = "gopass-summon-provider";
-     rev = "v${version}";
--    hash = "sha256-ZAXdazhRqg9TbWWbftz9og3H7LTHenLlpFPIgZQHd/Q=";
-+    hash = "sha256-JoSNWgwTnFQbnrwGIk6L5SwQeNg0RfLMULceqFF/XnA=";
-   };
- 
--  vendorHash = "sha256-BXzXpG1Dy25IBf8EzgzOnFcbEvQGVhO8jgR/t6IKgPw=";
-+  vendorHash = "sha256-gb9AZBh5oUAiuCXbsvkmYxcHRNd9KLYq35nMd4iabKw=";
- 
-   subPackages = [ "." ];
- 
-@@ -33,7 +33,8 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "Gopass Summon Provider";
--    homepage = "https://www.gopass.pw/";
-+    homepage = "https://github.com/gopasspw/gopass-summon-provider";
-+    changelog = "https://github.com/gopasspw/gopass-summon-provider/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ sikmir ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/248219
+base-commit: 78ed60de9cb633bad623db469c0ac6dc848a4433
