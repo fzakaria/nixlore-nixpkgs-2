@@ -1,17 +1,27 @@
-From: "lurch" <lurch@users.noreply.github.com>
+From: "luiswirth" <luiswirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
-Date: Wed, 09 Aug 2023 06:52:47 +0000
-Message-ID: <179713.c1670771330@nixpkgs.nixlore.dev>
-In-Reply-To: <179713@nixpkgs.nixlore.dev>
-References: <179713@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 13:11:50 +0000
+Message-ID: <179713.rc1288460390@nixpkgs.nixlore.dev>
+In-Reply-To: <179713.rc1246876570@nixpkgs.nixlore.dev>
+References: <179713@nixpkgs.nixlore.dev> <179713.rc1246876570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#issuecomment-1670771330
-X-GitHub-Login: lurch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#discussion_r1288460390
+X-GitHub-Login: luiswirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so we will have to patch the makefile
+> diff --git a/pkgs/development/embedded/openocd-rp2040/default.nix b/pkgs/development/embedded/openocd-rp2040/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "openocd-rp2040";
+> +  version = "0.11.0";
+> +  src = fetchgit {
+> +    url = "https://github.com/raspberrypi/openocd";
+> +    rev = "228ede43db3665e470d2e518730de013a8c74411";
+> +    sha256 = "sha256-NrN01BdkLlM9nHilpOSarJvlDWFCVMVInLP/l7GoCIc=";
+> +    leaveDotGit = true;
 
-Yes, or just use `SKIP_SUBMODULE=1 ./bootstrap` instead of `./bootstrap` as I showed above :slightly_smiling_face:
+Removed `leaveDotGit`.
