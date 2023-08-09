@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.django-extensions: add pip to test dependencies
-Date: Wed, 09 Aug 2023 03:45:15 +0000
-Message-ID: <246925.c1670608418@nixpkgs.nixlore.dev>
-In-Reply-To: <246925@nixpkgs.nixlore.dev>
-References: <246925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytest-ansible: 3.1.5 -> 3.2.1
+Date: Wed, 09 Aug 2023 03:46:42 +0000
+Message-ID: <246735.c1670609302@nixpkgs.nixlore.dev>
+In-Reply-To: <246735@nixpkgs.nixlore.dev>
+References: <246735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246925#issuecomment-1670608418
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246735#issuecomment-1670609302
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1054
+No problem, done :)
