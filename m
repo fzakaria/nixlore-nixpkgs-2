@@ -1,59 +1,38 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishin: 0.2.0 -> 0.3.0
-Date: Wed, 09 Aug 2023 14:35:33 +0000
-Message-ID: <248150.patch.9bcfdfb07d6c@nixpkgs.nixlore.dev>
-In-Reply-To: <248150@nixpkgs.nixlore.dev>
-References: <248150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] n8n: 0.227.1 -> 1.1.1
+Date: Wed, 09 Aug 2023 14:43:00 +0000
+Message-ID: <248151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248150/commits/9bcfdfb07d6ceee27af5990343b153cb67964a9c
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248151
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/feishin/darwin.nix  | 2 +-
- pkgs/applications/audio/feishin/default.nix | 2 +-
- pkgs/applications/audio/feishin/linux.nix   | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/feishin/darwin.nix b/pkgs/applications/audio/feishin/darwin.nix
-index b8b28f476821..fb8a27abdc41 100644
---- a/pkgs/applications/audio/feishin/darwin.nix
-+++ b/pkgs/applications/audio/feishin/darwin.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/jeffvli/feishin/releases/download/v${version}/${appname}-${version}-mac-x64.zip";
--    hash = "sha256-WzU/Yd3cNMIpmkKWC29mQlviYXiYV5k8+80iyzilPGc=";
-+    hash = "sha256-J5LB4uR/NJ6ykiTqBY1VepcLujprgqwpxy7sGD0NtZw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
-diff --git a/pkgs/applications/audio/feishin/default.nix b/pkgs/applications/audio/feishin/default.nix
-index f9a670dbfa3e..aff0d5681ea2 100644
---- a/pkgs/applications/audio/feishin/default.nix
-+++ b/pkgs/applications/audio/feishin/default.nix
-@@ -8,7 +8,7 @@ let
-   extraArgs = removeAttrs args [ "callPackage" ];
- 
-   pname = "feishin";
--  version = "0.2.0";
-+  version = "0.3.0";
-   appname = "Feishin";
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/audio/feishin/linux.nix b/pkgs/applications/audio/feishin/linux.nix
-index 08adc69bb7ee..eaa6b9fc043a 100644
---- a/pkgs/applications/audio/feishin/linux.nix
-+++ b/pkgs/applications/audio/feishin/linux.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/jeffvli/feishin/releases/download/v${version}/${appname}-${version}-linux-x64.tar.xz";
--    hash = "sha256-o+fEjdG2iN84FEchyAKWZCpsrqDm1K1k+Q2K+cwYBZE=";
-+    hash = "sha256-sl2zM24bb0yBTfCxtNGizp6Yu+L4nj/Uf669zylnPmE=";
-   };
- 
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248151
+base-commit: fc4cb5cee8bf3673d3247cdf944e886ba3f1eeeb
