@@ -1,17 +1,20 @@
-From: "ius" <ius@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-bars: init at 2023-08-08
-Date: Wed, 09 Aug 2023 10:17:07 +0000
-Message-ID: <247982.r1569220251@nixpkgs.nixlore.dev>
-In-Reply-To: <247982@nixpkgs.nixlore.dev>
-References: <247982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc94x: apply the Cabal cycle patch on aarch64-darwin
+Date: Wed, 09 Aug 2023 10:17:42 +0000
+Message-ID: <247723.c1671054686@nixpkgs.nixlore.dev>
+In-Reply-To: <247723@nixpkgs.nixlore.dev>
+References: <247723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247982#pullrequestreview-1569220251
-X-GitHub-Login: ius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247723#issuecomment-1671054686
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@SamirTalwar Notably, this breaks
 
-Reviewed-by: ius <ius@users.noreply.github.com>
+* [GHC 9.4.2](https://hydra.nixos.org/build/230943178/nixlog/1) on aarch64-darwin
+* [GHC 9.4.3](https://hydra.nixos.org/build/230935095/nixlog/1) on aarch64-darwin
+
+It could be interesting to investigate why this is, alternatively we can drop the patch there, we'd probably not miss it.
