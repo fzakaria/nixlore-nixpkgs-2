@@ -1,61 +1,68 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] composer: Stop exposing composer built from a phar file
-Date: Wed, 09 Aug 2023 19:44:59 +0000
-Message-ID: <248184.patch.2160ed2bccc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] php: Fix shellcheck string warnings in composer-install-hook
+Date: Wed, 09 Aug 2023 19:45:00 +0000
+Message-ID: <248184.patch.1e238b8afef2@nixpkgs.nixlore.dev>
 In-Reply-To: <248184@nixpkgs.nixlore.dev>
 References: <248184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248184/commits/2160ed2bccc361c43e841e16b742cdda07f64461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248184/commits/1e238b8afef29aa559b3380b240eeeb2908862ea
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/php/composer-local-repo-plugin.nix | 4 +++-
- pkgs/development/php-packages/composer/default.nix    | 4 ++--
- pkgs/top-level/all-packages.nix                       | 2 --
- 3 files changed, 5 insertions(+), 5 deletions(-)
+ .../php/hooks/composer-install-hook.sh           | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/build-support/php/composer-local-repo-plugin.nix b/pkgs/build-support/php/composer-local-repo-plugin.nix
-index 81672762618d..3e918689088d 100644
---- a/pkgs/build-support/php/composer-local-repo-plugin.nix
-+++ b/pkgs/build-support/php/composer-local-repo-plugin.nix
-@@ -1,6 +1,8 @@
--{ stdenvNoCC, lib, fetchFromGitHub, composer, makeBinaryWrapper }:
-+{ callPackage, stdenvNoCC, lib, fetchFromGitHub, makeBinaryWrapper }:
+diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
+index 139f6357c5d7..2d5c90ea3b2f 100644
+--- a/pkgs/build-support/php/hooks/composer-install-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
+@@ -16,7 +16,7 @@ composerInstallConfigureHook() {
+     fi
  
- let
-+  composer = callPackage ../../development/tools/misc/composer { };
-+
-   composerKeys = stdenvNoCC.mkDerivation (finalComposerKeysAttrs: {
-     pname = "composer-keys";
-     version = "fa5a62092f33e094073fbda23bbfc7188df3cbc5";
-diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
-index 2d0e7c579d5f..a1459bb2d253 100644
---- a/pkgs/development/php-packages/composer/default.nix
-+++ b/pkgs/development/php-packages/composer/default.nix
-@@ -1,7 +1,7 @@
--{ lib, fetchFromGitHub, php, composer, unzip, _7zz, xz, git, curl, cacert, makeBinaryWrapper }:
-+{ lib, callPackage, fetchFromGitHub, php, unzip, _7zz, xz, git, curl, cacert, makeBinaryWrapper }:
+     if [[ -e "$composerLock" ]]; then
+-        cp $composerLock composer.lock
++        cp "$composerLock" composer.lock
+     fi
  
- php.buildComposerProject (finalAttrs: {
--  inherit composer;
-+  composer = callPackage ../../tools/misc/composer { };
+     if [[ ! -f "composer.lock" ]]; then
+@@ -39,7 +39,7 @@ composerInstallBuildHook() {
  
-   pname = "composer";
-   version = "2.6.2";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f128c756ccab..256885a8ce95 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17991,8 +17991,6 @@ with pkgs;
+     # Since this file cannot be generated in the composer-repository-hook.sh
+     # because the file contains hardcoded nix store paths, we generate it here.
+-    composer-local-repo-plugin --no-ansi build-local-repo -p ${composerRepository} > packages.json
++    composer-local-repo-plugin --no-ansi build-local-repo -p "${composerRepository}" > packages.json
  
+     # Remove all the repositories of type "composer"
+     # from the composer.json file.
+@@ -48,7 +48,7 @@ composerInstallBuildHook() {
+     # Configure composer to disable packagist and avoid using the network.
+     composer config repo.packagist false
+     # Configure composer to use the local repository.
+-    composer config repo.composer composer file://$PWD/packages.json
++    composer config repo.composer composer file://"$PWD"/packages.json
  
-   # PHP interpreters, packages and extensions.
--  composer = callPackage ../development/tools/misc/composer { };
--
-   #
-   # Set default PHP interpreter, extensions and packages
-   php = php82;
+     # Since the composer.json file has been modified in the previous step, the
+     # composer.lock file needs to be updated.
+@@ -96,13 +96,13 @@ composerInstallInstallHook() {
+     rm packages.json
+ 
+     # Copy the relevant files only in the store.
+-    mkdir -p $out/share/php/${pname}
+-    cp -r . $out/share/php/${pname}/
++    mkdir -p "$out"/share/php/"${pname}"
++    cp -r . "$out"/share/php/"${pname}"/
+ 
+     # Create symlinks for the binaries.
+-    jq -r -c 'try .bin[]' composer.json | while read bin; do
+-        mkdir -p $out/share/php/${pname} $out/bin
+-        ln -s $out/share/php/${pname}/$bin $out/bin/$(basename $bin)
++    jq -r -c 'try .bin[]' composer.json | while read -r bin; do
++        mkdir -p "$out"/share/php/"${pname}" "$out"/bin
++        ln -s "$out"/share/php/"${pname}"/"$bin" "$out"/bin/"$(basename "$bin")"
+     done
+ 
+     echo "Finished composerInstallInstallHook"
