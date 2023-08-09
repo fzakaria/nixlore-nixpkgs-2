@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.pyintesishome: 1.8.4 -> 1.8.5
-Date: Wed, 09 Aug 2023 12:47:01 +0000
-Message-ID: <248135.patch.723f0b914839@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.pyintesishome: add changelog to meta
+Date: Wed, 09 Aug 2023 12:47:02 +0000
+Message-ID: <248135.patch.262fe5d02653@nixpkgs.nixlore.dev>
 In-Reply-To: <248135@nixpkgs.nixlore.dev>
 References: <248135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248135/commits/723f0b914839038679eb4db10cb242ff34770608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248135/commits/262fe5d026534ac3510dbebad1b539b4e62df799
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyintesishome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyintesishome/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyintesishome/default.nix b/pkgs/development/python-modules/pyintesishome/default.nix
-index ceac634b3290..b0dea8b49bfd 100644
+index b0dea8b49bfd..11a9c3661534 100644
 --- a/pkgs/development/python-modules/pyintesishome/default.nix
 +++ b/pkgs/development/python-modules/pyintesishome/default.nix
-@@ -6,13 +6,13 @@
+@@ -21,11 +21,15 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "pyintesishome";
--  version = "1.8.4";
-+  version = "1.8.5";
+   # Project has no tests
+   doCheck = false;
+-  pythonImportsCheck = [ "pyintesishome" ];
++
++  pythonImportsCheck = [
++    "pyintesishome"
++  ];
  
-   src = fetchFromGitHub {
-     owner = "jnimmo";
-     repo = "pyIntesisHome";
-     rev = "refs/tags/${version}";
--    hash = "sha256-+pXGB7mQszbBp4KhOYzDKoGFoUHATWLbOU6QwMIpGWU=";
-+    hash = "sha256-QgIvIn8I5EtJSNj1FdOI+DPgG7/y2ToQ62dhk7flieo=";
+   meta = with lib; {
+     description = "Python interface for IntesisHome devices";
+     homepage = "https://github.com/jnimmo/pyIntesisHome";
++    changelog = "https://github.com/jnimmo/pyIntesisHome/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
    };
- 
-   propagatedBuildInputs = [
