@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-git-revision-date-localized-plugin: init at 1.2.0
-Date: Tue, 08 Aug 2023 08:52:29 +0000
-Message-ID: <242851.merged.1691484749@nixpkgs.nixlore.dev>
-In-Reply-To: <242851@nixpkgs.nixlore.dev>
-References: <242851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libretranslate: init
+Date: Wed, 09 Aug 2023 06:24:07 +0000
+Message-ID: <243050.c1670742774@nixpkgs.nixlore.dev>
+In-Reply-To: <243050@nixpkgs.nixlore.dev>
+References: <243050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242851
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#issuecomment-1670742774
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4411bd4ee5096bb4e875cebbfcd5aebe57785234.
+Rebased PR.
