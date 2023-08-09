@@ -1,53 +1,55 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] git-credential-gopass: 1.15.5 -> 1.15.7
-Date: Wed, 09 Aug 2023 22:15:14 +0000
-Message-ID: <248218.patch.73aa1ca9c299@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gopass-hibp: 1.15.5 -> 1.15.7
+Date: Wed, 09 Aug 2023 22:15:15 +0000
+Message-ID: <248218.patch.614c2be7a217@nixpkgs.nixlore.dev>
 In-Reply-To: <248218@nixpkgs.nixlore.dev>
 References: <248218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248218/commits/73aa1ca9c29917f6532af64304714f803f87549a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248218/commits/614c2be7a217627015d15718738d9a06af85af56
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gopasspw/git-credential-gopass/compare/v1.15.5...v1.15.7
+Diff: https://github.com/gopasspw/gopass-hibp/compare/v1.15.5...v1.15.7
 
-Changelog: https://github.com/gopasspw/git-credential-gopass/blob/v1.15.7/CHANGELOG.md
+Changelog: https://github.com/gopasspw/gopass-hibp/blob/v1.15.7/CHANGELOG.md
 ---
- pkgs/tools/security/gopass/git-credential.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/security/gopass/hibp.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/git-credential.nix b/pkgs/tools/security/gopass/git-credential.nix
-index d3ba15f37089..eb3c2c9b96c9 100644
---- a/pkgs/tools/security/gopass/git-credential.nix
-+++ b/pkgs/tools/security/gopass/git-credential.nix
+diff --git a/pkgs/tools/security/gopass/hibp.nix b/pkgs/tools/security/gopass/hibp.nix
+index b341d0aa67a5..1486f8476f2b 100644
+--- a/pkgs/tools/security/gopass/hibp.nix
++++ b/pkgs/tools/security/gopass/hibp.nix
 @@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "git-credential-gopass";
+   pname = "gopass-hibp";
 -  version = "1.15.5";
 +  version = "1.15.7";
  
    src = fetchFromGitHub {
      owner = "gopasspw";
-     repo = "git-credential-gopass";
+     repo = "gopass-hibp";
      rev = "v${version}";
--    hash = "sha256-jjW+mqGklnQsX+nznEeehrIMoJ3MX1H5aF7LAePY2g0=";
-+    hash = "sha256-O8lqrvaFfcFHevZpRf+VbIQCBQUuc+B34OmQ3/VIOzI=";
+-    hash = "sha256-BHMhQqaYM0WfCzvDo7X1GEVNv44zEw2KeA9jhF7RgC4=";
++    hash = "sha256-525e2LXQ/Ldrqhxqndwpdo2HeS4xRkbPzfwvWeiEayE=";
    };
  
--  vendorHash = "sha256-BXzXpG1Dy25IBf8EzgzOnFcbEvQGVhO8jgR/t6IKgPw=";
-+  vendorHash = "sha256-gb9AZBh5oUAiuCXbsvkmYxcHRNd9KLYq35nMd4iabKw=";
+-  vendorHash = "sha256-Y6BMzSRzbORIbebfP+ptIswyOclM1bs1zPmLpqko//4=";
++  vendorHash = "sha256-jfqxl21euOtOvt+RltVlSjca2o8VuLtWHgpnW4ve5JM=";
  
    subPackages = [ "." ];
  
-@@ -34,6 +34,7 @@ buildGoModule rec {
+@@ -33,7 +33,8 @@ buildGoModule rec {
+ 
    meta = with lib; {
-     description = "Manage git credentials using gopass";
-     homepage = "https://github.com/gopasspw/git-credential-gopass";
-+    changelog = "https://github.com/gopasspw/git-credential-gopass/blob/v${version}/CHANGELOG.md";
+     description = "Gopass haveibeenpwnd.com integration";
+-    homepage = "https://www.gopass.pw/";
++    homepage = "https://github.com/gopasspw/gopass-hibp";
++    changelog = "https://github.com/gopasspw/gopass-hibp/blob/v${version}/CHANGELOG.md";
      license = licenses.mit;
-     maintainers = with maintainers; [ benneti ];
+     maintainers = with maintainers; [ sikmir ];
    };
