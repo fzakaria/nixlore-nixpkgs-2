@@ -1,19 +1,27 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
-Date: Wed, 09 Aug 2023 06:20:48 +0000
-Message-ID: <231989.c1670739623@nixpkgs.nixlore.dev>
-In-Reply-To: <231989@nixpkgs.nixlore.dev>
-References: <231989@nixpkgs.nixlore.dev>
+Date: Wed, 09 Aug 2023 06:21:31 +0000
+Message-ID: <231989.rc1288002255@nixpkgs.nixlore.dev>
+In-Reply-To: <231989.patch.866601c98bf3@nixpkgs.nixlore.dev>
+References: <231989@nixpkgs.nixlore.dev> <231989.patch.866601c98bf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#issuecomment-1670739623
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#discussion_r1288002255
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM.
-> 
-> Finally, would you change `pythonPackages` in the commit message and PR title to `python3Packages`? Sorry for the late suggestion.
+> diff --git a/pkgs/development/python-modules/gpib-ctypes/default.nix b/pkgs/development/python-modules/gpib-ctypes/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "gpib_ctypes.gpib"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Cross-platform Python bindings for the NI GPIB and linux-gpib C interfaces";
+> +    homepage = "https://github.com/tivek/gpib_ctypes/";
 
-Updated it. Thank you for the reviews.
+`changelog = "https://github.com/tivek/gpib_ctypes/blob/${version}/HISTORY.rst"`
