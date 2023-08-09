@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "TotalChaos05" <TotalChaos05@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.53.3 -> 1.54.0
-Date: Wed, 09 Aug 2023 17:23:32 +0000
-Message-ID: <248134.merged.1691601812@nixpkgs.nixlore.dev>
-In-Reply-To: <248134@nixpkgs.nixlore.dev>
-References: <248134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waypaper: init at 1.2
+Date: Wed, 09 Aug 2023 17:27:29 +0000
+Message-ID: <248147.c1671852365@nixpkgs.nixlore.dev>
+In-Reply-To: <248147@nixpkgs.nixlore.dev>
+References: <248147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248134
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248147#issuecomment-1671852365
+X-GitHub-Login: TotalChaos05
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 195975b1387b69ac5566338819298d7abc595ac3.
+should all be fixed now, thanks for the review !
