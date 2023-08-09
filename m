@@ -1,31 +1,31 @@
-From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openra: drop rardiol maintainership
-Date: Wed, 09 Aug 2023 17:35:09 +0000
-Message-ID: <248164.patch.960c4e36bdd1@nixpkgs.nixlore.dev>
-In-Reply-To: <248164@nixpkgs.nixlore.dev>
-References: <248164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waypaper: init at 1.2
+Date: Wed, 09 Aug 2023 17:35:38 +0000
+Message-ID: <248147.rc1288954727@nixpkgs.nixlore.dev>
+In-Reply-To: <248147.patch.76bf7dbefad6@nixpkgs.nixlore.dev>
+References: <248147@nixpkgs.nixlore.dev> <248147.patch.76bf7dbefad6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248164/commits/960c4e36bdd119b207bdf9912789f2618a00b16c
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248147#discussion_r1288954727
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openra_2019/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/misc/waypaper/default.nix b/pkgs/applications/misc/waypaper/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +python3.pkgs.buildPythonApplication (finalAttrs: {
+> +  pname = "waypaper";
+> +  version = "1.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "anufrievroman";
+> +    repo = "waypaper";
+> +    rev = "refs/tags/${version}";
 
-diff --git a/pkgs/games/openra_2019/common.nix b/pkgs/games/openra_2019/common.nix
-index 4445cc53ba6a..5932eeb6e6d0 100644
---- a/pkgs/games/openra_2019/common.nix
-+++ b/pkgs/games/openra_2019/common.nix
-@@ -61,7 +61,7 @@ in {
-     dontStrip = true;
- 
-     meta = {
--      maintainers = with maintainers; [ fusion809 msteen rardiol ];
-+      maintainers = with maintainers; [ fusion809 msteen ];
-       license = licenses.gpl3;
-       platforms = platforms.linux;
-     };
+Currently does not eval because of this:
+`error: undefined variable 'version'`
+```suggestion
+    rev = "refs/tags/${finalAttrs.version}";
+```
