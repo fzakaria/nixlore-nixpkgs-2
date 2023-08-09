@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddns-go: 5.5.1 -> 5.6.0
-Date: Wed, 09 Aug 2023 07:22:31 +0000
-Message-ID: <248062.merged.1691565751@nixpkgs.nixlore.dev>
-In-Reply-To: <248062@nixpkgs.nixlore.dev>
-References: <248062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioaladdinconnect: 0.1.56 -> 0.1.57
+Date: Wed, 09 Aug 2023 07:42:11 +0000
+Message-ID: <248094.c1670831997@nixpkgs.nixlore.dev>
+In-Reply-To: <248094@nixpkgs.nixlore.dev>
+References: <248094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248062
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248094#issuecomment-1670831997
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a394f4f01ae7142f2498099a76cccd920925f48.
+Result of `nixpkgs-review pr 248094` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.aladdin_connect
+- python310Packages.aioaladdinconnect
+- python310Packages.aioaladdinconnect.dist
+- python311Packages.aioaladdinconnect
+- python311Packages.aioaladdinconnect.dist
