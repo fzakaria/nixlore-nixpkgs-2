@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ea: fix build with rust 1.70
-Date: Wed, 09 Aug 2023 08:22:20 +0000
-Message-ID: <247493.c1670886192@nixpkgs.nixlore.dev>
-In-Reply-To: <247493@nixpkgs.nixlore.dev>
-References: <247493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teavpn2: init at unstable-2023-07-25
+Date: Wed, 09 Aug 2023 08:37:57 +0000
+Message-ID: <247271.rc1288147774@nixpkgs.nixlore.dev>
+In-Reply-To: <247271.patch.286322cacf9e@nixpkgs.nixlore.dev>
+References: <247271@nixpkgs.nixlore.dev> <247271.patch.286322cacf9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247493#issuecomment-1670886192
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247271#discussion_r1288147774
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/networking/teavpn2/default.nix b/pkgs/tools/networking/teavpn2/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "An open source VPN Software";
+> +    homepage = "https://github.com/TeaInside/teavpn2";
+> +    license = licenses.gpl2Plus;
+> +    mainProgram = "teavpn2";
+> +    maintainers = with maintainers; [ ludovicopiero ];
+> +    platforms = [ "x86_64-linux" ];
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1055
+Does this only work on `x86_64-linux`?
+I mean, it may work on `aarch64-linux` (and `i686-linux`) as well.
