@@ -1,15 +1,18 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] invidious: unstable-2023-06-06 -> unstable-2023-08-07
-Date: Thu, 10 Aug 2023 14:14:26 +0000
-Message-ID: <246447.c1673306952@nixpkgs.nixlore.dev>
-In-Reply-To: <246447@nixpkgs.nixlore.dev>
-References: <246447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.34.3 > 1.37.0
+Date: Thu, 10 Aug 2023 14:25:22 +0000
+Message-ID: <246551.r1572035941@nixpkgs.nixlore.dev>
+In-Reply-To: <246551@nixpkgs.nixlore.dev>
+References: <246551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447#issuecomment-1673306952
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246551#pullrequestreview-1572035941
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto the current `nixpkgs-unstable` to resolve the merge conflict from #248186. `hmac_key` also works now.
+Thanks for your contribution!
+The change looks good to me.
+
+To prevent future inconsistencies, would you please add `passthru.updateScript = . /update.sh;` to the python module?
