@@ -1,15 +1,19 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: make rlwrap optional in wrapper
-Date: Thu, 10 Aug 2023 02:56:30 +0000
-Message-ID: <248207.c1672476648@nixpkgs.nixlore.dev>
-In-Reply-To: <248207@nixpkgs.nixlore.dev>
-References: <248207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda: 23.1.13 -> 23.2.11
+Date: Thu, 10 Aug 2023 03:01:32 +0000
+Message-ID: <248256.c1672480109@nixpkgs.nixlore.dev>
+In-Reply-To: <248256@nixpkgs.nixlore.dev>
+References: <248256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207#issuecomment-1672476648
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248256#issuecomment-1672480109
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO, when the withRLwrap option enabled, the binary should call something else to differentiate it from original bb. And we should always provide un-rlwraped bb as default same as upstream.
+@raja updating redpanda is not just a simple hash update. The tooling needs to be updated carefully.
+This is the last PR that was done correctly and had a working version
+https://github.com/NixOS/nixpkgs/pull/216758
+Basically each toolchain needs to be tailored specifically to what is used upstream in the repo.
+Let me know if anything doesn't make sense.
