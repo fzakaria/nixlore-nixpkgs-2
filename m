@@ -1,35 +1,46 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: relax numba version
-Date: Thu, 10 Aug 2023 08:25:32 +0000
-Message-ID: <248314.c1672784748@nixpkgs.nixlore.dev>
-In-Reply-To: <248314@nixpkgs.nixlore.dev>
-References: <248314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/oci-containers: stop container using backend
+Date: Thu, 10 Aug 2023 08:32:37 +0000
+Message-ID: <248315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248314#issuecomment-1672784748
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248315
+X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it possible to use something like this to spare some of the patches maybe?
+## Description of changes
 
-```diff
-diff --git i/pkgs/development/python-modules/numba/default.nix w/pkgs/development/python-modules/numba/default.nix
-index da0f72a43375..61dd95b582b6 100644
---- i/pkgs/development/python-modules/numba/default.nix
-+++ w/pkgs/development/python-modules/numba/default.nix
-@@ -52,6 +52,10 @@ in buildPythonPackage rec {
-     hash = "sha256-Wm1sV4uS/Xkz1BkT2xNmwgBZS0X8YziC6jlbfolXGB8=";
-   };
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
-+  preConfigure = ''
-+    substituteInPlace numba/_version.py \
-+      --replace 'git_refnames = ""' 'git_refnames = "0.58.0-rc"'
-+  '';
- 
-   nativeBuildInputs = [
-     numpy
-```
+The oci-containers integration doesn't actually call `podman stop` or `docker stop` because `$SERVICE_RESULT` is usually `success`.
 
-If not, then this PR looks mostly good, (although I would rephrase some of the comments).
+This probably usually goes unnoticed because systemd follows up by sending SIGTERM to all processes in the control group and this is respected. But if this signal is ignored, the container isn't stopped until systemd's timeout of 120 seconds expires.
+
+Furthermore, as far as I understand, because in Docker's case no processes remain in the control group (because the unit only executes Docker client commands), systemd would immediately continue to the `ExecStopPost` command which calls `docker rm -f` and thereby also stops the container.
+
+This PR adjusts the ExecStop script to always call `podman stop` or `docker stop`, and adds a test that simulates the situation in which systemd's signals are ignored.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248315
+base-commit: 736f392af735e79fdac14b202b273d2bc4dd873e
