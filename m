@@ -1,40 +1,45 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3.pkgs.numba: report a valid version
-Date: Thu, 10 Aug 2023 08:40:27 +0000
-Message-ID: <248316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.numba: report a valid version
+Date: Thu, 10 Aug 2023 08:40:28 +0000
+Message-ID: <248316.patch.2198e50d00dc@nixpkgs.nixlore.dev>
+In-Reply-To: <248316@nixpkgs.nixlore.dev>
+References: <248316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248316/commits/2198e50d00dc58f73b3514438e68312a1053529b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 just now if packages check for a numba bigger than a specific version they will fail to find this package
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248316
-base-commit: ce5e4a6ef2e59d89a971bc434ca8ca222b9c7f5e
+ pkgs/development/python-modules/numba/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+index da0f72a43375..eface93b8e8d 100644
+--- a/pkgs/development/python-modules/numba/default.nix
++++ b/pkgs/development/python-modules/numba/default.nix
+@@ -27,7 +27,8 @@
+ let
+   inherit (cudaPackages) cudatoolkit;
+ in buildPythonPackage rec {
+-  # Using an untagged version, with numpy 1.25 support
++  # Using an untagged version, with numpy 1.25 support, when it's released
++  # also drop the versioneer patch in postPatch
+   version = "unstable-2023-08-02";
+   pname = "numba";
+   format = "setuptools";
+@@ -77,6 +78,11 @@ in buildPythonPackage rec {
+       cuda_toolkit_lib_path = cudatoolkit.lib;
+     })
+   ];
++  # with untagged version we need to specify the correct version ourselves
++
++  postPatch = ''
++    substituteInPlace setup.py --replace "version=versioneer.get_version()" "version='0.57.1'"
++  '';
+ 
+   postFixup = lib.optionalString cudaSupport ''
+     find $out -type f \( -name '*.so' -or -name '*.so.*' \) | while read lib; do
