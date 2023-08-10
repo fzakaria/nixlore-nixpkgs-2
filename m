@@ -1,38 +1,43 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] rPackages.xslt: fix build
-Date: Thu, 10 Aug 2023 23:24:39 +0000
-Message-ID: <248427.patch.11a5b1a80e8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] rPackages.ijtiff: fix build
+Date: Thu, 10 Aug 2023 23:24:40 +0000
+Message-ID: <248427.patch.5a0314fb3d4f@nixpkgs.nixlore.dev>
 In-Reply-To: <248427@nixpkgs.nixlore.dev>
 References: <248427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248427/commits/11a5b1a80e8b96614d45c47c6bbd20716c847340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248427/commits/5a0314fb3d4f11734aa3ef733d99c2bf0f1de61e
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/r-modules/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 02120a79f9c9..c4f3a9a32efd 100644
+index c4f3a9a32efd..9126e1c5bf30 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -412,6 +412,7 @@ let
-     Rssa = [ pkgs.fftw.dev ];
-     rsvg = [ pkgs.pkg-config ];
-     runjags = [ pkgs.jags ];
-+    xslt = [ pkgs.pkg-config ];
-     RVowpalWabbit = with pkgs; [ zlib.dev boost ];
-     rzmq = with pkgs; [ zeromq pkg-config ];
-     httpuv = [ pkgs.zlib.dev ];
-@@ -552,6 +553,7 @@ let
-     ArrayExpressHTS = with pkgs; [ zlib.dev curl.dev which ];
-     bbl = with pkgs; [ gsl ];
-     writexl = with pkgs; [ zlib.dev ];
-+    xslt = with pkgs; [ libxslt libxml2 ];
-     qpdf = with pkgs; [ libjpeg.dev zlib.dev ];
-     vcfR = with pkgs; [ zlib.dev ];
-     bio3d = with pkgs; [ zlib.dev ];
+@@ -629,6 +629,7 @@ let
+     textshaping = with pkgs; [ harfbuzz.dev freetype.dev fribidi libpng ];
+     DropletUtils = [ pkgs.zlib.dev ];
+     RMariaDB = [ pkgs.libmysqlclient.dev ];
++    ijtiff = [ pkgs.libtiff ];
+     ragg = with pkgs; [ freetype.dev libpng.dev libtiff.dev zlib.dev libjpeg.dev bzip2.dev ];
+     qqconf = [ pkgs.fftw.dev ];
+   };
+@@ -1367,6 +1368,12 @@ let
+       env.NIX_LDFLAGS = "-lfribidi -lharfbuzz";
+     });
+ 
++    ijtiff = old.ijtiff.overrideAttrs (_: {
++      preConfigure = ''
++        patchShebangs configure
++      '';
++    });
++
+     torch = old.torch.overrideAttrs (attrs: {
+       preConfigure = ''
+         patchShebangs configure
