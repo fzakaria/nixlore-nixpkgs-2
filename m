@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release 23.05] wasm-bindgen-cli: 0.2.84 -> 0.2.87
-Date: Wed, 09 Aug 2023 23:04:33 +0000
-Message-ID: <247270.c1672293292@nixpkgs.nixlore.dev>
-In-Reply-To: <247270@nixpkgs.nixlore.dev>
-References: <247270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrrtest: init at 2.1.0
+Date: Thu, 10 Aug 2023 00:42:36 +0000
+Message-ID: <247396.merged.1691628156@nixpkgs.nixlore.dev>
+In-Reply-To: <247396@nixpkgs.nixlore.dev>
+References: <247396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247270#issuecomment-1672293292
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247396
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lelgenio your last point is very compelling, and I do agree with it, now we just need to find out if wasm-bindgen-cli fits back-porting criteria 
-
-on one hand if API hasn't/shouldn't have changed, then it should be ok to backport
-but  looking at  https://github.com/rustwasm/wasm-bindgen/compare/0.2.84...0.2.87
-
-there are lot of changes, and I am not sure if all of them are minor/bugfixes
-
-sorry, I'll leave it for someone else to decide
+Merged into master as d8247503ab593eca5a5636084ec0f43f591d703b.
