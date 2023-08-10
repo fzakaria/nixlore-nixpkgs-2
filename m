@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k0sctl: 0.15.2 -> 0.15.4
-Date: Thu, 10 Aug 2023 06:42:01 +0000
-Message-ID: <248295.c1672645622@nixpkgs.nixlore.dev>
-In-Reply-To: <248295@nixpkgs.nixlore.dev>
-References: <248295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.coinmetrics-api-client: 2023.7.11.17 -> 2023.8.2.13
+Date: Thu, 10 Aug 2023 06:42:12 +0000
+Message-ID: <248244.r1571129413@nixpkgs.nixlore.dev>
+In-Reply-To: <248244@nixpkgs.nixlore.dev>
+References: <248244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248295#issuecomment-1672645622
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248244#pullrequestreview-1571129413
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ldflags` could use some update, see https://github.com/k0sproject/k0sctl/compare/v0.15.2...v0.15.4#diff-76ed074a9305c04054cdebb9e9aad2d818052b07091de1f20cad0bbac34ffb52R11
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
