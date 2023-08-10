@@ -1,41 +1,40 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.types.string: Use lib.warn instead of deprecationMessage
-Date: Thu, 10 Aug 2023 04:39:16 +0000
-Message-ID: <248278.patch.5075a514030b@nixpkgs.nixlore.dev>
-In-Reply-To: <248278@nixpkgs.nixlore.dev>
-References: <248278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rspamd: 3.5 -> 3.6
+Date: Thu, 10 Aug 2023 04:40:04 +0000
+Message-ID: <248279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248278/commits/5075a514030bd31f030eeac85ff7f0ebfdf1651a
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248279
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will cause a poorer error message without option location
-information, but it will catch all uses of its use.
----
- lib/types.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/lib/types.nix b/lib/types.nix
-index ddd37f260c9a..5ffbecda5db3 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -436,10 +436,12 @@ rec {
- 
-     # Deprecated; should not be used because it quietly concatenates
-     # strings, which is usually not what you want.
--    string = separatedString "" // {
--      name = "string";
--      deprecationMessage = "See https://github.com/NixOS/nixpkgs/pull/66346 for better alternative types.";
--    };
-+    # We use a lib.warn because `deprecationMessage` doesn't trigger in nested types such as `attrsOf string`
-+    string = lib.warn
-+      "The type `types.string` is deprecated. See https://github.com/NixOS/nixpkgs/pull/66346 for better alternative types."
-+      (separatedString "" // {
-+        name = "string";
-+      });
- 
-     passwdEntry = entryType: addCheck entryType (str: !(hasInfix ":" str || hasInfix "\n" str)) // {
-       name = "passwdEntry ${entryType.name}";
+https://github.com/rspamd/rspamd/releases/tag/3.6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248279
+base-commit: b4c7b7e5aab416e39eeed8944b64416a71fca0d4
