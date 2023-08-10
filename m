@@ -1,67 +1,26 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: greetd's tuigreet needs `/var/cache/tuigreet`
-Date: Thu, 10 Aug 2023 09:37:31 +0000
-Message-ID: <248323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: make rlwrap optional in wrapper
+Date: Thu, 10 Aug 2023 09:39:15 +0000
+Message-ID: <248207.c1672893814@nixpkgs.nixlore.dev>
+In-Reply-To: <248207@nixpkgs.nixlore.dev>
+References: <248207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248323
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207#issuecomment-1672893814
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`tuigreet` requires `/var/cache/tuigreet` in order to store persistent information about the last session and user for the `--remember*` flags.
+> > I don't mean as renaming the rlwrap binary when the option enabled, I mean add an additional renamed binary for the rlwarped one when the option enabled.
+> > Without enabling option -> bin/bb(no rlwrap) With this option enabled -> bin/bb(no rlwrap), bin/bb-rlwrap (or whatever name it may be)
+> 
+> I understand this, but this is still surprising. I don't want to have 2 separate binaries depending on what I am doing, and I am using `alias bb=rlwrap bb` for a few years already before this wrapper and never had issues in my use cases.
 
-### Steps To Reproduce
-```nix
-{pkgs, ... }: {
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session = {
-          command = ''
-            ${pkgs.greetd.tuigreet}/bin/tuigreet \
-              --sessions /run/current-system/sw/share/wayland-sessions/:/run/current-system/sw/share/xsessions/ \
-              --remember \
-              --remember-user-session \
-              --user-menu \
-              --power-shutdown /run/current-system/systemd/bin/systemctl poweroff \
-              --power-reboot /run/current-system/systemd/bin/systemctl reboot
-          '';
-        };
-    };
-  };
-}
-```
-### Expected behavior
+`rlwrap bb` and bb are two different things, the example I gave in original  #246839 already demonstrate the potential issue it may cause. Just because your `alias bb=rlwrap bb` use case hasn't cause issue is just pure luck since your aliased bb broke the contract defined by upstream and what everybody else uses as bb. All the bb scripts ships by others assume bb=bb, not some alias.
 
-`tuigreet` remembers the session I picked.
+`If we are going this route though, there is no reason to not enabling this to default.`
 
-### Additional context
-Basically the same as https://github.com/apognu/tuigreet/issues/33 .
+Thats fine, I don't mind enabling that to default.
 
-My hotfix so far:
-```nix
-{... }: {
-  systemd.tmpfiles.rules = [
-    "d '/var/cache/tuigreet' - greeter greeter - -"
-  ];
-}
-```
-### Notify maintainers
-@luc65r
-@ivar
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.41, NixOS, 23.05 (Stoat), 23.05.20230808.7828754`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/248323
+Or simply remove rlwrap, people want rlwrap can do alias themselves.
