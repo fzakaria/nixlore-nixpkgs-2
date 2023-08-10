@@ -1,79 +1,86 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] fcitx5-sayura: init at 5.0.8
-Date: Thu, 10 Aug 2023 08:46:32 +0000
-Message-ID: <248318.patch.223a4c0414bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests: add sayura to fcitx5 tests
+Date: Thu, 10 Aug 2023 08:46:33 +0000
+Message-ID: <248318.patch.d6713498c929@nixpkgs.nixlore.dev>
 In-Reply-To: <248318@nixpkgs.nixlore.dev>
 References: <248318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248318/commits/223a4c0414bccedd544deb1610848f57b4e6838e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248318/commits/d6713498c92919b3e0548b456b327191846d4c24
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../inputmethods/fcitx5/fcitx5-sayura.nix     | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-sayura.nix
+ nixos/tests/fcitx5/default.nix | 23 ++++++++++++++++-------
+ nixos/tests/fcitx5/profile     |  4 ++++
+ 2 files changed, 20 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-sayura.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-sayura.nix
-new file mode 100644
-index 000000000000..c17752a501b6
---- /dev/null
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-sayura.nix
-@@ -0,0 +1,40 @@
+diff --git a/nixos/tests/fcitx5/default.nix b/nixos/tests/fcitx5/default.nix
+index 9b000da48eaf..4bde1d42238e 100644
+--- a/nixos/tests/fcitx5/default.nix
++++ b/nixos/tests/fcitx5/default.nix
+@@ -1,5 +1,5 @@
+ import ../make-test-python.nix ({ lib, ... }:
+-rec {
 +{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  cmake,
-+  extra-cmake-modules,
-+  gettext,
-+  fcitx5,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "fcitx5-sayura";
-+  version = "5.0.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "fcitx";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-WhRGpiD2nNfXXycowS3isL4Gg1BFcX75Xqby7oBxSos=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    pkg-config
-+    gettext
-+  ];
-+
-+  buildInputs = [
-+    fcitx5
-+  ];
-+
-+  meta = with lib; {
-+    description = "Sayura support for Fcitx5";
-+    homepage = "https://github.com/fcitx/${pname}";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [pluiedev];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 418a9422a95c..b0cd2fa5b4f0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7916,6 +7916,8 @@ with pkgs;
+   name = "fcitx5";
+   meta.maintainers = with lib.maintainers; [ nevivurn ];
  
-   fcitx5-rime = callPackage ../tools/inputmethods/fcitx5/fcitx5-rime.nix { };
+@@ -30,11 +30,12 @@ rec {
  
-+  fcitx5-sayura = callPackage ../tools/inputmethods/fcitx5/fcitx5-sayura.nix { };
+     i18n.inputMethod = {
+       enabled = "fcitx5";
+-      fcitx5.addons = [
+-        pkgs.fcitx5-chinese-addons
+-        pkgs.fcitx5-hangul
+-        pkgs.fcitx5-m17n
+-        pkgs.fcitx5-mozc
++      fcitx5.addons = with pkgs; [
++        fcitx5-chinese-addons
++        fcitx5-hangul
++        fcitx5-m17n
++        fcitx5-mozc
++        fcitx5-sayura
+       ];
+     };
+   };
+@@ -121,6 +122,14 @@ rec {
+             machine.send_chars("ka\n")
+             machine.sleep(1)
+ 
++            ### Switch to Sayura
++            machine.send_key("alt-shift")
++            machine.sleep(1)
 +
-   fcitx5-table-extra = callPackage ../tools/inputmethods/fcitx5/fcitx5-table-extra.nix { };
++            ### Enter ග
++            machine.send_chars("g\n")
++            machine.sleep(1)
++
+             ### Turn off Fcitx
+             machine.send_key("ctrl-spc")
+             machine.sleep(1)
+@@ -132,7 +141,7 @@ rec {
  
-   fcitx5-table-other = callPackage ../tools/inputmethods/fcitx5/fcitx5-table-other.nix { };
+             ### Verify that file contents are as expected
+             file_content = machine.succeed("cat ${user.home}/fcitx_test.out")
+-            assert file_content == "☺一下한कか\n"
++            assert file_content == "☺一下한कかග\n"
+       ''
+   ;
+ })
+diff --git a/nixos/tests/fcitx5/profile b/nixos/tests/fcitx5/profile
+index 1b48c634e0eb..6b9a6f527add 100644
+--- a/nixos/tests/fcitx5/profile
++++ b/nixos/tests/fcitx5/profile
+@@ -23,5 +23,9 @@ Layout=us
+ Name=mozc
+ Layout=us
+ 
++[Groups/0/Items/5]
++Name=sayura
++Layout=us
++
+ [GroupOrder]
+ 0=NixOS_test
