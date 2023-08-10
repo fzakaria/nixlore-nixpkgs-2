@@ -1,39 +1,35 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fcitx5-sayura: init at 5.0.8
-Date: Thu, 10 Aug 2023 08:46:30 +0000
-Message-ID: <248318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add pluiedev
+Date: Thu, 10 Aug 2023 08:46:31 +0000
+Message-ID: <248318.patch.847e8fcffd8e@nixpkgs.nixlore.dev>
+In-Reply-To: <248318@nixpkgs.nixlore.dev>
+References: <248318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248318/commits/847e8fcffd8e571fc61c9c886558b5f363c150a2
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adds the Sayura input scheme for Sinhala for Fcitx5.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248318
-base-commit: 191539342a8ea9c3dba5b66972b3907abd099d28
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 635730c98604..b90ed3f315ea 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13410,6 +13410,12 @@
+     githubId = 7839004;
+     name = "Dmitriy Pleshevskiy";
+   };
++  pluiedev = {
++    email = "hi@pluie.me";
++    github = "pluiedev";
++    githubId = 22406910;
++    name = "Leah Amelia Chen";
++  };
+   plumps = {
+     email = "maks.bronsky@web.de";
+     github = "plumps";
