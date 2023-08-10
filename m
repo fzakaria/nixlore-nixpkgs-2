@@ -1,40 +1,46 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pokefinder: 4.1.1 -> 4.1.2
-Date: Thu, 10 Aug 2023 03:08:58 +0000
-Message-ID: <248264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pokefinder: 4.1.1 -> 4.1.2
+Date: Thu, 10 Aug 2023 03:08:59 +0000
+Message-ID: <248264.patch.7a31f1326ea4@nixpkgs.nixlore.dev>
+In-Reply-To: <248264@nixpkgs.nixlore.dev>
+References: <248264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248264/commits/7a31f1326ea46addd9f5ab112ce3fc576cdaacb6
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates [PokéFinder](https://github.com/Admiral-Fish/PokeFinder) to [4.1.2](https://github.com/Admiral-Fish/PokeFinder/releases/tag/v4.1.2). This allows removing a workaround for reproducibility on case-insensitive filesystems.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248264
-base-commit: 7c8054c9dd8973d7260505ef2e4d8c0d43846b48
+ pkgs/tools/games/pokefinder/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/games/pokefinder/default.nix b/pkgs/tools/games/pokefinder/default.nix
+index 1ddde132d1a3..16439309b413 100644
+--- a/pkgs/tools/games/pokefinder/default.nix
++++ b/pkgs/tools/games/pokefinder/default.nix
+@@ -14,21 +14,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pokefinder";
+-  version = "4.1.1";
++  version = "4.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Admiral-Fish";
+     repo = "PokeFinder";
+     rev = "v${version}";
+-    sha256 = "fYBeWc9eYLbj4+ku1jwaO5ISL8a7WJnBHJ4qz4W8RHA=";
++    sha256 = "ps8F6IcbCNybrZ02tbLNyB3YEvKlcYgCpv5Em7Riv+Q=";
+     fetchSubmodules = true;
+-    # the repo has identical cmake and CMake folders, causing issues on macOS
+-    postFetch = if stdenv.isDarwin then ''
+-    mv $out/cmake $out/cmake.tmp
+-    mv $out/cmake.tmp $out/CMake
+-    '' else ''
+-    rm -rf $out/cmake
+-    '';
+   };
+ 
+   patches = [ ./set-desktop-file-name.patch ];
