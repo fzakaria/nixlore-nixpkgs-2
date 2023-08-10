@@ -1,40 +1,46 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.mpv-playlistmanager: unstable-2022-08-26 -> unstable-2023-08-09
-Date: Thu, 10 Aug 2023 22:16:11 +0000
-Message-ID: <248422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.mpv-playlistmanager: unstable-2022-08-26 -> unstable-2023-08-09
+Date: Thu, 10 Aug 2023 22:16:12 +0000
+Message-ID: <248422.patch.656dbeac254f@nixpkgs.nixlore.dev>
+In-Reply-To: <248422@nixpkgs.nixlore.dev>
+References: <248422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248422/commits/656dbeac254fca9f98f6e5e626f1b049c9688488
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `mpv-playlistmanager` and make find/replace of `yt-dlp` binary more specific (there were (harmless) false positives before).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248422
-base-commit: 079f7bd05bf72641e3b5904ed891d44d21ea90ed
+ .../video/mpv/scripts/mpv-playlistmanager.nix            | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
+index b59f9de38714..720fdaae5b3f 100644
+--- a/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
++++ b/pkgs/applications/video/mpv/scripts/mpv-playlistmanager.nix
+@@ -2,18 +2,19 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "mpv-playlistmanager";
+-  version = "unstable-2022-08-26";
++  version = "unstable-2023-08-09";
+ 
+   src = fetchFromGitHub {
+     owner = "jonniek";
+     repo = "mpv-playlistmanager";
+-    rev = "07393162f7f78f8188e976f616f1b89813cec741";
+-    sha256 = "sha256-Vgh5F6c90ijp5LVrP2cdAOXo+QtJ9aXI9G/3C2HGqd4=";
++    rev = "e479cbc7e83a07c5444f335cfda13793681bcbd8";
++    sha256 = "sha256-Nh4g8uSkHWPjwl5wyqWtM+DW9fkEbmCcOsZa4eAF6Cs=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace playlistmanager.lua \
+-      --replace "youtube-dl" "${lib.getBin yt-dlp}/bin/yt-dlp"
++      --replace 'youtube_dl_executable = "youtube-dl",' \
++      'youtube_dl_executable = "${lib.getBin yt-dlp}/bin/yt-dlp"',
+   '';
+ 
+   dontBuild = true;
