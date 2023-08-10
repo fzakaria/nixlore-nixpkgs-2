@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openobserve: init at 0.6.0
-Date: Sun, 06 Aug 2023 12:04:21 +0000
-Message-ID: <232891.r1564140429@nixpkgs.nixlore.dev>
-In-Reply-To: <232891@nixpkgs.nixlore.dev>
-References: <232891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5.qtwebengine: add kerberos support
+Date: Thu, 10 Aug 2023 10:01:33 +0000
+Message-ID: <233026.c1672926798@nixpkgs.nixlore.dev>
+In-Reply-To: <233026@nixpkgs.nixlore.dev>
+References: <233026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232891#pullrequestreview-1564140429
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233026#issuecomment-1672926798
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Does this apply to the Qt6 version as well?
