@@ -1,15 +1,27 @@
-From: "MTRNord" <MTRNord@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Forgejo/Gitea Runner
-Date: Thu, 10 Aug 2023 16:34:26 +0000
-Message-ID: <248353.c1673551338@nixpkgs.nixlore.dev>
-In-Reply-To: <248353@nixpkgs.nixlore.dev>
-References: <248353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tensorboardx: 2.5.1 -> 2.6.2; unbreak
+Date: Thu, 10 Aug 2023 16:36:59 +0000
+Message-ID: <248371.rc1290402190@nixpkgs.nixlore.dev>
+In-Reply-To: <248371.rc1290376713@nixpkgs.nixlore.dev>
+References: <248371@nixpkgs.nixlore.dev> <248371.rc1290376713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248353#issuecomment-1673551338
-X-GitHub-Login: MTRNord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248371#discussion_r1290402190
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh! Sorry I was searching for `forgejo-runner` so I didnt end up with results. Sorry for the noise!
+> diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
+> @@ -105,9 +74,12 @@ buildPythonPackage rec {
+> [...]
+>  
+> +  pythonImportsCheck = [ "tensorboardX" ];
+> +
+>    meta = with lib; {
+>      description = "Library for writing tensorboard-compatible logs";
+> -    homepage = "https://github.com/lanpa/tensorboardX";
+> +    homepage = "https://tensorboardx.readthedocs.io";
+> +    changelog = "https://github.com/lanpa/tensorboardX/releases/tag/${version}";
+
+Changed!
