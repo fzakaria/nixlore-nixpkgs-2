@@ -1,13 +1,13 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/picom: add `package` option
-Date: Thu, 10 Aug 2023 18:56:01 +0000
-Message-ID: <248390.rc1290559027@nixpkgs.nixlore.dev>
-In-Reply-To: <248390.patch.e0fad0515b78@nixpkgs.nixlore.dev>
-References: <248390@nixpkgs.nixlore.dev> <248390.patch.e0fad0515b78@nixpkgs.nixlore.dev>
+Date: Thu, 10 Aug 2023 19:00:44 +0000
+Message-ID: <248390.rc1290563847@nixpkgs.nixlore.dev>
+In-Reply-To: <248390.rc1290559027@nixpkgs.nixlore.dev>
+References: <248390@nixpkgs.nixlore.dev> <248390.rc1290559027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#discussion_r1290559027
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#discussion_r1290563847
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +    };
 
-```suggestion
-    package = mkPackageOptionMD pkgs "picom" { };
-```
+That's a nice way to implement that easier...
