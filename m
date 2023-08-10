@@ -1,24 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: add optional Hyprland dependencies
-Date: Thu, 10 Aug 2023 14:58:15 +0000
-Message-ID: <248228.rc1290268956@nixpkgs.nixlore.dev>
-In-Reply-To: <248228.patch.6d71fd1c0ba0@nixpkgs.nixlore.dev>
-References: <248228@nixpkgs.nixlore.dev> <248228.patch.6d71fd1c0ba0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 2.2.0 -> 2.2.1
+Date: Thu, 10 Aug 2023 15:00:01 +0000
+Message-ID: <248368.c1673393954@nixpkgs.nixlore.dev>
+In-Reply-To: <248368@nixpkgs.nixlore.dev>
+References: <248368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248228#discussion_r1290268956
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248368#issuecomment-1673393954
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-displays/default.nix b/pkgs/applications/misc/nwg-displays/default.nix
-> @@ -8,6 +8,7 @@
->  , pango
->  , python310Packages
->  , wrapGAppsHook
-> +, hyprlandSupport ? false, wlr-randr
+Result of `nixpkgs-review pr 248368` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-is this truly limited to hyprland or is it just a general requirement? wlr-randr isn't hyprland specific.
+  2 packages built:
 
-EDIT: Nvm. https://github.com/nwg-piotr/nwg-displays/blob/master/nwg_displays/tools.py#L89 shows they only require it for hyprland.
+- sqlfluff
+- sqlfluff.dist
