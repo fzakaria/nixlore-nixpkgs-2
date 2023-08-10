@@ -1,15 +1,15 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab-runner module re-registers too often.
-Date: Wed, 26 Jul 2023 17:46:22 +0000
-Message-ID: <158284.c1652248041@nixpkgs.nixlore.dev>
-In-Reply-To: <158284@nixpkgs.nixlore.dev>
-References: <158284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP nixos/opengl: move to hardware.drivers
+Date: Thu, 10 Aug 2023 19:58:41 +0000
+Message-ID: <158079.c1673828976@nixpkgs.nixlore.dev>
+In-Reply-To: <158079@nixpkgs.nixlore.dev>
+References: <158079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158284#issuecomment-1652248041
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#issuecomment-1673828976
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note as well that the entire `gitlab-runner` registration workflow is currently [in flux](https://gitlab.com/gitlab-org/gitlab/-/issues/387993). It appears that in the future you will instead [need an access token to register](https://docs.gitlab.com/ee/ci/runners/new_creation_workflow.html#creating-runners-programmatically). Due to this change it is currently not possible to specify `tagList` using the `gitlab-runner` NixOS module.
+Is there any help needed to move this PR forward?
