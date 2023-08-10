@@ -1,27 +1,22 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
-Date: Thu, 10 Aug 2023 10:38:53 +0000
-Message-ID: <248118.rc1289931995@nixpkgs.nixlore.dev>
-In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
-References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.scrapy-fake-useragent: disable failing test
+Date: Thu, 10 Aug 2023 10:41:20 +0000
+Message-ID: <248329.c1672982325@nixpkgs.nixlore.dev>
+In-Reply-To: <248329@nixpkgs.nixlore.dev>
+References: <248329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1289931995
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248329#issuecomment-1672982325
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
-> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    doCheck = true;
-> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
+Result of `nixpkgs-review pr 248329` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-then we can try:
-```nix
-preCheck = if stdenv.isDarwin
-  then "ln -s ../../source ../../${finalAttrs.pname}"
-  else "ln -s source ../../${finalAttrs.pname}";
-  ```
+  4 packages built:
+
+- python310Packages.scrapy-fake-useragent
+- python310Packages.scrapy-fake-useragent.dist
+- python311Packages.scrapy-fake-useragent
+- python311Packages.scrapy-fake-useragent.dist
