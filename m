@@ -1,30 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Thu, 10 Aug 2023 10:45:54 +0000
-Message-ID: <247357.r1571603701@nixpkgs.nixlore.dev>
-In-Reply-To: <247357@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev>
+Date: Thu, 10 Aug 2023 10:47:35 +0000
+Message-ID: <247357.rc1289940582@nixpkgs.nixlore.dev>
+In-Reply-To: <247357.rc1289936460@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev> <247357.rc1289936460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#pullrequestreview-1571603701
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1289940582
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -34,55 +35,76 @@ let
+> [...]
+> +
+> +  macportMetaFor = version: rev: {
+> +    homepage = "https://bitbucket.org/mituharu/emacs-mac/";
+> +    description = (mainlineMetaFor version).description + " - macport variant";
+> +    longDescription = (mainlineMetaFor version).longDescription + ''
+> +
+> +      This release is built from Mitsuharu Yamamoto's patched source code
+> +      tailored for MacOS X.
 
-Result of `nixpkgs-review pr 247357` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  4 packages built:
-
-- emacs29
-- emacs29-gtk3
-- emacs29-nox
-- emacs29-pgtk
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Is there any difference?
