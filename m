@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-datastore: 2.16.1 -> 2.17.0
-Date: Thu, 10 Aug 2023 14:41:52 +0000
-Message-ID: <248345.merged.1691678512@nixpkgs.nixlore.dev>
-In-Reply-To: <248345@nixpkgs.nixlore.dev>
-References: <248345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: switch to using qt5
+Date: Thu, 10 Aug 2023 14:42:20 +0000
+Message-ID: <248367.c1673357208@nixpkgs.nixlore.dev>
+In-Reply-To: <248367@nixpkgs.nixlore.dev>
+References: <248367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248345
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248367#issuecomment-1673357208
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46cafa318156961e559ddb1387402a6d4ac1f120.
+cc @mohe2015, thanks for reporting the issue here over in https://github.com/NixOS/nixpkgs/pull/229480
+
+if you want to check if this fixes it for you, you can try running this PR locally with:
+
+```console
+nix --extra-experimental-features 'nix-command flakes' run 'github:NixOS/nixpkgs/refs/pull/248367/head#anki'
+```
+
+Be warned, it'll take a bit to compile, rust is slow
