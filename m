@@ -1,17 +1,22 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php: add new Composer builder
-Date: Thu, 10 Aug 2023 06:15:59 +0000
-Message-ID: <248184.r1571094435@nixpkgs.nixlore.dev>
-In-Reply-To: <248184@nixpkgs.nixlore.dev>
-References: <248184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
+Date: Thu, 10 Aug 2023 06:19:22 +0000
+Message-ID: <248118.rc1289609489@nixpkgs.nixlore.dev>
+In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
+References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248184#pullrequestreview-1571094435
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1289609489
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
+> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    doCheck = true;
+> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
 
-Reviewed-by: etu <etu@users.noreply.github.com>
+`preCheck = "ln -s source ../../${finalAttrs.pname}";` looks too be working on linux. Will it be OK on darwin ?
