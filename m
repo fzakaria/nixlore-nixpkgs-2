@@ -1,42 +1,39 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compactor: 1.2.2 -> 1.2.3
-Date: Thu, 10 Aug 2023 03:14:27 +0000
-Message-ID: <248267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compactor: 1.2.2 -> 1.2.3
+Date: Thu, 10 Aug 2023 03:14:28 +0000
+Message-ID: <248267.patch.a39b2d941612@nixpkgs.nixlore.dev>
+In-Reply-To: <248267@nixpkgs.nixlore.dev>
+References: <248267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248267/commits/a39b2d941612606cee56862b50089de6e6ea3335
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/dns-stats/compactor/releases/tag/1.2.3
-
-diff: https://github.com/dns-stats/compactor/compare/1.2.2...1.2.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248267
-base-commit: ce2b9efeb1e0579c2f8d845185fc8026b243269a
+ pkgs/applications/networking/compactor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/compactor/default.nix b/pkgs/applications/networking/compactor/default.nix
+index 2229ed38bfc4..6ddc5b0c0098 100644
+--- a/pkgs/applications/networking/compactor/default.nix
++++ b/pkgs/applications/networking/compactor/default.nix
+@@ -6,14 +6,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "compactor";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchFromGitHub {
+     owner = "dns-stats";
+     repo = pname;
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-SgmtlbYOrSMzVfzsrbg4qs+yGkXQialiJTI99EBsUjQ=";
++    hash = "sha256-5Z14suhO5ghhmZsSj4DsSoKm+ct2gQFO6qxhjmx4Xm4=";
+   };
+ 
+   nativeBuildInputs = [
