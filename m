@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtwebengine: link to pulseaudio
-Date: Thu, 10 Aug 2023 16:09:39 +0000
-Message-ID: <247726.c1673517313@nixpkgs.nixlore.dev>
-In-Reply-To: <247726@nixpkgs.nixlore.dev>
-References: <247726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wt: qt4 -> qt5
+Date: Thu, 10 Aug 2023 16:11:30 +0000
+Message-ID: <248001.c1673519892@nixpkgs.nixlore.dev>
+In-Reply-To: <248001@nixpkgs.nixlore.dev>
+References: <248001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247726#issuecomment-1673517313
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248001#issuecomment-1673519892
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I'd still prefer using patches, even if different ones, for both, just for consistency (and yes, Qt5 packaging is a mess - it used to be multiversioned, and now it isn't, but the legacy remains).
+Results of `nixpkgs-review` on x86_64-NixOS:
+
+```
+2 packages built:
+fileshelter wt
+```
