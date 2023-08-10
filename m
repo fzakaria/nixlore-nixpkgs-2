@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tensorboardx: 2.5.1 -> 2.6.2; unbreak
-Date: Thu, 10 Aug 2023 19:05:58 +0000
-Message-ID: <248371.closed.1691694358@nixpkgs.nixlore.dev>
-In-Reply-To: <248371@nixpkgs.nixlore.dev>
-References: <248371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.tensorboardx: 2.5.1 -> 2.6.2
+Date: Thu, 10 Aug 2023 19:06:59 +0000
+Message-ID: <248388.c1673760480@nixpkgs.nixlore.dev>
+In-Reply-To: <248388@nixpkgs.nixlore.dev>
+References: <248388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248371
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248388#issuecomment-1673760480
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm sorry I missed that! I'll merge in your changes to meta and pythonImportsCheck.
