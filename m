@@ -1,40 +1,19 @@
-From: "peacememories" <peacememories@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: avr-gcc crashes because of -iframework option on macos
-Date: Thu, 10 Aug 2023 18:39:00 +0000
-Message-ID: <248206.c1673721792@nixpkgs.nixlore.dev>
-In-Reply-To: <248206@nixpkgs.nixlore.dev>
-References: <248206@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_pnpm_8.5.1_=E2=86=92_8.6.x?=
+Date: Thu, 10 Aug 2023 18:39:45 +0000
+Message-ID: <248366.c1673722692@nixpkgs.nixlore.dev>
+In-Reply-To: <248366@nixpkgs.nixlore.dev>
+References: <248366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248206#issuecomment-1673721792
-X-GitHub-Login: peacememories
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248366#issuecomment-1673722692
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > For additional context, I ran into this while trying to [create an arduino rust project](https://blog.logrocket.com/complete-guide-running-rust-arduino/#new-arduino-project). I am using the following `shell.nix`:
-> > ```nix
-> > {pkgs ? import <nixpkgs> {} }:
-> > pkgs.mkShell {
-> >   nativeBuildInputs = with pkgs; [
-> >     rustup
-> >     pkgsCross.avr.buildPackages.gcc
-> >   ];
-> > }
-> > ```
->
-> ```nix
-> { pkgs ? (import <nixpkgs> {}).__splicedPackages }:
-> pkgs.pkgsCross.avr.mkShell {
->   nativeBuildInputs = with pkgs; [
->     rustup
->   ];
-> }
-> ```
->
-> try this, it's more correct
-
-Ah, thanks, I missed that answer.
-
-If I may ask - what does the `__splicedPackages` contain?
-I'm not sure if this means the issue can be closed as everything's working as intended, or if we should change something here to create a "pit of success", steering people towards the right configuration. I'll leave that decision up to you if that is okay, since you have far more experience.
+the following PR https://github.com/NixOS/nixpkgs/pull/248402 which updates all the nodePakages (and _latest as well)
+was created by running `./pkgs/development/node-packages/generate.sh` from the top of the nixpkgs repo.
+(before running this, make sure to pull latest master).
+if you ever need an update for a package, you can run this and make the PR yourself.
+The program takes about an hour to run though on a modern machine with a decent connection (this is why we don't run it so often).
