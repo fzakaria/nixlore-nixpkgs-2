@@ -1,27 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Thu, 10 Aug 2023 11:19:04 +0000
-Message-ID: <247357.rc1289972309@nixpkgs.nixlore.dev>
-In-Reply-To: <247357.rc1289936460@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev> <247357.rc1289936460@nixpkgs.nixlore.dev>
+Date: Thu, 10 Aug 2023 11:19:55 +0000
+Message-ID: <247357.r1571655297@nixpkgs.nixlore.dev>
+In-Reply-To: <247357@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#discussion_r1289972309
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#pullrequestreview-1571655297
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -34,55 +35,76 @@ let
-> [...]
-> +
-> +  macportMetaFor = version: rev: {
-> +    homepage = "https://bitbucket.org/mituharu/emacs-mac/";
-> +    description = (mainlineMetaFor version).description + " - macport variant";
-> +    longDescription = (mainlineMetaFor version).longDescription + ''
-> +
-> +      This release is built from Mitsuharu Yamamoto's patched source code
-> +      tailored for MacOS X.
+Changes requested.
 
-(I thought the X in OS X was a reference on Unix(TM).)
+In order to keep commit history somewhat clear, please:
+
+* Squash b0241500a50561dfc8c7167673765582c6307f3e
+* Change the commit message of b8957297c6706f53eda11a287297a0ca2d89cefc to something more in line with contributing.md (i.e. `rl-2311: mention emacs-29 update`) 
+* Drop the commit updating the default and its revert
