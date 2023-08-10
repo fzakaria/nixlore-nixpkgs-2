@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.aioslimproto: improve the derivation
-Date: Thu, 10 Aug 2023 21:20:14 +0000
-Message-ID: <247239.c1673935153@nixpkgs.nixlore.dev>
-In-Reply-To: <247239@nixpkgs.nixlore.dev>
-References: <247239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
+Date: Thu, 10 Aug 2023 22:16:21 +0000
+Message-ID: <247474.rc1290732555@nixpkgs.nixlore.dev>
+In-Reply-To: <247474.rc1285260798@nixpkgs.nixlore.dev>
+References: <247474@nixpkgs.nixlore.dev> <247474.rc1285260798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247239#issuecomment-1673935153
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#discussion_r1290732555
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh b/pkgs/development/tools/build-managers/cmake/check-improper-prefix-hook.sh
+> @@ -1,9 +1,9 @@
+> -cmakePcfileCheckPhase() {
+> +cmakeImproperPrefixUsageCheckPhase() {
+>      while IFS= read -rd $'\0' file; do
+>          grepout=$(grep --line-number '}//nix/store' "$file" || true)
+>          if [ -n "$grepout" ]; then
+>              {
+> -            echo "Broken paths found in a .pc file! $file"
+> +            echo "Broken paths found in a file! $file"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2523
+yep typo
+
+`>&2`
