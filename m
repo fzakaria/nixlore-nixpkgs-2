@@ -1,26 +1,27 @@
-From: "sg-qwt" <sg-qwt@users.noreply.github.com>
+From: "GirardR1006" <GirardR1006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: make rlwrap optional in wrapper
-Date: Thu, 10 Aug 2023 09:39:15 +0000
-Message-ID: <248207.c1672893814@nixpkgs.nixlore.dev>
-In-Reply-To: <248207@nixpkgs.nixlore.dev>
-References: <248207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocaml-protoc-plugin: init at 4.3.1
+Date: Thu, 10 Aug 2023 09:46:12 +0000
+Message-ID: <248155.rc1289861881@nixpkgs.nixlore.dev>
+In-Reply-To: <248155.rc1288997546@nixpkgs.nixlore.dev>
+References: <248155@nixpkgs.nixlore.dev> <248155.rc1288997546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207#issuecomment-1672893814
-X-GitHub-Login: sg-qwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248155#discussion_r1289861881
+X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I don't mean as renaming the rlwrap binary when the option enabled, I mean add an additional renamed binary for the rlwarped one when the option enabled.
-> > Without enabling option -> bin/bb(no rlwrap) With this option enabled -> bin/bb(no rlwrap), bin/bb-rlwrap (or whatever name it may be)
-> 
-> I understand this, but this is still surprising. I don't want to have 2 separate binaries depending on what I am doing, and I am using `alias bb=rlwrap bb` for a few years already before this wrapper and never had issues in my use cases.
+> diff --git a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    description = "Maps google protobuf compiler to Ocaml types.";
+> +    longDescription = ''
+> +      The goal of Ocaml protoc plugin is to create an
+> +      up to date plugin for the google protobuf compiler
+> +      (protoc) to generate Ocaml types and serialization
+> +      and de-serialization function from a .proto file.
+> +    '';
+> +    license = lib.licenses.mit;
 
-`rlwrap bb` and bb are two different things, the example I gave in original  #246839 already demonstrate the potential issue it may cause. Just because your `alias bb=rlwrap bb` use case hasn't cause issue is just pure luck since your aliased bb broke the contract defined by upstream and what everybody else uses as bb. All the bb scripts ships by others assume bb=bb, not some alias.
-
-`If we are going this route though, there is no reason to not enabling this to default.`
-
-Thats fine, I don't mind enabling that to default.
-
-Or simply remove rlwrap, people want rlwrap can do alias themselves.
+Indeed, changed it.
