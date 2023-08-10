@@ -1,40 +1,59 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k0sctl: 0.15.2 -> 0.15.4
-Date: Thu, 10 Aug 2023 06:19:51 +0000
-Message-ID: <248295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k0sctl: 0.15.2 -> 0.15.4
+Date: Thu, 10 Aug 2023 06:19:52 +0000
+Message-ID: <248295.patch.864759ee4961@nixpkgs.nixlore.dev>
+In-Reply-To: <248295@nixpkgs.nixlore.dev>
+References: <248295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248295/commits/864759ee4961fa52b5923cfb0d4614fbf7ddf191
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Full changelog: https://github.com/k0sproject/k0sctl/compare/v0.15.2...v0.15.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adding new ldflags
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248295
-base-commit: ce5e4a6ef2e59d89a971bc434ca8ca222b9c7f5e
+ .../networking/cluster/k0sctl/default.nix             | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/k0sctl/default.nix b/pkgs/applications/networking/cluster/k0sctl/default.nix
+index dcce516e3da6..eb3847845d04 100644
+--- a/pkgs/applications/networking/cluster/k0sctl/default.nix
++++ b/pkgs/applications/networking/cluster/k0sctl/default.nix
+@@ -6,22 +6,23 @@
+ 
+ buildGoModule rec {
+   pname = "k0sctl";
+-  version = "0.15.2";
++  version = "0.15.4";
+ 
+   src = fetchFromGitHub {
+     owner = "k0sproject";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-pti52JlnIxinKg2DxNfLewoJuhMohsAVmHgvR2N5shg=";
++    sha256 = "sha256-sMMYuE/KIWScZTCuzW9WQpCDHI+Og1zRxGlZzOuHgNo=";
+   };
+ 
+-  vendorSha256 = "sha256-K4/sIHWVe1Wj8LJgrqfoOg1hHXvH3HEgU5vq82tzMSk=";
++  vendorSha256 = "sha256-6UWRh0NHFr7adJJSmrfTjzXH75Dmjed/+KxH6Kz//jk=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
+     "-X github.com/k0sproject/k0sctl/version.Environment=production"
+-    "-X github.com/k0sproject/k0sctl/version.Version=${version}"
++    "-X github.com/carlmjohnson/versioninfo.Version=${version}"
++    "-X github.com/carlmjohnson/versioninfo.Revision=${version}"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -37,6 +38,6 @@ buildGoModule rec {
+     description = "A bootstrapping and management tool for k0s clusters.";
+     homepage = "https://k0sproject.io/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ nickcao ];
++    maintainers = with maintainers; [ nickcao qjoly ];
+   };
+ }
