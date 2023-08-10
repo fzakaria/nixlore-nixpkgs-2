@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "tyriis" <tyriis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/syncthing: turn into RFC42 style settings
-Date: Fri, 21 Jul 2023 23:02:04 +0000
-Message-ID: <233386.merged.1689980524@nixpkgs.nixlore.dev>
-In-Reply-To: <233386@nixpkgs.nixlore.dev>
-References: <233386@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tabby
+Date: Thu, 10 Aug 2023 11:34:47 +0000
+Message-ID: <233509.c1673050735@nixpkgs.nixlore.dev>
+In-Reply-To: <233509@nixpkgs.nixlore.dev>
+References: <233509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233386
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233509#issuecomment-1673050735
+X-GitHub-Login: tyriis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8ad4849c3f80c0b4189c574edf2fb860867a05e.
+out of curiosity what is preventing this to happen?
