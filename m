@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zls: 0.10.0 -> 0.11.0
-Date: Thu, 10 Aug 2023 00:39:34 +0000
-Message-ID: <248029.merged.1691627974@nixpkgs.nixlore.dev>
-In-Reply-To: <248029@nixpkgs.nixlore.dev>
-References: <248029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20230711 -> 20230723
+Date: Thu, 10 Aug 2023 00:41:03 +0000
+Message-ID: <247988.merged.1691628063@nixpkgs.nixlore.dev>
+In-Reply-To: <247988@nixpkgs.nixlore.dev>
+References: <247988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248029
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247988
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 553fde8b523f1c1d8c46d6232a2d271fab9b8522.
+Merged into master as 0706a28c362e63c0a86f691ac788deb88ed91bf0.
