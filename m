@@ -1,22 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] termusic: 0.7.10 -> 0.7.11
-Date: Thu, 10 Aug 2023 17:01:04 +0000
-Message-ID: <247425.rc1290430942@nixpkgs.nixlore.dev>
-In-Reply-To: <247425.rc1290401227@nixpkgs.nixlore.dev>
-References: <247425@nixpkgs.nixlore.dev> <247425.rc1290401227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs: update to 29.1
+Date: Thu, 10 Aug 2023 17:13:52 +0000
+Message-ID: <247357.c1673603342@nixpkgs.nixlore.dev>
+In-Reply-To: <247357@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425#discussion_r1290430942
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1673603342
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
-> @@ -47,6 +48,7 @@ rustPlatform.buildRustPackage rec {
->      darwin.apple_sdk.frameworks.IOKit
->      darwin.apple_sdk.frameworks.MediaPlayer
->      darwin.apple_sdk.frameworks.Security
-> +    SystemConfiguration
+That being said, I will squash everything and unsquash later:
 
-No problem :)
+1. Refactor `metaFor`
+2. Update emacs29 mainline
+3. Update emacs29 macport
+4. Expose them to top-level
+5. Release notes
