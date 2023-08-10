@@ -1,43 +1,37 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python310Packages.pynndescent: relax numba version
-Date: Thu, 10 Aug 2023 08:12:35 +0000
-Message-ID: <248314.patch.3b6685c62373@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python310Packages.umap-learn: relax numba version
+Date: Thu, 10 Aug 2023 08:12:36 +0000
+Message-ID: <248314.patch.40420c1d3c1f@nixpkgs.nixlore.dev>
 In-Reply-To: <248314@nixpkgs.nixlore.dev>
 References: <248314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248314/commits/3b6685c623733af615339682a2e5cf031a38582b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248314/commits/40420c1d3c1f54726b1f50d04377e539eeca4de6
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pynndescent/default.nix      | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../python-modules/umap-learn/default.nix     | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pynndescent/default.nix b/pkgs/development/python-modules/pynndescent/default.nix
-index b7075b9619d7..6dfb6c21dfe7 100644
---- a/pkgs/development/python-modules/pynndescent/default.nix
-+++ b/pkgs/development/python-modules/pynndescent/default.nix
-@@ -10,6 +10,7 @@
- , scipy
+diff --git a/pkgs/development/python-modules/umap-learn/default.nix b/pkgs/development/python-modules/umap-learn/default.nix
+index 04d3bd6fd9f4..0a7902403d2d 100644
+--- a/pkgs/development/python-modules/umap-learn/default.nix
++++ b/pkgs/development/python-modules/umap-learn/default.nix
+@@ -8,6 +8,7 @@
+ , pynndescent
  , pytestCheckHook
  , pythonOlder
 +, pythonRelaxDepsHook
- }:
- 
- buildPythonPackage rec {
-@@ -36,6 +37,22 @@ buildPythonPackage rec {
+ , scikit-learn
+ , scipy
+ , tensorflow
+@@ -59,6 +60,16 @@ buildPythonPackage rec {
      })
    ];
  
-+  postPatch = ''
-+    # fix scipy 1.11 compat
-+    substituteInPlace pynndescent/tests/test_distances.py \
-+      --replace '"kulsinski",' ""
-+  '';
-+
 +  nativeBuildInputs = [
 +    pythonRelaxDepsHook
 +  ];
@@ -49,5 +43,23 @@ index b7075b9619d7..6dfb6c21dfe7 100644
 +  ];
 +
    propagatedBuildInputs = [
-     joblib
-     llvmlite
+     numba
+     numpy
+@@ -90,6 +101,17 @@ buildPythonPackage rec {
+ 
+     # tensorflow maybe incompatible? https://github.com/lmcinnes/umap/issues/821
+     "test_save_load"
++
++    # incompatible with numpy 1.25
++    "test_tsw_spectral_init"
++    # incompatible with scipy 1.11
++    "test_kulsinski"
++    "test_sparse_kulsinski"
++    # incompatible with sklearn 1.3
++    "test_composite_trustworthiness"
++    "test_multi_component_layout"
++    "test_multi_component_layout_precomputed"
++    "test_precomputed_knn_on_iris"
+   ];
+ 
+   meta = with lib; {
