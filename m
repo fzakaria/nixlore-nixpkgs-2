@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egglog: unstable-2023-07-19 -> unstable-2023-08-09
-Date: Thu, 10 Aug 2023 05:08:07 +0000
-Message-ID: <248197.merged.1691644087@nixpkgs.nixlore.dev>
-In-Reply-To: <248197@nixpkgs.nixlore.dev>
-References: <248197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sozu: update platforms
+Date: Thu, 10 Aug 2023 05:08:25 +0000
+Message-ID: <248205.merged.1691644105@nixpkgs.nixlore.dev>
+In-Reply-To: <248205@nixpkgs.nixlore.dev>
+References: <248205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248205
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62a54fdabf52859d84fde373fd46366f9c1cd3c2.
+Merged into master as 4bed7c1424f73d0e99ec71effde4cf577e5095db.
