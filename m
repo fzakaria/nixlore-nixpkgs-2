@@ -1,22 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst123: init at 0.4.1
-Date: Thu, 10 Aug 2023 19:29:05 +0000
-Message-ID: <248105.rc1290590596@nixpkgs.nixlore.dev>
-In-Reply-To: <248105.patch.07be410fd2bd@nixpkgs.nixlore.dev>
-References: <248105@nixpkgs.nixlore.dev> <248105.patch.07be410fd2bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapper: add meta.mainProgram
+Date: Thu, 10 Aug 2023 19:29:36 +0000
+Message-ID: <248404.merged.1691695776@nixpkgs.nixlore.dev>
+In-Reply-To: <248404@nixpkgs.nixlore.dev>
+References: <248404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248105#discussion_r1290590596
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248404
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -16266,6 +16266,12 @@
->      github = "sweenu";
->      githubId = 7051978;
->    };
-> +  swesterfeld = {
-
-Split this in a separate commit - no need to open a PR.
+Merged into master as 17d3e8cf09f9225e0f73966811b61dc6f2785489.
