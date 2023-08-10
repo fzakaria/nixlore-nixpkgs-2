@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: Move options into now freeForm extraOptions
-Date: Tue, 08 Aug 2023 13:23:21 +0000
-Message-ID: <212430.c1669608999@nixpkgs.nixlore.dev>
-In-Reply-To: <212430@nixpkgs.nixlore.dev>
-References: <212430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flutter.engine: init
+Date: Thu, 10 Aug 2023 17:42:07 +0000
+Message-ID: <212328.c1673641636@nixpkgs.nixlore.dev>
+In-Reply-To: <212328@nixpkgs.nixlore.dev>
+References: <212328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212430#issuecomment-1669608999
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212328#issuecomment-1673641636
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dont know why building nixos manual fails :(
+I've marked the package as broken on `aarch64-linux` until https://github.com/flutter/flutter/issues/132151 is fixed. However, `x86_64-linux` works which applies to most people. This PR is now ready.
