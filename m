@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.tensorboardx: 2.5.1 -> 2.6.2; unbreak
-Date: Thu, 10 Aug 2023 16:36:59 +0000
-Message-ID: <248371.rc1290402190@nixpkgs.nixlore.dev>
-In-Reply-To: <248371.rc1290376713@nixpkgs.nixlore.dev>
-References: <248371@nixpkgs.nixlore.dev> <248371.rc1290376713@nixpkgs.nixlore.dev>
+Date: Thu, 10 Aug 2023 16:37:06 +0000
+Message-ID: <248371.rc1290402456@nixpkgs.nixlore.dev>
+In-Reply-To: <248371.rc1290379225@nixpkgs.nixlore.dev>
+References: <248371@nixpkgs.nixlore.dev> <248371.rc1290379225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248371#discussion_r1290402190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248371#discussion_r1290402456
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/tensorboardx/default.nix b/pkgs/development/python-modules/tensorboardx/default.nix
 > @@ -105,9 +74,12 @@ buildPythonPackage rec {
 > [...]
+>    ];
 >  
 > +  pythonImportsCheck = [ "tensorboardX" ];
 > +
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 >      description = "Library for writing tensorboard-compatible logs";
 > -    homepage = "https://github.com/lanpa/tensorboardX";
 > +    homepage = "https://tensorboardx.readthedocs.io";
-> +    changelog = "https://github.com/lanpa/tensorboardX/releases/tag/${version}";
 
-Changed!
+Sure, done.
