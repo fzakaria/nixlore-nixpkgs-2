@@ -1,102 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lisbonjoker" <lisbonjoker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.mkdnflow-nvim: init at 2023-07-05
-Date: Thu, 10 Aug 2023 14:08:15 +0000
-Message-ID: <248356.c1673294995@nixpkgs.nixlore.dev>
-In-Reply-To: <248356@nixpkgs.nixlore.dev>
-References: <248356@nixpkgs.nixlore.dev>
+Subject: Package request: Chicago95
+Date: Thu, 10 Aug 2023 14:15:09 +0000
+Message-ID: <248361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248356#issuecomment-1673294995
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248361
+X-GitHub-Login: lisbonjoker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  84 packages built:
+The best XFCE/GTK2/GTK3 Windows 95 based theme for Linux. 
 
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.alpha-nvim
-- vimPlugins.auto-session
-- vimPlugins.barbecue-nvim
-- vimPlugins.clangd_extensions-nvim
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-digraphs
-- vimPlugins.cmp-fish
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-git
-- vimPlugins.cmp-greek
-- vimPlugins.cmp-look
-- vimPlugins.cmp-neosnippet
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-nvim-lsp-signature-help
-- vimPlugins.cmp-nvim-tags
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-rg
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-tmux
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.cmp-zsh
-- vimPlugins.completion-treesitter
-- vimPlugins.copilot-cmp
-- vimPlugins.dressing-nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.elixir-tools-nvim
-- vimPlugins.flatten-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-hoogle-vim
-- vimPlugins.fzf-vim
-- vimPlugins.hex-nvim
-- vimPlugins.highlight-undo-nvim
-- vimPlugins.hotpot-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neogit
-- vimPlugins.neoscroll-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-cokeline
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.arduino
-- vimPlugins.nvim-treesitter-parsers.c
-- vimPlugins.nvim-treesitter-parsers.chatito
-- vimPlugins.nvim-treesitter-parsers.cpp
-- vimPlugins.nvim-treesitter-parsers.cuda
-- vimPlugins.nvim-treesitter-parsers.gitattributes
-- vimPlugins.nvim-treesitter-parsers.jsonnet
-- vimPlugins.nvim-treesitter-parsers.pem
-- vimPlugins.nvim-treesitter-parsers.wing
-- vimPlugins.nvim-web-devicons
-- vimPlugins.octo-nvim
-- vimPlugins.orgmode
-- vimPlugins.playground
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.splitjoin-vim
-- vimPlugins.ssr
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.vim-fzf-coauthorship
-- vimPlugins.vim-which-key
-- vimPlugins.vim-zettel
-- vimPlugins.wiki-vim
+**Metadata**
+
+* homepage URL: https://github.com/grassmunk/Chicago95
+* source URL: https://github.com/grassmunk/Chicago95
+* license: GPL-3.0+/MIT
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248361
