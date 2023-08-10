@@ -1,63 +1,59 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python310Packages.librosa: relax numba version
-Date: Thu, 10 Aug 2023 08:12:31 +0000
-Message-ID: <248314.patch.2da6681e90bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python310Packages.awkward: relax numba version
+Date: Thu, 10 Aug 2023 08:12:32 +0000
+Message-ID: <248314.patch.325f88370f97@nixpkgs.nixlore.dev>
 In-Reply-To: <248314@nixpkgs.nixlore.dev>
 References: <248314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248314/commits/2da6681e90bb752486f7094443a06b5bf1e21b43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248314/commits/325f88370f97c16892e19fbe5ee6ccf2fcc7bcc2
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and patch for scipy>=1.11
 ---
- .../python-modules/librosa/default.nix          | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../python-modules/awkward/default.nix           |  6 ++++++
+ .../awkward/relax-numba-version.patch            | 16 ++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/awkward/relax-numba-version.patch
 
-diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
-index b00c895fd785..eb3a78023fcf 100644
---- a/pkgs/development/python-modules/librosa/default.nix
-+++ b/pkgs/development/python-modules/librosa/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
-+, pythonRelaxDepsHook
- 
- # build-system
- , setuptools
-@@ -43,8 +45,17 @@ buildPythonPackage rec {
-     hash = "sha256-MXzPIcbG8b1JwhEyAZG4DRObGaHq+ipVHMrZCzaxLdE=";
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+index 27bd89a039f2..78969ed55959 100644
+--- a/pkgs/development/python-modules/awkward/default.nix
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -24,6 +24,12 @@ buildPythonPackage rec {
+     hash = "sha256-v06mYdoP/WfIfz6x6+MJvS4YOsTsyWqhCyAykZ1d5v4=";
    };
  
 +  patches = [
-+    (fetchpatch {
-+      name = "support-scipy-1.11.patch";
-+      url = "https://github.com/librosa/librosa/commit/12dee8eabed7df14c5622b52c05393ddfeb11f4b.patch";
-+      hash = "sha256-JxTXU0Mc+QYpsafjoGLaIccD7EdCYJvIVianeosYpw4=";
-+    })
++    # the version of numba may not be set correctly until the next release, 0.58
++    # see the comment of https://github.com/NixOS/nixpkgs/pull/247678
++    ./relax-numba-version.patch
 +  ];
 +
    nativeBuildInputs = [
-     setuptools
-+    pythonRelaxDepsHook
-   ];
- 
-   postPatch = ''
-@@ -52,6 +63,12 @@ buildPythonPackage rec {
-       --replace "--cov-report term-missing --cov librosa --cov-report=xml " ""
-   '';
- 
-+  pythonRelaxDeps = [
-+    # the version of numba may not be set correctly until the next release, 0.58
-+    # see the comment of https://github.com/NixOS/nixpkgs/pull/247678
-+    "numba"
-+  ];
-+
-   propagatedBuildInputs = [
-     audioread
-     decorator
+     hatch-fancy-pypi-readme
+     hatchling
+diff --git a/pkgs/development/python-modules/awkward/relax-numba-version.patch b/pkgs/development/python-modules/awkward/relax-numba-version.patch
+new file mode 100644
+index 000000000000..1be11a7df463
+--- /dev/null
++++ b/pkgs/development/python-modules/awkward/relax-numba-version.patch
+@@ -0,0 +1,16 @@
++diff --git a/src/awkward/numba.py b/src/awkward/numba.py
++index 12664116..948dbf60 100644
++--- a/src/awkward/numba.py
+++++ b/src/awkward/numba.py
++@@ -28,11 +28,6 @@ conda install numba"""
++         ) from err
++ 
++     if not _has_checked_version:
++-        if parse_version(numba.__version__) < parse_version("0.50"):
++-            raise ImportError(
++-                "Awkward Array can only work with numba 0.50 or later "
++-                "(you have version {})".format(numba.__version__)
++-            )
++         _has_checked_version = True
++ 
++     _register()
