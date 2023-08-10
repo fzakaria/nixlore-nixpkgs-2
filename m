@@ -1,37 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdrPlugins.softhddevice: 1.11.1 -> 1.11.2
-Date: Thu, 10 Aug 2023 04:36:14 +0000
-Message-ID: <248277.patch.5663dc29dc39@nixpkgs.nixlore.dev>
-In-Reply-To: <248277@nixpkgs.nixlore.dev>
-References: <248277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Change `types.string` error to a warning instead
+Date: Thu, 10 Aug 2023 04:39:14 +0000
+Message-ID: <248278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248277/commits/5663dc29dc39c9ae8dec41b9f7655c30f0c2eab3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248278
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vdr/softhddevice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+For one, reverts https://github.com/NixOS/nixpkgs/pull/247848.
 
-diff --git a/pkgs/applications/video/vdr/softhddevice/default.nix b/pkgs/applications/video/vdr/softhddevice/default.nix
-index 1be01e63fc58..f4630dda62ed 100644
---- a/pkgs/applications/video/vdr/softhddevice/default.nix
-+++ b/pkgs/applications/video/vdr/softhddevice/default.nix
-@@ -12,12 +12,12 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "vdr-softhddevice";
--  version = "1.11.1";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "ua0lnj";
-     repo = "vdr-plugin-softhddevice";
--    sha256 = "sha256-+itSxkyst/KJzyT8ALJkCKumrHHKiWfnvikonwexgnc=";
-+    sha256 = "sha256-V/jkwj/FWgebT4w/n9R5p5xiRNacTolnS3/SYy7FJwA=";
-     rev = "v${version}";
-   };
- 
+This was a bit too ambitious, as reported in https://github.com/NixOS/nixpkgs/pull/247937 and other issues, because no warnings were previously triggered when `string` was nested e.g. `attrsOf string`, `nullOr string`, etc.
+
+Support for nested type deprecation warnings was introduced in https://github.com/NixOS/nixpkgs/pull/99132, but had to be reverted in https://github.com/NixOS/nixpkgs/pull/121816 because it caused infinite recursion for some users, and I couldn't remember that it was reverted.
+
+Instead this PR switches `strings` to emit a warning using `lib.warn` instead. This will cause a poorer error message without option location information, but it will catch all uses of its use, hopefully allowing an actual error within a few years, any day now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248278
+base-commit: b4c7b7e5aab416e39eeed8944b64416a71fca0d4
