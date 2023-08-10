@@ -1,42 +1,39 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scaleft: 1.45.4 -> 1.67.4
-Date: Thu, 10 Aug 2023 12:16:29 +0000
-Message-ID: <248341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scaleft: 1.45.4 -> 1.67.4
+Date: Thu, 10 Aug 2023 12:16:30 +0000
+Message-ID: <248341.patch.0f2fff269d77@nixpkgs.nixlore.dev>
+In-Reply-To: <248341@nixpkgs.nixlore.dev>
+References: <248341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248341/commits/0f2fff269d775522836c92ea02bb6298274a50a5
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-no change log available
-
-I've also added a passthru test that will fail if there is no version output or it is not equal to the pattern `sft version ${version}`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248341
-base-commit: e7eb1f799cce31b7acfc694348e4daf9300acd41
+ pkgs/applications/networking/scaleft/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/scaleft/default.nix b/pkgs/applications/networking/scaleft/default.nix
+index 1f340a703611..ca6ccb5561b5 100644
+--- a/pkgs/applications/networking/scaleft/default.nix
++++ b/pkgs/applications/networking/scaleft/default.nix
+@@ -1,13 +1,13 @@
+-{ lib, stdenv, fetchurl, rpmextract, patchelf, bash }:
++{ lib, stdenv, fetchurl, rpmextract, patchelf, bash, testers, scaleft }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "scaleft";
+-  version = "1.45.4";
++  version = "1.67.4";
+ 
+   src =
+     fetchurl {
+       url = "http://pkg.scaleft.com/rpm/scaleft-client-tools-${version}-1.x86_64.rpm";
+-      sha256 = "1yskybjba9ljy1wazddgrm7a4cc72i1xbk7sxnjpcq4hdy3b50l0";
++      sha256 = "kRCShTMKf5qKFth/8H8XHLj12YIVQ9G5f2MvVJRtyDs=";
+     };
+ 
+   nativeBuildInputs = [ patchelf rpmextract ];
