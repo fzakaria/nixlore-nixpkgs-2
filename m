@@ -1,30 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add python-modules/re-wx 0.0.10
-Date: Tue, 08 Aug 2023 17:23:35 +0000
-Message-ID: <206829.rc1287439315@nixpkgs.nixlore.dev>
-In-Reply-To: <206829.patch.8719deafec64@nixpkgs.nixlore.dev>
-References: <206829@nixpkgs.nixlore.dev> <206829.patch.8719deafec64@nixpkgs.nixlore.dev>
+Subject: Re: enable lxd socket and not service
+Date: Thu, 10 Aug 2023 19:17:35 +0000
+Message-ID: <207048.c1673775537@nixpkgs.nixlore.dev>
+In-Reply-To: <207048@nixpkgs.nixlore.dev>
+References: <207048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/206829#discussion_r1287439315
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/207048#issuecomment-1673775537
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/re-wx/default.nix b/pkgs/development/python-modules/re-wx/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +, fetchPypi
-> +, wxPython_4_2
-> +, pytest
-> +}:
-> +
-> +buildPythonPackage rec {
-> +    pname = "re-wx";
-> +    version = "0.0.10";
-
-```suggestion
-    version = "0.0.10";
-    format = "setuptools";
-```
+Using `systemd.services.lxd.wantedBy = lib.mkForce [];` is the best way to handle this.
