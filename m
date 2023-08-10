@@ -1,52 +1,102 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.dvc-objects: 0.24.1 -> 0.25.0, python310Packages.dvc-data: 2.12.1 -> 2.12.2
-Date: Thu, 10 Aug 2023 14:05:29 +0000
-Message-ID: <248349.c1673290181@nixpkgs.nixlore.dev>
-In-Reply-To: <248349@nixpkgs.nixlore.dev>
-References: <248349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.mkdnflow-nvim: init at 2023-07-05
+Date: Thu, 10 Aug 2023 14:08:15 +0000
+Message-ID: <248356.c1673294995@nixpkgs.nixlore.dev>
+In-Reply-To: <248356@nixpkgs.nixlore.dev>
+References: <248356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248349#issuecomment-1673290181
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248356#issuecomment-1673294995
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 248356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  34 packages built:
+  84 packages built:
 
-- dvc (python310Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python310Packages.dvc.dist)
-- python310Packages.dvc-azure
-- python310Packages.dvc-azure.dist
-- python310Packages.dvc-data
-- python310Packages.dvc-data.dist
-- python310Packages.dvc-gs
-- python310Packages.dvc-gs.dist
-- python310Packages.dvc-http
-- python310Packages.dvc-http.dist
-- python310Packages.dvc-objects
-- python310Packages.dvc-objects.dist
-- python310Packages.dvc-s3
-- python310Packages.dvc-s3.dist
-- python310Packages.dvc-ssh
-- python310Packages.dvc-ssh.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python311Packages.dvc-azure
-- python311Packages.dvc-azure.dist
-- python311Packages.dvc-data
-- python311Packages.dvc-data.dist
-- python311Packages.dvc-gs
-- python311Packages.dvc-gs.dist
-- python311Packages.dvc-http
-- python311Packages.dvc-http.dist
-- python311Packages.dvc-objects
-- python311Packages.dvc-objects.dist
-- python311Packages.dvc-s3
-- python311Packages.dvc-s3.dist
-- python311Packages.dvc-ssh
-- python311Packages.dvc-ssh.dist
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.auto-session
+- vimPlugins.barbecue-nvim
+- vimPlugins.clangd_extensions-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-dictionary
+- vimPlugins.cmp-digraphs
+- vimPlugins.cmp-fish
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-greek
+- vimPlugins.cmp-look
+- vimPlugins.cmp-neosnippet
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-nvim-lsp-signature-help
+- vimPlugins.cmp-nvim-tags
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-rg
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-tmux
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.cmp-zsh
+- vimPlugins.completion-treesitter
+- vimPlugins.copilot-cmp
+- vimPlugins.dressing-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.elixir-tools-nvim
+- vimPlugins.flatten-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-vim
+- vimPlugins.hex-nvim
+- vimPlugins.highlight-undo-nvim
+- vimPlugins.hotpot-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neoscroll-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-cokeline
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.arduino
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.chatito
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.gitattributes
+- vimPlugins.nvim-treesitter-parsers.jsonnet
+- vimPlugins.nvim-treesitter-parsers.pem
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-web-devicons
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.splitjoin-vim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-which-key
+- vimPlugins.vim-zettel
+- vimPlugins.wiki-vim
