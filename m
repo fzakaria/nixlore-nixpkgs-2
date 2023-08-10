@@ -1,141 +1,94 @@
 From: "Vincent Haupert" <vincent@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/amd.sev: add `hardware.cpu.amd.sevGuest` option
-Date: Thu, 10 Aug 2023 14:47:09 +0000
-Message-ID: <248372.patch.e22dff17f502@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/amd.sev: add test
+Date: Thu, 10 Aug 2023 14:47:10 +0000
+Message-ID: <248372.patch.f13bf0c0d4ae@nixpkgs.nixlore.dev>
 In-Reply-To: <248372@nixpkgs.nixlore.dev>
 References: <248372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248372/commits/e22dff17f502154b89994c07c7edd7a34925db65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248372/commits/f13bf0c0d4ae69ef5752cfc0489019451f319e01
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow setting the owner, group and mode of the `/dev/sev-guest` device,
-similar to what is already possible for `/dev/sev` through the
-`hardware.cpu.amd.sev` options.
-
-The `/dev/sev` device is available to AMD SEV hosts, e.g., to start an
-AMD SEV-SNP guest. In contrast, the `/dev/sev-guest` device is only
-available within SEV-SNP guests. The guest uses the device, for example,
-to request an attestation report. Linux has in-tree support for SEV-SNP
-guests since 5.19.
 ---
- nixos/modules/hardware/cpu/amd-sev.nix | 89 +++++++++++++++++---------
- 1 file changed, 59 insertions(+), 30 deletions(-)
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/amd-sev.nix   | 56 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 nixos/tests/amd-sev.nix
 
-diff --git a/nixos/modules/hardware/cpu/amd-sev.nix b/nixos/modules/hardware/cpu/amd-sev.nix
-index 28ee07f005ba..08e1de496383 100644
---- a/nixos/modules/hardware/cpu/amd-sev.nix
-+++ b/nixos/modules/hardware/cpu/amd-sev.nix
-@@ -1,37 +1,43 @@
--{ config, lib, ... }:
-+{ config, options, lib, ... }:
- with lib;
- let
--  cfg = config.hardware.cpu.amd.sev;
--  defaultGroup = "sev";
--in
--  with lib; {
--    options.hardware.cpu.amd.sev = {
--      enable = mkEnableOption (lib.mdDoc "access to the AMD SEV device");
--      user = mkOption {
--        description = lib.mdDoc "Owner to assign to the SEV device.";
--        type = types.str;
--        default = "root";
--      };
--      group = mkOption {
--        description = lib.mdDoc "Group to assign to the SEV device.";
--        type = types.str;
--        default = defaultGroup;
--      };
--      mode = mkOption {
--        description = lib.mdDoc "Mode to set for the SEV device.";
--        type = types.str;
--        default = "0660";
--      };
-+  cfgSev = config.hardware.cpu.amd.sev;
-+  cfgSevGuest = config.hardware.cpu.amd.sevGuest;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 30ea7c70026f..24457ca32713 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -109,6 +109,7 @@ in {
+   allTerminfo = handleTest ./all-terminfo.nix {};
+   alps = handleTest ./alps.nix {};
+   amazon-init-shell = handleTest ./amazon-init-shell.nix {};
++  amd-sev = runTest ./amd-sev.nix;
+   anbox = runTest ./anbox.nix;
+   anuko-time-tracker = handleTest ./anuko-time-tracker.nix {};
+   apcupsd = handleTest ./apcupsd.nix {};
+diff --git a/nixos/tests/amd-sev.nix b/nixos/tests/amd-sev.nix
+new file mode 100644
+index 000000000000..bf9a50c10d0d
+--- /dev/null
++++ b/nixos/tests/amd-sev.nix
+@@ -0,0 +1,56 @@
++{ lib, ... }: {
++  name = "amd-sev";
++  meta = {
++    maintainers = with lib.maintainers; [ trundle veehaitch ];
++  };
 +
-+  optionsFor = device: group: {
-+    enable = mkEnableOption (lib.mdDoc "access to the AMD ${device} device");
-+    user = mkOption {
-+      description = lib.mdDoc "Owner to assign to the ${device} device.";
-+      type = types.str;
-+      default = "root";
-+    };
-+    group = mkOption {
-+      description = lib.mdDoc "Group to assign to the ${device} device.";
-+      type = types.str;
-+      default = group;
-     };
-+    mode = mkOption {
-+      description = lib.mdDoc "Mode to set for the ${device} device.";
-+      type = types.str;
-+      default = "0660";
++  nodes.machine = { lib, ... }: {
++    hardware.cpu.amd.sev.enable = true;
++    hardware.cpu.amd.sevGuest.enable = true;
++
++    specialisation.sevCustomUserGroup.configuration = {
++      users.groups.sevtest = { };
++
++      hardware.cpu.amd.sev = {
++        enable = true;
++        group = "root";
++        mode = "0600";
++      };
++      hardware.cpu.amd.sevGuest = {
++        enable = true;
++        group = "sevtest";
++      };
 +    };
 +  };
-+in
-+with lib; {
-+  options.hardware.cpu.amd.sev = optionsFor "SEV" "sev";
 +
-+  options.hardware.cpu.amd.sevGuest = optionsFor "SEV guest" "sev-guest";
- 
--    config = mkIf cfg.enable {
-+  config = mkMerge [
-+    # /dev/sev
-+    (mkIf cfgSev.enable {
-       assertions = [
-         {
--          assertion = hasAttr cfg.user config.users.users;
-+          assertion = hasAttr cfgSev.user config.users.users;
-           message = "Given user does not exist";
-         }
-         {
--          assertion = (cfg.group == defaultGroup) || (hasAttr cfg.group config.users.groups);
-+          assertion = (cfgSev.group == options.hardware.cpu.amd.sev.group.default) || (hasAttr cfgSev.group config.users.groups);
-           message = "Given group does not exist";
-         }
-       ];
-@@ -40,12 +46,35 @@ in
-         options kvm_amd sev=1
-       '';
- 
--      users.groups = optionalAttrs (cfg.group == defaultGroup) {
--        "${cfg.group}" = {};
-+      users.groups = optionalAttrs (cfgSev.group == options.hardware.cpu.amd.sev.group.default) {
-+        "${cfgSev.group}" = { };
-       };
- 
--      services.udev.extraRules = with cfg; ''
-+      services.udev.extraRules = with cfgSev; ''
-         KERNEL=="sev", OWNER="${user}", GROUP="${group}", MODE="${mode}"
-       '';
--    };
--  }
-+    })
++  testScript = { nodes, ... }:
++    let
++      specialisations = "${nodes.machine.system.build.toplevel}/specialisation";
++    in
++    ''
++      machine.wait_for_unit("multi-user.target")
 +
-+    # /dev/sev-guest
-+    (mkIf cfgSevGuest.enable {
-+      assertions = [
-+        {
-+          assertion = hasAttr cfgSevGuest.user config.users.users;
-+          message = "Given user does not exist";
-+        }
-+        {
-+          assertion = (cfgSevGuest.group == options.hardware.cpu.amd.sevGuest.group.default) || (hasAttr cfgSevGuest.group config.users.groups);
-+          message = "Given group does not exist";
-+        }
-+      ];
++      with subtest("Check default settings"):
++        out = machine.succeed("cat /etc/udev/rules.d/99-local.rules")
++        assert 'KERNEL=="sev", OWNER="root", GROUP="sev", MODE="0660"' in out
++        assert 'KERNEL=="sev-guest", OWNER="root", GROUP="sev-guest", MODE="0660"' in out
 +
-+      users.groups = optionalAttrs (cfgSevGuest.group == options.hardware.cpu.amd.sevGuest.group.default) {
-+        "${cfgSevGuest.group}" = { };
-+      };
++        out = machine.succeed("cat /etc/group")
++        assert "sev:" in out
++        assert "sev-guest:" in out
++        assert "sevtest:" not in out
 +
-+      services.udev.extraRules = with cfgSevGuest; ''
-+        KERNEL=="sev-guest", OWNER="${user}", GROUP="${group}", MODE="${mode}"
-+      '';
-+    })
-+  ];
++      with subtest("Activate configuration with custom user/group"):
++        machine.succeed('${specialisations}/sevCustomUserGroup/bin/switch-to-configuration test')
++
++      with subtest("Check custom user and group"):
++        out = machine.succeed("cat /etc/udev/rules.d/99-local.rules")
++        assert 'KERNEL=="sev", OWNER="root", GROUP="root", MODE="0600"' in out
++        assert 'KERNEL=="sev-guest", OWNER="root", GROUP="sevtest", MODE="0660"' in out
++
++        out = machine.succeed("cat /etc/group")
++        assert "sev:" not in out
++        assert "sev-guest:" not in out
++        assert "sevtest:" in out
++    '';
 +}
