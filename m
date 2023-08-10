@@ -1,40 +1,38 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kaniko: 1.12.1 -> 1.13.0
-Date: Thu, 10 Aug 2023 06:32:40 +0000
-Message-ID: <248298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kaniko: 1.12.1 -> 1.13.0
+Date: Thu, 10 Aug 2023 06:32:41 +0000
+Message-ID: <248298.patch.9c2e30ce4fac@nixpkgs.nixlore.dev>
+In-Reply-To: <248298@nixpkgs.nixlore.dev>
+References: <248298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248298/commits/9c2e30ce4facebc2f6684e234305d6b929fc8722
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Full changelog: https://github.com/GoogleContainerTools/kaniko/compare/v1.12.1...v1.13.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248298
-base-commit: 0ebcffc86a8ec71c945bc9ebdf59adc3703bacb9
+ pkgs/applications/networking/cluster/kaniko/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kaniko/default.nix b/pkgs/applications/networking/cluster/kaniko/default.nix
+index 1ebc27854c52..427bc8868e73 100644
+--- a/pkgs/applications/networking/cluster/kaniko/default.nix
++++ b/pkgs/applications/networking/cluster/kaniko/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule rec {
+   pname = "kaniko";
+-  version = "1.12.1";
++  version = "1.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "GoogleContainerTools";
+     repo = "kaniko";
+     rev = "v${version}";
+-    hash = "sha256-RMkIqz0k/5XWa/QjmjBCst4od4mzR9KTCLZrI/HYtMk=";
++    hash = "sha256-bzMhK60BwJ7A1sGV0rutLOfgvbH/deDQNFZ8BB1hREc=";
+   };
+ 
+   vendorHash = null;
