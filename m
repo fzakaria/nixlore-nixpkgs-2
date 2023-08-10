@@ -1,66 +1,97 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sabctools: init at 7.0.2
-Date: Thu, 10 Aug 2023 19:54:33 +0000
-Message-ID: <248411.patch.457598e564e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sabnbzd: 3.7.2 -> 4.0.3
+Date: Thu, 10 Aug 2023 19:54:34 +0000
+Message-ID: <248411.patch.27b97ff707a7@nixpkgs.nixlore.dev>
 In-Reply-To: <248411@nixpkgs.nixlore.dev>
 References: <248411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248411/commits/457598e564e8af0f6993afbe1178533d2e52d894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248411/commits/27b97ff707a797615e0436cc818269bbecff1d25
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sabctools/default.nix      | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/sabctools/default.nix
+ pkgs/servers/sabnzbd/default.nix | 37 ++++++++++++++++++++++++++------
+ 1 file changed, 30 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sabctools/default.nix b/pkgs/development/python-modules/sabctools/default.nix
-new file mode 100644
-index 000000000000..ce536c90c3d6
---- /dev/null
-+++ b/pkgs/development/python-modules/sabctools/default.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  sabnzbd,
-+}:
-+buildPythonPackage rec {
-+  pname = "sabctools";
-+  version = "7.0.2"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-AB5/McuOIDkhu7rtb3nFaqOTx3zwm92+3NEnH5HjzBo=";
-+  };
-+
-+  pythonImportsCheck = ["sabctools"];
-+
-+  passthru.tests = {inherit sabnzbd;};
-+
-+  meta = with lib; {
-+    description = "C implementations of functions for use within SABnzbd";
-+    homepage = "https://github.com/sabnzbd/sabctools";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [adamcstephens];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a8cd25ae69c..d06f283065fa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11264,6 +11264,8 @@ self: super: with self; {
+diff --git a/pkgs/servers/sabnzbd/default.nix b/pkgs/servers/sabnzbd/default.nix
+index a0a6eb72e743..67b55dd23f06 100644
+--- a/pkgs/servers/sabnzbd/default.nix
++++ b/pkgs/servers/sabnzbd/default.nix
+@@ -1,37 +1,60 @@
+ { lib, stdenv
++, coreutils
+ , fetchFromGitHub
+ , python3
+ , par2cmdline
+ , unzip
+ , unrar
+ , p7zip
++, util-linux
+ , makeWrapper
+ , nixosTests
+ }:
  
-   s3-credentials = callPackage ../development/python-modules/s3-credentials { };
+ let
+   pythonEnv = python3.withPackages(ps: with ps; [
++    babelfish
++    cffi
+     chardet
+     cheetah3
++    cheroot
+     cherrypy
+-    cryptography
+     configobj
++    cryptography
+     feedparser
+-    sabyenc3
+-    puremagic
+     guessit
++    jaraco-classes
++    jaraco-collections
++    jaraco-context
++    jaraco-functools
++    jaraco-text
++    more-itertools
++    notify2
++    orjson
++    portend
++    puremagic
++    pycparser
+     pysocks
++    python-dateutil
++    pytz
++    rebulk
++    sabctools
++    sabyenc3
++    sgmllib3k
++    six
++    tempora
++    zc_lockfile
+   ]);
+-  path = lib.makeBinPath [ par2cmdline unrar unzip p7zip ];
++  path = lib.makeBinPath [ coreutils par2cmdline unrar unzip p7zip util-linux ];
+ in stdenv.mkDerivation rec {
+-  version = "3.7.2";
++  version = "4.0.3";
+   pname = "sabnzbd";
  
-+  sabctools = callPackage ../development/python-modules/sabctools { };
-+
-   sabyenc3 = callPackage ../development/python-modules/sabyenc3 { };
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-1gGvdc6TJrkFIrN+TUL/7EejApgpgAQxnQbp8RMknHQ=";
++    sha256 = "sha256-6d/UGFuySgKvpqhGjzl007GS9yMgfgI3YwTxkxsCzew=";
+   };
  
-   sabyenc = callPackage ../development/python-modules/sabyenc { };
+   nativeBuildInputs = [ makeWrapper ];
+@@ -59,6 +82,6 @@ in stdenv.mkDerivation rec {
+     homepage = "https://sabnzbd.org";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = with lib.maintainers; [ fridh jojosch ];
++    maintainers = with lib.maintainers; [ fridh jojosch adamcstephens ];
+   };
+ }
