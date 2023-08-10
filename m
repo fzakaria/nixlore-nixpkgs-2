@@ -1,53 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ch1keen" <Ch1keen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] semgrep: 1.34.1 -> 1.35.0
-Date: Thu, 10 Aug 2023 14:57:09 +0000
-Message-ID: <248374.patch.c6b435d4787e@nixpkgs.nixlore.dev>
-In-Reply-To: <248374@nixpkgs.nixlore.dev>
-References: <248374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rubyPackages.pwntools: init at 1.2.1
+Date: Thu, 10 Aug 2023 14:57:12 +0000
+Message-ID: <248375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248374/commits/c6b435d4787e3950d02fa0a6cefde9476ba1db90
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248375
+X-GitHub-Login: Ch1keen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/semgrep/common.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/semgrep/common.nix b/pkgs/tools/security/semgrep/common.nix
-index 9a7efb9b0dc6..c144d7634cf7 100644
---- a/pkgs/tools/security/semgrep/common.nix
-+++ b/pkgs/tools/security/semgrep/common.nix
-@@ -1,9 +1,9 @@
- { lib }:
- 
- rec {
--  version = "1.34.1";
-+  version = "1.35.0";
- 
--  srcHash = "sha256-jbwG3Xyb/rEyz7aR51/pfc+bU/KY9k6BsByZg6KDY5s=";
-+  srcHash = "sha256-SUKswvY49Hxis5CwguXC5QSshG0sGKb23mz2IT1vNJI=";
- 
-   # submodule dependencies
-   # these are fetched so we:
-@@ -25,15 +25,15 @@ rec {
-   core = {
-     x86_64-linux = {
-       platform = "any";
--      hash = "sha256-XogITZZtuNmWBrCfL5qpHJNm6jFxzraZMXWhUotXA4c=";
-+      hash = "sha256-ZqSbiuVKGjH+2fB0ReSw07CzTDSK35a8Adstzrvh8zA=";
-     };
-     x86_64-darwin = {
-       platform = "macosx_10_14_x86_64";
--      hash = "sha256-YjV915SZ2L8t6huToErTHRd82m4I+evPyeuwpVzi26o=";
-+      hash = "sha256-MusoteFarPJm8eQO7T/LrXDWUV0Wx4nw80ZvjG7HHhM=";
-     };
-     aarch64-darwin = {
-       platform = "macosx_11_0_arm64";
--      hash = "sha256-BAnYYeUWosAorcHpqUMpRXJFl4NQDPbWTsykDN3w5UQ=";
-+      hash = "sha256-xN87fp5jqes/smMrtLbZowMIuTevpDJNFNeWdo0Seu4=";
-     };
-   };
- 
+The `pwntools-ruby` is a collection of libraries who want to use the [pwntools](https://github.com/Gallopsled/pwntools) with Ruby, not Python.
+
+- The first commit, `update`, is a result after I run `./maintainers/scripts/update-ruby-packages`
+- The second commit, `init at 1.2.1`, is a result after I add a single line in Gemfile and run the `update-ruby-packages` again.
+
+At the beginning, I simply added `pwntools` gem in the default Gemfile and run the update script. but it updates the other gems unexpectedly. so I thought splitting it into two commits would be better.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248375
+base-commit: 29f8e0616cd74cf46dabab498d3d5a39f8a52522
