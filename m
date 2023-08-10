@@ -1,36 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.todoist-api-python: remove attrs
-Date: Thu, 10 Aug 2023 13:07:57 +0000
-Message-ID: <248347.patch.8bf43a151f2f@nixpkgs.nixlore.dev>
-In-Reply-To: <248347@nixpkgs.nixlore.dev>
-References: <248347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pynina: 0.3.1 -> 0.3.2
+Date: Thu, 10 Aug 2023 13:08:05 +0000
+Message-ID: <248348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248347/commits/8bf43a151f2f05860b70a7000038cda2a0dbd2ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248348
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/todoist-api-python/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Changelog: https://gitlab.com/DeerMaximum/pynina/-/releases/0.3.2
 
-diff --git a/pkgs/development/python-modules/todoist-api-python/default.nix b/pkgs/development/python-modules/todoist-api-python/default.nix
-index 6b336642d8e7..d62f5b8ad2ac 100644
---- a/pkgs/development/python-modules/todoist-api-python/default.nix
-+++ b/pkgs/development/python-modules/todoist-api-python/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, attrs
- , buildPythonPackage
- , fetchFromGitHub
- , fetchpatch
-@@ -39,7 +38,6 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    attrs
-     requests
-   ];
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248348
+base-commit: 50b06dc5cb684f7d9b11cb335afb83a6c0c02762
