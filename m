@@ -1,63 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] protobufc: 1.4.1 -> unstable-2023-07-08
-Date: Thu, 10 Aug 2023 07:16:47 +0000
-Message-ID: <248306.patch.71f1732d40df@nixpkgs.nixlore.dev>
-In-Reply-To: <248306@nixpkgs.nixlore.dev>
-References: <248306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-wikitext: Add myself as maintainer
+Date: Thu, 10 Aug 2023 07:18:35 +0000
+Message-ID: <248307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248306/commits/71f1732d40df62d4a9467890e745424a28a27144
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248307
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/protobufc/default.nix | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/protobufc/default.nix b/pkgs/development/libraries/protobufc/default.nix
-index dc3b2c92f191..d152512783f0 100644
---- a/pkgs/development/libraries/protobufc/default.nix
-+++ b/pkgs/development/libraries/protobufc/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , autoreconfHook
- , pkg-config
- , protobuf
-@@ -11,28 +10,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "protobuf-c";
--  version = "1.4.1";
-+  version = "unstable-2023-07-08";
- 
-   src = fetchFromGitHub {
-     owner = "protobuf-c";
-     repo = "protobuf-c";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-TJCLzxozuZ8ynrBQ2lKyk03N+QA/lbOwywUjDUdTlbM=";
-+    rev = "fa86fddbd000316772d1deb5a8d1201fa7599ef7";
-+    hash = "sha256-pmqZYFREPgSrWPekymTglhtAv6gQR1gP3dOl3hqjYig=";
-   };
- 
--  patches = [
--    # https://github.com/protobuf-c/protobuf-c/pull/534
--    (fetchpatch {
--      url = "https://github.com/protobuf-c/protobuf-c/commit/a6c9ea5207aeac61c57b446ddf5a6b68308881d8.patch";
--      hash = "sha256-wTb8+YbvrCrOVpgthI5SJdG/CpQcOzCX4Bv47FPY804=";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   buildInputs = [ protobuf zlib ];
- 
--  PROTOC = lib.getExe buildPackages.protobuf;
-+  env.PROTOC = lib.getExe buildPackages.protobuf;
- 
-   meta = with lib; {
-     homepage = "https://github.com/protobuf-c/protobuf-c/";
+I'd like to add myself as a maintainer for this package since I would like to keep it up to date.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248307
+base-commit: d95075a378a0d6540377cc87e9e36007e9bbb711
