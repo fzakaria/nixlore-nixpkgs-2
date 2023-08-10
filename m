@@ -1,44 +1,53 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mediamtx: 0.23.8 -> 1.0.0, refactor module, add test
-Date: Thu, 10 Aug 2023 18:48:01 +0000
-Message-ID: <248405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mediamtx: 0.23.8 -> 1.0.0
+Date: Thu, 10 Aug 2023 18:48:02 +0000
+Message-ID: <248405.patch.9c5bcb988057@nixpkgs.nixlore.dev>
+In-Reply-To: <248405@nixpkgs.nixlore.dev>
+References: <248405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248405/commits/9c5bcb988057caeab3e3b5f149bbd4b72999c14f
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/bluenviron/mediamtx/releases/tag/v1.0.0
-
-The module was kind of a mess IMHO. Remove useless defaults, remove logs directory, added option to add the video group.
-
-@GrahamcOfBorg test mediamtx
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248405
-base-commit: 9d1d10a0bacc732b072ccc851b00ce4124afe45d
+ pkgs/servers/mediamtx/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/servers/mediamtx/default.nix b/pkgs/servers/mediamtx/default.nix
+index c51c2775c55f..c1d1ea909674 100644
+--- a/pkgs/servers/mediamtx/default.nix
++++ b/pkgs/servers/mediamtx/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "mediamtx";
+-  version = "0.23.8";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "aler9";
++    owner = "bluenviron";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ICH102Z18dbabXVYgxCX4JTQ75v0A9wx2pIsZHIXDFg=";
++    hash = "sha256-SKNCQu5uRAxKpQbceha50K4ShV7mE0VI1PGFVAlWq4Q=";
+   };
+ 
+-  vendorHash = "sha256-uqcv05AHwwPxrix+FWSWpV8vKFqKQsMn8qEgD71zgo8=";
++  vendorHash = "sha256-mPnAlFHCJKXOdmKP3Ff7cQJMStKtu4Sa7iYuot5/IKE=";
+ 
+   # Tests need docker
+   doCheck = false;
+@@ -29,7 +29,7 @@ buildGoModule rec {
+     ;
+     inherit (src.meta) homepage;
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    mainProgram = "mediamtx";
++    maintainers = with maintainers; [ fpletz ];
+   };
+-
+ }
