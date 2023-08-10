@@ -1,24 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
-Date: Thu, 10 Aug 2023 06:05:36 +0000
-Message-ID: <248118.rc1289597616@nixpkgs.nixlore.dev>
-In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
-References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `383e4b2b`
+Date: Thu, 10 Aug 2023 06:06:11 +0000
+Message-ID: <248271.c1672609802@nixpkgs.nixlore.dev>
+In-Reply-To: <248271@nixpkgs.nixlore.dev>
+References: <248271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1289597616
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248271#issuecomment-1672609802
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
-> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    doCheck = true;
-> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
-
-Thanks for the review, I have no idea on how things work on darwin.
-
-I'm testing another trick, without absolute paths.
+looks like a disk space failure
