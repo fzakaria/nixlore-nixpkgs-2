@@ -1,41 +1,39 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu-vm: make use of virtualisation.fileSystems optional
-Date: Thu, 10 Aug 2023 21:20:20 +0000
-Message-ID: <248418.patch.6c47f887b502@nixpkgs.nixlore.dev>
-In-Reply-To: <248418@nixpkgs.nixlore.dev>
-References: <248418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wget: add meta.mainProgram
+Date: Thu, 10 Aug 2023 21:20:59 +0000
+Message-ID: <248419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248418/commits/6c47f887b502e1ca42e09253f9387bcee77d3b95
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248419
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful for testing modules that set fileSystems, without
-altering them to set virtualisation.fileSystems instead.
----
- nixos/modules/virtualisation/qemu-vm.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
+Related PR: https://github.com/NixOS/nixpkgs/pull/246386
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index d0a5ddd87ccf..3e2069337d81 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -293,6 +293,7 @@ in
- 
-   options = {
- 
-+    virtualisation.overrideFilesystems = lib.mkEnableOption "overriding fileSystems with virtualisation.fileSystems" // { default = true; };
-     virtualisation.fileSystems = options.fileSystems;
- 
-     virtualisation.memorySize =
-@@ -1125,7 +1126,7 @@ in
-     # build-vm`) of a system configuration, where the regular value for the
-     # `fileSystems' attribute should be disregarded (since those filesystems
-     # don't necessarily exist in the VM).
--    fileSystems = mkVMOverride cfg.fileSystems;
-+    fileSystems = lib.mkIf cfg.overrideFilesystems (mkVMOverride cfg.fileSystems);
- 
-     virtualisation.fileSystems = let
-       mkSharedDir = tag: share:
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248419
+base-commit: 87cb27df4459adb64f7b81654ac258c301312f2e
