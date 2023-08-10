@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lls: 0.1.0 -> 0.2.0
-Date: Thu, 10 Aug 2023 18:35:04 +0000
-Message-ID: <248338.merged.1691692504@nixpkgs.nixlore.dev>
-In-Reply-To: <248338@nixpkgs.nixlore.dev>
-References: <248338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
+Date: Thu, 10 Aug 2023 18:35:06 +0000
+Message-ID: <248118.rc1290535275@nixpkgs.nixlore.dev>
+In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
+References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248338
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1290535275
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d1d10a0bacc732b072ccc851b00ce4124afe45d.
+> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
+> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    doCheck = true;
+> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
+
+Ok, therefore if `ln -s source ../../${finalAttrs.pname}` is working on linux, we should keep it for darwin, right ?
