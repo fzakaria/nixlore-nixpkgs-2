@@ -1,19 +1,24 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] streamdeck-ui: 2.0.6 -> 3.0.1
-Date: Thu, 10 Aug 2023 12:35:58 +0000
-Message-ID: <247618.c1673136496@nixpkgs.nixlore.dev>
-In-Reply-To: <247618@nixpkgs.nixlore.dev>
-References: <247618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.dvc: 3.8.1 -> 3.14.0
+Date: Thu, 10 Aug 2023 12:59:35 +0000
+Message-ID: <247914.c1673174368@nixpkgs.nixlore.dev>
+In-Reply-To: <247914@nixpkgs.nixlore.dev>
+References: <247914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247618#issuecomment-1673136496
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247914#issuecomment-1673174368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thanks for taking care of this - I attempted it myself but wasn't nearly that successful. I tried to check it out (as it appears to be broken-build at unstable anyway atm) but I fail with the following error I can't really explain as it is in propagatedBuildInputs and I tried adding it to nativeBuildInputs as well:
-```
-> ERROR: Could not find a version that satisfies the requirement pillow<10.0.0,>=9.4.0 (from streamdeck-linux-gui) (from versions: none)
-> ERROR: No matching distribution found for pillow<10.0.0,>=9.4.0
-```Maybe you can guide me some direction? :v:
+Result of `nixpkgs-review pr 247914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
