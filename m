@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "codec" <codec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `qt5 now uses makeScopeWithSplicing which does not have "overrideScope'"` warning during `nix search`
-Date: Wed, 09 Aug 2023 09:48:24 +0000
-Message-ID: <242320.closed.1691574504@nixpkgs.nixlore.dev>
-In-Reply-To: <242320@nixpkgs.nixlore.dev>
-References: <242320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grizzly: init at 0.2.0
+Date: Thu, 10 Aug 2023 03:42:28 +0000
+Message-ID: <242413.r1570962634@nixpkgs.nixlore.dev>
+In-Reply-To: <242413@nixpkgs.nixlore.dev>
+References: <242413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242320
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242413#pullrequestreview-1570962634
+X-GitHub-Login: codec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: codec <codec@users.noreply.github.com>
