@@ -1,21 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Thu, 10 Aug 2023 11:19:55 +0000
-Message-ID: <247357.r1571655297@nixpkgs.nixlore.dev>
-In-Reply-To: <247357@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] termusic: 0.7.10 -> 0.7.11
+Date: Thu, 10 Aug 2023 16:35:38 +0000
+Message-ID: <247425.rc1290400343@nixpkgs.nixlore.dev>
+In-Reply-To: <247425.patch.847b914d2eb4@nixpkgs.nixlore.dev>
+References: <247425@nixpkgs.nixlore.dev> <247425.patch.847b914d2eb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#pullrequestreview-1571655297
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425#discussion_r1290400343
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
+> @@ -12,6 +12,7 @@
+>  , rustPlatform
+>  , sqlite
+>  , stdenv
+> +, SystemConfiguration
 
-In order to keep commit history somewhat clear, please:
-
-* Squash b0241500a50561dfc8c7167673765582c6307f3e
-* Change the commit message of b8957297c6706f53eda11a287297a0ca2d89cefc to something more in line with contributing.md (i.e. `rl-2311: mention emacs-29 update`) 
-* Drop the commit updating the default and its revert
+This is not needed since we're passing `darwin`.
