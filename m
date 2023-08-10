@@ -1,46 +1,63 @@
-From: "apeschar" <apeschar@users.noreply.github.com>
+From: "Albert Peschar" <albert@peschar.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/oci-containers: stop container using backend
-Date: Thu, 10 Aug 2023 08:32:37 +0000
-Message-ID: <248315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/oci-containers: stop container using backend
+Date: Thu, 10 Aug 2023 08:32:38 +0000
+Message-ID: <248315.patch.6ed6953e22ec@nixpkgs.nixlore.dev>
+In-Reply-To: <248315@nixpkgs.nixlore.dev>
+References: <248315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248315/commits/6ed6953e22ec8648f566c9a459e84e5b90a71806
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Make systemd actually call `podman stop` when stopping a container unit.
 
-The oci-containers integration doesn't actually call `podman stop` or `docker stop` because `$SERVICE_RESULT` is usually `success`.
-
-This probably usually goes unnoticed because systemd follows up by sending SIGTERM to all processes in the control group and this is respected. But if this signal is ignored, the container isn't stopped until systemd's timeout of 120 seconds expires.
-
-Furthermore, as far as I understand, because in Docker's case no processes remain in the control group (because the unit only executes Docker client commands), systemd would immediately continue to the `ExecStopPost` command which calls `docker rm -f` and thereby also stops the container.
-
-This PR adjusts the ExecStop script to always call `podman stop` or `docker stop`, and adds a test that simulates the situation in which systemd's signals are ignored.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #249332
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248315
-base-commit: 736f392af735e79fdac14b202b273d2bc4dd873e
+ nixos/modules/virtualisation/oci-containers.nix | 7 ++++---
+ nixos/tests/oci-containers.nix                  | 5 +++++
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+index 71f5d7a752c8..29d287afbdd2 100644
+--- a/nixos/modules/virtualisation/oci-containers.nix
++++ b/nixos/modules/virtualisation/oci-containers.nix
+@@ -296,9 +296,10 @@ let
+     );
+ 
+     preStop = if cfg.backend == "podman"
+-      then "[ $SERVICE_RESULT = success ] || podman stop --ignore --cidfile=/run/podman-${escapedName}.ctr-id"
+-      else "[ $SERVICE_RESULT = success ] || ${cfg.backend} stop ${name}";
+-    postStop =  if cfg.backend == "podman"
++      then "podman stop --ignore --cidfile=/run/podman-${escapedName}.ctr-id"
++      else "${cfg.backend} stop ${name}";
++
++    postStop = if cfg.backend == "podman"
+       then "podman rm -f --ignore --cidfile=/run/podman-${escapedName}.ctr-id"
+       else "${cfg.backend} rm -f ${name} || true";
+ 
+diff --git a/nixos/tests/oci-containers.nix b/nixos/tests/oci-containers.nix
+index 1afa9df36dfa..e5029d3799f6 100644
+--- a/nixos/tests/oci-containers.nix
++++ b/nixos/tests/oci-containers.nix
+@@ -24,6 +24,10 @@ let
+             ports = ["8181:80"];
+           };
+         };
++
++        # Stop systemd from killing remaining processes if ExecStop script
++        # doesn't work, so that proper stopping can be tested.
++        systemd.services."${backend}-nginx".serviceConfig.KillSignal = "SIGCONT";
+       };
+     };
+ 
+@@ -32,6 +36,7 @@ let
+       ${backend}.wait_for_unit("${backend}-nginx.service")
+       ${backend}.wait_for_open_port(8181)
+       ${backend}.wait_until_succeeds("curl -f http://localhost:8181 | grep Hello")
++      ${backend}.succeed("systemctl stop ${backend}-nginx.service", timeout=10)
+     '';
+   };
+ 
