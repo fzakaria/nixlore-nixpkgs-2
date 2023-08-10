@@ -1,26 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MTRNord" <MTRNord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qgrid: fix build
-Date: Thu, 10 Aug 2023 13:18:30 +0000
-Message-ID: <248350.c1673204373@nixpkgs.nixlore.dev>
-In-Reply-To: <248350@nixpkgs.nixlore.dev>
-References: <248350@nixpkgs.nixlore.dev>
+Subject: Package request: Forgejo/Gitea Runner
+Date: Thu, 10 Aug 2023 13:19:40 +0000
+Message-ID: <248353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248350#issuecomment-1673204373
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248353
+X-GitHub-Login: MTRNord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248350` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+This is essentially an extension/companion of #207601
 
-  8 packages built:
+Foregejo Runner is a GitHub Actions alike CI Runner for the Forgejo Actions.
+It also exists I believe for Gitea. It's an extension to forgejo essentially providing to declare a host as a runner which then
+can be used inside forgejo for CI.
 
-- python310Packages.experiment-utilities
-- python310Packages.experiment-utilities.dist
-- python310Packages.qgrid
-- python310Packages.qgrid.dist
-- python311Packages.experiment-utilities
-- python311Packages.experiment-utilities.dist
-- python311Packages.qgrid
-- python311Packages.qgrid.dist
+**Metadata**
+
+* homepage URL: https://forgejo.org/
+* source URL: https://code.forgejo.org/forgejo/runner
+* license: MIT
+* platforms: linux (not sure if others are supported)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248353
