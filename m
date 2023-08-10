@@ -1,15 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_picom-next_unstable-2023-01-29_=E2=86=92_un?= =?utf-8?q?stable-2023-08-03?=
-Date: Thu, 10 Aug 2023 17:52:54 +0000
-Message-ID: <247765.c1673656725@nixpkgs.nixlore.dev>
-In-Reply-To: <247765@nixpkgs.nixlore.dev>
-References: <247765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zon2nix: init at 0.1.1
+Date: Thu, 10 Aug 2023 17:53:17 +0000
+Message-ID: <248036.merged.1691689997@nixpkgs.nixlore.dev>
+In-Reply-To: <248036@nixpkgs.nixlore.dev>
+References: <248036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247765#issuecomment-1673656725
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248036
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies for not testing this for you, I couldn't immediately work out how to do so. I've now opened #248390 to hopefully make it a little easier next time.
+Merged into master as fac6214d8417547b0e514746c43cde327fd3e55c.
