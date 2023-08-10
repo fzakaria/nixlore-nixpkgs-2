@@ -1,28 +1,28 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djent: init at 1.0
-Date: Thu, 10 Aug 2023 20:25:10 +0000
-Message-ID: <245719.rc1290643244@nixpkgs.nixlore.dev>
-In-Reply-To: <245719.r1572668647@nixpkgs.nixlore.dev>
-References: <245719@nixpkgs.nixlore.dev> <245719.r1572668647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djenrandom: init at 1.0
+Date: Thu, 10 Aug 2023 20:25:17 +0000
+Message-ID: <245757.rc1290643349@nixpkgs.nixlore.dev>
+In-Reply-To: <245757.patch.33c4d1eba0dc@nixpkgs.nixlore.dev>
+References: <245757@nixpkgs.nixlore.dev> <245757.patch.33c4d1eba0dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245719#discussion_r1290643244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245757#discussion_r1290643349
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/djent/default.nix b/pkgs/tools/misc/djent/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/tools/misc/djenrandom/default.nix b/pkgs/tools/misc/djenrandom/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    sha256 = "sha256-inMh7l/6LlrVnIin+L+fj+4Lchk0Xvt09ngVrCuvphE=";
+> +    repo = "djenrandom";
+> +    rev = "${version}";
+> +    sha256 = "sha256-r5UT8z8vvFZDffsl6CqBXuvBaZ/sl1WLxJi26CxkpAw=";
 > +  };
-> +
-> +  buildInputs = [ mpfr ];
 > +
 > +  installPhase = ''
 > +    mkdir -p $out/bin
-> +    cp djent $out/bin
+> +    cp djenrandom $out/bin
 
 nit:
 ```suggestion
