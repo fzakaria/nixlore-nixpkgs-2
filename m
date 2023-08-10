@@ -1,49 +1,52 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireshark: 4.0.6 -> 4.0.7
-Date: Thu, 10 Aug 2023 14:04:51 +0000
-Message-ID: <248360.patch.adb2a4f7846d@nixpkgs.nixlore.dev>
-In-Reply-To: <248360@nixpkgs.nixlore.dev>
-References: <248360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.dvc-objects: 0.24.1 -> 0.25.0, python310Packages.dvc-data: 2.12.1 -> 2.12.2
+Date: Thu, 10 Aug 2023 14:05:29 +0000
+Message-ID: <248349.c1673290181@nixpkgs.nixlore.dev>
+In-Reply-To: <248349@nixpkgs.nixlore.dev>
+References: <248349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248360/commits/adb2a4f7846dfec27da1d3dd256a1e7358d5dc96
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248349#issuecomment-1673290181
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sniffers/wireshark/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 248349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index 50ef0bab7982..ce01fec02e18 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -49,7 +49,7 @@
- assert withQt -> qt6 != null;
- 
- let
--  version = "4.0.6";
-+  version = "4.0.7";
-   variant = if withQt then "qt" else "cli";
- in
- stdenv.mkDerivation {
-@@ -61,7 +61,7 @@ stdenv.mkDerivation {
-     repo = "wireshark";
-     owner = "wireshark";
-     rev = "v${version}";
--    hash = "sha256-hQpnD1BWOdb1YuG2BaQI+q1EkkTF1Du/HezrYr/Fl7w=";
-+    hash = "sha256-CjSf4CfzgiXvmraM3lYBVLSfdDBSuFNIgeatj0OjYSQ=";
-   };
- 
-   cmakeFlags = [
-@@ -177,7 +177,7 @@ stdenv.mkDerivation {
-     '';
- 
-     platforms = platforms.linux ++ platforms.darwin;
--    maintainers = with maintainers; [ bjornfor fpletz ];
-+    maintainers = with maintainers; [ bjornfor fpletz paveloom ];
-     mainProgram = if withQt then "wireshark" else "tshark";
-   };
- }
+  34 packages built:
+
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvc-gs
+- python310Packages.dvc-gs.dist
+- python310Packages.dvc-http
+- python310Packages.dvc-http.dist
+- python310Packages.dvc-objects
+- python310Packages.dvc-objects.dist
+- python310Packages.dvc-s3
+- python310Packages.dvc-s3.dist
+- python310Packages.dvc-ssh
+- python310Packages.dvc-ssh.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.dvc-http
+- python311Packages.dvc-http.dist
+- python311Packages.dvc-objects
+- python311Packages.dvc-objects.dist
+- python311Packages.dvc-s3
+- python311Packages.dvc-s3.dist
+- python311Packages.dvc-ssh
+- python311Packages.dvc-ssh.dist
