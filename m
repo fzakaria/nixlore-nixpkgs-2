@@ -1,64 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: port forwarding not working, trying to forward to a libvirtd VM
-Date: Thu, 10 Aug 2023 12:57:54 +0000
-Message-ID: <248346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.todoist-api-python: 2.0.2 -> 2.1.1
+Date: Thu, 10 Aug 2023 13:07:55 +0000
+Message-ID: <248347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248346
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to forward some ports to a VM that runs my valheim server that I imported into libvirtd
-networking = {
-    firewall = {
-      enable = true;
-      allowedTCPPorts = [ 80 443];
-      allowedUDPPorts = [ 2456 2457 ];
-      extraCommands = ''
-       iptables -t nat -A POSTROUTING -d 192.168.122.5 -p udp -m udp --dport 2456 -j MASQUERADE;
-       iptables -t nat -A POSTROUTING -d 192.168.122.5 -p udp -m udp --dport 2457 -j MASQUERADE;
-      '';
-    };
-    nat = {
-      enable = true;
-      internalInterfaces = [ "virbr0" ];
-      externalInterface = "enp42s0";
-      forwardPorts = [
-        {
-          sourcePort = 2456;
-          proto = "udp";
-          destination = "192.168.122.5:2456";
-        }
-        {
-         sourcePort = 2457;
-          proto = "udp";
-          destination = "192.168.122.5:2457";
-        }
-      ];
-    };
-  };
+Diff: https://github.com/Doist/todoist-api-python/compare/refs/tags/v2.0.2...v2.1.1
 
-Tried following instructions @ https://nixos.wiki/wiki/Networking under port forwarding, it is not hitting my vm.
+Changelog: https://github.com/Doist/todoist-api-python/blob/v2.1.1/CHANGELOG.md
 
-When I run my VM via this script, things work as expected
+## Description of changes
 
-#!/usr/bin/env bash
+## Things done
 
-qemu-system-x86_64 \
-        --enable-kvm \
-        -cpu host \
-        -smp 4 \
-        -m 4G \
-        -nic user,hostfwd=tcp::60022-:22,hostfwd=udp::2456-:2456,hostfwd=udp::2457-:2457 \
-        -nographic \
-        /home/victor/vm/valheim.qcow2
-
-
-However when using libvirtd and this port forwarding mechanism it doesn't work as expected.
-
-This is formatted better on this reddit post: https://old.reddit.com/r/NixOS/comments/15n9ihv/nixos_port_forwarding_from_host_to_libvirt_vm/
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248346
+GitHub: https://github.com/NixOS/nixpkgs/pull/248347
+base-commit: 50b06dc5cb684f7d9b11cb335afb83a6c0c02762
