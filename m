@@ -1,19 +1,35 @@
-From: "f2k1de" <f2k1de@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.18 -> 5.0.19
-Date: Thu, 10 Aug 2023 08:28:29 +0000
-Message-ID: <247783.c1672788627@nixpkgs.nixlore.dev>
-In-Reply-To: <247783@nixpkgs.nixlore.dev>
-References: <247783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: 3.8.0 -> 3.8.1
+Date: Thu, 10 Aug 2023 08:44:12 +0000
+Message-ID: <247704.c1672810322@nixpkgs.nixlore.dev>
+In-Reply-To: <247704@nixpkgs.nixlore.dev>
+References: <247704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247783#issuecomment-1672788627
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247704#issuecomment-1672810322
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Looks like this release renamed `GNUTLS_NO_EXTENSIONS` enum:
 
-1 package built:
+> ** libgnutls: %GNUTLS_NO_EXTENSIONS has been renamed to %GNUTLS_NO_DEFAULT_EXTENSIONS.
 
-- mongodb-5_0
+ and broke `openconnect` in `staging`:
+
+```
+error: builder for '/nix/store/iypwb7495y37zn0g50cbkx1p6rch6jrp-openconnect-9.12.drv' failed with exit code 2;
+       last 10 log lines:
+       > gnutls-dtls.c: In function 'start_dtls_handshake':
+       > gnutls-dtls.c:413:84: error: 'GNUTLS_NO_EXTENSIONS' undeclared (first use in this function); did you mean 'GNUTLS_EXT_NONE'?
+       >   413 |         err = gnutls_init(&dtls_ssl, GNUTLS_CLIENT|GNUTLS_DATAGRAM|GNUTLS_NONBLOCK|GNUTLS_NO_EXTENSIONS);
+       >       |                                                                                    ^~~~~~~~~~~~~~~~~~~~
+       >       |                                                                                    GNUTLS_EXT_NONE
+       > gnutls-dtls.c:413:84: note: each undeclared identifier is reported only once for each function it appears in
+       > make[1]: *** [Makefile:1442: libopenconnect_la-gnutls-dtls.lo] Error 1 shuffle=3602025659
+       > make[1]: *** Waiting for unfinished jobs....
+       > make[1]: Leaving directory '/build/openconnect-9.12'
+       > make: *** [Makefile:922: all] Error 2 shuffle=3602025659
+       For full logs, run 'nix log /nix/store/iypwb7495y37zn0g50cbkx1p6rch6jrp-openconnect-9.12.drv'.
+```
