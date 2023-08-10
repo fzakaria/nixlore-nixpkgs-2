@@ -1,15 +1,15 @@
-From: "benwbooth" <benwbooth@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: insync does not start
-Date: Tue, 08 Aug 2023 22:34:15 +0000
-Message-ID: <236365.c1670404105@nixpkgs.nixlore.dev>
-In-Reply-To: <236365@nixpkgs.nixlore.dev>
-References: <236365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/public-inbox: remove spamassassin integration
+Date: Thu, 10 Aug 2023 03:12:12 +0000
+Message-ID: <236136.c1672487600@nixpkgs.nixlore.dev>
+In-Reply-To: <236136@nixpkgs.nixlore.dev>
+References: <236136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236365#issuecomment-1670404105
-X-GitHub-Login: benwbooth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236136#issuecomment-1672487600
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes the previous fix solved my issue.
+Fixed the failing NixOS test. The spamcheck settings need to be present.
