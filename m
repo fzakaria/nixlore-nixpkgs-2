@@ -1,33 +1,16 @@
-From: "CnTeng" <me@snakepi.xyz>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dae: use network-online
-Date: Thu, 10 Aug 2023 12:26:32 +0000
-Message-ID: <248343.patch.24f2116a7a42@nixpkgs.nixlore.dev>
-In-Reply-To: <248343@nixpkgs.nixlore.dev>
-References: <248343@nixpkgs.nixlore.dev>
+Subject: Re: Nixos 23.05 builds but won't boot
+Date: Thu, 10 Aug 2023 12:27:30 +0000
+Message-ID: <248293.c1673124382@nixpkgs.nixlore.dev>
+In-Reply-To: <248293@nixpkgs.nixlore.dev>
+References: <248293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248343/commits/24f2116a7a4277314642ce0d68fe0873975bc3b5
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248293#issuecomment-1673124382
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/dae.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/networking/dae.nix b/nixos/modules/services/networking/dae.nix
-index b0ad2c0d4bb0..231c555b3303 100644
---- a/nixos/modules/services/networking/dae.nix
-+++ b/nixos/modules/services/networking/dae.nix
-@@ -20,8 +20,8 @@ in
-       unitConfig = {
-         Description = "dae Service";
-         Documentation = "https://github.com/daeuniverse/dae";
--        After = [ "network.target" "systemd-sysctl.service" ];
--        Wants = [ "network.target" ];
-+        After = [ "network-online.target" "systemd-sysctl.service" ];
-+        Wants = [ "network-online.target" ];
-       };
- 
-       serviceConfig = {
+In 2021 I closed a similar issue https://github.com/NixOS/nixpkgs/issues/141801
+Maybe the `systemd.../bin/plymouth` is just a red herring because it'll get run when the emergency service is ran?
