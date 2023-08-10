@@ -1,28 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
-Date: Thu, 10 Aug 2023 09:13:07 +0000
-Message-ID: <248118.rc1289815749@nixpkgs.nixlore.dev>
-In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
-References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Change `types.string` error to a warning instead
+Date: Thu, 10 Aug 2023 09:13:10 +0000
+Message-ID: <248278.r1571402293@nixpkgs.nixlore.dev>
+In-Reply-To: <248278@nixpkgs.nixlore.dev>
+References: <248278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1289815749
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248278#pullrequestreview-1571402293
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
-> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    doCheck = true;
-> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
+Approved.
 
-Yes : 
-```
-running tests
-ln: failed to access 'source': No such file or directory
-```
-
-Tests are run from a `build` folder inside a `source` folder which contains sources.
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
