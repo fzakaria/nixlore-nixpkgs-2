@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wvkbd: support cross compilation
-Date: Wed, 09 Aug 2023 22:42:41 +0000
-Message-ID: <247083.merged.1691620961@nixpkgs.nixlore.dev>
-In-Reply-To: <247083@nixpkgs.nixlore.dev>
-References: <247083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/image: add `image.repart.package` option
+Date: Thu, 10 Aug 2023 09:54:44 +0000
+Message-ID: <247102.r1571503777@nixpkgs.nixlore.dev>
+In-Reply-To: <247102@nixpkgs.nixlore.dev>
+References: <247102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247083
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247102#pullrequestreview-1571503777
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b9aa4c196746fce50981098501dd0d514bb21e9.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
