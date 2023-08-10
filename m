@@ -1,17 +1,28 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: make rlwrap optional in wrapper
-Date: Thu, 10 Aug 2023 09:12:04 +0000
-Message-ID: <248207.c1672852444@nixpkgs.nixlore.dev>
-In-Reply-To: <248207@nixpkgs.nixlore.dev>
-References: <248207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
+Date: Thu, 10 Aug 2023 09:13:07 +0000
+Message-ID: <248118.rc1289815749@nixpkgs.nixlore.dev>
+In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
+References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207#issuecomment-1672852444
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1289815749
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think a warning or comment is enough this case. This is essentially introduced compatibilities issues and potential bugs not recommend by upstream. This is the same effect as packaging clj/clojure as the same clojure binary with an optional flag, which we normally wouldn't do. Also to quote some discussion regarding this on the clojurian slack #nix channel the other day.
+> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
+> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    doCheck = true;
+> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
 
-Again, this is already not set to default and unless someone look at the code and know what it is looking for they will not be using the `rlwrap`. And renaming the binary is surprising, it is not like upstream has a recommendation of how to name this new binary either.
+Yes : 
+```
+running tests
+ln: failed to access 'source': No such file or directory
+```
+
+Tests are run from a `build` folder inside a `source` folder which contains sources.
