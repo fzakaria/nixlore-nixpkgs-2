@@ -1,25 +1,30 @@
-From: "lisbonjoker" <lisbonjoker@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Chicago95
-Date: Thu, 10 Aug 2023 14:15:09 +0000
-Message-ID: <248361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.keymash: init at 0.1.1
+Date: Thu, 10 Aug 2023 14:15:22 +0000
+Message-ID: <248249.rc1290204381@nixpkgs.nixlore.dev>
+In-Reply-To: <248249.patch.974ed0fb5cc2@nixpkgs.nixlore.dev>
+References: <248249@nixpkgs.nixlore.dev> <248249.patch.974ed0fb5cc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248361
-X-GitHub-Login: lisbonjoker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248249#discussion_r1290204381
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/os-specific/linux/keymash/default.nix b/pkgs/os-specific/linux/keymash/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+> +    "INSTALL_MOD_PATH=$(out)"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    longDescription = ''
+> +      The gay keymash device driver!
+> +      /dev/keymash provides an endless supply of lowercase characters from the QWERTY home row in a cryptographically secure random order.
 
-The best XFCE/GTK2/GTK3 Windows 95 based theme for Linux. 
+This is not true as stated in the project's README.
 
-**Metadata**
-
-* homepage URL: https://github.com/grassmunk/Chicago95
-* source URL: https://github.com/grassmunk/Chicago95
-* license: GPL-3.0+/MIT
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/248361
+Furthermore:
+> The license already disclaims any warranty, but i would like to make it crystal clear that i literally have no idea how to use a computer. Assume this module will completely brick your system.
