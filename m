@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minecraft-server: fix update script and update versions
-Date: Thu, 10 Aug 2023 14:02:28 +0000
-Message-ID: <246781.merged.1691676148@nixpkgs.nixlore.dev>
-In-Reply-To: <246781@nixpkgs.nixlore.dev>
-References: <246781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: remove custom lldb
+Date: Thu, 10 Aug 2023 16:58:42 +0000
+Message-ID: <246652.c1673583177@nixpkgs.nixlore.dev>
+In-Reply-To: <246652@nixpkgs.nixlore.dev>
+References: <246652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246781
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246652#issuecomment-1673583177
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1e5ebb20cb6676ee73ad662e3ec66e5c337c834.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2522
