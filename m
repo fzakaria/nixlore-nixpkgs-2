@@ -1,40 +1,57 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arkade: 0.9.23 -> 0.9.26
-Date: Thu, 10 Aug 2023 06:15:16 +0000
-Message-ID: <248294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arkade: 0.9.23 -> 0.9.26
+Date: Thu, 10 Aug 2023 06:15:17 +0000
+Message-ID: <248294.patch.b4783e277b5d@nixpkgs.nixlore.dev>
+In-Reply-To: <248294@nixpkgs.nixlore.dev>
+References: <248294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248294/commits/b4783e277b5d9fdff9b95aad4fa1fcebfeb9e58e
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+ Also, add qjoly as maintainer
 
-Full changelog: https://github.com/alexellis/arkade/compare/0.9.23...0.9.26
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+sha256 -> hash
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248294
-base-commit: a88d1947d46f6402ae00417556ec0ca41035ef01
+ pkgs/applications/networking/cluster/arkade/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
+index 9da400620c2c..d82c1bce0318 100644
+--- a/pkgs/applications/networking/cluster/arkade/default.nix
++++ b/pkgs/applications/networking/cluster/arkade/default.nix
+@@ -7,20 +7,20 @@
+ 
+ buildGoModule rec {
+   pname = "arkade";
+-  version = "0.9.23";
++  version = "0.9.26";
+ 
+   src = fetchFromGitHub {
+     owner = "alexellis";
+     repo = "arkade";
+     rev = version;
+-    sha256 = "sha256-opq6XurS3hWI7U3fukTy2VdxxVJAO16mCjd6CZyAJ1w=";
++    hash = "sha256-difvEmFfwH7+d2qAcNwTcydP0WHDvHkOSXilaWLrHoM=";
+   };
+ 
+   CGO_ENABLED = 0;
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  vendorHash = "sha256-cI/Q6eeLw3oJtEHNcFvl5nq+x4dSJUDI/BdLkMzkncs=";
++  vendorHash = "sha256-bWiBY3Bo/FpipUHhbsbPNLKxvJF7L0tpuPi0Cb0firU=";
+ 
+   # Exclude pkg/get: tests downloading of binaries which fail when sandbox=true
+   subPackages = [
+@@ -52,6 +52,6 @@ buildGoModule rec {
+     homepage = "https://github.com/alexellis/arkade";
+     description = "Open Source Kubernetes Marketplace";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ welteki techknowlogick ];
++    maintainers = with maintainers; [ welteki techknowlogick qjoly ];
+   };
+ }
