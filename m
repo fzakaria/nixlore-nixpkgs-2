@@ -1,22 +1,18 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
-Date: Thu, 10 Aug 2023 18:35:06 +0000
-Message-ID: <248118.rc1290535275@nixpkgs.nixlore.dev>
-In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
-References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-wikitext: Add myself as maintainer
+Date: Thu, 10 Aug 2023 18:36:12 +0000
+Message-ID: <248307.r1572516667@nixpkgs.nixlore.dev>
+In-Reply-To: <248307@nixpkgs.nixlore.dev>
+References: <248307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1290535275
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248307#pullrequestreview-1572516667
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
-> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    doCheck = true;
-> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
+Can you split in two commits please?
 
-Ok, therefore if `ln -s source ../../${finalAttrs.pname}` is working on linux, we should keep it for darwin, right ?
+1. maintainers: add repiteanu
+2. vscode-wikitext(?): add rapiteanu as maintainer
