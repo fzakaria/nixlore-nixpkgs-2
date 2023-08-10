@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catch2_3 3.3.2 -> 3.4.0
-Date: Thu, 10 Aug 2023 22:20:27 +0000
-Message-ID: <248096.rc1290734863@nixpkgs.nixlore.dev>
-In-Reply-To: <248096.rc1288854265@nixpkgs.nixlore.dev>
-References: <248096@nixpkgs.nixlore.dev> <248096.rc1288854265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix rocksdb rpath on macos
+Date: Thu, 10 Aug 2023 22:25:55 +0000
+Message-ID: <248100.r1572810939@nixpkgs.nixlore.dev>
+In-Reply-To: <248100@nixpkgs.nixlore.dev>
+References: <248100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248096#discussion_r1290734863
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248100#pullrequestreview-1572810939
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/catch2/3.nix b/pkgs/development/libraries/catch2/3.nix
-> @@ -7,13 +7,13 @@
-> [...]
-> +  version = "3.4.0";
->  
->    src = fetchFromGitHub {
->      owner = "catchorg";
->      repo = "Catch2";
->      rev = "v${version}";
-> -    hash = "sha256-t/4iCrzPeDZNNlgibVqx5rhe+d3lXwm1GmBMDDId0VQ=";
-> +    hash = "sha256-EikouBS3VxcxbHGvab0rQzh2Q7oHam7BbniCv7LfrLs=";
+Approved.
 
-You have to use `nix-prefetch-url --unpack`.
+`nixpkgs-review` reveals no new failures, macos 10.15
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
