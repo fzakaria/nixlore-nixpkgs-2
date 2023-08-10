@@ -1,19 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.tensorboardx: 2.5.1 -> 2.6.2
-Date: Thu, 10 Aug 2023 19:26:09 +0000
-Message-ID: <248388.r1572591048@nixpkgs.nixlore.dev>
-In-Reply-To: <248388@nixpkgs.nixlore.dev>
-References: <248388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dt: follow up to #247714
+Date: Thu, 10 Aug 2023 19:26:42 +0000
+Message-ID: <248389.merged.1691695602@nixpkgs.nixlore.dev>
+In-Reply-To: <248389@nixpkgs.nixlore.dev>
+References: <248389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248388#pullrequestreview-1572591048
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248389
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Merged into master as e0d752c832bc982fa8f2295c15c3f44d75fc8f6a.
