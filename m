@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.numba: report a valid version
-Date: Thu, 10 Aug 2023 14:41:30 +0000
-Message-ID: <248316.c1673355849@nixpkgs.nixlore.dev>
-In-Reply-To: <248316@nixpkgs.nixlore.dev>
-References: <248316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-datastore: 2.16.1 -> 2.17.0
+Date: Thu, 10 Aug 2023 14:41:44 +0000
+Message-ID: <248345.r1572073906@nixpkgs.nixlore.dev>
+In-Reply-To: <248345@nixpkgs.nixlore.dev>
+References: <248345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248316#issuecomment-1673355849
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248345#pullrequestreview-1572073906
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this might resolve https://github.com/NixOS/nixpkgs/issues/248363
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
