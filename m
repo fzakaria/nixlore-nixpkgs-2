@@ -1,15 +1,21 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SP800-90B_EntropyAssessment: init at 1.1.6
-Date: Thu, 10 Aug 2023 20:34:00 +0000
-Message-ID: <246568.r1572685353@nixpkgs.nixlore.dev>
-In-Reply-To: <246568@nixpkgs.nixlore.dev>
-References: <246568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-boot: Add mirroredBoots
+Date: Thu, 10 Aug 2023 20:47:28 +0000
+Message-ID: <246897.c1673896284@nixpkgs.nixlore.dev>
+In-Reply-To: <246897@nixpkgs.nixlore.dev>
+References: <246897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246568#pullrequestreview-1572685353
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246897#issuecomment-1673896284
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> We could always go with the nuclear option...
+>
+> Wipe each ESP every time
+>
+> Edit: this is a joke... Mostly
+
+You joke but... https://github.com/NixOS/nixpkgs/issues/226168
