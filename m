@@ -1,45 +1,27 @@
-From: "Chris Montgomery" <chris@cdom.io>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix-synapse: set public baseurl in example config
-Date: Thu, 10 Aug 2023 10:53:06 +0000
-Message-ID: <248331.patch.13e6223d75df@nixpkgs.nixlore.dev>
-In-Reply-To: <248331@nixpkgs.nixlore.dev>
-References: <248331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frozen: init at unstable-2021-02-23
+Date: Thu, 10 Aug 2023 10:53:21 +0000
+Message-ID: <248326.rc1289946909@nixpkgs.nixlore.dev>
+In-Reply-To: <248326.rc1289883814@nixpkgs.nixlore.dev>
+References: <248326@nixpkgs.nixlore.dev> <248326.rc1289883814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248331/commits/13e6223d75dfc33a48e83434ed1209f5d5891ce4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248326#discussion_r1289946909
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aefa0bb6cccf336ecc19c928580f72cb0903933b)
----
- nixos/modules/services/matrix/synapse.md | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/frozen/default.nix b/pkgs/development/libraries/frozen/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +, meson
+> +, ninja
+> +, writeText
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "frozen";
+> +  version = "unstable-2021-02-23";
 
-diff --git a/nixos/modules/services/matrix/synapse.md b/nixos/modules/services/matrix/synapse.md
-index cad91ebf58d5..1d22805b472f 100644
---- a/nixos/modules/services/matrix/synapse.md
-+++ b/nixos/modules/services/matrix/synapse.md
-@@ -27,7 +27,8 @@ please refer to the
- { pkgs, lib, config, ... }:
- let
-   fqdn = "${config.networking.hostName}.${config.networking.domain}";
--  clientConfig."m.homeserver".base_url = "https://${fqdn}";
-+  baseUrl = "https://${fqdn}";
-+  clientConfig."m.homeserver".base_url = baseUrl;
-   serverConfig."m.server" = "${fqdn}:443";
-   mkWellKnown = data: ''
-     add_header Content-Type application/json;
-@@ -97,6 +98,11 @@ in {
-   services.matrix-synapse = {
-     enable = true;
-     settings.server_name = config.networking.domain;
-+    # The public base URL value must match the `base_url` value set in `clientConfig` above.
-+    # The default value here is based on `server_name`, so if your `server_name` is different
-+    # from the value of `fqdn` above, you will likely run into some mismatched domain names
-+    # in client applications.
-+    settings.public_baseurl = baseUrl;
-     settings.listeners = [
-       { port = 8008;
-         bind_addresses = [ "::1" ];
+https://github.com/cesanta/frozen/issues/72
