@@ -1,20 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-history-to-fish: init at 0.3.0
-Date: Thu, 10 Aug 2023 11:38:58 +0000
-Message-ID: <248086.c1673057347@nixpkgs.nixlore.dev>
-In-Reply-To: <248086@nixpkgs.nixlore.dev>
-References: <248086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grobi: use sri hash
+Date: Thu, 10 Aug 2023 11:39:00 +0000
+Message-ID: <248335.r1571683942@nixpkgs.nixlore.dev>
+In-Reply-To: <248335@nixpkgs.nixlore.dev>
+References: <248335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248086#issuecomment-1673057347
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248335#pullrequestreview-1571683942
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248086` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Ping me 24 hours to merge
 
-- zsh-history-to-fish
-- zsh-history-to-fish.dist
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
