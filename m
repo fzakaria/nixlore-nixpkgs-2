@@ -1,29 +1,24 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
-Date: Thu, 10 Aug 2023 06:35:49 +0000
-Message-ID: <248118.rc1289625040@nixpkgs.nixlore.dev>
-In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
-References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: make rlwrap optional in wrapper
+Date: Thu, 10 Aug 2023 06:40:04 +0000
+Message-ID: <248207.c1672643608@nixpkgs.nixlore.dev>
+In-Reply-To: <248207@nixpkgs.nixlore.dev>
+References: <248207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1289625040
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207#issuecomment-1672643608
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
-> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
->    ];
->  
->    doCheck = true;
-> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
+> > IMO, when the withRLwrap option enabled, the binary should call something else to differentiate it from original bb. And we should always provide un-rlwraped bb as default same as upstream.
+> 
+> In my opinion no, it would be surprising to rename the binary and also this is an explicit option from the user, so if the user is enabling it they should know the consequences.
+> 
+> Remember the user can always add themselves the 2 binaries separately if they want, it is really easy to do with `runCommand` or something else to create a separate derivation.
+> 
+> I do think we may need a comment though explaining what this is used for and the known issues.
 
-ln syntax is different ? On linux this make a `../../example-robot-data` symlink to `../../../../source`:
-```
-nixbld@localhost:/var/lib/cntr/build/source/build$ file ../../source
-../../source: directory
-nixbld@localhost:/var/lib/cntr/build/source/build$ file ../../example-robot-data       
-../../example-robot-data: broken symbolic link to ../../source
-nixbld@localhost:/var/lib/cntr/build/source/build$ ls ../../example-robot-data/robots
-ls: cannot access '../../example-robot-data/robots': No such file or directory
+I don't think a warning or comment is enough this case. This is essentially introduced compatibilities issues and potential bugs not recommend by upstream. This is the same effect as packaging clj/clojure as the same clojure binary with an optional flag, which we normally wouldn't do. Also to quote some discussion regarding this on the clojurian slack #nix channel the other day.
+![image](https://github.com/NixOS/nixpkgs/assets/115715554/62cf416c-8148-4f72-bc6c-8b9daaaf5946)
