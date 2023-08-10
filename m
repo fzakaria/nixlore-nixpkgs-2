@@ -1,103 +1,42 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.10-resampy
-Date: Thu, 10 Aug 2023 14:19:05 +0000
-Message-ID: <248363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-binstall: 1.1.2 -> 1.2.0
+Date: Thu, 10 Aug 2023 14:23:12 +0000
+Message-ID: <248364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248363
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248364
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.1.2...v1.2.0
 
-Steps to reproduce the behavior:
-1. build python310Packages.resampy
+Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.2.0
 
-### Build log
-```
-Requirement already satisfied: numpy>=1.17 in /nix/store/2i3fwg245wkgfcfyibvis2dkcnqccy6s-python3.10-numpy-1.25.1/lib/python3.10/site-packages (from resampy==0.4.2) (1.25.1)
-ERROR: Could not find a version that satisfies the requirement numba>=0.53 (from resampy) (from versions: none)
-ERROR: No matching distribution found for numba>=0.53
+## Description of changes
 
-error: builder for '/nix/store/7wr9np619iylylww86mcv1d2b4qi4siq-python3.10-resampy-0.4.2.drv' failed with exit code 1;
-       last 50 log lines:
-       > running install
-       > running install_lib
-       > creating build/bdist.linux-x86_64
-       > creating build/bdist.linux-x86_64/wheel
-       > creating build/bdist.linux-x86_64/wheel/resampy
-       > copying build/lib/resampy/__init__.py -> build/bdist.linux-x86_64/wheel/resampy
-       > copying build/lib/resampy/core.py -> build/bdist.linux-x86_64/wheel/resampy
-       > copying build/lib/resampy/filters.py -> build/bdist.linux-x86_64/wheel/resampy
-       > copying build/lib/resampy/interpn.py -> build/bdist.linux-x86_64/wheel/resampy
-       > copying build/lib/resampy/version.py -> build/bdist.linux-x86_64/wheel/resampy
-       > creating build/bdist.linux-x86_64/wheel/resampy/data
-       > copying build/lib/resampy/data/kaiser_best.npz -> build/bdist.linux-x86_64/wheel/resampy/data
-       > copying build/lib/resampy/data/kaiser_fast.npz -> build/bdist.linux-x86_64/wheel/resampy/data
-       > running install_egg_info
-       > running egg_info
-       > creating resampy.egg-info
-       > writing resampy.egg-info/PKG-INFO
-       > writing dependency_links to resampy.egg-info/dependency_links.txt
-       > writing requirements to resampy.egg-info/requires.txt
-       > writing top-level names to resampy.egg-info/top_level.txt
-       > writing manifest file 'resampy.egg-info/SOURCES.txt'
-       > reading manifest file 'resampy.egg-info/SOURCES.txt'
-       > adding license file 'LICENSE.md'
-       > writing manifest file 'resampy.egg-info/SOURCES.txt'
-       > Copying resampy.egg-info to build/bdist.linux-x86_64/wheel/resampy-0.4.2-py3.10.egg-info
-       > running install_scripts
-       > creating build/bdist.linux-x86_64/wheel/resampy-0.4.2.dist-info/WHEEL
-       > creating 'dist/resampy-0.4.2-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-       > adding 'resampy/__init__.py'
-       > adding 'resampy/core.py'
-       > adding 'resampy/filters.py'
-       > adding 'resampy/interpn.py'
-       > adding 'resampy/version.py'
-       > adding 'resampy/data/kaiser_best.npz'
-       > adding 'resampy/data/kaiser_fast.npz'
-       > adding 'resampy-0.4.2.dist-info/LICENSE.md'
-       > adding 'resampy-0.4.2.dist-info/METADATA'
-       > adding 'resampy-0.4.2.dist-info/WHEEL'
-       > adding 'resampy-0.4.2.dist-info/top_level.txt'
-       > adding 'resampy-0.4.2.dist-info/RECORD'
-       > removing build/bdist.linux-x86_64/wheel
-       > Finished executing setuptoolsBuildPhase
-       > installing
-       > Executing pipInstallPhase
-       > /build/source/dist /build/source
-       > Processing ./resampy-0.4.2-py3-none-any.whl
-       > Requirement already satisfied: numpy>=1.17 in /nix/store/2i3fwg245wkgfcfyibvis2dkcnqccy6s-python3.10-numpy-1.25.1/lib/python3.10/site-packages (from resampy==0.4.2) (1.25.1)
-       > ERROR: Could not find a version that satisfies the requirement numba>=0.53 (from resampy) (from versions: none)
-       > ERROR: No matching distribution found for numba>=0.53
-       >
-       For full logs, run 'nix log /nix/store/7wr9np619iylylww86mcv1d2b4qi4siq-python3.10-resampy-0.4.2.drv'.
-error: 1 dependencies of derivation '/nix/store/xfi54h9dr88cmd1lpg67fk37zvig83d4-python3.10-librosa-0.10.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/zq3kbfmmy9x3m4jw8rr0a4ghl09fszgd-pitivi-2023.03.drv' failed to build
+## Things done
 
-```
-### Additional context
-
-Saw a few packages that relied on some python libraries failing to build in issues. This issue is causing pitivi to not be able to build, as well.
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 6.4.8, NixOS, 23.11 (Tapir), 23.11.20230808.41c7605`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `""`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248363
+GitHub: https://github.com/NixOS/nixpkgs/pull/248364
+base-commit: 37ba768fb447c1bf5e53897af312b1f408f5d82f
