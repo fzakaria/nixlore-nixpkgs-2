@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.kcas: init at 0.6.1
-Date: Thu, 10 Aug 2023 19:59:57 +0000
-Message-ID: <246782.merged.1691697597@nixpkgs.nixlore.dev>
-In-Reply-To: <246782@nixpkgs.nixlore.dev>
-References: <246782@nixpkgs.nixlore.dev>
+Subject: Re: Wrapped babashka caused compatibility issues
+Date: Thu, 10 Aug 2023 20:21:58 +0000
+Message-ID: <246839.closed.1691698918@nixpkgs.nixlore.dev>
+In-Reply-To: <246839@nixpkgs.nixlore.dev>
+References: <246839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246782
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246839
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a584ba59f5934de6abf8ccf71508145c505e280.
+Closed.
