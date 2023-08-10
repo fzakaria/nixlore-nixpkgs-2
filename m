@@ -1,43 +1,31 @@
-From: "tm-drtina" <tm-drtina@users.noreply.github.com>
+From: "Tomas Drtina" <tdrtina-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.validators: change license to MIT
-Date: Thu, 10 Aug 2023 13:55:46 +0000
-Message-ID: <248359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.validators: change license to MIT
+Date: Thu, 10 Aug 2023 13:55:47 +0000
+Message-ID: <248359.patch.122c494cb8c2@nixpkgs.nixlore.dev>
+In-Reply-To: <248359@nixpkgs.nixlore.dev>
+References: <248359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248359/commits/122c494cb8c24118b361d523c139e6e11310c212
 X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changing the license of `python3Packages.validators` to MIT. The license did not change in the package itself, it was MIT since the initial commit.
-License file: https://github.com/python-validators/validators/blob/0.21.1/LICENSE
-
-Also noticed the homepage link was redirecting (301) to a new github org, so updated it accordingly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248359
-base-commit: b0509cfa05fc884466c99cb0401bef04184b0d68
+ pkgs/development/python-modules/validators/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/validators/default.nix b/pkgs/development/python-modules/validators/default.nix
+index 40c4b0b1fc98..322654d2d944 100644
+--- a/pkgs/development/python-modules/validators/default.nix
++++ b/pkgs/development/python-modules/validators/default.nix
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     description = "Python Data Validation for Humans";
+     homepage = "https://github.com/kvesteri/validators";
+     changelog = "https://github.com/python-validators/validators/blob/${version}/CHANGES.md";
+-    license = licenses.bsd3;
++    license = licenses.mit;
+     maintainers = [ ];
+   };
+ }
