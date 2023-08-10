@@ -1,62 +1,43 @@
-From: "Keksgesicht" <Keksgesicht@users.noreply.github.com>
+From: "tm-drtina" <tm-drtina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: TZDIR is not set when starting processes in KDE Plasma
-Date: Thu, 10 Aug 2023 13:53:44 +0000
-Message-ID: <248358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.validators: change license to MIT
+Date: Thu, 10 Aug 2023 13:55:46 +0000
+Message-ID: <248359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248358
-X-GitHub-Login: Keksgesicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248359
+X-GitHub-Login: tm-drtina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Process started by kwin_wayland (not plasmashell) have not set TZDIR.
-When using the kickoff menu or the command line Kalendar shows normal behavior.
-![image](https://github.com/NixOS/nixpkgs/assets/32649612/cd907eec-db89-4fe0-a855-90f2af4c60aa)
+## Description of changes
 
-First started by overview effect or shortcut.
-Second started kickoff menu or konsole.
-```sh
-[user@system:~]$ cat /proc/$(pidof kalendar)/environ | tr '\0' '\n' | grep TZ
-[user@system:~]$ cat /proc/$(pidof kalendar)/environ | tr '\0' '\n' | grep TZ
-TZDIR=/etc/zoneinfo
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. define a khotkey (Shortcut) for kalendar
-2. use this hotkey or start kalendar through KRunner in overview effect
-3. Kalendar thinks it is 24 hours in the future, but renders line at 22 hours in the future.
+Changing the license of `python3Packages.validators` to MIT. The license did not change in the package itself, it was MIT since the initial commit.
+License file: https://github.com/python-validators/validators/blob/0.21.1/LICENSE
 
-### Expected behavior
-Kalendar shows my events and correct day
+Also noticed the homepage link was redirecting (301) to a new github org, so updated it accordingly.
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/32649612/2e461e10-52ad-405a-ac2b-d445b165e91f)
+## Things done
 
-### Additional context
-The digital clock widget has another problem, but here some of my findings with similar problems
-https://github.com/NixOS/nixpkgs/issues/143272
-https://bugs.kde.org/show_bug.cgi?id=400451
-
-My current workaround is to run `ln -s /etc/zoneinfo usr/share/zoneinfo` manually during my install process.
-https://invent.kde.org/plasma/plasma-workspace/-/blob/4df78f841cc16a61d862b5b183e773e9f66436b8/ktimezoned/ktimezoned.cpp#L124
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/plasma-5/plasma-desktop/tzdir.patch
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
-- host os: `Linux 6.1.42, NixOS, 23.05 (Stoat), 23.05.2478.bd836ac5e5a7`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.13.3`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248358
+GitHub: https://github.com/NixOS/nixpkgs/pull/248359
+base-commit: b0509cfa05fc884466c99cb0401bef04184b0d68
