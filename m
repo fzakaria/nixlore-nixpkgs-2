@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tplink-omada-client: 1.3.0 -> 1.3.2
-Date: Thu, 10 Aug 2023 10:37:56 +0000
-Message-ID: <248300.merged.1691663876@nixpkgs.nixlore.dev>
-In-Reply-To: <248300@nixpkgs.nixlore.dev>
-References: <248300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
+Date: Thu, 10 Aug 2023 10:38:53 +0000
+Message-ID: <248118.rc1289931995@nixpkgs.nixlore.dev>
+In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
+References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248300
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1289931995
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb5e3816eafb761d3db8323bbd0f6d2737cf77d7.
+> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
+> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    doCheck = true;
+> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
+
+then we can try:
+```nix
+preCheck = if stdenv.isDarwin
+  then "ln -s ../../source ../../${finalAttrs.pname}"
+  else "ln -s source ../../${finalAttrs.pname}";
+  ```
