@@ -1,40 +1,43 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] netdata: 1.41.0 -> 1.42.0
-Date: Thu, 10 Aug 2023 16:47:23 +0000
-Message-ID: <248382.patch.a100282d2a08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] netdata-go-plugins: 0.54.0 -> 0.54.1
+Date: Thu, 10 Aug 2023 16:47:24 +0000
+Message-ID: <248382.patch.022ab8cd2d56@nixpkgs.nixlore.dev>
 In-Reply-To: <248382@nixpkgs.nixlore.dev>
 References: <248382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248382/commits/a100282d2a08d7f00bde6741175c23a2aea474bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248382/commits/022ab8cd2d569ad151bcd08ee662e9941e0c40fa
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/netdata/netdata/releases/tag/v1.42.0
+https://github.com/netdata/go.d.plugin/releases/tag/v0.54.1
 ---
- pkgs/tools/system/netdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/netdata/go.d.plugin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index c99151299eac..420cb2880af6 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/tools/system/netdata/go.d.plugin.nix b/pkgs/tools/system/netdata/go.d.plugin.nix
+index b852fa868673..d53d3568457e 100644
+--- a/pkgs/tools/system/netdata/go.d.plugin.nix
++++ b/pkgs/tools/system/netdata/go.d.plugin.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   # Don't forget to update go.d.plugin.nix as well
--  version = "1.41.0";
-+  version = "1.42.0";
-   pname = "netdata";
+ buildGoModule rec {
+   pname = "netdata-go-plugins";
+-  version = "0.54.0";
++  version = "0.54.1";
  
    src = fetchFromGitHub {
      owner = "netdata";
-     repo = "netdata";
+     repo = "go.d.plugin";
      rev = "v${version}";
--    sha256 = "sha256-MZQ1ZTghH4bN7kCMqbyQlAGSgE70sYJxjiamTTH/6ds=";
-+    hash = "sha256-Gd+lZVi0bU/7dXCZaPyRwWKkFOm+QNbuwgxcXS2YO7E=";
-     fetchSubmodules = true;
+-    hash = "sha256-lfehYMBAIKy9sK/dzmVewbOazgc7Yt9qAJsUdQyTTHA=";
++    hash = "sha256-3cBgXkvXhSTwQ6qbUbH1nOba5QkjSKtzi2rb+OY06jE=";
    };
+ 
+-  vendorHash = "sha256-lVYnL88adyrb0i5o9GXPsddD9i/lKYg/kw0+tNlgjt0=";
++  vendorHash = "sha256-DLRcS8wqnwGRLEeMqWj5SfUvE3fz1hty9jItNfmCdRw=";
+ 
+   doCheck = false;
  
