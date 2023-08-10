@@ -1,45 +1,19 @@
-From: "figsoda" <figsoda@pm.me>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.1.2 -> 1.2.0
-Date: Thu, 10 Aug 2023 14:23:13 +0000
-Message-ID: <248364.patch.eb7c85409bd6@nixpkgs.nixlore.dev>
-In-Reply-To: <248364@nixpkgs.nixlore.dev>
-References: <248364@nixpkgs.nixlore.dev>
+Subject: Re: anki: UI controls in the "preferences" pages are broken
+Date: Thu, 10 Aug 2023 14:24:46 +0000
+Message-ID: <248357.c1673324529@nixpkgs.nixlore.dev>
+In-Reply-To: <248357@nixpkgs.nixlore.dev>
+References: <248357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248364/commits/eb7c85409bd6c6cf852b7f6a2e969638b3ca85d0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248357#issuecomment-1673324529
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.1.2...v1.2.0
+I had a feeling this might be a qt6 or pyqt6 issue since I believe that UX is a pyqt rendered thing.
 
-Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.2.0
----
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Switching it over to pyqt5 makes those checkboxes work on my machine, and the core functionality (studying) still works. The core functionality is all rust + javascript at this point I think, with basically no QT, so it makes sense this wouldn't impact it.
 
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index c0bf5131b2f6..24f938fee13e 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.1.2";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-TAHM+R66S8I0QmCI5RHb0mJUf5Ffq6CKH28rxlFoE/I=";
-+    hash = "sha256-baP7F9YL/zm1Ve8jUOby4QLkR+Gy9tSZewQ1JuP822Q=";
-   };
- 
--  cargoHash = "sha256-ef7Q+qQRadNseQwoVvAHWADSE7IgrgKppMmMUL2JB10=";
-+  cargoHash = "sha256-wzwLMjOxMJBC0UNIga4FT/gL9syjW0dg9cD60+rwZ/c=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I think the pragmatic thing is to package this with pyqt5 for now, and then once upstream stops supporting pyqt5, we can see if this bug is fixed, and if not properly understand it then.
