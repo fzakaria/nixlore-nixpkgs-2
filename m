@@ -1,26 +1,33 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: fix platforms
-Date: Thu, 10 Aug 2023 20:45:40 +0000
-Message-ID: <248380.r1572662411@nixpkgs.nixlore.dev>
-In-Reply-To: <248380@nixpkgs.nixlore.dev>
-References: <248380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-conduit: 0.5.0 -> 0.6.0
+Date: Thu, 10 Aug 2023 20:47:58 +0000
+Message-ID: <248409.rc1290663566@nixpkgs.nixlore.dev>
+In-Reply-To: <248409.patch.f8e105c51347@nixpkgs.nixlore.dev>
+References: <248409@nixpkgs.nixlore.dev> <248409.patch.f8e105c51347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248380#pullrequestreview-1572662411
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248409#discussion_r1290663566
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
+> @@ -1,14 +1,14 @@
+> -{ lib, rustPlatform, fetchFromGitLab, pkg-config, sqlite, stdenv, darwin, nixosTests, rocksdb_6_23 }:
+> +{ lib, rustPlatform, fetchFromGitLab, pkg-config, sqlite, stdenv, darwin, nixosTests, rocksdb }:
 
-I checked the src it downloads, and that gives me a
+Would be nice to unroll these.
+
 ```
-DaVinci_Resolve_18.1.4_Linux.run: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, BuildID[sha1]=81a9e18c5d1f0621a1e8aa77cd2f5d0f37dffd2e, stripped
+{ lib
+, rustPlatform
+, fetchFromGitLab
+, pkg-config
+, sqlite
+, stdenv
+, darwin
+, nixosTests
+, rocksdb
+}:
 ```
-
-Extracting it with appimage-run also seems to confirm that there are no non-x86_64 binaries inside the appimage either.
-
-And since the there is only one outputHash defined, there's no way the User-Agent can change what is downloaded. (even if it does include `stdenv.targetPlatform.linuxArch`)
-
-Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>
