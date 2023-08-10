@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.46.3 -> 3.47.0
-Date: Thu, 10 Aug 2023 15:31:20 +0000
-Message-ID: <248369.c1673457057@nixpkgs.nixlore.dev>
-In-Reply-To: <248369@nixpkgs.nixlore.dev>
-References: <248369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lemmy-server: 0.18.3 -> 0.18.4, pict-rs: 0.4.0 -> 0.4.2
+Date: Thu, 10 Aug 2023 15:37:39 +0000
+Message-ID: <248342.c1673467875@nixpkgs.nixlore.dev>
+In-Reply-To: <248342@nixpkgs.nixlore.dev>
+References: <248342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248369#issuecomment-1673457057
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248342#issuecomment-1673467875
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248369` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This looks good to me.
 
-  1 package built:
+One small nit is that you wrote lemmy server in the commit, but both lemmy ui and server are updated. (Not a big deal really)
 
-- trufflehog
+Waiting 24h in case anyone else wants to comment.
