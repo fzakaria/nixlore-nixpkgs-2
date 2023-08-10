@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openssl_3_1: init at 3.1.3
-Date: Thu, 10 Aug 2023 18:11:44 +0000
-Message-ID: <244893.c1673683221@nixpkgs.nixlore.dev>
-In-Reply-To: <244893@nixpkgs.nixlore.dev>
-References: <244893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.7 -> 1.2.8
+Date: Thu, 10 Aug 2023 20:05:13 +0000
+Message-ID: <244635.r1572648072@nixpkgs.nixlore.dev>
+In-Reply-To: <244635@nixpkgs.nixlore.dev>
+References: <244635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244893#issuecomment-1673683221
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244635#pullrequestreview-1572648072
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it does not rebuild a lot of packages.  That was just a detection artifact, because you touched the default openssl.  EDIT: well, depends on how you'd merge, etc.
+Approved.
+
+Result of `nixpkgs-review pr 244635` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+- lsp-plugins
+- lsp-plugins.dev
+- lsp-plugins.doc
+- pulseeffects-legacy
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
