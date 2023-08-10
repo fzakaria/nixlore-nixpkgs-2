@@ -1,17 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire-screenaudio: init at 0.3.2
-Date: Thu, 10 Aug 2023 11:39:27 +0000
-Message-ID: <244538.r1571684598@nixpkgs.nixlore.dev>
-In-Reply-To: <244538@nixpkgs.nixlore.dev>
-References: <244538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nvidia: clean up and add dynamic boost
+Date: Thu, 10 Aug 2023 15:00:56 +0000
+Message-ID: <244060.c1673395987@nixpkgs.nixlore.dev>
+In-Reply-To: <244060@nixpkgs.nixlore.dev>
+References: <244060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244538#pullrequestreview-1571684598
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244060#issuecomment-1673395987
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm trying to get to it before 22.11 is released
 
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Please send me a copy of the time machine you're using. As mine has been in the shop for aeons I'm not able to fix the bad code I wrote for 17.09. 😆
