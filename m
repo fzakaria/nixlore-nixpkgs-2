@@ -1,33 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "theShmoo" <theShmoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.adlfs: 2023.4.0 -> 2023.8.0
-Date: Thu, 10 Aug 2023 11:13:20 +0000
-Message-ID: <248333.c1673023562@nixpkgs.nixlore.dev>
-In-Reply-To: <248333@nixpkgs.nixlore.dev>
-References: <248333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catch2_3 3.3.2 -> 3.4.0
+Date: Thu, 10 Aug 2023 11:18:14 +0000
+Message-ID: <248096.rc1289971492@nixpkgs.nixlore.dev>
+In-Reply-To: <248096.rc1288854265@nixpkgs.nixlore.dev>
+References: <248096@nixpkgs.nixlore.dev> <248096.rc1288854265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248333#issuecomment-1673023562
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248096#discussion_r1289971492
+X-GitHub-Login: theShmoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/catch2/3.nix b/pkgs/development/libraries/catch2/3.nix
+> @@ -7,13 +7,13 @@
+> [...]
+> +  version = "3.4.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "catchorg";
+>      repo = "Catch2";
+>      rev = "v${version}";
+> -    hash = "sha256-t/4iCrzPeDZNNlgibVqx5rhe+d3lXwm1GmBMDDId0VQ=";
+> +    hash = "sha256-EikouBS3VxcxbHGvab0rQzh2Q7oHam7BbniCv7LfrLs=";
 
-  2 packages failed to build:
+Thanks for checking!
 
-- browsr
-- browsr.dist
+Weird. I created the hash with the following commands:
 
-  10 packages built:
+`nix-prefetch-url --type sha256 https://github.com/catchorg/Catch2/archive/refs/tags/v3.4.0.tar.gz`
 
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- python310Packages.adlfs
-- python310Packages.adlfs.dist
-- python310Packages.dvc-azure
-- python310Packages.dvc-azure.dist
-- python311Packages.adlfs
-- python311Packages.adlfs.dist
-- python311Packages.dvc-azure
-- python311Packages.dvc-azure.dist
+which returns
+
+`1fxcvyrbz0kqdv0nwsh7p91pcf235fynkbvidhqifmxp2jw2ha8j`
+
+which i converted with
+
+`nix hash to-sri --type sha256 1fxcvyrbz0kqdv0nwsh7p91pcf235fynkbvidhqifmxp2jw2ha8j`
+
+to
+
+`sha256-EikouBS3VxcxbHGvab0rQzh2Q7oHam7BbniCv7LfrLs=`
+
+but i fixed the commit with your hash.
