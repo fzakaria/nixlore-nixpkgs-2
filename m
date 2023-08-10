@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.generators: add toTOML
-Date: Thu, 10 Aug 2023 12:49:55 +0000
-Message-ID: <243390.c1673156635@nixpkgs.nixlore.dev>
-In-Reply-To: <243390@nixpkgs.nixlore.dev>
-References: <243390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sloth: init at 0.11.0
+Date: Thu, 10 Aug 2023 13:20:43 +0000
+Message-ID: <243438.merged.1691673643@nixpkgs.nixlore.dev>
+In-Reply-To: <243438@nixpkgs.nixlore.dev>
+References: <243438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243390#issuecomment-1673156635
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243438
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We were discussing this [on Matrix](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$A5pgLY6nCLjRx_LD4x3-OUe5RcpPbNKLfSF68X9nmUA?via=nixos.org&via=matrix.org&via=nixos.dev), where @lilyinstarlight made a great point:
-
-To get the property of being able to rebuild a system without internet, [`keep-outputs = true`](https://nixos.org/manual/nix/stable/command-ref/conf-file.html?highlight=NIX_PATH#conf-keep-outputs) should work (mostly, Nix GC has some problems).
+Merged into master as 088718614144ee7261f84f3c0030ae5b6cdc5a35.
