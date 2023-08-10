@@ -1,29 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
-Date: Thu, 10 Aug 2023 07:24:35 +0000
-Message-ID: <248118.rc1289675783@nixpkgs.nixlore.dev>
-In-Reply-To: <248118.patch.35360ba7fb38@nixpkgs.nixlore.dev>
-References: <248118@nixpkgs.nixlore.dev> <248118.patch.35360ba7fb38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: provide meta.mainProgram
+Date: Thu, 10 Aug 2023 07:25:43 +0000
+Message-ID: <248303.merged.1691652343@nixpkgs.nixlore.dev>
+In-Reply-To: <248303@nixpkgs.nixlore.dev>
+References: <248303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1289675783
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248303
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pinocchio/default.nix b/pkgs/development/libraries/pinocchio/default.nix
-> @@ -38,20 +39,31 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "-DBUILD_WITH_COLLISION_SUPPORT=ON"
-> +  ] ++ lib.optionals (pythonSupport) [
-> +    "-DBUILD_WITH_LIBPYTHON=ON"
-> +  ] ++ lib.optionals (!pythonSupport) [
->      "-DBUILD_PYTHON_INTERFACE=OFF"
->    ];
->  
-> +  doCheck = true;
-
-```suggestion
-  doCheck = !stdenv.isDarwin;
-```
+Merged into master as 3b70ac964932e4353272c4a23456ba4ba2385ecb.
