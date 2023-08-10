@@ -1,27 +1,19 @@
-From: "juni-purr" <juni-purr@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: @tailwindcss/language-server
-Date: Thu, 10 Aug 2023 20:13:09 +0000
-Message-ID: <248413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Add ensureUsers option
+Date: Thu, 10 Aug 2023 20:14:51 +0000
+Message-ID: <248334.r1572660636@nixpkgs.nixlore.dev>
+In-Reply-To: <248334@nixpkgs.nixlore.dev>
+References: <248334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248413
-X-GitHub-Login: juni-purr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248334#pullrequestreview-1572660636
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Changes requested.
 
-Tailwind CSS Language Server
+Very strong :-1: 
 
-[Language Server Protocol](https://github.com/Microsoft/language-server-protocol) implementation for [Tailwind CSS](https://tailwindcss.com/), used by [Tailwind CSS IntelliSense for VS Code](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss).
-
-**Metadata**
-
-* homepage URL: https://www.npmjs.com/package/@tailwindcss/language-server
-* source URL: https://github.com/tailwindlabs/tailwindcss-intellisense
-* license: mit
-* platforms: it's a node package.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/248413
+As pointed out by @bjornfor this is not declarative at all - except for dumping some state somewhere and as a result this strictly contradicts with what you can expect from NixOS in general. Granted, there are many other cases, but usually it was some necessary evil (e.g. you need to provide root credentials to set up Nextcloud initially), but in that case, there's no good reason!
