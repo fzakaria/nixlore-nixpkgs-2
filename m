@@ -1,30 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gst123: init at 0.4.1
-Date: Thu, 10 Aug 2023 19:34:48 +0000
-Message-ID: <248105.rc1290596055@nixpkgs.nixlore.dev>
-In-Reply-To: <248105.patch.2390eff9dc91@nixpkgs.nixlore.dev>
-References: <248105@nixpkgs.nixlore.dev> <248105.patch.2390eff9dc91@nixpkgs.nixlore.dev>
+Date: Thu, 10 Aug 2023 19:36:02 +0000
+Message-ID: <248105.r1572594782@nixpkgs.nixlore.dev>
+In-Reply-To: <248105@nixpkgs.nixlore.dev>
+References: <248105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248105#discussion_r1290596055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248105#pullrequestreview-1572594782
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/gst123/default.nix b/pkgs/applications/audio/gst123/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    gst-libav
-> +  ]);
-> +  meta = with lib; {
-> +    description = "GStreamer based command line media player";
-> +    homepage = "https://space.twc.de/~stefan/gst123.php";
-> +    license = licenses.lgpl2Plus;
-> +    maintainers = with maintainers; [ swesterfeld ];
-> +  };
+Changes requested.
 
-```suggestion
-    inherit (ncurses.meta) platforms;
-  };
-```
+Welcome to Nixpkgs! I'll be your guide.
