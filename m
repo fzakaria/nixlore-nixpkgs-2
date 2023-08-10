@@ -1,40 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] davinci-resolve: fix platforms
-Date: Thu, 10 Aug 2023 16:07:27 +0000
-Message-ID: <248380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davinci-resolve: fix platforms
+Date: Thu, 10 Aug 2023 16:07:28 +0000
+Message-ID: <248380.patch.192a418636cc@nixpkgs.nixlore.dev>
+In-Reply-To: <248380@nixpkgs.nixlore.dev>
+References: <248380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248380/commits/192a418636cc59ffad613263ae38c8e7d495d512
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This looks like a prebuilt binary package, and i assume the download does not include both x86_64 and aarch64 binaries. @jshcmpbll please let us know if this is not the case.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248380
-base-commit: 6d82975920986a3e9ee5f25ec16cf8173a2f2d11
+ pkgs/applications/video/davinci-resolve/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+index 459208f411cc..8e8381a7a81a 100644
+--- a/pkgs/applications/video/davinci-resolve/default.nix
++++ b/pkgs/applications/video/davinci-resolve/default.nix
+@@ -230,6 +230,7 @@ buildFHSEnv {
+     homepage = "https://www.blackmagicdesign.com/products/davinciresolve";
+     license = licenses.unfree;
+     maintainers = with maintainers; [ jshcmpbll ];
+-    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+   };
+ }
