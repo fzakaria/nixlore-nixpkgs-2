@@ -1,27 +1,27 @@
-From: "theShmoo" <theShmoo@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catch2_3 3.3.2 -> 3.4.0
-Date: Thu, 10 Aug 2023 12:08:17 +0000
-Message-ID: <248096.rc1290025563@nixpkgs.nixlore.dev>
-In-Reply-To: <248096.rc1288854265@nixpkgs.nixlore.dev>
-References: <248096@nixpkgs.nixlore.dev> <248096.rc1288854265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frozen: init at unstable-2021-02-23
+Date: Thu, 10 Aug 2023 12:08:52 +0000
+Message-ID: <248326.rc1290026318@nixpkgs.nixlore.dev>
+In-Reply-To: <248326.rc1289995356@nixpkgs.nixlore.dev>
+References: <248326@nixpkgs.nixlore.dev> <248326.rc1289995356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248096#discussion_r1290025563
-X-GitHub-Login: theShmoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248326#discussion_r1290026318
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/catch2/3.nix b/pkgs/development/libraries/catch2/3.nix
-> @@ -7,13 +7,13 @@
+> diff --git a/pkgs/development/libraries/frozen/default.nix b/pkgs/development/libraries/frozen/default.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +  version = "3.4.0";
->  
->    src = fetchFromGitHub {
->      owner = "catchorg";
->      repo = "Catch2";
->      rev = "v${version}";
-> -    hash = "sha256-t/4iCrzPeDZNNlgibVqx5rhe+d3lXwm1GmBMDDId0VQ=";
-> +    hash = "sha256-EikouBS3VxcxbHGvab0rQzh2Q7oHam7BbniCv7LfrLs=";
+> +        install: true
+> +    )
+> +
+> +    install_headers('frozen.h')
+> +  '';
+> +
+> +  preConfigure = ''
+> +    cp $mesonBuildFile meson.build
 
-Thank you! :)
+Thanks for the hint, I had to use ${./meson.build}.
