@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: add openconnect and samba to `passthru.tests`
-Date: Thu, 10 Aug 2023 18:40:55 +0000
-Message-ID: <248400.c1673724137@nixpkgs.nixlore.dev>
-In-Reply-To: <248400@nixpkgs.nixlore.dev>
-References: <248400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinocchio: 2.6.19 -> 2.6.20
+Date: Thu, 10 Aug 2023 18:41:23 +0000
+Message-ID: <248118.rc1290544488@nixpkgs.nixlore.dev>
+In-Reply-To: <248118.rc1289210980@nixpkgs.nixlore.dev>
+References: <248118@nixpkgs.nixlore.dev> <248118.rc1289210980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248400#issuecomment-1673724137
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248118#discussion_r1290544488
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I guess.  I'm not sure how to choose this set.
+> diff --git a/pkgs/development/libraries/example-robot-data/default.nix b/pkgs/development/libraries/example-robot-data/default.nix
+> @@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    doCheck = true;
+> +  preCheck = "ln -s /build/source /build/${finalAttrs.pname}";
+
+Yes, it should either work or have no effect on both platforms.
