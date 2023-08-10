@@ -1,17 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql: 15.4, 14.9, 13.12, 12.16 & 11.21
-Date: Thu, 10 Aug 2023 15:55:37 +0000
-Message-ID: <248373.r1572239846@nixpkgs.nixlore.dev>
-In-Reply-To: <248373@nixpkgs.nixlore.dev>
-References: <248373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: yavko
+Date: Thu, 10 Aug 2023 15:58:47 +0000
+Message-ID: <248376.merged.1691683127@nixpkgs.nixlore.dev>
+In-Reply-To: <248376@nixpkgs.nixlore.dev>
+References: <248376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248373#pullrequestreview-1572239846
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248376
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+Merged into master as 4d2389b927696ef8da4ef76b03f2d306faf87929.
