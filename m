@@ -1,31 +1,17 @@
-From: "Tomas Drtina" <tdrtina-ext@arista.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.validators: change homepage
-Date: Thu, 10 Aug 2023 13:55:48 +0000
-Message-ID: <248359.patch.447d788a2cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <248359@nixpkgs.nixlore.dev>
-References: <248359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fcitx5-sayura: init at 5.0.8
+Date: Thu, 10 Aug 2023 13:58:45 +0000
+Message-ID: <248318.c1673278563@nixpkgs.nixlore.dev>
+In-Reply-To: <248318@nixpkgs.nixlore.dev>
+References: <248318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248359/commits/447d788a2cc918f37542b5c52912d9b15a718069
-X-GitHub-Login: tm-drtina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248318#issuecomment-1673278563
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/validators/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> By the way, `nix build '.#nixosTests.fcitx5'` builds failed on my machine which is related to qt on the master. And you can add sayura into update.py to make the script work with it.
 
-diff --git a/pkgs/development/python-modules/validators/default.nix b/pkgs/development/python-modules/validators/default.nix
-index 322654d2d944..1c0131c0549d 100644
---- a/pkgs/development/python-modules/validators/default.nix
-+++ b/pkgs/development/python-modules/validators/default.nix
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python Data Validation for Humans";
--    homepage = "https://github.com/kvesteri/validators";
-+    homepage = "https://github.com/python-validators/validators";
-     changelog = "https://github.com/python-validators/validators/blob/${version}/CHANGES.md";
-     license = licenses.mit;
-     maintainers = [ ];
+So I just have to change `update.py` to make the test pass... right? Sorry I'm not particularly familiar with this workflow and I might be mistaken lol
