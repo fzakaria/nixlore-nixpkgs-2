@@ -1,27 +1,38 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Waf: refactor
-Date: Thu, 10 Aug 2023 00:35:42 +0000
-Message-ID: <243758.rc1289394472@nixpkgs.nixlore.dev>
-In-Reply-To: <243758.rc1288552644@nixpkgs.nixlore.dev>
-References: <243758@nixpkgs.nixlore.dev> <243758.rc1288552644@nixpkgs.nixlore.dev>
+Subject: Re: `extra-utils` is not allowed to refer to the following paths `util-linux-2.39-mount`
+Date: Thu, 10 Aug 2023 00:40:29 +0000
+Message-ID: <243820.c1672367144@nixpkgs.nixlore.dev>
+In-Reply-To: <243820@nixpkgs.nixlore.dev>
+References: <243820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243758#discussion_r1289394472
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243820#issuecomment-1672367144
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
-> @@ -1,44 +1,71 @@
-> [...]
-> -  nativeBuildInputs = [ python3 ensureNewerSourcesForZipFilesHook ];
-> +  nativeBuildInputs = [
-> +    ensureNewerSourcesForZipFilesHook
-> +    python3
-> +  ];
-> +
-> +  buildInputs = [
-> +    # waf executable uses `#!/usr/bin/env python`
+Indeed:
 
-No, it just makes Python available at build time.
+```
+$ nix eval github:NixOS/nixpkgs/nixos-23.05#util-linux.outputs
+[ "bin" "dev" "out" "lib" "man" "debug" ]
+```
+
+And in fact:
+
+```
+$ nix eval github:NixOS/nixpkgs/nixos-23.05#util-linux.version
+"2.38.1"
+```
+
+Which is a different util-linux version number than we see in your error message.
+
+Finally, your nix flake metadata says your using e9ca92b55bed47696cc7cc25d3f854a1e2e01f86, and:
+
+```
+$ nix eval github:NixOS/nixpkgs/e9ca92b55bed47696cc7cc25d3f854a1e2e01f86#util-linux.version
+"2.38.1"
+```
+
+So something fishy is going on here. You've got an overlay or override or something that's pulling in a different util-linux from unstable. Either that or there's some other build that's occurring as an unexpected transitive dependency that's building a nixos system using an unstable nixpkgs that doesn't contain the fix. Either way, I feel fairly confident in saying this is some obscure and subtle user error.
