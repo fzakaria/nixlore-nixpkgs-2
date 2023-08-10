@@ -1,27 +1,48 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: make rlwrap optional in wrapper
-Date: Thu, 10 Aug 2023 09:13:37 +0000
-Message-ID: <248207.rc1289816324@nixpkgs.nixlore.dev>
-In-Reply-To: <248207.rc1289337574@nixpkgs.nixlore.dev>
-References: <248207@nixpkgs.nixlore.dev> <248207.rc1289337574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libcanlock: init at 3.3.0; inn: init at 2.7.1
+Date: Thu, 10 Aug 2023 09:22:16 +0000
+Message-ID: <248320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207#discussion_r1289816324
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248320
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/babashka/wrapped.nix b/pkgs/development/interpreters/babashka/wrapped.nix
-> @@ -1,10 +1,12 @@
-> [...]
-> +, lib
->  , babashka-unwrapped
->  , clojure
->  , makeWrapper
->  , rlwrap
->  
->  , jdkBabashka ? clojure.jdk
-> +, enableRlwrap ? false
+## Description of changes
 
-Can we also add an comment here saying what the advantage of enabling this and also the possible issues?
+INN (InterNetNews) is a full-featured and flexible news server package, originally written by Rich Salz in 1991 as a higher performance alternative to C News. It was then maintained for some time by Dave Barr, then by James Brister, and then by Katsuhiro Kondou and Russ Allbery, and is currently maintained by Julien ÉLIE and Russ Allbery.
+
+https://www.eyrie.org/~eagle/software/inn/
+
+libcanlock is a standalone RFC 8315 Netnews Cancel-Lock implementation for Unix.
+
+https://micha.freeshell.org/libcanlock/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Closes #247996
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248320
+base-commit: 96a52e8e306d59ff6376dd1a86b89e02bcc59fa7
