@@ -1,42 +1,19 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lls: 0.1.0 -> 0.2.0
-Date: Thu, 10 Aug 2023 11:45:05 +0000
-Message-ID: <248338.patch.ef2b68029064@nixpkgs.nixlore.dev>
-In-Reply-To: <248338@nixpkgs.nixlore.dev>
-References: <248338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/captive-browser: drop setcap wrapper for captive-browser
+Date: Thu, 10 Aug 2023 11:46:58 +0000
+Message-ID: <248131.c1673067867@nixpkgs.nixlore.dev>
+In-Reply-To: <248131@nixpkgs.nixlore.dev>
+References: <248131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248338/commits/ef2b68029064b02a3d0e746cf55e49c37425972c
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248131#issuecomment-1673067867
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/lls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+After a brief discussion @lheckemann and I came to the conclusion that said VRF use-cases that still require elevated privileges, don't apply here: the only case where you'd need that is to escape a VRF. However, it's supposed to work the other way round: you start captive-browser and captive-browser does a SO_BINDTODEVICE against the VRF. When starting captive-browser in a VRF already, there's no need to bind to the VRF again.
 
-diff --git a/pkgs/applications/networking/lls/default.nix b/pkgs/applications/networking/lls/default.nix
-index 9935d7ba9efd..5c882c1da80e 100644
---- a/pkgs/applications/networking/lls/default.nix
-+++ b/pkgs/applications/networking/lls/default.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "lls";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "jcaesar";
-     repo = "lls";
-     rev = "v${version}";
--    hash = "sha256-Aq0MGhzSoJCkM0Wt/r5JSOz96LyRSgSryD7+m4aFZEA=";
-+    hash = "sha256-FtRPRR+/R3JTEI90mAEHFyhqloAbNEdR3jkquKa9Ahw=";
-   };
- 
--  cargoSha256 = "sha256-WY4MnPNDWFEzFOehm7TqCL05Ea6n93f8VWBTOuqjBAg=";
-+  cargoSha256 = "sha256-yjRbg/GzCs5d3zXL22j5U9c4BlOcRHyggHCovj4fMIs=";
- 
-   meta = with lib; {
-     description = "Tool to list listening sockets";
+Regarding the kernel support: IMHO the wrapper should only be added when using an older kernel. captive-browser doesn't drop capabilities[1], so when it's avoidable we shouldn't set capabilities. Instead, I'd let this depend on which kernel is used on the OS, the module is deployed to.
+
+[1] https://github.com/FiloSottile/captive-browser/blob/08450562e58bf9564ee98ad64ef7b2800e53338f/bind_device_linux.go#L11-L14
