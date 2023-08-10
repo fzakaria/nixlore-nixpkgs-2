@@ -1,40 +1,38 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] postgresql: 15.4, 14.9, 13.12, 12.16 & 11.21
-Date: Thu, 10 Aug 2023 14:56:53 +0000
-Message-ID: <248373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] postgresql_11: 11.20 -> 11.21
+Date: Thu, 10 Aug 2023 14:56:54 +0000
+Message-ID: <248373.patch.1ee0ac674f22@nixpkgs.nixlore.dev>
+In-Reply-To: <248373@nixpkgs.nixlore.dev>
+References: <248373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248373/commits/1ee0ac674f22d44fe2c4010a852a17ca8dc39d06
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-See https://www.postgresql.org/about/news/postgresql-154-149-1312-1216-1121-and-postgresql-16-beta-3-released-2689/ or the individual changelogs linked in the commits.
-
-Fixes [CVE-2023-39417](https://www.postgresql.org/support/security/CVE-2023-39417/) and [CVE-2023-39418](https://www.postgresql.org/support/security/CVE-2023-39418/).
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://www.postgresql.org/docs/release/11.21/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248373
-base-commit: 442314b689cdbfcaa9c8fb60b4c19a278b53e82a
+ pkgs/servers/sql/postgresql/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 307c9f5f4e32..7398b68f23b7 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -307,10 +307,12 @@ let
+   };
+ 
+   mkPackages = self: {
++    # TODO: remove ahead of 23.11 branchoff
++    # "PostgreSQL 11 will stop receiving fixes on November 9, 2023"
+     postgresql_11 = self.callPackage generic {
+-      version = "11.20";
++      version = "11.21";
+       psqlSchema = "11.1"; # should be 11, but changing it is invasive
+-      hash = "sha256-PXyIgvZKfphTSgRCV9/uerrXelt9oSUI2F1yK5i1rM4=";
++      hash = "sha256-B7CDdHHV3XeyUWazRxjzuhCBa2rWHmkeb8VHzz/P+FA=";
+       this = self.postgresql_11;
+       thisAttr = "postgresql_11";
+       inherit self;
