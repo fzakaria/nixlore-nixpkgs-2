@@ -1,29 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GirardR1006" <GirardR1006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka: make rlwrap optional in wrapper
-Date: Thu, 10 Aug 2023 09:48:23 +0000
-Message-ID: <248207.c1672908526@nixpkgs.nixlore.dev>
-In-Reply-To: <248207@nixpkgs.nixlore.dev>
-References: <248207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocaml-protoc-plugin: init at 4.3.1
+Date: Thu, 10 Aug 2023 09:48:40 +0000
+Message-ID: <248155.rc1289865014@nixpkgs.nixlore.dev>
+In-Reply-To: <248155.rc1288995116@nixpkgs.nixlore.dev>
+References: <248155@nixpkgs.nixlore.dev> <248155.rc1288995116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248207#issuecomment-1672908526
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248155#discussion_r1289865014
+X-GitHub-Login: GirardR1006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `rlwrap bb` and bb are two different things, the example I gave in original #246839 already demonstrate the potential issue it may cause. Just because your `alias bb=rlwrap bb` use case hasn't cause issue is just pure luck since your aliased bb broke the contract defined by upstream and what everybody else uses as bb. All the bb scripts ships by others assume bb=bb, not some alias.
+> diff --git a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
+> @@ -0,0 +1,46 @@
+> +{ lib, fetchFromGitHub, buildDunePackage, ocaml-ng, pkg-config, protobuf }:
 
-Or maybe I know the difference between a script and interactive usage, and use the proper babashka when writing scripts. You can still do so in how the repository is organized right now, because we still have `babashka-unwrapped` and using this with `nix` is really easy:
-
-```
-#!/usr/bin/env nix-shell
-#!nix-shell -p babashka-unwrapped -i bb
-```
-
-> Thats fine, I don't mind enabling that to default.
-
-I will leave the decision to @jlesquembre on how he prefer to handle the situation, I am fine either way:
-
-- Leaving on as default and having 2 binaries
-- Leaving off as default and having 1 binary
+Alright. I did not specify any OCaml version in commit 90a0de189c1682ea50a9984c40817742cd73381f so I am not exactly sure how the correct version is handled except from the minimalOcamlVersion attribute though (in particular, I am not sure the package supports Ocaml 5).
