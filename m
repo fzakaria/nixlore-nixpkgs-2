@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] miru: init at 3.11.6
-Date: Thu, 10 Aug 2023 19:41:03 +0000
-Message-ID: <238429.rc1290602773@nixpkgs.nixlore.dev>
+Date: Thu, 10 Aug 2023 20:48:21 +0000
+Message-ID: <238429.rc1290663849@nixpkgs.nixlore.dev>
 In-Reply-To: <238429.rc1288600288@nixpkgs.nixlore.dev>
 References: <238429@nixpkgs.nixlore.dev> <238429.rc1288600288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#discussion_r1290602773
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#discussion_r1290663849
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    inherit license;
 > +    platforms = [ "x86_64-linux" ];
 
-> Does it not work on macos or is it supposed to only work on linux?
-
-Appimages are linux-only. MacOS uses other format.
+then please change it to `platforms = platforms.linux;`
