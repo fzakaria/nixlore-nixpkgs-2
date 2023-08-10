@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode: fix vscode-insiders on darwin
-Date: Tue, 08 Aug 2023 12:54:21 +0000
-Message-ID: <241697.merged.1691499261@nixpkgs.nixlore.dev>
-In-Reply-To: <241697@nixpkgs.nixlore.dev>
-References: <241697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc syntax section into chapter, link from nixos manual
+Date: Thu, 10 Aug 2023 14:11:19 +0000
+Message-ID: <241871.r1572003887@nixpkgs.nixlore.dev>
+In-Reply-To: <241871@nixpkgs.nixlore.dev>
+References: <241871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241697
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241871#pullrequestreview-1572003887
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f9c200e21c91a50df2d12f4b22f3f59497ca071.
+Approved.
+
+Looking good to me!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
