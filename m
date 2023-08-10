@@ -1,42 +1,44 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] owamp: 3.5.6 -> 4.4.6
-Date: Thu, 10 Aug 2023 12:04:26 +0000
-Message-ID: <248339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] owamp: 3.5.6 -> 5.0.4
+Date: Thu, 10 Aug 2023 12:04:27 +0000
+Message-ID: <248339.patch.39b560bba987@nixpkgs.nixlore.dev>
+In-Reply-To: <248339@nixpkgs.nixlore.dev>
+References: <248339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248339/commits/39b560bba9870076f8e3230f96d41bb151e2edb4
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-diff: https://github.com/perfsonar/owamp/compare/3.5.6...v4.4.6
-
-checked and confirmed the operation of `owampd`, `owping`, `aespasswd` and `owtvec`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248339
-base-commit: 079f7bd05bf72641e3b5904ed891d44d21ea90ed
+ pkgs/applications/networking/owamp/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/owamp/default.nix b/pkgs/applications/networking/owamp/default.nix
+index 785fa6886a86..8730f312381c 100644
+--- a/pkgs/applications/networking/owamp/default.nix
++++ b/pkgs/applications/networking/owamp/default.nix
+@@ -3,9 +3,8 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "owamp";
+-  version = "3.5.6";
+-  nativeBuildInputs = [ autoconf automake ];
+-  buildInputs = [ mandoc ];
++  version = "5.0.4";
++
+   src = fetchFromGitHub {
+     owner = "perfsonar";
+     repo = "owamp";
+@@ -14,6 +13,9 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  nativeBuildInputs = [ autoconf automake ];
++  buildInputs = [ mandoc ];
++
+   preConfigure = ''
+     I2util/bootstrap.sh
+     ./bootstrap
