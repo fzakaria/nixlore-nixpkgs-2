@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-ganesha: 5.4 -> 5.5
-Date: Fri, 11 Aug 2023 20:00:11 +0000
-Message-ID: <248217.merged.1691784011@nixpkgs.nixlore.dev>
-In-Reply-To: <248217@nixpkgs.nixlore.dev>
-References: <248217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustypaste: 0.12.0 -> 0.12.1
+Date: Fri, 11 Aug 2023 20:01:43 +0000
+Message-ID: <248542.r1574300763@nixpkgs.nixlore.dev>
+In-Reply-To: <248542@nixpkgs.nixlore.dev>
+References: <248542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248217
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248542#pullrequestreview-1574300763
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a088cacf85bb884717f42d28233deb2dd05d042.
+Approved.
+
+Reviewed-by: seqizz <seqizz@users.noreply.github.com>
