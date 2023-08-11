@@ -1,23 +1,21 @@
-From: "amz-x" <amz-x@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onlyoffice-documentserver: added aarch64-linux support
-Date: Fri, 11 Aug 2023 11:56:43 +0000
-Message-ID: <247769.rc1291253827@nixpkgs.nixlore.dev>
-In-Reply-To: <247769.rc1286182477@nixpkgs.nixlore.dev>
-References: <247769@nixpkgs.nixlore.dev> <247769.rc1286182477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] streamdeck-ui: 2.0.6 -> 3.0.1
+Date: Fri, 11 Aug 2023 12:03:15 +0000
+Message-ID: <247618.rc1291259173@nixpkgs.nixlore.dev>
+In-Reply-To: <247618.patch.44813a8a613c@nixpkgs.nixlore.dev>
+References: <247618@nixpkgs.nixlore.dev> <247618.patch.44813a8a613c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247769#discussion_r1291253827
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247618#discussion_r1291259173
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
-> @@ -143,7 +146,7 @@ let
->        '';
->        homepage = "ONLYOFFICE Document Server is an online office suite comprising viewers and editors";
->        license = licenses.agpl3;
-> -      platforms = [ "x86_64-linux" ];
-> +      platforms = [ "aarch64-linux" "x86_64-linux" ];
+> diff --git a/pkgs/applications/misc/streamdeck-ui/default.nix b/pkgs/applications/misc/streamdeck-ui/default.nix
+> @@ -3,45 +3,30 @@
+>  , fetchFromGitHub
+>  , fetchpatch
 
-@SuperSandro2000 updated as requested.
+```suggestion
+```
