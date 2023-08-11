@@ -1,38 +1,56 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.uproot: 5.0.10 -> 5.0.11
-Date: Fri, 11 Aug 2023 20:36:34 +0000
-Message-ID: <248585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.uproot: 5.0.10 -> 5.0.11
+Date: Fri, 11 Aug 2023 20:36:35 +0000
+Message-ID: <248585.patch.11923c6c6ac6@nixpkgs.nixlore.dev>
+In-Reply-To: <248585@nixpkgs.nixlore.dev>
+References: <248585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248585/commits/11923c6c6ac687d554b52df6a018bdffaaee7cce
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248585
-base-commit: 554f83f240704f6baf89dc523e019d6771c042d1
+ pkgs/development/python-modules/uproot/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
+index e0fb91744851..05c9579e89b4 100644
+--- a/pkgs/development/python-modules/uproot/default.nix
++++ b/pkgs/development/python-modules/uproot/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pythonOlder
+ , awkward
+ , hatchling
+@@ -17,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "uproot";
+-  version = "5.0.10";
++  version = "5.0.11";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     owner = "scikit-hep";
+     repo = "uproot5";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-xLyb0isWQro6RlIT7a4IBkB+m0/fF55CRLrYgi5WLrM=";
++    hash = "sha256-qp1iffElJSAwqaycelnILBzeW8kG7Yy0R1bjMumW8UU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -67,6 +68,7 @@ buildPythonPackage rec {
+     "tests/test_0066-fix-http-fallback-freeze.py"
+     "tests/test_0088-read-with-http.py"
+     "tests/test_0220-contiguous-byte-ranges-in-http.py"
++    "tests/test_0916-read-from-s3.py"
+   ];
+ 
+   pythonImportsCheck = [
