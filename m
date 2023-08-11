@@ -1,40 +1,78 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cel-go: init at 0.17.1
-Date: Fri, 11 Aug 2023 16:49:52 +0000
-Message-ID: <248561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cel-go: init at 0.17.1
+Date: Fri, 11 Aug 2023 16:49:53 +0000
+Message-ID: <248561.patch.9186d59d268d@nixpkgs.nixlore.dev>
+In-Reply-To: <248561@nixpkgs.nixlore.dev>
+References: <248561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248561/commits/9186d59d268d53202d8c216881e6b69a07fdf7d0
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/google/cel-go
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248561
-base-commit: 6f18fdc340b6064df696602a8307b6ba200f138b
+ .../interpreters/cel-go/default.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/interpreters/cel-go/default.nix
+
+diff --git a/pkgs/development/interpreters/cel-go/default.nix b/pkgs/development/interpreters/cel-go/default.nix
+new file mode 100644
+index 000000000000..613f332ed623
+--- /dev/null
++++ b/pkgs/development/interpreters/cel-go/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "cel-go";
++  version = "0.17.1";
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "cel-go";
++    rev = "v${version}";
++    hash = "sha256-qk7jopOr/woWCi5j509K4bdlIybuZZ+UFTmTHEEw9/Y=";
++  };
++
++  sourceRoot = "${src.name}/repl";
++
++  vendorHash = "sha256-OypSL91/2FVCF3ADNSJH33JxH0+3HxIziwmXHb/vZM4=";
++
++  subPackages = [
++    "main"
++  ];
++
++  ldflags = [ "-s" "-w" ];
++
++  postInstall = ''
++    mv $out/bin/{main,cel-go}
++  '';
++
++  meta = with lib; {
++    description = "Fast, portable, non-Turing complete expression evaluation with gradual typing";
++    homepage = "https://github.com/google/cel-go";
++    changelog = "https://github.com/google/cel-go/releases/tag/${src.rev}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3438afb51bce..c2a5d896733e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4519,6 +4519,8 @@ with pkgs;
+                           { inherit (haskellPackages) alex happy Agda ghcWithPackages;
+                           };
+ 
++  cel-go = callPackage ../development/interpreters/cel-go { };
++
+   cfdyndns = callPackage ../applications/networking/dyndns/cfdyndns { };
+ 
+   cf-terraforming = callPackage ../tools/misc/cf-terraforming { };
