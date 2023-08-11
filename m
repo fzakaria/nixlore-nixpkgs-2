@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.3.0 -> 11.3.2
-Date: Thu, 10 Aug 2023 21:07:12 +0000
-Message-ID: <248044.merged.1691701632@nixpkgs.nixlore.dev>
-In-Reply-To: <248044@nixpkgs.nixlore.dev>
-References: <248044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtickit: enable check phase
+Date: Fri, 11 Aug 2023 01:54:31 +0000
+Message-ID: <247815.r1572919778@nixpkgs.nixlore.dev>
+In-Reply-To: <247815@nixpkgs.nixlore.dev>
+References: <247815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248044
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247815#pullrequestreview-1572919778
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87cb27df4459adb64f7b81654ac258c301312f2e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
