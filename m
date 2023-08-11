@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.astropy-extension-helpers: add build and test dependencies
-Date: Fri, 11 Aug 2023 10:06:07 +0000
-Message-ID: <246907.r1573379501@nixpkgs.nixlore.dev>
-In-Reply-To: <246907@nixpkgs.nixlore.dev>
-References: <246907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grocy: 3.3.0 -> 4.0.0
+Date: Fri, 11 Aug 2023 10:29:26 +0000
+Message-ID: <246713.c1674536078@nixpkgs.nixlore.dev>
+In-Reply-To: <246713@nixpkgs.nixlore.dev>
+References: <246713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246907#pullrequestreview-1573379501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246713#issuecomment-1674536078
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Removing my review request. Sorry, I should've probaly done this earlier, but I wasn't sure if I'd change my mind. Anyways: I stopped using Grocy a while ago and I don't plan to go back. While you're touching this, feel free to remove my maintainership, otherwise I'll do it soonish(tm).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+The changes are looking good btw, but I haven't close testing.
