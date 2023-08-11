@@ -1,41 +1,44 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-browser: 12.5.1 -> 12.5.2
-Date: Fri, 11 Aug 2023 19:18:22 +0000
-Message-ID: <248574.patch.ce3cffb610c5@nixpkgs.nixlore.dev>
-In-Reply-To: <248574@nixpkgs.nixlore.dev>
-References: <248574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openjdk[17,18,19,20]: add zulu javaFx on darwin
+Date: Fri, 11 Aug 2023 19:28:10 +0000
+Message-ID: <248575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248574/commits/ce3cffb610c549127f5090ce823d0d3ebd28630a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248575
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fbc51aa7176b3a73db463afdf3ccbb6acfc654aa)
----
- .../networking/browsers/mullvad-browser/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-index b8815cbf1412..57f8d348164f 100644
---- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-+++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-@@ -78,7 +78,7 @@ let
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
- 
--  version = "12.5.1";
-+  version = "12.5.2";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -86,7 +86,7 @@ let
-         "https://cdn.mullvad.net/browser/${version}/mullvad-browser-linux64-${version}_ALL.tar.xz"
-         "https://github.com/mullvad/mullvad-browser/releases/download/${version}/mullvad-browser-linux64-${version}_ALL.tar.xz"
-       ];
--      hash = "sha256-yG22oyTDb7i1OnM7L9uOSaMhDytONAxE68Tg5XQSYq4=";
-+      hash = "sha256-sVVgQTpPQFiG1mEIih0CemNV5qjC2l+JTxef37/nC9k=";
-     };
-   };
- 
+Carries over the changes from https://github.com/NixOS/nixpkgs/pull/147275 to Java 17, 18, 19, and 20.
+
+I don't use these packages, but my motivation is that some recent changes to other packages broke evaluation during nixpkgs-review for me. I don't know why it was not failing before, but several packages need to be able to override the enableJavaFX argument.
+
+/cc @tricktron @SuperSandro2000
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248575
+base-commit: 9cc6a98540a676d8e8eb9d88a6947fefde07cb50
