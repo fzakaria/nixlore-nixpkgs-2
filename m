@@ -1,53 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python310Packages.django-cachalot: 2.5.3 -> 2.6.1
-Date: Fri, 11 Aug 2023 08:41:31 +0000
-Message-ID: <248496.patch.79105aad78e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python310Packages.django-mailman: fix build
+Date: Fri, 11 Aug 2023 08:41:32 +0000
+Message-ID: <248496.patch.0116a04d7b64@nixpkgs.nixlore.dev>
 In-Reply-To: <248496@nixpkgs.nixlore.dev>
 References: <248496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496/commits/79105aad78e10f7bffc0cdace35ca5b0d6bdf324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496/commits/0116a04d7b64299bf64dfdc50afb3d58ebb2bbfa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/noripyt/django-cachalot/blob/v2.6.1/CHANGELOG.rst
 ---
- pkgs/development/python-modules/django-cachalot/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../django-mailman3/default.nix               | 41 +++++++++++++++----
+ 1 file changed, 32 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-cachalot/default.nix b/pkgs/development/python-modules/django-cachalot/default.nix
-index f52a3aa46e62..33d9e484f114 100644
---- a/pkgs/development/python-modules/django-cachalot/default.nix
-+++ b/pkgs/development/python-modules/django-cachalot/default.nix
-@@ -6,18 +6,19 @@
- , psycopg2
- , beautifulsoup4
- , python
+diff --git a/pkgs/development/python-modules/django-mailman3/default.nix b/pkgs/development/python-modules/django-mailman3/default.nix
+index 32bfe947c82f..6639257740bc 100644
+--- a/pkgs/development/python-modules/django-mailman3/default.nix
++++ b/pkgs/development/python-modules/django-mailman3/default.nix
+@@ -1,27 +1,50 @@
+-{ lib, buildPythonPackage, fetchPypi, django-gravatar2, django-compressor
+-, django-allauth, mailmanclient, django, mock
++{ lib
++, buildPythonPackage
++, fetchPypi
++
++# propagates
++, django-gravatar2
++, django-allauth
++, mailmanclient
 +, pytz
++
++# tests
++, django
++, pytest-django
++, pytestCheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "django-cachalot";
--  version = "2.5.3";
-+  version = "2.6.1";
-   format = "setuptools";
+   pname = "django-mailman3";
+   version = "1.3.9";
++  format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "noripyt";
-     repo = "django-cachalot";
-     rev = "v${version}";
--    hash = "sha256-ayAN+PgK3aIpt4R8aeC6c6mRGTnfObycmkoXPTjx4WI=";
-+    hash = "sha256-bCiIZkh02+7xL6aSWE9by+4dFDsanr0iXuO9QKpLOjw=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-GpI1W0O9aJpLF/mcS23ktJDZsP69S2zQy7drOiWBnTM=";
    };
  
-   patches = [
-@@ -34,6 +35,7 @@ buildPythonPackage rec {
-     beautifulsoup4
-     django-debug-toolbar
-     psycopg2
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace 'django>=3.2,<4.2' 'django>=3.2,<4.3'
++  '';
++
+   propagatedBuildInputs = [
+-    django-gravatar2 django-compressor django-allauth mailmanclient
++    django-allauth
++    django-gravatar2
++    mailmanclient
 +    pytz
    ];
+-  nativeCheckInputs = [ django mock ];
  
-   pythonImportsCheck = [ "cachalot" ];
+-  checkPhase = ''
+-    cd $NIX_BUILD_TOP/$sourceRoot
+-    PYTHONPATH=.:$PYTHONPATH django-admin.py test --settings=django_mailman3.tests.settings_test
+-  '';
++  nativeCheckInputs = [
++    django
++    pytest-django
++    pytestCheckHook
++  ];
+ 
+-  pythonImportsCheck = [ "django_mailman3" ];
++  pythonImportsCheck = [
++    "django_mailman3"
++  ];
+ 
+   meta = with lib; {
+     description = "Django library for Mailman UIs";
