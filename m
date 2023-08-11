@@ -1,25 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fm: init at unstable-2023-07-25
-Date: Fri, 11 Aug 2023 19:45:06 +0000
-Message-ID: <247658.rc1291719816@nixpkgs.nixlore.dev>
-In-Reply-To: <247658.patch.3907af83872c@nixpkgs.nixlore.dev>
-References: <247658@nixpkgs.nixlore.dev> <247658.patch.3907af83872c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: stop using types.string
+Date: Fri, 11 Aug 2023 19:51:56 +0000
+Message-ID: <247937.c1675292524@nixpkgs.nixlore.dev>
+In-Reply-To: <247937@nixpkgs.nixlore.dev>
+References: <247937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247658#discussion_r1291719816
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247937#issuecomment-1675292524
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/file-managers/fm/default.nix b/pkgs/applications/file-managers/fm/default.nix
-> @@ -0,0 +1,43 @@
-> +{ lib
-> +, rustPlatform
-> +, fetchFromGitHub
-> +, pkg-config
-> +, wrapGAppsHook4
-> +, gtk4
-
-```suggestion
-```
+You can just use `nix-channel --rollback`, I believe. Repeat until the errors go away.
