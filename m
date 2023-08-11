@@ -1,15 +1,29 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile: 0.154.0 -> 0.155.0
-Date: Fri, 11 Aug 2023 20:52:10 +0000
-Message-ID: <240784.c1675391212@nixpkgs.nixlore.dev>
-In-Reply-To: <240784@nixpkgs.nixlore.dev>
-References: <240784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: fix build with fmt10
+Date: Fri, 11 Aug 2023 23:56:38 +0000
+Message-ID: <240582.rc1291899123@nixpkgs.nixlore.dev>
+In-Reply-To: <240582.rc1247748304@nixpkgs.nixlore.dev>
+References: <240582@nixpkgs.nixlore.dev> <240582.rc1247748304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240784#issuecomment-1675391212
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240582#discussion_r1291899123
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like https://github.com/helmfile/helmfile/pull/885 was a breaking change that was fixed in https://github.com/helmfile/helmfile/pull/951 but not yet released. See also: https://github.com/helmfile/helmfile/issues/948 https://github.com/helmfile/helmfile/issues/950 https://github.com/helmfile/helmfile/issues/969
+> diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+> @@ -110,7 +111,15 @@ in stdenv.mkDerivation {
+> [...]
+>      src = kodi_src;
+> -
+> +    patches = [
+> +      # Fix compatiblity with fmt 10.0 (from spdlog).
+> +      # Remove with the next release: https://github.com/xbmc/xbmc/pull/23453
+> +      (fetchpatch {
+> +        name = "Fix fmt10 compat";
+> +        url = "https://github.com/xbmc/xbmc/pull/23453.patch";
+
+Thanks! I was following the PR and rebased this when it was merged, but build just takes too long on this machine and I forgot to push/update this as I wasn't around when it finished...
+
+I've re-checked now, everything is still in order; the pull/xx.patch file should now be stable to use as is without referring to individual commits.
