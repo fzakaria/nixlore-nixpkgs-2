@@ -1,19 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsx: 1.1.1 -> 1.1.3
-Date: Fri, 11 Aug 2023 08:27:51 +0000
-Message-ID: <248490.c1674383202@nixpkgs.nixlore.dev>
-In-Reply-To: <248490@nixpkgs.nixlore.dev>
-References: <248490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.todoist-api-python: 2.0.2 -> 2.1.1
+Date: Fri, 11 Aug 2023 08:27:54 +0000
+Message-ID: <248347.c1674383240@nixpkgs.nixlore.dev>
+In-Reply-To: <248347@nixpkgs.nixlore.dev>
+References: <248347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248490#issuecomment-1674383202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248347#issuecomment-1674383240
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248490` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 248347` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- tlsx
+- home-assistant-component-tests.todoist
+- python311Packages.todoist-api-python
+- python311Packages.todoist-api-python.dist
