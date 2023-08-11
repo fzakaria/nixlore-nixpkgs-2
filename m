@@ -1,171 +1,71 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3.pkgs.ninja-python: replace with a stub implementation
-Date: Fri, 11 Aug 2023 08:41:52 +0000
-Message-ID: <248496.patch.d36556b8a5db@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3.pkgs.ninja: rename from ninja-python
+Date: Fri, 11 Aug 2023 08:41:53 +0000
+Message-ID: <248496.patch.a586a9e55fcb@nixpkgs.nixlore.dev>
 In-Reply-To: <248496@nixpkgs.nixlore.dev>
 References: <248496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496/commits/d36556b8a5db361933833d33876f4e8a815d1e0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496/commits/a586a9e55fcb0c3e961c49f9945f1078fb60ea7f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of packaging the upstream package, which downloads Ninja from
-the web, we can stub it out to use ninja from nixpkgs.
+I am hoping this can be a transparent shim for most if not all Python
+packages that acts as a proxy to the actual ninja package in nixpkgs.
+If this works, doing it this way simplifies rolling out the new Python
+build hooks that do stricter build dependency validation.
 ---
- .../python-modules/ninja/default.nix          | 69 ++++++-------------
- .../python-modules/ninja/no-download.patch    | 10 ---
- .../ninja/stub/ninja/__init__.py              |  9 +++
- .../python-modules/ninja/stub/pyproject.toml  | 11 +++
- 4 files changed, 42 insertions(+), 57 deletions(-)
- delete mode 100644 pkgs/development/python-modules/ninja/no-download.patch
- create mode 100644 pkgs/development/python-modules/ninja/stub/ninja/__init__.py
- create mode 100644 pkgs/development/python-modules/ninja/stub/pyproject.toml
+ pkgs/tools/misc/nanoemoji/default.nix | 4 ++--
+ pkgs/top-level/python-aliases.nix     | 1 +
+ pkgs/top-level/python-packages.nix    | 2 +-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ninja/default.nix b/pkgs/development/python-modules/ninja/default.nix
-index 056c7663fb21..0ff678569302 100644
---- a/pkgs/development/python-modules/ninja/default.nix
-+++ b/pkgs/development/python-modules/ninja/default.nix
-@@ -1,70 +1,45 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
--, fetchurl
--, cmake
--, setuptools-scm
--, scikit-build
--, pytestCheckHook
--, pytest-virtualenv
-+, flit-core
-+, ninja
- }:
--let
--  # these must match NinjaUrls.cmake
--  ninja_src_url = "https://github.com/Kitware/ninja/archive/v1.11.1.g95dee.kitware.jobserver-1.tar.gz";
--  ninja_src_sha256 = "7ba84551f5b315b4270dc7c51adef5dff83a2154a3665a6c9744245c122dd0db";
--  ninja_src = fetchurl {
--    url = ninja_src_url;
--    sha256 = ninja_src_sha256;
--  };
--in
-+
- buildPythonPackage rec {
-   pname = "ninja";
--  version = "1.11.1";
-+  inherit (ninja) version;
-   format = "pyproject";
+diff --git a/pkgs/tools/misc/nanoemoji/default.nix b/pkgs/tools/misc/nanoemoji/default.nix
+index 93817ff84798..401783bcc4a1 100644
+--- a/pkgs/tools/misc/nanoemoji/default.nix
++++ b/pkgs/tools/misc/nanoemoji/default.nix
+@@ -36,7 +36,7 @@ python3.pkgs.buildPythonApplication rec {
+     absl-py
+     fonttools
+     lxml
+-    ninja-python
++    ninja
+     picosvg
+     pillow
+     regex
+@@ -50,7 +50,7 @@ python3.pkgs.buildPythonApplication rec {
+   nativeCheckInputs = with python3.pkgs; [
+     pytestCheckHook
  
--  src = fetchFromGitHub {
--    owner = "scikit-build";
--    repo = "ninja-python-distributions";
--    rev = version;
--    hash = "sha256-scCYsSEyN+u3qZhNhWYqHpJCl+JVJJbKz+T34gOXGJM=";
--  };
--  patches = [
--    # make sure cmake doesn't try to download the ninja sources
--    ./no-download.patch
--  ];
-+  src = ./stub;
- 
--  inherit ninja_src;
-   postUnpack = ''
--    # assume that if the hash matches, the source should be fine
--    if ! grep "${ninja_src_sha256}" $sourceRoot/NinjaUrls.cmake; then
--      echo "ninja_src_sha256 doesn't match the hash in NinjaUrls.cmake!"
--      exit 1
--    fi
--    mkdir -p "$sourceRoot/Ninja-src"
--    pushd "$sourceRoot/Ninja-src"
--    tar -xavf ${ninja_src} --strip-components 1
--    popd
--  '';
-+    substituteInPlace "$sourceRoot/pyproject.toml" \
-+      --subst-var version
- 
--  postPatch = ''
--    sed -i '/cov/d' setup.cfg
-+    substituteInPlace "$sourceRoot/ninja/__init__.py" \
-+      --subst-var-by BIN_DIR "${ninja}/bin"
-   '';
- 
--  dontUseCmakeConfigure = true;
-+  inherit (ninja) setupHook;
- 
-   nativeBuildInputs = [
--    setuptools-scm
--    scikit-build
--    cmake
-+    flit-core
+-    ninja-python
++    ninja
+     picosvg
    ];
  
--  nativeCheckInputs = [
--    pytestCheckHook
--    pytest-virtualenv
-+  preBuild = ''
-+    cp "${ninja.src}/misc/ninja_syntax.py" ninja/ninja_syntax.py
-+  '';
-+
-+  pythonImportsCheck = [
-+    "ninja"
-+    "ninja.ninja_syntax"
-   ];
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 21f3ee1f4a4b..34839da3c1e8 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -209,6 +209,7 @@ mapAliases ({
+   mutmut = throw "mutmut has been promoted to a top-level attribute"; # added 2022-10-02
+   net2grid = gridnet; # add 2022-04-22
+   nghttp2 = throw "in 1.52.0 removed deprecated python bindings."; # added 2023-06-08
++  ninja-python = ninja; # add 2022-08-03
+   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
+   nose_progressive = throw "nose_progressive has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; #added 2023-02-21
+   notifymuch = throw "notifymuch has been promoted to a top-level attribute"; # added 2022-10-02
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 008e5ecd4247..7424e43e9c80 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7036,7 +7036,7 @@ self: super: with self; {
  
-   meta = with lib; {
-     description = "A small build system with a focus on speed";
-+    longDescription = ''
-+      This is a stub of the ninja package on PyPI that uses the ninja program
-+      provided by nixpkgs instead of downloading ninja from the web.
-+    '';
-     homepage = "https://github.com/scikit-build/ninja-python-distributions";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ _999eagle tjni ];
-diff --git a/pkgs/development/python-modules/ninja/no-download.patch b/pkgs/development/python-modules/ninja/no-download.patch
-deleted file mode 100644
-index 0937a5fde1ea..000000000000
---- a/pkgs/development/python-modules/ninja/no-download.patch
-+++ /dev/null
-@@ -1,10 +0,0 @@
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -64,6 +64,7 @@
--   # Download selected source archive
--   ExternalProject_add(download_ninja_source
--     SOURCE_DIR ${Ninja_SOURCE_DIR}
--+    DOWNLOAD_COMMAND ""
--     URL ${${src_archive}_url}
--     URL_HASH SHA256=${${src_archive}_sha256}
--     DOWNLOAD_DIR ${ARCHIVE_DOWNLOAD_DIR}
-diff --git a/pkgs/development/python-modules/ninja/stub/ninja/__init__.py b/pkgs/development/python-modules/ninja/stub/ninja/__init__.py
-new file mode 100644
-index 000000000000..d85e4b6dab34
---- /dev/null
-+++ b/pkgs/development/python-modules/ninja/stub/ninja/__init__.py
-@@ -0,0 +1,9 @@
-+import os
-+import subprocess
-+import sys
-+
-+def _program(name, args):
-+    return subprocess.call([os.path.join('@BIN_DIR@', name)] + args, close_fds=False)
-+
-+def ninja():
-+    raise SystemExit(_program('ninja', sys.argv[1:]))
-diff --git a/pkgs/development/python-modules/ninja/stub/pyproject.toml b/pkgs/development/python-modules/ninja/stub/pyproject.toml
-new file mode 100644
-index 000000000000..0a8a6314288a
---- /dev/null
-+++ b/pkgs/development/python-modules/ninja/stub/pyproject.toml
-@@ -0,0 +1,11 @@
-+[build-system]
-+requires = ["flit_core"]
-+build-backend = "flit_core.buildapi"
-+
-+[project]
-+name = "ninja"
-+version = "@version@"
-+description = "Ninja is a small build system with a focus on speed"
-+
-+[project.scripts]
-+ninja = "ninja:ninja"
+   nine = callPackage ../development/python-modules/nine { };
+ 
+-  ninja-python = callPackage ../development/python-modules/ninja { };
++  ninja = callPackage ../development/python-modules/ninja { inherit (pkgs) ninja; };
+ 
+   nipy = callPackage ../development/python-modules/nipy { };
+ 
