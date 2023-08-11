@@ -1,12 +1,12 @@
 From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] djent: init at 1.0
-Date: Fri, 11 Aug 2023 14:15:05 +0000
-Message-ID: <245719.rc1291395589@nixpkgs.nixlore.dev>
-In-Reply-To: <245719.rc1290639502@nixpkgs.nixlore.dev>
-References: <245719@nixpkgs.nixlore.dev> <245719.rc1290639502@nixpkgs.nixlore.dev>
+Date: Fri, 11 Aug 2023 14:15:20 +0000
+Message-ID: <245719.rc1291395950@nixpkgs.nixlore.dev>
+In-Reply-To: <245719.rc1290640056@nixpkgs.nixlore.dev>
+References: <245719@nixpkgs.nixlore.dev> <245719.rc1290640056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245719#discussion_r1291395589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245719#discussion_r1291395950
 X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/misc/djent/default.nix b/pkgs/tools/misc/djent/default.nix
 > @@ -0,0 +1,32 @@
 > [...]
-> +    mkdir -p $out/bin
-> +    cp djent $out/bin
-> +  '';
+> +  pname = "djent";
+> +  version = "1.0";
 > +
-> +  meta = {
-> +    homepage = "http://www.deadhat.com/";
-> +    description = "A reimplementation of the Fourmilab/John Walker random number test program ent with several improvements";
-> +    license = with lib.licenses; [ gpl2Only ];
+> +  src = fetchFromGitHub {
+> +    owner = "dj-on-github";
+> +    repo = "djent";
+> +    rev = "${version}";
+> +    sha256 = "sha256-inMh7l/6LlrVnIin+L+fj+4Lchk0Xvt09ngVrCuvphE=";
 
-Done
+Also done
