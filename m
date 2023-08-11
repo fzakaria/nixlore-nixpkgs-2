@@ -1,71 +1,27 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: androidenv with option "composeAndroidPackages.cmdLineToolsVersion = "10.0-rc04""
-Date: Fri, 11 Aug 2023 15:30:04 +0000
-Message-ID: <247436.c1674976858@nixpkgs.nixlore.dev>
-In-Reply-To: <247436@nixpkgs.nixlore.dev>
-References: <247436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchzip: cleanup and improve metrics
+Date: Fri, 11 Aug 2023 15:34:38 +0000
+Message-ID: <247527.rc1291514713@nixpkgs.nixlore.dev>
+In-Reply-To: <247527.patch.9437e4da350a@nixpkgs.nixlore.dev>
+References: <247527@nixpkgs.nixlore.dev> <247527.patch.9437e4da350a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247436#issuecomment-1674976858
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527#discussion_r1291514713
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can try something like
-```
-{
-description = "Android Development";
-inputs = {
-  nixpkgs.url = "github:hadilq/nixpkgs/androidenv-fix-cmdline-beta-version";
-};
-outputs = { self, nixpkgs, flake-utils }:
-  flake-utils.lib.eachDefaultSystem (system:
-    let
-      pkgs = import nixpkgs {
-        inherit system;
-        config = {
-          android_sdk.accept_license = true;
-          allowUnfree = true;
-        };
-      };
-      buildToolsVersion = "30.0.3";
-      androidComposition = pkgs.androidenv.composeAndroidPackages {
-        cmdLineToolsVersion = "10.0-rc04";
-        toolsVersion = "26.1.1";
-        platformToolsVersion = "33.0.3";
-        buildToolsVersions = [ "30.0.3" ];
-        includeEmulator = true;
-        emulatorVersion = "31.3.10";
-        platformVersions = [ "31" ];
-        includeSources = false;
-        includeSystemImages = true;
-        systemImageTypes = [ "google_apis_playstore" ];
-        abiVersions = [ "x86_64" ];
-        cmakeVersions = [ "3.10.2" ];
-        includeNDK = false;
-        ndkVersions = [];
-        useGoogleAPIs = true;
-        useGoogleTVAddOns = false;
-        includeExtras = [
-          "extras;google;gcm"
-        ];
-      };
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -132,6 +132,13 @@ let
+> [...]
+>  in
+>  
+> +assert (lib.isList curlOpts) -> lib.warn ''
+> +    fetchurl for ${toString (builtins.head urls_)}: curlOpts is a list (${lib.generators.toPretty { multiline = false; } curlOpts}), which is not supported anymore.
+> +    - If you wish to get the same effect as before, for elements with spaces (even if escaped) to expand to multiple curl arguments, use a string argument instead:
+> +      curlOpts = ${lib.strings.escapeNixString (toString curlOpts)};
+> +    - If you wish for each list element to be passed as a separate curl argument, allowing arguments to contain spaces, use curlOptsList instead:
+> +      curlOptsList = [ ${lib.concatMapStringsSep " " lib.strings.escapeNixString curlOpts} ];'' true;
 
-      androidSdk = androidComposition.androidsdk;
-    in
-    {
-      devShell =
-        with pkgs; mkShell rec {
-          ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
-          LD_LIBRARY_PATH="${pkgs.libglvnd}/lib";
-          buildInputs = [
-            androidSdk
-            jdk11
-            android-studio
-          ];
-        };
-    });
-}
-```
-or even you can clone the repository and follow the [README](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/mobile/androidenv/README.md#how-to-run-tests) file to run the tests.
+... what is the benefit of moving this away from its point of use? The `assert` makes it look like it's a hard check, but it's actually `assert true`, and it's only a warning. What was wrong with the old code, is this worth a refactor?
