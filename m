@@ -1,17 +1,15 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.162 -> 0.0.163
-Date: Fri, 11 Aug 2023 05:00:09 +0000
-Message-ID: <248429.r1573001522@nixpkgs.nixlore.dev>
-In-Reply-To: <248429@nixpkgs.nixlore.dev>
-References: <248429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eid-mw: fix build by restoring p11-kit module installation path
+Date: Fri, 11 Aug 2023 05:05:15 +0000
+Message-ID: <248103.c1674216204@nixpkgs.nixlore.dev>
+In-Reply-To: <248103@nixpkgs.nixlore.dev>
+References: <248103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248429#pullrequestreview-1573001522
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248103#issuecomment-1674216204
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
+It can't be moved to postPatch, autoreconfHook has to run first.
