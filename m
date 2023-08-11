@@ -1,24 +1,27 @@
 From: "chriscoffee" <chriscoffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lilex: init at 2.200
-Date: Fri, 11 Aug 2023 12:07:43 +0000
-Message-ID: <241666.rc1291262722@nixpkgs.nixlore.dev>
-In-Reply-To: <241666.rc1290600313@nixpkgs.nixlore.dev>
-References: <241666@nixpkgs.nixlore.dev> <241666.rc1290600313@nixpkgs.nixlore.dev>
+Date: Fri, 11 Aug 2023 12:12:35 +0000
+Message-ID: <241666.rc1291266711@nixpkgs.nixlore.dev>
+In-Reply-To: <241666.rc1291214958@nixpkgs.nixlore.dev>
+References: <241666@nixpkgs.nixlore.dev> <241666.rc1291214958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241666#discussion_r1291262722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241666#discussion_r1291266711
 X-GitHub-Login: chriscoffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2908,6 +2908,12 @@
->      githubId = 538538;
->      name = "Bryan Richter";
->    };
-> +  chriscoffee = {
+> diff --git a/pkgs/data/fonts/lilex/default.nix b/pkgs/data/fonts/lilex/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +      Lilex is the modern programming font containing a set of ligatures for
+> +      common programming multi-character combinations.
+> +    '';
+> +    homepage = "https://github.com/mishamyrt/Lilex";
+> +
+> +    license = lib.licenses.ofl;
+> +    maintainers = with lib.maintainers; [ chriscoffee ];
+> +    platforms = with lib.platforms; all;
 
-Apologies, I misunderstood. They were originally split back in July but I squashed them. I'll fix now.
-
-Thanks for your patience.
+Resolved. Thanks
