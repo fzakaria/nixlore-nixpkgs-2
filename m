@@ -1,74 +1,41 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Fri, 11 Aug 2023 06:03:10 +0000
-Message-ID: <248402.c1674248459@nixpkgs.nixlore.dev>
-In-Reply-To: <248402@nixpkgs.nixlore.dev>
-References: <248402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python310Packages.radian: 0.6.5 -> 0.6.6
+Date: Fri, 11 Aug 2023 06:03:36 +0000
+Message-ID: <248471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248402#issuecomment-1674248459
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248471
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248402` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages marked as broken and skipped:
+Diffs for radian: https://github.com/randy3k/radian/compare/v0.6.5...v0.6.6
+Diffs for rchitect: https://github.com/randy3k/rchitect/compare/v0.3.40...v0.4.1
 
-- python310Packages.nbdev
-- python310Packages.nbdev.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
+## Things done
 
-  1 package failed to build:
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- emacsPackages.lsp-bridge
-
-  45 packages built:
-
-- bat-extras.prettybat
-- commitlint
-- concurrently
-- create-cycle-app
-- emanote
-- emanote.data
-- graphite-cli
-- haskellPackages.emanote
-- haskellPackages.emanote.data
-- haskellPackages.emanote.doc
-- haskellPackages.tailwind
-- haskellPackages.tailwind.doc
-- joplin
-- lessc
-- lighthouse
-- lv_img_conv
-- mastodon-bot
-- node2nix
-- nodehun
-- openmoji-black
-- openmoji-color
-- pm2
-- postcss-cli
-- pscid
-- pulp
-- pyright
-- redoc-cli
-- styx
-- styx.lib
-- styx.themes
-- theLoungePlugins.plugins.closepms
-- theLoungePlugins.themes.flat-blue
-- theLoungePlugins.themes.flat-dark
-- uppy-companion
-- vimPlugins.coc-explorer
-- vimPlugins.coc-go
-- vimPlugins.coc-pyright
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-tslint
-- vimPlugins.coc-vetur
-- vimPlugins.markdown-preview-nvim
-- vscode-extensions.rust-lang.rust-analyzer
-- wasm-text-gen
-- wrangler
-- yaml-language-server
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248471
+base-commit: 51e7e7a385d5ff46f6215d93cbd7d290a00d1645
