@@ -1,27 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immer: init at 0.8.0
-Date: Fri, 11 Aug 2023 19:35:39 +0000
-Message-ID: <248470.rc1291713477@nixpkgs.nixlore.dev>
-In-Reply-To: <248470.rc1291025158@nixpkgs.nixlore.dev>
-References: <248470@nixpkgs.nixlore.dev> <248470.rc1291025158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: noop: refer to `src.name` or similar in `sourceRoot` where appropriate, part 4: leftovers
+Date: Fri, 11 Aug 2023 19:39:00 +0000
+Message-ID: <248528.merged.1691782740@nixpkgs.nixlore.dev>
+In-Reply-To: <248528@nixpkgs.nixlore.dev>
+References: <248528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248470#discussion_r1291713477
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248528
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/immer/default.nix b/pkgs/development/libraries/immer/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  dontBuild = true;
-> +  dontUseCmakeBuildDir = true;
-> +
-> +  meta = with lib; {
-> +    description = "Postmodern immutable and persistent data structures for C++ — value semantics at scale";
-> +    homepage = "https://sinusoid.es/immer";
-
-Done. Thanks!
+Merged into master as 494522a2a4bd2f0efc86b2d48e0a9cd987680c05.
