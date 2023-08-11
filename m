@@ -1,24 +1,15 @@
-From: "wriver4" <wriver4@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos 23.05 builds but won't boot
-Date: Fri, 11 Aug 2023 00:39:38 +0000
-Message-ID: <248293.c1674090711@nixpkgs.nixlore.dev>
-In-Reply-To: <248293@nixpkgs.nixlore.dev>
-References: <248293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql: 15.4, 14.9, 13.12, 12.16 & 11.21
+Date: Fri, 11 Aug 2023 00:53:34 +0000
+Message-ID: <248373.c1674098748@nixpkgs.nixlore.dev>
+In-Reply-To: <248373@nixpkgs.nixlore.dev>
+References: <248373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248293#issuecomment-1674090711
-X-GitHub-Login: wriver4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248373#issuecomment-1674098748
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- UNIT                LOAD   ACTIVE SUB    DESCRIPTION
-● var-lib-lxcfs.mount loaded failed failed /var/lib/lxcfs
-
-LOAD   = Reflects whether the unit definition was properly loaded.
-ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
-SUB    = The low-level unit activation state, values depend on unit type.
-1 loaded units listed.
-
-for future reference what logs would you like to see? 
-FWIW Only been nixing for a couple weeks. Should of caught that one though.
+`nixpkgs-review` reveals no new failures on macos 10.15 (cherry-picked to master for testing)
