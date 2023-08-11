@@ -1,26 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sabnbzd: 3.7.2 -> 4.0.3
-Date: Fri, 11 Aug 2023 14:36:17 +0000
-Message-ID: <248411.rc1291419649@nixpkgs.nixlore.dev>
-In-Reply-To: <248411.rc1290909325@nixpkgs.nixlore.dev>
-References: <248411@nixpkgs.nixlore.dev> <248411.rc1290909325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.0.7 -> 0.1.0
+Date: Fri, 11 Aug 2023 14:48:34 +0000
+Message-ID: <248538.c1674913271@nixpkgs.nixlore.dev>
+In-Reply-To: <248538@nixpkgs.nixlore.dev>
+References: <248538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248411#discussion_r1291419649
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248538#issuecomment-1674913271
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sabctools/default.nix b/pkgs/development/python-modules/sabctools/default.nix
-> @@ -0,0 +1,24 @@
-> +{
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchPypi,
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "sabctools";
-> +  version = "7.0.2"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
+Result of `nixpkgs-review pr 248538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- cargo-dist
