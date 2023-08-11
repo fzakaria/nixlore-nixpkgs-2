@@ -1,28 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fs2-knossos: init at 0.14.3
-Date: Thu, 10 Aug 2023 03:22:29 +0000
-Message-ID: <236650.rc1289497707@nixpkgs.nixlore.dev>
-In-Reply-To: <236650.rc1259635400@nixpkgs.nixlore.dev>
-References: <236650@nixpkgs.nixlore.dev> <236650.rc1259635400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfstests: 2022.09.04 -> 2023.05.14
+Date: Fri, 11 Aug 2023 03:31:37 +0000
+Message-ID: <236883.merged.1691724697@nixpkgs.nixlore.dev>
+In-Reply-To: <236883@nixpkgs.nixlore.dev>
+References: <236883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236650#discussion_r1289497707
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236883
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/fs2-knossos/default.nix b/pkgs/games/fs2-knossos/default.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share/{licenses/knossos,pixmaps}
-> +    cp LICENSE $out/share/licenses/knossos
-> +    cp NOTICE $out/share/licenses/knossos
-> +    cp knossos/data/hlp.png $out/share/pixmaps/knossos.png
-> +    # Preload openal or else it's not detected, unlike SDL...
-> +    wrapProgram $out/bin/knossos --prefix LD_LIBRARY_PATH : ${libPath} --set LD_PRELOAD ${openal}/lib/libopenal.so.1
-
-Not during the build process.
-The appimage is downloaded when the user specifies where freespace 2 is.
+Merged into master as 9db6f88a87e45874430c79b256292a3794dee8bc.
