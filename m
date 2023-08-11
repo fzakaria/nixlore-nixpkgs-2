@@ -1,28 +1,42 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam hangs on startup, potentially because of Mesa 23.1.4
-Date: Fri, 11 Aug 2023 06:49:52 +0000
-Message-ID: <248439.c1674283206@nixpkgs.nixlore.dev>
-In-Reply-To: <248439@nixpkgs.nixlore.dev>
-References: <248439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdf-sign: init at unstable-2022-08-08
+Date: Fri, 11 Aug 2023 06:55:28 +0000
+Message-ID: <248478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248439#issuecomment-1674283206
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248478
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a black screen and hang on the "logging in" window on my laptop's i7-1185G7 iGPU on Mesa 23.1.4 too.
+## Description of changes
 
-Edit: downgrading Mesa to 23.1.3 fixes it on this machine as well.
+This PR adds 1 package: pdf-sign
 
-Edit edit: I see this in `dmesg` when starting Steam on this machine:
+Closes https://github.com/NixOS/nixpkgs/issues/247987
 
-```
-[   99.021707] x86/split lock detection: #AC: CJobMgr::m_Work/2549 took a split_lock trap at address: 0xf5eb249f
-[   99.111616] x86/split lock detection: #AC: CSystemManager:/2562 took a split_lock trap at address: 0xf5eb249f
-[   99.191270] x86/split lock detection: #AC: CJobMgr::m_Work/2563 took a split_lock trap at address: 0xf5eb249f
-[   99.327595] x86/split lock detection: #AC: CNet Encrypt:0/2605 took a split_lock trap at address: 0xf5eb249f
-[   99.566188] x86/split lock detection: #AC: CJobMgr::m_Work/2609 took a split_lock trap at address: 0xf5eb249f
-[  100.759076] x86/split lock detection: #AC: CJobMgr::m_Work/2663 took a split_lock trap at address: 0xf5eb249f
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248478
+base-commit: 31c3909ef9012e97a895578e479aa546b8a3cc7a
