@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gcc10, gcc13: patch-version bumps
-Date: Fri, 11 Aug 2023 15:31:36 +0000
-Message-ID: <248552.c1674978760@nixpkgs.nixlore.dev>
-In-Reply-To: <248552@nixpkgs.nixlore.dev>
-References: <248552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.seaborn: patch tests using new matplotlib and numpy
+Date: Fri, 11 Aug 2023 15:34:45 +0000
+Message-ID: <248515.c1674982579@nixpkgs.nixlore.dev>
+In-Reply-To: <248515@nixpkgs.nixlore.dev>
+References: <248515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248552#issuecomment-1674978760
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248515#issuecomment-1674982579
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In principle such updates could be backported to 23.05.  I don't feel strongly either way.
+@ofborg build python310Packages.seaborn
