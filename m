@@ -1,43 +1,65 @@
 From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dart-sass: 1.64.1 -> 1.65.1
-Date: Fri, 11 Aug 2023 14:33:45 +0000
-Message-ID: <248545.patch.3d08a87bde2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dart-sass: add tests
+Date: Fri, 11 Aug 2023 14:33:46 +0000
+Message-ID: <248545.patch.777fb1fc154e@nixpkgs.nixlore.dev>
 In-Reply-To: <248545@nixpkgs.nixlore.dev>
 References: <248545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248545/commits/3d08a87bde2c2935d9442a22f1cd35a20d6b993f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248545/commits/777fb1fc154e8ad23782186b4689e53adebf799d
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/dart-sass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/misc/dart-sass/default.nix          | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
-index 3d0a9855bf9f..2c2bf455c288 100644
+index 2c2bf455c288..e856e333b33a 100644
 --- a/pkgs/development/tools/misc/dart-sass/default.nix
 +++ b/pkgs/development/tools/misc/dart-sass/default.nix
-@@ -15,17 +15,17 @@ let
- in
- buildDartApplication rec {
-   pname = "dart-sass";
--  version = "1.64.1";
-+  version = "1.65.1";
+@@ -3,6 +3,10 @@
+ , buildDartApplication
+ , buf
+ , protoc-gen-dart
++, testers
++, dart-sass
++, runCommand
++, writeText
+ }:
  
-   src = fetchFromGitHub {
-     owner = "sass";
-     repo = pname;
-     rev = version;
--    hash = "sha256-JIw1I60Av5hUSRyqhc4nK5x9gHJcHTUIdYBTfQf8ob4=";
-+    hash = "sha256-q6UY+A7JFDYb9hzvr2SYI9GfkY9bg49fQkUM7gHKOBU=";
+ let
+@@ -47,4 +51,31 @@ buildDartApplication rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ lelgenio ];
    };
- 
-   pubspecLockFile = ./pubspec.lock;
--  vendorHash = "sha256-kGeQIlNTHhlIEFH4MdWF5smc9lLg4YHx11bZS4BTPgI=";
-+  vendorHash = "sha256-nIiffqM5HwJmORdONz+RADAPTISrz/3/HxK4aOSl5cM=";
- 
-   nativeBuildInputs = [
-     buf
++
++  passthru.tests = {
++    version = testers.testVersion {
++      package = dart-sass;
++      command = "dart-sass --version";
++    };
++
++    simple = testers.testEqualContents {
++      assertion = "dart-sass compiles a basic scss file";
++      expected = writeText "expected" ''
++        body h1{color:#123}
++      '';
++      actual = runCommand "actual" {
++        nativeBuildInputs = [ dart-sass ];
++        base = writeText "base" ''
++          body {
++            $color: #123;
++            h1 {
++              color: $color;
++            }
++          }
++        '';
++      } ''
++        dart-sass --style=compressed $base > $out
++      '';
++    };
++  };
+ }
