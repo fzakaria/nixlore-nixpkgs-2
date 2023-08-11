@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport staging-23.05] postgresql: 15.4, 14.9, 13.12, 12.16 & 11.21
-Date: Fri, 11 Aug 2023 04:20:02 +0000
-Message-ID: <248463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] postgresql_11: 11.20 -> 11.21
+Date: Fri, 11 Aug 2023 04:20:03 +0000
+Message-ID: <248463.patch.b17e349bed28@nixpkgs.nixlore.dev>
+In-Reply-To: <248463@nixpkgs.nixlore.dev>
+References: <248463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248463/commits/b17e349bed28d73ff6f9fd71349df1a4fe48b18d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-23.05`, triggered by a label in #248373.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+https://www.postgresql.org/docs/release/11.21/
+(cherry picked from commit 1ee0ac674f22d44fe2c4010a852a17ca8dc39d06)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248463
-base-commit: 447213b8b7472c62665c79045986e493493ee60b
+ pkgs/servers/sql/postgresql/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 0df5b97cf3cf..c37b831303a7 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -289,10 +289,12 @@ let
+   };
+ 
+   mkPackages = self: {
++    # TODO: remove ahead of 23.11 branchoff
++    # "PostgreSQL 11 will stop receiving fixes on November 9, 2023"
+     postgresql_11 = self.callPackage generic {
+-      version = "11.20";
++      version = "11.21";
+       psqlSchema = "11.1"; # should be 11, but changing it is invasive
+-      hash = "sha256-PXyIgvZKfphTSgRCV9/uerrXelt9oSUI2F1yK5i1rM4=";
++      hash = "sha256-B7CDdHHV3XeyUWazRxjzuhCBa2rWHmkeb8VHzz/P+FA=";
+       this = self.postgresql_11;
+       thisAttr = "postgresql_11";
+       inherit self;
