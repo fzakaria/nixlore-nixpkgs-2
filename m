@@ -1,40 +1,65 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpm: init at 1.51.5
-Date: Fri, 11 Aug 2023 18:19:47 +0000
-Message-ID: <248567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpm: init at 1.51.5
+Date: Fri, 11 Aug 2023 18:19:48 +0000
+Message-ID: <248567.patch.6ca615f6ebb3@nixpkgs.nixlore.dev>
+In-Reply-To: <248567@nixpkgs.nixlore.dev>
+References: <248567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248567/commits/6ca615f6ebb3cd9a44f7da6681abbf99ed7a126e
 X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding `wpm` TUI application for typing practice.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248567
-base-commit: e6e55010858023a048cf36b4dd422a483878a581
+ pkgs/applications/misc/wpm/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/misc/wpm/default.nix
+
+diff --git a/pkgs/applications/misc/wpm/default.nix b/pkgs/applications/misc/wpm/default.nix
+new file mode 100644
+index 000000000000..b6db073eb945
+--- /dev/null
++++ b/pkgs/applications/misc/wpm/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, python3
++, fetchPypi
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "wpm";
++  version = "1.51.5";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-swT9E5Tto4yWnm0voowcJXtY3cIY3MNqAdfrTnuGbdg=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    setuptools
++  ];
++
++  pythonImportsCheck = [ "wpm" ];
++
++  meta = with lib; {
++    description = "Console app for measuring typing speed in words per minute (WPM)";
++    homepage = "https://pypi.org/project/wpm";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ alejandrosame ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 06f83b7f6ade..d23d14dc2562 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41772,4 +41772,6 @@ with pkgs;
+   gitrs = callPackage ../tools/misc/gitrs { };
+ 
+   wttrbar = callPackage ../applications/misc/wttrbar { };
++
++  wpm = callPackage ../applications/misc/wpm { };
+ }
