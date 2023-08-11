@@ -1,27 +1,27 @@
 From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchzip: cleanup and improve metrics
-Date: Fri, 11 Aug 2023 15:44:27 +0000
-Message-ID: <247527.rc1291523689@nixpkgs.nixlore.dev>
-In-Reply-To: <247527.rc1291509884@nixpkgs.nixlore.dev>
-References: <247527@nixpkgs.nixlore.dev> <247527.rc1291509884@nixpkgs.nixlore.dev>
+Date: Fri, 11 Aug 2023 15:45:35 +0000
+Message-ID: <247527.rc1291524721@nixpkgs.nixlore.dev>
+In-Reply-To: <247527.rc1291514713@nixpkgs.nixlore.dev>
+References: <247527@nixpkgs.nixlore.dev> <247527.rc1291514713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527#discussion_r1291523689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527#discussion_r1291524721
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-> @@ -75,16 +67,11 @@ fetchurl ((
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -132,6 +132,13 @@ let
 > [...]
-> +    '') + ''
->        ${postFetch}
-> -    '' + ''
->        ${extraPostFetch}
-> -    ''
-> -
-> -    # Remove non-owner write permissions
-> -    # Fixes https://github.com/NixOS/nixpkgs/issues/38649
+>  in
+>  
+> +assert (lib.isList curlOpts) -> lib.warn ''
+> +    fetchurl for ${toString (builtins.head urls_)}: curlOpts is a list (${lib.generators.toPretty { multiline = false; } curlOpts}), which is not supported anymore.
+> +    - If you wish to get the same effect as before, for elements with spaces (even if escaped) to expand to multiple curl arguments, use a string argument instead:
+> +      curlOpts = ${lib.strings.escapeNixString (toString curlOpts)};
+> +    - If you wish for each list element to be passed as a separate curl argument, allowing arguments to contain spaces, use curlOptsList instead:
+> +      curlOptsList = [ ${lib.concatMapStringsSep " " lib.strings.escapeNixString curlOpts} ];'' true;
 
-I did not, I moved it down below.
+Yes, it is just `assert true`, but it is much more efficient this way because it does not create a thunk out of it.
