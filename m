@@ -1,15 +1,29 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam hangs on startup, potentially because of Mesa 23.1.4
-Date: Fri, 11 Aug 2023 01:06:55 +0000
-Message-ID: <248439.c1674105037@nixpkgs.nixlore.dev>
-In-Reply-To: <248439@nixpkgs.nixlore.dev>
-References: <248439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frozen: init at unstable-2021-02-23
+Date: Fri, 11 Aug 2023 01:09:18 +0000
+Message-ID: <248326.rc1290811299@nixpkgs.nixlore.dev>
+In-Reply-To: <248326.patch.8a31fb772ba1@nixpkgs.nixlore.dev>
+References: <248326@nixpkgs.nixlore.dev> <248326.patch.8a31fb772ba1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248439#issuecomment-1674105037
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248326#discussion_r1290811299
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used the `hardware.opengl.package{,32}` options to try Mesa 23.1.5, which didn't fix it, but did make the screen not go black. I still get stuck in the same place though. Using that same mechanism to downgrade to Mesa 23.1.3 fixes it too. (Rebooting between every switch for good measure.)
+> diff --git a/pkgs/development/libraries/frozen/default.nix b/pkgs/development/libraries/frozen/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, meson
+> +, ninja
+> +, writeText
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "frozen";
+> +  # pin to a newer release, if frozen releases again, see cesanta/frozen#72
+
+```suggestion
+  # pin to a newer release if frozen releases again, see cesanta/frozen#72
+```
