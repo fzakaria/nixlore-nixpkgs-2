@@ -1,39 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python311Packages.dissect: 3.7 -> 3.8
-Date: Fri, 11 Aug 2023 07:44:16 +0000
-Message-ID: <248487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python310Packages.flow-record: 3.10 -> 3.11
+Date: Fri, 11 Aug 2023 07:44:17 +0000
+Message-ID: <248487.patch.6c400960cca2@nixpkgs.nixlore.dev>
+In-Reply-To: <248487@nixpkgs.nixlore.dev>
+References: <248487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248487/commits/6c400960cca25ce89ab1dc97d0bc2fa4174feedd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Bump `dissect` stack to 3.8
+Diff: https://github.com/fox-it/flow.record/compare/refs/tags/3.10...3.11
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/fox-it/flow.record/releases/tag/3.11
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248487
-base-commit: bb9707ef2ea4a5b749b362d5cf81ada3ded2c53f
+ pkgs/development/python-modules/flow-record/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flow-record/default.nix b/pkgs/development/python-modules/flow-record/default.nix
+index bd21e113f75b..0f4cea423e46 100644
+--- a/pkgs/development/python-modules/flow-record/default.nix
++++ b/pkgs/development/python-modules/flow-record/default.nix
+@@ -15,16 +15,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "flow-record";
+-  version = "3.10";
++  version = "3.11";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "fox-it";
+     repo = "flow.record";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-pOEK53+rIwzTxDEla1xoWo/xgy+eN0nxR0MeW7VQFds=";
++    hash = "sha256-/mrsm7WoqnTIaGOHuIZk1eMXAMi38eVpctgi6+RQ3WQ=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
