@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [wip] create maintainers/categories-set.nix
-Date: Fri, 11 Aug 2023 05:52:19 +0000
-Message-ID: <230439.rc1290920524@nixpkgs.nixlore.dev>
+Date: Fri, 11 Aug 2023 15:11:38 +0000
+Message-ID: <230439.rc1291459754@nixpkgs.nixlore.dev>
 In-Reply-To: <230439.rc1278619048@nixpkgs.nixlore.dev>
 References: <230439@nixpkgs.nixlore.dev> <230439.rc1278619048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439#discussion_r1290920524
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230439#discussion_r1291459754
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +The categories of the package. A list of attributes from the attribute set defined in [`nixpkgs/lib/categories-set.nix`](https://github.com/NixOS/nixpkgs/blob/master/lib/categories-set.nix).
 
-I still think the attribute name should be made explicit like in other entries.
+Can you explain? I'm not understanding.
