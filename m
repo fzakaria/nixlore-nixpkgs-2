@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] risor: 0.12.0 -> 0.13.0
-Date: Fri, 11 Aug 2023 01:33:54 +0000
-Message-ID: <248448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] risor: 0.12.0 -> 0.13.0
+Date: Fri, 11 Aug 2023 01:33:55 +0000
+Message-ID: <248448.patch.699b9ad01912@nixpkgs.nixlore.dev>
+In-Reply-To: <248448@nixpkgs.nixlore.dev>
+References: <248448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248448/commits/699b9ad019127773121ae8de6ddebaf0ba856276
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/risor-io/risor/compare/v0.12.0...v0.13.0
 
 Changelog: https://github.com/risor-io/risor/releases/tag/v0.13.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248448
-base-commit: 95ebd4959c4622fa988b63807d6e94686686dc79
+ pkgs/development/interpreters/risor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/risor/default.nix b/pkgs/development/interpreters/risor/default.nix
+index d5c9c38cad2d..ac7ba0805f96 100644
+--- a/pkgs/development/interpreters/risor/default.nix
++++ b/pkgs/development/interpreters/risor/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "risor";
+-  version = "0.12.0";
++  version = "0.13.0";
+ 
+   src = fetchFromGitHub {
+     owner = "risor-io";
+     repo = "risor";
+     rev = "v${version}";
+-    hash = "sha256-4Tw8QJj14MYfuQ4mNkSO1z4F8/3/6HjORKgARljlfs8=";
++    hash = "sha256-lalT9kwq0+y3xaYAcl/DqcwGXE27lNuL1DCr1wEE8ZE=";
+   };
+ 
+   vendorHash = "sha256-diAbQwnlhMm43ZlLKq3llMl9mO3sIkc80aCI5UDn7F4=";
