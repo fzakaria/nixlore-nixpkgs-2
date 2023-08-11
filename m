@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maestro: 1.30.3 -> 1.31.0
-Date: Fri, 11 Aug 2023 01:28:26 +0000
-Message-ID: <248313.merged.1691717306@nixpkgs.nixlore.dev>
-In-Reply-To: <248313@nixpkgs.nixlore.dev>
-References: <248313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokefinder: 4.1.1 -> 4.1.2
+Date: Fri, 11 Aug 2023 01:29:58 +0000
+Message-ID: <248264.r1572910210@nixpkgs.nixlore.dev>
+In-Reply-To: <248264@nixpkgs.nixlore.dev>
+References: <248264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248264#pullrequestreview-1572910210
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8302b00af53fc5c39e436e206df2fcbd2a72910f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
