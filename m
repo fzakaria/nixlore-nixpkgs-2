@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] mullvad-browser: 12.5.1 -> 12.5.2
-Date: Fri, 11 Aug 2023 19:18:20 +0000
-Message-ID: <248574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mullvad-browser: add additional source url
+Date: Fri, 11 Aug 2023 19:18:21 +0000
+Message-ID: <248574.patch.b6f74fe81a05@nixpkgs.nixlore.dev>
+In-Reply-To: <248574@nixpkgs.nixlore.dev>
+References: <248574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248574/commits/b6f74fe81a0599cb52257a0b61b3571fe714562e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #247688.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 619b7ef2e847a7550215ed82d47118444accef8f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248574
-base-commit: 389cc28963163614765721eda940fd5299f18458
+ .../networking/browsers/mullvad-browser/default.nix          | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+index 84ddc3e75844..b8815cbf1412 100644
+--- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
++++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+@@ -82,7 +82,10 @@ let
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+-      url = "https://cdn.mullvad.net/browser/${version}/mullvad-browser-linux64-${version}_ALL.tar.xz";
++      urls = [
++        "https://cdn.mullvad.net/browser/${version}/mullvad-browser-linux64-${version}_ALL.tar.xz"
++        "https://github.com/mullvad/mullvad-browser/releases/download/${version}/mullvad-browser-linux64-${version}_ALL.tar.xz"
++      ];
+       hash = "sha256-yG22oyTDb7i1OnM7L9uOSaMhDytONAxE68Tg5XQSYq4=";
+     };
+   };
