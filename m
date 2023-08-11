@@ -1,44 +1,42 @@
-From: "nalves599" <nalves599@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: moodle: add missing plugin types
-Date: Fri, 11 Aug 2023 22:52:56 +0000
-Message-ID: <248603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clair: 4.7.0 -> 4.7.1
+Date: Fri, 11 Aug 2023 22:55:39 +0000
+Message-ID: <248604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248603
-X-GitHub-Login: nalves599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248604
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Missing plugin types at Moodle package. I would like to add the following plugin types: https://docs.moodle.org/dev/Plugin_types .   
+Diff: https://github.com/quay/clair/compare/v4.7.0...v4.7.1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a Moodle plugin using `pkgs.moodle-utils.buildMoodlePlugin`;
-2. Set Moodle plugin type to one of the available [here](https://docs.moodle.org/dev/Plugin_types), but at the [Moodle package](https://github.com/NixOS/nixpkgs/blob/b4991a05386ad4aa9a49a132452d7a39aa08c1cf/pkgs/servers/web-apps/moodle/default.nix) is missing some types.
+Changelog: https://github.com/quay/clair/blob/v4.7.1/CHANGELOG.md
 
-### Expected behavior
-Be possible to create and add the plugin. Add the missing to plugin types to the package.
+## Description of changes
 
-### Notify maintainers
+## Things done
 
-@freezeboy 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.39, NixOS, 23.05 (Stoat), 23.05.20230723.ac1acba`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `"nixos-22.11"`
- - channels(user): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248603
+GitHub: https://github.com/NixOS/nixpkgs/pull/248604
+base-commit: 3d1703e5767fd0612e66e7e39b15670b3e983869
