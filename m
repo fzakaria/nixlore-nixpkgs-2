@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wriver4" <wriver4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiounifi: 51 -> 52
-Date: Fri, 11 Aug 2023 00:39:10 +0000
-Message-ID: <248442.patch.e2008128a3ae@nixpkgs.nixlore.dev>
-In-Reply-To: <248442@nixpkgs.nixlore.dev>
-References: <248442@nixpkgs.nixlore.dev>
+Subject: Re: Nixos 23.05 builds but won't boot
+Date: Fri, 11 Aug 2023 00:39:38 +0000
+Message-ID: <248293.c1674090711@nixpkgs.nixlore.dev>
+In-Reply-To: <248293@nixpkgs.nixlore.dev>
+References: <248293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248442/commits/e2008128a3aeba364234b42e63d2b95173f73815
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248293#issuecomment-1674090711
+X-GitHub-Login: wriver4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ UNIT                LOAD   ACTIVE SUB    DESCRIPTION
+● var-lib-lxcfs.mount loaded failed failed /var/lib/lxcfs
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index d99ff10cfa8d..b2b6a866992e 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "51";
-+  version = "52";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XR/yZLxTHVHxm/QLCKrp9XFJ7yZybPjPxKEhf1SOzD0=";
-+    hash = "sha256-mghAUZrRBKHM+mIeUGnbJqWD+NhZyikdGsIhf1uohiM=";
-   };
- 
-   propagatedBuildInputs = [
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+1 loaded units listed.
+
+for future reference what logs would you like to see? 
+FWIW Only been nixing for a couple weeks. Should of caught that one though.
