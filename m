@@ -1,19 +1,30 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildImage layers are 2x too big
-Date: Sat, 10 Jun 2023 19:41:46 +0000
-Message-ID: <94636.c1585787125@nixpkgs.nixlore.dev>
-In-Reply-To: <94636@nixpkgs.nixlore.dev>
-References: <94636@nixpkgs.nixlore.dev>
+Subject: Re: HTTPie ignores system certificates
+Date: Fri, 11 Aug 2023 18:16:25 +0000
+Message-ID: <94666.c1675188705@nixpkgs.nixlore.dev>
+In-Reply-To: <94666@nixpkgs.nixlore.dev>
+References: <94666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94636#issuecomment-1585787125
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94666#issuecomment-1675188705
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will each package go to a separate layer?
+The `httpie` package uses the certificate bundle provided by `python3Packages.certifi`, which is already patched to use the default system certificates from the `cacert` package:
 
-there’s only 120 something layers available so not exactly 
+https://github.com/NixOS/nixpkgs/blob/9034b46dc4c7596a87ab837bb8a07ef2d887e8c7/pkgs/development/python-modules/certifi/default.nix#L27-L31
 
-streamLayeredImage will put “most popular”  packages into their own layer and once layer limit is reached lump everting that’s left into one final layer. This approach is suboptimal for most cases when the layer limit is reached. To optimise things for your use case you’d need something like [this](https://github.com/NixOs/nixpkgs/pull/122608) or alternatively [this](https://github.com/nlewo/nix2container) (haven’t used the latter)
+Adding a certificate via the `security.pki.certificateFiles` option successfully overrides the `cacert` package—
+
+https://github.com/NixOS/nixpkgs/blob/9034b46dc4c7596a87ab837bb8a07ef2d887e8c7/nixos/modules/security/ca.nix#L9-L13
+
+—but only for the generation of `/etc/ssl/certs/ca-certificates.crt`. Other packages that depend on `cacert` don’t use the override and thus fail to respect the configuration.
+
+As a workaround, setting [`NIX_SSL_CERT_FILE`](https://github.com/NixOS/nixpkgs/blob/9034b46dc4c7596a87ab837bb8a07ef2d887e8c7/pkgs/development/python-modules/certifi/default.nix#L23-L24) has the desired effect:
+
+```console
+$ NIX_SSL_CERT_FILE='/etc/ssl/certs/ca-certificates.crt' http 'https://example.localhost/'
+HTTP/1.1 200 OK
+```
