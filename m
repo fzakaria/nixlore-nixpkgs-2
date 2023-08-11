@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixVersions.stable: 2.15 -> 2.17
-Date: Fri, 11 Aug 2023 17:45:29 +0000
-Message-ID: <247475.c1675157020@nixpkgs.nixlore.dev>
-In-Reply-To: <247475@nixpkgs.nixlore.dev>
-References: <247475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cmake: make check-pc-files hook also check .cmake files
+Date: Fri, 11 Aug 2023 19:52:36 +0000
+Message-ID: <247474.c1675293203@nixpkgs.nixlore.dev>
+In-Reply-To: <247474@nixpkgs.nixlore.dev>
+References: <247474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247475#issuecomment-1675157020
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247474#issuecomment-1675293203
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In both cases there are fixes in progress (in fact I use both of them personally with Nix 2.17). I don't see why we need to rush here, though.
+Such llvm patches can be submitted to upstream?
