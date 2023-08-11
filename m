@@ -1,40 +1,31 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hostapd: add missing stringification of path in INI format
-Date: Fri, 11 Aug 2023 20:53:52 +0000
-Message-ID: <248586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hostapd: add missing stringification of path in INI format
+Date: Fri, 11 Aug 2023 20:53:53 +0000
+Message-ID: <248586.patch.bbac87a2ddf9@nixpkgs.nixlore.dev>
+In-Reply-To: <248586@nixpkgs.nixlore.dev>
+References: <248586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248586/commits/bbac87a2ddf95029b8be2c9d3f8d44708ccc8b38
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add missing stringification of path which caused `authentication.wpaPskFile` to error if given a path-type. Fixes #248584.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248586
-base-commit: 554f83f240704f6baf89dc523e019d6771c042d1
+ nixos/modules/services/networking/hostapd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+index 924abfc2953f..4ec066c2ec97 100644
+--- a/nixos/modules/services/networking/hostapd.nix
++++ b/nixos/modules/services/networking/hostapd.nix
+@@ -987,7 +987,7 @@ in {
+                   } // optionalAttrs (bssCfg.authentication.wpaPassword != null) {
+                     wpa_passphrase = bssCfg.authentication.wpaPassword;
+                   } // optionalAttrs (bssCfg.authentication.wpaPskFile != null) {
+-                    wpa_psk_file = bssCfg.authentication.wpaPskFile;
++                    wpa_psk_file = toString bssCfg.authentication.wpaPskFile;
+                   };
+ 
+                   dynamicConfigScripts = let
