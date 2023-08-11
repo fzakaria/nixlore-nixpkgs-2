@@ -1,28 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CertDump: init at 2023-07-12
-Date: Fri, 11 Aug 2023 10:05:53 +0000
-Message-ID: <243921.rc1291154226@nixpkgs.nixlore.dev>
-In-Reply-To: <243921.patch.6abb925f63b8@nixpkgs.nixlore.dev>
-References: <243921@nixpkgs.nixlore.dev> <243921.patch.6abb925f63b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcl: fix #243831
+Date: Fri, 11 Aug 2023 10:55:57 +0000
+Message-ID: <243838.c1674563768@nixpkgs.nixlore.dev>
+In-Reply-To: <243838@nixpkgs.nixlore.dev>
+References: <243838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243921#discussion_r1291154226
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243838#issuecomment-1674563768
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/CertDump/default.nix b/pkgs/tools/security/CertDump/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +, fetchFromGitHub
-> +, dotnetCorePackages
-> +, callPackage
-> +}:
-> +
-> +buildDotnetModule rec {
-> +  pname = "CertDump";
-> +
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2527
