@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/virtualisation.docker: Do not assert 32 bit libraries available on ARM
-Date: Fri, 11 Aug 2023 08:50:28 +0000
-Message-ID: <246179.c1674409491@nixpkgs.nixlore.dev>
-In-Reply-To: <246179@nixpkgs.nixlore.dev>
-References: <246179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.ibis-framework: 5.1.0 -> 6.0.0
+Date: Fri, 11 Aug 2023 08:54:49 +0000
+Message-ID: <246170.c1674414330@nixpkgs.nixlore.dev>
+In-Reply-To: <246170@nixpkgs.nixlore.dev>
+References: <246170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246179#issuecomment-1674409491
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246170#issuecomment-1674414330
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, no reason to wait here, I believe.  I can't see how this change could make anything worse.  Squashing to `staging-next`, for simplicity.
+@SuperSandro2000 Would you mind reviewing this one?
