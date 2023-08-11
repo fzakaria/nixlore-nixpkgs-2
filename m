@@ -1,72 +1,32 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] media-downloader: use `finalAttrs` pattern
-Date: Fri, 11 Aug 2023 08:00:59 +0000
-Message-ID: <248488.patch.43e4540c49c2@nixpkgs.nixlore.dev>
-In-Reply-To: <248488@nixpkgs.nixlore.dev>
-References: <248488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immer: init at 0.8.0
+Date: Fri, 11 Aug 2023 08:01:41 +0000
+Message-ID: <248470.rc1291025158@nixpkgs.nixlore.dev>
+In-Reply-To: <248470.patch.73187b798eab@nixpkgs.nixlore.dev>
+References: <248470@nixpkgs.nixlore.dev> <248470.patch.73187b798eab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248488/commits/43e4540c49c20c9c681e85168ee20c9dbd864455
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248470#discussion_r1291025158
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/media-downloader/default.nix        | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/development/libraries/immer/default.nix b/pkgs/development/libraries/immer/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  dontBuild = true;
+> +  dontUseCmakeBuildDir = true;
+> +
+> +  meta = with lib; {
+> +    description = "Postmodern immutable and persistent data structures for C++ — value semantics at scale";
+> +    homepage = "https://sinusoid.es/immer";
 
-diff --git a/pkgs/applications/video/media-downloader/default.nix b/pkgs/applications/video/media-downloader/default.nix
-index 3a825d961a3c..05f5a69f75f3 100644
---- a/pkgs/applications/video/media-downloader/default.nix
-+++ b/pkgs/applications/video/media-downloader/default.nix
-@@ -1,23 +1,23 @@
--{ lib
--, stdenv
--, fetchFromGitHub
-+{ aria2
- , cmake
--, wrapQtAppsHook
--, qtbase
--, aria2
-+, fetchFromGitHub
- , ffmpeg
-+, lib
- , python3
-+, qtbase
-+, stdenv
-+, wrapQtAppsHook
- , yt-dlp
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "media-downloader";
-   version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "mhogomchungu";
--    repo = pname;
--    rev = version;
-+    repo = "media-downloader";
-+    rev = finalAttrs.version;
-     hash = "sha256-UmNaosunkNUTm4rsf4q29H+0cJAccUDx+ulcS2octIo=";
-   };
- 
-@@ -39,11 +39,11 @@ stdenv.mkDerivation rec {
-       ]}"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "A Qt/C++ GUI front end to youtube-dl";
-     homepage = "https://github.com/mhogomchungu/media-downloader";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ zendo ];
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ zendo ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+Tools (e.g., `nix-update`) can pick-up the changelog entry and add it to the commit message.
+
+```suggestion
+    homepage = "https://sinusoid.es/immer";
+    changelog = "https://github.com/arximboldi/immer/releases/tag/v${version}";
+```
