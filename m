@@ -1,42 +1,36 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_iterm2:_3.4.19_=E2=86=92_3.4.20?=
-Date: Fri, 11 Aug 2023 18:50:27 +0000
-Message-ID: <248570@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_iterm2:_3.4.19_=E2=86=92_3.4.20?=
+Date: Fri, 11 Aug 2023 18:50:28 +0000
+Message-ID: <248570.patch.004188f34997@nixpkgs.nixlore.dev>
+In-Reply-To: <248570@nixpkgs.nixlore.dev>
+References: <248570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248570/commits/004188f3499701f0ef6c93a3ae23a84bb51097f7
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[Changelog](https://iterm2.com/downloads.html)
-
-> This release fixes a couple security problems. You
-> are encouraged to upgrade right away. More details
-> here: https://iterm2.com/news.html
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248570
-base-commit: e6e55010858023a048cf36b4dd422a483878a581
+ pkgs/applications/terminal-emulators/iterm2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
+index c547e3d0d769..4b62044ba2a1 100644
+--- a/pkgs/applications/terminal-emulators/iterm2/default.nix
++++ b/pkgs/applications/terminal-emulators/iterm2/default.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "iterm2";
+-  version = "3.4.19";
++  version = "3.4.20";
+ 
+   src = fetchzip {
+     url = "https://iterm2.com/downloads/stable/iTerm2-${lib.replaceStrings ["."] ["_"] version}.zip";
+-    hash = "sha256-UioKFhlwVdrkHtoS1ixXE2rykVO5aQeNQ8TnC5kNSUc=";
++    hash = "sha256-RXBv3RXd2Kq8k7rbOE3HPEf6vI64VZCo1IX03gDy7l0=";
+   };
+ 
+   dontFixup = true;
