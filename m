@@ -1,31 +1,40 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/63] cargo-workspaces: Add myself as maintainer
-Date: Fri, 11 Aug 2023 18:07:34 +0000
-Message-ID: <248566.patch.fa2e8ac70305@nixpkgs.nixlore.dev>
-In-Reply-To: <248566@nixpkgs.nixlore.dev>
-References: <248566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpm: init at 1.51.5
+Date: Fri, 11 Aug 2023 18:19:47 +0000
+Message-ID: <248567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248566/commits/fa2e8ac703057dca6a9eef92810635d21e1f0fce
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248567
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/tools/rust/cargo-workspaces/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/rust/cargo-workspaces/default.nix b/pkgs/development/tools/rust/cargo-workspaces/default.nix
-index 06a1cc09b65a..0c5ded210275 100644
---- a/pkgs/development/tools/rust/cargo-workspaces/default.nix
-+++ b/pkgs/development/tools/rust/cargo-workspaces/default.nix
-@@ -44,6 +44,6 @@ rustPlatform.buildRustPackage rec {
-     '';
-     homepage = "https://github.com/pksunkara/cargo-workspaces";
-     license = licenses.mit;
--    maintainers = with maintainers; [ macalinao ];
-+    maintainers = with maintainers; [ macalinao matthiasbeyer ];
-   };
- }
+Adding `wpm` TUI application for typing practice.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248567
+base-commit: e6e55010858023a048cf36b4dd422a483878a581
