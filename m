@@ -1,15 +1,15 @@
-From: "ovlach" <ovlach@users.noreply.github.com>
+From: "mpilgrem" <mpilgrem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OrcaSlicer
-Date: Thu, 10 Aug 2023 21:05:49 +0000
-Message-ID: <239390.c1673920084@nixpkgs.nixlore.dev>
-In-Reply-To: <239390@nixpkgs.nixlore.dev>
-References: <239390@nixpkgs.nixlore.dev>
+Subject: Re: Changing pkgsMusl.haskell.compiler.ghc927 to .ghc945: segmentation fault with hsc2hs-created executable
+Date: Fri, 11 Aug 2023 23:05:01 +0000
+Message-ID: <239357.c1675501199@nixpkgs.nixlore.dev>
+In-Reply-To: <239357@nixpkgs.nixlore.dev>
+References: <239357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239390#issuecomment-1673920084
-X-GitHub-Login: ovlach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239357#issuecomment-1675501199
+X-GitHub-Login: mpilgrem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aacebedo waiting until https://github.com/NixOS/nixpkgs/pull/206495 merged. wxGTK31.nix patches is from bambu-studio PR.
+I tried to move from GHC 9.2.7 to GHC 9.2.8 and experienced the same problem: packages that use `hsc2hs` segfault.
