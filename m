@@ -1,55 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustywind: 0.17.0 -> 0.18.0
-Date: Fri, 11 Aug 2023 22:19:03 +0000
-Message-ID: <248597.patch.fce4c512bb14@nixpkgs.nixlore.dev>
-In-Reply-To: <248597@nixpkgs.nixlore.dev>
-References: <248597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beautysh: patch "poetry" reference in pyproject.toml
+Date: Fri, 11 Aug 2023 22:38:46 +0000
+Message-ID: <248598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248597/commits/fce4c512bb143a881a4110604868fa56ffaf18c0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248598
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/avencera/rustywind/compare/v0.17.0...v0.18.0
+## Description of changes
 
-Changelog: https://github.com/avencera/rustywind/blob/v0.18.0/CHANGELOG.md
+Pull in https://github.com/lovesegfault/beautysh/pull/247, which I submitted upstream. The build-backend path was already correct, but the leftover reference to "poetry" instead of "poetry-core" fails the build when [`build`](https://pypa-build.readthedocs.io/en/latest/) is used.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/misc/rustywind/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/rustywind/default.nix b/pkgs/development/tools/misc/rustywind/default.nix
-index d3ac55b13111..56f6447b1056 100644
---- a/pkgs/development/tools/misc/rustywind/default.nix
-+++ b/pkgs/development/tools/misc/rustywind/default.nix
-@@ -1,20 +1,26 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
-+, stdenv
-+, darwin
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustywind";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "avencera";
-     repo = "rustywind";
-     rev = "v${version}";
--    hash = "sha256-cRQdPOiERvxBZzaS26op1bDba9sCn3TyBIhlwI5XCro=";
-+    hash = "sha256-rItLlyYUQODFazdVhCdAQgrrF8K2Cjuhyt5pvRyhSro=";
-   };
- 
--  cargoHash = "sha256-hw9DUe4iJ0DLX4P48ZpvZr6Xmq5rQ5rGmT13fO5uRoY=";
-+  cargoHash = "sha256-sY4gXzMn7LTpJ/22BNKbmlHUbEx/CqS2+wa8DfLr/Fw=";
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.Security
-+  ];
- 
-   meta = with lib; {
-     description = "CLI for organizing Tailwind CSS classes";
+GitHub: https://github.com/NixOS/nixpkgs/pull/248598
+base-commit: 2f8b9bd4b782bfda235b47ba3270f171bc4795e7
