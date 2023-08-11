@@ -1,22 +1,15 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dataclass-wizard: init at 0.22.2
-Date: Fri, 11 Aug 2023 17:05:39 +0000
-Message-ID: <247421.rc1291598407@nixpkgs.nixlore.dev>
-In-Reply-To: <247421.rc1290852082@nixpkgs.nixlore.dev>
-References: <247421@nixpkgs.nixlore.dev> <247421.rc1290852082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixVersions.stable: 2.15 -> 2.17
+Date: Fri, 11 Aug 2023 17:45:29 +0000
+Message-ID: <247475.c1675157020@nixpkgs.nixlore.dev>
+In-Reply-To: <247475@nixpkgs.nixlore.dev>
+References: <247475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247421#discussion_r1291598407
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247475#issuecomment-1675157020
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2427,6 +2427,8 @@ self: super: with self; {
->  
->    dataclasses-serialization = callPackage ../development/python-modules/dataclasses-serialization { };
->  
-> +  dataclass-wizard = callPackage ../development/python-modules/dataclass-wizard { };
-
-ah yeah
+In both cases there are fixes in progress (in fact I use both of them personally with Nix 2.17). I don't see why we need to rush here, though.
