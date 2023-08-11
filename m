@@ -1,74 +1,61 @@
-From: "John Soo" <john.soo@arista.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixos/systemd: check that services actually run something
+Subject: Build failure: qt5.qtwebkit: mktemp: failed to create file via template 'striperr.XXXXXX': No such file or directory
 Date: Fri, 11 Aug 2023 18:32:36 +0000
-Message-ID: <248568.patch.a0057bb1b642@nixpkgs.nixlore.dev>
-In-Reply-To: <248568@nixpkgs.nixlore.dev>
-References: <248568@nixpkgs.nixlore.dev>
+Message-ID: <248569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/a0057bb1b642ff869264178961b8b55da8153202
-X-GitHub-Login: arunabh98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248569
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid the situation where a service unit file may have a [Unit] but
-no valid [Service].
+### Steps To Reproduce
 
-For now emit a warning as this could be a breaking change.
+Steps to reproduce the behavior:
+1. `NIXPKGS_ALLOW_INSECURE=1 nix build --impure nixpkgs#qt5.qtwebkit` on nixos-unstable
 
-Co-authored-by: Parnell Springmeyer <parnell@arista.com>
+### Build log
+```
+error: builder for '/nix/store/8v7vk3aa6y3vv92yrbn7nkp3bbxhfy6v-qtwebkit-5.212.0-alpha4.drv' failed with exit code 1;
+       last 10 log lines:
+       > shrinking /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4/libexec/QtWebNetworkProcess
+       > shrinking /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4/libexec/QtWebProcess
+       > shrinking /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4/lib/libQt5WebKitWidgets.so.5.212.0
+       > shrinking /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4/lib/libQt5WebKit.so.5.212.0
+       > shrinking /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4/lib/qml/QtWebKit/experimental/libqmlwebkitexperimentalplugin.so
+       > shrinking /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4/lib/qml/QtWebKit/libqmlwebkitplugin.so
+       > checking for references to /build/ in /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4...
+       > patching script interpreter paths in /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4
+       > stripping (with command strip and flags -S -p) in  /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4/lib /nix/store/ja9ml2ag7xakxrszqb57ijphy6dhykpq-qtwebkit-5.212.0-alpha4/libexec
+       > mktemp: failed to create file via template 'striperr.XXXXXX': No such file or directory
+```
+### Additional context
+
+I believe this is related to https://github.com/NixOS/nixpkgs/commit/3af97fc9ee54f7e5fff7fea4043dfd533c13cfed
+
+### Notify maintainers
+
+@qknight
+@ttuegel
+@periklis
+@bkchr
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.43, NixOS, 23.11 (Tapir), 23.11.20230807.5a8e924`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos"`
+ - channels(jkolb): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
 ---
- nixos/modules/system/boot/systemd.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index ff002d87a120..ac6b6e85da15 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -26,6 +26,9 @@ let
-     mountToUnit
-     automountToUnit
-     sliceToUnit;
-+  enabledUpstreamSystemUnits = filter (n: ! elem n cfg.suppressedSystemUnits) upstreamSystemUnits;
-+
-+  knownEnabledServices = [ "nix-daemon" ];
- 
-   upstreamSystemUnits =
-     [ # Targets.
-@@ -726,6 +729,12 @@ in
-             type = service.serviceConfig.Type or "";
-             restart = service.serviceConfig.Restart or "no";
-             hasDeprecated = builtins.hasAttr "StartLimitInterval" service.serviceConfig;
-+            hasStartCmd = svc:
-+              svc.script != ""
-+              || svc.serviceConfig?ExecStart
-+              || svc.serviceConfig?ExecStop;
-+            templateUnit = builtins.match "^(.*@).*" name;
-+            template = builtins.elemAt templateUnit 0;
-           in
-             concatLists [
-               (optional (type == "oneshot" && (restart == "always" || restart == "on-success"))
-@@ -737,6 +746,14 @@ in
-               (optional (service.reloadIfChanged && service.reloadTriggers != [])
-                 "Service '${name}.service' has both 'reloadIfChanged' and 'reloadTriggers' set. This is probably not what you want, because 'reloadTriggers' behave the same whay as 'restartTriggers' if 'reloadIfChanged' is set."
-               )
-+              (optional
-+                (service.enable
-+                  && !hasStartCmd service
-+                  && !(lib.elem name knownEnabledServices)
-+                  && !(!isNull templateUnit && cfg.services?${template} && hasStartCmd cfg.services.${template})
-+                  && !(lib.elem "${name}.service" enabledUpstreamSystemUnits)
-+                  && builtins.all (p: isNull ((builtins.match "^${name}.*") p.name)) cfg.packages)
-+                "Service `${name}' is enabled and missing a `script' or one of ExecStart, ExecStop or SuccessAction.")
-             ]
-         )
-         cfg.services
-@@ -778,7 +795,6 @@ in
-         ${concatStrings (mapAttrsToList (exec: target: "ln -s ${target} $out/${exec};\n") links)}
-       '';
- 
--      enabledUpstreamSystemUnits = filter (n: ! elem n cfg.suppressedSystemUnits) upstreamSystemUnits;
-       enabledUnits = filterAttrs (n: v: ! elem n cfg.suppressedSystemUnits) cfg.units;
-     in ({
-       "systemd/system".source = generateUnits "system" enabledUnits enabledUpstreamSystemUnits upstreamSystemWants;
+GitHub: https://github.com/NixOS/nixpkgs/issues/248569
