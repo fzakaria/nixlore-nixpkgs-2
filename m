@@ -1,25 +1,31 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/63] Add myself as maintainer for a bunch of packages.
-Date: Fri, 11 Aug 2023 18:06:31 +0000
-Message-ID: <248566@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/63] mdbook: Add myself as maintainer
+Date: Fri, 11 Aug 2023 18:06:32 +0000
+Message-ID: <248566.patch.30b711fcb3b6@nixpkgs.nixlore.dev>
+In-Reply-To: <248566@nixpkgs.nixlore.dev>
+References: <248566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248566/commits/30b711fcb3b643e95389d7c1a8961893c238b5d2
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds myself as maintainer for a bunch of packages, mostly `cargo-*` tools.
-
-I'd like to help keeping them up to date.
-
-One might argue that the patches for the cargo tools should be squashed... I don't mind if that's requested, but I wouldn't mind getting this in as-is either :laughing: 
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/tools/text/mdbook/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Requested @figsoda as reviewer because they maintain most of the packages I am adding myself as maintainer here.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/248566
-base-commit: e6e55010858023a048cf36b4dd422a483878a581
+diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+index 084980ebda29..7ca5e4a634bc 100644
+--- a/pkgs/tools/text/mdbook/default.nix
++++ b/pkgs/tools/text/mdbook/default.nix
+@@ -26,6 +26,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/rust-lang/mdBook";
+     changelog = "https://github.com/rust-lang/mdBook/blob/v${version}/CHANGELOG.md";
+     license = [ licenses.mpl20 ];
+-    maintainers = with maintainers; [ havvy Frostman ];
++    maintainers = with maintainers; [ havvy Frostman matthiasbeyer ];
+   };
+ }
