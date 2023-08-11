@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liburing: backport upstream parallel build fix
-Date: Fri, 11 Aug 2023 19:46:44 +0000
-Message-ID: <248578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liburing: backport upstream parallel build fix
+Date: Fri, 11 Aug 2023 19:46:45 +0000
+Message-ID: <248578.patch.0976f9a61788@nixpkgs.nixlore.dev>
+In-Reply-To: <248578@nixpkgs.nixlore.dev>
+References: <248578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248578/commits/0976f9a6178877912443559955e98e5b67b3303b
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,30 +21,34 @@ Without the change parallel build fails for me occasionally as:
        > make[1]: *** Waiting for unfinished jobs....
        > make[1]: Leaving directory '/build/liburing/src'
        > make: *** [Makefile:10: all] Error 2 shuffle=3560684383
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248578
-base-commit: c123306737672d77f881c98e59b860ca89b74846
+ pkgs/development/libraries/liburing/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
+index 0f1757f4e618..5779389dda1b 100644
+--- a/pkgs/development/libraries/liburing/default.nix
++++ b/pkgs/development/libraries/liburing/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchgit }:
++{ lib, stdenv, fetchgit, fetchpatch }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liburing";
+@@ -10,6 +10,16 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-vbe9uh9AqXyPkzwD6zHoHH3JMeAJEl2FSGzny1T7diM=";
+   };
+ 
++  patches = [
++    # Pull upstream fix for parallel build failures:
++    #   https://github.com/axboe/liburing/pull/891
++    (fetchpatch {
++      name = "parallel.patch";
++      url = "https://github.com/axboe/liburing/commit/c34dca74854cb6e7f2b09affa2a4ab0145e62371.patch";
++      hash = "sha256-RZSgHdQy5d7mXtMvkMyr+/kMhp1w+S5v9cqk5NSii5o=";
++    })
++  ];
++
+   separateDebugInfo = true;
+   enableParallelBuilding = true;
+   # Upstream's configure script is not autoconf generated, but a hand written one.
