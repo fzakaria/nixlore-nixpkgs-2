@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bct" <bct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: reorganize latest versions
-Date: Wed, 02 Aug 2023 13:35:28 +0000
-Message-ID: <186834.c1662227195@nixpkgs.nixlore.dev>
-In-Reply-To: <186834@nixpkgs.nixlore.dev>
-References: <186834@nixpkgs.nixlore.dev>
+Subject: Re: cura needs updated to 5.1
+Date: Fri, 11 Aug 2023 13:52:09 +0000
+Message-ID: <186570.c1674830441@nixpkgs.nixlore.dev>
+In-Reply-To: <186570@nixpkgs.nixlore.dev>
+References: <186570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186834#issuecomment-1662227195
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186570#issuecomment-1674830441
+X-GitHub-Login: bct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The AppImage approach works for me after adding 
 
-https://discourse.nixos.org/t/nvidia-driver-attributes-dont-do-anything/31190/2
+```
+xdg.portal.enable = true;
+xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+```
+
+and rebooting.
+Prior to that Cura would segfault when I tried to open a file.
