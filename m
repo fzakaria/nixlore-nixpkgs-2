@@ -1,43 +1,29 @@
-From: "Gabriella Gonzalez" <GenuineGabriella@gmail.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.linuxBuilder: Fix working directory in documentation
-Date: Fri, 11 Aug 2023 15:45:13 +0000
-Message-ID: <248554.patch.4cb41faba760@nixpkgs.nixlore.dev>
-In-Reply-To: <248554@nixpkgs.nixlore.dev>
-References: <248554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itch: 25.6.2 -> 26.1.2
+Date: Fri, 11 Aug 2023 15:49:16 +0000
+Message-ID: <248321.c1675000516@nixpkgs.nixlore.dev>
+In-Reply-To: <248321@nixpkgs.nixlore.dev>
+References: <248321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248554/commits/4cb41faba7606750ba786828c23ed9f445666b03
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248321#issuecomment-1675000516
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the working directory for the suggested flake, as originally
-suggested by @MaxDaten in:
+I am trying to build it but `itch-setup` fails with the followig error:
 
-https://github.com/NixOS/nixpkgs/issues/229542#issuecomment-1674886874
-
-… and then amended by @Enzime in:
-
-https://github.com/NixOS/nixpkgs/pull/248554#issuecomment-1676825733
----
- doc/packages/darwin-builder.section.md | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/doc/packages/darwin-builder.section.md b/doc/packages/darwin-builder.section.md
-index 89c2445667dc..0c5323705345 100644
---- a/doc/packages/darwin-builder.section.md
-+++ b/doc/packages/darwin-builder.section.md
-@@ -94,7 +94,11 @@ $ sudo launchctl kickstart -k system/org.nixos.nix-daemon
-       system = linuxSystem;
-       modules = [
-         "${nixpkgs}/nixos/modules/profiles/macos-builder.nix"
--        { virtualisation.host.pkgs = pkgs; }
-+        { virtualisation = {
-+            host.pkgs = pkgs;
-+            darwin-builder.workingDirectory = "/var/lib/darwin-builder";
-+          };
-+        };
-       ];
-     };
-   in {
+```warning: binary cache 'http://127.0.0.1:12304' is for Nix stores with prefix 'Nix::Store::getStoreDir', not '/nix/store'
+error: builder for '/nix/store/1f6r4kk0zpv1p1xj7ps7z63hrwvk7i23-source.drv' failed with exit code 1;
+       last 7 log lines:
+       >
+       > trying https://broth.itch.ovh/kkitch/linux-amd64/26.1.2/archive/default#.zip
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0    37    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download source from any mirror
+       For full logs, run 'nix log /nix/store/1f6r4kk0zpv1p1xj7ps7z63hrwvk7i23-source.drv'.
+error: 1 dependencies of derivation '/nix/store/xngr2cvq7x6k24gb3mblap1007rxzczb-kitch-26.1.2.drv' failed to build
+```
