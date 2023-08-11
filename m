@@ -1,41 +1,43 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dart-sass: 1.64.1 -> 1.65.1
-Date: Fri, 11 Aug 2023 14:33:44 +0000
-Message-ID: <248545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dart-sass: 1.64.1 -> 1.65.1
+Date: Fri, 11 Aug 2023 14:33:45 +0000
+Message-ID: <248545.patch.3d08a87bde2c@nixpkgs.nixlore.dev>
+In-Reply-To: <248545@nixpkgs.nixlore.dev>
+References: <248545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248545/commits/3d08a87bde2c2935d9442a22f1cd35a20d6b993f
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-diff: https://github.com/sass/dart-sass/compare/1.64.1...1.65.1
-Added basic tests
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248545
-base-commit: 2eb9cd6547ae07e374756085974a1aa6cf7c5bf0
+ pkgs/development/tools/misc/dart-sass/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
+index 3d0a9855bf9f..2c2bf455c288 100644
+--- a/pkgs/development/tools/misc/dart-sass/default.nix
++++ b/pkgs/development/tools/misc/dart-sass/default.nix
+@@ -15,17 +15,17 @@ let
+ in
+ buildDartApplication rec {
+   pname = "dart-sass";
+-  version = "1.64.1";
++  version = "1.65.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sass";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-JIw1I60Av5hUSRyqhc4nK5x9gHJcHTUIdYBTfQf8ob4=";
++    hash = "sha256-q6UY+A7JFDYb9hzvr2SYI9GfkY9bg49fQkUM7gHKOBU=";
+   };
+ 
+   pubspecLockFile = ./pubspec.lock;
+-  vendorHash = "sha256-kGeQIlNTHhlIEFH4MdWF5smc9lLg4YHx11bZS4BTPgI=";
++  vendorHash = "sha256-nIiffqM5HwJmORdONz+RADAPTISrz/3/HxK4aOSl5cM=";
+ 
+   nativeBuildInputs = [
+     buf
