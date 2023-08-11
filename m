@@ -1,19 +1,19 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: fix build by restoring p11-kit module installation path
-Date: Fri, 11 Aug 2023 14:29:50 +0000
-Message-ID: <248103.c1674888377@nixpkgs.nixlore.dev>
-In-Reply-To: <248103@nixpkgs.nixlore.dev>
-References: <248103@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: azure-cli
+Date: Fri, 11 Aug 2023 14:32:25 +0000
+Message-ID: <248539.c1674892002@nixpkgs.nixlore.dev>
+In-Reply-To: <248539@nixpkgs.nixlore.dev>
+References: <248539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248103#issuecomment-1674888377
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248539#issuecomment-1674892002
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > It can't be moved to postPatch, autoreconfHook has to run first.
-> 
-> You can patch `configure.ac` which is in turn used to generate `configure`.
+This should get fixed once #248187 is merged, thanks for reporting this issue.
 
-Done
+The build is successful on the latest version, see this comment : https://github.com/NixOS/nixpkgs/pull/248187#issuecomment-1672796682
+
+I'll close it once, the merge is done.
