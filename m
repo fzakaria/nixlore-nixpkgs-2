@@ -1,17 +1,23 @@
-From: "alinnow" <alinnow@users.noreply.github.com>
+From: "mahmoudajawad" <mahmoudajawad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] zsh-history-to-fish: init at 0.3.0
-Date: Fri, 11 Aug 2023 14:19:42 +0000
-Message-ID: <248337.r1573770201@nixpkgs.nixlore.dev>
-In-Reply-To: <248337@nixpkgs.nixlore.dev>
-References: <248337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv update packages
+Date: Fri, 11 Aug 2023 14:20:36 +0000
+Message-ID: <248440.c1674872787@nixpkgs.nixlore.dev>
+In-Reply-To: <248440@nixpkgs.nixlore.dev>
+References: <248440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248337#pullrequestreview-1573770201
-X-GitHub-Login: alinnow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248440#issuecomment-1674872787
+X-GitHub-Login: mahmoudajawad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 248440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: alinnow <alinnow@users.noreply.github.com>
+  1 package failed to build:
+
+- snapdragon-profiler
+
+  1 package built:
+
+- gnirehtet
