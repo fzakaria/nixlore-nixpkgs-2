@@ -1,16 +1,26 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediathekview: 13.9.1 -> 14.0.0
-Date: Fri, 11 Aug 2023 09:14:55 +0000
-Message-ID: <248261.c1674438038@nixpkgs.nixlore.dev>
-In-Reply-To: <248261@nixpkgs.nixlore.dev>
-References: <248261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.plugwise: 0.31.9 -> 0.32.2
+Date: Fri, 11 Aug 2023 09:16:19 +0000
+Message-ID: <248426.c1674439820@nixpkgs.nixlore.dev>
+In-Reply-To: <248426@nixpkgs.nixlore.dev>
+References: <248426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248261#issuecomment-1674438038
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248426#issuecomment-1674439820
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we need Java 20, from the changelog at 
-https://mediathekview.de/changelog/14-0-0/
+Result of `nixpkgs-review pr 248426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.plugwise
+
+  4 packages built:
+
+- python310Packages.plugwise
+- python310Packages.plugwise.dist
+- python311Packages.plugwise
+- python311Packages.plugwise.dist
