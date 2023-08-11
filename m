@@ -1,15 +1,23 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add Summer of Nix moss mob
-Date: Fri, 11 Aug 2023 05:09:26 +0000
-Message-ID: <248434.merged.1691730566@nixpkgs.nixlore.dev>
-In-Reply-To: <248434@nixpkgs.nixlore.dev>
-References: <248434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librecast: init at 0.7-RC3
+Date: Fri, 11 Aug 2023 05:10:05 +0000
+Message-ID: <248431.rc1290899782@nixpkgs.nixlore.dev>
+In-Reply-To: <248431.patch.b1a0e89561a0@nixpkgs.nixlore.dev>
+References: <248431@nixpkgs.nixlore.dev> <248431.patch.b1a0e89561a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248431#discussion_r1290899782
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as def1499268901bf641e9327bdffdd89ac86f771a.
+> diff --git a/pkgs/development/libraries/lcrq/default.nix b/pkgs/development/libraries/lcrq/default.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  stdenv,
+> +  fetchFromGitea,
+> +  lib,
+> +  ...
+
+Remove
