@@ -1,15 +1,15 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.django-shortuuidfield: init at 0.1.3
-Date: Sat, 05 Aug 2023 16:13:03 +0000
-Message-ID: <225789.c1666543943@nixpkgs.nixlore.dev>
-In-Reply-To: <225789@nixpkgs.nixlore.dev>
-References: <225789@nixpkgs.nixlore.dev>
+Subject: Re: v4l2loopback: incompatible with kernel 6.2.10 (boot hangs)
+Date: Fri, 11 Aug 2023 13:04:11 +0000
+Message-ID: <225855.c1674759639@nixpkgs.nixlore.dev>
+In-Reply-To: <225855@nixpkgs.nixlore.dev>
+References: <225855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225789#issuecomment-1666543943
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225855#issuecomment-1674759639
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I coudn't get the rebase propertly done
+Is this still relevant?
