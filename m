@@ -1,17 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc2go: 0.4.1 -> 0.5.0
-Date: Fri, 11 Aug 2023 13:51:19 +0000
-Message-ID: <248216.r1573711563@nixpkgs.nixlore.dev>
-In-Reply-To: <248216@nixpkgs.nixlore.dev>
-References: <248216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonRelaxDepsHook: remove version from pkg_name
+Date: Fri, 11 Aug 2023 13:53:44 +0000
+Message-ID: <248516.rc1291369477@nixpkgs.nixlore.dev>
+In-Reply-To: <248516.rc1291199009@nixpkgs.nixlore.dev>
+References: <248516@nixpkgs.nixlore.dev> <248516.rc1291199009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248216#pullrequestreview-1573711563
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248516#discussion_r1291369477
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh b/pkgs/development/interpreters/python/hooks/python-relax-deps-hook.sh
+> @@ -78,24 +78,24 @@ pythonRelaxDepsHook() {
+> [...]
+>      for wheel in "$pkg_name"*".whl"; do
+>          @pythonInterpreter@ -m wheel unpack --dest "$unpack_dir" "$wheel"
+>          rm -rf "$wheel"
+>  
+> -        _pythonRelaxDeps "$metadata_file"
+> -        _pythonRemoveDeps "$metadata_file"
+> +        _pythonRelaxDeps $metadata_file
+> +        _pythonRemoveDeps $metadata_file
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Done.
