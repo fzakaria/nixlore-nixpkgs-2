@@ -1,17 +1,20 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: 0.2.0 -> 0.3.0
-Date: Fri, 11 Aug 2023 10:15:27 +0000
-Message-ID: <248150.r1573391859@nixpkgs.nixlore.dev>
-In-Reply-To: <248150@nixpkgs.nixlore.dev>
-References: <248150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-auditable: fix cross compilation
+Date: Fri, 11 Aug 2023 10:17:02 +0000
+Message-ID: <248236.rc1291164716@nixpkgs.nixlore.dev>
+In-Reply-To: <248236.rc1289400141@nixpkgs.nixlore.dev>
+References: <248236@nixpkgs.nixlore.dev> <248236.rc1289400141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248150#pullrequestreview-1573391859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248236#discussion_r1291164716
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, fetchFromGitHub, makeRustPlatform, rustc, cargo, installShellFiles, stdenv }:
+> +{ lib, buildPackages, fetchFromGitHub, makeRustPlatform, installShellFiles, stdenv }:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I don't really see a system in the previous ordering, it looks like historic grown
