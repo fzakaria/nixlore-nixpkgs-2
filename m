@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_jasmin-compiler:_2023.06.0_=E2=86=92_2023.06.1?=
-Date: Thu, 10 Aug 2023 17:09:05 +0000
-Message-ID: <246314.merged.1691687345@nixpkgs.nixlore.dev>
-In-Reply-To: <246314@nixpkgs.nixlore.dev>
-References: <246314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autogen: apply more patches to avoid crashes
+Date: Fri, 11 Aug 2023 08:24:29 +0000
+Message-ID: <246530.merged.1691742269@nixpkgs.nixlore.dev>
+In-Reply-To: <246530@nixpkgs.nixlore.dev>
+References: <246530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246314
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246530
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d41c2a87e3949cbff8e3af04587bae6258ceee97.
+Merged into staging as 02802f83b78833972f2615affda9f968328d2869.
