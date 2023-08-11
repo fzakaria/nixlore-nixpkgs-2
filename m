@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jenkinsapi: fix failing build
-Date: Fri, 11 Aug 2023 04:20:49 +0000
-Message-ID: <245913.c1674194500@nixpkgs.nixlore.dev>
+Date: Fri, 11 Aug 2023 04:52:19 +0000
+Message-ID: <245913.merged.1691729539@nixpkgs.nixlore.dev>
 In-Reply-To: <245913@nixpkgs.nixlore.dev>
 References: <245913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245913#issuecomment-1674194500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245913
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.jenkinsapi
+Merged into master as 4d1b9c3457bfb19baf3938f7921729300d1a6b3e.
