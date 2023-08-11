@@ -1,53 +1,42 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beautysh: patch "poetry" reference in pyproject.toml
-Date: Fri, 11 Aug 2023 22:38:47 +0000
-Message-ID: <248598.patch.fc5d9a4620f6@nixpkgs.nixlore.dev>
-In-Reply-To: <248598@nixpkgs.nixlore.dev>
-References: <248598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esbuild: 0.19.0 -> 0.19.1
+Date: Fri, 11 Aug 2023 22:39:03 +0000
+Message-ID: <248599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248598/commits/fc5d9a4620f677372b7bbdfab9498e867535c93d
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248599
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/beautysh/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Diff: https://github.com/evanw/esbuild/compare/v0.19.0...v0.19.1
 
-diff --git a/pkgs/development/tools/beautysh/default.nix b/pkgs/development/tools/beautysh/default.nix
-index c66313671e4d..33b8fe0520d4 100644
---- a/pkgs/development/tools/beautysh/default.nix
-+++ b/pkgs/development/tools/beautysh/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , fetchFromGitHub
-+, fetchpatch
- , python3
- }:
- 
-@@ -8,7 +9,6 @@ python3.pkgs.buildPythonApplication rec {
-   version = "6.2.1";
-   format = "pyproject";
- 
--
-   src = fetchFromGitHub {
-     owner = "lovesegfault";
-     repo = pname;
-@@ -16,6 +16,15 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-rPeGRcyNK45Y7OvtzaIH93IIzexBf/jM1SzYP0phQ1o=";
-   };
- 
-+  patches = [
-+    # https://github.com/lovesegfault/beautysh/pull/247
-+    (fetchpatch {
-+      name = "poetry-to-poetry-core.patch";
-+      url = "https://github.com/lovesegfault/beautysh/commit/5f4fcac083fa68568a50f3c2bcee3ead0f3ca7c5.patch";
-+      hash = "sha256-H/kIJKww5ouWu8rmRkaMOXcsq2daZWDdwxBqbc99x0s=";
-+    })
-+  ];
-+
-   nativeBuildInputs = with python3.pkgs; [
-     poetry-core
-   ];
+Changelog: https://github.com/evanw/esbuild/blob/v0.19.1/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248599
+base-commit: 2f8b9bd4b782bfda235b47ba3270f171bc4795e7
