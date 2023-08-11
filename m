@@ -1,15 +1,15 @@
-From: "Jorropo" <Jorropo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubo: default installation gives `null` `API` field instead of some unix domain socket
-Date: Fri, 11 Aug 2023 01:17:12 +0000
-Message-ID: <248447.c1674110081@nixpkgs.nixlore.dev>
-In-Reply-To: <248447@nixpkgs.nixlore.dev>
-References: <248447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frozen: init at unstable-2021-02-23
+Date: Fri, 11 Aug 2023 01:18:18 +0000
+Message-ID: <248326.r1572901820@nixpkgs.nixlore.dev>
+In-Reply-To: <248326@nixpkgs.nixlore.dev>
+References: <248326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248447#issuecomment-1674110081
-X-GitHub-Login: Jorropo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248326#pullrequestreview-1572901820
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @Luflosi (I forgot to fill it in the template and I don't belive GH pings peoples from edits)
+Changes requested.
