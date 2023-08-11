@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: fix build by restoring p11-kit module installation path
-Date: Fri, 11 Aug 2023 05:06:57 +0000
-Message-ID: <248103.c1674217166@nixpkgs.nixlore.dev>
-In-Reply-To: <248103@nixpkgs.nixlore.dev>
-References: <248103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deck: correct hash for 1.26.0
+Date: Fri, 11 Aug 2023 05:08:45 +0000
+Message-ID: <248309.merged.1691730525@nixpkgs.nixlore.dev>
+In-Reply-To: <248309@nixpkgs.nixlore.dev>
+References: <248309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248103#issuecomment-1674217166
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248309
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It can't be moved to postPatch, autoreconfHook has to run first.
-
-You can patch `configure.ac` which is in turn used to generate `configure`.
+Merged into master as 97dc71199a1bd782405ad21fd2957d0e1c627b24.
