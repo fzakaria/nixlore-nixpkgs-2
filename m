@@ -1,31 +1,36 @@
 From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.worldengine: replace dead homepage
-Date: Fri, 11 Aug 2023 19:16:52 +0000
-Message-ID: <248573.patch.dc00a834e58f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pyplatec: add compile flag
+Date: Fri, 11 Aug 2023 19:16:53 +0000
+Message-ID: <248573.patch.4d4f4546e55b@nixpkgs.nixlore.dev>
 In-Reply-To: <248573@nixpkgs.nixlore.dev>
 References: <248573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248573/commits/dc00a834e58fce25e0e63f0d119860a208aa5870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248573/commits/4d4f4546e55b92d615a62a5cf026f9144ace24f9
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/worldengine/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pyplatec/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/worldengine/default.nix b/pkgs/development/python-modules/worldengine/default.nix
-index cda6fdb6ebdd..32c69b001249 100644
---- a/pkgs/development/python-modules/worldengine/default.nix
-+++ b/pkgs/development/python-modules/worldengine/default.nix
-@@ -68,7 +68,7 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/pyplatec/default.nix b/pkgs/development/python-modules/pyplatec/default.nix
+index aff4d54abc4d..209c0d587eb5 100644
+--- a/pkgs/development/python-modules/pyplatec/default.nix
++++ b/pkgs/development/python-modules/pyplatec/default.nix
+@@ -13,11 +13,12 @@ buildPythonPackage rec {
+     sha256 = "0kqx33flcrrlipccmqs78d14pj5749bp85b6k5fgaq2c7yzz02jg";
+   };
  
++  env.NIX_CFLAGS_COMPILE = "-std=c++11";
++
    meta = with lib; {
--    homepage = "http://world-engine.org";
-+    homepage = "https://github.com/mindwerks/worldengine";
-     description = "World generator using simulation of plates, rain shadow, erosion, etc";
-     license = licenses.mit;
-     maintainers = with maintainers; [ rardiol ];
+     description = "Library to simulate plate tectonics with Python bindings";
+     homepage    = "https://github.com/Mindwerks/plate-tectonics";
+     license     = licenses.lgpl3;
+-    broken      = stdenv.isLinux;
+   };
+ 
+ }
