@@ -1,40 +1,46 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.gevent: use cython3 and update build dependencies
-Date: Fri, 11 Aug 2023 23:25:34 +0000
-Message-ID: <248606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.gevent: use cython3 and update build dependencies
+Date: Fri, 11 Aug 2023 23:25:35 +0000
+Message-ID: <248606.patch.ebd509767c8a@nixpkgs.nixlore.dev>
+In-Reply-To: <248606@nixpkgs.nixlore.dev>
+References: <248606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248606/commits/ebd509767c8a2bca411b16cc04832714dabfa0b0
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This was discovered during testing the new Python bootstrap, which reports errors when build dependencies are not satisfied. The `gevent` tests are disabled because they fail, and I'm not sure after a quick look how to fix them.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248606
-base-commit: c123306737672d77f881c98e59b860ca89b74846
+ pkgs/development/python-modules/gevent/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/gevent/default.nix b/pkgs/development/python-modules/gevent/default.nix
+index 690c0b73e6ea..b21e40c7a600 100644
+--- a/pkgs/development/python-modules/gevent/default.nix
++++ b/pkgs/development/python-modules/gevent/default.nix
+@@ -4,8 +4,11 @@
+ , isPyPy
+ , python
+ , libev
++, cffi
++, cython_3
+ , greenlet
+ , setuptools
++, wheel
+ , zope_event
+ , zope_interface
+ , pythonOlder
+@@ -24,7 +27,11 @@ buildPythonPackage rec {
+   };
+ 
+   nativeBuildInputs = [
++    cython_3
+     setuptools
++    wheel
++  ] ++ lib.optionals (!isPyPy) [
++    cffi
+   ];
+ 
+   buildInputs = [
