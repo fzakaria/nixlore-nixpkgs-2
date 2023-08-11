@@ -1,40 +1,42 @@
-From: "Joel" <joel@joel.tokyo>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.rich: 12.4.1 -> 12.4.4
-Date: Fri, 11 Aug 2023 18:31:37 +0000
-Message-ID: <248568.patch.48f31a5cf913@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python310Packages.linkify-it-py: 1.0.3 -> 2.0.0
+Date: Fri, 11 Aug 2023 18:31:38 +0000
+Message-ID: <248568.patch.21b7cd69c90a@nixpkgs.nixlore.dev>
 In-Reply-To: <248568@nixpkgs.nixlore.dev>
 References: <248568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/48f31a5cf913f67e53f069eb1b8e22431d2c6180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/21b7cd69c90af22a412243ae983522448cfb3c1b
 X-GitHub-Login: arunabh98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/linkify-it-py/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich/default.nix b/pkgs/development/python-modules/rich/default.nix
-index 42d5a323d921..e7fad93a9cd9 100644
---- a/pkgs/development/python-modules/rich/default.nix
-+++ b/pkgs/development/python-modules/rich/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
+index ef97439cdc86..54f71fe2ec2b 100644
+--- a/pkgs/development/python-modules/linkify-it-py/default.nix
++++ b/pkgs/development/python-modules/linkify-it-py/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "rich";
--  version = "12.4.1";
-+  version = "12.4.4";
-   format = "pyproject";
-   disabled = pythonOlder "3.6";
+   pname = "linkify-it-py";
+-  version = "1.0.3";
++  version = "2.0.0";
+   format = "setuptools";
  
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "willmcgugan";
+   disabled = pythonOlder "3.6";
+@@ -16,8 +16,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "tsutsu3";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-6fr5mtZwXdZihoHEjF1jJxOLH3ajPX1tF2N/ZCV9g50=";
-+    sha256 = "sha256-DW6cKJ5bXZdHGzgbYzTS+ryjy71dU9Lcy+egMXL30F8=";
+-    rev = "v${version}";
+-    hash = "sha256-1QqfqFdTEdZr02jQnmHmvw3fgnC/ktsfALyhtkGSXoY=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-3bgkhIC6tHl5zieiyllvqFCKwLms55m8MGt1xGhQ4Dk=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+   propagatedBuildInputs = [ uc-micro-py ];
