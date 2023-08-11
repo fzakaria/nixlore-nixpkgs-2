@@ -1,17 +1,26 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "gBasil" <gBasil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3B+ does not boot with latest kernel from 21.11
-Date: Fri, 28 Jul 2023 21:14:52 +0000
-Message-ID: <162435.c1656341992@nixpkgs.nixlore.dev>
-In-Reply-To: <162435@nixpkgs.nixlore.dev>
-References: <162435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Maloja
+Date: Fri, 11 Aug 2023 15:30:44 +0000
+Message-ID: <162546.c1674977681@nixpkgs.nixlore.dev>
+In-Reply-To: <162546@nixpkgs.nixlore.dev>
+References: <162546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162435#issuecomment-1656341992
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162546#issuecomment-1674977681
+X-GitHub-Login: gBasil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this issue too.  I successfully fixed it by replacing my old firmware with the files from nixos-sd-image-23.05.2300.f3fbbc36b4e-aarch64-linux.img.zst, which comes from [hydra build 229325903](https://hydra.nixos.org/build/229325903).
-
-Does anyone know what Nix expression I could use to build those same firmware files myself?  Or if you could just say what Nix expression is used to build the SD image I downloaded from Hydra, that would be helpful, because I can probably find the firmware in there.
+@Sohalt Wouldn't this throw an error? Due to the type of the option (`pkgs.formats.ini.type`), `services.maloja.settings` expects an attribute along the lines of:
+```nix
+services.maloja.settings.MALOJA = {
+    skip_setup = true;
+};
+```
+but you do this:
+```nix
+services.maloja.settings = {
+    skip_setup = true;
+};
+```
