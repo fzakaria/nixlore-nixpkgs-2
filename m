@@ -1,46 +1,62 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] Revert "lib.types.string: Use lib.warn instead of deprecationMessage"
-Date: Fri, 11 Aug 2023 00:55:49 +0000
-Message-ID: <248444.patch.5441810d2a92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Revert "Revert "lib/modules: Issue type deprecation warnings recursively""
+Date: Fri, 11 Aug 2023 00:55:50 +0000
+Message-ID: <248444.patch.93b901bb992a@nixpkgs.nixlore.dev>
 In-Reply-To: <248444@nixpkgs.nixlore.dev>
 References: <248444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248444/commits/5441810d2a92481dd8348bde9dc6b2871935d763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248444/commits/93b901bb992a70033223ce6cd55fd3cd4693b59c
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5075a514030bd31f030eeac85ff7f0ebfdf1651a.
+This reverts commit a36e6760e9be0ec260b637a06d751d39e2a78e4e.
 
-There's no option location in the lib.warn message, not even if you make
-it fail using NIX_ABORT_ON_WARN
+There was one report saying that this broke a configuration, but I
+cannot reproduce this:
+https://github.com/NixOS/nixpkgs/pull/99132#issuecomment-832837724
 
-So let's revert the switch to lib.warn for now until a better solution
-is figured out
+We should give this another go
 ---
- lib/types.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ lib/modules.nix | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 5ffbecda5db3..ddd37f260c9a 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -436,12 +436,10 @@ rec {
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 4966619f6630..d87f3e6363e1 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -6,6 +6,7 @@ let
+     any
+     attrByPath
+     attrNames
++    attrValues
+     catAttrs
+     concatLists
+     concatMap
+@@ -760,11 +761,20 @@ let
+       # yield a value computed from the definitions
+       value = if opt ? apply then opt.apply res.mergedValue else res.mergedValue;
  
-     # Deprecated; should not be used because it quietly concatenates
-     # strings, which is usually not what you want.
--    # We use a lib.warn because `deprecationMessage` doesn't trigger in nested types such as `attrsOf string`
--    string = lib.warn
--      "The type `types.string` is deprecated. See https://github.com/NixOS/nixpkgs/pull/66346 for better alternative types."
--      (separatedString "" // {
--        name = "string";
--      });
-+    string = separatedString "" // {
-+      name = "string";
-+      deprecationMessage = "See https://github.com/NixOS/nixpkgs/pull/66346 for better alternative types.";
-+    };
+-      warnDeprecation =
+-        warnIf (opt.type.deprecationMessage != null)
+-          "The type `types.${opt.type.name}' of option `${showOption loc}' defined in ${showFiles opt.declarations} is deprecated. ${opt.type.deprecationMessage}";
++      # Issue deprecation warnings recursively over all nested types of the
++      # given type. But don't recurse if a type with the same name was already
++      # visited before in order to prevent infinite recursion. So this only
++      # warns once per type name.
++      # Returns the new set of visited type names
++      recursiveWarn = visited: type:
++        let
++          maybeWarn = warnIf (type.deprecationMessage != null)
++            "The type `types.${type.name}' of option `${showOption loc}' defined in ${showFiles opt.declarations} is deprecated. ${type.deprecationMessage}";
++        in
++          if visited ? ${type.name} then visited
++          else foldl' recursiveWarn (maybeWarn visited // { ${type.name} = null; }) (attrValues type.nestedTypes);
  
-     passwdEntry = entryType: addCheck entryType (str: !(hasInfix ":" str || hasInfix "\n" str)) // {
-       name = "passwdEntry ${entryType.name}";
+-    in warnDeprecation opt //
++    in builtins.seq (recursiveWarn {} opt.type) opt //
+       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+         inherit (res.defsFinal') highestPrio;
+         definitions = map (def: def.value) res.defsFinal;
