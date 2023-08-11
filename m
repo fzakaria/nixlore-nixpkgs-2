@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lemmy-server: 0.18.3 -> 0.18.4, pict-rs: 0.4.0 -> 0.4.2
-Date: Fri, 11 Aug 2023 02:51:21 +0000
-Message-ID: <248342.merged.1691722281@nixpkgs.nixlore.dev>
-In-Reply-To: <248342@nixpkgs.nixlore.dev>
-References: <248342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] security/pam: add umask option to configure pam_mkhomedir
+Date: Fri, 11 Aug 2023 02:52:12 +0000
+Message-ID: <248446.merged.1691722332@nixpkgs.nixlore.dev>
+In-Reply-To: <248446@nixpkgs.nixlore.dev>
+References: <248446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248342
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248446
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d08bb79771e63e7180991d59c803441df3b55438.
+Merged into master as 68e658f7fc9f744ac9ecfe498189ce84db1f6f99.
