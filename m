@@ -1,56 +1,68 @@
-From: "Artturin" <Artturin@artturin.com>
+From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] udisks2: use autoreconfHook, enable strictDeps, add passthru
-Date: Fri, 11 Aug 2023 18:32:59 +0000
-Message-ID: <248568.patch.9f3f753c35bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] pythonPackages.types-psutil: init at 5.9.5.5
+Date: Fri, 11 Aug 2023 18:33:00 +0000
+Message-ID: <248568.patch.c907c46f656d@nixpkgs.nixlore.dev>
 In-Reply-To: <248568@nixpkgs.nixlore.dev>
 References: <248568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/9f3f753c35bcb88c1d436510e31b075aefca0350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/c907c46f656dff940e2ec7a34461145c208af218
 X-GitHub-Login: arunabh98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/udisks/2-default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/types-psutil/default.nix   | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-psutil/default.nix
 
-diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
-index 427e19ac9215..2f644ff36923 100644
---- a/pkgs/os-specific/linux/udisks/2-default.nix
-+++ b/pkgs/os-specific/linux/udisks/2-default.nix
-@@ -1,8 +1,9 @@
--{ lib, stdenv, fetchFromGitHub, substituteAll, libtool, pkg-config, gettext, gnused
-+{ lib, stdenv, fetchFromGitHub, substituteAll, pkg-config, gnused, autoreconfHook
- , gtk-doc, acl, systemd, glib, libatasmart, polkit, coreutils, bash, which
- , expat, libxslt, docbook_xsl, util-linux, mdadm, libgudev, libblockdev, parted
--, gobject-introspection, docbook_xml_dtd_412, docbook_xml_dtd_43, autoconf, automake
-+, gobject-introspection, docbook_xml_dtd_412, docbook_xml_dtd_43
- , xfsprogs, f2fs-tools, dosfstools, e2fsprogs, btrfs-progs, exfat, nilfs-utils, ntfs3g
-+, nixosTests
- }:
- 
- stdenv.mkDerivation rec {
-@@ -41,8 +42,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  strictDeps = true;
-+  # pkg-config had to be in both to find gtk-doc and gobject-introspection
-+  depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
--    autoconf automake pkg-config libtool gettext which gobject-introspection
-+    autoreconfHook which gobject-introspection pkg-config
-     gtk-doc libxslt docbook_xml_dtd_412 docbook_xml_dtd_43 docbook_xsl
-   ];
- 
-@@ -75,6 +79,8 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  passthru.tests.vm = nixosTests.udisks2;
+diff --git a/pkgs/development/python-modules/types-psutil/default.nix b/pkgs/development/python-modules/types-psutil/default.nix
+new file mode 100644
+index 000000000000..3d1d6eecb19b
+--- /dev/null
++++ b/pkgs/development/python-modules/types-psutil/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
 +
-   meta = with lib; {
-     description = "A daemon, tools and libraries to access and manipulate disks, storage devices and technologies";
-     homepage = "https://www.freedesktop.org/wiki/Software/udisks/";
++buildPythonPackage rec {
++  pname = "types-psutil";
++  version = "5.9.5.5";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-Tyb9sssGSydMvGNZ+6Sr87OimT19SrwzatCUdWghLGI=";
++  };
++
++  # Module doesn't have tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "psutil-stubs"
++  ];
++
++  meta = with lib; {
++    description = "Typing stubs for psutil";
++    homepage = "https://github.com/python/typeshed";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ anselmschueler ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2fb930544c4d..aba3ea25fa2b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10245,6 +10245,8 @@ in {
+ 
+   types-protobuf = callPackage ../development/python-modules/types-protobuf { };
+ 
++  types-psutil = callPackage ../development/python-modules/types-psutil { };
++
+   types-pytz = callPackage ../development/python-modules/types-pytz { };
+ 
+   types-requests = callPackage ../development/python-modules/types-requests { };
