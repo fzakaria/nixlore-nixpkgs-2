@@ -1,76 +1,40 @@
-From: "wriver4" <wriver4@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos 23.05 builds but won't boot
-Date: Fri, 11 Aug 2023 16:34:04 +0000
-Message-ID: <248293.c1675066624@nixpkgs.nixlore.dev>
-In-Reply-To: <248293@nixpkgs.nixlore.dev>
-References: <248293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-rbw: 1.1.0 -> 1.2.0
+Date: Fri, 11 Aug 2023 16:47:38 +0000
+Message-ID: <248543.rc1291580668@nixpkgs.nixlore.dev>
+In-Reply-To: <248543.patch.959b599227fd@nixpkgs.nixlore.dev>
+References: <248543@nixpkgs.nixlore.dev> <248543.patch.959b599227fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248293#issuecomment-1675066624
-X-GitHub-Login: wriver4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248543#discussion_r1291580668
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-systemctl status var-lib-lxcfs.mount
-service could not be found
-nixos config.nix,saved 
-  #Container lxd lxc
-  virtualisation.lxd.enable = true;
-  virtualisation.lxc.lxcfs.enable = true;
-nixos config.nix
-current for troubleshooting
-  #virtualisation.lxd.enable = true;
-  #virtualisation.lxc.lxcfs.enable = true;
-hardware.nix
-{ config, lib, pkgs, modulesPath, ... }:
+> diff --git a/pkgs/applications/misc/rofi-rbw/default.nix b/pkgs/applications/misc/rofi-rbw/default.nix
+> @@ -1,28 +1,71 @@
+> [...]
+> +, xclip ? null
+> +, xdotool ? null
+> +, rbw }:
+> +
+> +assert waylandSupport -> wl-clipboard != null;
+> +assert waylandSupport -> wtype != null;
+> +assert x11Support -> xclip != null;
+> +assert x11Support -> xdotool != null;
 
-{
-  imports =
-    [ (modulesPath + "/installer/scan/not-detected.nix")
-    ];
+I think it's unnecessary to have `null` default values. Also grouping values with their option seems to be the pattern.
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "ehci_pci" "ahci" "sd_mod" "sdhci_pci" ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
+```suggestion
+, rbw
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/98ac3fba-efe1-4377-9c52-4e9824ce94c2";
-      fsType = "ext4";
-    };
+, waylandSupport ? false
+, wl-clipboard
+, wtype
 
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/7070-4527";
-      fsType = "vfat";
-    };
-
-  fileSystems."/var/lib/lxcfs" =
-    { device = "lxcfs";
-      fsType = "fuse.lxcfs";
-    };
-
-  fileSystems."/var/lib/lxd/shmounts" =
-    { device = "tmpfs";
-      fsType = "tmpfs";
-    };
-
-  fileSystems."/var/lib/lxd/devlxd" =
-    { device = "tmpfs";
-      fsType = "tmpfs";
-    };
-
-  fileSystems."/var/lib/lxd/storage-pools/default" =
-    { device = "/var/lib/lxd/disks/default.img";
-      fsType = "btrfs";
-      options = [ "loop" ];
-    };
-
-  swapDevices = [ ];
-
-   .... skipped networking
-
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-}
-So, I am guessing if I delete the lxcfs "mount" that may fix the boot issue . I am thinking it would be easier but not as much of a lesson to delete all the lx* stuff and start over. Thoughts?
+, x11Support ? false
+, xclip
+, xdotool
+}:
+```
