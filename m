@@ -1,41 +1,48 @@
-From: "squalus" <squalus@squalus.net>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] redis: fix cross compile
-Date: Fri, 11 Aug 2023 18:32:30 +0000
-Message-ID: <248568.patch.0d803bc47fb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] redis: 7.0.4 -> 7.0.5
+Date: Fri, 11 Aug 2023 18:32:31 +0000
+Message-ID: <248568.patch.b81cda490436@nixpkgs.nixlore.dev>
 In-Reply-To: <248568@nixpkgs.nixlore.dev>
 References: <248568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/0d803bc47fb6e96dc1a7b965a250f6f3560d6200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/b81cda49043674a202c4f7cc4fc90943e90a20fc
 X-GitHub-Login: arunabh98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove a past cross compilation fix that's now causing it to break.
+Fixes CVE-2022-35951
+
+Release notes: https://github.com/redis/redis/releases/tag/7.0.5
 ---
- pkgs/servers/nosql/redis/default.nix | 11 -----------
- 1 file changed, 11 deletions(-)
+ pkgs/servers/nosql/redis/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index 7dc692e113cc..62975bdb1d9e 100644
+index 62975bdb1d9e..ab5a5672af69 100644
 --- a/pkgs/servers/nosql/redis/default.nix
 +++ b/pkgs/servers/nosql/redis/default.nix
-@@ -14,17 +14,6 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-8OZf2nTESj3U+p1RLU1Ngz3Qk5yTTpRqXGIqYw0Ffy8=";
+@@ -7,11 +7,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "redis";
+-  version = "7.0.4";
++  version = "7.0.5";
+ 
+   src = fetchurl {
+     url = "https://download.redis.io/releases/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-8OZf2nTESj3U+p1RLU1Ngz3Qk5yTTpRqXGIqYw0Ffy8=";
++    hash = "sha256-ZwVMw3tYwSXfk714AAJh7A70Q2omtA84Jix4DlYxXMM=";
    };
  
--  # Cross-compiling fixes
--  configurePhase = ''
--    runHook preConfigure
--    ${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
--      # This fixes hiredis, which has the AR awkwardly coded.
--      # Probably a good candidate for a patch upstream.
--      makeFlagsArray+=('STLIB_MAKE_CMD=${stdenv.cc.targetPrefix}ar rcs $(STLIBNAME)')
--    ''}
--    runHook postConfigure
--  '';
--
    nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ lua ]
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   # Note: this enables libc malloc as a temporary fix for cross-compiling.
+   # Due to hardcoded configure flags in jemalloc, we can't cross-compile vendored jemalloc properly, and so we're forced to use libc allocator.
+   # It's weird that the build isn't failing because of failure to compile dependencies, it's from failure to link them!
+-  makeFlags = [ "PREFIX=$(out)" ]
++  makeFlags = [ "PREFIX=${placeholder "out"}" ]
+     ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [ "AR=${stdenv.cc.targetPrefix}ar" "RANLIB=${stdenv.cc.targetPrefix}ranlib" "MALLOC=libc" ]
+     ++ lib.optional withSystemd [ "USE_SYSTEMD=yes" ]
+     ++ lib.optionals tlsSupport [ "BUILD_TLS=yes" ];
