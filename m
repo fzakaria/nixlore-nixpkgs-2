@@ -1,27 +1,19 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.reticulate: fallback to python3 from nixpkgs
-Date: Fri, 11 Aug 2023 00:23:54 +0000
-Message-ID: <244612.rc1290794432@nixpkgs.nixlore.dev>
-In-Reply-To: <244612.rc1288599038@nixpkgs.nixlore.dev>
-References: <244612@nixpkgs.nixlore.dev> <244612.rc1288599038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.git-url-parse: init at 1.2.2
+Date: Fri, 11 Aug 2023 02:59:11 +0000
+Message-ID: <244734.r1572946518@nixpkgs.nixlore.dev>
+In-Reply-To: <244734@nixpkgs.nixlore.dev>
+References: <244734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244612#discussion_r1290794432
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244734#pullrequestreview-1572946518
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -1321,6 +1321,16 @@ let
-> [...]
->      });
-> 
-> +    reticulate = old.reticulate.overrideAttrs (_: {
-> +      preConfigure = ''
-> +        if [ ! -z ''${python+x} ] ; then
-> +          substituteInPlace R/zzz.R --replace \
-> +            ".onLoad <- function(libname, pkgname) {" \
-> +            ".onLoad <- function(libname, pkgname) { Sys.setenv(RETICULATE_PYTHON='$python/bin/python');"
+Approved.
 
-It is also a bad assumption because of .Renviron and .Rprofile anyway
+LGTM, thanks!
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
