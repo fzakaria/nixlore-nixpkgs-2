@@ -1,17 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: QGIS
-Date: Fri, 11 Aug 2023 09:29:38 +0000
-Message-ID: <248239.c1674456062@nixpkgs.nixlore.dev>
-In-Reply-To: <248239@nixpkgs.nixlore.dev>
-References: <248239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 1.16.5 -> 1.17.0
+Date: Fri, 11 Aug 2023 09:30:05 +0000
+Message-ID: <248504.c1674456605@nixpkgs.nixlore.dev>
+In-Reply-To: <248504@nixpkgs.nixlore.dev>
+References: <248504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248239#issuecomment-1674456062
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248504#issuecomment-1674456605
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@timlinux This is how you can add environment variables for the runtime:
+Result of `nixpkgs-review pr 248504` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/7eefa92432ad9234b349f943e02285643ca70445/pkgs/applications/graphics/pixinsight/default.nix#L111
+  1 package built:
+
+- paperless-ngx
