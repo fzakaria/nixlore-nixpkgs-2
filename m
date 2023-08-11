@@ -1,40 +1,69 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anko: init at 0.1.9
-Date: Fri, 11 Aug 2023 16:36:46 +0000
-Message-ID: <248559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anko: init at 0.1.9
+Date: Fri, 11 Aug 2023 16:36:47 +0000
+Message-ID: <248559.patch.56f88869536f@nixpkgs.nixlore.dev>
+In-Reply-To: <248559@nixpkgs.nixlore.dev>
+References: <248559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248559/commits/56f88869536fa60f3bb61358572ffe43b492a39f
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mattn/anko
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248559
-base-commit: 981171662bdf4d67d18c85c0761cae950232a06b
+ .../development/interpreters/anko/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/interpreters/anko/default.nix
+
+diff --git a/pkgs/development/interpreters/anko/default.nix b/pkgs/development/interpreters/anko/default.nix
+new file mode 100644
+index 000000000000..f88534e9ecf8
+--- /dev/null
++++ b/pkgs/development/interpreters/anko/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "anko";
++  version = "0.1.9";
++
++  src = fetchFromGitHub {
++    owner = "mattn";
++    repo = "anko";
++    rev = "v${version}";
++    hash = "sha256-ZVNkQu5IxBx3f+FkUWc36EOEcY176wQJ2ravLPQAHAA=";
++  };
++
++  vendorHash = null;
++
++  ldflags = [ "-s" "-w" ];
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = with lib; {
++    description = "Scriptable interpreter written in golang";
++    homepage = "https://github.com/mattn/anko";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3438afb51bce..4aa3f5c0dbd1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17438,6 +17438,8 @@ with pkgs;
+ 
+   angelscript = callPackage ../development/interpreters/angelscript { };
+ 
++  anko = callPackage ../development/interpreters/anko { };
++
+   babashka-unwrapped = callPackage ../development/interpreters/babashka { };
+   babashka = callPackage ../development/interpreters/babashka/wrapped.nix { };
+ 
