@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Fri, 11 Aug 2023 15:28:54 +0000
-Message-ID: <247357.c1674975413@nixpkgs.nixlore.dev>
-In-Reply-To: <247357@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchzip: cleanup and improve metrics
+Date: Fri, 11 Aug 2023 15:29:34 +0000
+Message-ID: <247527.rc1291509884@nixpkgs.nixlore.dev>
+In-Reply-To: <247527.patch.9dcecbdb3198@nixpkgs.nixlore.dev>
+References: <247527@nixpkgs.nixlore.dev> <247527.patch.9dcecbdb3198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1674975413
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527#discussion_r1291509884
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggestion for the future: keep three major versions of Emacs in a queue fashion (oldest goes away, newest comes in)
+> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+> @@ -75,16 +67,11 @@ fetchurl ((
+> [...]
+> +    '') + ''
+>        ${postFetch}
+> -    '' + ''
+>        ${extraPostFetch}
+> -    ''
+> -
+> -    # Remove non-owner write permissions
+> -    # Fixes https://github.com/NixOS/nixpkgs/issues/38649
+
+why did you remove this comment? Is it obsolete?
