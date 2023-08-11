@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.dvc-objects: 0.24.1 -> 0.25.0, python310Packages.dvc-data: 2.12.1 -> 2.12.2
-Date: Fri, 11 Aug 2023 01:47:39 +0000
-Message-ID: <248349.merged.1691718459@nixpkgs.nixlore.dev>
-In-Reply-To: <248349@nixpkgs.nixlore.dev>
-References: <248349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eid-mw: fix build by restoring p11-kit module installation path
+Date: Fri, 11 Aug 2023 01:53:53 +0000
+Message-ID: <248103.c1674127657@nixpkgs.nixlore.dev>
+In-Reply-To: <248103@nixpkgs.nixlore.dev>
+References: <248103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248103#issuecomment-1674127657
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12a8eb7b2d8679ffd32d7f244a2e4f45358a179a.
+Checked https://p11-glue.github.io/p11-glue/p11-kit/manual/devel-paths.html, so PKCS#11 modules ought to install files into `p11_module_configs`, which isn't possible in nixpkgs, the current patching method is ok. Just move it to postPatch.
