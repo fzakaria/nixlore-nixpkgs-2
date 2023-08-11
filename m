@@ -1,57 +1,44 @@
-From: "nialov" <nialov@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to build fortran programs that link to HDF5-fortran
-Date: Fri, 11 Aug 2023 09:09:13 +0000
-Message-ID: <248503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperless-ngx: 1.16.5 -> 1.17.0
+Date: Fri, 11 Aug 2023 09:12:50 +0000
+Message-ID: <248504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248503
-X-GitHub-Login: nialov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248504
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I have been trying to build a complex set of scientific libraries (if interested, see e.g. <https://github.com/nialov/nix-extra/blob/feat-package-dfnworks/overlays/packages/pflotran/default.nix>) but have gotten stuck on getting one of them to build with successful linking `hdf5-fortran`. The build fails with log messages as follows:
+## Description of changes
 
-~~~
-/nix/store/p792j5f44l3f0xi7ai5jllwnxqwnka88-binutils-2.31.1/bin/ld: main.f90:(.text+0x773): undefined reference to `__h5f_MOD_h5fclose_f'
-~~~
+closes https://github.com/NixOS/nixpkgs/issues/247552
 
-### Steps To Reproduce
+change log: https://github.com/paperless-ngx/paperless-ngx/releases/tag/v1.17.0
 
-I have isolated the problem to a simple `nix` project here:
+diff: https://github.com/paperless-ngx/paperless-ngx/compare/v1.16.5...v1.17.0
 
-<https://github.com/nialov/hdf5-fortran-test>
+## Things done
 
-I am building a fortran example from here: <https://portal.hdfgroup.org/display/HDF5/Examples+by+API> (Read / Write to External Dataset). The code is found in the `main.f90` file in the repository. The could be truncated to e.g. just `CALL h5open_f(hdferr)` and the error would persist. I just wanted to have a known working `fortran` example so I could try to isolate the problem further. But the code logic is irrelevant as I understand.
-
-Steps to reproduce the behavior:
-1. `nix build github:nialov/hdf5-fortran-test#`
-
-### Expected behavior
-
-I expected the build to work.
-
-### Additional context
-
-I have tried every linking method, flags and so on that I could think of. But nothing has produced results. It is entirely possible I am missing something basic and fundamental here as I am not a `fortran` developer by any means. But I am not able to find examples in `nixpkgs` that could provide help.
-
-### Notify maintainers
-
-No maintainers are set for `hdf5` but I saw @Stunkymonkey to have done some recent additions. Sorry for the tag if not valid!
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.90.1-microsoft-standard-WSL2, NixOS, 23.11 (Tapir), 23.11.20230712.2de8efe`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/store/3j9garb3574mxikwbi6zn594j8mjd19s-source`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248503
+GitHub: https://github.com/NixOS/nixpkgs/pull/248504
+base-commit: e594a0fc14f457b554dce4c7bf8a8174f495a389
