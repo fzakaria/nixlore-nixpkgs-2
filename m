@@ -1,36 +1,31 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expidus.file-manager: 0.1.2 -> 0.2.0
-Date: Fri, 11 Aug 2023 10:44:55 +0000
-Message-ID: <248020.r1573410050@nixpkgs.nixlore.dev>
-In-Reply-To: <248020@nixpkgs.nixlore.dev>
-References: <248020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtwebengine: link to pulseaudio
+Date: Fri, 11 Aug 2023 10:55:38 +0000
+Message-ID: <247726.rc1291200573@nixpkgs.nixlore.dev>
+In-Reply-To: <247726.rc1291110400@nixpkgs.nixlore.dev>
+References: <247726@nixpkgs.nixlore.dev> <247726.rc1291110400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248020#pullrequestreview-1573410050
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247726#discussion_r1291200573
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+> @@ -174,6 +174,8 @@ let
+>        ./qtwebengine-darwin-no-platform-check.patch
+>        ./qtwebengine-mac-dont-set-dsymutil-path.patch
+>        ./qtwebengine-darwin-checks.patch
+> +    ] ++ lib.optionals stdenv.isLinux [
 
-You should also add:
-```nix
-  meta = with lib; {
-    # ...
-    mainProgram = "expidus-file-manager";
-  };
-```
-
----
-
-I don't know what *exactly* I did to cause it, but I got it to crash by pressing the close button after configuring it & playing around abit. Not a packaging bug, but maybe interesting to you.
+Actually it is possible to enable it unconditionally everywhere, as it's usage is guarded by the `use_pulseaudio` flag which itself is autodetected during build time on both versions.
 
 ```
-[FATAL:flutter/fml/thread_local.cc(32)] Check failed: false. pthread_setspecific failed (22): Invalid argument
-Aborted (Speicherabzug geschrieben)
+  if (use_pulseaudio) {
+    defines += [ "USE_PULSEAUDIO" ]
+    if (!link_pulseaudio) {
+      defines += [ "DLOPEN_PULSEAUDIO" ]
+    }
+  }
 ```
-
-Otherwise LGTM.
-
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/3d14ed72-06e5-419d-898c-72fc780a5269)
