@@ -1,27 +1,71 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchzip: cleanup and improve metrics
-Date: Fri, 11 Aug 2023 15:29:34 +0000
-Message-ID: <247527.rc1291509884@nixpkgs.nixlore.dev>
-In-Reply-To: <247527.patch.9dcecbdb3198@nixpkgs.nixlore.dev>
-References: <247527@nixpkgs.nixlore.dev> <247527.patch.9dcecbdb3198@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: androidenv with option "composeAndroidPackages.cmdLineToolsVersion = "10.0-rc04""
+Date: Fri, 11 Aug 2023 15:30:04 +0000
+Message-ID: <247436.c1674976858@nixpkgs.nixlore.dev>
+In-Reply-To: <247436@nixpkgs.nixlore.dev>
+References: <247436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527#discussion_r1291509884
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247436#issuecomment-1674976858
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-> @@ -75,16 +67,11 @@ fetchurl ((
-> [...]
-> +    '') + ''
->        ${postFetch}
-> -    '' + ''
->        ${extraPostFetch}
-> -    ''
-> -
-> -    # Remove non-owner write permissions
-> -    # Fixes https://github.com/NixOS/nixpkgs/issues/38649
+you can try something like
+```
+{
+description = "Android Development";
+inputs = {
+  nixpkgs.url = "github:hadilq/nixpkgs/androidenv-fix-cmdline-beta-version";
+};
+outputs = { self, nixpkgs, flake-utils }:
+  flake-utils.lib.eachDefaultSystem (system:
+    let
+      pkgs = import nixpkgs {
+        inherit system;
+        config = {
+          android_sdk.accept_license = true;
+          allowUnfree = true;
+        };
+      };
+      buildToolsVersion = "30.0.3";
+      androidComposition = pkgs.androidenv.composeAndroidPackages {
+        cmdLineToolsVersion = "10.0-rc04";
+        toolsVersion = "26.1.1";
+        platformToolsVersion = "33.0.3";
+        buildToolsVersions = [ "30.0.3" ];
+        includeEmulator = true;
+        emulatorVersion = "31.3.10";
+        platformVersions = [ "31" ];
+        includeSources = false;
+        includeSystemImages = true;
+        systemImageTypes = [ "google_apis_playstore" ];
+        abiVersions = [ "x86_64" ];
+        cmakeVersions = [ "3.10.2" ];
+        includeNDK = false;
+        ndkVersions = [];
+        useGoogleAPIs = true;
+        useGoogleTVAddOns = false;
+        includeExtras = [
+          "extras;google;gcm"
+        ];
+      };
 
-why did you remove this comment? Is it obsolete?
+      androidSdk = androidComposition.androidsdk;
+    in
+    {
+      devShell =
+        with pkgs; mkShell rec {
+          ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
+          LD_LIBRARY_PATH="${pkgs.libglvnd}/lib";
+          buildInputs = [
+            androidSdk
+            jdk11
+            android-studio
+          ];
+        };
+    });
+}
+```
+or even you can clone the repository and follow the [README](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/mobile/androidenv/README.md#how-to-run-tests) file to run the tests.
