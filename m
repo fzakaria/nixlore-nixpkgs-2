@@ -1,121 +1,42 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi-rbw: 1.1.0 -> 1.2.0
-Date: Fri, 11 Aug 2023 14:27:30 +0000
-Message-ID: <248543.patch.959b599227fd@nixpkgs.nixlore.dev>
-In-Reply-To: <248543@nixpkgs.nixlore.dev>
-References: <248543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pantheon, nixos/cinnamon: Drop qgnomeplatform
+Date: Fri, 11 Aug 2023 14:28:24 +0000
+Message-ID: <248544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248543/commits/959b599227fdf990f1cba0ad7bb813f176b4e5f2
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248544
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Bruno BELANYI <bruno@belanyi.fr>
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/applications/misc/rofi-rbw/default.nix | 47 +++++++++++++++++++--
- pkgs/top-level/all-packages.nix             | 13 +++++-
- 2 files changed, 55 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/rofi-rbw/default.nix b/pkgs/applications/misc/rofi-rbw/default.nix
-index 0aac8045023c..337cd54d5c23 100644
---- a/pkgs/applications/misc/rofi-rbw/default.nix
-+++ b/pkgs/applications/misc/rofi-rbw/default.nix
-@@ -1,15 +1,30 @@
--{ lib, buildPythonApplication, fetchFromGitHub, configargparse, setuptools, poetry-core, rbw }:
-+{ lib
-+, buildPythonApplication
-+, fetchFromGitHub
-+, configargparse
-+, setuptools
-+, poetry-core
-+, rbw
-+
-+, waylandSupport ? false
-+, wl-clipboard
-+, wtype
-+
-+, x11Support ? false
-+, xclip
-+, xdotool
-+}:
- 
- buildPythonApplication rec {
-   pname = "rofi-rbw";
--  version = "1.1.0";
-+  version = "1.2.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "fdw";
-     repo = "rofi-rbw";
-     rev = "refs/tags/${version}";
--    hash = "sha256-5K6tofC1bIxxNOQ0jk6NbVoaGGyQImYiUZAaAmkwiTA=";
-+    hash = "sha256-6ZM+qJvVny/h5W/+7JqD/CCf9eayExvZfC/z9rHssVU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -17,12 +32,36 @@ buildPythonApplication rec {
-     poetry-core
-   ];
- 
-+  buildInputs = [
-+    rbw
-+  ] ++ lib.optionals waylandSupport [
-+    wl-clipboard
-+    wtype
-+  ] ++ lib.optionals x11Support [
-+    xclip
-+    xdotool
-+  ];
-+
-   propagatedBuildInputs = [ configargparse ];
- 
-   pythonImportsCheck = [ "rofi_rbw" ];
- 
-+  wrapper_paths = [
-+    rbw
-+  ] ++ lib.optionals waylandSupport [
-+    wl-clipboard
-+    wtype
-+  ] ++ lib.optionals x11Support [
-+    xclip
-+    xdotool
-+  ];
-+
-+  wrapper_flags =
-+    lib.optionalString waylandSupport "--typer wtype --clipboarder wl-copy"
-+    + lib.optionalString x11Support "--typer xdotool --clipboarder xclip";
-+
-   preFixup = ''
--    makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ rbw ]})
-+    makeWrapperArgs+=(--prefix PATH : ${lib.makeBinPath wrapper_paths} --add-flags "${wrapper_flags}")
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37421f215d21..bb06ef3ef9e1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33682,7 +33682,18 @@ with pkgs;
- 
-   rofi-pulse-select = callPackage ../applications/audio/rofi-pulse-select { };
- 
--  rofi-rbw = python3Packages.callPackage ../applications/misc/rofi-rbw { };
-+  rofi-rbw = python3Packages.callPackage ../applications/misc/rofi-rbw {
-+    waylandSupport = false;
-+    x11Support = false;
-+  };
-+
-+  rofi-rbw-wayland = python3Packages.callPackage ../applications/misc/rofi-rbw {
-+    waylandSupport = true;
-+  };
-+
-+  rofi-rbw-x11 = python3Packages.callPackage ../applications/misc/rofi-rbw {
-+    x11Support = true;
-+  };
- 
-   rofi-screenshot = callPackage ../applications/misc/rofi-screenshot { };
- 
+https://github.com/NixOS/nixpkgs/pull/245166#issuecomment-1674855572
+
+The upstream is officially [not maintained](https://github.com/FedoraQt/QGnomePlatform/), and qadwaitadecoration does not seem to be xorg-related. We should have proper shadows when using server side decoration.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248544
+base-commit: 100a1550b0e7a64b960c625b656f9229bdef5f87
