@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.d2to1: remove as it's archived and breaks with setuptools 68
-Date: Fri, 11 Aug 2023 13:30:29 +0000
-Message-ID: <246829.merged.1691760629@nixpkgs.nixlore.dev>
-In-Reply-To: <246829@nixpkgs.nixlore.dev>
-References: <246829@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[23.05]_networkmanager:_1.42.6_=E2=86=92_1.42.8?=
+Date: Fri, 11 Aug 2023 18:53:23 +0000
+Message-ID: <246591.c1675225345@nixpkgs.nixlore.dev>
+In-Reply-To: <246591@nixpkgs.nixlore.dev>
+References: <246591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246829
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246591#issuecomment-1675225345
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 954b6397ae336ba8403f790bc4cd6d8d6916f34d.
+Updated
