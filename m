@@ -1,26 +1,20 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.plugwise: 0.31.9 -> 0.32.2
-Date: Fri, 11 Aug 2023 09:16:19 +0000
-Message-ID: <248426.c1674439820@nixpkgs.nixlore.dev>
-In-Reply-To: <248426@nixpkgs.nixlore.dev>
-References: <248426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] see: init at unstable-2023-03-19
+Date: Fri, 11 Aug 2023 09:19:13 +0000
+Message-ID: <248423.c1674443547@nixpkgs.nixlore.dev>
+In-Reply-To: <248423@nixpkgs.nixlore.dev>
+References: <248423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248426#issuecomment-1674439820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248423#issuecomment-1674443547
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 248423` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages built:
 
-- home-assistant-component-tests.plugwise
-
-  4 packages built:
-
-- python310Packages.plugwise
-- python310Packages.plugwise.dist
-- python311Packages.plugwise
-- python311Packages.plugwise.dist
+- see
+- see.dist
