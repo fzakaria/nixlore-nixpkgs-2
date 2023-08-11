@@ -1,42 +1,21 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/path/tests: Fix test setup on darwin
-Date: Fri, 11 Aug 2023 15:11:56 +0000
-Message-ID: <248551.patch.b8435108e1a4@nixpkgs.nixlore.dev>
-In-Reply-To: <248551@nixpkgs.nixlore.dev>
-References: <248551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers/teams: add zig team
+Date: Fri, 11 Aug 2023 15:19:31 +0000
+Message-ID: <248252.c1674961703@nixpkgs.nixlore.dev>
+In-Reply-To: <248252@nixpkgs.nixlore.dev>
+References: <248252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248551/commits/b8435108e1a4f3292e6631dbd8134810db1bec76
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248252#issuecomment-1674961703
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These statements are taken from the `lib/test/release.nix` tests,
-which previously also worked on darwin.
+Given what you said, I vote for "postponing" the conscription of @andrewrk to the team.
 
-Unblocks https://github.com/NixOS/nix/pull/8569 when backported
----
- lib/path/tests/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+First, as the upstream developer, he is certainly busy with the lang issues outside Nixpkgs.
 
-diff --git a/lib/path/tests/default.nix b/lib/path/tests/default.nix
-index 6b8e515f4330..50d40cdfa476 100644
---- a/lib/path/tests/default.nix
-+++ b/lib/path/tests/default.nix
-@@ -18,7 +18,14 @@ pkgs.runCommand "lib-path-tests" {
-   ];
- } ''
-   # Needed to make Nix evaluation work
--  export NIX_STATE_DIR=$(mktemp -d)
-+  export TEST_ROOT=$(pwd)/test-tmp
-+  export NIX_BUILD_HOOK=
-+  export NIX_CONF_DIR=$TEST_ROOT/etc
-+  export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
-+  export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
-+  export NIX_STATE_DIR=$TEST_ROOT/var/nix
-+  export NIX_STORE_DIR=$TEST_ROOT/store
-+  export PAGER=cat
- 
-   cp -r ${libpath} lib
-   export TEST_LIB=$PWD/lib
+Second, maybe he is not interested in the internals from Nix ecosystem's side.
+
+Third, he is free to request participation later.
