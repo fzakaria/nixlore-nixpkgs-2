@@ -1,49 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.rchitect: add changelog to meta
-Date: Fri, 11 Aug 2023 06:03:40 +0000
-Message-ID: <248471.patch.304bb1941e6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.radian: add format
+Date: Fri, 11 Aug 2023 06:03:41 +0000
+Message-ID: <248471.patch.646abd9aac90@nixpkgs.nixlore.dev>
 In-Reply-To: <248471@nixpkgs.nixlore.dev>
 References: <248471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248471/commits/304bb1941e6cc89fc88270f1a9dc05a459d83896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248471/commits/646abd9aac905c6d0a4d042bda26ad90eda49bf7
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- pkgs/development/python-modules/rchitect/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/radian/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rchitect/default.nix b/pkgs/development/python-modules/rchitect/default.nix
-index 187ff4320f2b..d4874f44fad3 100644
---- a/pkgs/development/python-modules/rchitect/default.nix
-+++ b/pkgs/development/python-modules/rchitect/default.nix
-@@ -6,7 +6,8 @@
- , pytestCheckHook
- , pytest-mock
+diff --git a/pkgs/development/python-modules/radian/default.nix b/pkgs/development/python-modules/radian/default.nix
+index 1d7221d746a0..d8ffc2bff9ef 100644
+--- a/pkgs/development/python-modules/radian/default.nix
++++ b/pkgs/development/python-modules/radian/default.nix
+@@ -11,14 +11,17 @@
+ , prompt-toolkit
+ , pygments
+ , rchitect
+-, six
  , R
--, rPackages }:
-+, rPackages
-+}:
+ , rPackages
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "rchitect";
-@@ -15,7 +16,7 @@ buildPythonPackage rec {
+   pname = "radian";
+   version = "0.6.6";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
+ 
    src = fetchFromGitHub {
      owner = "randy3k";
-     repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-fXL2UX0n9kKAVwMUP0z8V3UtJAy4xbAjnPIggUHllN0=";
+@@ -28,8 +31,9 @@ buildPythonPackage rec {
    };
  
-@@ -46,6 +47,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Interoperate R with Python";
-     homepage = "https://github.com/randy3k/rchitect";
-+    changelog = "https://github.com/randy3k/rchitect/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ savyajha ];
-   };
+   postPatch = ''
+-    substituteInPlace setup.py --replace '"pytest-runner"' ""
+-    substituteInPlace setup.py --replace '0.3.39,<0.4.0' '0.3.39'
++    substituteInPlace setup.py \
++      --replace '"pytest-runner"' "" \
++      --replace '0.3.39,<0.4.0' '0.3.39'
+   '';
+ 
+   nativeBuildInputs = [
+@@ -41,7 +45,6 @@ buildPythonPackage rec {
+     prompt-toolkit
+     pygments
+     rchitect
+-    six
+   ] ++ (with rPackages; [
+     reticulate
+     askpass
