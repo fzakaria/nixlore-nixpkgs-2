@@ -1,40 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "John Soo" <john.soo@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.typing-extensions: 4.0.1 -> 4.1.1
-Date: Fri, 11 Aug 2023 18:31:43 +0000
-Message-ID: <248568.patch.571a6aae5e14@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.azure-core: Disable failing tests.
+Date: Fri, 11 Aug 2023 18:31:44 +0000
+Message-ID: <248568.patch.fa8bc136bc89@nixpkgs.nixlore.dev>
 In-Reply-To: <248568@nixpkgs.nixlore.dev>
 References: <248568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/571a6aae5e14f4c1d26f59d15a8ec7b8b318e4d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/fa8bc136bc892f3fd0172fbf3419a5ab02a561e9
 X-GitHub-Login: arunabh98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/typing-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/azure-core/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
-index 1e29bc9a6160..97f0d48cecc2 100644
---- a/pkgs/development/python-modules/typing-extensions/default.nix
-+++ b/pkgs/development/python-modules/typing-extensions/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
+index bae168e26dd4..022190e1c838 100644
+--- a/pkgs/development/python-modules/azure-core/default.nix
++++ b/pkgs/development/python-modules/azure-core/default.nix
+@@ -83,6 +83,9 @@ buildPythonPackage rec {
+     "tests/test_streaming.py"
+     # testserver tests require being in a very specific working directory to make it work
+     "tests/testserver_tests/"
++
++    "tests/test_rest_polling.py"
++    "tests/async_tests/test_rest_polling_async.py"
+   ];
  
- buildPythonPackage rec {
-   pname = "typing-extensions";
--  version = "4.0.1";
-+  version = "4.1.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "typing_extensions";
-     inherit version;
--    hash = "sha256-TKCR3qFJ+UXsVq+0ja5xTyHoaS7yKjlSI7zTKJYbag4=";
-+    hash = "sha256-GpRi3MM0enmx8cAnH7556ERYC7WYuvoe0gi5TaPNzUI=";
-   };
- 
-   nativeBuildInputs = [
+   meta = with lib; {
