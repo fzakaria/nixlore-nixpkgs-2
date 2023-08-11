@@ -1,45 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tlsx: 1.1.1 -> 1.1.3
-Date: Fri, 11 Aug 2023 08:11:13 +0000
-Message-ID: <248490.patch.5a188d863176@nixpkgs.nixlore.dev>
-In-Reply-To: <248490@nixpkgs.nixlore.dev>
-References: <248490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citra: fix hash
+Date: Fri, 11 Aug 2023 08:11:25 +0000
+Message-ID: <248491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248490/commits/5a188d863176ad749fb2d864ec097f19c090d287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248491
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/tlsx/compare/v1.1.1...v1.1.3
+## Description of changes
 
-Changelog: https://github.com/projectdiscovery/tlsx/releases/tag/v1.1.3
+fixes https://github.com/NixOS/nixpkgs/issues/248433
+
+updated the hash for compat-list apart of citra
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/tlsx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/tlsx/default.nix b/pkgs/tools/security/tlsx/default.nix
-index cd40cf1c7697..42c5a84cd3c3 100644
---- a/pkgs/tools/security/tlsx/default.nix
-+++ b/pkgs/tools/security/tlsx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "tlsx";
--  version = "1.1.1";
-+  version = "1.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-sYyIZKhn2VJxNxoVb58WQj8a+sYHzuu4SjgPHyLsJK4=";
-+    hash = "sha256-dCtMfrkN43zJqztCobT3RSkn4crGigqzI6NSP8wrCf0=";
-   };
- 
--  vendorHash = "sha256-hutHe0n3IAeCP+Lw7dZLfRLyvaOwrWFIrA6chsn+BEw=";
-+  vendorHash = "sha256-33eVwWV9PnrP2MSPXTAcYe9ruJc5lauASc4uubBd9S4=";
- 
-   # Tests require network access
-   doCheck = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/248491
+base-commit: 4f3a074422623781034daf8b1a966ee556587539
