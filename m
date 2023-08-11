@@ -1,44 +1,40 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Improve error handling for nixos-rebuild
-Date: Fri, 11 Aug 2023 19:07:12 +0000
-Message-ID: <248572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.worldengine fix
+Date: Fri, 11 Aug 2023 19:16:51 +0000
+Message-ID: <248573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248572
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248573
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In the command `nixos-rebuild switch -I key=value`, invalid keys don't throw an error and get ignored.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `nixos-rebuild switch -I NonExistentKey=something`
-2. Watch it output the same text as the output of `nixos-rebuild switch` instead of giving an error.
+fixed pyplatec and broken link
 
-### Expected behavior
-It should give the user an error instead of ignoring it.
+## Things done
 
-### Additional context
-I've ran the command `sudo nixos-rebuild switch -I config=/path/to/my/configuration.nix` and it ran successfully, I even checked the exit code which is 0 but it generated a configuration I had weeks ago in /etc/nixos (initially I used that config but I soon copied my config to a folder in home). Took me a while to figure out that it should be **nixos-config** and not **config**. I assumed this command did what I intended it to do, since I've got no errors and it was building the configuration.
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/94x80fp2gyj14l6w4b8yn7kkgshifh2a-nix-info
-copying path '/nix/store/94x80fp2gyj14l6w4b8yn7kkgshifh2a-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.38, NixOS, 23.11 (Tapir), 23.11pre505080.6cee3b58930`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos"`
- - channels(gep): `"nixpkgs"`
- - nixpkgs: `/home/gep/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248572
+GitHub: https://github.com/NixOS/nixpkgs/pull/248573
+base-commit: 9b2aa98db6b10503666a50f4eb93b2fc0d57bde5
