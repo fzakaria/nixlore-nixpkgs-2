@@ -1,12 +1,12 @@
 From: "Albert Chae" <albertchae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lcrq: init at 0.1.0
-Date: Fri, 11 Aug 2023 00:19:08 +0000
-Message-ID: <248437.patch.207412415270@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] librecast: init at 0.7-RC3
+Date: Fri, 11 Aug 2023 00:19:09 +0000
+Message-ID: <248437.patch.d1569f2d9bac@nixpkgs.nixlore.dev>
 In-Reply-To: <248437@nixpkgs.nixlore.dev>
 References: <248437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248437/commits/2074124152708d55d6105083cd3cde48a2943d84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248437/commits/d1569f2d9bac59937fb4ab838c4c99d07301d3c7
 X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,55 +19,57 @@ Co-authored-by: Albert Chae <albertchae@users.noreply.github.com>
 Co-authored-by: Jack Leightcap <jack@leightcap.com>
 Signed-off-by: Jack Leightcap <jack@leightcap.com>
 ---
- pkgs/development/libraries/lcrq/default.nix | 28 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/libraries/lcrq/default.nix
+ .../libraries/librecast/default.nix           | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/librecast/default.nix
 
-diff --git a/pkgs/development/libraries/lcrq/default.nix b/pkgs/development/libraries/lcrq/default.nix
+diff --git a/pkgs/development/libraries/librecast/default.nix b/pkgs/development/libraries/librecast/default.nix
 new file mode 100644
-index 000000000000..8b3520179860
+index 000000000000..1e8d02bf508d
 --- /dev/null
-+++ b/pkgs/development/libraries/lcrq/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/libraries/librecast/default.nix
+@@ -0,0 +1,30 @@
 +{
 +  stdenv,
 +  fetchFromGitea,
-+  lib
++  lcrq,
++  lib,
++  libsodium,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  name = "lcrq";
-+  version = "0.1.0";
++  name = "librecast";
++  version = "0.7-RC3";
 +
 +  src = fetchFromGitea {
 +    domain = "codeberg.org";
 +    owner = "librecast";
-+    repo = "lcrq";
++    repo = "librecast";
 +    rev = "v${finalAttrs.version}";
-+    hash = "sha256-s8+uTF6GQ76wG1zoAxqCaVT1J5Rd7vxPKX4zbQx6ro4=";
++    hash = "sha256-AD3MpWg8Lp+VkizwYTuuS2YWM8e0xaMEavVIvwhSZRo=";
 +  };
-+
++  buildInputs = [ lcrq libsodium ];
 +  installFlags = [ "PREFIX=$(out)" ];
 +
 +  meta = {
-+    changelog = "https://codeberg.org/librecast/lcrq/src/tag/v${finalAttrs.version}/CHANGELOG.md";
-+    description = "Librecast RaptorQ library.";
-+    homepage = "https://librecast.net/lcrq.html";
++    changelog = "https://codeberg.org/librecast/librecast/src/tag/v${finalAttrs.version}/CHANGELOG.md";
++    description = "IPv6 multicast library";
++    homepage = "https://librecast.net/librecast.html";
 +    license = [ lib.licenses.gpl2 lib.licenses.gpl3 ];
 +    maintainers = with lib.maintainers; [ albertchae aynish DMills27 jasonodoom jleightcap ];
 +    platforms = lib.platforms.gnu;
 +  };
 +})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4205a0c1bc9..4939a7fb64bb 100644
+index 4939a7fb64bb..36b62109d8b8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22202,6 +22202,8 @@ with pkgs;
+@@ -22923,6 +22923,8 @@ with pkgs;
  
-   lcms2 = callPackage ../development/libraries/lcms2 { };
+   libre = callPackage ../development/libraries/libre { };
  
-+  lcrq = callPackage ../development/libraries/lcrq { };
++  librecast = callPackage ../development/libraries/librecast { };
 +
-   ldacbt = callPackage ../development/libraries/ldacbt { };
+   libredwg = callPackage ../development/libraries/libredwg { };
  
-   ldb = callPackage ../development/libraries/ldb { };
+   librem = callPackage ../development/libraries/librem { };
