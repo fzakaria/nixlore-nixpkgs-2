@@ -1,50 +1,61 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_088/100]_mypy:_0.931_=E2=86=92_0.941?=
-Date: Fri, 11 Aug 2023 18:33:03 +0000
-Message-ID: <248568.patch.aa97c997063a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python310Packages.mypy: run tests
+Date: Fri, 11 Aug 2023 18:33:04 +0000
+Message-ID: <248568.patch.dd2ea09a1746@nixpkgs.nixlore.dev>
 In-Reply-To: <248568@nixpkgs.nixlore.dev>
 References: <248568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/aa97c997063a808acdb8c6ee809162c7f21219b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/dd2ea09a1746ede4864913300a2d9f61c649c495
 X-GitHub-Login: arunabh98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patch was rebased (solved 1 conflict)
 ---
- pkgs/development/python-modules/mypy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/mypy/extensions.nix        | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 5c5e985641ff..937c95871724 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -14,22 +14,22 @@
+diff --git a/pkgs/development/python-modules/mypy/extensions.nix b/pkgs/development/python-modules/mypy/extensions.nix
+index e62fa4230fff..04b22e2c5438 100644
+--- a/pkgs/development/python-modules/mypy/extensions.nix
++++ b/pkgs/development/python-modules/mypy/extensions.nix
+@@ -1,20 +1,30 @@
+-{ lib, fetchPypi, buildPythonPackage, typing, pythonOlder }:
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, typing
++, python
++, pythonOlder
++}:
  
  buildPythonPackage rec {
-   pname = "mypy";
--  version = "0.931";
-+  version = "0.941";
-   disabled = pythonOlder "3.6";
+   pname = "mypy-extensions";
+   version = "0.4.3";
  
-   src = fetchFromGitHub {
-     owner = "python";
-     repo = "mypy";
-     rev = "v${version}";
--    sha256 = "1v83flrdxh8grcp40qw04q4hzjflih9xwib64078vsxv2w36f817";
-+    hash = "sha256-H2SWJA0WWyKV7/5miFawv4JRXu/J7H6Wer1eBL+Tru0=";
+-  # Tests not included in pip package.
+-  doCheck = false;
+-
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "mypy_extensions";
+-    sha256 = "2d82818f5bb3e369420cb3c4060a7970edba416647068eb4c5343488a6c604a8";
++  src = fetchFromGitHub {
++    owner = "python";
++    repo = "mypy_extensions";
++    rev = version;
++    sha256 = "sha256-JjhbxX5DBAbcs1o2fSWywz9tot792q491POXiId+NyI=";
    };
  
-   patches = [
-     # FIXME: Remove patch after upstream has decided the proper solution.
-     #        https://github.com/python/mypy/pull/11143
-     (fetchpatch {
--      url = "https://github.com/python/mypy/commit/f1755259d54330cd087cae763cd5bbbff26e3e8a.patch";
--      sha256 = "sha256-5gPahX2X6+/qUaqDQIGJGvh9lQ2EDtks2cpQutgbOHk=";
-+      url = "https://github.com/python/mypy/commit/e7869f05751561958b946b562093397027f6d5fa.patch";
-+      hash = "sha256-waIZ+m3tfvYE4HJ8kL6rN/C4fMjvLEe9UoPbt9mHWIM=";
-     })
-   ];
+   propagatedBuildInputs = lib.optional (pythonOlder "3.5") typing;
  
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover tests
++  '';
++
++  pythonImportsCheck = [ "mypy_extensions" ];
++
+   meta = with lib; {
+     description = "Experimental type system extensions for programs checked with the mypy typechecker";
+     homepage = "http://www.mypy-lang.org";
