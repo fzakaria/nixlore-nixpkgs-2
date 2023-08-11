@@ -1,65 +1,25 @@
-From: "lelgenio" <lelgenio@disroot.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dart-sass: add tests
-Date: Fri, 11 Aug 2023 14:33:46 +0000
-Message-ID: <248545.patch.777fb1fc154e@nixpkgs.nixlore.dev>
-In-Reply-To: <248545@nixpkgs.nixlore.dev>
-References: <248545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pantheon, nixos/cinnamon: Drop qgnomeplatform
+Date: Fri, 11 Aug 2023 14:35:51 +0000
+Message-ID: <248544.rc1291419208@nixpkgs.nixlore.dev>
+In-Reply-To: <248544.patch.ddd4973ddb88@nixpkgs.nixlore.dev>
+References: <248544@nixpkgs.nixlore.dev> <248544.patch.ddd4973ddb88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248545/commits/777fb1fc154e8ad23782186b4689e53adebf799d
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248544#discussion_r1291419208
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/misc/dart-sass/default.nix          | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
+> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+> @@ -212,11 +212,6 @@ in
+>        programs.bash.vteIntegration = mkDefault true;
+>        programs.zsh.vteIntegration = mkDefault true;
+>  
+> -      # Harmonize Qt applications under Cinnamon
+> -      qt.enable = true;
+> -      qt.platformTheme = "gnome";
+> -      qt.style = "adwaita";
 
-diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
-index 2c2bf455c288..e856e333b33a 100644
---- a/pkgs/development/tools/misc/dart-sass/default.nix
-+++ b/pkgs/development/tools/misc/dart-sass/default.nix
-@@ -3,6 +3,10 @@
- , buildDartApplication
- , buf
- , protoc-gen-dart
-+, testers
-+, dart-sass
-+, runCommand
-+, writeText
- }:
- 
- let
-@@ -47,4 +51,31 @@ buildDartApplication rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ lelgenio ];
-   };
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = dart-sass;
-+      command = "dart-sass --version";
-+    };
-+
-+    simple = testers.testEqualContents {
-+      assertion = "dart-sass compiles a basic scss file";
-+      expected = writeText "expected" ''
-+        body h1{color:#123}
-+      '';
-+      actual = runCommand "actual" {
-+        nativeBuildInputs = [ dart-sass ];
-+        base = writeText "base" ''
-+          body {
-+            $color: #123;
-+            h1 {
-+              color: $color;
-+            }
-+          }
-+        '';
-+      } ''
-+        dart-sass --style=compressed $base > $out
-+      '';
-+    };
-+  };
- }
+Specifically for Cinnamon, @mkg20001 do you have a preference on whether this should default to fusion or gtk2? I am aware that Mint use gtk2 though this can look ugly if gtk2 theme is missing. I personally have no preference here.
