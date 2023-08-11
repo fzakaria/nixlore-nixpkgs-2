@@ -1,19 +1,26 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: unstable-2023-01-17 -> unstable-2024-03-16
-Date: Fri, 11 Aug 2023 12:46:18 +0000
-Message-ID: <248456.c1674721961@nixpkgs.nixlore.dev>
-In-Reply-To: <248456@nixpkgs.nixlore.dev>
-References: <248456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {lcrq,librecast,lcsync}: init at {0.1.0, 0.7-RC3, 0.2.1}
+Date: Fri, 11 Aug 2023 13:06:44 +0000
+Message-ID: <248437.rc1291317854@nixpkgs.nixlore.dev>
+In-Reply-To: <248437.patch.a7aed5b8abe2@nixpkgs.nixlore.dev>
+References: <248437@nixpkgs.nixlore.dev> <248437.patch.a7aed5b8abe2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248456#issuecomment-1674721961
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248437#discussion_r1291317854
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes its official, though only really documented on Discord I guess.
+> diff --git a/pkgs/applications/networking/sync/lcsync/default.nix b/pkgs/applications/networking/sync/lcsync/default.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  stdenv,
+> +  pkgs,
+> +  fetchFromGitea,
+> +  lcrq,
+> +  librecast,
+> +  lib,
+> +  ...
 
-![image](https://github.com/NixOS/nixpkgs/assets/42888162/774487ce-fdbd-48d2-836e-0eb384e3923d)
-
-https://discord.com/channels/830522505605283862/830525235803586570/1034212219224866959
+Remove this
