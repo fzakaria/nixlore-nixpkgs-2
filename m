@@ -1,15 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/amd.sev: add `hardware.cpu.amd.sevGuest` option
-Date: Fri, 11 Aug 2023 17:31:15 +0000
-Message-ID: <248372.c1675142819@nixpkgs.nixlore.dev>
-In-Reply-To: <248372@nixpkgs.nixlore.dev>
-References: <248372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init ceedling at 0.31.1
+Date: Fri, 11 Aug 2023 17:39:27 +0000
+Message-ID: <248509.merged.1691775567@nixpkgs.nixlore.dev>
+In-Reply-To: <248509@nixpkgs.nixlore.dev>
+References: <248509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248372#issuecomment-1675142819
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248509
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the question might arise: Systemd won't add rules for `/dev/sev-guest` like they did for `/dev/sgx_enclave`: https://github.com/systemd/systemd/pull/15593#issuecomment-1209029167
+Merged into master as e6e55010858023a048cf36b4dd422a483878a581.
