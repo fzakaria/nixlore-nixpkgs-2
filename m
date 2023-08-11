@@ -1,17 +1,17 @@
-From: "anscarlett" <anscarlett@users.noreply.github.com>
+From: "dimitrijer" <dimitrijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
-Date: Fri, 11 Aug 2023 20:57:41 +0000
-Message-ID: <247042.c1675395659@nixpkgs.nixlore.dev>
-In-Reply-To: <247042@nixpkgs.nixlore.dev>
-References: <247042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.janestreet: 0.15 -> 0.16
+Date: Fri, 11 Aug 2023 21:00:05 +0000
+Message-ID: <247022.c1675397568@nixpkgs.nixlore.dev>
+In-Reply-To: <247022@nixpkgs.nixlore.dev>
+References: <247022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#issuecomment-1675395659
-X-GitHub-Login: anscarlett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247022#issuecomment-1675397568
+X-GitHub-Login: dimitrijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just came across this, i have a decklink quad hdmi.
+Fixed hash for `ppx_accessor`, thanks!
 
-Going to look at installing tomorrow, I'm new to nixos so I've not used an unmerged pr before.
+I also moved `ppx_bap`, `bap` and `torch` under `janeStreet_0_15` scope. That way `callPackage` will pick up correct dependencies from the scope automatically. It's much more concise now.
