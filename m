@@ -1,39 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: 5.15.125 -> 5.15.126
-Date: Fri, 11 Aug 2023 15:07:40 +0000
-Message-ID: <248549.patch.2877d702dcf3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: 5.15.125 -> 5.15.126
+Date: Fri, 11 Aug 2023 15:08:03 +0000
+Message-ID: <248549.merged.1691766483@nixpkgs.nixlore.dev>
 In-Reply-To: <248549@nixpkgs.nixlore.dev>
 References: <248549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248549/commits/2877d702dcf3d11ccb86da00757875536fe42d08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248549
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-index ec49d21fab7f..020b8f64da37 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.15.125";
-+  version = "5.15.126";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1izyv1ibiy4dapwb8745dshfbb9b6xqyz77l6mhkmlkcnx33h3qm";
-+    sha256 = "0vzdncrvwqxzjkpgf3gjxvl8iwz92szfyzc33cayx28ghjwsmx5d";
-   };
- } // (args.argsOverride or { }))
+Merged into master as ec6bbdce0098bcff5abd81cc510bedebbb6aa955.
