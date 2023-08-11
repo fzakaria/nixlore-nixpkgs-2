@@ -1,48 +1,18 @@
-From: "K900" <me@0upti.me>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux-rt_5_15: 5.15.119-rt65 -> 5.15.125-rt66
-Date: Fri, 11 Aug 2023 11:05:22 +0000
-Message-ID: <248518.patch.62c9530958c1@nixpkgs.nixlore.dev>
-In-Reply-To: <248518@nixpkgs.nixlore.dev>
-References: <248518@nixpkgs.nixlore.dev>
+Subject: Re: kubo: default installation gives `null` `API` field instead of some unix domain socket
+Date: Fri, 11 Aug 2023 11:06:20 +0000
+Message-ID: <248447.c1674575247@nixpkgs.nixlore.dev>
+In-Reply-To: <248447@nixpkgs.nixlore.dev>
+References: <248447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248518/commits/62c9530958c180cebefba547067592f3ee7a3a79
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248447#issuecomment-1674575247
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-index 08fefe0218b3..d810d64527cb 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "5.15.119-rt65"; # updated by ./update-rt.sh
-+  version = "5.15.125-rt66"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "1kygpqf6sgkrwg77sv01di23c3n3rn5d44g8k5apx5106pys19bs";
-+    sha256 = "1izyv1ibiy4dapwb8745dshfbb9b6xqyz77l6mhkmlkcnx33h3qm";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "1lkr3l0gad30brdq7kdgvqr3zz4xrd7ai8jh94di6l5krhi7s1w0";
-+      sha256 = "0ildcydqy980b2rw38q07dbf8z61l0dfjddqyvvyfq5gd6qkmcsb";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+Weird that it works on my machine and in the NixOS tests. One of the NixOS tests only has `services.kubo.enable = true;` and `services.kubo.autoMount = true;` options set. `autoMount` does quite a lot but I didn't see anything obvious why this should affect the API settings. But maybe it does make a difference and maybe I specified some additional option on my machine makes it also work there. I'll try to reproduce it with just the enable option set in the next couple days.
+On one machine `ipfs config show` shows that the `API` field is set to `null` and yet Kubo starts without a problem and `RPC API server listening on /unix/run/ipfs.sock` can be seen in the log.
+According to a comment at the top of, [ipfs-api.socket](https://github.com/ipfs/kubo/blob/54ac8124c3bf2a19ebfd60f9a5edcea943c7b392/misc/systemd/ipfs-api.socket), "Enabling this [socket file] will *completely override* any API listeners configured in your config.". NixOS enables this socket file and overrides `ListenStream` with `%t/ipfs.sock` (which is `/run/ipfs.sock`) plus whatever the user has set in `services.kubo.settings.Addresses.API`. What I don't know is how systemd communicates this information to Kubo but this seems to work.
+So in conclusion, I would think that setting the `API` field to `null` in the Kubo config doesn't matter because `ipfs-api.socket` is enabled, which should override this and specify a socket for the API.
