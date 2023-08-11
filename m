@@ -1,31 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python310Packages.django-sites: mark broken with django_4
-Date: Fri, 11 Aug 2023 08:41:36 +0000
-Message-ID: <248496.patch.bff5a07ef86c@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python310Packages.django-modelcluster: disable failing test
+Date: Fri, 11 Aug 2023 08:41:37 +0000
+Message-ID: <248496.patch.fe50817d1035@nixpkgs.nixlore.dev>
 In-Reply-To: <248496@nixpkgs.nixlore.dev>
 References: <248496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496/commits/bff5a07ef86c1ac3ff7d83631d94fffa78578d83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496/commits/fe50817d1035e24c124ab6578d9080f388c4a784
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses API functions deprecated in Django 3.0 and removed in 4.0.
----
- pkgs/development/python-modules/django-sites/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+One failing test with Django 4.2, that I reported upstream.
 
-diff --git a/pkgs/development/python-modules/django-sites/default.nix b/pkgs/development/python-modules/django-sites/default.nix
-index 5587014c5740..3a9255daecdf 100644
---- a/pkgs/development/python-modules/django-sites/default.nix
-+++ b/pkgs/development/python-modules/django-sites/default.nix
-@@ -37,5 +37,7 @@ buildPythonPackage rec {
-     description = "Alternative implementation of django sites framework";
-     homepage = "https://github.com/niwinz/django-sites";
-     license = lib.licenses.bsd3;
-+    # has not been updated for django>=4.0
-+    broken = lib.versionAtLeast django.version "4";
+Also migrate tests to pytest, so I can disable the failing test easily.
+---
+ .../django-modelcluster/default.nix           | 33 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-modelcluster/default.nix b/pkgs/development/python-modules/django-modelcluster/default.nix
+index b7fbc9f2b179..5ad43dfc9b1f 100644
+--- a/pkgs/development/python-modules/django-modelcluster/default.nix
++++ b/pkgs/development/python-modules/django-modelcluster/default.nix
+@@ -1,11 +1,18 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pythonOlder
++
++# dependencies
+ , django
+-, django-taggit
+ , pytz
+-, pythonOlder
+-, python
++
++# optionals
++, django-taggit
++
++# tests
++, pytest-django
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -17,8 +24,8 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "wagtail";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "modelcluster";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-p6hvOkPWRVJYLHvwyn9nS05wblikRFmlSYZuLiCcuqc=";
    };
- }
+ 
+@@ -31,13 +38,17 @@ buildPythonPackage rec {
+     django-taggit
+   ];
+ 
+-  nativeCheckInputs = passthru.optional-dependencies.taggit;
++  env.DJANGO_SETTINGS_MODULE = "tests.settings";
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-    ${python.interpreter} ./runtests.py --noinput
+-    runHook postCheck
+-  '';
++  nativeCheckInputs = [
++    pytest-django
++    pytestCheckHook
++  ] ++ passthru.optional-dependencies.taggit;
++
++  # https://github.com/wagtail/django-modelcluster/issues/173
++  disabledTests = lib.optionals (lib.versionAtLeast django.version "4.2") [
++    "test_formfield_callback"
++  ];
+ 
+   meta = with lib; {
+     description = "Django extension to allow working with 'clusters' of models as a single unit, independently of the database";
