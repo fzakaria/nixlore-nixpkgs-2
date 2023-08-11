@@ -1,28 +1,23 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pynndescent: 0.5.8 -> 0.5.10
-Date: Fri, 11 Aug 2023 15:55:00 +0000
-Message-ID: <248481.rc1291534006@nixpkgs.nixlore.dev>
-In-Reply-To: <248481.rc1291059790@nixpkgs.nixlore.dev>
-References: <248481@nixpkgs.nixlore.dev> <248481.rc1291059790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/picom: add `package` option
+Date: Fri, 11 Aug 2023 15:56:59 +0000
+Message-ID: <248390.rc1291536833@nixpkgs.nixlore.dev>
+In-Reply-To: <248390.rc1290808459@nixpkgs.nixlore.dev>
+References: <248390@nixpkgs.nixlore.dev> <248390.rc1290808459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248481#discussion_r1291534006
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#discussion_r1291536833
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynndescent/default.nix b/pkgs/development/python-modules/pynndescent/default.nix
-> @@ -14,27 +13,21 @@
-> [...]
-> -    (fetchpatch {
-> -      url = "https://github.com/lmcinnes/pynndescent/commit/e56b92776a4a05f2dabb80d25479bd37e7ebd88e.patch";
-> -      hash = "sha256-zVTaW4syGEHh2HAGPyBN3YXqUGe55v/LxKLX/zjXT5Y=";
-> -    })
-> -  ];
-> +  postPatch = ''
-> +    # fix scipy 1.11 compat
-> +    substituteInPlace pynndescent/tests/test_distances.py \
+> diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
+> @@ -301,13 +310,13 @@ in {
+>        };
+>  
+>        serviceConfig = {
+> -        ExecStart = "${pkgs.picom}/bin/picom --config ${configFile}";
+> +        ExecStart = "${cfg.package}/bin/picom --config ${configFile}";
 
-done.
-Thanks for your review!
+picom doesn't specify `meta.mainProgram`, so this won't work, right?
