@@ -1,67 +1,76 @@
-From: "waldyrious" <waldyrious@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode 1.81.0 requires libsecret
-Date: Fri, 11 Aug 2023 14:49:27 +0000
-Message-ID: <248546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
+Date: Fri, 11 Aug 2023 14:49:55 +0000
+Message-ID: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248546
-X-GitHub-Login: waldyrious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Since 1.81.0, VSCode is prompting me with the following error: 
+## Description of changes
 
-> You're running in a GNOME environment but the OS keyring is not available for encryption. Ensure you have gnome-keyring or another libsecret compatible implementation installed and running.
+This adds LD_FALLBACK_PATH environment variable support to `glibc`. From the commit message:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install/upgrade vscode@1.81.0
-2. Open vscode
-3. See the error quoted above (screenshot below)
+```
+Subject: [PATCH] Implement support for LD_FALLBACK_PATH envvar and related
+ command line options
 
-### Expected behavior
-No keyring-related error.
+LD_FALLBACK_PATH has the same semantics as LD_LIBRARY_PATH but unlike
+LD_LIBRARY_PATH, instead of having the highest priority, it has the
+second-lowest (it gets used just before the default system directories).
 
-### Screenshots
+Thus, LD_FALLBACK_PATH provides a way to specify fallback library paths.
 
-![Screenshot from 2023-08-11 15-25-35](https://github.com/NixOS/nixpkgs/assets/478237/1373fc35-ea0b-4252-8a97-f2ca42c55588)
+In other words, LD_FALLBACK_PATH provides a way to override system libraries
+without creating a chroot.
 
-### Additional context
-The error message points to [this troubleshooting page](https://code.visualstudio.com/docs/editor/settings-sync#_troubleshooting-keychain-issues), but the instructions there didn't help me. Here is the log I get with the verbose command recommended there:
+Consider the following use cases:
 
-```console
-$ code --verbose --vmodule="*/components/os_crypt/*=1"
-⋮
-[1112331:0811/152809.984821:VERBOSE1:key_storage_util_linux.cc(54)] Password storage detected desktop environment: UNITY
-[1112331:0811/152809.984837:VERBOSE1:key_storage_linux.cc(122)] Selected backend for OSCrypt: GNOME_ANY
-[1112331:0811/152809.984986:VERBOSE1:libsecret_util_linux.cc(111)] Could not load libsecret-1.so.0: libsecret-1.so.0: cannot open shared object file: No such file or directory
-[1112331:0811/152809.985003:WARNING:key_storage_linux.cc(177)] OSCrypt tried Libsecret but couldn't initialise.
-[1112331:0811/152809.985101:WARNING:keyring_util_linux.cc(76)] Could not load libgnome-keyring.so.0: libgnome-keyring.so.0: cannot open shared object file: No such file or directory
-[1112331:0811/152809.985113:WARNING:key_storage_linux.cc(190)] OSCrypt tried Keyring but couldn't initialise.
-[1112331:0811/152809.985128:VERBOSE1:key_storage_linux.cc(142)] OSCrypt did not initialize a backend.
-⋮
+* Sometimes you just want to change a set of system libraries for a set of
+  programs without changing the system default. For instance, if you have
+  different GPUs requiring different libGL, CUDA, and/or OpenCL
+  implementations. (Though, specifically for libGL there are better solutions
+  for per-screen routing of OpenGL calls.)
+
+  LD_FALLBACK_PATH is especially useful in a developer setting given that
+  maintaining multiple (e.g. for each GPU type) per-project chroot
+  environments is pretty hard.
+
+* Running a closed-source program (like Steam and its games) on an unsupported
+  distribution (this patch was originally created for SLNOS, a distribution
+  based on NixOS): closed-source programs commonly override LD_LIBRARY_PATH to
+  replace system libraries with their own bundled versions, but they
+  frequently do it the wrong way by simply assigning LD_LIBRARY_PATH to point
+  at their own /lib directory instead of prepending that /lib path to the
+  current value of LD_LIBRARY_PATH, thus failing to pick up any non-system
+  libraries they don't bundle but require specific versions of.
+
+  From the perspective of a closed-source program's vendor, LD_FALLBACK_PATH
+  --- being the low-priority option --- can't really be used to consistently
+  achieve the same effect to as overriding LD_LIBRARY_PATH, thus making it
+  unlikely they would ever touch it. But it can be used by other tools to
+  supply needed default libraries to the closed-source program in question.
+
+With LD_FALLBACK_PATH, you can just drop all those libraries you want to
+replace your defaults into a directory and put its path into LD_FALLBACK_PATH,
+or use Nix or a similar package manager to do that for you.
 ```
 
-Searching for this online (or in this issue tracker) didn't yield many matches, but I did find [this page in Japanese](https://incipe.dev/blog/post/using-visual-studio-code-insiders-under-home-manager/) that seems to be working around a similar issue. Here's the [google-translated version](https://incipe-dev.translate.goog/blog/post/using-visual-studio-code-insiders-under-home-manager/?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp), in case it helps.
+## Why?
 
-### Notify maintainers
+Basically, `LD_FALLBACK_PATH` provides a cheap ad-hoc alternative to generating app-specific chroots for making wrappers that want to change default libraries.
 
-@eadwu @synthetica @maxeaubrey @bobby285271 @Enzime
+I made it as a better alternative to #31263 in https://github.com/NixOS/nixpkgs/pull/31263#issuecomment-373294811, and kept it updated since. If you look through that issue, you'll see that neither the original problem, nor any of the related ones mentioned there are solved, even though most of the issues are closed as stale.
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+I've been using this thing since Spring 2018 without issues.
 
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.0-26-generic, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(waldir.pimenta): `"nixpkgs"`
- - nixpkgs: `/home/waldir.pimenta/.nix-defexpr/channels/nixpkgs`
-```
+# Pings
+
+ping @domenkozar and @Ericson2314 who wanted me to PR this and @timokau who also reported happily using my patch in https://github.com/NixOS/nixpkgs/pull/59595#issuecomment-485072071
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248546
+GitHub: https://github.com/NixOS/nixpkgs/pull/248547
+base-commit: 95d4e2b793615e62f6b2103c955fb7fa95c837af
