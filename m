@@ -1,42 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python310Packages.linkify-it-py: 1.0.3 -> 2.0.0
-Date: Fri, 11 Aug 2023 18:31:38 +0000
-Message-ID: <248568.patch.21b7cd69c90a@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.cron-descriptor: init at 1.2.24
+Date: Fri, 11 Aug 2023 18:31:39 +0000
+Message-ID: <248568.patch.580cce9cf03e@nixpkgs.nixlore.dev>
 In-Reply-To: <248568@nixpkgs.nixlore.dev>
 References: <248568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/21b7cd69c90af22a412243ae983522448cfb3c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/580cce9cf03e04a5fd77979b589bfd15735c53f9
 X-GitHub-Login: arunabh98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/linkify-it-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../cron-descriptor/default.nix               | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cron-descriptor/default.nix
 
-diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
-index ef97439cdc86..54f71fe2ec2b 100644
---- a/pkgs/development/python-modules/linkify-it-py/default.nix
-+++ b/pkgs/development/python-modules/linkify-it-py/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
+new file mode 100644
+index 000000000000..582ef48199f9
+--- /dev/null
++++ b/pkgs/development/python-modules/cron-descriptor/default.nix
+@@ -0,0 +1,36 @@
++{ lib
++, python
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "cron_descriptor";
++  version = "1.2.24";
++
++  src = fetchFromGitHub {
++    owner = "Salamek";
++    repo = "cron-descriptor";
++    rev = version;
++    sha256 = "sha256-Gf7n8OiFuaN+8MqsXSg9RBPh2gXfPgjJ4xeuinGYKMw=";
++  };
++
++  # remove tests_require, as we don't do linting anyways
++  postPatch = ''
++    sed -i "/'pep8\|flake8\|pep8-naming',/d" setup.py
++  '';
++
++  checkPhase = ''
++    ${python.interpreter} setup.py test
++  '';
++
++  pythonImportsCheck = [ "cron_descriptor" ];
++
++  meta = with lib; {
++    description = "Library that converts cron expressions into human readable strings";
++    homepage = "https://github.com/Salamek/cron-descriptor";
++    license = licenses.mit;
++    maintainers = with maintainers; [ phaer ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dcbb353e2f1d..c359621d3c9a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1907,6 +1907,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "linkify-it-py";
--  version = "1.0.3";
-+  version = "2.0.0";
-   format = "setuptools";
+   criticality-score = callPackage ../development/python-modules/criticality-score { };
  
-   disabled = pythonOlder "3.6";
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "tsutsu3";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-1QqfqFdTEdZr02jQnmHmvw3fgnC/ktsfALyhtkGSXoY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-3bgkhIC6tHl5zieiyllvqFCKwLms55m8MGt1xGhQ4Dk=";
-   };
++  cron-descriptor = callPackage ../development/python-modules/cron-descriptor { };
++
+   croniter = callPackage ../development/python-modules/croniter { };
  
-   propagatedBuildInputs = [ uc-micro-py ];
+   crownstone-cloud = callPackage ../development/python-modules/crownstone-cloud { };
