@@ -1,27 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-desktop: add missing gsettings schemas on kaccess
-Date: Fri, 11 Aug 2023 08:10:24 +0000
-Message-ID: <243088.rc1291033398@nixpkgs.nixlore.dev>
-In-Reply-To: <243088.patch.a37e23c8caef@nixpkgs.nixlore.dev>
-References: <243088@nixpkgs.nixlore.dev> <243088.patch.a37e23c8caef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netease-cloud-music: init at 1.2.1
+Date: Fri, 11 Aug 2023 08:51:32 +0000
+Message-ID: <243429.c1674410674@nixpkgs.nixlore.dev>
+In-Reply-To: <243429@nixpkgs.nixlore.dev>
+References: <243429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243088#discussion_r1291033398
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243429#issuecomment-1674410674
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-> @@ -122,19 +129,29 @@ mkDerivation {
-> [...]
-> +
-> +  dontWrapQtApps = true;
-> +  postFixup = ''
-> +    for program in $out/libexec/*; do
-> +      wrapQtApp "$program"
-> +    done
-> +
-> +    for program in $out/bin/*; do
+NetEase Cloud Music for Linux is no longer officially maintained, and it has been taken down from the official website (https://music.163.com/#/download). 
 
-Should we just add it to PATH for all the binaries? This will simplify the package quite a bit and have no real cost as the reference is there already.
+I suggest pushing it to the [Nix User Repository](https://github.com/nix-community/NUR)
