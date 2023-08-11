@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] terraform-providers.aws: 5.11.0 -> 5.12.0
-Date: Fri, 11 Aug 2023 03:31:34 +0000
-Message-ID: <248457.patch.87443c277a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] terraform-providers.launchdarkly: 2.13.4 -> 2.14.0
+Date: Fri, 11 Aug 2023 03:31:35 +0000
+Message-ID: <248457.patch.98de1ed3a18e@nixpkgs.nixlore.dev>
 In-Reply-To: <248457@nixpkgs.nixlore.dev>
 References: <248457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248457/commits/87443c277a8585d9e5b830414827461a9d4c1718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248457/commits/98de1ed3a18e54a2804a1d9b804d6edee7ec6452
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b84afc3e2eb6..fabbedee9901 100644
+index fabbedee9901..46af132436ed 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -110,13 +110,13 @@
-     "vendorHash": null
+@@ -664,13 +664,13 @@
+     "vendorHash": "sha256-9AmfvoEf7E6lAblPIWizElng5GQJG/hQ5o6Mo3AN+EA="
    },
-   "aws": {
--    "hash": "sha256-y4KAw4hX+Hl+laVzOoNVxUXo4AkjWEKYSf87ffpSh2w=",
-+    "hash": "sha256-ajASdZaw61sDn5JsxLhvY0kI14KBF07Uc1GiRrQ7f8c=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v5.11.0",
-+    "rev": "v5.12.0",
+   "launchdarkly": {
+-    "hash": "sha256-dK7JxmC/GRjsMpiJb2e8EyFl+V/KcxKlw8/5IbyFlXY=",
++    "hash": "sha256-gXpnYX4G+KYEPr4385VgbVfbfkNRc0z2txaaH16nJqI=",
+     "homepage": "https://registry.terraform.io/providers/launchdarkly/launchdarkly",
+     "owner": "launchdarkly",
+     "repo": "terraform-provider-launchdarkly",
+-    "rev": "v2.13.4",
++    "rev": "v2.14.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-lf/bx9Uwf2jkOKfgYc2JPJ9Rt0PKHpIHzHW5Dfmt5rM="
-+    "vendorHash": "sha256-hDiazrFZDqBn4ErjYGZamjHMuQ3ImZu3eSeXKImm9Ww="
+-    "vendorHash": "sha256-jggXSnERsraNqkQKFpUtlglSOi02n4eAp4graJ6K+ZA="
++    "vendorHash": "sha256-I+9hfKWBbclXXpthQc9LAHhZ7MYr/8I89mLeIVeae+Q="
    },
-   "azuread": {
-     "hash": "sha256-aLckXkWxMsDS1ddPucAmjFS6+mkwHeAO1+BlPNaF6cI=",
+   "libvirt": {
+     "hash": "sha256-VO9fbRLz7mDYT8WORodnN4l3II2j+TdpV8cZ9M+NjTM=",
