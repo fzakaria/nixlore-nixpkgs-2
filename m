@@ -1,19 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.2.0 -> 1.2.1
-Date: Fri, 11 Aug 2023 18:43:59 +0000
-Message-ID: <248540.c1675216088@nixpkgs.nixlore.dev>
-In-Reply-To: <248540@nixpkgs.nixlore.dev>
-References: <248540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/path/tests: Fix test setup on darwin
+Date: Fri, 11 Aug 2023 18:44:24 +0000
+Message-ID: <248551.c1675216523@nixpkgs.nixlore.dev>
+In-Reply-To: <248551@nixpkgs.nixlore.dev>
+References: <248551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248540#issuecomment-1675216088
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248551#issuecomment-1675216523
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Also, why does neither ofborg nor Hydra seem to catch this?
 
-  1 package built:
+An apple flavored mystery. Could be juicy.
 
-- cargo-binstall
+Possibly ofborg doesn't run it on darwin, but not sure. Speaking of ofborg, it seems to be slow(??)
+
+@ofborg eval
