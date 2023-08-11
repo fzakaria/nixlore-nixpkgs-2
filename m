@@ -1,38 +1,45 @@
-From: "S. Nordin Abouzahra" <NordinAbouzahra@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deadd-notification-center: 2.0.4 -> 2.1.1
-Date: Fri, 11 Aug 2023 07:39:49 +0000
-Message-ID: <248486.patch.12b3fa5b8bc4@nixpkgs.nixlore.dev>
-In-Reply-To: <248486@nixpkgs.nixlore.dev>
-References: <248486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyftdi: 0.54.0 -> 0.55.0
+Date: Fri, 11 Aug 2023 07:42:25 +0000
+Message-ID: <248484.c1674334126@nixpkgs.nixlore.dev>
+In-Reply-To: <248484@nixpkgs.nixlore.dev>
+References: <248484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248486/commits/12b3fa5b8bc4ab811464a3fd9b9fa134152236d3
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248484#issuecomment-1674334126
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/deadd-notification-center/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 248484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/deadd-notification-center/default.nix b/pkgs/applications/misc/deadd-notification-center/default.nix
-index 39630f12c0f6..44c36281fadd 100644
---- a/pkgs/applications/misc/deadd-notification-center/default.nix
-+++ b/pkgs/applications/misc/deadd-notification-center/default.nix
-@@ -17,13 +17,13 @@ let
-   '';
- in mkDerivation rec {
-   pname = "deadd-notification-center";
--  version = "2.0.4";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "phuhl";
-     repo = "linux_notification_center";
-     rev = version;
--    hash = "sha256-ascg31HsHeXKhvMNntiRLuZ4+T2+fokfDhZ3c8N/Gzg=";
-+    hash = "sha256-VU9NaQVS0n8hFRjWMvCMkaF5mZ4hpnluV31+/SAK7tU=";
-   };
- 
-   isLibrary = false;
+  27 packages built:
+
+- expliot
+- expliot.dist
+- home-assistant-component-tests.alarmdecoder
+- python310Packages.adext
+- python310Packages.adext.dist
+- python310Packages.alarmdecoder
+- python310Packages.alarmdecoder.dist
+- python310Packages.bcf
+- python310Packages.bcf.dist
+- python310Packages.pyftdi
+- python310Packages.pyftdi.dist
+- python310Packages.pyi2cflash
+- python310Packages.pyi2cflash.dist
+- python310Packages.pyspiflash
+- python310Packages.pyspiflash.dist
+- python311Packages.adext
+- python311Packages.adext.dist
+- python311Packages.alarmdecoder
+- python311Packages.alarmdecoder.dist
+- python311Packages.bcf
+- python311Packages.bcf.dist
+- python311Packages.pyftdi
+- python311Packages.pyftdi.dist
+- python311Packages.pyi2cflash
+- python311Packages.pyi2cflash.dist
+- python311Packages.pyspiflash
+- python311Packages.pyspiflash.dist
