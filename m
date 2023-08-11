@@ -1,17 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "codifryed" <codifryed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Fri, 11 Aug 2023 17:02:42 +0000
-Message-ID: <247357.c1675102273@nixpkgs.nixlore.dev>
-In-Reply-To: <247357@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dataclass-wizard: init at 0.22.2
+Date: Fri, 11 Aug 2023 17:05:39 +0000
+Message-ID: <247421.rc1291598407@nixpkgs.nixlore.dev>
+In-Reply-To: <247421.rc1290852082@nixpkgs.nixlore.dev>
+References: <247421@nixpkgs.nixlore.dev> <247421.rc1290852082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1675102273
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247421#discussion_r1291598407
+X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the status quo. In due time, someone will rip out emacs28. That's at least a few months off though.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2427,6 +2427,8 @@ self: super: with self; {
+>  
+>    dataclasses-serialization = callPackage ../development/python-modules/dataclasses-serialization { };
+>  
+> +  dataclass-wizard = callPackage ../development/python-modules/dataclass-wizard { };
 
-I wouldn't be opposed to keeping old versions around until they actually become a maintenance burden though.
+ah yeah
