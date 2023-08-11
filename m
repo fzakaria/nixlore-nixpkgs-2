@@ -1,78 +1,56 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] udisks2: correct patch
-Date: Fri, 11 Aug 2023 18:32:58 +0000
-Message-ID: <248568.patch.e996fb1b4d45@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] udisks2: use autoreconfHook, enable strictDeps, add passthru
+Date: Fri, 11 Aug 2023 18:32:59 +0000
+Message-ID: <248568.patch.9f3f753c35bc@nixpkgs.nixlore.dev>
 In-Reply-To: <248568@nixpkgs.nixlore.dev>
 References: <248568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/e996fb1b4d4503599dd24776dd6ccfc6b2e8eb28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/9f3f753c35bcb88c1d436510e31b075aefca0350
 X-GitHub-Login: arunabh98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was forgotten during https://github.com/NixOS/nixpkgs/pull/147606
 ---
- pkgs/os-specific/linux/udisks/fix-paths.patch | 37 ++++++++++---------
- 1 file changed, 20 insertions(+), 17 deletions(-)
+ pkgs/os-specific/linux/udisks/2-default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/udisks/fix-paths.patch b/pkgs/os-specific/linux/udisks/fix-paths.patch
-index 215df565eccd..30bc08da8cfa 100644
---- a/pkgs/os-specific/linux/udisks/fix-paths.patch
-+++ b/pkgs/os-specific/linux/udisks/fix-paths.patch
-@@ -1,17 +1,5 @@
--diff --git a/Makefile.am b/Makefile.am
--index 56922b79..697f8c6e 100644
----- a/Makefile.am
--+++ b/Makefile.am
--@@ -1,6 +1,6 @@
-- ## Process this file with automake to produce Makefile.in
-- 
---SHELL = @BASH@
--+SHELL = @bash@
-- .SHELLFLAGS = -o pipefail -c
-- 
-- PYTHON ?= python3
- diff --git a/data/80-udisks2.rules b/data/80-udisks2.rules
--index 39bfa28b..ee1ca90a 100644
-+index ca802cce..bfd1c29e 100644
- --- a/data/80-udisks2.rules
- +++ b/data/80-udisks2.rules
- @@ -17,9 +17,9 @@ ENV{DM_UDEV_DISABLE_OTHER_RULES_FLAG}=="?*", GOTO="udisks_probe_end"
-@@ -66,9 +54,27 @@ index e7df4ed2..ab4356d9 100644
-  # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  #
- diff --git a/src/tests/integration-test b/src/tests/integration-test
--index 4499a6a9..8b711f95 100755
-+index 07e4e029..3bd8ec51 100755
- --- a/src/tests/integration-test
- +++ b/src/tests/integration-test
-+@@ -299,7 +299,7 @@ class UDisksTestCase(unittest.TestCase):
-+         if not device:
-+             device = cls.devname(partition)
-+         result = {}
-+-        cmd = subprocess.Popen(['blkid', '-p', '-o', 'udev', device], stdout=subprocess.PIPE)
-++        cmd = subprocess.Popen(['@blkid@', '-p', '-o', 'udev', device], stdout=subprocess.PIPE)
-+         for l in cmd.stdout:
-+             (key, value) = l.decode('UTF-8').split('=', 1)
-+             result[key] = value.strip()
-+@@ -437,7 +437,7 @@ class UDisksTestCase(unittest.TestCase):
-+                 f.write('KERNEL=="sr*", ENV{DISK_EJECT_REQUEST}!="?*", '
-+                         'ATTRS{model}=="scsi_debug*", '
-+                         'ENV{ID_CDROM_MEDIA}=="?*", '
-+-                        'IMPORT{program}="/sbin/blkid -o udev -p -u noraid $tempnode"\n')
-++                        'IMPORT{program}="@blkid@ -o udev -p -u noraid $tempnode"\n')
-+             # reload udev
-+             subprocess.call('sync; pkill --signal HUP udevd || '
-+                             'pkill --signal HUP systemd-udevd',
- @@ -1142,7 +1142,7 @@ class FS(UDisksTestCase):
-          self.assertFalse(os.access(f, os.X_OK))
-  
-@@ -150,6 +156,3 @@ index 3ddbdf2c..a87f960a 100644
-    udisks_spawned_job_start (job);
-    g_object_unref (job);
-  }
---- 
--2.33.1
--
+diff --git a/pkgs/os-specific/linux/udisks/2-default.nix b/pkgs/os-specific/linux/udisks/2-default.nix
+index 427e19ac9215..2f644ff36923 100644
+--- a/pkgs/os-specific/linux/udisks/2-default.nix
++++ b/pkgs/os-specific/linux/udisks/2-default.nix
+@@ -1,8 +1,9 @@
+-{ lib, stdenv, fetchFromGitHub, substituteAll, libtool, pkg-config, gettext, gnused
++{ lib, stdenv, fetchFromGitHub, substituteAll, pkg-config, gnused, autoreconfHook
+ , gtk-doc, acl, systemd, glib, libatasmart, polkit, coreutils, bash, which
+ , expat, libxslt, docbook_xsl, util-linux, mdadm, libgudev, libblockdev, parted
+-, gobject-introspection, docbook_xml_dtd_412, docbook_xml_dtd_43, autoconf, automake
++, gobject-introspection, docbook_xml_dtd_412, docbook_xml_dtd_43
+ , xfsprogs, f2fs-tools, dosfstools, e2fsprogs, btrfs-progs, exfat, nilfs-utils, ntfs3g
++, nixosTests
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -41,8 +42,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
++  strictDeps = true;
++  # pkg-config had to be in both to find gtk-doc and gobject-introspection
++  depsBuildBuild = [ pkg-config ];
+   nativeBuildInputs = [
+-    autoconf automake pkg-config libtool gettext which gobject-introspection
++    autoreconfHook which gobject-introspection pkg-config
+     gtk-doc libxslt docbook_xml_dtd_412 docbook_xml_dtd_43 docbook_xsl
+   ];
+ 
+@@ -75,6 +79,8 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  passthru.tests.vm = nixosTests.udisks2;
++
+   meta = with lib; {
+     description = "A daemon, tools and libraries to access and manipulate disks, storage devices and technologies";
+     homepage = "https://www.freedesktop.org/wiki/Software/udisks/";
