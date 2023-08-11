@@ -1,60 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] psmisc: 23.5 -> 23.6
-Date: Fri, 11 Aug 2023 21:25:47 +0000
-Message-ID: <248592.patch.ca70b78b71e9@nixpkgs.nixlore.dev>
-In-Reply-To: <248592@nixpkgs.nixlore.dev>
-References: <248592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-agent: 0.35.2 -> 0.35.3
+Date: Fri, 11 Aug 2023 21:34:55 +0000
+Message-ID: <248593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248592/commits/ca70b78b71e92b98d1695f79647f187920da4c37
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248593
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.com/psmisc/psmisc/-/blob/v23.6/ChangeLog?ref_type=tags#L1
----
- pkgs/os-specific/linux/psmisc/default.nix | 23 ++++++++++-------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/psmisc/default.nix b/pkgs/os-specific/linux/psmisc/default.nix
-index 092c75a5837d..f269c9146df4 100644
---- a/pkgs/os-specific/linux/psmisc/default.nix
-+++ b/pkgs/os-specific/linux/psmisc/default.nix
-@@ -1,26 +1,23 @@
--{lib, stdenv, fetchFromGitLab, fetchpatch, autoconf, automake, gettext, ncurses}:
-+{ lib
-+, stdenv
-+, fetchFromGitLab
-+, autoconf
-+, automake
-+, gettext
-+, ncurses
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "psmisc";
--  version = "23.5";
-+  version = "23.6";
- 
-   src = fetchFromGitLab {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-02jvRPqN8DS30ID42hQFu400NoFC5QiH5YA3NB+EoFI=";
-+    hash = "sha256-TjnOn8a7HAgt11zcM0i5DM5ERmsvLJHvo1e5FOsl6IA=";
-   };
- 
--  patches = [
--    # Upstream patch to be released in the next version
--    (fetchpatch {
--      name = "fallback-to-kill.diff";
--      url = "https://gitlab.com/psmisc/psmisc/-/commit/6892e321e7042e3df60a5501a1c59d076e8a856f.patch";
--      sha256 = "sha256-3uk1KXEOqAxpHWBORUw5+dR5s/Z55JJs5tuBZlTdjlo=";
--      excludes = [ "ChangeLog" ];
--    })
--  ];
--
-   nativeBuildInputs = [ autoconf automake gettext ];
-   buildInputs = [ ncurses ];
- 
+https://github.com/grafana/agent/releases/tag/v0.35.3
+https://github.com/grafana/agent/blob/v0.35.3/CHANGELOG.md
+diff: https://github.com/grafana/agent/compare/v0.35.2...v0.35.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248593
+base-commit: b4991a05386ad4aa9a49a132452d7a39aa08c1cf
