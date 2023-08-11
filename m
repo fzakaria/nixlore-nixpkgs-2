@@ -1,37 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: substitute* should fail when `--replace` fails
-Date: Fri, 11 Aug 2023 17:29:38 +0000
-Message-ID: <248565@nixpkgs.nixlore.dev>
+Subject: Re: substitute* should fail when `--replace` fails
+Date: Fri, 11 Aug 2023 17:40:55 +0000
+Message-ID: <248565.c1675152578@nixpkgs.nixlore.dev>
+In-Reply-To: <248565@nixpkgs.nixlore.dev>
+References: <248565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248565
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248565#issuecomment-1675152578
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I think it's a reasonable change, but there are a few cases where globs are used to do blanket changes, like:
 
-Currently, it only prints a warning, which can easily get hidden in the build log. A lot of the missing substitutions only fails at runtime, which can be problematic and hard to debug.
+    pkgs/development/python-modules/remi/default.nix:    substituteInPlace test/test_*.py
 
-This is the logic that prints the warning, we should be able to just add a non-0 return value like `--subst-var` and `*)`:
-
-https://github.com/NixOS/nixpkgs/blob/fb5e53615b4734ca6eaeeb54b84b8000cdae0389/pkgs/stdenv/generic/setup.sh#L848
-
-### Steps to reproduce
-
-```console
-$ nix-shell -p
-$ touch foo
-$ substitute foo /dev/stdout --replace a b
-substituteStream(): WARNING: pattern 'a' doesn't match anything in file 'foo'
-$ echo $?
-0
-```
-
-Pinging people that touched `setup.sh` recently (relatively, this file doesn't get changed much)
-
-@Artturin @roberth @sternenseemann @trofi @ncfavier @SuperSandro2000
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/248565
+I suspect those have quite a few cases when no replacement happens and might need some form of opt-in to restore permissive behaviour.
