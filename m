@@ -1,66 +1,54 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pantheon.elementary-onboarding: 7.1.0 -> 7.2.0
-Date: Fri, 11 Aug 2023 12:33:48 +0000
-Message-ID: <248526.patch.82ac97f610f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pantheon.elementary-default-settings: Backport picture-uri-dark changes
+Date: Fri, 11 Aug 2023 12:33:49 +0000
+Message-ID: <248526.patch.4392a7e3bcaf@nixpkgs.nixlore.dev>
 In-Reply-To: <248526@nixpkgs.nixlore.dev>
 References: <248526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248526/commits/82ac97f610f58ce58d339d90e105848494a3b1ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248526/commits/4392a7e3bcaf5d076f6d8c8cf1dcee56462c5e18
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/onboarding/releases/tag/7.2.0
 ---
- .../desktop/elementary-onboarding/default.nix         | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../elementary-default-settings/default.nix    | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-index e5a90d8f4f0a..439d434488ef 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-@@ -5,7 +5,6 @@
+diff --git a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+index 6958547899fa..e3fd576a14e0 100644
+--- a/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
++++ b/pkgs/desktops/pantheon/desktop/elementary-default-settings/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , nix-update-script
  , meson
  , ninja
- , pkg-config
--, python3
- , vala
- , wrapGAppsHook4
- , appcenter
-@@ -19,20 +18,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-onboarding";
--  version = "7.1.0";
-+  version = "7.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "onboarding";
-     rev = version;
--    sha256 = "sha256-OWALEcVOOh7wjEEvysd+MQhB/iK3105XCIVp5pklMwY=";
-+    sha256 = "sha256-5vEKQUGg5KQSheM6tSK8uieEfCqlY6pABfPb/333FHU=";
+@@ -24,6 +25,23 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-YFI1UM7CxjYkoIhSg9Fn81Ze6DX7D7p89xibk7ik8bI=";
    };
  
++  patches = [
++    # Don't set picture-uri-dark. elementary-gsettings-schemas won't
++    # aware of our custom remove-backgrounds.gschema.override so it
++    # will be a confusing invalid value otherwise (though gala actually
++    # can handle it well).
++    # https://github.com/elementary/default-settings/pull/282
++    (fetchpatch {
++      url = "https://github.com/elementary/default-settings/commit/881f84b8316e549ab627b7ac9acf352e0346a1a4.patch";
++      sha256 = "sha256-zf2Anr+ljLjHbn5ZmRj3nCRVJ52rwe4EkwdIfSOGeLQ=";
++    })
++    # https://github.com/elementary/default-settings/pull/283
++    (fetchpatch {
++      url = "https://github.com/elementary/default-settings/commit/37ef6062a8651875dd9d927c5730155c8b26e953.patch";
++      sha256 = "sha256-u7rrwuHgMPn1eIyIuwJcBgy8SshaXgrgFTSNm8IHbaY=";
++    })
++  ];
++
    nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
--    python3
-     vala
-     wrapGAppsHook4
-   ];
-@@ -47,11 +45,6 @@ stdenv.mkDerivation rec {
-     libgee
-   ];
- 
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+     accountsservice
+     dbus
