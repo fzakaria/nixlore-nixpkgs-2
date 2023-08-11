@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: stop using types.string
-Date: Fri, 11 Aug 2023 19:17:30 +0000
-Message-ID: <247937.c1675252617@nixpkgs.nixlore.dev>
-In-Reply-To: <247937@nixpkgs.nixlore.dev>
-References: <247937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad-browser: 12.5.1 -> 12.5.2
+Date: Fri, 11 Aug 2023 19:17:52 +0000
+Message-ID: <247688.merged.1691781472@nixpkgs.nixlore.dev>
+In-Reply-To: <247688@nixpkgs.nixlore.dev>
+References: <247688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247937#issuecomment-1675252617
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247688
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-channel` is above my pay grade, but if you have a flake you could upgrade to `master` fairly easily for a couple of days.
-
-Maybe use `-I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz` for something even less reproducible than `nix-channel`?
+Merged into master as 0bd643d500f75c59d12b30f104c8c55c6f3821a6.
