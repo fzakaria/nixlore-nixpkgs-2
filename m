@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-discovery: 1.23.6 -> 1.23.7
-Date: Fri, 11 Aug 2023 06:46:24 +0000
-Message-ID: <248477.patch.0c84770aa072@nixpkgs.nixlore.dev>
-In-Reply-To: <248477@nixpkgs.nixlore.dev>
-References: <248477@nixpkgs.nixlore.dev>
+Subject: Re: Steam hangs on startup, potentially because of Mesa 23.1.4
+Date: Fri, 11 Aug 2023 06:49:52 +0000
+Message-ID: <248439.c1674283206@nixpkgs.nixlore.dev>
+In-Reply-To: <248439@nixpkgs.nixlore.dev>
+References: <248439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248477/commits/0c84770aa072a36cd13d7c22c88d7964866802cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248439#issuecomment-1674283206
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I get a black screen and hang on the "logging in" window on my laptop's i7-1185G7 iGPU on Mesa 23.1.4 too.
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 134c3733ead4..965c3d5e6155 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -13,16 +13,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.23.6";
-+      version = "1.23.7";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-1NULZ3i3gR5RRegHJHH3OmxXU0d293GSTcky9+B4mJ4=";
-+        hash = "sha256-LwjqMEfCdMvNoxn88H3+VyX31G5IlRohpfp++oNCfEc=";
-       };
- 
--      vendorHash = "sha256-sj0XXEkcTfv24OuUeOoOLKHjaYMEuoh1Vg8k8T1Fp1o=";
-+      vendorHash = "sha256-nk80Y5RBoUCp+xYNYYnVWVBkCLCgvgKZFpV5CfS2p/s=";
- 
-       nativeBuildInputs = lib.optionals stdenv.isDarwin [
-         # Recent versions of macOS seem to require binaries to be signed when
+Edit: downgrading Mesa to 23.1.3 fixes it on this machine as well.
+
+Edit edit: I see this in `dmesg` when starting Steam on this machine:
+
+```
+[   99.021707] x86/split lock detection: #AC: CJobMgr::m_Work/2549 took a split_lock trap at address: 0xf5eb249f
+[   99.111616] x86/split lock detection: #AC: CSystemManager:/2562 took a split_lock trap at address: 0xf5eb249f
+[   99.191270] x86/split lock detection: #AC: CJobMgr::m_Work/2563 took a split_lock trap at address: 0xf5eb249f
+[   99.327595] x86/split lock detection: #AC: CNet Encrypt:0/2605 took a split_lock trap at address: 0xf5eb249f
+[   99.566188] x86/split lock detection: #AC: CJobMgr::m_Work/2609 took a split_lock trap at address: 0xf5eb249f
+[  100.759076] x86/split lock detection: #AC: CJobMgr::m_Work/2663 took a split_lock trap at address: 0xf5eb249f
+```
