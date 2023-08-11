@@ -1,42 +1,62 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pantheon, nixos/cinnamon: Drop qgnomeplatform
-Date: Fri, 11 Aug 2023 14:28:24 +0000
-Message-ID: <248544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/pantheon: Drop qgnomeplatform
+Date: Fri, 11 Aug 2023 14:28:25 +0000
+Message-ID: <248544.patch.f4e1e8627d42@nixpkgs.nixlore.dev>
+In-Reply-To: <248544@nixpkgs.nixlore.dev>
+References: <248544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248544/commits/f4e1e8627d421d7c3bbdc2811abebd8c15169019
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/245166#issuecomment-1674855572
-
-The upstream is officially [not maintained](https://github.com/FedoraQt/QGnomePlatform/), and qadwaitadecoration does not seem to be xorg-related. We should have proper shadows when using server side decoration.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The upstream is not maintained, and qadwaitadecoration
+does not seem to be xorg-related. We should have proper
+shadows when using SSD.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248544
-base-commit: 100a1550b0e7a64b960c625b656f9229bdef5f87
+ nixos/doc/manual/release-notes/rl-2311.section.md        | 2 +-
+ nixos/modules/services/x11/desktop-managers/pantheon.nix | 9 ++++-----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 2f286d13f2b6..8ede5b28b3e2 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -140,7 +140,7 @@
+ 
+ - The Cinnamon module now enables XDG desktop integration by default. If you are experiencing collisions related to xdg-desktop-portal-gtk you can safely remove `xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];` from your NixOS configuration.
+ 
+-- GNOME module no longer forces Qt applications to use Adwaita style since it was buggy and is no longer maintained upstream. If you still want it, you can add the following options to your configuration but it will probably be eventually removed:
++- GNOME, Pantheon module no longer forces Qt applications to use Adwaita style since it was buggy and is no longer maintained upstream. If you still want it, you can add the following options to your configuration but it will probably be eventually removed:
+ 
+   ```nix
+   qt = {
+diff --git a/nixos/modules/services/x11/desktop-managers/pantheon.nix b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+index d8a47e93afc7..eef7aa14057e 100644
+--- a/nixos/modules/services/x11/desktop-managers/pantheon.nix
++++ b/nixos/modules/services/x11/desktop-managers/pantheon.nix
+@@ -200,7 +200,6 @@ in
+         gtk3.out # for gtk-launch program
+         onboard
+         orca # elementary/greeter#668
+-        qgnomeplatform
+         sound-theme-freedesktop
+         xdg-user-dirs # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
+       ]) ++ (with pkgs.pantheon; [
+@@ -260,10 +259,10 @@ in
+       programs.bash.vteIntegration = mkDefault true;
+       programs.zsh.vteIntegration = mkDefault true;
+ 
+-      # Harmonize Qt applications under Pantheon
+-      qt.enable = true;
+-      qt.platformTheme = "gnome";
+-      qt.style = "adwaita";
++      # Use native GTK file chooser on Qt apps. This is because Qt does not know Pantheon.
++      # https://invent.kde.org/qt/qt/qtbase/-/blob/6.6/src/gui/platform/unix/qgenericunixthemes.cpp#L1312
++      # https://github.com/elementary/default-settings/blob/7.0.2/profile.d/qt-qpa-platformtheme.sh
++      environment.variables.QT_QPA_PLATFORMTHEME = mkDefault "gtk3";
+ 
+       # Default Fonts
+       fonts.packages = with pkgs; [
