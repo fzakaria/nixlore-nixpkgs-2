@@ -1,30 +1,31 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] Merge pull request #190947 from jsoo1/jsoo1/self-deploy-tar
-Date: Fri, 11 Aug 2023 18:31:48 +0000
-Message-ID: <248568.patch.c95a8df6acf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Merge pull request #191131 from jsoo1/jsoo1/self-deploy-gzip
+Date: Fri, 11 Aug 2023 18:31:49 +0000
+Message-ID: <248568.patch.6b0467078f57@nixpkgs.nixlore.dev>
 In-Reply-To: <248568@nixpkgs.nixlore.dev>
 References: <248568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/c95a8df6acf80b7245a0822d44ef8706741ca5d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248568/commits/6b0467078f57cd58b8c5b026bae9050e9cc85fbc
 X-GitHub-Login: arunabh98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+nixos/self-deploy: add gzip to path
 ---
  nixos/modules/services/system/self-deploy.nix | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/nixos/modules/services/system/self-deploy.nix b/nixos/modules/services/system/self-deploy.nix
-index d7130a13c731..327234ef1ed2 100644
+index 327234ef1ed2..a0f45b8d094f 100644
 --- a/nixos/modules/services/system/self-deploy.nix
 +++ b/nixos/modules/services/system/self-deploy.nix
-@@ -139,6 +139,7 @@ in
- 
+@@ -140,6 +140,7 @@ in
        path = with pkgs; [
          git
-+        gnutar
+         gnutar
++        gzip
          nix
        ] ++ lib.optionals (cfg.switchCommand == "boot") [ systemd ];
  
