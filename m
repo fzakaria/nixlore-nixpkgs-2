@@ -1,19 +1,20 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Fri, 11 Aug 2023 06:03:49 +0000
-Message-ID: <248402.r1573042571@nixpkgs.nixlore.dev>
-In-Reply-To: <248402@nixpkgs.nixlore.dev>
-References: <248402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-conduit: 0.5.0 -> 0.6.0
+Date: Fri, 11 Aug 2023 06:05:44 +0000
+Message-ID: <248409.rc1290927875@nixpkgs.nixlore.dev>
+In-Reply-To: <248409.rc1290663566@nixpkgs.nixlore.dev>
+References: <248409@nixpkgs.nixlore.dev> <248409.rc1290663566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248402#pullrequestreview-1573042571
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248409#discussion_r1290927875
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
+> @@ -1,14 +1,14 @@
+> -{ lib, rustPlatform, fetchFromGitLab, pkg-config, sqlite, stdenv, darwin, nixosTests, rocksdb_6_23 }:
+> +{ lib, rustPlatform, fetchFromGitLab, pkg-config, sqlite, stdenv, darwin, nixosTests, rocksdb }:
 
-LGTM. I think the single failure in nixpkgs-review is due to my Mac being in sandbox mode. Something was hanging so I killed the process.
-
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+Yeah I agree, I just didn't do it because I wasn't sure if people would be unhappy about the extra diff noise.
