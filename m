@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] streamdeck-ui: 2.0.6 -> 3.0.1
-Date: Fri, 11 Aug 2023 17:21:07 +0000
-Message-ID: <247618.c1675129900@nixpkgs.nixlore.dev>
-In-Reply-To: <247618@nixpkgs.nixlore.dev>
-References: <247618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: disable KUnit
+Date: Fri, 11 Aug 2023 18:24:41 +0000
+Message-ID: <247826.c1675196559@nixpkgs.nixlore.dev>
+In-Reply-To: <247826@nixpkgs.nixlore.dev>
+References: <247826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247618#issuecomment-1675129900
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247826#issuecomment-1675196559
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/pythonpath-missing-dependencies-for-3-11-build/31620/1
+This broke configuration of some older kernels, e.g. 5.4:
+https://hydra.nixos.org/build/231004748/nixlog/1/tail
