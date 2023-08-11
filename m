@@ -1,82 +1,40 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "liyangau" <liyangau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc: 1.54.2 -> 1.57.0
-Date: Fri, 11 Aug 2023 13:34:38 +0000
-Message-ID: <248532.patch.39ed10c9100e@nixpkgs.nixlore.dev>
-In-Reply-To: <248532@nixpkgs.nixlore.dev>
-References: <248532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] deck: add updateScript
+Date: Fri, 11 Aug 2023 13:35:42 +0000
+Message-ID: <248533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248532/commits/39ed10c9100edb9c11943fa7d0eb7bd7968f4052
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533
+X-GitHub-Login: liyangau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/grpc/default.nix               | 4 ++--
- pkgs/development/python-modules/grpcio-status/default.nix | 4 ++--
- pkgs/development/python-modules/grpcio-tools/default.nix  | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+Add  `passthru.updateScript` and _update.sh_ to update short_hash automatically
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 7ba6ec214cd0..7435ac723f7d 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "grpc";
--  version = "1.54.2"; # N.B: if you change this, please update:
-+  version = "1.57.0"; # N.B: if you change this, please update:
-     # pythonPackages.grpcio-tools
-     # pythonPackages.grpcio-status
- 
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     owner = "grpc";
-     repo = "grpc";
-     rev = "v${version}";
--    hash = "sha256-OIRqH+h8Kjbw3X5slpdCfNN0f027WuvHG3q7KUuSWo8=";
-+    hash = "sha256-ZPhPi4ODAAohCySVKeypaDID4ZUXvnfidOGK5EMXvh4=";
-     fetchSubmodules = true;
-   };
- 
-diff --git a/pkgs/development/python-modules/grpcio-status/default.nix b/pkgs/development/python-modules/grpcio-status/default.nix
-index 27a2fb54da8d..991549ea9ed9 100644
---- a/pkgs/development/python-modules/grpcio-status/default.nix
-+++ b/pkgs/development/python-modules/grpcio-status/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "grpcio-status";
--  version = "1.54.2";
-+  version = "1.57.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MlXL7Ft8cGyqPU3VhGBsCA5kFeFWMbsvYhXitwBVg20=";
-+    hash = "sha256-sJjamd8e6+WDN/j3jlDfmQJzzKzBIm/d60fFkOPfngI=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/development/python-modules/grpcio-tools/default.nix b/pkgs/development/python-modules/grpcio-tools/default.nix
-index 6012a9eb135c..78e3cdaae7f1 100644
---- a/pkgs/development/python-modules/grpcio-tools/default.nix
-+++ b/pkgs/development/python-modules/grpcio-tools/default.nix
-@@ -2,12 +2,12 @@
- 
- buildPythonPackage rec {
-   pname = "grpcio-tools";
--  version = "1.54.2";
-+  version = "1.57.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4RwsKu5T80CZLo5NalkXLLu9AZPxNR3pjE+BClBB1co=";
-+    hash = "sha256-LxYTDYac4n7NYjGUVHtkndZXMz7H6GRMxXHGRXgam4U=";
-   };
- 
-   postPatch = ''
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248533
+base-commit: b129f88a2ffbf0b266a77c9cec0a7dbb6d6c040c
