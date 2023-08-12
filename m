@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tvm: 0.12.0 -> 0.13.0
-Date: Sat, 12 Aug 2023 22:11:02 +0000
-Message-ID: <248790.patch.2bfc68a7774e@nixpkgs.nixlore.dev>
-In-Reply-To: <248790@nixpkgs.nixlore.dev>
-References: <248790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: re-add USE_SYSTEM_FREETYPE functionality
+Date: Sat, 12 Aug 2023 22:11:49 +0000
+Message-ID: <248753.c1676121426@nixpkgs.nixlore.dev>
+In-Reply-To: <248753@nixpkgs.nixlore.dev>
+References: <248753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248790/commits/2bfc68a7774e0727034061df6af1fd36bfe51296
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248753#issuecomment-1676121426
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/tvm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Did basic testing locally, built and ran the package, as well as ran the NixOS tests (`nix build .#nixosTests.musescore`). Cannot test for darwin or aarch64, but ofborg seem(ed) to be happy.
 
-diff --git a/pkgs/development/compilers/tvm/default.nix b/pkgs/development/compilers/tvm/default.nix
-index a26096b540fc..e72cc3cdb93a 100644
---- a/pkgs/development/compilers/tvm/default.nix
-+++ b/pkgs/development/compilers/tvm/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tvm";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "apache";
-     repo = "incubator-tvm";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-NHfYx45Zad+jsILR24c2U+Xmb2rKaTyl8xl5uxAFtak=";
-+    sha256 = "sha256-WG0vU3lxX5FNs0l37mTE1T7rSEEtfTEisE3cMphzeAk=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Edit: I also noticed that we aren't running MuseScore's cmake tests, could it be possible to get those running at some point?
