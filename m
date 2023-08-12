@@ -1,30 +1,20 @@
-From: "Matt Camp" <matt@aicampground.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] vimPlugins.nvim-search-and-replace: init at 2022-09-06
+Subject: [PATCH 0/1] [Backport release-23.05] linuxPackages.mwprocapture: 1.3.0.4328 -> 1.3.0.4373
 Date: Sat, 12 Aug 2023 19:25:23 +0000
-Message-ID: <248762.patch.3b36a4cd0fde@nixpkgs.nixlore.dev>
-In-Reply-To: <248762@nixpkgs.nixlore.dev>
-References: <248762@nixpkgs.nixlore.dev>
+Message-ID: <248763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248762/commits/3b36a4cd0fde81e7cf74396c1b6b69aec077c771
-X-GitHub-Login: usmcamp0811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248763
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.05`, triggered by a label in #247897.
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 7cd34550b10f..f80eb39a06b2 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -610,6 +610,7 @@ https://github.com/yorickpeterse/nvim-pqf/,HEAD,
- https://github.com/olrtg/nvim-rename-state/,HEAD,
- https://github.com/petertriho/nvim-scrollbar/,HEAD,
- https://github.com/dstein64/nvim-scrollview/,,
-+https://github.com/s1n7ax/nvim-search-and-replace/,HEAD,
- https://github.com/dcampos/nvim-snippy/,HEAD,
- https://github.com/ishan9299/nvim-solarized-lua/,,
- https://github.com/nvim-pack/nvim-spectre/,,
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248763
+base-commit: 3fe694c4156b84dac12627685c7ae592a71e2206
