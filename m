@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 23.7.3 -> 23.8.0
-Date: Sat, 12 Aug 2023 11:08:38 +0000
-Message-ID: <248633.merged.1691838518@nixpkgs.nixlore.dev>
-In-Reply-To: <248633@nixpkgs.nixlore.dev>
-References: <248633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: adding runtimeId to hooks for fsproj
+Date: Sat, 12 Aug 2023 11:09:28 +0000
+Message-ID: <248650.c1675857312@nixpkgs.nixlore.dev>
+In-Reply-To: <248650@nixpkgs.nixlore.dev>
+References: <248650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248633
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248650#issuecomment-1675857312
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90736f84bc97d859cb0447060cccd94eebf1bd06.
+> You can also add a check if `$project` points to a folder, to check if that folder contains csproj or fsproj files. This will match dotnet's logic.
+
+added the check for a folder with a project
