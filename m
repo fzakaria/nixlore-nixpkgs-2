@@ -1,40 +1,31 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprland: fix wrong patch location
-Date: Sat, 12 Aug 2023 18:45:14 +0000
-Message-ID: <248756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprland: fix wrong patch location
+Date: Sat, 12 Aug 2023 18:45:15 +0000
+Message-ID: <248756.patch.101b2b4eb7fa@nixpkgs.nixlore.dev>
+In-Reply-To: <248756@nixpkgs.nixlore.dev>
+References: <248756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248756/commits/101b2b4eb7faef77cdd523ad2d167f79f3621e05
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix https://github.com/NixOS/nixpkgs/pull/247008#discussion_r1292429750.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248756
-base-commit: bb72dfdb81dbcd338658a11c2e46e357b8b221a6
+ pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
+index 7b44e9cf5212..bd9232e32c07 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
+@@ -54,7 +54,7 @@ wlroots.overrideAttrs
+     patches =
+       (old.patches or [ ])
+       ++ (lib.optionals enableNvidiaPatches [
+-        "${hyprland.src}/nix/patches/nvidia.patch"
++        "${hyprland.src}/nix/patches/wlroots-nvidia.patch"
+       ]);
+ 
+     postPatch =
