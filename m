@@ -1,68 +1,44 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests.texlive.fixedHashes: init
-Date: Sat, 12 Aug 2023 17:41:42 +0000
-Message-ID: <248746.patch.decff786bcf3@nixpkgs.nixlore.dev>
-In-Reply-To: <248746@nixpkgs.nixlore.dev>
-References: <248746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub: avoid unreliable parallel building
+Date: Sat, 12 Aug 2023 17:43:24 +0000
+Message-ID: <248747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248746/commits/decff786bcf3e87d102202182787cbee71c52c55
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248747
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The assertion that all TeX Live packages have a fixed hash is time
-consuming and should only be checked when running tests.
----
- pkgs/test/texlive/default.nix                 | 21 +++++++++++++++++++
- .../tools/typesetting/tex/texlive/default.nix |  6 +-----
- 2 files changed, 22 insertions(+), 5 deletions(-)
+Otherwise, messages similar to the following sometimes appear and the build fails:
+    end-of-file within string
+    msgfilter: found 1 fatal error
 
-diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index 0691dad661d7..8ffa22edda92 100644
---- a/pkgs/test/texlive/default.nix
-+++ b/pkgs/test/texlive/default.nix
-@@ -513,4 +513,25 @@
-           echo "$errorText"
-           false
-         '');
-+
-+  # verify that all fixed hashes are present
-+  # this is effectively an eval-time assertion, converted into a derivation for
-+  # ease of testing
-+  fixedHashes = with lib; let
-+    combine = findFirst (p: (head p.pkgs).pname == "combine") { pkgs = []; } (head texlive.collection-latexextra.pkgs).tlDeps;
-+    all = concatLists (map (p: p.pkgs or []) (attrValues (removeAttrs texlive [ "bin" "combine" "combined" "tlpdb" ]))) ++ combine.pkgs;
-+    fods = filter (p: isDerivation p && p.tlType != "bin") all;
-+    errorText = concatMapStrings (p: optionalString (! p ? outputHash) "${p.pname + optionalString (p.tlType != "run") ("." + p.tlType)} does not have a fixed output hash\n") fods;
-+  in runCommand "texlive-test-fixed-hashes" {
-+    inherit errorText;
-+    passAsFile = [ "errorText" ];
-+  } ''
-+    if [[ -s "$errorTextPath" ]] ; then
-+      cat "$errorTextPath"
-+      echo Failed: some TeX Live packages do not have fixed output hashes. Please read UPGRADING.md for how to generate a new fixed-hashes.nix.
-+      exit 1
-+    else
-+      touch "$out"
-+    fi
-+  '';
- }
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 8dff1469a90d..85b58e7cbb07 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -601,11 +601,7 @@ let
- 
-   assertions = with lib;
-     assertMsg (tlpdbVersion.year == version.texliveYear) "TeX Live year in texlive does not match tlpdb.nix, refusing to evaluate" &&
--    assertMsg (tlpdbVersion.frozen == version.final) "TeX Live final status in texlive does not match tlpdb.nix, refusing to evaluate" &&
--    (!useFixedHashes ||
--      (let all = concatLists (catAttrs "pkgs" (attrValues tl));
--         fods = filter (p: isDerivation p && p.tlType != "bin") all;
--      in builtins.all (p: assertMsg (p ? outputHash) "The TeX Live package '${p.pname + lib.optionalString (p.tlType != "run") ("." + p.tlType)}' does not have a fixed output hash. Please read UPGRADING.md on how to build a new 'fixed-hashes.nix'.") fods));
-+    assertMsg (tlpdbVersion.frozen == version.final) "TeX Live final status in texlive does not match tlpdb.nix, refusing to evaluate";
- 
- in
-   tl // {
+This probably needs to be sent to upstream if it's not been done already. The problem arose on a cross-compiled system, not sure if it is specific to that.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248747
+base-commit: 08d242047cc34c9c624c8ae507211671cf45f464
