@@ -1,24 +1,40 @@
-From: "cyplo" <cyplo@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genpass: 0.5.1 -> 0.5.14
-Date: Sat, 12 Aug 2023 05:33:29 +0000
-Message-ID: <248619.c1675714441@nixpkgs.nixlore.dev>
-In-Reply-To: <248619@nixpkgs.nixlore.dev>
-References: <248619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox_decrypt: add missing build dependencies
+Date: Sat, 12 Aug 2023 05:36:24 +0000
+Message-ID: <248643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248619#issuecomment-1675714441
-X-GitHub-Login: cyplo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248643
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heya, `genpass` author here :) 
-Glad you're using my pet project !
+## Description of changes
 
-* upstream has indeed moved as part of my journey to selfhost all of my services, haven't got to updating nixos package yet
-* there's no new features or bugfixes in the new versions, it's mostly dependency updates and such plus some experiments that I don't feel constitute a stable release (hence it's still not 1.0)
-* I did not update nixos version of genpass, as I wanted to finish making some changes, like
-  * stabilise the CI to make sure all versions in nixos build and work as expected
-  * there were some changes to the cli flags and I am debating if I like them or not
+Add some missing build-time dependencies that will be needed when we are able to turn on stronger dependency validation.
 
-So kinda torn here, on one hand don't want to discourage contributions, on the other hand don't want to push half-baked software into nixos :)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248643
+base-commit: ac7f4710983438113882e2c6b98245253009b367
