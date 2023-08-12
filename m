@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] media-downloader: 3.2.1 -> 3.3.0
-Date: Sat, 12 Aug 2023 03:55:23 +0000
-Message-ID: <248488.merged.1691812523@nixpkgs.nixlore.dev>
-In-Reply-To: <248488@nixpkgs.nixlore.dev>
-References: <248488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mercury: 22.01.6 -> 22.01.7
+Date: Sat, 12 Aug 2023 04:24:32 +0000
+Message-ID: <248270.merged.1691814272@nixpkgs.nixlore.dev>
+In-Reply-To: <248270@nixpkgs.nixlore.dev>
+References: <248270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248488
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248270
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32d9157e1b90a9f056d893e986a310c1a2005212.
+Merged into master as 2bd1c0232819573273cbc7263d2dc136ec194ad7.
