@@ -1,45 +1,21 @@
-From: "figsoda" <figsoda@pm.me>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.16.3 -> 1.16.4
-Date: Sat, 12 Aug 2023 01:40:41 +0000
-Message-ID: <248615.patch.ec9c86cf599b@nixpkgs.nixlore.dev>
-In-Reply-To: <248615@nixpkgs.nixlore.dev>
-References: <248615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwvucontrol: init at 0.2
+Date: Sat, 12 Aug 2023 01:44:39 +0000
+Message-ID: <248602.c1675606189@nixpkgs.nixlore.dev>
+In-Reply-To: <248602@nixpkgs.nixlore.dev>
+References: <248602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248615/commits/ec9c86cf599bf5caf6c05114bd4693555c64cdb1
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248602#issuecomment-1675606189
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crate-ci/typos/compare/v1.16.3...v1.16.4
+![image](https://github.com/NixOS/nixpkgs/assets/15693688/4453e657-edf4-415b-b000-0fd19327665f)
 
-Changelog: https://github.com/crate-ci/typos/blob/v1.16.4/CHANGELOG.md
----
- pkgs/development/tools/typos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Works nice
 
-diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
-index 4c9c694d541e..57b23899155e 100644
---- a/pkgs/development/tools/typos/default.nix
-+++ b/pkgs/development/tools/typos/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.16.3";
-+  version = "1.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-64cVDW5sScQCpBsP/dyHbWppYuGRQwXloRsMHFKT4yw=";
-+    hash = "sha256-/LEE+54ppv/jkUgpuMReorQA9D4KAuPG04E8lIk7upA=";
-   };
- 
--  cargoHash = "sha256-Sad28iwsCpZPo/V6DlLA+pjq0T3yv8fRHXDCnRfFzPg=";
-+  cargoHash = "sha256-hvFDmtNweTXQEgu5ng/lBVu7OPnA8hA8h6HFvGxCJIE=";
- 
-   meta = with lib; {
-     description = "Source code spell checker";
+Only thing that I am not sure it's working properly is the GTK theme.
+
+Maybe GTK3 themes don't work as fallback for GTK4
