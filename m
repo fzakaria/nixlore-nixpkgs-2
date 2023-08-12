@@ -1,50 +1,49 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libraw: add patch for CVE-2023-1729
-Date: Sat, 12 Aug 2023 14:36:13 +0000
-Message-ID: <248729.patch.f40c84b14956@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libraw: add some key reverse dependencies to passthru.tests
+Date: Sat, 12 Aug 2023 14:36:14 +0000
+Message-ID: <248729.patch.39070fdc9b86@nixpkgs.nixlore.dev>
 In-Reply-To: <248729@nixpkgs.nixlore.dev>
 References: <248729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248729/commits/f40c84b14956cbbfd4da8503a9bf33c1495de4ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248729/commits/39070fdc9b861e776407a06546fcd77cfa842889
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libraw/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libraw/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
-index 26d7616ba8f0..bec526af8c1f 100644
+index bec526af8c1f..b03be435aac5 100644
 --- a/pkgs/development/libraries/libraw/default.nix
 +++ b/pkgs/development/libraries/libraw/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, lcms2, pkg-config }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, autoreconfHook
-+, lcms2
-+, pkg-config
-+}:
+@@ -5,6 +5,13 @@
+ , autoreconfHook
+ , lcms2
+ , pkg-config
++
++# for passthru.tests
++, deepin
++, freeimage
++, hdrmerge
++, imagemagick
++, python3
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "libraw";
-@@ -11,6 +18,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-K9mULf6V/TCl5Vu4iuIdSGF9HzQlgNQLRFHIpNbmAlY";
-   };
+@@ -34,6 +41,12 @@ stdenv.mkDerivation rec {
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-1729.patch";
-+      url = "https://github.com/LibRaw/LibRaw/commit/9ab70f6dca19229cb5caad7cc31af4e7501bac93.patch";
-+      hash = "sha256-OAyqphxvtSM15NI77HwtGTmTmP9YNu3xhZ6D1CceJ7I=";
-+    })
-+  ];
+   enableParallelBuilding = true;
+ 
++  passthru.tests = {
++    inherit imagemagick hdrmerge freeimage;
++    inherit (deepin) deepin-image-viewer;
++    inherit (python3.pkgs) rawkit;
++  };
 +
-   outputs = [ "out" "lib" "dev" "doc" ];
- 
-   propagatedBuildInputs = [ lcms2 ];
+   meta = with lib; {
+     description = "Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)";
+     homepage = "https://www.libraw.org/";
