@@ -1,17 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam hangs on startup, potentially because of Mesa 23.1.4
-Date: Sat, 12 Aug 2023 07:01:34 +0000
-Message-ID: <248439.c1675750610@nixpkgs.nixlore.dev>
-In-Reply-To: <248439@nixpkgs.nixlore.dev>
-References: <248439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.11 -> 2.11.1
+Date: Sat, 12 Aug 2023 07:19:54 +0000
+Message-ID: <248508.c1675757901@nixpkgs.nixlore.dev>
+In-Reply-To: <248508@nixpkgs.nixlore.dev>
+References: <248508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248439#issuecomment-1675750610
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248508#issuecomment-1675757901
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really don't think this is a mesa issue tbh. I even played VR with 23.1.4 yesterday and it was working fine.
+> I removed the commit.
 
-One factor that might be different is that I should still be running the Steam runtime beta in order to catch new pressure-vessel issues on NixOS early.
+Thanks. When you create a 2 commit PR with those changes you can ping me and I'll merge.
