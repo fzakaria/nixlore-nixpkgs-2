@@ -1,40 +1,67 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc2538-bsl: clean up dependencies and enable tests
-Date: Sat, 12 Aug 2023 01:28:17 +0000
-Message-ID: <248614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc2538-bsl: clean up dependencies and enable tests
+Date: Sat, 12 Aug 2023 01:28:18 +0000
+Message-ID: <248614.patch.59e66c1c5581@nixpkgs.nixlore.dev>
+In-Reply-To: <248614@nixpkgs.nixlore.dev>
+References: <248614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248614/commits/59e66c1c5581d4a15eb7a2ff442af18c61a475ff
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Clean up some unnecessary dependencies and enable tests using pytestCheckHook (setuptoolsCheckHook was not discovering the tests).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248614
-base-commit: 63b4872ef625dec9c1fc6d38c98c84f733cf8181
+ pkgs/tools/misc/cc2538-bsl/default.nix | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/cc2538-bsl/default.nix b/pkgs/tools/misc/cc2538-bsl/default.nix
+index 77280835fe06..b09aaa9c3b3e 100644
+--- a/pkgs/tools/misc/cc2538-bsl/default.nix
++++ b/pkgs/tools/misc/cc2538-bsl/default.nix
+@@ -1,8 +1,9 @@
+-{ lib, fetchFromGitHub, python3Packages }:
++{ lib, fetchFromGitHub, fetchpatch, python3Packages }:
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "cc2538-bsl";
+   version = "unstable-2022-08-03";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub rec {
+     owner = "JelmerT";
+@@ -11,7 +12,20 @@ python3Packages.buildPythonPackage rec {
+     hash = "sha256-fPY12kValxbJORi9xNyxzwkGpD9F9u3M1+aa9IlSiaE=";
+   };
+ 
+-  nativeBuildInputs = [ python3Packages.setuptools-scm ];
++  patches = [
++    # https://github.com/JelmerT/cc2538-bsl/pull/138
++    (fetchpatch {
++      name = "clean-up-install-dependencies.patch";
++      url = "https://github.com/JelmerT/cc2538-bsl/commit/bf842adf8e99a9eb8528579e5b85e59ee23be08d.patch";
++      hash = "sha256-XKQ0kfl8yFrSF5RosHY9OvJR18Fh0dmAN1FlfZ024ME=";
++    })
++  ];
++
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.1.dev0+g${lib.substring 0 7 src.rev}";
++
++  nativeBuildInputs = with python3Packages; [
++    setuptools-scm
++  ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+     intelhex
+@@ -19,7 +33,10 @@ python3Packages.buildPythonPackage rec {
+     python-magic
+   ];
+ 
+-  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.1.dev0+g${lib.substring 0 7 src.rev}";
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++    scripttest
++  ];
+ 
+   postInstall = ''
+     # Remove .py from binary
