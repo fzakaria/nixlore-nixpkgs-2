@@ -1,34 +1,30 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glog: disable broken test under clang
-Date: Sat, 12 Aug 2023 23:38:03 +0000
-Message-ID: <248537.rc1292544801@nixpkgs.nixlore.dev>
-In-Reply-To: <248537.patch.70cea510a802@nixpkgs.nixlore.dev>
-References: <248537@nixpkgs.nixlore.dev> <248537.patch.70cea510a802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst123: init at 0.4.1
+Date: Sat, 12 Aug 2023 23:51:09 +0000
+Message-ID: <248105.rc1292554225@nixpkgs.nixlore.dev>
+In-Reply-To: <248105.rc1290594353@nixpkgs.nixlore.dev>
+References: <248105@nixpkgs.nixlore.dev> <248105.rc1290594353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248537#discussion_r1292544801
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248105#discussion_r1292554225
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glog/default.nix b/pkgs/development/libraries/glog/default.nix
-> @@ -21,22 +21,30 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/audio/gst123/default.nix b/pkgs/applications/audio/gst123/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +      ] ++ lib.optionals stdenv.cc.isClang [
-> +        # Clang optimizes an expected allocation away.
-> +        # See https://github.com/google/glog/issues/937
-> +        "DeathNoAllocNewHook.logging"
-> +      ] ++ lib.optionals stdenv.isDarwin [
-> +        "logging_custom_prefix"
-> +        "logging"
-> +        "mock-log"
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "gst123";
+> +  version = "0.4.0";
+> +  src = fetchurl {
+> +    url = "https://github.com/swesterfeld/gst123/releases/download/${version}/gst123-${version}.tar.bz2";
+> +    sha256 = "sha256-ThE7Us1ZGNjrsG8DkdL3NXk9s6bcW6F3+krghRnJzAQ=";
+> +  };
 
-Unlike `ctest -E`, looks like the GTEST_FILTER needs the specific test case name:
-```suggestion
-        "LogBacktraceAt.DoesBacktraceAtRightLineWhenEnabled"
-```
+Usually it is not a good idea to rely on `.git`, since it is not a really stable interface.
+Also, for us on Nixpkgs, it introduces too much impurity.
 
-And `mock-log` seems to be segfaulting at init so unfortunately I think we would need a separate mechanism to disable that test file entirely, such as `ctest -E` as is done [here](https://github.com/NixOS/nixpkgs/blob/857f57ffd8202674eeaf602004a987c32efc0773/pkgs/tools/misc/hdf4/default.nix#L107-L115)
-
-With `LogBacktraceAt.DoesBacktraceAtRightLineWhenEnabled` and `mock-log` disabled, all the remaining tests pass for me on x86_64-darwin
+There are some flags we pass for those rare cases when `.git` is really needed, tho.
