@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mangohud: backport gcc-13 fix
-Date: Sat, 12 Aug 2023 21:22:25 +0000
-Message-ID: <248783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mangohud: backport gcc-13 fix
+Date: Sat, 12 Aug 2023 21:22:26 +0000
+Message-ID: <248783.patch.d97e83ff6f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <248783@nixpkgs.nixlore.dev>
+References: <248783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248783/commits/d97e83ff6f7e5565d0aa03d15c418e5f43887295
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,30 +22,33 @@ Without the change the build fails on `gcc-13` as:
     mangohud>   229 |    std::vector<std::uint32_t> fps_limit;
     mangohud>       |                     ^~~~~~~~
     mangohud>       |                     wint_t
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248783
-base-commit: fe53548a11b9dc28f605364ace485f37524027c7
+ pkgs/tools/graphics/mangohud/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
+index 877123951448..e64d2b457ba9 100644
+--- a/pkgs/tools/graphics/mangohud/default.nix
++++ b/pkgs/tools/graphics/mangohud/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitLab
+ , fetchFromGitHub
+ , fetchurl
++, fetchpatch
+ , substituteAll
+ , coreutils
+ , curl
+@@ -123,6 +124,13 @@ stdenv.mkDerivation (finalAttrs: {
+       libdbus = dbus.lib;
+       inherit hwdata;
+     })
++
++    # Pull gcc-13 build fix for nissing <cstdint>
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/flightlessmango/MangoHud/commit/3f8f036ee8773ae1af23dd0848b6ab487b5ac7de.patch";
++      hash = "sha256-qbNywAXAStGiVZ1LA5qZyNp4n28iNUuE4N69zXv2gmM=";
++    })
+   ];
+ 
+   postPatch = ''
