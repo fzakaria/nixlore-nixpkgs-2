@@ -1,15 +1,47 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "YarekTyshchenko" <YarekTyshchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: backport fix for missing newlines
-Date: Sat, 12 Aug 2023 22:42:41 +0000
-Message-ID: <248742.c1676131091@nixpkgs.nixlore.dev>
-In-Reply-To: <248742@nixpkgs.nixlore.dev>
-References: <248742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] JetBrains: 2023.1.4 -> 2023.2
+Date: Sat, 12 Aug 2023 22:52:27 +0000
+Message-ID: <248795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248742#issuecomment-1676131091
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248795
+X-GitHub-Login: YarekTyshchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why it's worth me maintaining this package if stuff is just going to get merged before I get a chance to come back home and review...
+## Description of changes
+
+Update JetBrains editors via script to 2023.2 mainly for Rider
+Some plugins were updated too.
+
+Newer version of Rider requires dotnet 7 sdk, which I switched to use from `dotnetCorePackages`.
+
+Release notes:
+- Rider: https://blog.jetbrains.com/dotnet/2023/08/02/rider-2023-2-release/
+- PhpStorm: https://blog.jetbrains.com/phpstorm/2023/08/phpstorm-2023-2-is-now-available/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248795
+base-commit: 64222deb8b5bb4b39fdd9ca82bb44f6b3672ab8d
