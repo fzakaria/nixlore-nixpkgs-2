@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 0.7.1 -> 0.7.3
-Date: Sat, 12 Aug 2023 18:57:12 +0000
-Message-ID: <248740.merged.1691866632@nixpkgs.nixlore.dev>
-In-Reply-To: <248740@nixpkgs.nixlore.dev>
-References: <248740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ablog: 0.10.33.post1 -> 0.11.14.post1
+Date: Sat, 12 Aug 2023 19:00:06 +0000
+Message-ID: <248589.merged.1691866806@nixpkgs.nixlore.dev>
+In-Reply-To: <248589@nixpkgs.nixlore.dev>
+References: <248589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248740
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248589
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc3d8dc79acfb149c46f2517334373e230d14437.
+Merged into master as 63157172a4bc6cb15e98c5b1bdd0a22cb2103c48.
