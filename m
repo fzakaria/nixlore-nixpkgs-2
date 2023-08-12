@@ -1,19 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.372 -> 0.373
-Date: Sat, 12 Aug 2023 21:33:34 +0000
-Message-ID: <248784.r1575437282@nixpkgs.nixlore.dev>
-In-Reply-To: <248784@nixpkgs.nixlore.dev>
-References: <248784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.248 -> 1.2.249
+Date: Sat, 12 Aug 2023 21:33:51 +0000
+Message-ID: <248678.merged.1691876031@nixpkgs.nixlore.dev>
+In-Reply-To: <248678@nixpkgs.nixlore.dev>
+References: <248678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248784#pullrequestreview-1575437282
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248678
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Merged into master as 72918e0eaaaec7033d57245aeba9ccded33b87b5.
