@@ -1,44 +1,41 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/path/tests: Fix test setup on darwin
-Date: Sat, 12 Aug 2023 04:40:27 +0000
-Message-ID: <248634.patch.4ca0d42df636@nixpkgs.nixlore.dev>
-In-Reply-To: <248634@nixpkgs.nixlore.dev>
-References: <248634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cminpack: 1.3.6 -> 1.3.8
+Date: Sat, 12 Aug 2023 04:43:51 +0000
+Message-ID: <248635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248634/commits/4ca0d42df63642da681c3e13810dfc91d99447a4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248635
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These statements are taken from the `lib/test/release.nix` tests,
-which previously also worked on darwin.
+## Description of changes
+Diff: https://github.com/devernay/cminpack/compare/v1.3.6...v1.3.8
 
-Unblocks https://github.com/NixOS/nix/pull/8569 when backported
+Changelog: https://github.com/devernay/cminpack/blob/v1.3.8/README.md#history
 
-(cherry picked from commit b8435108e1a4f3292e6631dbd8134810db1bec76)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- lib/path/tests/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/lib/path/tests/default.nix b/lib/path/tests/default.nix
-index 6b8e515f4330..50d40cdfa476 100644
---- a/lib/path/tests/default.nix
-+++ b/lib/path/tests/default.nix
-@@ -18,7 +18,14 @@ pkgs.runCommand "lib-path-tests" {
-   ];
- } ''
-   # Needed to make Nix evaluation work
--  export NIX_STATE_DIR=$(mktemp -d)
-+  export TEST_ROOT=$(pwd)/test-tmp
-+  export NIX_BUILD_HOOK=
-+  export NIX_CONF_DIR=$TEST_ROOT/etc
-+  export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
-+  export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
-+  export NIX_STATE_DIR=$TEST_ROOT/var/nix
-+  export NIX_STORE_DIR=$TEST_ROOT/store
-+  export PAGER=cat
- 
-   cp -r ${libpath} lib
-   export TEST_LIB=$PWD/lib
+GitHub: https://github.com/NixOS/nixpkgs/pull/248635
+base-commit: e60e943d157ddb5fcd28c78bb03017a3ea740050
