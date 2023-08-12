@@ -1,51 +1,102 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssm-agent: 3.0.755.0 -> 3.2.1297.0
-Date: Sat, 12 Aug 2023 12:14:09 +0000
-Message-ID: <248716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssm-agent: 3.0.755.0 -> 3.2.1297.0
+Date: Sat, 12 Aug 2023 12:14:10 +0000
+Message-ID: <248716.patch.d395dbee9435@nixpkgs.nixlore.dev>
+In-Reply-To: <248716@nixpkgs.nixlore.dev>
+References: <248716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248716/commits/d395dbee943550a1b637e3b7551c9d166620cea6
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update the package so we can build it with the latest version. All binaries seems to run but I do not have the environment needed to do actual functional tests.
-
 Release notes:
 https://github.com/aws/amazon-ssm-agent/blob/3.2.1297.0/RELEASENOTES.md
 
 Fixes #226907
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ssm-agent
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248716
-base-commit: 2ec41485ae1ca765333e753deddb1453c2ba21fa
+ .../networking/cluster/ssm-agent/default.nix  | 30 +++++++++++--------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/ssm-agent/default.nix b/pkgs/applications/networking/cluster/ssm-agent/default.nix
+index baf85847875c..5a0dc0d2d97e 100644
+--- a/pkgs/applications/networking/cluster/ssm-agent/default.nix
++++ b/pkgs/applications/networking/cluster/ssm-agent/default.nix
+@@ -3,7 +3,6 @@
+ , buildGoPackage
+ , makeWrapper
+ , fetchFromGitHub
+-, fetchpatch
+ , coreutils
+ , nettools
+ , dmidecode
+@@ -28,7 +27,7 @@ let
+ in
+ buildGoPackage rec {
+   pname = "amazon-ssm-agent";
+-  version = "3.0.755.0";
++  version = "3.2.1297.0";
+ 
+   goPackagePath = "github.com/aws/${pname}";
+ 
+@@ -38,7 +37,7 @@ buildGoPackage rec {
+     rev = version;
+     owner = "aws";
+     repo = "amazon-ssm-agent";
+-    hash = "sha256-yVQJL1MJ1JlAndlrXfEbNLQihlbLhSoQXTKzJMRzhao=";
++    hash = "sha256-zRs7RsShZPH3hb5MsADUNrTfHbJVwCELE9mCqEWaTng=";
+   };
+ 
+   patches = [
+@@ -48,16 +47,25 @@ buildGoPackage rec {
+     # They used constants from another package that I couldn't figure
+     # out how to resolve, so hardcoded the constants.
+     ./0002-version-gen-don-t-use-unnecessary-constants.patch
++  ];
++
++  # See the list https://github.com/aws/amazon-ssm-agent/blob/3.2.1297.0/makefile#L120-L138
++  # The updater is not built because it cannot work on NixOS
++  subPackages = [
++    "core"
++    "agent"
++    "agent/cli-main"
++    "agent/framework/processor/executer/outofproc/worker"
++    "agent/session/logging"
++    "agent/framework/processor/executer/outofproc/sessionworker"
++  ];
+ 
+-    (fetchpatch {
+-      name = "CVE-2022-29527.patch";
+-      url = "https://github.com/aws/amazon-ssm-agent/commit/0fe8ae99b2ff25649c7b86d3bc05fc037400aca7.patch";
+-      sha256 = "sha256-5g14CxhsHLIgs1Vkfw8FCKEJ4AebNqZKf3ZzoAN/T9U=";
+-    })
++  ldflags = [
++    "-s"
++    "-w"
+   ];
+ 
+   preConfigure = ''
+-    rm -r ./Tools/src/goreportcard
+     printf "#!/bin/sh\ntrue" > ./Tools/src/checkstyle.sh
+ 
+     substituteInPlace agent/platform/platform_unix.go \
+@@ -78,8 +86,6 @@ buildGoPackage rec {
+   '';
+ 
+   preBuild = ''
+-    cp -r go/src/${goPackagePath}/vendor/src go
+-
+     pushd go/src/${goPackagePath}
+ 
+     # Note: if this step fails, please patch the code to fix it! Please only skip
+@@ -95,8 +101,6 @@ buildGoPackage rec {
+   postBuild = ''
+     pushd go/bin
+ 
+-    rm integration-cli versiongenerator generator
+-
+     mv core amazon-ssm-agent
+     mv agent ssm-agent-worker
+     mv cli-main ssm-cli
