@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] File set combinators base: `lib.fileset.toSource`
-Date: Sat, 12 Aug 2023 06:05:58 +0000
-Message-ID: <245623.rc1292102409@nixpkgs.nixlore.dev>
-In-Reply-To: <245623.rc1283590904@nixpkgs.nixlore.dev>
-References: <245623@nixpkgs.nixlore.dev> <245623.rc1283590904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_6: installCheckPhase .bazelversion override
+Date: Sat, 12 Aug 2023 06:20:03 +0000
+Message-ID: <245860.r1574852701@nixpkgs.nixlore.dev>
+In-Reply-To: <245860@nixpkgs.nixlore.dev>
+References: <245860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#discussion_r1292102409
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245860#pullrequestreview-1574852701
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +
-> +in {
-> +
-> +  /*
-> +  Add the local files contained in `fileset` to the store as a single store path rooted at `root`.
-> +  The name of the store path is always "source".
-> +  The result can be turned to the store path string using string interpolation.
-> +  This allows a file set to be used as a source for derivations.
+Changes requested.
 
-Now reworded
+I think we should remove the `.bazelversion` file instead, that seems simpler and addresses a lower cause in the stack.
