@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icewm: 3.4.0 -> 3.4.1
-Date: Sat, 12 Aug 2023 07:41:39 +0000
-Message-ID: <248674.patch.099e8a1c698a@nixpkgs.nixlore.dev>
-In-Reply-To: <248674@nixpkgs.nixlore.dev>
-References: <248674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beautysh: patch "poetry" reference in pyproject.toml
+Date: Sat, 12 Aug 2023 07:43:04 +0000
+Message-ID: <248598.c1675769328@nixpkgs.nixlore.dev>
+In-Reply-To: <248598@nixpkgs.nixlore.dev>
+References: <248598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248674/commits/099e8a1c698ae9115fccfa8c041d8e31e60034a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248598#issuecomment-1675769328
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/icewm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 248598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index f3fca3c791d2..9e2041be1a47 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -41,13 +41,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "icewm";
--  version = "3.4.0";
-+  version = "3.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "ice-wm";
-     repo = "icewm";
-     rev = finalAttrs.version;
--    hash = "sha256-5RIjvmoqxMLnSW2P122rEa8MghWfwLHFtYgXwcFPF38=";
-+    hash = "sha256-KgdCgKR3KqDf9GONCBRkLpNLoOycE0y4UXxHxBqNudk=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages failed to build:
+
+- python311Packages.mdformat-beautysh
+- python311Packages.mdformat-beautysh.dist
+
+  4 packages built:
+
+- beautysh
+- beautysh.dist
+- python310Packages.mdformat-beautysh
+- python310Packages.mdformat-beautysh.dist
