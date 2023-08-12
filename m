@@ -1,40 +1,77 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.single-version: use poetry-core instead of poetry
-Date: Sat, 12 Aug 2023 03:15:47 +0000
-Message-ID: <248626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.single-version: use poetry-core instead of poetry
+Date: Sat, 12 Aug 2023 03:15:48 +0000
+Message-ID: <248626.patch.6e4ada5468cf@nixpkgs.nixlore.dev>
+In-Reply-To: <248626@nixpkgs.nixlore.dev>
+References: <248626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248626/commits/6e4ada5468cfe2ee7d70a9219563c29d31439e1a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While poetry-core was already being used during the build, the patch we used missed replacing poetry with poetry-core in one place in pyproject.toml. This PR fixes that and also proposes a patch upstream and fetches from it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248626
-base-commit: e67e1871ffd8597491fe9759b7bea43b1760f0fd
+ .../single-version/0001-set-poetry-core.patch | 21 -------------------
+ .../python-modules/single-version/default.nix | 15 +++++++++++--
+ 2 files changed, 13 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/single-version/0001-set-poetry-core.patch
+
+diff --git a/pkgs/development/python-modules/single-version/0001-set-poetry-core.patch b/pkgs/development/python-modules/single-version/0001-set-poetry-core.patch
+deleted file mode 100644
+index 4c6f869c0c27..000000000000
+--- a/pkgs/development/python-modules/single-version/0001-set-poetry-core.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-From d949b37151cd538d4c6a15e1ba6c1343f8bff76d Mon Sep 17 00:00:00 2001
+-From: "P. R. d. O" <d.ol.rod@protonmail.com>
+-Date: Mon, 6 Dec 2021 15:26:19 -0600
+-Subject: [PATCH] set poetry-core
+-
+----
+- pyproject.toml | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/pyproject.toml b/pyproject.toml
+-index d3fdc52..bd7ddc2 100644
+---- a/pyproject.toml
+-+++ b/pyproject.toml
+-@@ -27,4 +27,4 @@ black = "^19.10b0"
+-
+- [build-system]
+- requires = ["poetry>=0.12"]
+--build-backend = "poetry.masonry.api"
+-+build-backend = "poetry.core.masonry.api"
+---
+-2.33.1
+diff --git a/pkgs/development/python-modules/single-version/default.nix b/pkgs/development/python-modules/single-version/default.nix
+index b1ba4adfa120..53989afe94f8 100644
+--- a/pkgs/development/python-modules/single-version/default.nix
++++ b/pkgs/development/python-modules/single-version/default.nix
+@@ -1,4 +1,10 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, poetry-core, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch
++, poetry-core
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "single-version";
+@@ -13,7 +19,12 @@ buildPythonPackage rec {
+   };
+ 
+   patches = [
+-    ./0001-set-poetry-core.patch
++    # https://github.com/hongquan/single-version/pull/4
++    (fetchpatch {
++      name = "use-poetry-core.patch";
++      url = "https://github.com/hongquan/single-version/commit/0cdf9795cb0522e90a8dc00306f1ff7bb85621ad.patch";
++      hash = "sha256-eT9G1XvkNF0+NKgx+yN7ei53xIEMvnc7V/KtPLqlWik=";
++    })
+   ];
+ 
+   nativeBuildInputs = [ poetry-core ];
