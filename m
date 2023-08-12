@@ -1,13 +1,13 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Update hyprwm packages and nixos/hyprland
-Date: Sat, 12 Aug 2023 18:34:12 +0000
-Message-ID: <247008.rc1292429750@nixpkgs.nixlore.dev>
-In-Reply-To: <247008.patch.d2eddd374f53@nixpkgs.nixlore.dev>
-References: <247008@nixpkgs.nixlore.dev> <247008.patch.d2eddd374f53@nixpkgs.nixlore.dev>
+Date: Sat, 12 Aug 2023 18:35:41 +0000
+Message-ID: <247008.rc1292429851@nixpkgs.nixlore.dev>
+In-Reply-To: <247008.rc1292429750@nixpkgs.nixlore.dev>
+References: <247008@nixpkgs.nixlore.dev> <247008.rc1292429750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247008#discussion_r1292429750
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247008#discussion_r1292429851
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ++ (lib.optionals enableNvidiaPatches [
 > +        "${hyprland.src}/nix/patches/nvidia.patch"
 
-`nix/patches/nvidia.patch` does not exist, do you mean `nix/patches/wlroots-nvidia.patch` here? https://github.com/hyprwm/Hyprland/tree/main/nix/patches
+🤦 ...yes. I'll PR a fix.
