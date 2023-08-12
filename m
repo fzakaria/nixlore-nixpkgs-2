@@ -1,28 +1,17 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam hangs on startup, potentially because of Mesa 23.1.4
-Date: Sat, 12 Aug 2023 07:32:36 +0000
-Message-ID: <248439.c1675764421@nixpkgs.nixlore.dev>
-In-Reply-To: <248439@nixpkgs.nixlore.dev>
-References: <248439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 1.16.5 -> 1.17.0
+Date: Sat, 12 Aug 2023 07:43:08 +0000
+Message-ID: <248504.r1574897982@nixpkgs.nixlore.dev>
+In-Reply-To: <248504@nixpkgs.nixlore.dev>
+References: <248504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248439#issuecomment-1675764421
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248504#pullrequestreview-1574897982
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But how could
+Approved.
 
-> ```
-> $ nix shell nixpkgs#mesa-demos -c glxinfo | rg '(OpenGL version string:|Device:)'
->     Device: llvmpipe (LLVM 15.0.7, 256 bits) (0xffffffff)
-> OpenGL version string: 4.5 (Compatibility Profile) Mesa 23.1.4
-> $ nix shell nixpkgs#pkgsi686Linux.mesa-demos -c glxinfo | rg '(OpenGL version string:|Device:)'
->     Device: llvmpipe (LLVM 15.0.7, 256 bits) (0xffffffff)
-> OpenGL version string: 4.5 (Compatibility Profile) Mesa 23.1.4
-> ```
-
-&mdash; https://github.com/NixOS/nixpkgs/issues/248439#issuecomment-1675509492
-
-not be a Mesa issue?
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
