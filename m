@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dataclass-wizard: init at 0.22.2
-Date: Sat, 12 Aug 2023 00:45:39 +0000
-Message-ID: <247421.merged.1691801139@nixpkgs.nixlore.dev>
-In-Reply-To: <247421@nixpkgs.nixlore.dev>
-References: <247421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-roborock: 0.32.0 -> 0.32.2
+Date: Sat, 12 Aug 2023 01:11:36 +0000
+Message-ID: <247296.merged.1691802696@nixpkgs.nixlore.dev>
+In-Reply-To: <247296@nixpkgs.nixlore.dev>
+References: <247296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247421
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247296
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efc9780007dc2e3548907c2aec9e69249598b158.
+Merged into home-assistant as 0d0a8352e5109bc4d9f5f9192ab62c10e41076bc.
