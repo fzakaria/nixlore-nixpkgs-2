@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: unstable-2023-01-17 -> unstable-2024-03-16
-Date: Sat, 12 Aug 2023 08:20:55 +0000
-Message-ID: <248456.r1574925244@nixpkgs.nixlore.dev>
-In-Reply-To: <248456@nixpkgs.nixlore.dev>
-References: <248456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/liquidsoap: restart always
+Date: Sat, 12 Aug 2023 08:21:36 +0000
+Message-ID: <248521.merged.1691828496@nixpkgs.nixlore.dev>
+In-Reply-To: <248521@nixpkgs.nixlore.dev>
+References: <248521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248456#pullrequestreview-1574925244
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248521
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not appear to build on darwin, please mark it as [broken](https://nixos.org/manual/nixpkgs/stable/index.html#var-meta-broken) (or fix it)
+Merged into master as 5522989d34c2d689b79716964cb1b343b87f2bfe.
