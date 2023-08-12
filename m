@@ -1,44 +1,80 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] sysstat: add patch for CVE-2023-33204
-Date: Sat, 12 Aug 2023 22:01:01 +0000
-Message-ID: <248788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sysstat: add patch for CVE-2023-33204
+Date: Sat, 12 Aug 2023 22:01:02 +0000
+Message-ID: <248788.patch.87e5632cd0db@nixpkgs.nixlore.dev>
+In-Reply-To: <248788@nixpkgs.nixlore.dev>
+References: <248788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248788/commits/87e5632cd0dbd3cd9b5178ed67068839e370eb0b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-33204
-
-See  #248751 for unstable.
-
-Also built `pkgsMusl`, `pkgsStatic`, `pkgsCross.aarch64-multiplatform` variants successfully.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248788
-base-commit: efeed708ece1a9f4ae0506ae4a4d7da264a74102
+ .../linux/sysstat/CVE-2023-33204.patch        | 34 +++++++++++++++++++
+ pkgs/os-specific/linux/sysstat/default.nix    |  9 ++++-
+ 2 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/sysstat/CVE-2023-33204.patch
+
+diff --git a/pkgs/os-specific/linux/sysstat/CVE-2023-33204.patch b/pkgs/os-specific/linux/sysstat/CVE-2023-33204.patch
+new file mode 100644
+index 000000000000..37f18c4a5f5d
+--- /dev/null
++++ b/pkgs/os-specific/linux/sysstat/CVE-2023-33204.patch
+@@ -0,0 +1,34 @@
++a composite of 954ff2e2673cef48f0ed44668c466eab041db387 and its merge
++commit 6f8dc568e6ab072bb8205b732f04e685bf9237c0 which includes a fixup.
++github's `.patch` urls don't handle this case well, hence patch is
++in-repo.
++
++diff --git a/common.c b/common.c
++index a3d31a5f..8c3d28af 100644
++--- a/common.c
+++++ b/common.c
++@@ -447,15 +447,17 @@ int check_dir(char *dirname)
++ void check_overflow(unsigned int val1, unsigned int val2,
++ 		    unsigned int val3)
++ {
++-	if ((unsigned long long) val1 * (unsigned long long) val2 *
++-	    (unsigned long long) val3 > UINT_MAX) {
+++	if ((val1 != 0) && (val2 != 0) && (val3 != 0) &&
+++	    (((unsigned long long) UINT_MAX / (unsigned long long) val1 <
+++	      (unsigned long long) val2) ||
+++	     ((unsigned long long) UINT_MAX / ((unsigned long long) val1 * (unsigned long long) val2) <
+++	      (unsigned long long) val3))) {
++ #ifdef DEBUG
++-		fprintf(stderr, "%s: Overflow detected (%llu). Aborting...\n",
++-			__FUNCTION__, (unsigned long long) val1 * (unsigned long long) val2 *
++-			(unsigned long long) val3);
+++		fprintf(stderr, "%s: Overflow detected (%u,%u,%u). Aborting...\n",
+++			__FUNCTION__, val1, val2, val3);
++ #endif
++-	exit(4);
++-		}
+++		exit(4);
+++	}
++ }
++ 
++ #ifndef SOURCE_SADC
+diff --git a/pkgs/os-specific/linux/sysstat/default.nix b/pkgs/os-specific/linux/sysstat/default.nix
+index ce7aa5f753f2..b92f31972678 100644
+--- a/pkgs/os-specific/linux/sysstat/default.nix
++++ b/pkgs/os-specific/linux/sysstat/default.nix
+@@ -22,7 +22,14 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "SYSCONFIG_DIR=$(out)/etc" "IGNORE_FILE_ATTRIBUTES=y" "CHOWN=true" ];
+   installTargets = [ "install_base" "install_nls" "install_man" ];
+ 
+-  patches = [ ./install.patch ];
++  patches = [
++    # 12.6.2 already addresses CVE-2022-39377 (see
++    # c1e631eddc50c04e4dcea169ba396bee2bd6b0ab and
++    # following commits), though helpfully this is
++    # not mentioned anywhere
++    ./CVE-2023-33204.patch
++    ./install.patch
++  ];
+ 
+   meta = {
+     homepage = "http://sebastien.godard.pagesperso-orange.fr/";
