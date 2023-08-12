@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/install-tools: Add manpages to packages instead of seperating them
-Date: Sat, 12 Aug 2023 17:22:13 +0000
-Message-ID: <248701.c1676016478@nixpkgs.nixlore.dev>
-In-Reply-To: <248701@nixpkgs.nixlore.dev>
-References: <248701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 8.0.3 -> 8.0.4
+Date: Sat, 12 Aug 2023 17:26:10 +0000
+Message-ID: <248659.c1676019577@nixpkgs.nixlore.dev>
+In-Reply-To: <248659@nixpkgs.nixlore.dev>
+References: <248659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248701#issuecomment-1676016478
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248659#issuecomment-1676019577
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth thanks for the notice. @infinisil's PR seems to be mostly about "how to contribute to docuemtation about *Nixpkgs'*", rather then "how to contribute to docuemtation about NixOS". Hence I'm fairly sure no conflicts will arise as the files he touches there do not intersect with the files changed here.
+CVE-2023-3180
+CVE-2023-3354
+CVE-2023-3255
