@@ -1,40 +1,46 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.cwlformat: fix build after ruamel-yaml update
-Date: Sat, 12 Aug 2023 04:00:05 +0000
-Message-ID: <248630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.cwlformat: fix build after ruamel-yaml update
+Date: Sat, 12 Aug 2023 04:00:06 +0000
+Message-ID: <248630.patch.920915eaec56@nixpkgs.nixlore.dev>
+In-Reply-To: <248630@nixpkgs.nixlore.dev>
+References: <248630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248630/commits/920915eaec56cde7c0ed7543ddb99ae55dddee84
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-After a recent ruamel-yaml update from 0.17.21 to 0.17.32, cwlformat's tests started failing. This happens because ruamel-yaml improved how it outputs multiline strings. This PR fixes the build by pulling in a patch submitted upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248630
-base-commit: 32d9157e1b90a9f056d893e986a310c1a2005212
+ pkgs/development/python-modules/cwlformat/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/cwlformat/default.nix b/pkgs/development/python-modules/cwlformat/default.nix
+index 28da8e50beeb..0703175d0275 100644
+--- a/pkgs/development/python-modules/cwlformat/default.nix
++++ b/pkgs/development/python-modules/cwlformat/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pytestCheckHook
+ , pythonOlder
+ , ruamel-yaml
+@@ -20,6 +21,15 @@ buildPythonPackage rec {
+     hash = "sha256-FI8hUgb/KglTkubZ+StzptoSsYal71ITyyFNg7j48yk=";
+   };
+ 
++  patches = [
++    # https://github.com/rabix/cwl-format/pull/21
++    (fetchpatch {
++      name = "fix-for-ruamel-yaml-0.17.23.patch";
++      url = "https://github.com/rabix/cwl-format/commit/9d54330c73c454d2ccacd55e2d51a4145f282041.patch";
++      hash = "sha256-TZGK7T2gzxMvreCLtl3nkuPrqL2KzgrO3yCNmd5lY3g=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     ruamel-yaml
+   ];
