@@ -1,40 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] home-assistant: 2023.8.1 -> 2023.8.2
-Date: Sat, 12 Aug 2023 01:13:19 +0000
-Message-ID: <248613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python310Packages.opower: 0.0.26 -> 0.0.26
+Date: Sat, 12 Aug 2023 01:13:20 +0000
+Message-ID: <248613.patch.6826f4293ea8@nixpkgs.nixlore.dev>
+In-Reply-To: <248613@nixpkgs.nixlore.dev>
+References: <248613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248613/commits/6826f4293ea8acc8385d3b47b6d3e290522dd755
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.8.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/tronikos/opower/compare/refs/tags/v0.0.26...v0.0.26
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248613
-base-commit: 7a3ceeea58db59bccc2866d2982c401952bcdc0b
+ pkgs/development/python-modules/opower/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
+index 299de618087f..dc9b5c1d9c5f 100644
+--- a/pkgs/development/python-modules/opower/default.nix
++++ b/pkgs/development/python-modules/opower/default.nix
+@@ -3,6 +3,7 @@
+ , arrow
+ , buildPythonPackage
+ , fetchFromGitHub
++, pyotp
+ , pytestCheckHook
+ , pythonOlder
+ , pythonRelaxDepsHook
+@@ -11,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "opower";
+-  version = "0.0.20";
++  version = "0.0.26";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
+     owner = "tronikos";
+     repo = "opower";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-hb+TVnCAAnsoKPk9N1bDXj463CErp7nn2cteOumKhLs=";
++    hash = "sha256-W2lzMyu9N1ZLLaxoI8JLthtF7Zj3si1/mEVn5NrAlfU=";
+   };
+ 
+   pythonRemoveDeps = [
+@@ -36,6 +37,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     aiohttp
+     arrow
++    pyotp
+   ];
+ 
+   nativeCheckInputs = [
