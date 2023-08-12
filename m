@@ -1,40 +1,81 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] svtplay-dl: 4.24 -> 4.25
-Date: Sat, 12 Aug 2023 08:56:19 +0000
-Message-ID: <248688.patch.b11de63958e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pytrainer: 2.1.0 -> 2.2.1
+Date: Sat, 12 Aug 2023 08:56:20 +0000
+Message-ID: <248688.patch.e57524ba591f@nixpkgs.nixlore.dev>
 In-Reply-To: <248688@nixpkgs.nixlore.dev>
 References: <248688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248688/commits/b11de63958e7ad285acf88475c671998d767a5ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248688/commits/e57524ba591fb714788823e5a5ef82505d3ac669
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The new version supports SQLAlchemy version >2 allowing us to remove
+the custom version.
 ---
- pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/pytrainer/default.nix | 29 ++++++++------------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
-index 4b529d5bd550..d91d3b44933c 100644
---- a/pkgs/tools/misc/svtplay-dl/default.nix
-+++ b/pkgs/tools/misc/svtplay-dl/default.nix
-@@ -15,7 +15,7 @@ let
-     python pytest nose cryptography pyyaml requests mock requests-mock
-     python-dateutil setuptools;
+diff --git a/pkgs/applications/misc/pytrainer/default.nix b/pkgs/applications/misc/pytrainer/default.nix
+index 28969a777e94..22ee11082f15 100644
+--- a/pkgs/applications/misc/pytrainer/default.nix
++++ b/pkgs/applications/misc/pytrainer/default.nix
+@@ -23,33 +23,21 @@ let
+       matplotlib = super.matplotlib.override {
+         enableGtk3 = true;
+       };
+-      sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: rec {
+-        version = "1.4.46";
+-        src = fetchPypi {
+-          pname = "SQLAlchemy";
+-          inherit version;
+-          hash = "sha256-aRO4JH2KKS74MVFipRkx4rQM6RaB8bbxj2lwRSAMSjA=";
+-        };
+-        disabledTestPaths = [
+-           "test/aaa_profiling"
+-           "test/ext/mypy"
+-        ];
+-      });
+     });
+   };
+ in python.pkgs.buildPythonApplication rec {
+   pname = "pytrainer";
+-  version = "2.1.0";
++  version = "2.2.1";
  
--  version = "4.24";
-+  version = "4.25";
- 
- in
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "spaam";
-     repo = "svtplay-dl";
-     rev = version;
--    hash = "sha256-ZUQi0KWnzIlEbFNTouJkd7cE5KPdrKZQfzwo4OeQZU4=";
-+    hash = "sha256-vYcBK7jgoBEC7dZ+5osJ/Q85wSNLXO02wcv9GHaa0Ds=";
+   src = fetchFromGitHub {
+     owner = "pytrainer";
+     repo = "pytrainer";
+     rev = "v${version}";
+-    sha256 = "sha256-U2SVQKkr5HF7LB0WuCZ1xc7TljISjCNO26QUDGR+W/4=";
++    hash = "sha256-t61vHVTKN5KsjrgbhzljB7UZdRask7qfYISd+++QbV0=";
    };
  
-   pythonPaths = [ cryptography pyyaml requests ];
+   propagatedBuildInputs = with python.pkgs; [
+-    sqlalchemy-migrate
++    sqlalchemy
+     python-dateutil
+     matplotlib
+     lxml
+@@ -85,10 +73,17 @@ in python.pkgs.buildPythonApplication rec {
+     psycopg2
+   ]);
+ 
++  postPatch = ''
++    substituteInPlace pytrainer/platform.py \
++        --replace 'sys.prefix' "\"$out\""
++  '';
++
+   checkPhase = ''
+-    env HOME=$TEMPDIR TZDIR=${tzdata}/share/zoneinfo \
++    env \
++      HOME=$TEMPDIR \
++      TZDIR=${tzdata}/share/zoneinfo \
+       TZ=Europe/Kaliningrad \
+-      LC_ALL=en_US.UTF-8 \
++      LC_TIME=C \
+       xvfb-run -s '-screen 0 800x600x24' \
+       ${python.interpreter} setup.py test
+   '';
