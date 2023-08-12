@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librosa: fix test broken scipy
-Date: Sat, 12 Aug 2023 20:11:17 +0000
-Message-ID: <248772.c1676082368@nixpkgs.nixlore.dev>
-In-Reply-To: <248772@nixpkgs.nixlore.dev>
-References: <248772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idasen: replace reference to poetry with poetry-core
+Date: Sat, 12 Aug 2023 20:12:37 +0000
+Message-ID: <248754.merged.1691871157@nixpkgs.nixlore.dev>
+In-Reply-To: <248754@nixpkgs.nixlore.dev>
+References: <248754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248772#issuecomment-1676082368
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248754
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/librosa/librosa/issues/1737
+Merged into master as 16db090af7de7a196ca84e52c3dfb95477cd6a54.
