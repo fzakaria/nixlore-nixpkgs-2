@@ -1,15 +1,17 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] JetBrains: 2023.1.4 -> 2023.2
-Date: Sat, 12 Aug 2023 23:22:08 +0000
-Message-ID: <248795.c1676141791@nixpkgs.nixlore.dev>
-In-Reply-To: <248795@nixpkgs.nixlore.dev>
-References: <248795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] sysstat: add patch for CVE-2023-33204
+Date: Sat, 12 Aug 2023 23:25:52 +0000
+Message-ID: <248788.r1575494863@nixpkgs.nixlore.dev>
+In-Reply-To: <248788@nixpkgs.nixlore.dev>
+References: <248788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248795#issuecomment-1676141791
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248788#pullrequestreview-1575494863
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/247219
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
