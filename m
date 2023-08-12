@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] librewolf-unwrapped: 116.0-1 -> 116.0.2-1
-Date: Sat, 12 Aug 2023 21:10:59 +0000
-Message-ID: <248766.merged.1691874659@nixpkgs.nixlore.dev>
-In-Reply-To: <248766@nixpkgs.nixlore.dev>
-References: <248766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.71.2 -> 1.72.0
+Date: Sat, 12 Aug 2023 21:12:18 +0000
+Message-ID: <248639.merged.1691874738@nixpkgs.nixlore.dev>
+In-Reply-To: <248639@nixpkgs.nixlore.dev>
+References: <248639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248766
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248639
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as efeed708ece1a9f4ae0506ae4a4d7da264a74102.
+Merged into master as fe53548a11b9dc28f605364ace485f37524027c7.
