@@ -1,82 +1,43 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "saori-yuko" <saori-yuko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: re-add USE_SYSTEM_FREETYPE functionality
-Date: Sat, 12 Aug 2023 22:35:13 +0000
-Message-ID: <248753.c1676128536@nixpkgs.nixlore.dev>
-In-Reply-To: <248753@nixpkgs.nixlore.dev>
-References: <248753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pkgs/misc/cups/drivers: add brother mfcj1205w
+Date: Sat, 12 Aug 2023 22:36:30 +0000
+Message-ID: <248793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248753#issuecomment-1676128536
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248793
+X-GitHub-Login: saori-yuko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm all the tests seem to fail with the same error:
-```
-musescore> running tests
-musescore> check flags: -j16 test
-musescore> [0/1] Running tests...
-musescore> Test project /build/source/build
-musescore>       Start  1: global_tests
-musescore>       Start  2: accessibility_tests
-musescore>       Start  3: audio_test
-musescore>       Start  4: draw_tests
-musescore>       Start  5: mpe_test
-musescore>       Start  6: ui_tests
-musescore>       Start  7: braille_tests
-musescore>       Start  8: diagnostics_tests
-musescore>       Start  9: engraving_tests
-musescore>       Start 10: iex_bb_tests
-musescore>       Start 11: iex_bww_tests
-musescore>       Start 12: iex_capella_tests
-musescore>       Start 13: iex_midi_tests
-musescore>       Start 14: iex_musicxml_tests
-musescore>       Start 15: iex_guitarpro_tests
-musescore>       Start 16: plugins_tests
-musescore>  1/17 Test #15: iex_guitarpro_tests ..............Subprocess aborted***Exception:   0.11 sec
-musescore> qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-musescore> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-musescore> Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx.
-musescore>       Start 17: project_test
-musescore>  2/17 Test  #3: audio_test .......................Subprocess aborted***Exception:   0.12 sec
-musescore> qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-musescore> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-musescore> Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx.
+## Description of changes
 
-...
-musescore> 16/17 Test  #9: engraving_tests ..................Subprocess aborted***Exception:   0.13 sec
-musescore> qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-musescore> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-musescore> Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx.
-musescore> 17/17 Test #17: project_test .....................Subprocess aborted***Exception:   0.22 sec
-musescore> qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-musescore> This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-musescore> Available platform plugins are: wayland-egl, wayland, wayland-xcomposite-egl, wayland-xcomposite-glx.
-musescore> 0% tests passed, 17 tests failed out of 17
-musescore> Total Test time (real) =   0.35 sec
-musescore> The following tests FAILED:
-musescore>        1 - global_tests (Subprocess aborted)
-musescore>        2 - accessibility_tests (Subprocess aborted)
-musescore>        3 - audio_test (Subprocess aborted)
-musescore>        4 - draw_tests (Subprocess aborted)
-musescore>        5 - mpe_test (Subprocess aborted)
-musescore>        6 - ui_tests (Subprocess aborted)
-musescore>        7 - braille_tests (Subprocess aborted)
-musescore>        8 - diagnostics_tests (Subprocess aborted)
-musescore>        9 - engraving_tests (Subprocess aborted)
-musescore>       10 - iex_bb_tests (Subprocess aborted)
-musescore>       11 - iex_bww_tests (Subprocess aborted)
-musescore>       12 - iex_capella_tests (Subprocess aborted)
-musescore>       13 - iex_midi_tests (Subprocess aborted)
-musescore>       14 - iex_musicxml_tests (Subprocess aborted)
-musescore>       15 - iex_guitarpro_tests (Subprocess aborted)
-musescore>       16 - plugins_tests (Subprocess aborted)
-musescore>       17 - project_test (Subprocess aborted)
-musescore> Errors while running CTest
-musescore> FAILED: CMakeFiles/test.util
-musescore> cd /build/source/build && /nix/store/p6nyqsw5qbg114gprcj4ci8j4nx9nhnb-cmake-3.26.4/bin/ctest --force-new-ctest-process
-musescore> ninja: build stopped: subcommand failed.
-```
+This adds the printer driver for the Brother mfcj1205w.
+It combines the cups-wrapper and the driver in one file which allows
+sharing common variables and making it less error-prone than the other
+Brother drivers in repository.
 
-Not sure if these are all the tests there are to run, given https://github.com/musescore/MuseScore/blob/efd683db329e2588a04d1828a2c3b140d0a25a55/CMakeLists.txt#L48-L49
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248793
+base-commit: 6e4c7e10232106084dc24fadfcf5b5550604b201
