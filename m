@@ -1,27 +1,27 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] buildFlutterApplication: Wrap buildDartApplication
-Date: Sat, 12 Aug 2023 15:57:29 +0000
-Message-ID: <231483.rc1292355724@nixpkgs.nixlore.dev>
-In-Reply-To: <231483.rc1199211854@nixpkgs.nixlore.dev>
-References: <231483@nixpkgs.nixlore.dev> <231483.rc1199211854@nixpkgs.nixlore.dev>
+Date: Sat, 12 Aug 2023 15:59:52 +0000
+Message-ID: <231483.rc1292356098@nixpkgs.nixlore.dev>
+In-Reply-To: <231483.rc1199212955@nixpkgs.nixlore.dev>
+References: <231483@nixpkgs.nixlore.dev> <231483.rc1199212955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231483#discussion_r1292355724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231483#discussion_r1292356098
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dart/build-dart-application/hooks/dart-fixup-hook.sh b/pkgs/build-support/dart/build-dart-application/hooks/dart-fixup-hook.sh
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+> @@ -29,131 +17,54 @@ let
 > [...]
-> +
-> +    echo "Providing runtime dependencies"
-> +    if [[ ! -z "$runtimeDependencyLibraryPath" ]]; then
-> +        # Add runtime library dependencies to the LD_LIBRARY_PATH.
-> +        # For some reason, the RUNPATH of the executable is not used to load dynamic libraries in dart:ffi with DynamicLibrary.open().
-> +        #
-> +        # This could alternatively be fixed with patchelf --add-needed, but this would cause all the libraries to be opened immediately,
-> +        # which is not what application authors expect.
+> 
+> -    passthru = {
+> -      inherit (deps) depsListFile;
+> -    };
+> -  });
+> +    # remove stuff like /build/source/packages/ubuntu_desktop_installer/linux/flutter/ephemeral
+> +    for f in $(find $out/app -executable -type f); do
+> +      if patchelf --print-rpath "$f" | grep /build; then # this ignores static libs (e,g. libapp.so) also
 
-Good point, but not a requirement to finish the PR as this would expand the scope of the PR.
+The /build folder is not used on macOS, so that would be good to fix. But in another PR.
