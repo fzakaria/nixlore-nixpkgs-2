@@ -1,15 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustywind: 0.17.0 -> 0.18.0
-Date: Sat, 12 Aug 2023 13:39:51 +0000
-Message-ID: <248597.c1675921620@nixpkgs.nixlore.dev>
-In-Reply-To: <248597@nixpkgs.nixlore.dev>
-References: <248597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/install-tools: Add manpages to packages instead of seperating them
+Date: Sat, 12 Aug 2023 13:43:30 +0000
+Message-ID: <248701.r1575148971@nixpkgs.nixlore.dev>
+In-Reply-To: <248701@nixpkgs.nixlore.dev>
+References: <248701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248597#issuecomment-1675921620
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248701#pullrequestreview-1575148971
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nice catch!
+I like this. They're increasingly like normal packages, which I think is much nicer.
+Can't test it now, but otherwise lgtm.
