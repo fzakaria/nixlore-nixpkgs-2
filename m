@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libstrangle: pull gcc-13 fix pending upstream inclusion
-Date: Sat, 12 Aug 2023 19:59:25 +0000
-Message-ID: <248771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libstrangle: pull gcc-13 fix pending upstream inclusion
+Date: Sat, 12 Aug 2023 19:59:26 +0000
+Message-ID: <248771.patch.c9791d9a0b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <248771@nixpkgs.nixlore.dev>
+References: <248771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248771/commits/c9791d9a0b9a253fa5cc1c9f2c9fe27a88ef1bd5
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,30 +19,33 @@ Without thenc change build on `gcc-13` fails as:
       this is probably fixable by adding '#include <cstdio>'
        40 | #include "limiter.h"
       +++ |+#include <cstdio>
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248771
-base-commit: 7ac0e3ae29a0950e18a8ad5d1a8a97d3bedf353f
+ pkgs/tools/X11/libstrangle/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/libstrangle/default.nix b/pkgs/tools/X11/libstrangle/default.nix
+index 037c878bd12e..218f75f67cb9 100644
+--- a/pkgs/tools/X11/libstrangle/default.nix
++++ b/pkgs/tools/X11/libstrangle/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitLab, libGL, libX11 }:
++{ lib, stdenv, fetchFromGitLab, fetchpatch, libGL, libX11 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libstrangle";
+@@ -16,7 +16,14 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "prefix=" "DESTDIR=$(out)" ];
+ 
+   patches = [
+-      ./nixos.patch
++    ./nixos.patch
++    # Pull the fix pending upstream inclusion for gcc-13:
++    #   https://gitlab.com/torkel104/libstrangle/-/merge_requests/29
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://gitlab.com/torkel104/libstrangle/-/commit/4e17025071de1d99630febe7270b4f63056d0dfa.patch";
++      hash = "sha256-AKMHAZhCPcn62pi4fBGhw2r8SNSkCDMUCpR3IlmJ7wQ=";
++    })
+   ];
+ 
+   postPatch = ''
