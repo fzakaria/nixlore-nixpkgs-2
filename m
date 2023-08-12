@@ -1,42 +1,103 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.combine: add paperSize parameter for setting paper sizes
-Date: Sat, 12 Aug 2023 19:44:57 +0000
-Message-ID: <248768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.combine: add paperSize parameter for setting paper sizes
+Date: Sat, 12 Aug 2023 19:44:58 +0000
+Message-ID: <248768.patch.e19ba1c5dcdc@nixpkgs.nixlore.dev>
+In-Reply-To: <248768@nixpkgs.nixlore.dev>
+References: <248768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248768/commits/e19ba1c5dcdc2df4e1d0ae1483515cbb2a230cb0
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add a new parameter `paperSize` to `texlive.combine` with for setting the default paper size, either for all programs at once (with a string), or with different values per program (with an attribute set).
-
-We should probably come up with a test for this.
-
-PS: I hope that calling a single function in the module `TeXLive::TLPaper` does not make Nixpkgs GPL2!
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248768
-base-commit: f03d4e0eec54bd1b344977bfc172446c56c95987
+ doc/languages-frameworks/texlive.section.md   | 23 +++++++++++++++++++
+ .../tools/typesetting/tex/texlive/combine.nix | 22 +++++++++++++++++-
+ 2 files changed, 44 insertions(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+index a4c81daa54bb..1823259caae0 100644
+--- a/doc/languages-frameworks/texlive.section.md
++++ b/doc/languages-frameworks/texlive.section.md
+@@ -28,6 +28,29 @@ Since release 15.09 there is a new TeX Live packaging that lives entirely under
+   }
+   ```
+ 
++- To configure the default page size, pass `paperSize`:
++
++  ```nix
++  texlive.combine {
++    # inherit (texlive) whatever-you-want;
++    paperSize = "letter"; # a4 or letter
++  }
++  ```
++
++  The argument `paperSize` can also be an attribute set, specifying different page sizes for different programs:
++
++  ```nix
++  texlive.combine {
++    # inherit (texlive) whatever-you-want;
++    paperSize = {
++      "dvipdfmx" = "legal";
++      "psutils" = "letter";
++    };
++  }
++  ```
++
++  The full list of supported programs and paper sizes can be found in `$TEXMFROOT/tlpkg/TeXLive/TLPaper.pm`.
++
+ - You can list packages e.g. by `nix repl`.
+ 
+   ```ShellSession
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 8d4c2998d6d4..e1f4516075d8 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -5,10 +5,15 @@ args@{
+                     || pkg.hasManpages or false)
+ , extraName ? "combined"
+ , extraVersion ? ""
++
++, paperSize ? null # "a4", "letter", or attribute set { context = letter"; dvipdfmx = "legal"; }
+ , ...
+ }:
++
++assert lib.assertMsg (with builtins; isNull paperSize || isString paperSize || isAttrs paperSize) "paperSize must be null, a string, or an attribute set";
++
+ let
+-  pkgSet = removeAttrs args [ "pkgFilter" "extraName" "extraVersion" ];
++  pkgSet = removeAttrs args [ "pkgFilter" "extraName" "extraVersion" "paperSize" ];
+   pkgList = rec {
+     combined = combinePkgs (lib.attrValues pkgSet);
+     all = lib.filter pkgFilter combined;
+@@ -68,6 +73,8 @@ let
+     ];
+   };
+ 
++  defaultPaperSize = if builtins.isString paperSize then paperSize else paperSize.default or null;
++
+ in (buildEnv {
+ 
+   inherit name;
+@@ -240,6 +247,19 @@ in (buildEnv {
+     echo "postaction install script for ${pkg.pname}: ''${postInterp:+$postInterp }$postaction install $TEXMFROOT"
+     $postInterp "$TEXMFROOT/$postaction" install "$TEXMFROOT"
+   '') (lib.filter (pkg: pkg ? postactionScript) pkgList.tlpkg)) +
++    # configure the paper size (must be run before creating the formats)
++  lib.optionalString (! builtins.isNull defaultPaperSize) ''
++    perl -I"$TEXMFROOT"/tlpkg -e "BEGIN { \$0 = 'TeXLive::TLPaper'; } use TeXLive::TLPaper; exit 1 if TeXLive::TLPaper::paper_all('$TEXMFSYSCONFIG','${defaultPaperSize}') != \$F_OK;"
++  '' +
++  lib.optionalString (builtins.isAttrs paperSize) (lib.concatMapStrings (
++    prg: ''
++      perl -I"$TEXMFROOT"/tlpkg -e "BEGIN { \$0 = 'TeXLive::TLPaper'; } use TeXLive::TLPaper; exit 1 if TeXLive::TLPaper::do_paper('${prg}','$TEXMFSYSCONFIG','${paperSize.${prg}}') != \$F_OK;"
++    ''
++  ) (builtins.attrNames (builtins.removeAttrs paperSize [ "default" ]))) +
++    # TeXLive::TLPaper does not run mktexlsr but delegates it to tlmgr
++  lib.optionalString (! builtins.isNull paperSize) ''
++    mktexlsr "$TEXMFSYSCONFIG"
++  '' +
+     # generate formats
+   ''
+     # many formats still ignore SOURCE_DATE_EPOCH even when FORCE_SOURCE_DATE=1
