@@ -1,40 +1,45 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idasen: replace reference to poetry with poetry-core
-Date: Sat, 12 Aug 2023 18:39:44 +0000
-Message-ID: <248754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idasen: replace reference to poetry with poetry-core
+Date: Sat, 12 Aug 2023 18:39:45 +0000
+Message-ID: <248754.patch.95eca362d9ec@nixpkgs.nixlore.dev>
+In-Reply-To: <248754@nixpkgs.nixlore.dev>
+References: <248754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248754/commits/95eca362d9ece03f819a5fc74dc3bc7e8f5082b0
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The pyproject.toml references poetry as a build dependency, which will fail stricter build dependency validation that is coming soon when we switch to using [`build`](https://pypa-build.readthedocs.io/en/latest/), so we have to patch it. Thanks for merging the patch upstream, @newAM!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248754
-base-commit: ecaa0503ea42e2e05cfb40fae16ddaa1d2865ada
+ pkgs/development/python-modules/idasen/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/idasen/default.nix b/pkgs/development/python-modules/idasen/default.nix
+index 56523d538d5d..e4792be41690 100644
+--- a/pkgs/development/python-modules/idasen/default.nix
++++ b/pkgs/development/python-modules/idasen/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
++, fetchpatch
+ , bleak
+ , pyyaml
+ , voluptuous
+@@ -24,6 +25,14 @@ buildPythonPackage rec {
+     hash = "sha256-t8w4USDzyS0k5yk0XtQF8fVffzdf+udKSkdveMlseHk=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "replace-poetry-with-poetry-core.patch";
++      url = "https://github.com/newAM/idasen/commit/b9351d5c9def0687e4ae4cb65f38d14ed9ff2df5.patch";
++      hash = "sha256-Qi3psPZExJ5tBJ4IIvDC3JnWf4Gym6Z7akGCV8GZUNY=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     poetry-core
+   ];
