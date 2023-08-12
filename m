@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[23.05]_networkmanager:_1.42.6_=E2=86=92_1.42.8?=
-Date: Fri, 11 Aug 2023 22:32:41 +0000
-Message-ID: <246591.merged.1691793161@nixpkgs.nixlore.dev>
-In-Reply-To: <246591@nixpkgs.nixlore.dev>
-References: <246591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.astropy-extension-helpers: add build and test dependencies
+Date: Sat, 12 Aug 2023 00:47:30 +0000
+Message-ID: <246907.r1574585793@nixpkgs.nixlore.dev>
+In-Reply-To: <246907@nixpkgs.nixlore.dev>
+References: <246907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246591
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246907#pullrequestreview-1574585793
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 517aff45cfcb5fbc02c491eecd3f8fdb62ecd550.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
