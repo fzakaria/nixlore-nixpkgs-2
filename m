@@ -1,33 +1,31 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.vim-pluto: add denops-vim to dependencies
-Date: Sat, 12 Aug 2023 02:06:09 +0000
-Message-ID: <248618.patch.97368d917275@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.sg-nvim: fix cargoHash
+Date: Sat, 12 Aug 2023 02:06:10 +0000
+Message-ID: <248618.patch.7ecc712e79d0@nixpkgs.nixlore.dev>
 In-Reply-To: <248618@nixpkgs.nixlore.dev>
 References: <248618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248618/commits/97368d9172753627208f57df745e5514916cf411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248618/commits/7ecc712e79d0ecfd8b599f169d80c61b587a54dd
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 6b6040bddeab..0edf910d1d39 100644
+index 0edf910d1d39..d0cd29215b3a 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1440,6 +1440,10 @@ self: super: {
-     preInstall = "cd vim";
-   };
+@@ -947,7 +947,7 @@ self: super: {
+         pname = "sg-nvim-rust";
+         inherit (old) version src;
  
-+  vim-pluto = super.vim-pluto.overrideAttrs {
-+    dependencies = with self; [ denops-vim ];
-+  };
-+
-   vim-snipmate = super.vim-snipmate.overrideAttrs {
-     dependencies = with self; [ vim-addon-mw-utils tlib_vim ];
-   };
+-        cargoHash = "sha256-cDlqJBx9p/rA+OAHZW2GcOiQmroU66urZ+qv2lXhg/4=";
++        cargoHash = "sha256-cMMNur6QKp87Q28JyCH2IMLE3xDVd7Irg9HvJ2AsnZc=";
+ 
+         nativeBuildInputs = [ pkg-config ];
+ 
