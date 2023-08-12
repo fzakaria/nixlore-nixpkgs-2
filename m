@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 9.4.0 -> 9.5.0
-Date: Sat, 12 Aug 2023 17:19:57 +0000
-Message-ID: <230422.c1676015714@nixpkgs.nixlore.dev>
-In-Reply-To: <230422@nixpkgs.nixlore.dev>
-References: <230422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-bazel: init at 0.8.0
+Date: Sat, 12 Aug 2023 18:23:18 +0000
+Message-ID: <230459.c1676043110@nixpkgs.nixlore.dev>
+In-Reply-To: <230459@nixpkgs.nixlore.dev>
+References: <230459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230422#issuecomment-1676015714
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230459#issuecomment-1676043110
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build virt-manager
+Result of `nixpkgs-review pr 230459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-my macos 10.15 machine doesn't like this package even on master.
+  1 package built:
+
+- cargo-bazel
