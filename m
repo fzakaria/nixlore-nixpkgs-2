@@ -1,15 +1,18 @@
-From: "blackheaven" <blackheaven@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] streamdeck-ui: 2.0.6 -> 3.0.1
-Date: Sat, 12 Aug 2023 13:07:52 +0000
-Message-ID: <247618.c1675904848@nixpkgs.nixlore.dev>
-In-Reply-To: <247618@nixpkgs.nixlore.dev>
-References: <247618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.amazon-kclpy: rename from amazon_kclpy
+Date: Sat, 12 Aug 2023 13:12:59 +0000
+Message-ID: <248014.r1575123832@nixpkgs.nixlore.dev>
+In-Reply-To: <248014@nixpkgs.nixlore.dev>
+References: <248014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247618#issuecomment-1675904848
-X-GitHub-Login: blackheaven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248014#pullrequestreview-1575123832
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using it with `x86_64-linux`/`nixos-unstable`, no problem so far (thanks for your work)
+Changes requested.
+
+The commit message is incorrect.
+It should be `python310Packages.new-attribute-name: rename from old_attribute_name`.
