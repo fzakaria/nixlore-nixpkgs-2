@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openturns: 1.20 -> 1.21
-Date: Sat, 12 Aug 2023 05:08:52 +0000
-Message-ID: <248638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openturns: 1.20 -> 1.21
+Date: Sat, 12 Aug 2023 05:08:53 +0000
+Message-ID: <248638.patch.c77a7929bfc7@nixpkgs.nixlore.dev>
+In-Reply-To: <248638@nixpkgs.nixlore.dev>
+References: <248638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248638/commits/c77a7929bfc7ce89a85b96c94edf4314965c18ac
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,46 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/openturns/openturns/compare/v1.20...v1.21
 
 Changelog: https://github.com/openturns/openturns/raw/v1.21/ChangeLog
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248638
-base-commit: ac7f4710983438113882e2c6b98245253009b367
+ pkgs/development/libraries/openturns/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/openturns/default.nix b/pkgs/development/libraries/openturns/default.nix
+index 4c80c4b9ac81..d6735e77d460 100644
+--- a/pkgs/development/libraries/openturns/default.nix
++++ b/pkgs/development/libraries/openturns/default.nix
+@@ -26,24 +26,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openturns";
+-  version = "1.20";
++  version = "1.21";
+ 
+   src = fetchFromGitHub {
+     owner = "openturns";
+     repo = "openturns";
+     rev = "v${version}";
+-    sha256 = "sha256-QeapH937yGnK6oD+rgIERePxz6ooxGpOx6x9LyFDt2A=";
++    sha256 = "sha256-zWCwuxJEiyhnllVCsfm3zNz2Xorvuj2Vl2fufS3qixY=";
+   };
+ 
+-  patches = [
+-    # Fix build with primesieve 11, https://github.com/openturns/openturns/pull/2187
+-    # Remove with next version update.
+-    (fetchpatch {
+-      url = "https://github.com/openturns/openturns/commit/a85061f89a5763061467beac516c1355fe81b9be.patch";
+-      hash = "sha256-z28ipBuX3b5UFEnKuDfp+kMI5cUcwXVz/8WZHlICnvE=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ] ++ lib.optional enablePython python3Packages.sphinx;
+   buildInputs = [
+     swig
+@@ -84,6 +75,7 @@ stdenv.mkDerivation rec {
+     description = "Multivariate probabilistic modeling and uncertainty treatment library";
+     license = with licenses; [ lgpl3 gpl3 ];
+     homepage = "https://openturns.github.io/www/";
++    changelog = "https://github.com/openturns/openturns/raw/v${version}/ChangeLog";
+     maintainers = with maintainers; [ gdinh ];
+     platforms = platforms.unix;
+   };
