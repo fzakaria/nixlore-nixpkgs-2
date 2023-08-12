@@ -1,15 +1,19 @@
-From: "h4rldev" <h4rldev@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nwg-look: init at v0.2.4
-Date: Fri, 11 Aug 2023 23:21:35 +0000
-Message-ID: <247157.c1675511072@nixpkgs.nixlore.dev>
-In-Reply-To: <247157@nixpkgs.nixlore.dev>
-References: <247157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dataclass-wizard: init at 0.22.2
+Date: Sat, 12 Aug 2023 00:45:15 +0000
+Message-ID: <247421.r1574585101@nixpkgs.nixlore.dev>
+In-Reply-To: <247421@nixpkgs.nixlore.dev>
+References: <247421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247157#issuecomment-1675511072
-X-GitHub-Login: h4rldev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247421#pullrequestreview-1574585101
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When will this be merged? Any sort of ETA?
+Approved.
+
+LGTM, thanks!
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
