@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fmt: 10.0.0 -> 10.1.0
-Date: Sat, 12 Aug 2023 21:07:00 +0000
-Message-ID: <248782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fmt: 10.0.0 -> 10.1.0
+Date: Sat, 12 Aug 2023 21:07:01 +0000
+Message-ID: <248782.patch.ffe22348eb72@nixpkgs.nixlore.dev>
+In-Reply-To: <248782@nixpkgs.nixlore.dev>
+References: <248782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248782/commits/ffe22348eb72fe53825cdb486505450bc45a33ee
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +16,35 @@ Among other things this pulls upstream fix for glibc-2.38:
 
     https://github.com/fmtlib/fmt/commit/e4758590420565c1a4865913615d0feabae6654c
 
-Without the change `pkgsi686Linux.fmt` fails tests against `glibc-2.38` as:
+Without the change `pkgsi686Linux.fmt` fails tests against `glibc-2.38`
+as:
 
     /build/source/test/chrono-test.cc:733: Failure
     Expected equality of these values:
        "44.000000000000"
        fmt::format("{:%S}", std::chrono::duration<float, std::pico>( 1.54213895E+26))
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248782
-base-commit: 72918e0eaaaec7033d57245aeba9ccded33b87b5
+ pkgs/development/libraries/fmt/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index 4c439717bacd..0796febe4ae1 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -67,14 +67,7 @@ in
+   };
+ 
+   fmt_10 = generic {
+-    version = "10.0.0";
+-    sha256 = "sha256-sVY2TVPS/Zx32p5XIYR6ghqN4kOZexzH7Cr+y8sZXK8=";
+-    patches = [
+-      # fixes a test failure on pkgsMusl.fmt
+-      (fetchpatch {
+-        url = "https://github.com/fmtlib/fmt/commit/eaa6307691a9edb9e2f2eacf70500fc6989b416c.diff";
+-        hash = "sha256-PydnmOn/o9DexBViFGUUAO9KFjVS6CN8GVDHcl/+K8g=";
+-      })
+-    ];
++    version = "10.1.0";
++    sha256 = "sha256-t/Mcl3n2dj8UEnptQh4YgpvWrxSYN3iGPZ3LKwzlPAg=";
+   };
+ }
