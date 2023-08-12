@@ -1,20 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/install-tools: Add manpages to packages instead of seperating them
-Date: Sat, 12 Aug 2023 17:09:00 +0000
-Message-ID: <248701.c1676009872@nixpkgs.nixlore.dev>
-In-Reply-To: <248701@nixpkgs.nixlore.dev>
-References: <248701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustywind: 0.17.0 -> 0.18.0
+Date: Sat, 12 Aug 2023 17:09:14 +0000
+Message-ID: <248597.r1575275416@nixpkgs.nixlore.dev>
+In-Reply-To: <248597@nixpkgs.nixlore.dev>
+References: <248597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248701#issuecomment-1676009872
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248597#pullrequestreview-1575275416
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Pushed an additional commit that improves much the "contributing" documentation.
+Approved.
 
-Ohh that's laudable but it probably conflicts with @infinisil's broader cleanup
- - https://github.com/NixOS/nixpkgs/pull/245243
- 
-Not sure what to do about that.
+LGTM!
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
