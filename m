@@ -1,20 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] streamdeck-ui: 2.0.6 -> 3.0.1
-Date: Sat, 12 Aug 2023 03:43:52 +0000
-Message-ID: <247618.c1675661033@nixpkgs.nixlore.dev>
-In-Reply-To: <247618@nixpkgs.nixlore.dev>
-References: <247618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.djangorestframework-stubs: init at 3.14.2
+Date: Sat, 12 Aug 2023 04:46:12 +0000
+Message-ID: <247913.rc1292064460@nixpkgs.nixlore.dev>
+In-Reply-To: <247913.patch.b938d093539d@nixpkgs.nixlore.dev>
+References: <247913@nixpkgs.nixlore.dev> <247913.patch.b938d093539d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247618#issuecomment-1675661033
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247913#discussion_r1292064460
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` passes:
+> diff --git a/pkgs/development/python-modules/djangorestframework-stubs/default.nix b/pkgs/development/python-modules/djangorestframework-stubs/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    mypy
+> +    requests
+> +    types-pyyaml
+> +    types-requests
+> +    typing-extensions
+> +  ];
+> +
+> +  doCheck = false;
 
-```
-8 packages built:
-python310Packages.pyside6 python310Packages.shiboken6 python311Packages.pyside6 python311Packages.shiboken6 smb3-foundry streamdeck-ui streamdeck-ui.dist syncplay
-```
+Why do you disable tests?
