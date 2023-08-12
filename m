@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.numba: unstable-2023-08-02 -> unstable-2023-08-11
-Date: Sat, 12 Aug 2023 15:36:46 +0000
-Message-ID: <248370.c1675967532@nixpkgs.nixlore.dev>
-In-Reply-To: <248370@nixpkgs.nixlore.dev>
-References: <248370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dart-sass: 1.64.1 -> 1.65.1
+Date: Sat, 12 Aug 2023 15:37:47 +0000
+Message-ID: <248545.c1675967858@nixpkgs.nixlore.dev>
+In-Reply-To: <248545@nixpkgs.nixlore.dev>
+References: <248545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248370#issuecomment-1675967532
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248545#issuecomment-1675967858
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a hash mismatch detected by ofborg. I wonder whether the difference between the hashes is the same as explained in the comment near the hash.
-
-Must be. Updated to latest commit from upstream while I was at it.
+@matthiasbeyer How come? Could you provide some logs of the build failures?
