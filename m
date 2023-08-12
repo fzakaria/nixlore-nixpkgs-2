@@ -1,20 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Matt Camp" <matt@aicampground.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] linuxPackages.mwprocapture: 1.3.0.4328 -> 1.3.0.4373
-Date: Sat, 12 Aug 2023 19:25:23 +0000
-Message-ID: <248763@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] vimPlugins.nabla-nvim: init at 2023-04-22
+Date: Sat, 12 Aug 2023 19:25:24 +0000
+Message-ID: <248762.patch.d17eedff193c@nixpkgs.nixlore.dev>
+In-Reply-To: <248762@nixpkgs.nixlore.dev>
+References: <248762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248763
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248762/commits/d17eedff193c178f4b28e24ccff6e90f67c99522
+X-GitHub-Login: usmcamp0811
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #247897.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248763
-base-commit: 3fe694c4156b84dac12627685c7ae592a71e2206
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index f80eb39a06b2..73551e8cfb2d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -466,6 +466,7 @@ https://github.com/loctvl842/monokai-pro.nvim/,HEAD,
+ https://github.com/shaunsingh/moonlight.nvim/,,pure-lua
+ https://github.com/leafo/moonscript-vim/,HEAD,
+ https://github.com/yegappan/mru/,,
++https://github.com/jbyuki/nabla.nvim/,HEAD,
+ https://github.com/ncm2/ncm2/,,
+ https://github.com/ncm2/ncm2-bufword/,,
+ https://github.com/ncm2/ncm2-cssomni/,,
