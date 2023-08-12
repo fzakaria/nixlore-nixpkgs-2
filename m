@@ -1,15 +1,17 @@
-From: "arsfeld" <arsfeld@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: miniupnpd-nftables
-Date: Sat, 12 Aug 2023 00:03:57 +0000
-Message-ID: <246345.c1675545502@nixpkgs.nixlore.dev>
-In-Reply-To: <246345@nixpkgs.nixlore.dev>
-References: <246345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitm6: init at 0.3.0
+Date: Sat, 12 Aug 2023 00:43:17 +0000
+Message-ID: <246382.r1574584786@nixpkgs.nixlore.dev>
+In-Reply-To: <246382@nixpkgs.nixlore.dev>
+References: <246382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246345#issuecomment-1675545502
-X-GitHub-Login: arsfeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246382#pullrequestreview-1574584786
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Being worked on in #239028, I'm trying to test myself but couldn't make it to work yet.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
