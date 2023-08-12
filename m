@@ -1,52 +1,38 @@
-From: "blucoat" <blucoat@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Many Haskell packages depend on GHC and GCC
-Date: Sat, 12 Aug 2023 02:27:05 +0000
-Message-ID: <248620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_21: init at 1.21.0
+Date: Sat, 12 Aug 2023 02:35:43 +0000
+Message-ID: <248621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248620
-X-GitHub-Login: blucoat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248621
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Many ordinary Haskell packages seem to depend on GHC and GCC.  This causes the closure size, even for simple haskell packges, to be huge.  For example, any program that uses the `vector` package has a closure size of, at minimum, 2.6G:
-```
-$ nix path-info --closure-size --human-readable nixpkgs#haskellPackages.vector
-/nix/store/31l730pfbwxyzjqxsydzf4p4j5chszsl-vector-0.12.3.1	   2.6G
-```
-### Steps To Reproduce
-Inspect the closure of your favorite Haskell package:
-```
-$ nix path-info --recursive nixpkgs#haskellPackages.vector | grep ghc
-/nix/store/9mbrmbvi4kqshfmnki68gfrbqmn66grj-ghc-9.2.8-doc
-/nix/store/706qlf8yhggnhi6lbzyk4nyf00i5vccb-ghc-9.2.8
-```
-### Expected behavior
-Haskell packages should generally not depend on GHC and GCC.
+## Description of changes
 
-### Additional context
-The haskell.nix folks seem to have run into this issue, or a related one, in the past: <https://github.com/input-output-hk/haskell.nix/issues/829>
+## Things done
 
-### Notify maintainers
-
-@cdepillabout
-@expipiplus1
-@maralorn
-@sternenseemann
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.43, NixOS, 23.11 (Tapir), 23.11.20230808.844ffa8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248620
+GitHub: https://github.com/NixOS/nixpkgs/pull/248621
+base-commit: e35d8c2b1b0b3ae614b246f66ad0a914ceae4e72
