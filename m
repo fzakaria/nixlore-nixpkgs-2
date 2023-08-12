@@ -1,30 +1,24 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mypy: set mainProgram
-Date: Sat, 12 Aug 2023 05:25:11 +0000
-Message-ID: <248642.patch.01cde27a07c7@nixpkgs.nixlore.dev>
-In-Reply-To: <248642@nixpkgs.nixlore.dev>
-References: <248642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genpass: 0.5.1 -> 0.5.14
+Date: Sat, 12 Aug 2023 05:33:29 +0000
+Message-ID: <248619.c1675714441@nixpkgs.nixlore.dev>
+In-Reply-To: <248619@nixpkgs.nixlore.dev>
+References: <248619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248642/commits/01cde27a07c747f50a175697008bc34bc5f05ae0
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248619#issuecomment-1675714441
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Heya, `genpass` author here :) 
+Glad you're using my pet project !
 
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 2623f5c376a6..0528aeaec52b 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -125,6 +125,7 @@ buildPythonPackage rec {
-     description = "Optional static typing for Python";
-     homepage = "https://www.mypy-lang.org";
-     license = licenses.mit;
-+    mainProgram = "mypy";
-     maintainers = with maintainers; [ martingms lnl7 ];
-   };
- }
+* upstream has indeed moved as part of my journey to selfhost all of my services, haven't got to updating nixos package yet
+* there's no new features or bugfixes in the new versions, it's mostly dependency updates and such plus some experiments that I don't feel constitute a stable release (hence it's still not 1.0)
+* I did not update nixos version of genpass, as I wanted to finish making some changes, like
+  * stabilise the CI to make sure all versions in nixos build and work as expected
+  * there were some changes to the cli flags and I am debating if I like them or not
+
+So kinda torn here, on one hand don't want to discourage contributions, on the other hand don't want to push half-baked software into nixos :)
