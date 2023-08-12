@@ -1,27 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.porto: init at 0.0.2
-Date: Mon, 07 Aug 2023 21:18:18 +0000
-Message-ID: <202996.rc1286392386@nixpkgs.nixlore.dev>
-In-Reply-To: <202996.rc1032756412@nixpkgs.nixlore.dev>
-References: <202996@nixpkgs.nixlore.dev> <202996.rc1032756412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-system-monitor-qt: init at 1.5
+Date: Sat, 12 Aug 2023 15:53:49 +0000
+Message-ID: <202844.c1675973822@nixpkgs.nixlore.dev>
+In-Reply-To: <202844@nixpkgs.nixlore.dev>
+References: <202844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202996#discussion_r1286392386
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202844#issuecomment-1675973822
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/porto/default.nix b/pkgs/development/python-modules/porto/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +, gobject-introspection
-> +, wrapGAppsHook
-> +}:
-> +
-> +# Added as a python package instead of an application
-> +# because in this way it can be easily added to a python environment
-> +# like this: python3.withPackages (p: with p; [ numpy porto ])
-> +# and I think in general this is easier to compose
+Result of `nixpkgs-review pr 202844` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@chuangzhu ^
+  1 package built:
+
+- nvidia-system-monitor-qt
