@@ -1,26 +1,27 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dconf: support generating from attrs
-Date: Sat, 12 Aug 2023 04:59:12 +0000
-Message-ID: <234615.rc1292070589@nixpkgs.nixlore.dev>
-In-Reply-To: <234615.rc1291844088@nixpkgs.nixlore.dev>
-References: <234615@nixpkgs.nixlore.dev> <234615.rc1291844088@nixpkgs.nixlore.dev>
+Date: Sat, 12 Aug 2023 05:35:30 +0000
+Message-ID: <234615.rc1292085669@nixpkgs.nixlore.dev>
+In-Reply-To: <234615.rc1291812287@nixpkgs.nixlore.dev>
+References: <234615@nixpkgs.nixlore.dev> <234615.rc1291812287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1292070589
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/234615#discussion_r1292085669
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/lib/gvariant.nix b/lib/gvariant.nix
 > @@ -0,0 +1,266 @@
-> +# This file is based on https://github.com/nix-community/home-manager
-> +# Copyright (c) 2017-2022 Home Manager contributors
-> +#
-> +# A partial and basic implementation of GVariant formatted strings. See https://docs.gtk.org/glib/gvariant-format-strings.html
-> +# for detauls.
-> +#
-> +# Note, this API is not considered fully stable and it might therefore
-> +# change in backwards incompatible ways without prior notice.
+> [...]
+> +  mkPrimitive = t: v: {
+> +    _type = "gvariant";
+> +    type = t;
+> +    value = v;
+> +    __toString = self: "@${self.type} ${toString self.value}"; # https://docs.gtk.org/glib/gvariant-text.html
+> +  };
+> +
+> +  type = {
 
-Where should I add it? Is it enough to convert it to a `/**/` style comment?
+It is exported and being used in stuff like `mkEmptyArray`.
