@@ -1,236 +1,297 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] treewide: replace `setSourceRoot = "sourceRoot=$PWD"` and similar with `sourceRoot = "."`
-Date: Sat, 12 Aug 2023 08:39:14 +0000
-Message-ID: <248683.patch.b358ebd870d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] treewide: remove unneeded dots and slashes in `sourceRoot`s
+Date: Sat, 12 Aug 2023 08:39:15 +0000
+Message-ID: <248683.patch.d098c821d60e@nixpkgs.nixlore.dev>
 In-Reply-To: <248683@nixpkgs.nixlore.dev>
 References: <248683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248683/commits/b358ebd870d409ed098e27b681d31000cb1121c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248683/commits/d098c821d60e64858e3dc4d4a218998b0ddc5a40
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/losslessaudiochecker/default.nix | 2 +-
- pkgs/applications/radio/rscw/default.nix                 | 2 +-
- pkgs/applications/video/davinci-resolve/default.nix      | 4 +---
- pkgs/data/fonts/maple-font/default.nix                   | 9 ++++-----
- pkgs/data/misc/unicode-character-database/default.nix    | 4 +---
- pkgs/data/misc/unihan-database/default.nix               | 4 +---
- .../compilers/flutter/engine-artifacts/default.nix       | 2 +-
- pkgs/development/libraries/java/mockobjects/default.nix  | 2 +-
- pkgs/development/tools/misc/blackfire/php-probe.nix      | 2 +-
- pkgs/development/tools/tabnine/default.nix               | 2 +-
- pkgs/servers/search/elasticsearch/plugins.nix            | 2 +-
- pkgs/tools/audio/stt/default.nix                         | 3 ++-
- pkgs/tools/misc/ent/default.nix                          | 2 +-
- pkgs/tools/networking/ookla-speedtest/default.nix        | 4 +---
- 14 files changed, 18 insertions(+), 26 deletions(-)
+ pkgs/applications/audio/sony-headphones-client/default.nix      | 2 +-
+ pkgs/applications/editors/howl/default.nix                      | 2 +-
+ pkgs/applications/misc/mediainfo-gui/default.nix                | 2 +-
+ pkgs/applications/misc/mediainfo/default.nix                    | 2 +-
+ pkgs/applications/science/biology/sratoolkit/default.nix        | 2 +-
+ pkgs/applications/science/electronics/xyce/default.nix          | 2 +-
+ pkgs/applications/science/logic/ekrhyper/default.nix            | 2 +-
+ pkgs/applications/science/misc/golly/default.nix                | 2 +-
+ pkgs/data/fonts/roboto-mono/default.nix                         | 2 +-
+ pkgs/data/fonts/rubik/default.nix                               | 2 +-
+ pkgs/development/libraries/dab_lib/default.nix                  | 2 +-
+ pkgs/development/libraries/libzen/default.nix                   | 2 +-
+ pkgs/development/libraries/liquidfun/default.nix                | 2 +-
+ pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix | 2 +-
+ pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix        | 2 +-
+ pkgs/tools/archivers/unar/default.nix                           | 2 +-
+ pkgs/tools/misc/usbimager/default.nix                           | 2 +-
+ pkgs/tools/networking/bully/default.nix                         | 2 +-
+ pkgs/tools/security/mpw/default.nix                             | 2 +-
+ pkgs/tools/typesetting/xmlroff/default.nix                      | 2 +-
+ 20 files changed, 20 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/audio/losslessaudiochecker/default.nix b/pkgs/applications/audio/losslessaudiochecker/default.nix
-index b7150d6b6771..5ec91f4260f8 100644
---- a/pkgs/applications/audio/losslessaudiochecker/default.nix
-+++ b/pkgs/applications/audio/losslessaudiochecker/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [ autoPatchelfHook ];
- 
--  setSourceRoot = "sourceRoot=$PWD";
-+  sourceRoot = ".";
- 
-   dontBuild = true;
- 
-diff --git a/pkgs/applications/radio/rscw/default.nix b/pkgs/applications/radio/rscw/default.nix
-index 3c42b3b81330..7fe638df61d0 100644
---- a/pkgs/applications/radio/rscw/default.nix
-+++ b/pkgs/applications/radio/rscw/default.nix
+diff --git a/pkgs/applications/audio/sony-headphones-client/default.nix b/pkgs/applications/audio/sony-headphones-client/default.nix
+index 03fc6299d5c0..86746cbc5375 100644
+--- a/pkgs/applications/audio/sony-headphones-client/default.nix
++++ b/pkgs/applications/audio/sony-headphones-client/default.nix
 @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1hxwxmqc5jinr14ya1idigqigc8qhy1vimzcwy2vmwdjay2sqik2";
-   };
+   nativeBuildInputs = [ cmake pkg-config copyDesktopItems ];
+   buildInputs = [ bluez dbus glew glfw imgui ];
  
--  setSourceRoot = "sourceRoot=`pwd`";
-+  sourceRoot = ".";
+-  sourceRoot = "./${src.name}/Client";
++  sourceRoot = "${src.name}/Client";
  
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ gtk2 fftw ];
-diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index d6a8125f324c..928be528ce4e 100644
---- a/pkgs/applications/video/davinci-resolve/default.nix
-+++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -109,9 +109,7 @@ let
-       '';
+   cmakeFlags = [ "-Wno-dev" ];
  
-       # The unpack phase won't generate a directory
--      setSourceRoot = ''
--        sourceRoot=$PWD
--      '';
-+      sourceRoot = ".";
- 
-       installPhase = ''
-         runHook preInstall
-diff --git a/pkgs/data/fonts/maple-font/default.nix b/pkgs/data/fonts/maple-font/default.nix
-index af4746fa2c46..a90a1e830171 100644
---- a/pkgs/data/fonts/maple-font/default.nix
-+++ b/pkgs/data/fonts/maple-font/default.nix
-@@ -5,10 +5,9 @@
- }:
- 
- let
--  maple-font = { pname, sha256, desc }: stdenv.mkDerivation
--    rec{
--
--      inherit pname desc;
-+  maple-font = { pname, sha256, desc }:
-+    stdenv.mkDerivation rec{
-+      inherit pname;
-       version = "6.4";
-       src = fetchurl {
-         url = "https://github.com/subframe7536/Maple-font/releases/download/v${version}/${pname}.zip";
-@@ -17,7 +16,7 @@ let
- 
-       # Work around the "unpacker appears to have produced no directories"
-       # case that happens when the archive doesn't have a subdirectory.
--      setSourceRoot = "sourceRoot=`pwd`";
-+      sourceRoot = ".";
-       nativeBuildInputs = [ unzip ];
-       installPhase = ''
-         find . -name '*.ttf'    -exec install -Dt $out/share/fonts/truetype {} \;
-diff --git a/pkgs/data/misc/unicode-character-database/default.nix b/pkgs/data/misc/unicode-character-database/default.nix
-index 3c21a6f29560..24078799eb73 100644
---- a/pkgs/data/misc/unicode-character-database/default.nix
-+++ b/pkgs/data/misc/unicode-character-database/default.nix
-@@ -16,9 +16,7 @@ stdenv.mkDerivation rec {
-     unzip
-   ];
- 
--  setSourceRoot = ''
--    sourceRoot=$PWD
--  '';
-+  sourceRoot = ".";
- 
-   installPhase = ''
-     runHook preInstall
-diff --git a/pkgs/data/misc/unihan-database/default.nix b/pkgs/data/misc/unihan-database/default.nix
-index fc0826d7f283..1dbc17463f19 100644
---- a/pkgs/data/misc/unihan-database/default.nix
-+++ b/pkgs/data/misc/unihan-database/default.nix
-@@ -16,9 +16,7 @@ stdenv.mkDerivation rec {
-     unzip
-   ];
- 
--  setSourceRoot = ''
--    sourceRoot=$PWD
--  '';
-+  sourceRoot = ".";
- 
-   installPhase = ''
-     runHook preInstall
-diff --git a/pkgs/development/compilers/flutter/engine-artifacts/default.nix b/pkgs/development/compilers/flutter/engine-artifacts/default.nix
-index 41201bdb94e5..e13fa4020cf1 100644
---- a/pkgs/development/compilers/flutter/engine-artifacts/default.nix
-+++ b/pkgs/development/compilers/flutter/engine-artifacts/default.nix
-@@ -187,7 +187,7 @@ let
-             hash = (if artifactDirectory == null then hashes else hashes.${artifactDirectory}).${archive};
-           });
- 
--      setSourceRoot = if overrideUnpackCmd then "sourceRoot=`pwd`" else null;
-+      sourceRoot = if overrideUnpackCmd then "." else null;
-       unpackCmd = if overrideUnpackCmd then "unzip -o $src -d $out" else null;
- 
-       installPhase =
-diff --git a/pkgs/development/libraries/java/mockobjects/default.nix b/pkgs/development/libraries/java/mockobjects/default.nix
-index 022f68a9d351..113c377240b4 100644
---- a/pkgs/development/libraries/java/mockobjects/default.nix
-+++ b/pkgs/development/libraries/java/mockobjects/default.nix
+diff --git a/pkgs/applications/editors/howl/default.nix b/pkgs/applications/editors/howl/default.nix
+index ff9a30074120..030c6666e11d 100644
+--- a/pkgs/applications/editors/howl/default.nix
++++ b/pkgs/applications/editors/howl/default.nix
 @@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1qc58l3rkr37cj6vhf8c7bnwbz93nscyraz7jxqwjq6k4gj0cjw3";
    };
  
-   # Work around the "unpacker appears to have produced no directories"
--  setSourceRoot = "sourceRoot=`pwd`";
+-  sourceRoot = "./howl-${version}/src";
++  sourceRoot = "howl-${version}/src";
+ 
+   # The Makefile uses "/usr/local" if not explicitly overridden
+   installFlags = [ "PREFIX=$(out)" ];
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+index 4aebb67ac981..ace96a931de0 100644
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libmediainfo wxGTK32 desktop-file-utils libSM imagemagick ]
+     ++ lib.optionals stdenv.isDarwin [ Cocoa ];
+ 
+-  sourceRoot = "./MediaInfo/Project/GNU/GUI/";
++  sourceRoot = "MediaInfo/Project/GNU/GUI";
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
+index ffa7f68378db..06669089a18d 100644
+--- a/pkgs/applications/misc/mediainfo/default.nix
++++ b/pkgs/applications/misc/mediainfo/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ libzen libmediainfo zlib ];
+ 
+-  sourceRoot = "./MediaInfo/Project/GNU/CLI/";
++  sourceRoot = "MediaInfo/Project/GNU/CLI";
+ 
+   configureFlags = [ "--with-libmediainfo=${libmediainfo}" ];
+ 
+diff --git a/pkgs/applications/science/biology/sratoolkit/default.nix b/pkgs/applications/science/biology/sratoolkit/default.nix
+index 8a1bb5376eaf..a36157ed5d16 100644
+--- a/pkgs/applications/science/biology/sratoolkit/default.nix
++++ b/pkgs/applications/science/biology/sratoolkit/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+     stdenv.cc.cc.lib
+   ];
+ 
+-  sourceRoot = "./sratoolkit.${version}-ubuntu64/bin";
++  sourceRoot = "sratoolkit.${version}-ubuntu64/bin";
+ 
+   installPhase = ''
+     find -L . -executable -type f -! -name "*remote-fuser*" -exec install -m755 -D {} $out/bin/{} \;
+diff --git a/pkgs/applications/science/electronics/xyce/default.nix b/pkgs/applications/science/electronics/xyce/default.nix
+index 4709065e45bd..aee1d25a04cc 100644
+--- a/pkgs/applications/science/electronics/xyce/default.nix
++++ b/pkgs/applications/science/electronics/xyce/default.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+ 
+   srcs = [ xyce_src regression_src ];
+ 
+-  sourceRoot = "./${xyce_src.name}";
++  sourceRoot = xyce_src.name;
+ 
+   preConfigure = "./bootstrap";
+ 
+diff --git a/pkgs/applications/science/logic/ekrhyper/default.nix b/pkgs/applications/science/logic/ekrhyper/default.nix
+index 187cbc9a92ae..4a5124b23582 100644
+--- a/pkgs/applications/science/logic/ekrhyper/default.nix
++++ b/pkgs/applications/science/logic/ekrhyper/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+   nativeBuildInputs = [ ocaml perl ];
+-  setSourceRoot = "export sourceRoot=$(echo */ekrh/src/)";
++  setSourceRoot = "export sourceRoot=$(echo */ekrh/src)";
+   preInstall = "export INSTALLDIR=$out";
+   postInstall = ''for i in "$out/casc"/*; do ln -s "$i" "$out/bin/ekrh-casc-$(basename $i)"; done '';
+ 
+diff --git a/pkgs/applications/science/misc/golly/default.nix b/pkgs/applications/science/misc/golly/default.nix
+index 7d91c76579f9..8814b33c4b14 100644
+--- a/pkgs/applications/science/misc/golly/default.nix
++++ b/pkgs/applications/science/misc/golly/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   setSourceRoot = ''
+-    sourceRoot=$(echo */gui-wx/)
++    sourceRoot=$(echo */gui-wx)
+   '';
+ 
+   postPatch = ''
+diff --git a/pkgs/data/fonts/roboto-mono/default.nix b/pkgs/data/fonts/roboto-mono/default.nix
+index fd3372123c60..5d7cc57a4b43 100644
+--- a/pkgs/data/fonts/roboto-mono/default.nix
++++ b/pkgs/data/fonts/roboto-mono/default.nix
+@@ -51,7 +51,7 @@ stdenv.mkDerivation {
+     })
+   ];
+ 
+-  sourceRoot = "./";
 +  sourceRoot = ".";
+ 
+   unpackCmd = ''
+     ttfName=$(basename $(stripHash $curSrc))
+diff --git a/pkgs/data/fonts/rubik/default.nix b/pkgs/data/fonts/rubik/default.nix
+index dec500c119f1..c9e20fa6351a 100644
+--- a/pkgs/data/fonts/rubik/default.nix
++++ b/pkgs/data/fonts/rubik/default.nix
+@@ -66,7 +66,7 @@ stdenv.mkDerivation {
+     })
+   ];
+ 
+-  sourceRoot = "./";
++  sourceRoot = ".";
+ 
+   unpackCmd = ''
+     ttfName=$(basename $(stripHash $curSrc))
+diff --git a/pkgs/development/libraries/dab_lib/default.nix b/pkgs/development/libraries/dab_lib/default.nix
+index 0d236c36aa3c..82d591abc139 100644
+--- a/pkgs/development/libraries/dab_lib/default.nix
++++ b/pkgs/development/libraries/dab_lib/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-KSkOg0a5iq+13kClQqj+TaEP/PsLUrm8bMmiJEAZ+C4=";
+   };
+ 
+-  sourceRoot = "${finalAttrs.src.name}/library/";
++  sourceRoot = "${finalAttrs.src.name}/library";
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs = [ faad2 fftwFloat zlib ];
+diff --git a/pkgs/development/libraries/libzen/default.nix b/pkgs/development/libraries/libzen/default.nix
+index 12ac860320c7..ecc3736d1fbb 100644
+--- a/pkgs/development/libraries/libzen/default.nix
++++ b/pkgs/development/libraries/libzen/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoreconfHook ];
+   configureFlags = [ "--enable-shared" ];
+ 
+-  sourceRoot = "./ZenLib/Project/GNU/Library/";
++  sourceRoot = "ZenLib/Project/GNU/Library";
+ 
+   preConfigure = "sh autogen.sh";
+ 
+diff --git a/pkgs/development/libraries/liquidfun/default.nix b/pkgs/development/libraries/liquidfun/default.nix
+index d3e3187bf757..6ab138016d19 100644
+--- a/pkgs/development/libraries/liquidfun/default.nix
++++ b/pkgs/development/libraries/liquidfun/default.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ libGLU libGL libX11 libXi ];
+ 
+-  sourceRoot = "liquidfun/Box2D/";
++  sourceRoot = "liquidfun/Box2D";
+ 
+   preConfigurePhases = "preConfigure";
+ 
+diff --git a/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix b/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix
+index 824615a4baf2..444585189434 100644
+--- a/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/xow_dongle-firmware/default.nix
+@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cabextract ];
+ 
+-  sourceRoot = "./.";
++  sourceRoot = ".";
+ 
+   unpackCmd = ''
+     cabextract -F FW_ACC_00U.bin ${src}
+diff --git a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix b/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
+index 2d0fa4115cc5..2fa5656310af 100644
+--- a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
++++ b/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     sha256 = "sha256-/vnojWLpu/fktqPUhAdL1QTESxDwFrBVYAkyF79Fj9w=";
+   };
+ 
+-  sourceRoot = "./${src.name}/synapse_antispam";
++  sourceRoot = "${src.name}/synapse_antispam";
+ 
+   buildInputs = [ matrix-synapse ];
+ 
+diff --git a/pkgs/tools/archivers/unar/default.nix b/pkgs/tools/archivers/unar/default.nix
+index 2fdaf2def590..ee1693ee18e2 100644
+--- a/pkgs/tools/archivers/unar/default.nix
++++ b/pkgs/tools/archivers/unar/default.nix
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+ 
+   dontConfigure = true;
+ 
+-  sourceRoot = "./${src.name}/XADMaster";
++  sourceRoot = "${src.name}/XADMaster";
  
    installPhase = ''
      runHook preInstall
-diff --git a/pkgs/development/tools/misc/blackfire/php-probe.nix b/pkgs/development/tools/misc/blackfire/php-probe.nix
-index 1b9b0f940cc5..9774200e9b3d 100644
---- a/pkgs/development/tools/misc/blackfire/php-probe.nix
-+++ b/pkgs/development/tools/misc/blackfire/php-probe.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
-     autoPatchelfHook
+diff --git a/pkgs/tools/misc/usbimager/default.nix b/pkgs/tools/misc/usbimager/default.nix
+index 533f61a9c7d1..a3660d71da4c 100644
+--- a/pkgs/tools/misc/usbimager/default.nix
++++ b/pkgs/tools/misc/usbimager/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-CEGUXJXqXmD8uT93T9dg49Lf5vTpAzQjdnhYmbR5zTI=";
+   };
+ 
+-  sourceRoot = "${src.name}/src/";
++  sourceRoot = "${src.name}/src";
+ 
+   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+   buildInputs = lib.optionals withUdisks [ udisks glib ]
+diff --git a/pkgs/tools/networking/bully/default.nix b/pkgs/tools/networking/bully/default.nix
+index c82971d8217a..55ff196154e3 100644
+--- a/pkgs/tools/networking/bully/default.nix
++++ b/pkgs/tools/networking/bully/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  sourceRoot = "./${src.name}/src";
++  sourceRoot = "${src.name}/src";
+ 
+   installPhase = ''
+     install -Dm555 -t $out/bin bully
+diff --git a/pkgs/tools/security/mpw/default.nix b/pkgs/tools/security/mpw/default.nix
+index 0fe45039b9be..8d6f7f4f3b1d 100644
+--- a/pkgs/tools/security/mpw/default.nix
++++ b/pkgs/tools/security/mpw/default.nix
+@@ -15,7 +15,7 @@ in stdenv.mkDerivation rec {
+     inherit rev;
+   };
+ 
+-  sourceRoot = "./${src.name}/platform-independent/c/cli";
++  sourceRoot = "${src.name}/platform-independent/c/cli";
+ 
+   postPatch = ''
+     rm build
+diff --git a/pkgs/tools/typesetting/xmlroff/default.nix b/pkgs/tools/typesetting/xmlroff/default.nix
+index 69c48120b061..dd8adab9ee8a 100644
+--- a/pkgs/tools/typesetting/xmlroff/default.nix
++++ b/pkgs/tools/typesetting/xmlroff/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     popt
    ];
  
--  setSourceRoot = "sourceRoot=`pwd`";
-+  sourceRoot = ".";
+-  sourceRoot = "${src.name}/xmlroff/";
++  sourceRoot = "${src.name}/xmlroff";
  
-   dontUnpack = true;
+   enableParallelBuilding = true;
  
-diff --git a/pkgs/development/tools/tabnine/default.nix b/pkgs/development/tools/tabnine/default.nix
-index fcd00726ba77..4426e2bbf81f 100644
---- a/pkgs/development/tools/tabnine/default.nix
-+++ b/pkgs/development/tools/tabnine/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
- 
-   # Work around the "unpacker appears to have produced no directories"
-   # case that happens when the archive doesn't have a subdirectory.
--  setSourceRoot = "sourceRoot=`pwd`";
-+  sourceRoot = ".";
- 
-   nativeBuildInputs = [ unzip ];
- 
-diff --git a/pkgs/servers/search/elasticsearch/plugins.nix b/pkgs/servers/search/elasticsearch/plugins.nix
-index 8c2ff568df31..c23b5ad7a2bd 100644
---- a/pkgs/servers/search/elasticsearch/plugins.nix
-+++ b/pkgs/servers/search/elasticsearch/plugins.nix
-@@ -21,7 +21,7 @@ let
-       dontUnpack = true;
-       # Work around the "unpacker appears to have produced no directories"
-       # case that happens when the archive doesn't have a subdirectory.
--      setSourceRoot = "sourceRoot=$(pwd)";
-+      sourceRoot = ".";
-       nativeBuildInputs = [ unzip ];
-       meta = a.meta // {
-         platforms = elasticsearch.meta.platforms;
-diff --git a/pkgs/tools/audio/stt/default.nix b/pkgs/tools/audio/stt/default.nix
-index 8697cb62f5b7..9f3fcf05b5fa 100644
---- a/pkgs/tools/audio/stt/default.nix
-+++ b/pkgs/tools/audio/stt/default.nix
-@@ -8,7 +8,8 @@ stdenv.mkDerivation rec {
-     url = "https://github.com/coqui-ai/STT/releases/download/v${version}/native_client.tflite.Linux.tar.xz";
-     hash = "sha256-RVYc64pLYumQoVUEFZdxfUUaBMozaqgD0h/yiMaWN90=";
-   };
--  setSourceRoot = "sourceRoot=`pwd`";
-+
-+  sourceRoot = ".";
- 
-   nativeBuildInputs = [
-     autoPatchelfHook
-diff --git a/pkgs/tools/misc/ent/default.nix b/pkgs/tools/misc/ent/default.nix
-index 6904d4667721..bd9dfeafea6b 100644
---- a/pkgs/tools/misc/ent/default.nix
-+++ b/pkgs/tools/misc/ent/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
- 
-   # Work around the "unpacker appears to have produced no directories"
-   # case that happens when the archive doesn't have a subdirectory.
--  setSourceRoot = "sourceRoot=`pwd`";
-+  sourceRoot = ".";
- 
-   nativeBuildInputs = [ unzip ];
- 
-diff --git a/pkgs/tools/networking/ookla-speedtest/default.nix b/pkgs/tools/networking/ookla-speedtest/default.nix
-index d889414bc118..b08769b6ca1d 100644
---- a/pkgs/tools/networking/ookla-speedtest/default.nix
-+++ b/pkgs/tools/networking/ookla-speedtest/default.nix
-@@ -34,9 +34,7 @@ stdenv.mkDerivation rec {
- 
-   src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
--  setSourceRoot = ''
--    sourceRoot=$PWD
--  '';
-+  sourceRoot = ".";
- 
-   dontBuild = true;
-   dontConfigure = true;
