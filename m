@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.riprova: 0.2.7 -> 0.3.1
-Date: Sat, 12 Aug 2023 22:59:23 +0000
-Message-ID: <248796.patch.4736a95e40ff@nixpkgs.nixlore.dev>
-In-Reply-To: <248796@nixpkgs.nixlore.dev>
-References: <248796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: highlight the need for setting `meta.mainProgram`
+Date: Sat, 12 Aug 2023 23:00:15 +0000
+Message-ID: <248609.merged.1691881215@nixpkgs.nixlore.dev>
+In-Reply-To: <248609@nixpkgs.nixlore.dev>
+References: <248609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248796/commits/4736a95e40ff68058c3eae27a17db8fbcc42f9e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248609
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/riprova/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/riprova/default.nix b/pkgs/development/python-modules/riprova/default.nix
-index adf327208955..c4a0ee950704 100644
---- a/pkgs/development/python-modules/riprova/default.nix
-+++ b/pkgs/development/python-modules/riprova/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec{
-   pname = "riprova";
--  version = "0.2.7";
-+  version = "0.3.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "04drdvjjbh370csv2vb5zamg2aanxqkfm6w361qkybnra4g4g0dz";
-+    sha256 = "sha256-FgFySbvBjcZU2bjo40/1O7glc6oFWW05jinEOfMWMVI=";
-   };
- 
-   propagatedBuildInputs = [ six ];
+Merged into master as 857f57ffd8202674eeaf602004a987c32efc0773.
