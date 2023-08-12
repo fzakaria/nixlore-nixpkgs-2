@@ -1,23 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amazari" <amazari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyrainbird: 3.0.1 -> 4.0.0
-Date: Sat, 12 Aug 2023 07:39:48 +0000
-Message-ID: <248590.c1675767777@nixpkgs.nixlore.dev>
-In-Reply-To: <248590@nixpkgs.nixlore.dev>
-References: <248590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gnomeExtensions.impatience_2022-03-26_=E2=86=92?= =?utf-8?q?_22_(g-s_44_compatible)?=
+Date: Sat, 12 Aug 2023 07:39:56 +0000
+Message-ID: <248673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248590#issuecomment-1675767777
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248673
+X-GitHub-Login: amazari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: gnomeExtensions.impatience
+- Latest released version: 22
+- Current version on the unstable channel: 2022-03-26
+- Current version on the stable/release channel: 2022-03-26
+- can't find a related PR
 
-  5 packages built:
+Currently, packaged version is incompatible with gnome-shell 44 while a compatible version is available on e.g.o.
+ 
+Maybe should be turned into an automatically generated extension. Will investigate on my side, but if any experimented extensions packager chimes in, I wouldn't mind :)
 
-- home-assistant-component-tests.rainbird
-- python310Packages.pyrainbird
-- python310Packages.pyrainbird.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
+
+**Notify maintainers**
+@jtojnar @Sciencentistguy 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248673
