@@ -1,15 +1,15 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.mwprocapture: 1.3.0.4328 -> 1.3.0.4373
-Date: Sat, 12 Aug 2023 19:24:52 +0000
-Message-ID: <247897.merged.1691868292@nixpkgs.nixlore.dev>
-In-Reply-To: <247897@nixpkgs.nixlore.dev>
-References: <247897@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mwprocapture
+Date: Sat, 12 Aug 2023 19:24:53 +0000
+Message-ID: <247895.closed.1691868293@nixpkgs.nixlore.dev>
+In-Reply-To: <247895@nixpkgs.nixlore.dev>
+References: <247895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247895
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55ee834beab768101c0ef9e89b96e2d68b9af6b6.
+Closed.
