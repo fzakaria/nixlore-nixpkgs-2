@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "alx-alexpark" <alx-alexpark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-pluto: init at 2022-02-01
-Date: Sat, 12 Aug 2023 01:58:04 +0000
-Message-ID: <248588.merged.1691805484@nixpkgs.nixlore.dev>
-In-Reply-To: <248588@nixpkgs.nixlore.dev>
-References: <248588@nixpkgs.nixlore.dev>
+Subject: Package request: Narrowlink
+Date: Sat, 12 Aug 2023 02:01:51 +0000
+Message-ID: <248617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248588
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248617
+X-GitHub-Login: alx-alexpark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 303166fe60e2644b2e124d5589c91822cedcde0d.
+**Project description**
+
+Narrowlink is a secure, open-source, and versatile platform for enabling secure remote access behind NATs and firewalls. It provides numerous functionalities depending on your needs, including connecting, sharing access, and publishing services across restricted networks.
+ 
+Source: Website
+
+**Metadata**
+
+* homepage URL: https://narrowlink.com/
+* source URL: https://github.com/narrowlink/narrowlink
+* license: Dual licensed MPL/AGPL, read more [here](https://github.com/narrowlink/narrowlink/blob/main/LICENSE.md)
+* platforms: darwin, linux, unix? (not sure)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248617
