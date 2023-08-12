@@ -1,27 +1,23 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.werkzeug: 2.2.3 -> 2.3.6
-Date: Sat, 12 Aug 2023 14:48:46 +0000
-Message-ID: <245145.rc1292335439@nixpkgs.nixlore.dev>
-In-Reply-To: <245145.rc1287807605@nixpkgs.nixlore.dev>
-References: <245145@nixpkgs.nixlore.dev> <245145.rc1287807605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Switch to PyPA build, installer, and flit-core to build Python packages
+Date: Sat, 12 Aug 2023 17:43:13 +0000
+Message-ID: <245509.rc1292409863@nixpkgs.nixlore.dev>
+In-Reply-To: <245509.patch.3dbdd8b15c39@nixpkgs.nixlore.dev>
+References: <245509@nixpkgs.nixlore.dev> <245509.patch.3dbdd8b15c39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245145#discussion_r1292335439
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509#discussion_r1292409863
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-> @@ -15,17 +16,21 @@
-> [...]
->      inherit version;
-> -    hash = "sha256-LhzMlBfU2jWLnebxdOOsCUOR6h1PvvLWZ4ZdgZ39Cv4=";
-> +    hash = "sha256-mMd03y+RsFVQB4iR3uXw6wy3l6Uix1eiRSuc7lsgIzA=";
->    };
+> diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+> @@ -15,14 +15,14 @@
 >  
-> +  nativeBuildInputs = [
-> +    setuptools
-> +  ];
+>  buildPythonPackage rec {
+>    pname = "pip";
+> -  version = "23.0.1";
+> +  version = "23.2.1";
 
-fixed in [force-push](https://github.com/NixOS/nixpkgs/compare/77adbeb69e1da83bc8f87e05667345fbbc00aa77..c17fc82201157b2f00e5520052ac8de30062f78c)
+I have a small request: [This upstream fix](https://github.com/pypa/pip/pull/11417/commits/fb454572b2e455b22a59822b53b203b7232570e6) includes `pip completion` fixes I've been waiting for a long time. Could we add those completion files via `installShellCompletion`?
