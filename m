@@ -1,15 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire doesn't load correct default configuration
-Date: Tue, 08 Aug 2023 10:37:16 +0000
-Message-ID: <180983.c1669365159@nixpkgs.nixlore.dev>
-In-Reply-To: <180983@nixpkgs.nixlore.dev>
-References: <180983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add pkgs.callOverlay function
+Date: Sat, 12 Aug 2023 16:40:29 +0000
+Message-ID: <180557.rc1292375789@nixpkgs.nixlore.dev>
+In-Reply-To: <180557.rc1171177518@nixpkgs.nixlore.dev>
+References: <180557@nixpkgs.nixlore.dev> <180557.rc1171177518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180983#issuecomment-1669365159
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180557#discussion_r1292375789
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it's a "mixer control" on the sound card. Looks like none of mine have that. Also it does not seem to show up in any of the pw-dumps at all. A quick search however pointed me towards [this pipewire issue](https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/1866). An educated guess for moving forward would be to check the alsa card profile files that pipewire and wireplumber pull in. Maybe they don't have the patch mentioned in that issue?
+> diff --git a/pkgs/pkgs-lib/default.nix b/pkgs/pkgs-lib/default.nix
+> @@ -7,5 +7,35 @@
+> [...]
+> +      callOverlay (final: prev: { a = 42; })
+> +      => { a = 42 }
+> +  */
+> +  callOverlay = overlay:
+> +    let
+> +      newPkgs = overlay newPkgs pkgs // {
+> +        pkgs = newPkgs;
+> +        callPackage = pkgs.lib.callPackageWith newPkgs;
+
+related? https://github.com/nixpkgs-architecture/issues/issues/21
