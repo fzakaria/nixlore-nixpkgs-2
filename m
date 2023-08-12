@@ -1,81 +1,42 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pytrainer: 2.1.0 -> 2.2.1
-Date: Sat, 12 Aug 2023 08:56:20 +0000
-Message-ID: <248688.patch.e57524ba591f@nixpkgs.nixlore.dev>
-In-Reply-To: <248688@nixpkgs.nixlore.dev>
-References: <248688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ifrextractor-rs: init at 1.5.1
+Date: Sat, 12 Aug 2023 08:59:48 +0000
+Message-ID: <248689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248688/commits/e57524ba591fb714788823e5a5ef82505d3ac669
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248689
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version supports SQLAlchemy version >2 allowing us to remove
-the custom version.
----
- pkgs/applications/misc/pytrainer/default.nix | 29 ++++++++------------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/pytrainer/default.nix b/pkgs/applications/misc/pytrainer/default.nix
-index 28969a777e94..22ee11082f15 100644
---- a/pkgs/applications/misc/pytrainer/default.nix
-+++ b/pkgs/applications/misc/pytrainer/default.nix
-@@ -23,33 +23,21 @@ let
-       matplotlib = super.matplotlib.override {
-         enableGtk3 = true;
-       };
--      sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: rec {
--        version = "1.4.46";
--        src = fetchPypi {
--          pname = "SQLAlchemy";
--          inherit version;
--          hash = "sha256-aRO4JH2KKS74MVFipRkx4rQM6RaB8bbxj2lwRSAMSjA=";
--        };
--        disabledTestPaths = [
--           "test/aaa_profiling"
--           "test/ext/mypy"
--        ];
--      });
-     });
-   };
- in python.pkgs.buildPythonApplication rec {
-   pname = "pytrainer";
--  version = "2.1.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "pytrainer";
-     repo = "pytrainer";
-     rev = "v${version}";
--    sha256 = "sha256-U2SVQKkr5HF7LB0WuCZ1xc7TljISjCNO26QUDGR+W/4=";
-+    hash = "sha256-t61vHVTKN5KsjrgbhzljB7UZdRask7qfYISd+++QbV0=";
-   };
- 
-   propagatedBuildInputs = with python.pkgs; [
--    sqlalchemy-migrate
-+    sqlalchemy
-     python-dateutil
-     matplotlib
-     lxml
-@@ -85,10 +73,17 @@ in python.pkgs.buildPythonApplication rec {
-     psycopg2
-   ]);
- 
-+  postPatch = ''
-+    substituteInPlace pytrainer/platform.py \
-+        --replace 'sys.prefix' "\"$out\""
-+  '';
-+
-   checkPhase = ''
--    env HOME=$TEMPDIR TZDIR=${tzdata}/share/zoneinfo \
-+    env \
-+      HOME=$TEMPDIR \
-+      TZDIR=${tzdata}/share/zoneinfo \
-       TZ=Europe/Kaliningrad \
--      LC_ALL=en_US.UTF-8 \
-+      LC_TIME=C \
-       xvfb-run -s '-screen 0 800x600x24' \
-       ${python.interpreter} setup.py test
-   '';
+Rust utility to extract UEFI IFR data into human-readable text。
+
+https://github.com/LongSoft/IFRExtractor-RS/releases/tag/v1.5.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248689
+base-commit: db9208ab987cdeeedf78ad9b4cf3c55f5ebd269b
