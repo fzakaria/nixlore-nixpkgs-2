@@ -1,43 +1,89 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nltkModels: init punkt at 3.8.1
-Date: Sat, 12 Aug 2023 07:43:46 +0000
-Message-ID: <248675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nltk-data: init at unstable-2023-02-02
+Date: Sat, 12 Aug 2023 07:43:47 +0000
+Message-ID: <248675.patch.2e5377257a47@nixpkgs.nixlore.dev>
+In-Reply-To: <248675@nixpkgs.nixlore.dev>
+References: <248675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248675/commits/2e5377257a47dd90bcaa156791ff843d4571ea46
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-@natsukium I'm mainly looking for feedback on this PR. I think having the nltk models as packages would be useful.
-Here are the questions I still have.
-- those aren't python-modules, so wondering where to put them really.
-- the urls don't have version, I'm not sure those models are even versioned. I've added nltk.version in there but I don't like it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248675
-base-commit: 300da0a691403072b6620f9b3985a83eff76d7b8
+ pkgs/tools/text/nltk_data/default.nix | 50 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/text/nltk_data/default.nix
+
+diff --git a/pkgs/tools/text/nltk_data/default.nix b/pkgs/tools/text/nltk_data/default.nix
+new file mode 100644
+index 000000000000..1e2d803a21ce
+--- /dev/null
++++ b/pkgs/tools/text/nltk_data/default.nix
+@@ -0,0 +1,50 @@
++{ lib, newScope, fetchFromGitHub, unzip, stdenvNoCC }:
++let
++  base = {
++    version = "unstable-2023-02-02";
++    nativeBuildInputs = [ unzip ];
++    dontBuild = true;
++    meta = with lib; {
++      description = "NLTK Data";
++      homepage = "https://github.com/nltk/nltk_data";
++      license = licenses.asl20;
++      platforms = platforms.all;
++      maintainers = with maintainers; [ happysalada ];
++    };
++  };
++  makeNltkDataPackage = {pname, location, hash}:
++    let
++      src = fetchFromGitHub {
++        owner = "nltk";
++        repo = "nltk_data";
++        rev = "5db857e6f7df11eabb5e5665836db9ec8df07e28";
++        inherit hash;
++        sparseCheckout = [ "${location}/${pname}.zip" ];
++      };
++    in
++    stdenvNoCC.mkDerivation (base // {
++      inherit pname src;
++      version = base.version;
++      installPhase = ''
++        runHook preInstall
++
++        mkdir -p $out
++        unzip ${src}/${location}/${pname}.zip
++        cp -R ${pname}/ $out/
++
++        runHook postInstall
++      '';
++    });
++in
++lib.makeScope newScope (self: {
++  punkt = makeNltkDataPackage ({
++    pname = "punkt";
++    location = "packages/tokenizers";
++    hash = "sha256-rMkgn3xzmSJNv8//kqbPF2Xq3Gf16lgA1Wx8FPYbaQo=";
++  });
++  averaged_perceptron_tagger = makeNltkDataPackage ({
++    pname = "averaged_perceptron_tagger";
++    location = "packages/taggers";
++    hash = "sha256-ilTs4HWPUoHxQb4kWEy3wJ6QsE/98+EQya44gtV2inw=";
++  });
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5d7e8bb161f..5a5584c26354 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5957,6 +5957,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  nltk-data = callPackage ../tools/text/nltk_data { };
++
+   nodepy-runtime = with python3.pkgs; toPythonApplication nodepy-runtime;
+ 
+   nixpkgs-pytools = with python3.pkgs; toPythonApplication nixpkgs-pytools;
