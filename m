@@ -1,42 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: backport fix for missing newlines
-Date: Sat, 12 Aug 2023 17:14:47 +0000
-Message-ID: <248742.patch.8951442c6e56@nixpkgs.nixlore.dev>
-In-Reply-To: <248742@nixpkgs.nixlore.dev>
-References: <248742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustypaste-cli: 0.6.0 -> 0.7.0
+Date: Sat, 12 Aug 2023 17:20:10 +0000
+Message-ID: <248743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248742/commits/8951442c6e56270e1de41f3110c8311ba73ee447
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248743
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pull upstream fix for https://bugzilla.sudo.ws/show_bug.cgi?id=1057.
-Otherwise `sudo` breaks newlines for `stderr` as:
+Diff: https://github.com/orhun/rustypaste-cli/compare/v0.6.0...v0.7.0
 
-    $ { sudo printf "a\nb\nc\n" >&2; } |& nl
-         1  a
-                  2 b
-                          3 c
+Changelog: https://github.com/orhun/rustypaste-cli/blob/v0.7.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/sudo/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 6cf8349b09af..7c5546d4e45e 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -29,6 +29,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/sudo-project/sudo/commit/760c9c11074cb921ecc0da9fbb5f0a12afd46233.patch";
-       hash = "sha256-smwyoYEkaqfQYz9C4VVz59YMtKabOPpwhS+RBwXbWuE=";
-     })
-+    # Fix for the patch above:
-+    #   https://bugzilla.sudo.ws/show_bug.cgi?id=1057
-+    (fetchpatch {
-+      url = "https://github.com/sudo-project/sudo/commit/d148e7d8f9a98726dd4fde6f187c7d614e1258c7.patch";
-+      hash = "sha256-3I3PnuAHlBs3JOn0Ul900aFxuUkDGV4sM3S5DNtW7bE=";
-+    })
-   ];
- 
-   prePatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/248743
+base-commit: 7fc2ab37fa7287822bc6e724464bde781bec1b17
