@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wriver4" <wriver4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-discovery: 1.23.6 -> 1.23.7
-Date: Sat, 12 Aug 2023 01:08:17 +0000
-Message-ID: <248477.merged.1691802497@nixpkgs.nixlore.dev>
-In-Reply-To: <248477@nixpkgs.nixlore.dev>
-References: <248477@nixpkgs.nixlore.dev>
+Subject: Re: Nixos 23.05 builds but won't boot
+Date: Sat, 12 Aug 2023 01:14:11 +0000
+Message-ID: <248293.c1675592280@nixpkgs.nixlore.dev>
+In-Reply-To: <248293@nixpkgs.nixlore.dev>
+References: <248293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248477
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248293#issuecomment-1675592280
+X-GitHub-Login: wriver4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a3ceeea58db59bccc2866d2982c401952bcdc0b.
+I did regenerate the hardware... nix but I can't be sure of the timing. Computing in the family living room with the dog, wife and daughter chatting, and startrek on so I am thinking you are correct. How did file system entries end up in the h---.nix?
