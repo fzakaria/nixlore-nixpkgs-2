@@ -1,53 +1,45 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: haskellPackages.vty (cross-compiled)
-Date: Sat, 12 Aug 2023 18:30:57 +0000
-Message-ID: <248752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] musescore: re-add USE_SYSTEM_FREETYPE functionality
+Date: Sat, 12 Aug 2023 18:31:34 +0000
+Message-ID: <248753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248752
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248753
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+Fixes #244409.
 
-1. build `pkgsCross.armv7l-hf-multiplatform.haskellPackages.vty`
+Upstream removed the option to use system freetype library in v4.1.0, causing the app to crash on systems when the outdated bundled freetype tries to load the Noto Sans font. For more info on the crash itself, see #244409 and https://github.com/musescore/MuseScore/issues/18795.
 
-### Build log
+For now, re-add the option ourselves. The fix has been merged upstream, so we can remove this patch with the next version. In the future, we may replace the other bundled thirdparty libs with system libs, see https://github.com/musescore/MuseScore/issues/11572.
 
-```
-[20 of 40] Compiling Graphics.Vty.Input.Classify ( src/Graphics/Vty/Input/Classify.hs, dist/build/Graphics/Vty/Input/Classify.o, dist/build/Graphics/Vty/Input/Classify.dyn_o )
-[21 of 40] Compiling Graphics.Vty.Input.Loop ( src/Graphics/Vty/Input/Loop.hs, dist/build/Graphics/Vty/Input/Loop.o, dist/build/Graphics/Vty/Input/Loop.dyn_o )
-ghc: Couldn't find a target code interpreter. Try with -fexternal-interpreter
-```
+@doronbehar @turion
 
-[Full log](https://gist.githubusercontent.com/Majiir/ab9ba36360eec2a4414274a0d5cc6354/raw/18eb3b5f4049ff7580d92fbeaebba02fa081c701/jdz01hzz62fm4l7k5gn0mpxjp6jjfjbn-vty-armv7l-unknown-linux-gnueabihf-5.37.drv.log)
+## Things done
 
-### Additional context
-
-- Not sure if this affects only `armv7l` or other cross-compiled targets as well.
-- `vty` is a dependency of `nix-tree`.
-
-### Notify maintainers
-
-@NixOS/haskell 
-
-### Metadata
-
-Building with nixpkgs @ fb5e53615b4734ca6eaeeb54b84b8000cdae0389 (recent `master`).
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.3.12, NixOS, 23.05 (Stoat), 23.05.19700101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(majiir): `""`
- - channels(root): `""`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248752
+GitHub: https://github.com/NixOS/nixpkgs/pull/248753
+base-commit: dc21f1731d007d3a6b8d33af47467f584691f31e
