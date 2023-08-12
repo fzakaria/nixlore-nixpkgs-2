@@ -1,17 +1,25 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "considerate" <considerate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 1.2.8 -> 1.3.1
-Date: Sat, 12 Aug 2023 15:13:48 +0000
-Message-ID: <248648.c1675959763@nixpkgs.nixlore.dev>
-In-Reply-To: <248648@nixpkgs.nixlore.dev>
-References: <248648@nixpkgs.nixlore.dev>
+Subject: Re: `dockerTools.mergeImages` fails during `cp -R --no-clobber inputs/*/* image/`
+Date: Sat, 12 Aug 2023 15:25:17 +0000
+Message-ID: <248616.c1675962997@nixpkgs.nixlore.dev>
+In-Reply-To: <248616@nixpkgs.nixlore.dev>
+References: <248616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248648#issuecomment-1675959763
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248616#issuecomment-1675962997
+X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Someone needs to check if the screensharing patch is still needed
+Thank you for linking the manual. It looks like `cp` will exit with a non-zero status code in case of files that are already present now.
 
-It probably does since I'm pretty sure upstream Electron is still ignoring the issue (I'm subscribed to several issue threads that have been reported upstream), but I planned to test that and bump this again to 1.3.2 sometime in the next day or so
+The coreutils changelog states that `--update=none` now reproduces the behavior `--no-clobber` had at the time I wrote the mergeImages script.
+
+https://github.com/coreutils/coreutils/blob/f31229ebd1b339b85d54c24e3b79a8262b3202d2/NEWS#L148-L150
+
+I was able to build `dockerTools.examples.mergedBashAndRedis` by changing `--no-clobber` to `--update=none`.
+
+I don't know how to best go about obtaining the `--update=none` behavior everywhere, should the flag be dependent on the version of `stdenv.coreutils` somehow? Maybe we can just assume that `cp` in `runCommand` will be a new version from now so that we can use `--update=none` everywhere?
+
+Given that all files that are present in both docker images apart from the manifest.json and repositories files should be content addressed the only issue with removing `--no-clobber` is that time is spent unnecessarily writing content that's already present, so removing the `--no-clobber` flag altogether might make sense.
