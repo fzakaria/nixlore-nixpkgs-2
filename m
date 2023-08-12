@@ -1,15 +1,15 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpib-ctypes: init at 0.3.0
-Date: Thu, 10 Aug 2023 01:34:33 +0000
-Message-ID: <231989.c1672407258@nixpkgs.nixlore.dev>
-In-Reply-To: <231989@nixpkgs.nixlore.dev>
-References: <231989@nixpkgs.nixlore.dev>
+Subject: Re: neovide couldn't be launched by a desktop launcher in sway-wm
+Date: Sat, 12 Aug 2023 15:19:35 +0000
+Message-ID: <232030.c1675961101@nixpkgs.nixlore.dev>
+In-Reply-To: <232030@nixpkgs.nixlore.dev>
+References: <232030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231989#issuecomment-1672407258
-X-GitHub-Login: fsagbuya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232030#issuecomment-1675961101
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all 😃
+tested here and it worked fine. Closing then. Feel free to reopen
