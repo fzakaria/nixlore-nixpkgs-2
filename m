@@ -1,40 +1,40 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] owncloud-client: 4.1.0 -> 4.2.0
-Date: Sun, 13 Aug 2023 12:23:07 +0000
-Message-ID: <248906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] owncloud-client: 4.1.0 -> 4.2.0
+Date: Sun, 13 Aug 2023 12:23:08 +0000
+Message-ID: <248906.patch.07fec85bd90e@nixpkgs.nixlore.dev>
+In-Reply-To: <248906@nixpkgs.nixlore.dev>
+References: <248906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248906/commits/07fec85bd90e66bb8f13cf19b00febf173743053
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[](https://github.com/owncloud/client/releases/tag/v4.2.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248906
-base-commit: eb8ef65a0be6abe2e52cd524d671a22ba84a9ebd
+ pkgs/applications/networking/owncloud-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
+index c0b3d3c0f289..7da1a368d845 100644
+--- a/pkgs/applications/networking/owncloud-client/default.nix
++++ b/pkgs/applications/networking/owncloud-client/default.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "owncloud-client";
+-  version = "4.1.0";
++  version = "4.2.0";
+ 
+   libregraph = callPackage ./libre-graph-api-cpp-qt-client.nix { };
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     owner = "owncloud";
+     repo = "client";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-L0xeLYzlonzNClOcijyucGdwgQHTS7TlczIyJGbVQ5E=";
++    hash = "sha256-dPNVp5DxCI4ye8eFjHoLGDlf8Ap682o1UB0k2VNr2rs=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cmake extra-cmake-modules wrapQtAppsHook qttools ];
