@@ -1,93 +1,42 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.chex: 0.1.6 -> 0.1.82; unbreak
-Date: Sun, 13 Aug 2023 16:21:17 +0000
-Message-ID: <248939.patch.189daa5eb328@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.dicom-numpy: 0.6.3 -> 0.6.5
+Date: Sun, 13 Aug 2023 16:21:18 +0000
+Message-ID: <248939.patch.cf9cf31d1039@nixpkgs.nixlore.dev>
 In-Reply-To: <248939@nixpkgs.nixlore.dev>
 References: <248939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248939/commits/189daa5eb3288dd77e7d72805ed677d776705360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248939/commits/cf9cf31d1039148fa6262d4572cde8155eb7d459
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chex/default.nix           | 32 ++++++++-----------
- 1 file changed, 13 insertions(+), 19 deletions(-)
+ pkgs/development/python-modules/dicom-numpy/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
-index b93d3baddcc4..7d7912ff0f45 100644
---- a/pkgs/development/python-modules/chex/default.nix
-+++ b/pkgs/development/python-modules/chex/default.nix
-@@ -1,35 +1,39 @@
--{ absl-py
-+{ lib
- , buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, absl-py
- , cloudpickle
- , dm-tree
--, fetchFromGitHub
- , jax
- , jaxlib
--, lib
- , numpy
- , pytestCheckHook
- , toolz
-+, typing-extensions
- }:
+diff --git a/pkgs/development/python-modules/dicom-numpy/default.nix b/pkgs/development/python-modules/dicom-numpy/default.nix
+index 87fca9a1b6a8..84ec407606b6 100644
+--- a/pkgs/development/python-modules/dicom-numpy/default.nix
++++ b/pkgs/development/python-modules/dicom-numpy/default.nix
+@@ -9,14 +9,16 @@
  
  buildPythonPackage rec {
-   pname = "chex";
--  version = "0.1.6";
-+  version = "0.1.82";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.9";
+   pname = "dicom-numpy";
+-  version = "0.6.3";
++  version = "0.6.5";
++  format = "pyproject";
 +
+   disabled = pythonOlder "3.6";
+ 
    src = fetchFromGitHub {
-     owner = "deepmind";
+     owner = "innolitics";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VolRlLLgKga9S17ByVrYya9VPtu9yiOnvt/WmlE1DOc=";
-+    hash = "sha256-xBq22AaR2Tp1NSPefEyvCDeUYqRZlAf5LVHWo0luiXk=";
+-    rev = "v${version}";
+-    hash = "sha256-QIPuSFaWgHmcTddZ8H9kgzLYuwGUzy/FVsi/ttSUskA=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-pgmREQlstr0GY2ThIWt4hbcSWmaNWgkr2gO4PSgGHqE=";
    };
  
    propagatedBuildInputs = [
-     absl-py
--    cloudpickle
--    dm-tree
-+    jaxlib
-     jax
-     numpy
-     toolz
-+    typing-extensions
-   ];
- 
-   pythonImportsCheck = [
-@@ -37,21 +41,11 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    jaxlib
-+    cloudpickle
-+    dm-tree
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # See https://github.com/deepmind/chex/issues/204.
--    "test_uninspected_checks"
--
--    # These tests started failing at some point after upgrading to 0.1.5
--    "test_useful_failure"
--    "TreeAssertionsTest"
--    "PmapFakeTest"
--    "WithDeviceTest"
--  ];
--
-   meta = with lib; {
-     description = "Chex is a library of utilities for helping to write reliable JAX code.";
-     homepage = "https://github.com/deepmind/chex";
