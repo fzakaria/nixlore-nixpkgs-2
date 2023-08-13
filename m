@@ -1,69 +1,61 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.impacket: 0.10.0 -> 0.11.0
-Date: Sun, 13 Aug 2023 11:28:11 +0000
-Message-ID: <248901.c1676328031@nixpkgs.nixlore.dev>
-In-Reply-To: <248901@nixpkgs.nixlore.dev>
-References: <248901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.icalendar: 5.0.4 -> 5.0.7
+Date: Sun, 13 Aug 2023 11:28:18 +0000
+Message-ID: <248900.c1676328058@nixpkgs.nixlore.dev>
+In-Reply-To: <248900@nixpkgs.nixlore.dev>
+References: <248900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248901#issuecomment-1676328031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248900#issuecomment-1676328058
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 248900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages failed to build:
+  43 packages built:
 
-- adenum
-- coercer
-- coercer.dist
-- python310Packages.patator
-- python310Packages.patator.dist
-- python311Packages.patator
-- python311Packages.patator.dist
-- social-engineer-toolkit
-
-  40 packages built:
-
-- acltoolkit
-- acltoolkit.dist
-- bloodhound-py
-- bloodhound-py.dist
-- certipy (python310Packages.certipy-ad)
-- certipy.dist (python310Packages.certipy-ad.dist)
-- certsync
-- certsync.dist
-- crackmapexec
-- crackmapexec.dist
-- enum4linux-ng
-- enum4linux-ng.dist
-- erosmb
-- erosmb.dist
-- keepwn
-- keepwn.dist
-- kerbrute
-- kerbrute.dist
-- ldapmonitor
-- python310Packages.impacket
-- python310Packages.impacket.dist
-- python310Packages.lsassy
-- python310Packages.lsassy.dist
-- python310Packages.masky
-- python310Packages.masky.dist
-- python310Packages.pywerview
-- python310Packages.pywerview.dist
-- python311Packages.certipy-ad
-- python311Packages.certipy-ad.dist
-- python311Packages.impacket
-- python311Packages.impacket.dist
-- python311Packages.lsassy
-- python311Packages.lsassy.dist
-- python311Packages.masky
-- python311Packages.masky.dist
-- python311Packages.pywerview
-- python311Packages.pywerview.dist
-- smbmap
-- smbmap.dist
-- smbscan
+- autosuspend
+- autosuspend.dist
+- calendar-cli
+- calendar-cli.dist
+- confy
+- gtg
+- home-assistant-component-tests.caldav
+- ical2orgpy
+- ical2orgpy.dist
+- khal
+- khal.dist
+- mutt-ics
+- mutt-ics.dist
+- python310Packages.caldav
+- python310Packages.caldav.dist
+- python310Packages.django-scheduler
+- python310Packages.django-scheduler.dist
+- python310Packages.icalendar
+- python310Packages.icalendar.dist
+- python310Packages.recurring-ical-events
+- python310Packages.recurring-ical-events.dist
+- python310Packages.x-wr-timezone
+- python310Packages.x-wr-timezone.dist
+- python311Packages.caldav
+- python311Packages.caldav.dist
+- python311Packages.django-scheduler
+- python311Packages.django-scheduler.dist
+- python311Packages.icalendar
+- python311Packages.icalendar.dist
+- python311Packages.recurring-ical-events
+- python311Packages.recurring-ical-events.dist
+- python311Packages.x-wr-timezone
+- python311Packages.x-wr-timezone.dist
+- tandoor-recipes
+- timeline
+- todoman
+- todoman.dist
+- topydo
+- topydo.dist
+- xandikos
+- xandikos.dist
+- yokadi
+- yokadi.dist
