@@ -1,40 +1,83 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icebreaker: init at unstable-2023-08-13
-Date: Sun, 13 Aug 2023 22:59:06 +0000
-Message-ID: <248989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icebreaker: init at unstable-2023-08-13
+Date: Sun, 13 Aug 2023 22:59:07 +0000
+Message-ID: <248989.patch.a5f4fbd60f0b@nixpkgs.nixlore.dev>
+In-Reply-To: <248989@nixpkgs.nixlore.dev>
+References: <248989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248989/commits/a5f4fbd60f0b7c711e3a47d27a40ae65654174cf
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/jonhoo/icebreaker
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248989
-base-commit: 890ef80b26adb50b4c9ffef99eb70e1631cf231a
+ pkgs/servers/icebreaker/default.nix | 43 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/servers/icebreaker/default.nix
+
+diff --git a/pkgs/servers/icebreaker/default.nix b/pkgs/servers/icebreaker/default.nix
+new file mode 100644
+index 000000000000..ac01d659f175
+--- /dev/null
++++ b/pkgs/servers/icebreaker/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, makeBinaryWrapper
++}:
++
++buildGoModule {
++  pname = "icebreaker";
++  version = "unstable-2023-08-13";
++
++  src = fetchFromGitHub {
++    owner = "jonhoo";
++    repo = "icebreaker";
++    rev = "71fe0679fcf82ccf458b47585cda09f3ef213155";
++    hash = "sha256-d8x4Q4ZT0qrKWEIRbYVOUjhnkJWOgY0ct/+cjaSh7SU=";
++  };
++
++  proxyVendor = true;
++  vendorHash = "sha256-i648w+BOUX5IfEEZ11gJAjX1ZUdoYRzDPz6GDe7i2S8=";
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ];
++
++  ldflags = [ "-s" "-w" ];
++
++  postInstall = ''
++    mkdir -p $out/share
++    cp -r static templates $out/share
++
++    wrapProgram $out/bin/icebreaker \
++      --chdir $out/share \
++      --set-default GIN_MODE release
++  '';
++
++  meta = with lib; {
++    description = "Web app that allows students to ask real-time, anonymous questions during class";
++    homepage = "https://github.com/jonhoo/icebreaker";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "icebreaker";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90db43fe89bf..044f724f5259 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9120,6 +9120,8 @@ with pkgs;
+ 
+   ibniz = callPackage ../tools/graphics/ibniz { };
+ 
++  icebreaker = callPackage ../servers/icebreaker { };
++
+   icecast = callPackage ../servers/icecast { };
+ 
+   icemon = libsForQt5.callPackage ../applications/networking/icemon { };
