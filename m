@@ -1,23 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.mcstatus: 11.0.0 -> 11.0.1
-Date: Sun, 13 Aug 2023 11:29:32 +0000
-Message-ID: <248787.c1676328403@nixpkgs.nixlore.dev>
+Date: Sun, 13 Aug 2023 11:30:19 +0000
+Message-ID: <248787.r1575791729@nixpkgs.nixlore.dev>
 In-Reply-To: <248787@nixpkgs.nixlore.dev>
 References: <248787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248787#issuecomment-1676328403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248787#pullrequestreview-1575791729
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.minecraft_server
-- mcstatus (python310Packages.mcstatus)
-- mcstatus.dist (python310Packages.mcstatus.dist)
-- python311Packages.mcstatus
-- python311Packages.mcstatus.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
