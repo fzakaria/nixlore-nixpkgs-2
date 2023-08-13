@@ -1,15 +1,15 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Sun, 13 Aug 2023 02:29:55 +0000
-Message-ID: <248547.c1676192860@nixpkgs.nixlore.dev>
-In-Reply-To: <248547@nixpkgs.nixlore.dev>
-References: <248547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Print `_allFlags` debug output to stderr
+Date: Sun, 13 Aug 2023 02:32:22 +0000
+Message-ID: <248340.merged.1691893942@nixpkgs.nixlore.dev>
+In-Reply-To: <248340@nixpkgs.nixlore.dev>
+References: <248340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1676192860
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248340
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will you try to submit this patch to the upstream `glibc`?
+Merged into staging as 785544c3456c9baaa938af9171964f5fd9881cdf.
