@@ -1,37 +1,15 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_iterm2:_3.4.19_=E2=86=92_3.4.20?=
-Date: Sun, 13 Aug 2023 06:29:17 +0000
-Message-ID: <248848.patch.81e64cc8a37b@nixpkgs.nixlore.dev>
-In-Reply-To: <248848@nixpkgs.nixlore.dev>
-References: <248848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ouch: 0.4.1 -> 0.4.2
+Date: Sun, 13 Aug 2023 06:29:18 +0000
+Message-ID: <248563.merged.1691908158@nixpkgs.nixlore.dev>
+In-Reply-To: <248563@nixpkgs.nixlore.dev>
+References: <248563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248848/commits/81e64cc8a37bc7c503396b28d690675af60bceda
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248563
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 004188f3499701f0ef6c93a3ae23a84bb51097f7)
----
- pkgs/applications/terminal-emulators/iterm2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
-index c547e3d0d769..4b62044ba2a1 100644
---- a/pkgs/applications/terminal-emulators/iterm2/default.nix
-+++ b/pkgs/applications/terminal-emulators/iterm2/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.4.19";
-+  version = "3.4.20";
- 
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${lib.replaceStrings ["."] ["_"] version}.zip";
--    hash = "sha256-UioKFhlwVdrkHtoS1ixXE2rykVO5aQeNQ8TnC5kNSUc=";
-+    hash = "sha256-RXBv3RXd2Kq8k7rbOE3HPEf6vI64VZCo1IX03gDy7l0=";
-   };
- 
-   dontFixup = true;
+Merged into master as 1a7be6dcab05d42d693e08caccee830057176ff2.
