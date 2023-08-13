@@ -1,80 +1,111 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3.pkgs.smpp_pdu: init at unstable-2022-09-02
-Date: Sun, 13 Aug 2023 10:32:57 +0000
-Message-ID: <248897.patch.ba1d1a863bfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3.pkgs.pysim: init at unstable-2023-08-11
+Date: Sun, 13 Aug 2023 10:32:58 +0000
+Message-ID: <248897.patch.980b0a920649@nixpkgs.nixlore.dev>
 In-Reply-To: <248897@nixpkgs.nixlore.dev>
 References: <248897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248897/commits/ba1d1a863bfbf487a064e198d41f9968137c7307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248897/commits/980b0a9206491e5425dfa89e8083029fe15f70ad
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/smpp.pdu/default.nix       | 41 +++++++++++++++++++
+ .../python-modules/pysim/default.nix          | 72 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/smpp.pdu/default.nix
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysim/default.nix
 
-diff --git a/pkgs/development/python-modules/smpp.pdu/default.nix b/pkgs/development/python-modules/smpp.pdu/default.nix
+diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
 new file mode 100644
-index 000000000000..8860c4b2c531
+index 000000000000..37e7591c3778
 --- /dev/null
-+++ b/pkgs/development/python-modules/smpp.pdu/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/pysim/default.nix
+@@ -0,0 +1,72 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, poetry-core
-+, pydantic
-+, requests
++, setuptools
 +, pytestCheckHook
 +, pytest-asyncio
-+, setuptools
++, colorlog
++, smpp_pdu
++, pyscard
++, packaging
++, gsm0338
++, bidict
++, jsonpath-ng
++, termcolor
++, pyyaml
++, pycryptodomex
++, construct
++, pyserial
++, pytlv
++, cmd2
 +}:
 +
 +buildPythonPackage {
-+  pname = "smpp.pdu";
-+  version = "unstable-2022-09-02";
++  pname = "pysim";
++  version = "unstable-2023-08-13";
 +  format = "pyproject";
 +
-+  # Upstream was once mozes/smpp.pdu, but it's dead and Python 2 only.
 +  src = fetchFromGitHub {
-+    owner = "hologram-io";
-+    repo = "smpp.pdu";
-+    rev = "20acc840ded958898eeb35ae9a18df9b29bdaaac";
-+    hash = "sha256-/icVexc2S8sbJqn4ioeIhYxyDFIENuCfsFhl0uAHa9g=";
++    owner = "osmocom";
++    repo = "pysim";
++    rev = "09ff0e2b433b7143d5b40b4494744569b805e554";
++    hash = "sha256-7IwIovGR0GcS1bidSqoytmombK6NkLSVAfKB2teW2JU=";
 +  };
++
++  postPatch = ''
++    substituteInPlace setup.py --replace 'smpp.pdu @ git+https://github.com/hologram-io/smpp.pdu' 'smpp.pdu'
++  '';
 +
 +  nativeBuildInputs = [
 +    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    bidict
++    cmd2
++    colorlog
++    construct
++    gsm0338
++    jsonpath-ng
++    packaging
++    pycryptodomex
++    pyscard
++    pyserial
++    pytlv
++    pyyaml
++    smpp_pdu
++    termcolor
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "smpp.pdu" ];
++  pythonImportsCheck = [ "pySim" ];
 +
 +  meta = with lib; {
-+    description = "Library for parsing Protocol Data Units (PDUs) in SMPP protocol";
-+    homepage = "https://github.com/hologram-io/smpp.pdu";
-+    license = licenses.asl20;
++    description = "A python tool to program SIMs / USIMs / ISIMs.";
++    homepage = "https://github.com/osmocom/pysim";
++    license = licenses.gpl2;
 +    maintainers = with maintainers; [ flokli janik ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc53606a9b9c..625445c1f2d0 100644
+index 625445c1f2d0..b601edf7ea75 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11806,6 +11806,8 @@ self: super: with self; {
+@@ -9823,6 +9823,8 @@ self: super: with self; {
  
-   smpplib = callPackage ../development/python-modules/smpplib { };
+   pysigset = callPackage ../development/python-modules/pysigset { };
  
-+  smpp_pdu = callPackage ../development/python-modules/smpp.pdu { };
++  pysim = callPackage ../development/python-modules/pysim { };
 +
-   snack = toPythonModule (pkgs.newt.override {
-     inherit (self) python;
-   });
+   pysimplegui = callPackage ../development/python-modules/pysimplegui { };
+ 
+   pysingleton = callPackage ../development/python-modules/pysingleton { };
