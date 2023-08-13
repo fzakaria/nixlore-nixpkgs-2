@@ -1,18 +1,18 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pkgs.formats.toml: Switch to json2toml
-Date: Sun, 13 Aug 2023 17:00:17 +0000
-Message-ID: <248945.patch.bbe454dca31e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pkgs.formats.toml: Use execline
+Date: Sun, 13 Aug 2023 17:00:18 +0000
+Message-ID: <248945.patch.11e0f3ba2430@nixpkgs.nixlore.dev>
 In-Reply-To: <248945@nixpkgs.nixlore.dev>
 References: <248945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248945/commits/bbe454dca31ed1368e9fc5a79f72ad41d9f0dc46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248945/commits/11e0f3ba2430b0e3168bbb3e00f7fda861a7f5e0
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoids the Python runtime, making the build about 65% faster
+Avoids bash completely, making the build about 70% faster
 
 Measured with `measure.sh "$(nix-instantiate test.nix)"`, where `measure.sh` contains:
 
@@ -44,42 +44,39 @@ And `test.nix` contains:
     with import ./. {};
     (pkgs.formats.toml {}).generate "test.toml" { }
 ---
- pkgs/pkgs-lib/formats.nix       | 6 +++---
- pkgs/pkgs-lib/tests/formats.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/pkgs-lib/formats.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 3a47d3dc849c..41fb09350d4d 100644
+index 41fb09350d4d..a5947af3a8e0 100644
 --- a/pkgs/pkgs-lib/formats.nix
 +++ b/pkgs/pkgs-lib/formats.nix
-@@ -210,12 +210,12 @@ rec {
+@@ -210,13 +210,21 @@ rec {
        };
      in valueType;
  
--    generate = name: value: pkgs.callPackage ({ runCommand, remarshal }: runCommand name {
--      nativeBuildInputs = [ remarshal ];
-+    generate = name: value: pkgs.callPackage ({ runCommand, json2toml }: runCommand name {
-+      nativeBuildInputs = [ json2toml ];
-       value = builtins.toJSON value;
-       passAsFile = [ "value" ];
-     } ''
--      json2toml "$valuePath" "$out"
-+      json2toml "$valuePath" --print-output > "$out"
-     '') {};
+-    generate = name: value: pkgs.callPackage ({ runCommand, json2toml }: runCommand name {
+-      nativeBuildInputs = [ json2toml ];
+-      value = builtins.toJSON value;
+-      passAsFile = [ "value" ];
+-    } ''
+-      json2toml "$valuePath" --print-output > "$out"
+-    '') {};
++    generate = name: value: pkgs.callPackage ({ stdenv, buildPackages }:
++      derivation {
++        inherit name;
++        system = stdenv.system;
++        builder = "${lib.getBin buildPackages.execline}/bin/exec";
++        args = [
++          # Redirect stdout to $out
++          "${lib.getBin buildPackages.execline}/bin/redirfd" "-w" "1" (placeholder "out")
++          # Substitute ${valuePath} with the $valuePath environment variable
++          "${lib.getBin buildPackages.execline}/bin/importas" "valuePath" "valuePath"
++          "${lib.getBin buildPackages.json2toml}/bin/json2toml" "\${valuePath}" "--print-output"
++        ];
++        value = builtins.toJSON value;
++        passAsFile = [ "value" ];
++      }) {};
  
-   };
-diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
-index 80df247f7b6a..4f4f74a65723 100644
---- a/pkgs/pkgs-lib/tests/formats.nix
-+++ b/pkgs/pkgs-lib/tests/formats.nix
-@@ -213,9 +213,9 @@ in runBuildTests {
- 
-       [attrs]
-       foo = "foo"
--
-       [level1.level2.level3]
-       level4 = "deep"
-+
-     '';
    };
  
