@@ -1,39 +1,80 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/zram: use nixos/zram-generator as backing implementation
-Date: Sun, 13 Aug 2023 07:41:47 +0000
-Message-ID: <248855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/zram-generator: init
+Date: Sun, 13 Aug 2023 07:41:48 +0000
+Message-ID: <248855.patch.a7e095d9fd60@nixpkgs.nixlore.dev>
+In-Reply-To: <248855@nixpkgs.nixlore.dev>
+References: <248855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248855/commits/a7e095d9fd601f62f3dd802ac27f6ee54af5d392
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This allows granular configuration of zram-generator bypassing the limited interface of the zram module.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248855
-base-commit: 0ee26e358acc1bfd20041dbd0a1a778f855c713d
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/system/zram-generator.nix        | 42 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 nixos/modules/services/system/zram-generator.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5852843b8021..2c9e42f8e174 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1169,6 +1169,7 @@
+   ./services/system/self-deploy.nix
+   ./services/system/systembus-notify.nix
+   ./services/system/uptimed.nix
++  ./services/system/zram-generator.nix
+   ./services/torrent/deluge.nix
+   ./services/torrent/flexget.nix
+   ./services/torrent/magnetico.nix
+diff --git a/nixos/modules/services/system/zram-generator.nix b/nixos/modules/services/system/zram-generator.nix
+new file mode 100644
+index 000000000000..3595ba917553
+--- /dev/null
++++ b/nixos/modules/services/system/zram-generator.nix
+@@ -0,0 +1,42 @@
++{ config, lib, pkgs, ... }:
++let
++  cfg = config.services.zram-generator;
++  settingsFormat = pkgs.formats.ini { };
++in
++{
++  meta = {
++    maintainers = with lib.maintainers; [ nickcao ];
++  };
++
++  options.services.zram-generator = {
++    enable = lib.mkEnableOption (lib.mdDoc "Systemd unit generator for zram devices");
++
++    package = lib.mkPackageOptionMD pkgs "zram-generator" { };
++
++    settings = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = settingsFormat.type;
++      };
++      default = { };
++      description = lib.mdDoc ''
++        Configuration for zram-generator,
++        see https://github.com/systemd/zram-generator for documentation.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    system.requiredKernelConfig = with config.lib.kernelConfig; [
++      (isModule "ZRAM")
++    ];
++
++    # Disabling this for the moment, as it would create and mkswap devices twice,
++    # once in stage 2 boot, and again when the zram-reloader service starts.
++    # boot.kernelModules = [ "zram" ];
++
++    systemd.packages = [ cfg.package ];
++    systemd.services."systemd-zram-setup@".path = [ pkgs.util-linux ]; # for mkswap
++
++    environment.etc."systemd/zram-generator.conf".source = settingsFormat.generate "zram-generator.conf" cfg.settings;
++  };
++}
