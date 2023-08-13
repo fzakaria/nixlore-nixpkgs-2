@@ -1,52 +1,86 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.influxdb: fix after Pandas bump
-Date: Sun, 13 Aug 2023 19:52:21 +0000
-Message-ID: <248967.patch.d5dabf12baf2@nixpkgs.nixlore.dev>
-In-Reply-To: <248967@nixpkgs.nixlore.dev>
-References: <248967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-api-python-client: 2.88.0 -> 2.96.0
+Date: Sun, 13 Aug 2023 19:58:01 +0000
+Message-ID: <248887.c1676449259@nixpkgs.nixlore.dev>
+In-Reply-To: <248887@nixpkgs.nixlore.dev>
+References: <248887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248967/commits/d5dabf12baf21fc037c6a465bfd810ced66b6741
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248887#issuecomment-1676449259
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pandas has removed the deprecated pandas.util.testing package, and there
-are also some other behaviour changes with parsing date times. Patch
-the former, and skip the tests affected by the latter.
+Result of `nixpkgs-review pr 248887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Note that upstream is no longer supporting this package and it has been
-archived on GitHub.
----
- pkgs/development/python-modules/influxdb/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+  4 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/python-modules/influxdb/default.nix b/pkgs/development/python-modules/influxdb/default.nix
-index e2bacd522922..ce6bccdd409f 100644
---- a/pkgs/development/python-modules/influxdb/default.nix
-+++ b/pkgs/development/python-modules/influxdb/default.nix
-@@ -23,6 +23,13 @@ buildPythonPackage rec {
-     sha256 = "0ymjv322mv6y424fmpd70f87152w55mbwwj6i7p3sjzf0ixmxy26";
-   };
- 
-+  postPatch = ''
-+    for f in influxdb/tests/dataframe_client_test.py influxdb/tests/influxdb08/dataframe_client_test.py; do
-+      substituteInPlace "$f" \
-+        --replace "pandas.util.testing" "pandas.testing"
-+    done
-+  '';
-+
-   propagatedBuildInputs = [
-     requests
-     python-dateutil
-@@ -51,6 +58,9 @@ buildPythonPackage rec {
-     "test_write_points_from_dataframe_with_tags_and_nan_json"
-     # Reponse is not empty but `s = '孝'` and the JSON decoder chokes on that
-     "test_query_with_empty_result"
-+    # Pandas API changes cause it to no longer infer datetimes in the expected manner
-+    "test_multiquery_into_dataframe"
-+    "test_multiquery_into_dataframe_dropna"
-   ];
- 
-   pythonImportsCheck = [ "influxdb" ];
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
+
+  61 packages built:
+
+- beancount (python310Packages.beancount)
+- beancount.dist (python310Packages.beancount.dist)
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+- fava
+- fava.dist
+- gam
+- gcalcli
+- gcalcli.dist
+- git-annex-remote-googledrive
+- git-annex-remote-googledrive.dist
+- goobook (python310Packages.goobook)
+- goobook.dist (python310Packages.goobook.dist)
+- gyb
+- home-assistant-component-tests.google_mail
+- lbdb
+- ledger2beancount
+- lieer
+- lieer.dist
+- parsedmarc (python310Packages.parsedmarc)
+- parsedmarc.dist (python310Packages.parsedmarc.dist)
+- pentestgpt
+- pentestgpt.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- python310Packages.beancount_docverif
+- python310Packages.beancount_docverif.dist
+- python310Packages.certbot-dns-google
+- python310Packages.certbot-dns-google.dist
+- python310Packages.drivelib
+- python310Packages.drivelib.dist
+- python310Packages.google-api-python-client
+- python310Packages.google-api-python-client.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.pydrive2
+- python310Packages.pydrive2.dist
+- python310Packages.weboob
+- python310Packages.weboob.dist
+- python311Packages.beancount
+- python311Packages.beancount.dist
+- python311Packages.beancount_docverif
+- python311Packages.beancount_docverif.dist
+- python311Packages.certbot-dns-google
+- python311Packages.certbot-dns-google.dist
+- python311Packages.drivelib
+- python311Packages.drivelib.dist
+- python311Packages.goobook
+- python311Packages.goobook.dist
+- python311Packages.google-api-python-client
+- python311Packages.google-api-python-client.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python311Packages.pydrive2
+- python311Packages.pydrive2.dist
+- python311Packages.weboob
+- python311Packages.weboob.dist
