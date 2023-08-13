@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam/mixRelease: default stripDebug to false due to frequent runtime errors
-Date: Thu, 10 Aug 2023 08:37:27 +0000
-Message-ID: <232107.c1672800965@nixpkgs.nixlore.dev>
-In-Reply-To: <232107@nixpkgs.nixlore.dev>
-References: <232107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix detection of changed template unit specializations in switch-to-configuration.pl
+Date: Sun, 13 Aug 2023 12:38:18 +0000
+Message-ID: <232230.r1575813554@nixpkgs.nixlore.dev>
+In-Reply-To: <232230@nixpkgs.nixlore.dev>
+References: <232230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232107#issuecomment-1672800965
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232230#pullrequestreview-1575813554
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/closure-size-small-dockertools-image-large/31413/8
+LGTM, tests test everything imo.
+
+Added some docs for completeness.
+
+If there are no objections, I plan to merge this in the coming days.
+Also posted this to #nixos-systemd
+
+Reviewed-by: dasJ <dasJ@users.noreply.github.com>
