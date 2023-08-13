@@ -1,41 +1,38 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] github-copilot-intellij-agent: 1.2.8.2631 -> 1.2.18.2908
-Date: Sun, 13 Aug 2023 06:01:21 +0000
-Message-ID: <248842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] github-copilot-intellij-agent: 1.2.8.2631 -> 1.2.18.2908
+Date: Sun, 13 Aug 2023 06:01:22 +0000
+Message-ID: <248842.patch.8be0b2848699@nixpkgs.nixlore.dev>
+In-Reply-To: <248842@nixpkgs.nixlore.dev>
+References: <248842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248842/commits/8be0b2848699025e36933035664a7677f1e17d48
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Increased prompt size for better completions
-- Various bug fixes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248842
-base-commit: 722e1e231341e22a8c536a654d85bb0d1d66e4c6
+ .../tools/github-copilot-intellij-agent/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/github-copilot-intellij-agent/default.nix b/pkgs/development/tools/github-copilot-intellij-agent/default.nix
+index a1f2bc950198..128095d671cb 100644
+--- a/pkgs/development/tools/github-copilot-intellij-agent/default.nix
++++ b/pkgs/development/tools/github-copilot-intellij-agent/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "github-copilot-intellij-agent";
+-  version = "1.2.8.2631";
++  version = "1.2.18.2908";
+ 
+   src = fetchurl {
+     name = "${pname}-${version}-plugin.zip";
+-    url = "https://plugins.jetbrains.com/plugin/download?updateId=341846";
+-    hash = "sha256-0nnSMdx9Vb2WyNHreOJMP15K1+AII/kCEAOiFK5Mhik=";
++    url = "https://plugins.jetbrains.com/plugin/download?updateId=373346";
++    hash = "sha256-ErSj4ckPSaEkOeGTRS27yFKDlj2iZfoPdjbZleSIL1s=";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
