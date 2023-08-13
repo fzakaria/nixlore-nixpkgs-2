@@ -1,68 +1,40 @@
-From: "Stzx" <silence.m@hotmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liberation_ttf_v2: 2.1.0 -> 2.1.5
-Date: Sun, 13 Aug 2023 08:27:58 +0000
-Message-ID: <248865.patch.5fdc46492ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <248865@nixpkgs.nixlore.dev>
-References: <248865@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] Python: change bootstrapping.
+Date: Sun, 13 Aug 2023 08:38:14 +0000
+Message-ID: <248866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248865/commits/5fdc46492ecd63c30600590ec013be7c4f88d45b
-X-GitHub-Login: Stzx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248866
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/liberation-fonts/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/data/fonts/liberation-fonts/default.nix b/pkgs/data/fonts/liberation-fonts/default.nix
-index 04ee3781b6bb..f24ca84c5335 100644
---- a/pkgs/data/fonts/liberation-fonts/default.nix
-+++ b/pkgs/data/fonts/liberation-fonts/default.nix
-@@ -4,7 +4,7 @@ let
- 
-   commonNativeBuildInputs = [ fontforge python3 ];
-   common =
--    { version, repo, sha256, nativeBuildInputs, postPatch ? null }:
-+    { version, repo, sha256, docsToInstall, nativeBuildInputs, postPatch ? null }:
-       stdenv.mkDerivation rec {
-         pname = "liberation-fonts";
-         inherit version;
-@@ -20,11 +20,7 @@ let
-         installPhase = ''
-           find . -name '*.ttf' -exec install -m444 -Dt $out/share/fonts/truetype {} \;
- 
--          install -m444 -Dt $out/share/doc/${pname}-${version} AUTHORS     || true
--          install -m444 -Dt $out/share/doc/${pname}-${version} ChangeLog   || true
--          install -m444 -Dt $out/share/doc/${pname}-${version} COPYING     || true
--          install -m444 -Dt $out/share/doc/${pname}-${version} License.txt || true
--          install -m444 -Dt $out/share/doc/${pname}-${version} README      || true
-+          install -m444 -Dt $out/share/doc/${pname}-${version} ${lib.concatStringsSep " " docsToInstall}
-         '';
- 
-         meta = with lib; {
-@@ -51,18 +47,20 @@ in
-   liberation_ttf_v1 = common {
-     repo = "liberation-1.7-fonts";
-     version = "1.07.5";
--    nativeBuildInputs = commonNativeBuildInputs ;
-+    docsToInstall = [ "AUTHORS" "ChangeLog" "COPYING" "License.txt" "README" ];
-+    nativeBuildInputs = commonNativeBuildInputs;
-     sha256 = "1ffl10mf78hx598sy9qr5m6q2b8n3mpnsj73bwixnd4985gsz56v";
-   };
-   liberation_ttf_v2 = common {
-     repo = "liberation-fonts";
--    version = "2.1.0";
-+    version = "2.1.5";
-+    docsToInstall = [ "AUTHORS" "ChangeLog" "LICENSE" "README.md" ];
-     nativeBuildInputs = commonNativeBuildInputs ++ [ fonttools ];
-     postPatch = ''
-       substituteInPlace scripts/setisFixedPitch-fonttools.py --replace \
-         'font = ttLib.TTFont(fontfile)' \
-         'font = ttLib.TTFont(fontfile, recalcTimestamp=False)'
-     '';
--    sha256 = "03xpzaas264x5n6qisxkhc68pkpn32m7y78qdm3rdkxdwi8mv8mz";
-+    sha256 = "Wg1uoD2k/69Wn6XU+7wHqf2KO/bt4y7pwgmG7+IUh4Q=";
-   };
- }
+This is https://github.com/NixOS/nixpkgs/pull/245509 but then on `python-updates` branch so we can use Hydra.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248866
+base-commit: 9bc7f06a91347a5a7d8c3cb15fc7f27bcc53bd2d
