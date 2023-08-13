@@ -1,19 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.05]_iterm2:_3.4.19_?= =?utf-8?q?=E2=86=92_3.4.20?=
-Date: Sun, 13 Aug 2023 07:13:52 +0000
-Message-ID: <248848.r1575704168@nixpkgs.nixlore.dev>
-In-Reply-To: <248848@nixpkgs.nixlore.dev>
-References: <248848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: 2.10.7 -> 2.10.10
+Date: Sun, 13 Aug 2023 07:14:06 +0000
+Message-ID: <248820.r1575704201@nixpkgs.nixlore.dev>
+In-Reply-To: <248820@nixpkgs.nixlore.dev>
+References: <248820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248848#pullrequestreview-1575704168
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248820#pullrequestreview-1575704201
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: tricktron <tricktron@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
