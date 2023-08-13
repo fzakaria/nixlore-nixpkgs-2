@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iterm2:_3.4.19_=E2=86=92_3.4.20?=
-Date: Sun, 13 Aug 2023 06:28:47 +0000
-Message-ID: <248570.merged.1691908127@nixpkgs.nixlore.dev>
-In-Reply-To: <248570@nixpkgs.nixlore.dev>
-References: <248570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fmt: 10.0.0 -> 10.1.0
+Date: Sun, 13 Aug 2023 06:28:59 +0000
+Message-ID: <248782.merged.1691908139@nixpkgs.nixlore.dev>
+In-Reply-To: <248782@nixpkgs.nixlore.dev>
+References: <248782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248570
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248782
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd886dcd9b8bc648991c1e4d22aa145d9b3d2b74.
+Merged into master as 0a4869edfe0bc809f043f9069def1289931e03b8.
