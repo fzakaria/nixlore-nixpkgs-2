@@ -1,13 +1,13 @@
-From: "liyangau" <liyangau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] deck: add updateScript
-Date: Sun, 13 Aug 2023 08:04:44 +0000
-Message-ID: <248533.rc1292709244@nixpkgs.nixlore.dev>
+Date: Sun, 13 Aug 2023 08:13:38 +0000
+Message-ID: <248533.rc1292711082@nixpkgs.nixlore.dev>
 In-Reply-To: <248533.rc1292681502@nixpkgs.nixlore.dev>
 References: <248533@nixpkgs.nixlore.dev> <248533.rc1292681502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292709244
-X-GitHub-Login: liyangau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292711082
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,11 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.updateScript = ./update.sh;
 
-> Just set `passthru.updateScript = nix-update-script { };` and everything magically works.
-
-😲 
-Just want to clarify, do I still need  `update.sh` in the same folder? If not then how does nix-update knows to pull `short_hash` in the new version?
-
-A little bit of background info.
-
-The reason for using  `passthru.updateScript` is to solve the automate update process does not update `short_hash`. https://github.com/NixOS/nixpkgs/pull/248291
+No it does not do that. You could use nix-update to pull and update the latest version in your script, which saves a few lines of code. But maybe not worth the hassle given that you already wrote the code.
