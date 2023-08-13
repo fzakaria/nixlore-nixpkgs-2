@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.cwlformat: fix build after ruamel-yaml update
-Date: Sun, 13 Aug 2023 00:46:47 +0000
-Message-ID: <248630.merged.1691887607@nixpkgs.nixlore.dev>
-In-Reply-To: <248630@nixpkgs.nixlore.dev>
-References: <248630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nvidia: allow compute workloads
+Date: Sun, 13 Aug 2023 00:47:16 +0000
+Message-ID: <248801.c1676164963@nixpkgs.nixlore.dev>
+In-Reply-To: <248801@nixpkgs.nixlore.dev>
+References: <248801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248630
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248801#issuecomment-1676164963
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6af22d98e10256b231f59e2082267a8f1fc8084.
+I like these changes, 
+you should squash your commits
+and maybe change the `enable` option to something more verbose
