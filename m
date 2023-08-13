@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add lib.getExe' function
-Date: Sun, 13 Aug 2023 12:38:52 +0000
-Message-ID: <247115.c1676347951@nixpkgs.nixlore.dev>
-In-Reply-To: <247115@nixpkgs.nixlore.dev>
-References: <247115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.mpris: support cross compilation
+Date: Sun, 13 Aug 2023 17:40:56 +0000
+Message-ID: <247087.merged.1691948456@nixpkgs.nixlore.dev>
+In-Reply-To: <247087@nixpkgs.nixlore.dev>
+References: <247087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247115#issuecomment-1676347951
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247087
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/pull/248895
+Merged into master as 8b1e485458facd839abb2778b3fcf85ccc4045a1.
