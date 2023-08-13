@@ -1,37 +1,40 @@
-From: "Emily" <vcs@emily.moe>
+From: "skykanin" <skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cdrdao: add patch to fix uninitialized variable
-Date: Sun, 13 Aug 2023 19:37:01 +0000
-Message-ID: <248965.patch.8836b3a3daf7@nixpkgs.nixlore.dev>
-In-Reply-To: <248965@nixpkgs.nixlore.dev>
-References: <248965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ani-cli: 4.5 -> 4.6
+Date: Sun, 13 Aug 2023 19:43:56 +0000
+Message-ID: <248966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248965/commits/8836b3a3daf7da6b18e5a4c97524cc8dde26c3be
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248966
+X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d08ce1f93bfec78965195851b874abf904f8cc9)
----
- pkgs/tools/cd-dvd/cdrdao/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/tools/cd-dvd/cdrdao/default.nix b/pkgs/tools/cd-dvd/cdrdao/default.nix
-index 8d557993f9dc..959899d3b3f3 100644
---- a/pkgs/tools/cd-dvd/cdrdao/default.nix
-+++ b/pkgs/tools/cd-dvd/cdrdao/default.nix
-@@ -46,6 +46,13 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/cdrdao/cdrdao/commit/105d72a61f510e3c47626476f9bbc9516f824ede.patch";
-       hash = "sha256-NVIw59CSrc/HcslhfbYQNK/qSmD4QbfuV8hWYhWelX4=";
-     })
-+
-+    # Fix undefined behaviour caused by uninitialized variable
-+    # https://github.com/cdrdao/cdrdao/pull/21
-+    (fetchpatch {
-+      url = "https://github.com/cdrdao/cdrdao/commit/251a40ab42305c412674c7c2d391374d91e91c95.patch";
-+      hash = "sha256-+nGlWw5rgc5Ns2l+6fQ4Hp2LbhO4R/I95h9WGIh/Ebw=";
-+    })
-   ];
- 
-   # we have glibc/include/linux as a symlink to the kernel headers,
+Updated `ani-cli` version and incorporated changes from https://github.com/NixOS/nixpkgs/pull/230301
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248966
+base-commit: 9431eb9fee8df2da694d1d4e245d535cff76ded9
