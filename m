@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: Amend hacks of removing $(pwd)
-Date: Sun, 13 Aug 2023 02:45:41 +0000
-Message-ID: <248817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: Amend hacks of removing $(pwd)
+Date: Sun, 13 Aug 2023 02:45:42 +0000
+Message-ID: <248817.patch.5c6ae8863d1d@nixpkgs.nixlore.dev>
+In-Reply-To: <248817@nixpkgs.nixlore.dev>
+References: <248817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248817/commits/5c6ae8863d1dea6684f7db26aeb5e4d9d7f5acf7
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,32 +14,47 @@ Content-Transfer-Encoding: 8bit
 
 The strip phase is using $TMPDIR now, so it would fail with:
 `mktemp: failed to create file via template 'striperr.XXXXXX': No such file or directory`
-
-Closes https://github.com/NixOS/nixpkgs/pull/248817
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248817
-base-commit: b5f77af42cf760e6d4b44015c6e7bb36938e56ab
+ pkgs/development/libraries/qt-5/modules/qtwebkit.nix | 9 +++++----
+ pkgs/development/tools/simavr/default.nix            | 6 ++++--
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+index a70ebd3fb74f..fc1766488ecc 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebkit.nix
+@@ -47,12 +47,13 @@ qtModule {
+ 
+   doCheck = false; # fails 13 out of 13 tests (ctest)
+ 
+-  # Hack to avoid TMPDIR in RPATHs.
+-  preFixup = ''
+-    rm -rf "$(pwd)"
+-    mkdir "$(pwd)"
++  # remove forbidden references to $TMPDIR
++  preFixup = lib.optionalString stdenv.isLinux ''
++    patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" "$out"/libexec/*
+   '';
+ 
++  enableParallelBuilding = true;
++
+   meta = {
+     maintainers = with lib.maintainers; [ abbradar periklis ];
+     knownVulnerabilities = [
+diff --git a/pkgs/development/tools/simavr/default.nix b/pkgs/development/tools/simavr/default.nix
+index 11b146e55c5e..db3f9e6664e1 100644
+--- a/pkgs/development/tools/simavr/default.nix
++++ b/pkgs/development/tools/simavr/default.nix
+@@ -35,8 +35,10 @@ in stdenv.mkDerivation rec {
+   buildInputs = [ libelf freeglut libGLU libGL ]
+     ++ lib.optional stdenv.isDarwin GLUT;
+ 
+-  # Hack to avoid TMPDIR in RPATHs.
+-  preFixup = ''rm -rf "$(pwd)" && mkdir "$(pwd)" '';
++  # remove forbidden references to $TMPDIR
++  preFixup = lib.optionalString stdenv.isLinux ''
++    patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" "$out"/bin/*
++  '';
+ 
+   doCheck = true;
+   checkTarget = "-C tests run_tests";
