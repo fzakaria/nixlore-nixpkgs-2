@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grantlee: 0.5.1 -> 5.2.0
-Date: Sun, 13 Aug 2023 06:07:46 +0000
-Message-ID: <248005.merged.1691906866@nixpkgs.nixlore.dev>
-In-Reply-To: <248005@nixpkgs.nixlore.dev>
-References: <248005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] kicad: 7.0.2 -> 7.0.6
+Date: Sun, 13 Aug 2023 06:21:03 +0000
+Message-ID: <247816.merged.1691907663@nixpkgs.nixlore.dev>
+In-Reply-To: <247816@nixpkgs.nixlore.dev>
+References: <247816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247816
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e197ab20f37dfa4034d952563fd487434c8ae474.
+Merged into release-23.05 as 69cd1080462f5df2bc83c45867ed475a914018e7.
