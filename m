@@ -1,17 +1,27 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "ADKaster" <ADKaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dart-sass: 1.64.1 -> 1.65.1
-Date: Sun, 13 Aug 2023 16:27:24 +0000
-Message-ID: <248545.c1676405359@nixpkgs.nixlore.dev>
-In-Reply-To: <248545@nixpkgs.nixlore.dev>
-References: <248545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: unstable-2023-01-17 -> unstable-2024-03-16
+Date: Sun, 13 Aug 2023 16:44:16 +0000
+Message-ID: <248456.rc1292823612@nixpkgs.nixlore.dev>
+In-Reply-To: <248456.rc1292818717@nixpkgs.nixlore.dev>
+References: <248456@nixpkgs.nixlore.dev> <248456.rc1292818717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248545#issuecomment-1676405359
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248456#discussion_r1292823612
+X-GitHub-Login: ADKaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like `vendorHash` needs to be updated.
+> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+> @@ -1,71 +1,109 @@
+> [...]
+> +    mkdir -p build/Caches
+> +
+> +    ln -s ${cldr-json} build/Caches/CLDR
+> +
+> +    cp -r ${unicode-character-database}/share/unicode build/Caches/UCD
+> +    chmod +w build/Caches/UCD
+> +    cp ${unicode-emoji}/share/unicode/emoji/emoji-test.txt build/Caches/UCD
+> +    echo -n ${ucd_version} > build/Caches/UCD/version.txt
 
-Yep, I fell for the old FOD switcheroo. Didn't realize `vendorHash` could be affected by other fields than `pubspecLockFile`.
+If the version in the cache dir doesn't exactly match the version in our CMake download helpers, it will reject the fileb and try to download from the Internet. We would either need to make sure they always line up when updating the package, or lie to the Meta/CMake files with more patches/replacements.
