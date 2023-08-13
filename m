@@ -1,22 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deck: add updateScript
-Date: Sun, 13 Aug 2023 08:32:19 +0000
-Message-ID: <248533.rc1292716838@nixpkgs.nixlore.dev>
-In-Reply-To: <248533.rc1292681502@nixpkgs.nixlore.dev>
-References: <248533@nixpkgs.nixlore.dev> <248533.rc1292681502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 1.16.5 -> 1.17.0
+Date: Sun, 13 Aug 2023 08:36:58 +0000
+Message-ID: <248504.c1676282205@nixpkgs.nixlore.dev>
+In-Reply-To: <248504@nixpkgs.nixlore.dev>
+References: <248504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292716838
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248504#issuecomment-1676282205
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
-> @@ -23,6 +23,8 @@ in buildGoModule rec {
->  
->    vendorHash = "sha256-jhLZvusYpX5fW1NCmJtwE/p9/wTwzA2hbwt657VsZts=";
->  
-> +  passthru.updateScript = ./update.sh;
-
-I think so too.
+hey, I noticed that the paperless service is downloading nltk_data on startup.
+I thought you might be interested by this PR that packages the nltk_data https://github.com/NixOS/nixpkgs/pull/248675
+(it includes punkt, but not the other package you are using, but adding it should be trivial).
+Just in case you are interested in removing that nltk_data downloading part at some point.
