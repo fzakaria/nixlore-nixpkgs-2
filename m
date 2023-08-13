@@ -1,27 +1,46 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python311Packages.jupyterhub: 1.5.0 -> 4.0.0
-Date: Sun, 13 Aug 2023 20:13:28 +0000
-Message-ID: <235828.rc1292849672@nixpkgs.nixlore.dev>
-In-Reply-To: <235828.rc1245104043@nixpkgs.nixlore.dev>
-References: <235828@nixpkgs.nixlore.dev> <235828.rc1245104043@nixpkgs.nixlore.dev>
+Date: Sun, 13 Aug 2023 20:33:17 +0000
+Message-ID: <235828.c1676456380@nixpkgs.nixlore.dev>
+In-Reply-To: <235828@nixpkgs.nixlore.dev>
+References: <235828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235828#discussion_r1292849672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235828#issuecomment-1676456380
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
-> @@ -151,14 +168,37 @@ buildPythonPackage rec {
-> [...]
->      "test_connection_notebook_wrong_certs"
-> +    # AttributeError: 'coroutine' object...
-> +    "test_valid_events"
-> +    "test_invalid_events"
-> +    "test_user_group_roles"
-> +  ];
-> +
-> +  disabledTestPaths = [
+Result of `nixpkgs-review pr 235828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Comment added.
+  28 packages built:
+
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
