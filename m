@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update Heroic Games Launcher and dependencies
-Date: Sun, 13 Aug 2023 11:03:44 +0000
-Message-ID: <246288.c1676321453@nixpkgs.nixlore.dev>
-In-Reply-To: <246288@nixpkgs.nixlore.dev>
-References: <246288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qzdl: init at unstable-2023-04-04
+Date: Sun, 13 Aug 2023 11:33:49 +0000
+Message-ID: <246555.merged.1691926429@nixpkgs.nixlore.dev>
+In-Reply-To: <246555@nixpkgs.nixlore.dev>
+References: <246555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246288#issuecomment-1676321453
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246555
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2534
+Merged into master as 0910b6c1c931508f662449ff655aff17230712b9.
