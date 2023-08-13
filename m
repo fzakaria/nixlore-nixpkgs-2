@@ -1,29 +1,15 @@
-From: "tnxz" <tnxz@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_duplicati_2.0.6.3_=E2=86=92_2.0.7.1?=
-Date: Sun, 13 Aug 2023 17:44:38 +0000
-Message-ID: <248951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] owncloud-client: 4.1.0 -> 4.2.0
+Date: Sun, 13 Aug 2023 17:46:01 +0000
+Message-ID: <248950.c1676422510@nixpkgs.nixlore.dev>
+In-Reply-To: <248950@nixpkgs.nixlore.dev>
+References: <248950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248951
-X-GitHub-Login: tnxz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248950#issuecomment-1676422510
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: duplicati
-- Latest released version: 2.0.7.1
-
-- Current version on the unstable channel: 2.0.6.3
-- Current version on the stable/release channel: 2.0.6.3
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@adisbladis
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/248951
+fits "Version updates which include new functionality (but no breaking changes)"
