@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.goocalendar: 0.7.2 -> 0.8.0
-Date: Sun, 13 Aug 2023 11:32:31 +0000
-Message-ID: <248891.merged.1691926351@nixpkgs.nixlore.dev>
-In-Reply-To: <248891@nixpkgs.nixlore.dev>
-References: <248891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liberation_ttf_v2: 2.1.0 -> 2.1.5
+Date: Sun, 13 Aug 2023 11:32:41 +0000
+Message-ID: <248865.merged.1691926361@nixpkgs.nixlore.dev>
+In-Reply-To: <248865@nixpkgs.nixlore.dev>
+References: <248865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248891
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248865
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b449f097db5c9d25c300b216e2252bf1778fbb2.
+Merged into master as 3bab8547ed3f3155dcaa7d5fb7f0ec118a515d89.
