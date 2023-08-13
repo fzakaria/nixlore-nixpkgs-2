@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: backport fix for missing newlines
-Date: Sun, 13 Aug 2023 20:29:22 +0000
-Message-ID: <248742.c1676455625@nixpkgs.nixlore.dev>
-In-Reply-To: <248742@nixpkgs.nixlore.dev>
-References: <248742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kics: 1.7.4 -> 1.7.5
+Date: Sun, 13 Aug 2023 20:31:09 +0000
+Message-ID: <248937.merged.1691958669@nixpkgs.nixlore.dev>
+In-Reply-To: <248937@nixpkgs.nixlore.dev>
+References: <248937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248742#issuecomment-1676455625
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248937
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol please wait a week before bypassing maintainers. Especially on critical packages like sudo that can have deep implications. But I know you were coming with good intentions.
-
-@delroth do you have any opinions on who to add as a co-maintainer? sudo seems critical enough that adding a second active maintainer might be a good idea.
+Merged into master as 311e0bb8a2d031d08591ff94f85fa1c1a8dda536.
