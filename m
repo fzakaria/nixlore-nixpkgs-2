@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] deck: add updateScript
-Date: Sun, 13 Aug 2023 11:48:59 +0000
-Message-ID: <248533.rc1292768613@nixpkgs.nixlore.dev>
+Date: Sun, 13 Aug 2023 11:50:09 +0000
+Message-ID: <248533.rc1292768790@nixpkgs.nixlore.dev>
 In-Reply-To: <248533.rc1292711548@nixpkgs.nixlore.dev>
 References: <248533@nixpkgs.nixlore.dev> <248533.rc1292711548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292768613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292768790
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +update-source-version deck "${DECK_LATEST_VERSION//v/}"
 
-I usually do `nix-update --build --commit --use-update-script deck`
+I also downgraded deck beforehand to actually made it upgrade.
