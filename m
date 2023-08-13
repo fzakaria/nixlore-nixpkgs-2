@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiredis: 1.1.0 -> 1.2.0
-Date: Sun, 13 Aug 2023 11:47:30 +0000
-Message-ID: <248229.merged.1691927250@nixpkgs.nixlore.dev>
-In-Reply-To: <248229@nixpkgs.nixlore.dev>
-References: <248229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deck: add updateScript
+Date: Sun, 13 Aug 2023 11:48:59 +0000
+Message-ID: <248533.rc1292768613@nixpkgs.nixlore.dev>
+In-Reply-To: <248533.rc1292711548@nixpkgs.nixlore.dev>
+References: <248533@nixpkgs.nixlore.dev> <248533.rc1292711548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248229
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292768613
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9ff1c8c8879b60564e98fbf7633cf0f7889570.
+> diff --git a/pkgs/applications/networking/deck/update.sh b/pkgs/applications/networking/deck/update.sh
+> @@ -0,0 +1,20 @@
+> [...]
+> +fi
+> +
+> +CURRENT_HASH=$(sed -nE 's/\s*short_hash = "(.*)".*/\1/p' ./default.nix)
+> +NEW_HASH=$(curl -s https://api.github.com/repos/kong/deck/tags | jq -rc '.[] | select(.name=="$DECK_LATEST_VERSION")|.commit.sha' | head -c 7 -)
+> +
+> +sed -i "s|$CURRENT_HASH|$NEW_HASH|" "./default.nix"
+> +
+> +update-source-version deck "${DECK_LATEST_VERSION//v/}"
+
+I usually do `nix-update --build --commit --use-update-script deck`
