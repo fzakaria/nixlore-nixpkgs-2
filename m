@@ -1,111 +1,62 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3.pkgs.pysim: init at unstable-2023-08-11
-Date: Sun, 13 Aug 2023 10:32:58 +0000
-Message-ID: <248897.patch.980b0a920649@nixpkgs.nixlore.dev>
-In-Reply-To: <248897@nixpkgs.nixlore.dev>
-References: <248897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bottles: fix GStreamer on 32 bit apps
+Date: Sun, 13 Aug 2023 10:35:27 +0000
+Message-ID: <248898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248897/commits/980b0a9206491e5425dfa89e8083029fe15f70ad
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248898
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysim/default.nix          | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysim/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pysim/default.nix b/pkgs/development/python-modules/pysim/default.nix
-new file mode 100644
-index 000000000000..37e7591c3778
---- /dev/null
-+++ b/pkgs/development/python-modules/pysim/default.nix
-@@ -0,0 +1,72 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, pytestCheckHook
-+, pytest-asyncio
-+, colorlog
-+, smpp_pdu
-+, pyscard
-+, packaging
-+, gsm0338
-+, bidict
-+, jsonpath-ng
-+, termcolor
-+, pyyaml
-+, pycryptodomex
-+, construct
-+, pyserial
-+, pytlv
-+, cmd2
-+}:
-+
-+buildPythonPackage {
-+  pname = "pysim";
-+  version = "unstable-2023-08-13";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "osmocom";
-+    repo = "pysim";
-+    rev = "09ff0e2b433b7143d5b40b4494744569b805e554";
-+    hash = "sha256-7IwIovGR0GcS1bidSqoytmombK6NkLSVAfKB2teW2JU=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py --replace 'smpp.pdu @ git+https://github.com/hologram-io/smpp.pdu' 'smpp.pdu'
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    bidict
-+    cmd2
-+    colorlog
-+    construct
-+    gsm0338
-+    jsonpath-ng
-+    packaging
-+    pycryptodomex
-+    pyscard
-+    pyserial
-+    pytlv
-+    pyyaml
-+    smpp_pdu
-+    termcolor
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pySim" ];
-+
-+  meta = with lib; {
-+    description = "A python tool to program SIMs / USIMs / ISIMs.";
-+    homepage = "https://github.com/osmocom/pysim";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ flokli janik ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 625445c1f2d0..b601edf7ea75 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9823,6 +9823,8 @@ self: super: with self; {
- 
-   pysigset = callPackage ../development/python-modules/pysigset { };
- 
-+  pysim = callPackage ../development/python-modules/pysim { };
-+
-   pysimplegui = callPackage ../development/python-modules/pysimplegui { };
- 
-   pysingleton = callPackage ../development/python-modules/pysingleton { };
+Because of the gst_all_1 input, 64 bit GStreamer was sneaking into the 32 bit libs.
+
+Basically:
+```nix
+{ buildFHSEnv
+, gst_all_1 # Because of this input...
+}:
+buildFHSEnv {
+  multiPkgs = pkgs: with pkgs; {
+    # This is both 32 bit and 64 bit
+    hello
+
+    # ...this is target arch only (because the `with pkgs;` doesn't apply in this case)
+    gst_all_1.gst-plugins-base
+  };
+}
+```
+This commit removes the `gst_all_1` input to correct that.
+
+Also removes setting `GST_PLUGIN_PATH`, as it doesn't seem necessary anymore.
+(That env is the reason why I added the `gst_all_1` input and accidentally causing the issue in the first place. Ugh...)
+
+Closes #207641.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248898
+base-commit: 77cbaa49185e5af87fa6f4269c0b5d287d88b468
