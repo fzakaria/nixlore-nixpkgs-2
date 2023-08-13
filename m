@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] deck: add updateScript
-Date: Sun, 13 Aug 2023 08:15:30 +0000
-Message-ID: <248533.rc1292711712@nixpkgs.nixlore.dev>
+Date: Sun, 13 Aug 2023 08:20:35 +0000
+Message-ID: <248533.rc1292713107@nixpkgs.nixlore.dev>
 In-Reply-To: <248533.rc1292681502@nixpkgs.nixlore.dev>
 References: <248533@nixpkgs.nixlore.dev> <248533.rc1292681502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292711712
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292713107
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.updateScript = ./update.sh;
 
-ok. Looks like the update script didn't actually work as of now.
+> The reason for using `passthru.updateScript` is to solve the automate update process does not update `short_hash`. #248291
+
+That's why I said that we don't really need `short_hash` and can just drop it instead.
