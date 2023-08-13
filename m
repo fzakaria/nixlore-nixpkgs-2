@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iterm2:_3.4.19_=E2=86=92_3.4.20?=
-Date: Sun, 13 Aug 2023 06:29:18 +0000
-Message-ID: <248570.c1676249589@nixpkgs.nixlore.dev>
-In-Reply-To: <248570@nixpkgs.nixlore.dev>
-References: <248570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cel-go: init at 0.17.1
+Date: Sun, 13 Aug 2023 06:30:04 +0000
+Message-ID: <248561.rc1292680895@nixpkgs.nixlore.dev>
+In-Reply-To: <248561.patch.9186d59d268d@nixpkgs.nixlore.dev>
+References: <248561@nixpkgs.nixlore.dev> <248561.patch.9186d59d268d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248570#issuecomment-1676249589
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248561#discussion_r1292680895
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #248848
+> diff --git a/pkgs/development/interpreters/cel-go/default.nix b/pkgs/development/interpreters/cel-go/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/{main,cel-go}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Fast, portable, non-Turing complete expression evaluation with gradual typing (Go";
+
+Is the description truncated?
