@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.odoc: 2.2.0 -> 2.2.1
-Date: Sun, 13 Aug 2023 14:05:12 +0000
-Message-ID: <248803.c1676370196@nixpkgs.nixlore.dev>
-In-Reply-To: <248803@nixpkgs.nixlore.dev>
-References: <248803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Vim plugins
+Date: Sun, 13 Aug 2023 14:06:26 +0000
+Message-ID: <248762.r1575833677@nixpkgs.nixlore.dev>
+In-Reply-To: <248762@nixpkgs.nixlore.dev>
+References: <248762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248803#issuecomment-1676370196
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248762#pullrequestreview-1575833677
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `duneVersion` argument to `buildDunePackage` can be safely dropped.
+Changes requested.
+
+you squashed the 2 commits into the wrong commits
+- `adding alias for image-nvim` should be in `vimPlugins.image-nvim: init at 2023-06-08`
+- `adding vim-graphical-preview-rust override..` should be in `vimPlugins.vim-graphical-preview: init at 2022-11-28`
