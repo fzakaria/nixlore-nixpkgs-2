@@ -1,40 +1,74 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Yuchen Guo" <yguo@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sn: init at 0.3.8
-Date: Sun, 13 Aug 2023 20:54:19 +0000
-Message-ID: <248971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sn: init at 0.3.8
+Date: Sun, 13 Aug 2023 20:54:20 +0000
+Message-ID: <248971.patch.ad44a20b0014@nixpkgs.nixlore.dev>
+In-Reply-To: <248971@nixpkgs.nixlore.dev>
+References: <248971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248971/commits/ad44a20b00145ee5830dccdf3c0faa6f38d35af2
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- sn is a small news system for small sites serving perhaps a few dozen newsgroups, and with a slow connection to the internet. It is similar to Leafnode. The target user is a home or SOHO with a single modem connection to the Internet, maybe running IP masq or similar, and serving a few workstations. https://patrik.iki.fi/sn/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Yuchen Guo <yguo@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248971
-base-commit: 6b9b67f3193749fc00ec6a506029ca018645e934
+ pkgs/servers/news/sn/default.nix | 34 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/servers/news/sn/default.nix
+
+diff --git a/pkgs/servers/news/sn/default.nix b/pkgs/servers/news/sn/default.nix
+new file mode 100644
+index 000000000000..ec5c9511261b
+--- /dev/null
++++ b/pkgs/servers/news/sn/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, stdenv
++, fetchurl
++, ucspi-tcp
++, zlib
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sn";
++  version = "0.3.8";
++
++  src = fetchurl {
++    url = "https://www.ibiblio.org/pub/Linux/system/news/transport/sn-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-jOfHfVh4FJk8on1bvyu4sq0TERmVthE9yRdIRZbb3fA=";
++  };
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace  '/usr/local' '${placeholder "out"}'
++  '';
++  buildInputs = [
++    ucspi-tcp
++    zlib
++  ];
++
++  preInstall = ''
++    mkdir -p $out/sbin $out/man/man8
++  '';
++  meta = {
++    homepage = "https://patrik.iki.fi/sn/";
++    description = "A small news system for small sites";
++    license = lib.licenses.gpl2Only;
++    maintainers = [ lib.maintainers.ne9z ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ba26b924f42..04a12004ea75 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26635,6 +26635,8 @@ with pkgs;
+ 
+   quark = callPackage ../servers/http/quark { };
+ 
++  sn = callPackage ../servers/news/sn { };
++
+   soft-serve = callPackage ../servers/soft-serve { };
+ 
+   sympa = callPackage ../servers/mail/sympa { };
