@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.blinkstick: blinkstick: 1.2.0 -> unstable-2023-05-04
-Date: Sun, 13 Aug 2023 16:51:26 +0000
-Message-ID: <246177.rc1292824542@nixpkgs.nixlore.dev>
+Date: Sun, 13 Aug 2023 16:51:41 +0000
+Message-ID: <246177.rc1292824577@nixpkgs.nixlore.dev>
 In-Reply-To: <246177.patch.ff16588aa6a5@nixpkgs.nixlore.dev>
 References: <246177@nixpkgs.nixlore.dev> <246177.patch.ff16588aa6a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246177#discussion_r1292824542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246177#discussion_r1292824577
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/blinkstick/default.nix b/pkgs/development/python-modules/blinkstick/default.nix
 > @@ -1,35 +1,25 @@
 > [...]
+>    version = "1.2.0";
 >  
 > -  src = fetchPypi {
 > -    inherit pname version;
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchFromGitHub {
 > +    owner = "arvydas";
 > +    repo = "blinkstick-python";
-> +    rev = "8140b9fa18a9ff4f0e9df8e70c073f41cb8f1d35";
 
-you've picked a random revision which lacks a proper version, so `version` should be updated
+any reason for this fork specifically?
