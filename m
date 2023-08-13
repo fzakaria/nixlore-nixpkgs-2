@@ -1,15 +1,15 @@
-From: "hybras" <hybras@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asciidoctor-with-extensions: Remove asciidoctor-rouge gem
-Date: Sun, 13 Aug 2023 13:21:56 +0000
-Message-ID: <248806.closed.1691932916@nixpkgs.nixlore.dev>
-In-Reply-To: <248806@nixpkgs.nixlore.dev>
-References: <248806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tvm: 0.12.0 -> 0.13.0
+Date: Sun, 13 Aug 2023 13:22:10 +0000
+Message-ID: <248790.merged.1691932930@nixpkgs.nixlore.dev>
+In-Reply-To: <248790@nixpkgs.nixlore.dev>
+References: <248790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248806
-X-GitHub-Login: hybras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248790
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cf84b8702406e467fc488eb01124966faf9fcf27.
