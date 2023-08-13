@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: switch to using qt5
-Date: Sun, 13 Aug 2023 06:20:19 +0000
-Message-ID: <248367.c1676247523@nixpkgs.nixlore.dev>
-In-Reply-To: <248367@nixpkgs.nixlore.dev>
-References: <248367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.librosa: support scipy 1.11
+Date: Sun, 13 Aug 2023 06:23:17 +0000
+Message-ID: <248476.merged.1691907797@nixpkgs.nixlore.dev>
+In-Reply-To: <248476@nixpkgs.nixlore.dev>
+References: <248476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248367#issuecomment-1676247523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248476
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These warnings are mostly safe to ignore, as both qt5 and qt6 use the same search path for plugins (`QT_PLUGIN_PATH`), there's little we can do to suppress them.
+Merged into master as b58de701e64d290e00a44316e1d44a4597dd25e7.
