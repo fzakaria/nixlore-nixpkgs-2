@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cassandra-cpp-driver: 2.16.2 -> 2.17.0
-Date: Sun, 13 Aug 2023 04:59:11 +0000
-Message-ID: <248832.patch.030a1b71cc34@nixpkgs.nixlore.dev>
-In-Reply-To: <248832@nixpkgs.nixlore.dev>
-References: <248832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cwl-utils: 0.26 -> 0.28; fix build
+Date: Sun, 13 Aug 2023 05:00:50 +0000
+Message-ID: <248807.c1676228026@nixpkgs.nixlore.dev>
+In-Reply-To: <248807@nixpkgs.nixlore.dev>
+References: <248807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248832/commits/030a1b71cc3457ad87f1a9b1458cb64932664b0b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248807#issuecomment-1676228026
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cassandra-cpp-driver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 248807` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/cassandra-cpp-driver/default.nix b/pkgs/development/libraries/cassandra-cpp-driver/default.nix
-index f9f823bf0ae1..ce310593e224 100644
---- a/pkgs/development/libraries/cassandra-cpp-driver/default.nix
-+++ b/pkgs/development/libraries/cassandra-cpp-driver/default.nix
-@@ -9,13 +9,13 @@
- , examples ? false
- }: stdenv.mkDerivation rec {
-     pname = "cassandra-cpp-driver";
--    version = "2.16.2";
-+    version = "2.17.0";
- 
-     src = fetchFromGitHub {
-       owner = "datastax";
-       repo = "cpp-driver";
-       rev = "refs/tags/${version}";
--      sha256 = "sha256-NAvaRLhEvFjSmXcyM039wLC6IfLws2rkeRpbE5eL/rQ=";
-+      sha256 = "sha256-sLKLaBFnGq3NIQV7Tz5aAfsL+LeLw8XDbcJt//H468k=";
-     };
- 
-     nativeBuildInputs = [ cmake pkg-config ];
+  2 packages failed to build:
+
+- cwltool
+- cwltool.dist
+
+  4 packages built:
+
+- python310Packages.cwl-utils
+- python310Packages.cwl-utils.dist
+- python311Packages.cwl-utils
+- python311Packages.cwl-utils.dist
