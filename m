@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "name-snrl" <name-snrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dtrx: 8.5.1 -> 8.5.3
-Date: Sun, 13 Aug 2023 02:57:25 +0000
-Message-ID: <246282.merged.1691895445@nixpkgs.nixlore.dev>
-In-Reply-To: <246282@nixpkgs.nixlore.dev>
-References: <246282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qzdl: init at unstable-2023-04-04
+Date: Sun, 13 Aug 2023 09:13:43 +0000
+Message-ID: <246555.r1575748266@nixpkgs.nixlore.dev>
+In-Reply-To: <246555@nixpkgs.nixlore.dev>
+References: <246555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246282
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246555#pullrequestreview-1575748266
+X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dce16c6a9c9f0e93415048a4a8bbdab8d6b93d97.
+Approved.
+
+Reviewed-by: name-snrl <name-snrl@users.noreply.github.com>
