@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: add schemes "with docs"
-Date: Sun, 13 Aug 2023 12:42:50 +0000
-Message-ID: <247364.c1676348929@nixpkgs.nixlore.dev>
-In-Reply-To: <247364@nixpkgs.nixlore.dev>
-References: <247364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains: 2023.1.4 -> 2023.2
+Date: Sun, 13 Aug 2023 14:14:48 +0000
+Message-ID: <247219.c1676372958@nixpkgs.nixlore.dev>
+In-Reply-To: <247219@nixpkgs.nixlore.dev>
+References: <247219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247364#issuecomment-1676348929
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247219#issuecomment-1676372958
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Progress re building formats in a separate container and on `texlive.withPackages` is going faster than expected – better pause this PR until we can add docs at no cost.
+Works with all the IDEs I maintain. I tried the remote server functionality too and its good!
