@@ -1,40 +1,49 @@
-From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owncloud-client: 4.1.0 -> 4.2.0
-Date: Sun, 13 Aug 2023 12:23:08 +0000
-Message-ID: <248906.patch.07fec85bd90e@nixpkgs.nixlore.dev>
-In-Reply-To: <248906@nixpkgs.nixlore.dev>
-References: <248906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fteqw: unstable-2022-08-09 -> unstable-2023-08-03
+Date: Sun, 13 Aug 2023 12:24:51 +0000
+Message-ID: <248907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248906/commits/07fec85bd90e66bb8f13cf19b00febf173743053
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248907
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/owncloud-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
-index c0b3d3c0f289..7da1a368d845 100644
---- a/pkgs/applications/networking/owncloud-client/default.nix
-+++ b/pkgs/applications/networking/owncloud-client/default.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "owncloud-client";
--  version = "4.1.0";
-+  version = "4.2.0";
- 
-   libregraph = callPackage ./libre-graph-api-cpp-qt-client.nix { };
- 
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     owner = "owncloud";
-     repo = "client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-L0xeLYzlonzNClOcijyucGdwgQHTS7TlczIyJGbVQ5E=";
-+    hash = "sha256-dPNVp5DxCI4ye8eFjHoLGDlf8Ap682o1UB0k2VNr2rs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake extra-cmake-modules wrapQtAppsHook qttools ];
+https://github.com/eukara/freecs/issues/31
+It turns out that the old upstream, a SVN repo at https://sourceforge.net/p/fteqw/code/HEAD/tree, is actually abandoned in favor of the new upstream at https://www.github.com/fte-team/fteqw. Thus I changed the upstream.
+
+Since the website at https://fte.triptohell.info links to the old SVN repo, I thought it would be appropriate to also change the homepage to https://fteqw.org. Need your advice for this one.
+
+I tested the binaries as follows: `fteqw` running on FreeHL and FreeCS, and `fteqcc` to compile FreeHL and FreeCS. It all worked well.
+
+The point of this update is for me to later package FreeHL and FreeCS.
+
+cc @necrophcodr
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248907
+base-commit: eb8ef65a0be6abe2e52cd524d671a22ba84a9ebd
