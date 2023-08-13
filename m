@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grim: add meta.mainProgram and other cleanup
-Date: Sun, 13 Aug 2023 16:41:32 +0000
-Message-ID: <248799.merged.1691944892@nixpkgs.nixlore.dev>
-In-Reply-To: <248799@nixpkgs.nixlore.dev>
-References: <248799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/options: add mkAllocModule
+Date: Sun, 13 Aug 2023 16:41:34 +0000
+Message-ID: <248736.rc1292823304@nixpkgs.nixlore.dev>
+In-Reply-To: <248736.rc1292783671@nixpkgs.nixlore.dev>
+References: <248736@nixpkgs.nixlore.dev> <248736.rc1292783671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248799
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248736#discussion_r1292823304
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d37313c21feaa4e8cc8c115e7e4b280484bec951.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -187,6 +189,188 @@ rec {
+> [...]
+> +    It allows someone to define a value space, like a port interval, so other
+> +    modules can "ask" for a value and the module will check for missing values,
+> +    conflicts and invalid candidates and suggest values for these cases that
+> +    must be explicitly set.
+> +
+> +    See RFC 0159 for more specification details.
+> +  */
+> +  mkAllocModule = {
+
+Ok
