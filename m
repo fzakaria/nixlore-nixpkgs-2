@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opensnitch: add test
-Date: Sun, 13 Aug 2023 16:06:58 +0000
-Message-ID: <248011.c1676401127@nixpkgs.nixlore.dev>
-In-Reply-To: <248011@nixpkgs.nixlore.dev>
-References: <248011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enpass: fix update_script.py
+Date: Sun, 13 Aug 2023 16:43:34 +0000
+Message-ID: <247665.merged.1691945014@nixpkgs.nixlore.dev>
+In-Reply-To: <247665@nixpkgs.nixlore.dev>
+References: <247665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248011#issuecomment-1676401127
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247665
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Janik-Haag Rebased with merge of EPBF kernel module enabled and test still succeeds :)
+Merged into master as 9fb31ab8d090f9c93174919c7a591cacb31e7ca7.
