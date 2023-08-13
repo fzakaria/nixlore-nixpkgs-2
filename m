@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Qt 5.15.10
-Date: Sun, 13 Aug 2023 06:26:36 +0000
-Message-ID: <248362.c1676249061@nixpkgs.nixlore.dev>
-In-Reply-To: <248362@nixpkgs.nixlore.dev>
-References: <248362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] deck: add updateScript
+Date: Sun, 13 Aug 2023 06:31:27 +0000
+Message-ID: <248533.rc1292681502@nixpkgs.nixlore.dev>
+In-Reply-To: <248533.patch.078cf44becff@nixpkgs.nixlore.dev>
+References: <248533@nixpkgs.nixlore.dev> <248533.patch.078cf44becff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248362#issuecomment-1676249061
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292681502
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They have an annoying habit of not increasing the version when there are not actual changes. Pushed a fix in https://github.com/NixOS/nixpkgs/commit/13bd5d4dbd23db80eb16c7af2dab362a92f42fbe.
+> diff --git a/pkgs/applications/networking/deck/default.nix b/pkgs/applications/networking/deck/default.nix
+> @@ -23,6 +23,8 @@ in buildGoModule rec {
+>  
+>    vendorHash = "sha256-jhLZvusYpX5fW1NCmJtwE/p9/wTwzA2hbwt657VsZts=";
+>  
+> +  passthru.updateScript = ./update.sh;
+
+Try `nix-update-script`, also we don't really need the `short_hash` thing (it should match the tag?).
