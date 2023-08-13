@@ -1,48 +1,20 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: 1.16.5 -> 1.17.0
-Date: Sun, 13 Aug 2023 06:07:37 +0000
-Message-ID: <248844.patch.570e8cfb8f10@nixpkgs.nixlore.dev>
-In-Reply-To: <248844@nixpkgs.nixlore.dev>
-References: <248844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] linuxPackages.nvidia_x11.settings: fix wayland support
+Date: Sun, 13 Aug 2023 06:09:47 +0000
+Message-ID: <248845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248844/commits/570e8cfb8f10323ef74a64aaa0412ef8b5fbbb6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248845
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 372ed6c2b1bf9f660d62499a5a7067e422b41765)
----
- pkgs/applications/office/paperless-ngx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #248128.
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index 97109efb8363..e100a12202e0 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -17,13 +17,13 @@
- }:
- 
- let
--  version = "1.16.5";
-+  version = "1.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-suwXFqq3QSdY0KzSpr6NKPwm6xtMBR8aP5VV3XTynqI=";
-+    hash = "sha256-Zv+5DMviBGyc24R+qcAlvjko7wH+Gturvw5nzFJlIfk=";
-   };
- 
-   # Use specific package versions required by paperless-ngx
-@@ -49,7 +49,7 @@ let
-     pname = "paperless-ngx-frontend";
-     inherit version src;
- 
--    npmDepsHash = "sha256-rzIDivZTZZWt6kgLt8mstYmvv5TlC+O8O/g01+aLMHQ=";
-+    npmDepsHash = "sha256-J8oUDvcJ0fawTv9L1B9hw8l47UZvOCj16jUF+83W8W8=";
- 
-     nativeBuildInputs = [
-       python3
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248845
+base-commit: efeed708ece1a9f4ae0506ae4a4d7da264a74102
