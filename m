@@ -1,22 +1,38 @@
-From: "usmcamp0811" <usmcamp0811@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Vim plugins
-Date: Sun, 13 Aug 2023 00:03:15 +0000
-Message-ID: <248762.rc1292559499@nixpkgs.nixlore.dev>
-In-Reply-To: <248762.rc1292480344@nixpkgs.nixlore.dev>
-References: <248762@nixpkgs.nixlore.dev> <248762.rc1292480344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grim: add meta.mainProgram and other cleanup
+Date: Sun, 13 Aug 2023 00:04:33 +0000
+Message-ID: <248799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248762#discussion_r1292559499
-X-GitHub-Login: usmcamp0811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248799
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-> @@ -1002,6 +1017,7 @@ https://github.com/tikhomirov/vim-glsl/,,
->  https://github.com/jamessan/vim-gnupg/,,
->  https://github.com/fatih/vim-go/,,
->  https://github.com/rhysd/vim-grammarous/,,
-> +https://github.com/bytesnake/vim-graphical-preview/,HEAD,
+## Description of changes
 
-Think I added the overrides correctly and I ran `update.py` again
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248799
+base-commit: ead1dc991374af0bc68a9cc05bd0df8d7dca40d3
