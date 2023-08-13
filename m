@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] linuxPackages.nvidia_x11.settings: fix wayland support
-Date: Sun, 13 Aug 2023 06:09:47 +0000
-Message-ID: <248845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.nvidia_x11.settings: fix wayland support
+Date: Sun, 13 Aug 2023 06:09:48 +0000
+Message-ID: <248845.patch.9b1154cb7e19@nixpkgs.nixlore.dev>
+In-Reply-To: <248845@nixpkgs.nixlore.dev>
+References: <248845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248845/commits/9b1154cb7e19e2c0c0daed84cef8814b807e7c1d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #248128.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 9adbc6eca4e0cd62c3e2f6fae6ab52b527ba953e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248845
-base-commit: efeed708ece1a9f4ae0506ae4a4d7da264a74102
+ pkgs/os-specific/linux/nvidia-x11/settings.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+index 5570228d78bf..454a72739b3d 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+@@ -52,6 +52,12 @@ stdenv.mkDerivation {
+       # fixes "multiple definition of `VDPAUDeviceFunctions'" linking errors
+       url = "https://github.com/NVIDIA/nvidia-settings/commit/a7c1f5fce6303a643fadff7d85d59934bd0cf6b6.patch";
+       hash = "sha256-ZwF3dRTYt/hO8ELg9weoz1U/XcU93qiJL2d1aq1Jlak=";
++    })
++    ++ lib.optional (lib.versionAtLeast nvidia_x11.settingsVersion "515.43.04")
++    (fetchpatch {
++      # fix wayland support for compositors that use wl_output version 4
++      url = "https://github.com/NVIDIA/nvidia-settings/pull/99/commits/2e0575197e2b3247deafd2a48f45afc038939a06.patch";
++      hash = "sha256-wKuO5CUTUuwYvsP46Pz+6fI0yxLNpZv8qlbL0TFkEFE=";
+     });
+ 
+   postPatch = lib.optionalString nvidia_x11.useProfiles ''
