@@ -1,40 +1,32 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cargo-auditable-cargo-wrapper: fix wrapper
-Date: Sun, 13 Aug 2023 18:46:20 +0000
-Message-ID: <248957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-auditable-cargo-wrapper: fix wrapper
+Date: Sun, 13 Aug 2023 18:46:21 +0000
+Message-ID: <248957.patch.8522d789be48@nixpkgs.nixlore.dev>
+In-Reply-To: <248957@nixpkgs.nixlore.dev>
+References: <248957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248957/commits/8522d789be48eb151be33f2c5053f425158ec4f2
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packages were not correctly built with carog-auditable due to the missing auditable flag. Looks like this was accidently disabled in #227992
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Packages were not correctly built with carog-auditable due to the
+missing auditable flag
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248957
-base-commit: 35c245690f4180c3af6688e90a029283d9cb05bf
+ .../compilers/rust/cargo-auditable-cargo-wrapper.nix           | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
+index cc4aed0262ff..d415b2431fc3 100644
+--- a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
++++ b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
+@@ -9,5 +9,6 @@ runCommand "auditable-${cargo.name}" {
+   mkdir -p $out/bin
+   makeWrapper ${cargo}/bin/cargo $out/bin/cargo \
+     --set CARGO_AUDITABLE_IGNORE_UNSUPPORTED 1 \
+-    --prefix PATH : ${lib.makeBinPath [ cargo cargo-auditable ]}
++    --prefix PATH : ${lib.makeBinPath [ cargo cargo-auditable ]} \
++    --add-flags auditable
+ ''
