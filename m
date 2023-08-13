@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.22.3 -> 0.22.4
-Date: Sun, 13 Aug 2023 22:15:22 +0000
-Message-ID: <248983.patch.1c1c9678c2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <248983@nixpkgs.nixlore.dev>
-References: <248983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yacreader: 9.12.0 -> 9.13.1
+Date: Sun, 13 Aug 2023 22:18:32 +0000
+Message-ID: <248904.merged.1691965112@nixpkgs.nixlore.dev>
+In-Reply-To: <248904@nixpkgs.nixlore.dev>
+References: <248904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248983/commits/1c1c9678c2a11bf02deea7b44f28004740b7e0c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248904
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 25c2f9a3aeb5..67e7f453eb5c 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.22.3";
-+  version = "0.22.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-1LUHS3G46EnDz0FgAXXOqluGD+fTRaALypZKNgXtCf0=";
-+    sha256 = "sha256-t5uD/1SryxlCA1IPYPTL2nTov+cDzGdprs+J06vpLKI=";
-   };
- 
--  vendorHash = "sha256-Fj80sYoNXt/rHUC8IEevbNbSIvWHPaKd90UQQTkd/7w=";
-+  vendorHash = "sha256-CwozOBAPFSsa1XzDOHBgmFSwGiNekWT8t7KGR2KOOX4=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+Merged into master as 779acf8ffc9fc881b1ff4584ee6a2ba48161b60a.
