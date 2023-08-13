@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclonedx-gomod: 1.4.0 -> 1.4.1
-Date: Sun, 13 Aug 2023 09:18:57 +0000
-Message-ID: <248843.merged.1691918337@nixpkgs.nixlore.dev>
-In-Reply-To: <248843@nixpkgs.nixlore.dev>
-References: <248843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchman: 2023.01.30.00 -> 2023.08.14.00
+Date: Sun, 13 Aug 2023 09:19:12 +0000
+Message-ID: <248628.c1676293070@nixpkgs.nixlore.dev>
+In-Reply-To: <248628@nixpkgs.nixlore.dev>
+References: <248628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248843
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248628#issuecomment-1676293070
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8399b1053a131bd23048ba884f0f78d11328e49.
+@bryango Right now I don't think we need to do anything. `boost` is required for running watchman. On the other hand, `gcc` is for building watchman. If you install `watchman` from binary cache, `gcc` is not needed.
+
+> [The upstream binary](https://github.com/facebook/watchman/releases) is tiny, with a size < 10 M.
+
+I guess it's static linking.
