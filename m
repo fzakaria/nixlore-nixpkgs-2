@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.llvmlite: 0.39.1 -> 0.40.0; python310Packages.numba:: 0.56.4 -> 0.57.0
-Date: Sun, 13 Aug 2023 14:55:24 +0000
-Message-ID: <232220.closed.1691938524@nixpkgs.nixlore.dev>
-In-Reply-To: <232220@nixpkgs.nixlore.dev>
-References: <232220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyfuse3: 3.2.2 -> 3.2.3
+Date: Sun, 13 Aug 2023 14:55:46 +0000
+Message-ID: <232218.c1676384347@nixpkgs.nixlore.dev>
+In-Reply-To: <232218@nixpkgs.nixlore.dev>
+References: <232218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232218#issuecomment-1676384347
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+3.3.0 is on master.
