@@ -1,19 +1,31 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "10leej" <10leej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchman: 2023.01.30.00 -> 2023.08.14.00
-Date: Sun, 13 Aug 2023 16:02:42 +0000
-Message-ID: <248628.c1676400051@nixpkgs.nixlore.dev>
-In-Reply-To: <248628@nixpkgs.nixlore.dev>
-References: <248628@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_ani-cli_4.3_=E2=86=92_4.6?=
+Date: Sun, 13 Aug 2023 16:05:39 +0000
+Message-ID: <248936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248628#issuecomment-1676400051
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248936
+X-GitHub-Login: 10leej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `gcc` is for building watchman. If you install `watchman` from binary cache, `gcc` is not needed.
+- Package name: ani-cli
+- Latest released version: 4.6
 
-I thought so but no, gcc still ends up in the _output_ closure. I did install the package from binary cache. It seems to have come from the python bindings. I've added more details to the issue #248660.
+- Current version on the unstable channel: 4.5
+- Current version on the stable/release channel: 4.3
 
-That said, now I feel that this is beyond the scope of this PR. Maybe we should first get this update merged, and we can address #248660 in the future!
+- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@skykanin
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+4.3 is completely non functional due to API changes in allanime I have not tested 4.5
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248936
