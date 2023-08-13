@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "theduke" <theduke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ssl: 0.5.13 -> 0.7.0
-Date: Sun, 13 Aug 2023 16:40:24 +0000
-Message-ID: <241404.merged.1691944824@nixpkgs.nixlore.dev>
-In-Reply-To: <241404@nixpkgs.nixlore.dev>
-References: <241404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokio-console: 0.1.7 -> 0.1.8
+Date: Sun, 13 Aug 2023 17:23:36 +0000
+Message-ID: <241097.c1676418115@nixpkgs.nixlore.dev>
+In-Reply-To: <241097@nixpkgs.nixlore.dev>
+References: <241097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241404
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241097#issuecomment-1676418115
+X-GitHub-Login: theduke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e01981cad3d2510b363221da5aea018d8aff7a80.
+Obsolete, 0.1.9 is already out
