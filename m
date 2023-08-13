@@ -1,27 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Vim plugins
-Date: Sun, 13 Aug 2023 14:04:39 +0000
-Message-ID: <248762.rc1292796636@nixpkgs.nixlore.dev>
-In-Reply-To: <248762.r1575833677@nixpkgs.nixlore.dev>
-References: <248762@nixpkgs.nixlore.dev> <248762.r1575833677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.odoc: 2.2.0 -> 2.2.1
+Date: Sun, 13 Aug 2023 14:05:12 +0000
+Message-ID: <248803.c1676370196@nixpkgs.nixlore.dev>
+In-Reply-To: <248803@nixpkgs.nixlore.dev>
+References: <248803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248762#discussion_r1292796636
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248803#issuecomment-1676370196
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -960,6 +960,34 @@ self: super: {
-> [...]
-> +    in
-> +    {
-> +      dependencies = with self; [ plenary-nvim ];
-> +      postInstall = ''
-> +        mkdir -p $out/target/debug
-> +        ln -s ${vim-graphical-preview-rust}/{bin,lib}/* $out/target/debug
-> +      '';
-> +    });
-
-please don't just copy from sg-nvim and actually try to build it, vim-graphical-preview seems to have a different set of dependencies
+The `duneVersion` argument to `buildDunePackage` can be safely dropped.
