@@ -1,40 +1,46 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3.pkgs.certbot-dns-*: ignore warning in setuptools 67.5.0+
-Date: Sun, 13 Aug 2023 05:56:06 +0000
-Message-ID: <248840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3.pkgs.certbot-dns-cloudflare: ignore warning in setuptools 67.5.0+
+Date: Sun, 13 Aug 2023 05:56:07 +0000
+Message-ID: <248840.patch.f43f4f45b505@nixpkgs.nixlore.dev>
+In-Reply-To: <248840@nixpkgs.nixlore.dev>
+References: <248840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248840/commits/f43f4f45b5057e1a38831750332c0b821f3e801a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Prior to updating to the latest version of setuptools, need to ignore a new DeprecationWarning, pending a solution upstream in https://github.com/certbot/certbot/issues/9606.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248840
-base-commit: c9921997c951aaf4b4582a24cdf133e93abd2ffb
+ .../python-modules/certbot-dns-cloudflare/default.nix    | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+index d60e1e60d974..69f2f890e359 100644
+--- a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+@@ -12,6 +12,8 @@ buildPythonPackage rec {
+   inherit (certbot) src version;
+   disabled = pythonOlder "3.6";
+ 
++  sourceRoot = "${src.name}/certbot-dns-cloudflare";
++
+   propagatedBuildInputs = [
+     acme
+     certbot
+@@ -22,9 +24,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pytestFlagsArray = [ "-o cache_dir=$(mktemp -d)" ];
++  pytestFlagsArray = [
++    "-o cache_dir=$(mktemp -d)"
+ 
+-  sourceRoot = "${src.name}/certbot-dns-cloudflare";
++    # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
++    "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
++  ];
+ 
+   meta = certbot.meta // {
+     description = "Cloudflare DNS Authenticator plugin for Certbot";
