@@ -1,29 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eigenmath: set platforms
-Date: Sun, 13 Aug 2023 07:52:08 +0000
-Message-ID: <248856.patch.f6538bb83af2@nixpkgs.nixlore.dev>
-In-Reply-To: <248856@nixpkgs.nixlore.dev>
-References: <248856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.edk2-pytool-library: 0.16.1 -> 0.16.2
+Date: Sun, 13 Aug 2023 07:55:16 +0000
+Message-ID: <248857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248856/commits/f6538bb83af2ca47dbcf013bc0bad56f28b1f069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248857
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/eigenmath/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/tianocore/edk2-pytool-library/compare/v0.16.1...v0.16.2
 
-diff --git a/pkgs/applications/science/math/eigenmath/default.nix b/pkgs/applications/science/math/eigenmath/default.nix
-index 345eab6d3282..8abcd96f08d2 100644
---- a/pkgs/applications/science/math/eigenmath/default.nix
-+++ b/pkgs/applications/science/math/eigenmath/default.nix
-@@ -43,5 +43,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://georgeweigt.github.io";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ nickcao ];
-+    platforms = platforms.unix;
-   };
- }
+Changelog: https://github.com/tianocore/edk2-pytool-library/releases/tag/v0.16.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248857
+base-commit: 0ee26e358acc1bfd20041dbd0a1a778f855c713d
