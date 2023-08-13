@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-mockery: 2.32.0 -> 2.32.4
-Date: Sun, 13 Aug 2023 08:43:19 +0000
-Message-ID: <248868.patch.502362234d21@nixpkgs.nixlore.dev>
-In-Reply-To: <248868@nixpkgs.nixlore.dev>
-References: <248868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki,promtail: 2.8.3 -> 2.8.4
+Date: Sun, 13 Aug 2023 08:45:51 +0000
+Message-ID: <248715.r1575738184@nixpkgs.nixlore.dev>
+In-Reply-To: <248715@nixpkgs.nixlore.dev>
+References: <248715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248868/commits/502362234d218769ebe63986df09e28c9becc9f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248715#pullrequestreview-1575738184
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-mockery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/go-mockery/default.nix b/pkgs/development/tools/go-mockery/default.nix
-index 215e7fcfe688..fd92a8035839 100644
---- a/pkgs/development/tools/go-mockery/default.nix
-+++ b/pkgs/development/tools/go-mockery/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-mockery";
--  version = "2.32.0";
-+  version = "2.32.4";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     rev = "v${version}";
--    sha256 = "sha256-fQzXgCRMIcGQRCnKn/vu3GzNrx4/xrMVmzqjOujyNNE=";
-+    sha256 = "sha256-8J8SEPsRj6T6kpCTaouHEojLJQD4K0894m5ldVGdy6I=";
-   };
- 
-   preCheck = ''
+Changes look good. I'm going to drop the security label (and there is no need for a backport either), none of the issues affect the loki/promtail built from nixpkgs. All the listed CVEs are about OpenSSL (which is correctly patched in nixpkgs :) ) that is present in their Docker images. You can confirm there is no actual code changes in Loki/Promtail by looking at the diff between the 2.8.3 and the 2.8.4: https://github.com/grafana/loki/compare/v2.8.3...v2.8.4
+
+Result of `nixpkgs-review pr 248715` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- grafana-loki
+- promtail
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
