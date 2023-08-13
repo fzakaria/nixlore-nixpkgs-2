@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixVersions.stable: 2.15 -> 2.17
-Date: Sun, 13 Aug 2023 17:27:20 +0000
-Message-ID: <247475.merged.1691947640@nixpkgs.nixlore.dev>
-In-Reply-To: <247475@nixpkgs.nixlore.dev>
-References: <247475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs: update to 29.1
+Date: Sun, 13 Aug 2023 18:52:12 +0000
+Message-ID: <247357.c1676435768@nixpkgs.nixlore.dev>
+In-Reply-To: <247357@nixpkgs.nixlore.dev>
+References: <247357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247475
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1676435768
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70dd76d94ff2348a1d471b4ec0afcf6e9a43360c.
+Let me suggest adding the `backport release-23.05`, so that this PR gets also into the last release (Emacs 29.1-rc1 is the last one there, I just checked).
+
+Thanks for the bump!
