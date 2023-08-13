@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs29: 29.1-rc1 -> 29.1
-Date: Sat, 12 Aug 2023 23:12:25 +0000
-Message-ID: <247496.r1575488605@nixpkgs.nixlore.dev>
-In-Reply-To: <247496@nixpkgs.nixlore.dev>
-References: <247496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: 1.9.1 -> 1.10.4
+Date: Sun, 13 Aug 2023 01:40:23 +0000
+Message-ID: <247301.c1676178908@nixpkgs.nixlore.dev>
+In-Reply-To: <247301@nixpkgs.nixlore.dev>
+References: <247301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247496#pullrequestreview-1575488605
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247301#issuecomment-1676178908
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will close this in favor of https://github.com/NixOS/nixpkgs/pull/247357
+Result of `nixpkgs-review pr 247301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mongosh
