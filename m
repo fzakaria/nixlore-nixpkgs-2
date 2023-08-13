@@ -1,24 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jc: add shell completions
-Date: Sun, 13 Aug 2023 15:34:34 +0000
-Message-ID: <248916.rc1292812877@nixpkgs.nixlore.dev>
-In-Reply-To: <248916.patch.f0a3451322f1@nixpkgs.nixlore.dev>
-References: <248916@nixpkgs.nixlore.dev> <248916.patch.f0a3451322f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.10.6 -> 0.10.7
+Date: Sun, 13 Aug 2023 15:34:35 +0000
+Message-ID: <248841.merged.1691940875@nixpkgs.nixlore.dev>
+In-Reply-To: <248841@nixpkgs.nixlore.dev>
+References: <248841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248916#discussion_r1292812877
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248841
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-> @@ -22,6 +25,14 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [ ruamel-yaml xmltodict pygments ];
->  
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
-> +  postInstall = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''
-
-What's the emulator doing here?
+Merged into master as 559569dd6c1514518700d905d23070e7b374e68f.
