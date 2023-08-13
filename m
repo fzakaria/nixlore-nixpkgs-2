@@ -1,40 +1,53 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.tiler: unpin setuptools-scm dependency
-Date: Sun, 13 Aug 2023 17:34:49 +0000
-Message-ID: <248949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.tiler: unpin setuptools-scm dependency
+Date: Sun, 13 Aug 2023 17:34:50 +0000
+Message-ID: <248949.patch.62cf93c451a3@nixpkgs.nixlore.dev>
+In-Reply-To: <248949@nixpkgs.nixlore.dev>
+References: <248949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248949/commits/62cf93c451a35485687b484f375157fb083fb47e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pull in a patch that unpins the setuptools-scm dependency, which will be needed when we switch to [`build`](https://pypa-build.readthedocs.io/en/latest/).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248949
-base-commit: 70dd76d94ff2348a1d471b4ec0afcf6e9a43360c
+ pkgs/development/python-modules/tiler/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/python-modules/tiler/default.nix b/pkgs/development/python-modules/tiler/default.nix
+index 6158c77067e8..9de7bc0ec92f 100644
+--- a/pkgs/development/python-modules/tiler/default.nix
++++ b/pkgs/development/python-modules/tiler/default.nix
+@@ -1,7 +1,10 @@
+ { lib
+ , buildPythonPackage
++, fetchpatch
+ , fetchPypi
+ , setuptools
++, setuptools-scm
++, wheel
+ , numpy
+ , tqdm
+ , pytestCheckHook
+@@ -17,8 +20,19 @@ buildPythonPackage rec {
+     hash = "sha256-2HWO/iJ9RCWNVmw2slu9F/+Mchk3evB5/F8EfbuMI/Y=";
+   };
+ 
++  patches = [
++    # https://github.com/the-lay/tiler/pull/24
++    (fetchpatch {
++      name = "unpin-setuptools-scm-dependency.patch";
++      url = "https://github.com/the-lay/tiler/commit/7a9f7e32c5f9c263c1ae28bfd19c7539556684cb.patch";
++      hash = "sha256-TMr3LJtiKUxJv2pAzAd8CWs3AtWsF0YS79NzKBN5TKM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     setuptools
++    setuptools-scm
++    wheel
+   ];
+ 
+   propagatedBuildInputs = [
