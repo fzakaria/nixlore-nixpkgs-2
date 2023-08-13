@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixVersions.stable: 2.15 -> 2.17
-Date: Sun, 13 Aug 2023 08:32:58 +0000
-Message-ID: <247475.c1676281255@nixpkgs.nixlore.dev>
-In-Reply-To: <247475@nixpkgs.nixlore.dev>
-References: <247475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.django-bootstrap5: init at 23.3
+Date: Sun, 13 Aug 2023 09:05:56 +0000
+Message-ID: <247349.closed.1691917556@nixpkgs.nixlore.dev>
+In-Reply-To: <247349@nixpkgs.nixlore.dev>
+References: <247349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247475#issuecomment-1676281255
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247349
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Closed without merging.
