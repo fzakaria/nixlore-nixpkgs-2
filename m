@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 1.16.5 -> 1.17.0
-Date: Sun, 13 Aug 2023 06:07:37 +0000
-Message-ID: <248504.c1676244534@nixpkgs.nixlore.dev>
-In-Reply-To: <248504@nixpkgs.nixlore.dev>
-References: <248504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2023.07.01-22.35.41 -> 2023.08.06-00.28.06
+Date: Sun, 13 Aug 2023 06:08:57 +0000
+Message-ID: <248137.merged.1691906937@nixpkgs.nixlore.dev>
+In-Reply-To: <248137@nixpkgs.nixlore.dev>
+References: <248137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248504#issuecomment-1676244534
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248137
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #248844
+Merged into master as c0989c1fe116c6586d62ef349591da6798cd9f7d.
