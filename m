@@ -1,25 +1,25 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.tornado_4: add patch for CVE-2023-28370
-Date: Sun, 13 Aug 2023 17:59:19 +0000
-Message-ID: <248954.patch.cd6106c49716@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.tornado_5: add patch for CVE-2023-28370
+Date: Sun, 13 Aug 2023 17:59:20 +0000
+Message-ID: <248954.patch.0809ce01f054@nixpkgs.nixlore.dev>
 In-Reply-To: <248954@nixpkgs.nixlore.dev>
 References: <248954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248954/commits/cd6106c49716c9a35f9c332078e19857b759207b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248954/commits/0809ce01f054fb3962e3d27f1c5425eb552a4c73
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tornado/4.nix | 9 +++++++++
+ pkgs/development/python-modules/tornado/5.nix | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tornado/4.nix b/pkgs/development/python-modules/tornado/4.nix
-index e4f59c148735..7476a22792ee 100644
---- a/pkgs/development/python-modules/tornado/4.nix
-+++ b/pkgs/development/python-modules/tornado/4.nix
+diff --git a/pkgs/development/python-modules/tornado/5.nix b/pkgs/development/python-modules/tornado/5.nix
+index d3961d06c405..8ba3a8c073ba 100644
+--- a/pkgs/development/python-modules/tornado/5.nix
++++ b/pkgs/development/python-modules/tornado/5.nix
 @@ -2,6 +2,7 @@
  , unittestCheckHook
  , buildPythonPackage
@@ -29,7 +29,7 @@ index e4f59c148735..7476a22792ee 100644
  , pythonAtLeast
  }:
 @@ -16,6 +17,14 @@ buildPythonPackage rec {
-     sha256 = "02jzd23l4r6fswmwxaica9ldlyc2p6q8dk6dyff7j58fmdzf853d";
+     sha256 = "4e5158d97583502a7e2739951553cbd88a72076f152b4b11b64b9a10c4c49409";
    };
  
 +  patches = [
