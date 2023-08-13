@@ -1,38 +1,62 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.tornado: 6.2.0 -> 6.3.3
-Date: Sun, 13 Aug 2023 17:59:17 +0000
-Message-ID: <248954.patch.134aacd40bd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.tornado: add some key reverse dependencies to passthru.tests
+Date: Sun, 13 Aug 2023 17:59:18 +0000
+Message-ID: <248954.patch.61a8a776ea73@nixpkgs.nixlore.dev>
 In-Reply-To: <248954@nixpkgs.nixlore.dev>
 References: <248954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248954/commits/134aacd40bd55186093cbe318abf175c66f7b96d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248954/commits/61a8a776ea73207b3dce96048579d97a61b58fc7
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tornado/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tornado/default.nix        | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
-index e255e603b9a1..676bb0ce4c3f 100644
+index 676bb0ce4c3f..ac57f212d229 100644
 --- a/pkgs/development/python-modules/tornado/default.nix
 +++ b/pkgs/development/python-modules/tornado/default.nix
-@@ -7,13 +7,13 @@
+@@ -3,6 +3,18 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
++
++# for passthru.tests
++, distributed
++, jupyter-server
++, jupyterlab
++, matplotlib
++, mitmproxy
++, pytest-tornado
++, pytest-tornasync
++, pyzmq
++, sockjs-tornado
++, urllib3
+ }:
  
  buildPythonPackage rec {
-   pname = "tornado";
--  version = "6.2.0";
-+  version = "6.3.3";
+@@ -38,6 +50,20 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "tornadoweb";
-     repo = "tornado";
-     rev = "v${version}";
--    hash = "sha256-IV0QN3GqoclFo9kWJVc21arypmBkvUClo86Zmt/Gv6E=";
-+    hash = "sha256-l9Ce/c2wDSmsySr9yXu5Fl/+63QkQay46aDSUTJmetA=";
-   };
+   __darwinAllowLocalNetworking = true;
  
-   nativeCheckInputs = [
++  passthru.tests = {
++    inherit
++      distributed
++      jupyter-server
++      jupyterlab
++      matplotlib
++      mitmproxy
++      pytest-tornado
++      pytest-tornasync
++      pyzmq
++      sockjs-tornado
++      urllib3;
++  };
++
+   meta = with lib; {
+     description = "A web framework and asynchronous networking library";
+     homepage = "https://www.tornadoweb.org/";
