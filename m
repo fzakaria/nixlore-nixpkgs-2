@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotraceui: 0.2.0 -> 0.3.0
-Date: Sun, 13 Aug 2023 18:30:00 +0000
-Message-ID: <248931.merged.1691951400@nixpkgs.nixlore.dev>
-In-Reply-To: <248931@nixpkgs.nixlore.dev>
-References: <248931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: init at 0.1.7
+Date: Sun, 13 Aug 2023 18:35:52 +0000
+Message-ID: <248581.c1676432472@nixpkgs.nixlore.dev>
+In-Reply-To: <248581@nixpkgs.nixlore.dev>
+References: <248581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248931
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#issuecomment-1676432472
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 181318cb3c9eb368188138e45b29110619549413.
+I wonder if it's a bad idea to do something like `moveToOutput "nix-support" "$dev"` or remove nix-support/propagated-build-inputs.
