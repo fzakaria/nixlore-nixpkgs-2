@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.anthropic: 0.3.6 -> 0.3.8; add patch for pytest-asyncio
-Date: Sun, 13 Aug 2023 19:55:58 +0000
-Message-ID: <248354.merged.1691956558@nixpkgs.nixlore.dev>
-In-Reply-To: <248354@nixpkgs.nixlore.dev>
-References: <248354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dumpasn1: init at 20230207.0.0
+Date: Sun, 13 Aug 2023 20:24:09 +0000
+Message-ID: <248522.r1575888387@nixpkgs.nixlore.dev>
+In-Reply-To: <248522@nixpkgs.nixlore.dev>
+References: <248522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248354
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248522#pullrequestreview-1575888387
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56ced92ed5a776432d034f0f608555519ae495b5.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
