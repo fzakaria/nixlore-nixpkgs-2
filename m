@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.simpy: 4.0.1 -> 4.0.2
-Date: Sun, 13 Aug 2023 19:09:43 +0000
-Message-ID: <248962.patch.770d4063177e@nixpkgs.nixlore.dev>
-In-Reply-To: <248962@nixpkgs.nixlore.dev>
-References: <248962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.texlive.fixedHashes: init
+Date: Sun, 13 Aug 2023 19:23:05 +0000
+Message-ID: <248746.c1676442114@nixpkgs.nixlore.dev>
+In-Reply-To: <248746@nixpkgs.nixlore.dev>
+References: <248746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248962/commits/770d4063177e38c8278517b7b2f0fa3ca2418955
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248746#issuecomment-1676442114
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/simpy/default.nix b/pkgs/development/python-modules/simpy/default.nix
-index 2be43f157a16..e1544a0b89a6 100644
---- a/pkgs/development/python-modules/simpy/default.nix
-+++ b/pkgs/development/python-modules/simpy/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "simpy";
--  version = "4.0.1";
-+  version = "4.0.2";
-   format = "setuptools";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b36542e2faab612f861c5ef4da17220ac1553f5892b3583c67281dbe4faad404";
-+    sha256 = "sha256-bYrcAinfawL7fibc0TOHA7T09j8WelrCpyE8uAq6RIQ=";
-   };
- 
-   nativeBuildInputs = [
+```
+error: builder for '/nix/store/hpwypzd9jm8ls3ary9kmdngwyl02ysy0-texlive-test-license.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       > license info for scheme-infraonly is incorrect! Note that order is enforced.
+       > saved: [ gpl2 lgpl21 ]
+       > correct: [ lgpl21 ]
+       >
+       >
+       > license info for scheme-minimal is incorrect! Note that order is enforced.
+       > saved: [ free gpl1Only gpl2 gpl2Plus knuth lgpl21 lppl1 lppl13c mit ofl publicDomain ]
+       > correct: [ free gpl1Only gpl2Plus knuth lgpl21 lppl1 lppl13c mit ofl publicDomain ]
+       >
+```
