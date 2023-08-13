@@ -1,32 +1,35 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "lions-tech" <lions-tech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/meta.nix: recommend use of getExe' in getExe warning
-Date: Sun, 13 Aug 2023 10:28:51 +0000
-Message-ID: <248895.patch.a9a29b70590d@nixpkgs.nixlore.dev>
-In-Reply-To: <248895@nixpkgs.nixlore.dev>
-References: <248895@nixpkgs.nixlore.dev>
+Subject: Documentation: Warn, that `nixos-install` deletes existing files under /home
+Date: Sun, 13 Aug 2023 10:29:19 +0000
+Message-ID: <248896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248895/commits/a9a29b70590d95761044fb976b8135c9087ee24b
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248896
+X-GitHub-Login: lions-tech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- lib/meta.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Problem
 
-diff --git a/lib/meta.nix b/lib/meta.nix
-index 50665c9513df..89c78a9bc24e 100644
---- a/lib/meta.nix
-+++ b/lib/meta.nix
-@@ -147,7 +147,7 @@ rec {
-     let
-       y = x.meta.mainProgram or (
-         # This could be turned into an error when 23.05 is at end of life
--        lib.warn "getExe: Package ${lib.strings.escapeNixIdentifier x.meta.name or x.pname or x.name} does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, specify the full path to the program, such as \"\${lib.getBin foo}/bin/bar\"."
-+        lib.warn "getExe: Package ${lib.strings.escapeNixIdentifier x.meta.name or x.pname or x.name} does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' to specify the name to the program, such as lib.getExe' foo \"bar\"."
-           lib.getName
-           x
-       );
+I have a separate partition for my /home directory. I tried to install NixOS and therefore mounted it under /mnt/home. Then I ran `nixos-install --flake '.#MSI-PX60' --no-root-passwd`. Unfortunately all user folders were deleted and replaced by empty ones.
+
+## Proposal
+
+A little warning regarding this would be nice - I think a separate /home partition is a common use case and - in my experience - other Linux distributions just leave /home in peace, if it contains something.
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248896
