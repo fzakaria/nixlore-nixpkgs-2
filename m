@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk4-layer-shell: init at 1.0.1
-Date: Sun, 13 Aug 2023 06:26:03 +0000
-Message-ID: <248424.merged.1691907963@nixpkgs.nixlore.dev>
-In-Reply-To: <248424@nixpkgs.nixlore.dev>
-References: <248424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Qt 5.15.10
+Date: Sun, 13 Aug 2023 06:26:36 +0000
+Message-ID: <248362.c1676249061@nixpkgs.nixlore.dev>
+In-Reply-To: <248362@nixpkgs.nixlore.dev>
+References: <248362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248424
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248362#issuecomment-1676249061
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44eabf1f1d2182df37021bfeb15215cc3695c6e5.
+They have an annoying habit of not increasing the version when there are not actual changes. Pushed a fix in https://github.com/NixOS/nixpkgs/commit/13bd5d4dbd23db80eb16c7af2dab362a92f42fbe.
