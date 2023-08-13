@@ -1,89 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-api-python-client: 2.88.0 -> 2.96.0
-Date: Sun, 13 Aug 2023 19:51:40 +0000
-Message-ID: <248887.c1676447945@nixpkgs.nixlore.dev>
-In-Reply-To: <248887@nixpkgs.nixlore.dev>
-References: <248887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fteqw: unstable-2022-08-09 -> unstable-2023-08-03
+Date: Sun, 13 Aug 2023 19:51:56 +0000
+Message-ID: <248907.c1676448006@nixpkgs.nixlore.dev>
+In-Reply-To: <248907@nixpkgs.nixlore.dev>
+References: <248907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248887#issuecomment-1676447945
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248907#issuecomment-1676448006
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@TheBrainScrambler as an addendum to your work, thank you! I'm glad to have seen it updated and some references cleared up.
 
-  4 packages marked as broken and skipped:
-
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-
-  4 packages failed to build:
-
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-
-  57 packages built:
-
-- beancount (python310Packages.beancount)
-- beancount.dist (python310Packages.beancount.dist)
-- deja-dup
-- duplicity
-- duplicity.dist
-- duply
-- fava
-- fava.dist
-- gam
-- gcalcli
-- gcalcli.dist
-- git-annex-remote-googledrive
-- git-annex-remote-googledrive.dist
-- goobook (python310Packages.goobook)
-- goobook.dist (python310Packages.goobook.dist)
-- gyb
-- home-assistant-component-tests.google_mail
-- lbdb
-- ledger2beancount
-- lieer
-- lieer.dist
-- parsedmarc (python310Packages.parsedmarc)
-- parsedmarc.dist (python310Packages.parsedmarc.dist)
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- python310Packages.beancount_docverif
-- python310Packages.beancount_docverif.dist
-- python310Packages.certbot-dns-google
-- python310Packages.certbot-dns-google.dist
-- python310Packages.drivelib
-- python310Packages.drivelib.dist
-- python310Packages.google-api-python-client
-- python310Packages.google-api-python-client.dist
-- python310Packages.pydrive2
-- python310Packages.pydrive2.dist
-- python310Packages.weboob
-- python310Packages.weboob.dist
-- python311Packages.beancount
-- python311Packages.beancount.dist
-- python311Packages.beancount_docverif
-- python311Packages.beancount_docverif.dist
-- python311Packages.certbot-dns-google
-- python311Packages.certbot-dns-google.dist
-- python311Packages.drivelib
-- python311Packages.drivelib.dist
-- python311Packages.goobook
-- python311Packages.goobook.dist
-- python311Packages.google-api-python-client
-- python311Packages.google-api-python-client.dist
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python311Packages.pydrive2
-- python311Packages.pydrive2.dist
-- python311Packages.weboob
-- python311Packages.weboob.dist
+Also when/if you package FreeCS and FreeHL feel free to ping me in the PR, I'll VERY happily test those as well, as part of the reason I added this package in the first place was to play those!
