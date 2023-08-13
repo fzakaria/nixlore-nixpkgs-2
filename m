@@ -1,62 +1,45 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.tornado: add some key reverse dependencies to passthru.tests
-Date: Sun, 13 Aug 2023 17:59:18 +0000
-Message-ID: <248954.patch.61a8a776ea73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.tornado_4: add patch for CVE-2023-28370
+Date: Sun, 13 Aug 2023 17:59:19 +0000
+Message-ID: <248954.patch.cd6106c49716@nixpkgs.nixlore.dev>
 In-Reply-To: <248954@nixpkgs.nixlore.dev>
 References: <248954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248954/commits/61a8a776ea73207b3dce96048579d97a61b58fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248954/commits/cd6106c49716c9a35f9c332078e19857b759207b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tornado/default.nix        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ pkgs/development/python-modules/tornado/4.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
-index 676bb0ce4c3f..ac57f212d229 100644
---- a/pkgs/development/python-modules/tornado/default.nix
-+++ b/pkgs/development/python-modules/tornado/default.nix
-@@ -3,6 +3,18 @@
+diff --git a/pkgs/development/python-modules/tornado/4.nix b/pkgs/development/python-modules/tornado/4.nix
+index e4f59c148735..7476a22792ee 100644
+--- a/pkgs/development/python-modules/tornado/4.nix
++++ b/pkgs/development/python-modules/tornado/4.nix
+@@ -2,6 +2,7 @@
+ , unittestCheckHook
  , buildPythonPackage
- , fetchFromGitHub
- , pytestCheckHook
-+
-+# for passthru.tests
-+, distributed
-+, jupyter-server
-+, jupyterlab
-+, matplotlib
-+, mitmproxy
-+, pytest-tornado
-+, pytest-tornasync
-+, pyzmq
-+, sockjs-tornado
-+, urllib3
+ , fetchPypi
++, fetchpatch
+ , isPy27
+ , pythonAtLeast
  }:
+@@ -16,6 +17,14 @@ buildPythonPackage rec {
+     sha256 = "02jzd23l4r6fswmwxaica9ldlyc2p6q8dk6dyff7j58fmdzf853d";
+   };
  
- buildPythonPackage rec {
-@@ -38,6 +50,20 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
-+  passthru.tests = {
-+    inherit
-+      distributed
-+      jupyter-server
-+      jupyterlab
-+      matplotlib
-+      mitmproxy
-+      pytest-tornado
-+      pytest-tornasync
-+      pyzmq
-+      sockjs-tornado
-+      urllib3;
-+  };
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-28370.patch";
++      url = "https://github.com/tornadoweb/tornado/commit/32ad07c54e607839273b4e1819c347f5c8976b2f.patch";
++      hash = "sha256-2dpPHkNThOaZD8T2g1vb/I5WYZ/vy/t690539uprJyc=";
++    })
++  ];
 +
-   meta = with lib; {
-     description = "A web framework and asynchronous networking library";
-     homepage = "https://www.tornadoweb.org/";
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
+   # We specify the name of the test files to prevent
