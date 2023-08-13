@@ -1,27 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] File set combinators base: `lib.fileset.toSource`
-Date: Sun, 13 Aug 2023 02:21:17 +0000
-Message-ID: <245623.rc1292614228@nixpkgs.nixlore.dev>
-In-Reply-To: <245623.rc1292554273@nixpkgs.nixlore.dev>
-References: <245623@nixpkgs.nixlore.dev> <245623.rc1292554273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: stable supports up to Linux 6.4
+Date: Sun, 13 Aug 2023 05:46:33 +0000
+Message-ID: <245561.c1676238802@nixpkgs.nixlore.dev>
+In-Reply-To: <245561@nixpkgs.nixlore.dev>
+References: <245561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#discussion_r1292614228
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245561#issuecomment-1676238802
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/README.md b/lib/fileset/README.md
-> @@ -0,0 +1,165 @@
-> [...]
-> +
-> +    In that case, `intersect ./. ./foo` should only include files and no directories themselves, since `./.` includes only `./.` as a directory, and same for `./foo`, so there's no overlap in directories.
-> +    But intuitively this operation should result in the same as `./foo`, that not being the case is just confusing.
-> +- (+) This matches Git also only supporting files, so developers are already used to it
-> +- (-) Empty directories (even if they contain nested directories) are neither representable nor preserved when coercing from paths.
-> +  - (+) It is very rare that empty directories are necessary.
-> +  - (+) We can implement a workaround, allowing `toSource` to take an extra argument for ensuring certain extra directories exist in the result.
-> +- (-) It slows down store imports, since the evaluator needs to traverse the entire tree to remove any empty directories
+> Silent downgrading is definitely not supposed to break anything by virtue of downgrading will always send you to the LTS kernel at least… Of course, reality is much more annoying than that, but if you are a user who needs a non-LTS kernel with ZFS, you are out of luck except if you buy into insecure kernels.
 
-Thinking about this some more, I don't think that alternative is okay. It leads to unexpected and hard-to-explain semantics which we could not get away from. The right solution is to have better support for this in Nix itself, e.g. by adjusting `builtins.path` as I just suggested here: https://github.com/NixOS/nix/issues/8820
+Yes, this is nice in theory, untrue in reality. For example: the `latestCompatibleLinuxPackages` change from 6.3 to 6.1 broke my display. I'm using an RDNA 3 card, and their support under 6.1 is pretty rough (needed several workarounds/hacks to get reasonably functional), while they're much better handled in 6.3. The **silent** part is particularly annoying: if I'd been warned about it, I could have re-instituted said workarounds prior to rebooting, rather than having to waste time debugging the apparently freshly-broken graphical output.
+
+The preposition that using a recent, but EOL kernel is *automatically* insecure is a bit of an oversimplification. Whether or not there's any real risk in that depends on the user's threat model and the specific set of security patches that are lacking. It does seem clear that using an EOL kernel merits at least a warning, and probably explicit opt-in (via the existing `permittedInsecurePackages` mechanism, perhaps?), but the current eager removal policy is very aggressive and continues to cause issues for people.
+
+As another option, distributions backporting security patches to EOL kernels isn't unheard of. But that would obviously present a maintenance burden to the kernel package maintainers, so understandable if that route isn't taken.
