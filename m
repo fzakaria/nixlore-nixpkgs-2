@@ -1,31 +1,20 @@
-From: =?utf-8?q?L=D1=91Nya?= <47749563+L3Nya@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zoneminder: replace lib.optional with lib.optionals to make module work
-Date: Sun, 13 Aug 2023 19:33:39 +0000
-Message-ID: <248964.patch.54f5045571a3@nixpkgs.nixlore.dev>
-In-Reply-To: <248964@nixpkgs.nixlore.dev>
-References: <248964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] {cdrdao,whipper}: support Darwin and add patch
+Date: Sun, 13 Aug 2023 19:36:58 +0000
+Message-ID: <248965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248964/commits/54f5045571a3f728631b507668068f7f06cffa28
-X-GitHub-Login: L3Nya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248965
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/zoneminder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.05`, triggered by a label in #247063.
 
-diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
-index 616a60a123ea..b2e4e760d828 100644
---- a/nixos/modules/services/misc/zoneminder.nix
-+++ b/nixos/modules/services/misc/zoneminder.nix
-@@ -351,7 +351,7 @@ in {
-           CacheDirectory = dirs cacheDirs;
-           RuntimeDirectory = dirName;
-           ReadWriteDirectories = lib.mkIf useCustomDir [ cfg.storageDir ];
--          StateDirectory = dirs (lib.optional (!useCustomDir) libDirs);
-+          StateDirectory = dirs (lib.optionals (!useCustomDir) libDirs);
-           LogsDirectory = dirName;
-           PrivateTmp = true;
-           ProtectSystem = "strict";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248965
+base-commit: 720e61ed8de116eec48d6baea1d54469b536b985
