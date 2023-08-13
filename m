@@ -1,40 +1,50 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <cnx@loang.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mepo: 1.1.2 -> 1.2.0
-Date: Sun, 13 Aug 2023 23:38:26 +0000
-Message-ID: <248996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mepo: 1.1.2 -> 1.2.0
+Date: Sun, 13 Aug 2023 23:38:27 +0000
+Message-ID: <248996.patch.7b0c7b911e38@nixpkgs.nixlore.dev>
+In-Reply-To: <248996@nixpkgs.nixlore.dev>
+References: <248996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248996/commits/7b0c7b911e38bcc8d043cdcbca18d078bce953a5
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Mepo 1.2.0 changelog](https://git.sr.ht/~mil/mepo/refs/1.2.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248996
-base-commit: 890ef80b26adb50b4c9ffef99eb70e1631cf231a
+ pkgs/applications/misc/mepo/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
+index a16b0bfebf59..23a57c343b4f 100644
+--- a/pkgs/applications/misc/mepo/default.nix
++++ b/pkgs/applications/misc/mepo/default.nix
+@@ -17,23 +17,23 @@
+ , util-linux
+ , xwininfo
+ , zenity
+-, zig_0_10
++, zig_0_11
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mepo";
+-  version = "1.1.2";
++  version = "1.2.0";
+ 
+   src = fetchFromSourcehut {
+     owner = "~mil";
+     repo = "mepo";
+     rev = finalAttrs.version;
+-    hash = "sha256-rKIyhr0sxG1moFsapylJWoAoHi9FSRdugIHr/TqY71s=";
++    hash = "sha256-sxN7yTnk3KDAkP/d3miKa2bEgB3AUaf9/M9ajJyRt3g=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    zig_0_10.hook
++    zig_0_11.hook
+     makeWrapper
+   ];
+ 
