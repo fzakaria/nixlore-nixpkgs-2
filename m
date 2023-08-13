@@ -1,18 +1,27 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fallout-ce: init at 1.0.0
-Date: Sun, 13 Aug 2023 11:26:20 +0000
-Message-ID: <239450.c1676327477@nixpkgs.nixlore.dev>
-In-Reply-To: <239450@nixpkgs.nixlore.dev>
-References: <239450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.torch: drop submodules in favor of Nixpkgs
+Date: Sun, 13 Aug 2023 20:23:19 +0000
+Message-ID: <239291.rc1292850914@nixpkgs.nixlore.dev>
+In-Reply-To: <239291.rc1260362927@nixpkgs.nixlore.dev>
+References: <239291@nixpkgs.nixlore.dev> <239291.rc1260362927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239450#issuecomment-1676327477
-X-GitHub-Login: TheBrainScrambler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239291#discussion_r1292850914
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @TheBrainScrambler I've implemented your changes, would you mind taking a look? Also added you as a maintainer, hope you don't think it presumptive.
+> diff --git a/pkgs/development/libraries/google-benchmark/default.nix b/pkgs/development/libraries/google-benchmark/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  setBuildSharedLibrary = bool:
+> +    if bool
+> +    then "shared"
+> +    else "static";
+> +in
+> +  stdenv.mkDerivation (finalAttrs: {
+> +    strictDeps = true;
+> +    pname = "benchmark";
 
-No it's fine to have me as maintainer, I would have eventually created a PR for this too had you not done it.
-Did a review as PR: https://github.com/hughobrien/nixpkgs/pull/1
+Good catch! Resolved in latest.
