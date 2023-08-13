@@ -1,17 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libjpeg_turbo: 2.1.5.1 -> 3.0.0
-Date: Sun, 13 Aug 2023 21:44:27 +0000
-Message-ID: <248969.c1676470303@nixpkgs.nixlore.dev>
-In-Reply-To: <248969@nixpkgs.nixlore.dev>
-References: <248969@nixpkgs.nixlore.dev>
+Subject: Haskell: support cross-compiling TemplateHaskell with GHC via -fexternal-interpreter
+Date: Sun, 13 Aug 2023 21:48:41 +0000
+Message-ID: <248979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248969#issuecomment-1676470303
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248979
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like you're right and we have our first candidate.
+TemplateHaskell notoriously requires running host code even when cross-compiling. This is realised by telling GHC about a so called iserv via the `-fexternal-interpreter` flag. This iserv can either run on a physical or virtual machine matching the host platform or run via qemu (user) emulation. We should allow for the latter in a convenient way in nixpkgs. `haskell.nix` already supports this and relies on the nixpkgs cross infrastructure, so we can probably compare notes.
 
-@ofborg build graphicsmagick
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/248979
