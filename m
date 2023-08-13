@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst123: init at 0.4.1
-Date: Sun, 13 Aug 2023 12:55:32 +0000
-Message-ID: <248105.rc1292783500@nixpkgs.nixlore.dev>
-In-Reply-To: <248105.rc1292685985@nixpkgs.nixlore.dev>
-References: <248105@nixpkgs.nixlore.dev> <248105.rc1292685985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyaml: 21.10.1 -> 23.7.0
+Date: Sun, 13 Aug 2023 13:34:57 +0000
+Message-ID: <248139.merged.1691933697@nixpkgs.nixlore.dev>
+In-Reply-To: <248139@nixpkgs.nixlore.dev>
+References: <248139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248105#discussion_r1292783500
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248139
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/gst123/default.nix b/pkgs/applications/audio/gst123/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +, pkg-config
-> +, wrapGAppsHook
-> +, gst_all_1
-> +, gtk3
-> +, ncurses
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-
-I believe we should not overload newcomers with this `finalAttrs` pattern yet. We can just modernize the expression later.
+Merged into master as 465e48fb6503df8c267184555f03688fdfa09de3.
