@@ -1,82 +1,40 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pkgs.formats.toml: Use execline
-Date: Sun, 13 Aug 2023 17:00:18 +0000
-Message-ID: <248945.patch.11e0f3ba2430@nixpkgs.nixlore.dev>
-In-Reply-To: <248945@nixpkgs.nixlore.dev>
-References: <248945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.typer: unpin flit-core dependency
+Date: Sun, 13 Aug 2023 17:09:37 +0000
+Message-ID: <248946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248945/commits/11e0f3ba2430b0e3168bbb3e00f7fda861a7f5e0
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248946
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Avoids bash completely, making the build about 70% faster
+## Description of changes
 
-Measured with `measure.sh "$(nix-instantiate test.nix)"`, where `measure.sh` contains:
+Pull in a patch that unpins the flit-core dependency, which will be needed when we switch to [`build`](https://pypa-build.readthedocs.io/en/latest/).
 
-    #!/usr/bin/env nix-shell
-    #!nix-shell -i bash -p ripgrep moreutils sta
-    set -euo pipefail
+## Things done
 
-    drv=$1
-    tmp=$(mktemp -d)
-    trap 'rm -rf "$tmp"' EXIT
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    nix-store -r "$drv" >/dev/null
-
-    for f in $(seq 10); do
-        nix-store -r "$drv" --check -vvv 2>&1 | \
-            rg --line-buffered \
-                -e "building of '$drv!\*' from .drv file: created" \
-                -e "building of '$drv!\*' from .drv file: done" \
-            | ts '%.S' -i \
-            | tail -1 \
-            | cut -d' ' -f1 \
-            >> "$tmp/times"
-    done
-
-    sta --transpose -n --mean --sd <"$tmp/times"
-
-And `test.nix` contains:
-
-    with import ./. {};
-    (pkgs.formats.toml {}).generate "test.toml" { }
 ---
- pkgs/pkgs-lib/formats.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 41fb09350d4d..a5947af3a8e0 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -210,13 +210,21 @@ rec {
-       };
-     in valueType;
- 
--    generate = name: value: pkgs.callPackage ({ runCommand, json2toml }: runCommand name {
--      nativeBuildInputs = [ json2toml ];
--      value = builtins.toJSON value;
--      passAsFile = [ "value" ];
--    } ''
--      json2toml "$valuePath" --print-output > "$out"
--    '') {};
-+    generate = name: value: pkgs.callPackage ({ stdenv, buildPackages }:
-+      derivation {
-+        inherit name;
-+        system = stdenv.system;
-+        builder = "${lib.getBin buildPackages.execline}/bin/exec";
-+        args = [
-+          # Redirect stdout to $out
-+          "${lib.getBin buildPackages.execline}/bin/redirfd" "-w" "1" (placeholder "out")
-+          # Substitute ${valuePath} with the $valuePath environment variable
-+          "${lib.getBin buildPackages.execline}/bin/importas" "valuePath" "valuePath"
-+          "${lib.getBin buildPackages.json2toml}/bin/json2toml" "\${valuePath}" "--print-output"
-+        ];
-+        value = builtins.toJSON value;
-+        passAsFile = [ "value" ];
-+      }) {};
- 
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/248946
+base-commit: c4cc55d440997f46d4e1e5c3faaaaed8368dd9c7
