@@ -1,15 +1,15 @@
-From: "LyesSaadi" <LyesSaadi@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mozilla VPN does not remember login after reboots
-Date: Sun, 13 Aug 2023 18:16:18 +0000
-Message-ID: <248953.c1676428605@nixpkgs.nixlore.dev>
-In-Reply-To: <248953@nixpkgs.nixlore.dev>
-References: <248953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 3.2 -> 3.2.1
+Date: Sun, 13 Aug 2023 18:26:47 +0000
+Message-ID: <248910.merged.1691951207@nixpkgs.nixlore.dev>
+In-Reply-To: <248910@nixpkgs.nixlore.dev>
+References: <248910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248953#issuecomment-1676428605
-X-GitHub-Login: LyesSaadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248910
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also forgets server location information. It basically forgets everything at reboot.
+Merged into master as 94308eba1b78483a827660cd026af1cd41e136b6.
