@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokeget-rs: init at 1.2.0
-Date: Sat, 12 Aug 2023 23:57:35 +0000
-Message-ID: <248524.merged.1691884655@nixpkgs.nixlore.dev>
-In-Reply-To: <248524@nixpkgs.nixlore.dev>
-References: <248524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glog: disable broken test under clang
+Date: Sun, 13 Aug 2023 00:00:12 +0000
+Message-ID: <248537.r1575498926@nixpkgs.nixlore.dev>
+In-Reply-To: <248537@nixpkgs.nixlore.dev>
+References: <248537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248524
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248537#pullrequestreview-1575498926
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aa5a78e717951d47df0506e754239cd34dd8a7c.
+Changes requested.
