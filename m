@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-daemon: 2.3.0 -> 3.0.1
-Date: Sun, 13 Aug 2023 14:53:01 +0000
-Message-ID: <235669.closed.1691938381@nixpkgs.nixlore.dev>
-In-Reply-To: <235669@nixpkgs.nixlore.dev>
-References: <235669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.jupyterhub: 1.5.0 -> 4.0.0
+Date: Sun, 13 Aug 2023 20:13:28 +0000
+Message-ID: <235828.rc1292849672@nixpkgs.nixlore.dev>
+In-Reply-To: <235828.rc1245104043@nixpkgs.nixlore.dev>
+References: <235828@nixpkgs.nixlore.dev> <235828.rc1245104043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235669
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235828#discussion_r1292849672
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/jupyterhub/default.nix b/pkgs/development/python-modules/jupyterhub/default.nix
+> @@ -151,14 +168,37 @@ buildPythonPackage rec {
+> [...]
+>      "test_connection_notebook_wrong_certs"
+> +    # AttributeError: 'coroutine' object...
+> +    "test_valid_events"
+> +    "test_invalid_events"
+> +    "test_user_group_roles"
+> +  ];
+> +
+> +  disabledTestPaths = [
+
+Comment added.
