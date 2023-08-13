@@ -1,40 +1,88 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vault-ssh-plus: init at 0.7.0
-Date: Sun, 13 Aug 2023 13:39:51 +0000
-Message-ID: <248917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault-ssh-plus: init at 0.7.0
+Date: Sun, 13 Aug 2023 13:39:52 +0000
+Message-ID: <248917.patch.70648bee6e88@nixpkgs.nixlore.dev>
+In-Reply-To: <248917@nixpkgs.nixlore.dev>
+References: <248917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248917/commits/70648bee6e8896b641d86bfa9c5c26ded2c4b22c
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/isometry/vault-ssh-plus
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248917
-base-commit: 0123818ff1d83f99b6a2be71ba00fbc862a5691d
+ .../tools/security/vault-ssh-plus/default.nix | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/tools/security/vault-ssh-plus/default.nix
+
+diff --git a/pkgs/tools/security/vault-ssh-plus/default.nix b/pkgs/tools/security/vault-ssh-plus/default.nix
+new file mode 100644
+index 000000000000..384571bde265
+--- /dev/null
++++ b/pkgs/tools/security/vault-ssh-plus/default.nix
+@@ -0,0 +1,48 @@
++{ buildGoModule
++, fetchFromGitHub
++, makeWrapper
++, lib
++, openssh
++, testers
++, vault-ssh-plus
++}:
++buildGoModule rec {
++  pname = "vault-ssh-plus";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "isometry";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-D38G947/1//AMmWghgw0TDzNcd4LUcCuyLBhRP7YFJY=";
++  };
++
++  vendorHash = "sha256-tNdr2xyxri7mj1bP6oVx1DGzwrzg84TpPCY0kHNkXLw=";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++  ];
++
++  postInstall = ''
++    mv $out/bin/vault-ssh-plus $out/bin/vssh
++    wrapProgram $out/bin/vssh --prefix PATH : ${lib.makeBinPath [ openssh ]};
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = vault-ssh-plus;
++    command = "vssh --version";
++    version = "v${version}";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/isometry/vault-ssh-plus";
++    changelog = "https://github.com/isometry/vault-ssh-plus/releases/tag/v${version}";
++    description = "Automatically use HashiCorp Vault SSH Client Key Signing with ssh(1)";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lesuisse ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 68ef8a93c22c..6f1c8070ee92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40998,6 +40998,8 @@ with pkgs;
+ 
+   vault-medusa = callPackage ../tools/security/vault-medusa { };
+ 
++  vault-ssh-plus = callPackage ../tools/security/vault-ssh-plus { };
++
+   vault-bin = callPackage ../tools/security/vault/vault-bin.nix { };
+ 
+   vaultenv = haskell.lib.justStaticExecutables haskellPackages.vaultenv;
