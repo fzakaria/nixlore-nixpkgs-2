@@ -1,40 +1,34 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.ninja: export BIN_DIR constant
-Date: Sun, 13 Aug 2023 04:00:32 +0000
-Message-ID: <248826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.ninja: export BIN_DIR constant
+Date: Sun, 13 Aug 2023 04:00:33 +0000
+Message-ID: <248826.patch.6506716f4619@nixpkgs.nixlore.dev>
+In-Reply-To: <248826@nixpkgs.nixlore.dev>
+References: <248826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248826/commits/6506716f46197c5050ca7ebeb557392d5574715f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is used by ale-py [here](https://github.com/mgbellemare/Arcade-Learning-Environment/blob/259f24951d27bdfcb5d7b3f54f1f420ca44b71ef/setup.py#L60).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248826
-base-commit: af7085333528d87fe4bee85b0d59907b9358219e
+ pkgs/development/python-modules/ninja/stub/ninja/__init__.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ninja/stub/ninja/__init__.py b/pkgs/development/python-modules/ninja/stub/ninja/__init__.py
+index d85e4b6dab34..fcf70f10ba31 100644
+--- a/pkgs/development/python-modules/ninja/stub/ninja/__init__.py
++++ b/pkgs/development/python-modules/ninja/stub/ninja/__init__.py
+@@ -2,8 +2,10 @@ import os
+ import subprocess
+ import sys
+ 
++BIN_DIR = '@BIN_DIR@'
++
+ def _program(name, args):
+-    return subprocess.call([os.path.join('@BIN_DIR@', name)] + args, close_fds=False)
++    return subprocess.call([os.path.join(BIN_DIR, name)] + args, close_fds=False)
+ 
+ def ninja():
+     raise SystemExit(_program('ninja', sys.argv[1:]))
