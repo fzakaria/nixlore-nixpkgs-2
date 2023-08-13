@@ -1,35 +1,48 @@
-From: "lions-tech" <lions-tech@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: Warn, that `nixos-install` deletes existing files under /home
-Date: Sun, 13 Aug 2023 10:29:19 +0000
-Message-ID: <248896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pysim: init at unstable-2023-08-11
+Date: Sun, 13 Aug 2023 10:32:54 +0000
+Message-ID: <248897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248896
-X-GitHub-Login: lions-tech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248897
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+## Description of changes
 
-I have a separate partition for my /home directory. I tried to install NixOS and therefore mounted it under /mnt/home. Then I ran `nixos-install --flake '.#MSI-PX60' --no-root-passwd`. Unfortunately all user folders were deleted and replaced by empty ones.
+This packages pysim for nixpkgs and its necessary dependencies.
 
-## Proposal
+~Marked as draft, because there's one patch to the setup.py waiting to be merged upstream.~
 
-A little warning regarding this would be nice - I think a separate /home partition is a common use case and - in my experience - other Linux distributions just leave /home in peace, if it contains something.
+## Things done
 
-## Checklist
-
-- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [X] checked [open documentation issues] for possible duplicates
-- [X] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+ - Plug in SIM card into PC/SC reader
+ - Invoke `result/bin/pySim-shell -p 0`
+ - `select ADF.USIM`
+ - `select EF.IMSI`
+ - `read_binary_decoded`
+ - See your imsi.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/248896
+GitHub: https://github.com/NixOS/nixpkgs/pull/248897
+base-commit: 8ed712ec90468c931713e5ec60bd9e6678daf8a8
