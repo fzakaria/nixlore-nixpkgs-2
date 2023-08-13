@@ -1,31 +1,28 @@
-From: "liyangau" <liyangau@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] deck: add updateScript
-Date: Sun, 13 Aug 2023 14:06:16 +0000
-Message-ID: <248533.rc1292796946@nixpkgs.nixlore.dev>
-In-Reply-To: <248533.rc1292711548@nixpkgs.nixlore.dev>
-References: <248533@nixpkgs.nixlore.dev> <248533.rc1292711548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst123: init at 0.4.1
+Date: Sun, 13 Aug 2023 15:30:25 +0000
+Message-ID: <248105.rc1292812062@nixpkgs.nixlore.dev>
+In-Reply-To: <248105.rc1292685985@nixpkgs.nixlore.dev>
+References: <248105@nixpkgs.nixlore.dev> <248105.rc1292685985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248533#discussion_r1292796946
-X-GitHub-Login: liyangau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248105#discussion_r1292812062
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/deck/update.sh b/pkgs/applications/networking/deck/update.sh
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/applications/audio/gst123/default.nix b/pkgs/applications/audio/gst123/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +fi
+> +, pkg-config
+> +, wrapGAppsHook
+> +, gst_all_1
+> +, gtk3
+> +, ncurses
+> +}:
 > +
-> +CURRENT_HASH=$(sed -nE 's/\s*short_hash = "(.*)".*/\1/p' ./default.nix)
-> +NEW_HASH=$(curl -s https://api.github.com/repos/kong/deck/tags | jq -rc '.[] | select(.name=="$DECK_LATEST_VERSION")|.commit.sha' | head -c 7 -)
-> +
-> +sed -i "s|$CURRENT_HASH|$NEW_HASH|" "./default.nix"
-> +
-> +update-source-version deck "${DECK_LATEST_VERSION//v/}"
+> +stdenv.mkDerivation rec {
 
-Thanks for telling me `nix-update --build --commit --use-update-script deck`. This helps a lot.
-
-The script should work now, can you please have a look. 
-
-Thanks
+I did that with "newcomers" plenty of times before and everything went well... why it would be an issue now?
+I think that since we don't have strict rules on how to write a correct derivation, it's up to maintainers to give directions. If maintainers do not agree between each other, that's another problem and I think it should not be exposed here.
