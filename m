@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.05]_iterm2:_3.4.19_=E2=86=92_3?= =?utf-8?q?.4.20?=
-Date: Sun, 13 Aug 2023 06:29:16 +0000
-Message-ID: <248848@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_iterm2:_3.4.19_=E2=86=92_3.4.20?=
+Date: Sun, 13 Aug 2023 06:29:17 +0000
+Message-ID: <248848.patch.81e64cc8a37b@nixpkgs.nixlore.dev>
+In-Reply-To: <248848@nixpkgs.nixlore.dev>
+References: <248848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248848/commits/81e64cc8a37bc7c503396b28d690675af60bceda
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #248570.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 004188f3499701f0ef6c93a3ae23a84bb51097f7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248848
-base-commit: 69cd1080462f5df2bc83c45867ed475a914018e7
+ pkgs/applications/terminal-emulators/iterm2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
+index c547e3d0d769..4b62044ba2a1 100644
+--- a/pkgs/applications/terminal-emulators/iterm2/default.nix
++++ b/pkgs/applications/terminal-emulators/iterm2/default.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "iterm2";
+-  version = "3.4.19";
++  version = "3.4.20";
+ 
+   src = fetchzip {
+     url = "https://iterm2.com/downloads/stable/iTerm2-${lib.replaceStrings ["."] ["_"] version}.zip";
+-    hash = "sha256-UioKFhlwVdrkHtoS1ixXE2rykVO5aQeNQ8TnC5kNSUc=";
++    hash = "sha256-RXBv3RXd2Kq8k7rbOE3HPEf6vI64VZCo1IX03gDy7l0=";
+   };
+ 
+   dontFixup = true;
