@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dumpasn1: init at 20230207.0.0
-Date: Sun, 13 Aug 2023 17:56:26 +0000
-Message-ID: <248522.rc1292833122@nixpkgs.nixlore.dev>
-In-Reply-To: <248522.rc1291746680@nixpkgs.nixlore.dev>
-References: <248522@nixpkgs.nixlore.dev> <248522.rc1291746680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/forgejo: fork from nixos/gitea (split)
+Date: Sun, 13 Aug 2023 18:00:01 +0000
+Message-ID: <248310.r1575871161@nixpkgs.nixlore.dev>
+In-Reply-To: <248310@nixpkgs.nixlore.dev>
+References: <248310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248522#discussion_r1292833122
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248310#pullrequestreview-1575871161
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/dumpasn1/default.nix b/pkgs/tools/security/dumpasn1/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    hash = "sha256-r40czSLdjCYbt73zK7exCoP/kMq6+pyJfz9LKJLLaXM=";
-> +  };
-> +
-> +  CFLAGS = ''-DDUMPASN1_CONFIG_PATH='"$(out)/etc/"' '';
-> +
-> +  makeFlags = [ "prefix=$(out)" ];
-> +
-> +  patches = [ ./configpath.patch ];
+Approved.
 
-Nice, is there a link to a PR containing your commit? It would be nice to add in the description so the next person reviewing can check if the PR has been merged or not.
+I switched my forgejo instance from the gitea module to this module. Everything seems to be in order.
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>
