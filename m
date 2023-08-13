@@ -1,42 +1,53 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heroic: Add more GStreamer plugins
-Date: Sun, 13 Aug 2023 15:05:15 +0000
-Message-ID: <248928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heroic: Add more GStreamer plugins
+Date: Sun, 13 Aug 2023 15:05:16 +0000
+Message-ID: <248928.patch.10f411e2c4c6@nixpkgs.nixlore.dev>
+In-Reply-To: <248928@nixpkgs.nixlore.dev>
+References: <248928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248928/commits/10f411e2c4c6566f3508d70997e1494ae0cbbcdd
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-They are often needed for GStreamer to work.
-While this may look similar to #215248, that PR assumes that "Prefer System Libraries" is disabled (the default).
-This PR is for the case in which "Prefer System Libraries" is enabled.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248928
-base-commit: dfd3b862894b60b9d381bf88eb15f39fc4e943c1
+ pkgs/games/heroic/fhsenv.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/heroic/fhsenv.nix b/pkgs/games/heroic/fhsenv.nix
+index 3979b2823926..19b44b280f85 100644
+--- a/pkgs/games/heroic/fhsenv.nix
++++ b/pkgs/games/heroic/fhsenv.nix
+@@ -53,6 +53,14 @@ buildFHSEnv {
+       libXv
+       libXxf86vm
+     ];
++    gstreamerDeps = pkgs: with pkgs.gst_all_1; [
++      gstreamer
++      gst-plugins-base
++      gst-plugins-good
++      gst-plugins-ugly
++      gst-plugins-bad
++      gst-libav
++    ];
+   in pkgs: with pkgs; [
+     alsa-lib
+     alsa-plugins
+@@ -68,7 +76,6 @@ buildFHSEnv {
+     giflib
+     glib
+     gnutls
+-    gst_all_1.gst-plugins-base
+     gtk3
+     lcms2
+     libevdev
+@@ -119,6 +126,7 @@ buildFHSEnv {
+     wayland
+     zlib
+   ] ++ xorgDeps pkgs
++    ++ gstreamerDeps pkgs
+     ++ extraLibraries pkgs;
+ 
+   extraInstallCommands = ''
