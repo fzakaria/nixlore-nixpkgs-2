@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renpy: 8.1.0 -> 8.1.1
-Date: Sun, 13 Aug 2023 15:21:05 +0000
-Message-ID: <248908.merged.1691940065@nixpkgs.nixlore.dev>
-In-Reply-To: <248908@nixpkgs.nixlore.dev>
-References: <248908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.FinanceQuote: 1.57 -> 1.58
+Date: Sun, 13 Aug 2023 15:25:57 +0000
+Message-ID: <248914.merged.1691940357@nixpkgs.nixlore.dev>
+In-Reply-To: <248914@nixpkgs.nixlore.dev>
+References: <248914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248908
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 509261582a8dba1ef404ec3c9b964c475a5493e5.
+Merged into master as e44351946fd49bfc8ca1616646dd1b7b70d8bd16.
