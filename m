@@ -1,103 +1,75 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] tests.texlive.allLanguages: init
-Date: Sun, 13 Aug 2023 19:00:40 +0000
-Message-ID: <248960.patch.898681161a76@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tests.texlive.opentype-fonts: use mkTeXTest
+Date: Sun, 13 Aug 2023 19:00:41 +0000
+Message-ID: <248960.patch.996a94d95967@nixpkgs.nixlore.dev>
 In-Reply-To: <248960@nixpkgs.nixlore.dev>
 References: <248960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248960/commits/898681161a7620d6bd6c7d2c256146d0aa8b185d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248960/commits/996a94d959672c9e17df20b4e800ea2b229be93b
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/texlive/default.nix | 74 +++++++++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
+ pkgs/test/texlive/default.nix | 46 +++++++++++++++++------------------
+ 1 file changed, 22 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index f67241bc30b3..5ad158970437 100644
+index 5ad158970437..d206ab7bdee4 100644
 --- a/pkgs/test/texlive/default.nix
 +++ b/pkgs/test/texlive/default.nix
-@@ -215,6 +215,80 @@ rec {
-     };
-   };
+@@ -36,30 +36,28 @@ rec {
+     diff -u "''${nixpkgsTlpdbNix}" "''${tlpdbNix}" | tee "$out/tlpdb.nix.patch"
+   '';
  
-+  # check that all languages are available, including synonyms
-+  allLanguages = let hyphenBase = lib.head texlive.hyphen-base.pkgs; texLive = texlive.combined.scheme-full; in
-+    lib.recurseIntoAttrs {
-+      # language.def
-+      etex = mkTeXTest {
-+        name = "all-languages-etex";
-+        format = "etex";
-+        inherit hyphenBase texLive;
-+        text = ''
-+          \catcode`\@=11
-+          \input kvsetkeys.sty
-+          \def\CheckLang#1{
-+            \ifcsname lang@#1\endcsname\message{[tests.texlive] Found language #1}
-+            \else\errmessage{[tests.texlive] Error: missing language #1}\fi
-+          }
-+          \comma@parse{@texLanguages@}\CheckLang
-+          \bye
-+        '';
-+        preTest = ''
-+          texLanguages="$(sed -n -E 's/^\\addlanguage\s*\{([^}]+)\}.*$/\1/p' < "$hyphenBase"/tex/generic/config/language.def)"
-+          texLanguages="''${texLanguages//$'\n'/,}"
-+          substituteInPlace "$name.tex" --subst-var texLanguages
-+        '';
-+      };
-+      # language.dat
-+      latex = mkTeXTest {
-+        name = "all-languages-latex";
-+        format = "latex";
-+        inherit hyphenBase texLive;
-+        text = ''
-+          \makeatletter
-+          \@for\Lang:=italian,@texLanguages@\do{
-+            \ifcsname l@\Lang\endcsname
-+              \GenericWarning{}{[tests.texlive] Found language \Lang}
-+            \else
-+              \GenericError{}{[tests.texlive] Error: missing language \Lang}{}{}
-+            \fi
-+          }
-+          \stop
-+        '';
-+        preTest = ''
-+          texLanguages="$(sed -n -E 's/^([^%= \t]+).*$/\1/p' < "$hyphenBase"/tex/generic/config/language.dat)"
-+          texLanguages="''${texLanguages//$'\n'/,}"
-+          substituteInPlace "$name.tex" --subst-var texLanguages
-+        '';
-+      };
-+      # language.dat.lua
-+      luatex = mkTeXTest {
-+        name = "all-languages-luatex";
-+        format = "luatex";
-+        inherit hyphenBase texLive;
-+        text = ''
-+          \directlua{
-+            require('luatex-hyphen.lua')
-+            langs = '@texLanguages@,'
-+            texio.write('\string\n')
-+            for l in langs:gmatch('([^,]+),') do
-+              if luatexhyphen.lookupname(l) \string~= nil then
-+                texio.write('[tests.texlive] Found language '..l..'.\string\n')
-+              else
-+                error('[tests.texlive] Error: missing language '..l..'.', 2)
-+              end
-+            end
-+          }
-+          \bye
-+        '';
-+        preTest = ''
-+          texLanguages="$(sed -n -E 's/^.*\[("|'\''')(.*)("|'\''')].*$/\2/p' < "$hyphenBase"/tex/generic/config/language.dat.lua)"
-+          texLanguages="''${texLanguages//$'\n'/,}"
-+          substituteInPlace "$name.tex" --subst-var texLanguages
-+        '';
-+      };
+-  opentype-fonts = runCommand "texlive-test-opentype" {
+-    nativeBuildInputs = [
+-      (with texlive; combine { inherit scheme-medium libertinus-fonts; })
+-    ];
+-    input = builtins.toFile "opentype-testfile.tex" ''
+-      \documentclass{article}
+-      \usepackage{fontspec}
+-      \setmainfont{Libertinus Serif}
+-      \begin{document}
+-        \LaTeX{} is great
+-      \end{document}
+-    '';
+-  }
+-  ''
+-    export HOME="$(mktemp -d)"
+-    # We use the same testfile to test two completely different
+-    # font discovery mechanisms, both of which were once broken:
+-    #  - lualatex uses its own luaotfload script (#220228)
+-    #  - xelatex uses fontconfig (#228196)
+-    # both of the following two commands need to succeed.
+-    lualatex -halt-on-error "$input"
+-    xelatex -halt-on-error "$input"
+-    echo success > $out
+-  '';
++  # test two completely different font discovery mechanisms, both of which were once broken:
++  #  - lualatex uses its own luaotfload script (#220228)
++  #  - xelatex uses fontconfig (#228196)
++  opentype-fonts = lib.recurseIntoAttrs rec {
++    lualatex = mkTeXTest {
++      name = "opentype-fonts-lualatex";
++      format = "lualatex";
++      texLive = texlive.combine { inherit (texlive) scheme-medium libertinus-fonts; };
++      text = ''
++        \documentclass{article}
++        \usepackage{fontspec}
++        \setmainfont{Libertinus Serif}
++        \begin{document}
++          \LaTeX{} is great
++        \end{document}
++      '';
 +    };
-+
-   # test that language files are generated as expected
-   hyphen-base = runCommand "texlive-test-hyphen-base" {
-     hyphenBase = lib.head texlive.hyphen-base.pkgs;
++    xelatex = lualatex.override {
++      name = "opentype-fonts-xelatex";
++      format = "xelatex";
++    };
++  };
+ 
+   chktex = runCommand "texlive-test-chktex" {
+     nativeBuildInputs = [
