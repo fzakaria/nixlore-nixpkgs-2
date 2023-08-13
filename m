@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ani-cli_4.3_=E2=86=92_4.6?=
-Date: Sun, 13 Aug 2023 21:19:03 +0000
-Message-ID: <248936.closed.1691961543@nixpkgs.nixlore.dev>
-In-Reply-To: <248936@nixpkgs.nixlore.dev>
-References: <248936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.chex: 0.1.6 -> 0.1.82; unbreak
+Date: Sun, 13 Aug 2023 21:24:12 +0000
+Message-ID: <248938.merged.1691961852@nixpkgs.nixlore.dev>
+In-Reply-To: <248938@nixpkgs.nixlore.dev>
+References: <248938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248938
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1829cc1db0f3c32575612dc2ad36f7913049acf3.
