@@ -1,39 +1,32 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.goocalendar: add changelog to meta
-Date: Sun, 13 Aug 2023 09:58:04 +0000
-Message-ID: <248891.patch.c52a226159e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python311Packages.goocalendar: specifiy license
+Date: Sun, 13 Aug 2023 09:58:05 +0000
+Message-ID: <248891.patch.63bc7f8f35b1@nixpkgs.nixlore.dev>
 In-Reply-To: <248891@nixpkgs.nixlore.dev>
 References: <248891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248891/commits/c52a226159e8a8cc7a42a105fd79061f58aa39d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248891/commits/63bc7f8f35b1d8515c1913ae15d62c80035aed27
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/goocalendar/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/goocalendar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/goocalendar/default.nix b/pkgs/development/python-modules/goocalendar/default.nix
-index 3c542608b295..bd26568b7047 100644
+index bd26568b7047..9e1be50b436b 100644
 --- a/pkgs/development/python-modules/goocalendar/default.nix
 +++ b/pkgs/development/python-modules/goocalendar/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-LwL5TLRkD6ALucabLUeB0k4rIX+O/aW2ebS2rZPjIUs=";
-+    hash = "sha256-LwL5TLRkD6ALucabLUeB0k4rIX+O/aW2ebS2rZPjIUs=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
-   meta = with lib; {
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
      description = "A calendar widget for GTK using PyGoocanvas.";
      homepage = "https://goocalendar.tryton.org/";
-+    changelog = "https://foss.heptapod.net/tryton/goocalendar/-/blob/${version}/CHANGELOG";
-     license = licenses.gpl2;
-     maintainers = [ maintainers.udono ];
+     changelog = "https://foss.heptapod.net/tryton/goocalendar/-/blob/${version}/CHANGELOG";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.udono ];
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ udono ];
    };
+ }
