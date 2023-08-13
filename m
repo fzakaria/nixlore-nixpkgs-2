@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sanic-testing: 22.12.0 -> 23.6.0
-Date: Sun, 13 Aug 2023 14:54:52 +0000
-Message-ID: <232249.closed.1691938492@nixpkgs.nixlore.dev>
-In-Reply-To: <232249@nixpkgs.nixlore.dev>
-References: <232249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.llvmlite: 0.39.1 -> 0.40.0; python310Packages.numba:: 0.56.4 -> 0.57.0
+Date: Sun, 13 Aug 2023 14:55:24 +0000
+Message-ID: <232220.c1676384260@nixpkgs.nixlore.dev>
+In-Reply-To: <232220@nixpkgs.nixlore.dev>
+References: <232220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232220#issuecomment-1676384260
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Both are now older than master.
