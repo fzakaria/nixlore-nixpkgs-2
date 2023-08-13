@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re-flex: 3.3.7 -> 3.3.8
-Date: Sun, 13 Aug 2023 05:52:25 +0000
-Message-ID: <248838.patch.0aa8f3fcc937@nixpkgs.nixlore.dev>
-In-Reply-To: <248838@nixpkgs.nixlore.dev>
-References: <248838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cassandra-cpp-driver: 2.16.2 -> 2.17.0
+Date: Sun, 13 Aug 2023 05:53:55 +0000
+Message-ID: <248832.merged.1691906035@nixpkgs.nixlore.dev>
+In-Reply-To: <248832@nixpkgs.nixlore.dev>
+References: <248832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248838/commits/0aa8f3fcc937d8ce59028ece519ae1f2029203a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248832
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/re-flex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/parsing/re-flex/default.nix b/pkgs/development/tools/parsing/re-flex/default.nix
-index 6f19a488649d..0dd520eb9e3f 100644
---- a/pkgs/development/tools/parsing/re-flex/default.nix
-+++ b/pkgs/development/tools/parsing/re-flex/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "re-flex";
--  version = "3.3.7";
-+  version = "3.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "RE-flex";
-     rev = "v${version}";
--    sha256 = "sha256-YLWMVsfmb1cSYWtxCkTkANYRiUenkNZ7n2QFEI6SU1A=";
-+    sha256 = "sha256-ujBdR4NDY9TwHwghtj2uMJoLtuYpzw5cUCMSbEsXlmY=";
-   };
- 
-   nativeBuildInputs = [ boost autoconf automake ];
+Merged into master as 2ed02b10ad5d276ceb457c53fffa468463f2f8c5.
