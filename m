@@ -1,37 +1,47 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "Mathieu Rene" <mathieu.rene@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devbox: 0.5.7 -> 0.5.11
-Date: Sun, 13 Aug 2023 19:05:28 +0000
-Message-ID: <248961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devbox: 0.5.7 -> 0.5.11
+Date: Sun, 13 Aug 2023 19:05:29 +0000
+Message-ID: <248961.patch.c82a5f91accc@nixpkgs.nixlore.dev>
+In-Reply-To: <248961@nixpkgs.nixlore.dev>
+References: <248961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248961/commits/c82a5f91accc3aadb7a6fc702af005dae28e577e
 X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updates devbox to 0.5.11
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/248961
-base-commit: 181318cb3c9eb368188138e45b29110619549413
+ pkgs/development/tools/devbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
+index 5e62da0bafb6..54a287c8a2fd 100644
+--- a/pkgs/development/tools/devbox/default.nix
++++ b/pkgs/development/tools/devbox/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ buildGoModule rec {
+   pname = "devbox";
+-  version = "0.5.7";
++  version = "0.5.11";
+ 
+   src = fetchFromGitHub {
+     owner = "jetpack-io";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-dGBkLWF/lzE1WxC7BG52N2zJZJNL+wZGI/H+9Dy9zZk=";
++    hash = "sha256-eJpB1hZu6AGFE86uj2RAaoKHAwivwQhQNimFMglpBLM=";
+   };
+ 
+   ldflags = [
+@@ -23,7 +23,7 @@ buildGoModule rec {
+   # integration tests want file system access
+   doCheck = false;
+ 
+-  vendorHash = "sha256-wsVJZEaLdx/rhVcl0LQwc7fw2H6S336kfP3eFuGd4tA=";
++  vendorHash = "sha256-UTGngCsiqMjxQSdA3QMA/fPC3k+OrjqJ1Q6stXerjQQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
