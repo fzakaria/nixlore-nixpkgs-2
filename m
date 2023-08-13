@@ -1,15 +1,42 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alejandro-angulo" <alejandro-angulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yacreader: 9.12.0 -> 9.13.1
-Date: Sun, 13 Aug 2023 22:18:32 +0000
-Message-ID: <248904.merged.1691965112@nixpkgs.nixlore.dev>
-In-Reply-To: <248904@nixpkgs.nixlore.dev>
-References: <248904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] html-proofer: 3.18.8 -> 5.0.8
+Date: Sun, 13 Aug 2023 22:21:12 +0000
+Message-ID: <248984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248904
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248984
+X-GitHub-Login: alejandro-angulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 779acf8ffc9fc881b1ff4584ee6a2ba48161b60a.
+## Description of changes
+
+There were some big changes made from version 3 -> 4 (and this change will bump us all the way to major version 5): https://github.com/gjtorikian/html-proofer/blob/main/UPGRADING.md
+
+I had to run `bundle config set force_ruby_platform true` for this to build directly. I think this would be equivalent to running `env BUNDLE_FORCE_RUBY_PLATFORM=true bundle lock`. Not sure if the updater script should be updated [here](https://github.com/NixOS/nixpkgs/blob/e62118a3f914e1764bbdfdaed132734c0cbfee9d/pkgs/development/ruby-modules/bundler-update-script/default.nix#L21).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/248984
+base-commit: 2a600eea3eedd2a1be81d4595e8259bb780bd865
