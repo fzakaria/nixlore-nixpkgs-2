@@ -1,19 +1,16 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Vim plugins
-Date: Sun, 13 Aug 2023 14:06:26 +0000
-Message-ID: <248762.r1575833677@nixpkgs.nixlore.dev>
-In-Reply-To: <248762@nixpkgs.nixlore.dev>
-References: <248762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update for Yandex Browser
+Date: Sun, 13 Aug 2023 14:07:01 +0000
+Message-ID: <248902.c1676370740@nixpkgs.nixlore.dev>
+In-Reply-To: <248902@nixpkgs.nixlore.dev>
+References: <248902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248762#pullrequestreview-1575833677
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248902#issuecomment-1676370740
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-you squashed the 2 commits into the wrong commits
-- `adding alias for image-nvim` should be in `vimPlugins.image-nvim: init at 2023-06-08`
-- `adding vim-graphical-preview-rust override..` should be in `vimPlugins.vim-graphical-preview: init at 2022-11-28`
+I have PR to this change:
+https://github.com/NixOS/nixpkgs/pull/246185
