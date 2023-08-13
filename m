@@ -1,26 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsmbios: future proof RPATH fix
-Date: Sun, 13 Aug 2023 02:45:59 +0000
-Message-ID: <246293.rc1292620531@nixpkgs.nixlore.dev>
-In-Reply-To: <246293.rc1280283001@nixpkgs.nixlore.dev>
-References: <246293@nixpkgs.nixlore.dev> <246293.rc1280283001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dtrx: 8.5.1 -> 8.5.3
+Date: Sun, 13 Aug 2023 02:57:25 +0000
+Message-ID: <246282.merged.1691895445@nixpkgs.nixlore.dev>
+In-Reply-To: <246282@nixpkgs.nixlore.dev>
+References: <246282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246293#discussion_r1292620531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246282
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libsmbios/default.nix b/pkgs/os-specific/linux/libsmbios/default.nix
-> @@ -35,9 +35,9 @@ stdenv.mkDerivation rec {
->      cp -a out/public-include/smbios_c $out/include/
->    '';
->  
-> -  # Avoid TMPDIR in RPATH
-> +  # remove forbidden reference to $TMPDIR
->    preFixup = ''
-> -    patchelf --set-rpath $out/lib:${stdenv.cc.libc}/lib "$out/sbin/smbios-sys-info-lite"
-> +    patchelf --shrink-rpath --allowed-rpath-prefixes "/nix/store" "$out/sbin/smbios-sys-info-lite"
-
-https://github.com/NixOS/nixpkgs/pull/248817
+Merged into master as dce16c6a9c9f0e93415048a4a8bbdab8d6b93d97.
