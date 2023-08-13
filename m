@@ -1,15 +1,27 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubo: default installation gives `null` `API` field instead of some unix domain socket
-Date: Sun, 13 Aug 2023 12:24:56 +0000
-Message-ID: <248447.c1676344683@nixpkgs.nixlore.dev>
-In-Reply-To: <248447@nixpkgs.nixlore.dev>
-References: <248447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dumpasn1: init at 20230207.0.0
+Date: Sun, 13 Aug 2023 12:34:27 +0000
+Message-ID: <248522.rc1292779088@nixpkgs.nixlore.dev>
+In-Reply-To: <248522.rc1291746680@nixpkgs.nixlore.dev>
+References: <248522@nixpkgs.nixlore.dev> <248522.rc1291746680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248447#issuecomment-1676344683
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248522#discussion_r1292779088
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to reproduce the problem. Maybe I just need to order the `ipfs.service` unit after the two socket units. I'll take a closer look in the following days when I have some more time.
+> diff --git a/pkgs/tools/security/dumpasn1/default.nix b/pkgs/tools/security/dumpasn1/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    hash = "sha256-r40czSLdjCYbt73zK7exCoP/kMq6+pyJfz9LKJLLaXM=";
+> +  };
+> +
+> +  CFLAGS = ''-DDUMPASN1_CONFIG_PATH='"$(out)/etc/"' '';
+> +
+> +  makeFlags = [ "prefix=$(out)" ];
+> +
+> +  patches = [ ./configpath.patch ];
+
+I've moved the patch out of tree and added a description.
