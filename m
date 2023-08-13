@@ -1,17 +1,15 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grim: add meta.mainProgram and other cleanup
-Date: Sun, 13 Aug 2023 01:29:52 +0000
-Message-ID: <248799.r1575566931@nixpkgs.nixlore.dev>
-In-Reply-To: <248799@nixpkgs.nixlore.dev>
-References: <248799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: unstable-2023-07-30 -> unstable-2023-08-10
+Date: Sun, 13 Aug 2023 01:31:40 +0000
+Message-ID: <248761.closed.1691890300@nixpkgs.nixlore.dev>
+In-Reply-To: <248761@nixpkgs.nixlore.dev>
+References: <248761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248799#pullrequestreview-1575566931
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248761
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
+Closed without merging.
