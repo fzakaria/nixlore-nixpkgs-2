@@ -1,82 +1,42 @@
-From: "smufa" <smufa@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hardware acceleration not working on chromium based browsers
-Date: Mon, 14 Aug 2023 16:13:50 +0000
-Message-ID: <249152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ulid: init at 2.1.0
+Date: Mon, 14 Aug 2023 16:14:37 +0000
+Message-ID: <249153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249152
-X-GitHub-Login: smufa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249153
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Hardware acceleration doesn't seem to be working on chromium based browsers. I'm using an nvidia gtx 1060 and have tried multiple nvidia drivers but it doesn't help (tried stable, beta, vulkan, vulkan_beta, legacy_470). The browsers I tried are ungoogled-chromium, google-chrome and brave
+https://github.com/oklog/ulid
 
-Edit: Tested with seperate computer with intel iGPU and it doesn't have this problem.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix run nixpkgs#ungoogled-chromium
+closes #242115
 
-### Expected behavior
-chrome://gpu should look like this:
-![image](https://github.com/NixOS/nixpkgs/assets/61389912/c04e0792-d3f1-4b03-9709-a0b49ad4a4f7)
-but looks like this:
-![image](https://github.com/NixOS/nixpkgs/assets/61389912/c16971bb-6d57-49bf-9514-fab6233aaabc)
+## Things done
 
-### Additional context
-The browsers print this to stdout:
-```console
-[18044:18044:0814/180808.944506:ERROR:chrome_browser_cloud_management_controller.cc(162)] Cloud management controller initialization aborted as CBCM is not enabled.
-warning: queue 0x27940034b8d0 destroyed while proxies still attached:
-  wl_registry@2 still attached
-[18086:18086:0814/180809.076535:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
-[18086:18086:0814/180809.076680:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[18086:18086:0814/180809.076990:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
-[18086:18086:0814/180809.077059:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[18086:18086:0814/180809.077105:ERROR:shared_image_factory.cc(725)] CreateSharedImage: could not create backing.
-[18086:18086:0814/180809.077177:ERROR:shared_image_factory.cc(579)] DestroySharedImage: Could not find shared image mailbox
-[18086:18086:0814/180809.077362:ERROR:gpu_service_impl.cc(1008)] Exiting GPU process because some drivers can't recover from errors. GPU process will restart shortly.
-[18044:18044:0814/180809.084298:ERROR:gpu_process_host.cc(952)] GPU process exited unexpectedly: exit_code=8704
-warning: queue 0x27940034b8d0 destroyed while proxies still attached:
-  wl_registry@2 still attached
-[18180:18180:0814/180809.156743:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
-[18180:18180:0814/180809.156832:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[18180:18180:0814/180809.157000:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
-[18180:18180:0814/180809.157058:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[18180:18180:0814/180809.157101:ERROR:shared_image_factory.cc(725)] CreateSharedImage: could not create backing.
-[18180:18180:0814/180809.157152:ERROR:shared_image_factory.cc(579)] DestroySharedImage: Could not find shared image mailbox
-[18180:18180:0814/180809.157250:ERROR:gpu_service_impl.cc(1008)] Exiting GPU process because some drivers can't recover from errors. GPU process will restart shortly.
-[18044:18044:0814/180809.164044:ERROR:gpu_process_host.cc(952)] GPU process exited unexpectedly: exit_code=8704
-[18150:1:0814/180809.170403:ERROR:command_buffer_proxy_impl.cc(128)] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
-warning: queue 0x27940034b8d0 destroyed while proxies still attached:
-  wl_registry@2 still attached
-[18189:18189:0814/180809.235076:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
-[18189:18189:0814/180809.235147:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
-[18189:18189:0814/180809.235288:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
-[18189:18189:0814/180809.235329:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
-[18189:18189:0814/180809.235358:ERROR:shared_image_factory.cc(725)] CreateSharedImage: could not create backing.
-[18189:18189:0814/180809.235389:ERROR:shared_image_factory.cc(579)] DestroySharedImage: Could not find shared image mailbox
-[18189:18189:0814/180809.235462:ERROR:gpu_service_impl.cc(1008)] Exiting GPU process because some drivers can't recover from errors. GPU process will restart shortly.
-[18150:1:0814/180809.238016:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
-[18044:18044:0814/180809.239997:ERROR:gpu_process_host.cc(952)] GPU process exited unexpectedly: exit_code=8704
-[18115:7:0814/180809.256945:ERROR:command_buffer_proxy_impl.cc(128)] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
-```
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.7-zen1, NixOS, 23.11 (Tapir), 23.11.20230810.ce5e4a6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Might be connected to #244742, but none of the fixes seem to help so I'm not sure, also no graphical glitches.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249152
+GitHub: https://github.com/NixOS/nixpkgs/pull/249153
+base-commit: 848219e767d29102979429a39a3d29e9eb533164
