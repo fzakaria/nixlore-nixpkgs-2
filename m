@@ -1,63 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "heraldofsolace" <heraldofsolace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.tornado: add some key reverse dependencies to passthru.tests
-Date: Mon, 14 Aug 2023 17:28:46 +0000
-Message-ID: <249162.patch.ffd1165c355d@nixpkgs.nixlore.dev>
-In-Reply-To: <249162@nixpkgs.nixlore.dev>
-References: <249162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider : added udev to extraLdPath
+Date: Mon, 14 Aug 2023 17:31:01 +0000
+Message-ID: <249107.c1677775086@nixpkgs.nixlore.dev>
+In-Reply-To: <249107@nixpkgs.nixlore.dev>
+References: <249107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249162/commits/ffd1165c355d4111bd065b08dbf1b45c0eef23fc
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249107#issuecomment-1677775086
+X-GitHub-Login: heraldofsolace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61a8a776ea73207b3dce96048579d97a61b58fc7)
----
- .../python-modules/tornado/default.nix        | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
-
-diff --git a/pkgs/development/python-modules/tornado/default.nix b/pkgs/development/python-modules/tornado/default.nix
-index d4f0659050a8..3f48537dea91 100644
---- a/pkgs/development/python-modules/tornado/default.nix
-+++ b/pkgs/development/python-modules/tornado/default.nix
-@@ -4,6 +4,18 @@
- , fetchFromGitHub
- , fetchpatch
- , pytestCheckHook
-+
-+# for passthru.tests
-+, distributed
-+, jupyter-server
-+, jupyterlab
-+, matplotlib
-+, mitmproxy
-+, pytest-tornado
-+, pytest-tornasync
-+, pyzmq
-+, sockjs-tornado
-+, urllib3
- }:
- 
- buildPythonPackage rec {
-@@ -47,6 +59,20 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
-+  passthru.tests = {
-+    inherit
-+      distributed
-+      jupyter-server
-+      jupyterlab
-+      matplotlib
-+      mitmproxy
-+      pytest-tornado
-+      pytest-tornasync
-+      pyzmq
-+      sockjs-tornado
-+      urllib3;
-+  };
-+
-   meta = with lib; {
-     description = "A web framework and asynchronous networking library";
-     homepage = "https://www.tornadoweb.org/";
+I'm having these errors in GoLand as well. Probably worth adding to other products too
