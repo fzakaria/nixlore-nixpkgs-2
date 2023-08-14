@@ -1,132 +1,100 @@
-From: "ajs124" <git@ajs124.de>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] linux_hardkernel_4_14: remove
-Date: Mon, 14 Aug 2023 16:38:40 +0000
-Message-ID: <249156.patch.fc981cb43bde@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] lightstep-tracer-cpp: drop
+Date: Mon, 14 Aug 2023 16:38:41 +0000
+Message-ID: <249156.patch.54bba2f9392c@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/fc981cb43bde348ec69666c40fad7b5d4bf45df1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/54bba2f9392c6aa0605e97c92f47036423003416
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+OpenTracing projects are basically dead.
 ---
- .../linux/kernel/linux-hardkernel-4.14.nix    | 41 -------------------
- pkgs/top-level/aliases.nix                    |  1 -
- pkgs/top-level/all-packages.nix               |  4 --
- pkgs/top-level/linux-kernels.nix              | 11 -----
- 4 files changed, 57 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+ .../lightstep-tracer-cpp/default.nix          | 36 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  6 +---
+ 3 files changed, 2 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/libraries/lightstep-tracer-cpp/default.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix b/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+diff --git a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
 deleted file mode 100644
-index 69bbdf648d22..000000000000
---- a/pkgs/os-specific/linux/kernel/linux-hardkernel-4.14.nix
+index 888e10d6a81d..000000000000
+--- a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ buildPackages, fetchFromGitHub, fetchurl, perl, buildLinux, libelf, util-linux, kernelPatches ? [], ... } @ args:
+@@ -1,36 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, pkg-config, cmake
+-, opentracing-cpp, protobuf
+-, enableGrpc ? false, grpc, openssl
+-}:
 -
--buildLinux (args // rec {
--  version = "4.14.180-176";
--
--  # modDirVersion needs to be x.y.z.
--  modDirVersion = "4.14.180";
--
--  # branchVersion needs to be x.y.
--  extraMeta.branch = "4.14";
+-stdenv.mkDerivation rec {
+-  pname = "lightstep-tracer-cpp";
+-  version = "0.14.0";
 -
 -  src = fetchFromGitHub {
--    owner = "hardkernel";
--    repo = "linux";
--    rev = version;
--    sha256 = "0n7i7a2bkrm9p1wfr20h54cqm32fbjvwyn703r6zm1f6ivqhk43v";
+-    owner = "lightstep";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "1xr11dm94qpbx3nxb7si7zy7hzg2akj01pyxkd8pzzbvmkmic16j";
 -  };
 -
--  kernelPatches = args.kernelPatches ++ [{
--    name = "usbip-tools-fno-common";
--    patch = fetchurl {
--      url = "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch/?id=d5efc2e6b98fe661dbd8dd0d5d5bfb961728e57a";
--      hash = "sha256-1CXYCV5zMLA4YdbCr8cO2N4CHEDzQChS9qbKYHPm3U4=";
--    };
--  }];
+-  nativeBuildInputs = [
+-    cmake pkg-config
+-  ];
 -
--  defconfig = "odroidxu4_defconfig";
+-  buildInputs = [
+-    opentracing-cpp protobuf
+-  ] ++ lib.optionals enableGrpc [
+-    grpc openssl
+-  ];
 -
--  # This extraConfig is (only) required because the gator module fails to build as-is.
--  extraConfig = ''
+-  cmakeFlags = lib.optionals (!enableGrpc) [ "-DWITH_GRPC=OFF" ];
 -
--    GATOR n
--
--    # This attempted fix applies correctly but does not fix the build.
--    #GATOR_MALI_MIDGARD_PATH ${src}/drivers/gpu/arm/midgard
--
--  '' + (args.extraConfig or "");
--
--  extraMeta.platforms = [ "armv7l-linux" ];
--
--} // (args.argsOverride or {}))
+-  meta = with lib; {
+-    description = "Distributed tracing system built on top of the OpenTracing standard";
+-    homepage = "https://lightstep.com/";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
+-  };
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 403017c1d0e3..4a663eb762a0 100644
+index 4a663eb762a0..8f151e6610dc 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -483,7 +483,6 @@ mapAliases ({
-   linuxPackages_6_3 = linuxKernel.packages.linux_6_3;
-   linuxPackages_6_4 = linuxKernel.packages.linux_6_4;
-   linuxPackages_6_5 = linuxKernel.packages.linux_6_5;
--  linuxPackages_hardkernel_4_14 = linuxKernel.packages.hardkernel_4_14;
-   linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
-   linuxPackages_rpi02w = linuxKernel.packages.linux_rpi3;
-   linuxPackages_rpi1 = linuxKernel.packages.linux_rpi1;
+@@ -462,6 +462,7 @@ mapAliases ({
+   libyamlcpp_0_3 = yaml-cpp_0_3; # Added 2023-01-29
+   libxkbcommon_7 = throw "libxkbcommon_7 has been removed because it is impacted by security issues and not used in nixpkgs, move to 'libxkbcommon'"; # Added 2023-01-03
+   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
++  lightstep-tracer-cpp = throw "lightstep-tracer-cpp is deprecated since 2022-08-29; the upstream recommends migration to opentelemetry projects.";
+   llama = walk; # Added 2023-01-23
+ 
+   # Linux kernels
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2f8ca5a8e1e1..1913bfd36866 100644
+index 1913bfd36866..7653777677a4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28161,10 +28161,6 @@ with pkgs;
-   linuxPackages_6_5_hardened = linuxKernel.packages.linux_6_5_hardened;
-   linux_6_5_hardened = linuxKernel.kernels.linux_6_5_hardened;
+@@ -11707,8 +11707,6 @@ with pkgs;
+   opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector { };
+   opentelemetry-collector-contrib = callPackage ../tools/misc/opentelemetry-collector/contrib.nix { };
  
--  # Hardkernel (Odroid) kernels.
--  linuxPackages_hardkernel_latest = linuxKernel.packageAliases.linux_hardkernel_latest;
--  linux_hardkernel_latest = linuxPackages_hardkernel_latest.kernel;
+-  opentracing-cpp = callPackage ../development/libraries/opentracing-cpp { };
 -
-   # GNU Linux-libre kernels
-   linuxPackages-libre = linuxKernel.packages.linux_libre;
-   linux-libre = linuxPackages-libre.kernel;
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 507c5a75f1f9..d796fa7164d0 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -205,14 +205,6 @@ in {
-       ];
-     };
+   openvswitch = callPackage ../os-specific/linux/openvswitch { };
  
--    linux_hardkernel_4_14 = callPackage ../os-specific/linux/kernel/linux-hardkernel-4.14.nix {
--      kernelPatches = [
--        kernelPatches.bridge_stp_helper
--        kernelPatches.request_key_helper
--        kernelPatches.modinst_arg_list_too_long
--      ];
--    };
--
-     # Using zenKernels like this due lqx&zen came from one source, but may have different base kernel version
-     # https://github.com/NixOS/nixpkgs/pull/161773#discussion_r820134708
-     zenKernels = callPackage ../os-specific/linux/kernel/zen-kernels.nix;
-@@ -628,8 +620,6 @@ in {
-     linux_xanmod_stable = recurseIntoAttrs (packagesFor kernels.linux_xanmod_stable);
-     linux_xanmod_latest = recurseIntoAttrs (packagesFor kernels.linux_xanmod_latest);
+   openvswitch-lts = callPackage ../os-specific/linux/openvswitch/lts.nix { };
+@@ -23821,9 +23819,7 @@ with pkgs;
  
--    hardkernel_4_14 = recurseIntoAttrs (packagesFor kernels.linux_hardkernel_4_14);
--
-     linux_libre = recurseIntoAttrs (packagesFor kernels.linux_libre);
+   lightspark = callPackage ../misc/lightspark { };
  
-     linux_latest_libre = recurseIntoAttrs (packagesFor kernels.linux_latest_libre);
-@@ -647,7 +637,6 @@ in {
-     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
-     linux_rt_default = packages.linux_rt_5_4;
-     linux_rt_latest = packages.linux_rt_6_1;
--    linux_hardkernel_latest = packages.hardkernel_4_14;
-   };
+-  lightstep-tracer-cpp = callPackage ../development/libraries/lightstep-tracer-cpp {
+-    protobuf = protobuf3_21;
+-  };
++  opentracing-cpp = callPackage ../development/libraries/opentracing-cpp { };
  
-   manualConfig = callPackage ../os-specific/linux/kernel/manual-config.nix {};
+   ligolo-ng = callPackage ../tools/networking/ligolo-ng { };
+ 
