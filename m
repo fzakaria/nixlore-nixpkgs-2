@@ -1,35 +1,40 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomatrix: use sri hash
-Date: Mon, 14 Aug 2023 02:44:55 +0000
-Message-ID: <249013.patch.df3761499166@nixpkgs.nixlore.dev>
-In-Reply-To: <249013@nixpkgs.nixlore.dev>
-References: <249013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.influxdb: fix after Pandas bump
+Date: Mon, 14 Aug 2023 02:45:45 +0000
+Message-ID: <248967.c1676592714@nixpkgs.nixlore.dev>
+In-Reply-To: <248967@nixpkgs.nixlore.dev>
+References: <248967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249013/commits/df37614991669315b62da68add5574f2a85e53e0
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248967#issuecomment-1676592714
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gomatrix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 248967` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/gomatrix/default.nix b/pkgs/applications/misc/gomatrix/default.nix
-index c903f1ba1bbe..2b9ee3a15553 100644
---- a/pkgs/applications/misc/gomatrix/default.nix
-+++ b/pkgs/applications/misc/gomatrix/default.nix
-@@ -8,10 +8,10 @@ buildGoModule rec {
-     owner = "GeertJohan";
-     repo = "gomatrix";
-     rev = "v${version}";
--    sha256 = "1wq55rvpyz0gjn8kiwwj49awsmi86zy1fdjcphzgb7883xalgr2m";
-+    hash = "sha256-VeRHVR8InfU+vEw2F/w3KFbNVSKS8ziRlQ98f3cuBfM=";
-   };
- 
--  vendorSha256 = "1yw0gph4zfg8w4343882l6b9lggwyak2zz8ic1l1m2m44p3aq169";
-+  vendorHash = "sha256-yQSsxiWkihpoYBH9L6by/D2alqECoUEG4ei5T+B9gPs=";
- 
-   doCheck = false;
- 
+  22 packages built:
+
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man (ceph-dev.man)
+- home-assistant-component-tests.influxdb
+- python310Packages.influxdb
+- python310Packages.influxdb.dist
+- python310Packages.mqtt2influxdb
+- python310Packages.mqtt2influxdb.dist
+- python311Packages.influxdb
+- python311Packages.influxdb.dist
+- python311Packages.mqtt2influxdb
+- python311Packages.mqtt2influxdb.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
