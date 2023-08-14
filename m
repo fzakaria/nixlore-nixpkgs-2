@@ -1,39 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] touchegg: 2.0.16 -> 2.0.17
-Date: Mon, 14 Aug 2023 03:17:47 +0000
-Message-ID: <249016.patch.a9e28f712b26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] touchegg: 2.0.16 -> 2.0.17
+Date: Mon, 14 Aug 2023 03:18:00 +0000
+Message-ID: <249016.c1676611773@nixpkgs.nixlore.dev>
 In-Reply-To: <249016@nixpkgs.nixlore.dev>
 References: <249016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249016/commits/a9e28f712b2630555e59f005e3d7aeb5d2e21582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249016#issuecomment-1676611773
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/JoseExposito/touchegg/compare/2.0.16...2.0.17
----
- pkgs/tools/inputmethods/touchegg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/inputmethods/touchegg/default.nix b/pkgs/tools/inputmethods/touchegg/default.nix
-index ff9786cfe3ba..de30b853670a 100644
---- a/pkgs/tools/inputmethods/touchegg/default.nix
-+++ b/pkgs/tools/inputmethods/touchegg/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "touchegg";
--  version = "2.0.16";
-+  version = "2.0.17";
- 
-   src = fetchFromGitHub {
-     owner = "JoseExposito";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-/0XeFW0cdS1/UaE/z2FROwk2dTyZMqXjiBzt62x8f8o=";
-+    sha256 = "sha256-he6ERl6ZNWuD5StUqQWsUjeJ35nD0b8KddIAvntqlOI=";
-   };
- 
-   patches = lib.optionals withPantheon [
+@ofborg build touchegg pantheon.touchegg
