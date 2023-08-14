@@ -1,27 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 16:34:01 +0000
-Message-ID: <245243.rc1293710010@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.rc1293285329@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.rc1293285329@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 16:35:41 +0000
+Message-ID: <245243.rc1293711593@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.rc1293290835@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.rc1293290835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293710010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293711593
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -145,32 +261,490 @@ for review, which allows you to sidestep this issue.
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -1,693 +1,63 @@
 > [...]
-> +
-> +### Writing good commit messages
-> +
-> +In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
-> +
-> +Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
-> +
-> +Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
+> -  not
+> -
+> -  ```nix
+> -  { arg1, arg2 }:
+> -    assert system == "i686-linux";
+> -      stdenv.mkDerivation { ...
+> -  ```
+> +This section has been moved to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Yeah, this sentence was previously also [in CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/25c37880ecac49691bfa4b5dcb3fc89ad80cb5b7/CONTRIBUTING.md#writing-good-commit-messages) so I don't think we need to discuss it here.
+We can't use relative links because this is the rendered manual to be shown on `nixos.org` where the source isn't available.
