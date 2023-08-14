@@ -1,31 +1,44 @@
-From: "happysalada" <raphael@megzari.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] windmill: add happysalada as maintainer
-Date: Mon, 14 Aug 2023 16:37:57 +0000
-Message-ID: <249156.patch.8dab59b671b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python311Packages.augmax: unstable-2022-02-19 -> 0.3.1
+Date: Mon, 14 Aug 2023 16:37:58 +0000
+Message-ID: <249156.patch.c0ebd2937c70@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/8dab59b671b576ca156ca10a3651f23064e4c1d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/c0ebd2937c70bbe12934e4cb4eb9558cc4b82fc0
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/windmill/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/khdlr/augmax/compare/3e5d85d6921a1e519987d33f226bc13f61e04d04...v0.3.1
 
-diff --git a/pkgs/servers/windmill/default.nix b/pkgs/servers/windmill/default.nix
-index ad561c2488e0..70998153c29c 100644
---- a/pkgs/servers/windmill/default.nix
-+++ b/pkgs/servers/windmill/default.nix
-@@ -158,7 +158,7 @@ rustPlatform.buildRustPackage {
-     description = "Open-source developer platform to turn scripts into workflows and UIs";
-     homepage = "https://windmill.dev";
-     license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ dit7ya ];
-+    maintainers = with lib.maintainers; [ dit7ya happysalada ];
-     mainProgram = "windmill";
-     # limited by librusty_v8
-     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+Changelog: https://github.com/khdlr/augmax/blob/v0.3.1/CHANGELOG.md
+---
+ pkgs/development/python-modules/augmax/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/augmax/default.nix b/pkgs/development/python-modules/augmax/default.nix
+index 48eb38cad3d2..47a531863ff1 100644
+--- a/pkgs/development/python-modules/augmax/default.nix
++++ b/pkgs/development/python-modules/augmax/default.nix
+@@ -8,15 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "augmax";
+-  version = "unstable-2022-02-19";
++  version = "0.3.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "khdlr";
+     repo = pname;
+-    # augmax does not have releases tagged. See https://github.com/khdlr/augmax/issues/5.
+-    rev = "3e5d85d6921a1e519987d33f226bc13f61e04d04";
+-    sha256 = "046n43v7161w7najzlbi0443q60436xv24nh1mv23yw6psqqhx5i";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-hDNNoE7KVaH3jrXZA4A8f0UoQJPl6KHA3XwMc3Ccohk=";
+   };
+ 
+   propagatedBuildInputs = [ einops jax ];
