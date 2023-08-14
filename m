@@ -1,21 +1,107 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-08-11
-Date: Mon, 14 Aug 2023 17:18:31 +0000
-Message-ID: <248496.c1677741986@nixpkgs.nixlore.dev>
-In-Reply-To: <248496@nixpkgs.nixlore.dev>
-References: <248496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rapidfuzz: 3.1.1 -> 3.2.0
+Date: Mon, 14 Aug 2023 17:42:08 +0000
+Message-ID: <248169.c1677797458@nixpkgs.nixlore.dev>
+In-Reply-To: <248169@nixpkgs.nixlore.dev>
+References: <248169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496#issuecomment-1677741986
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248169#issuecomment-1677797458
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `grpc` failed `x86_64-darwin`: https://hydra.nixos.org/build/231544801/nixlog/1
-> 
-> I'm not sure how to resolve, maybe `-mmacosx-version-min=10.14` does the trick (@marsam?)
+Result of `nixpkgs-review pr 248169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Set the deployment target to 10.13+. You may need to override `darwinMinVersion` in the stdenv.
+  6 packages failed to build:
 
-The problem is clang has a hardcoded check for the OS version when using aligned allocations on Darwin even though libc++ has an implementation using `posix_memalign` that should work back to 10.6. The check is for 10.13 because that is when Apple shipped a libc++ with support for aligned allocations. Since nixpkgs is not using the system libc++, we can just lie to clang about the deployment target to work around the check.
+- pynitrokey
+- pynitrokey.dist
+- python310Packages.autofaiss
+- python310Packages.autofaiss.dist
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+
+  80 packages built:
+
+- adl
+- anime-downloader
+- anime-downloader.dist
+- apostrophe
+- atomic-operator
+- atomic-operator.dist
+- creds
+- creds.dist
+- ibus-engines.uniemoji
+- ledger-autosync
+- ledger-autosync.dist
+- paperless-ngx
+- paperwork
+- paperwork.dist
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- puddletag
+- puddletag.dist
+- python310Packages.cleo
+- python310Packages.cleo.dist
+- python310Packages.fire
+- python310Packages.fire.dist
+- python310Packages.fuzzywuzzy
+- python310Packages.fuzzywuzzy.dist
+- python310Packages.jiwer
+- python310Packages.jiwer.dist
+- python310Packages.levenshtein
+- python310Packages.levenshtein.dist
+- python310Packages.nkdfu
+- python310Packages.nkdfu.dist
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-backend.dist
+- python310Packages.paperwork-shell
+- python310Packages.paperwork-shell.dist
+- python310Packages.rapidfuzz
+- python310Packages.rapidfuzz.dist
+- python310Packages.syncedlyrics
+- python310Packages.syncedlyrics.dist
+- python310Packages.thefuzz
+- python310Packages.thefuzz.dist
+- trytond (python310Packages.trytond)
+- trytond.dist (python310Packages.trytond.dist)
+- python310Packages.videocr
+- python310Packages.videocr.dist
+- python311Packages.cleo
+- python311Packages.cleo.dist
+- python311Packages.fire
+- python311Packages.fire.dist
+- python311Packages.fuzzywuzzy
+- python311Packages.fuzzywuzzy.dist
+- python311Packages.jiwer
+- python311Packages.jiwer.dist
+- python311Packages.levenshtein
+- python311Packages.levenshtein.dist
+- python311Packages.nkdfu
+- python311Packages.nkdfu.dist
+- python311Packages.paperwork-backend
+- python311Packages.paperwork-backend.dist
+- python311Packages.paperwork-shell
+- python311Packages.paperwork-shell.dist
+- python311Packages.rapidfuzz
+- python311Packages.rapidfuzz.dist
+- python311Packages.syncedlyrics
+- python311Packages.syncedlyrics.dist
+- python311Packages.thefuzz
+- python311Packages.thefuzz.dist
+- python311Packages.trytond
+- python311Packages.trytond.dist
+- python311Packages.videocr
+- python311Packages.videocr.dist
+- spotdl
+- spotdl.dist
+- sublime-music
+- sublime-music.dist
+- ulauncher
+- ulauncher.dist
