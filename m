@@ -1,17 +1,23 @@
-From: "90-008" <90-008@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] helix: fix UB in diff gutter
-Date: Mon, 14 Aug 2023 22:06:16 +0000
-Message-ID: <249163.r1577717430@nixpkgs.nixlore.dev>
-In-Reply-To: <249163@nixpkgs.nixlore.dev>
-References: <249163@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 22:08:58 +0000
+Message-ID: <249163.rc1294014786@nixpkgs.nixlore.dev>
+In-Reply-To: <249163.patch.2010902b3851@nixpkgs.nixlore.dev>
+References: <249163@nixpkgs.nixlore.dev> <249163.patch.2010902b3851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249163#pullrequestreview-1577717430
-X-GitHub-Login: 90-008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249163#discussion_r1294014786
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
+> @@ -14,6 +14,10 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoHash = "sha256-/LCtfyDAA2JuioBD/CDMv6OOxM0B9A3PpuVP/YY5oF0=";
+>  
+> +  patches = [
+> +    ./7227-fix-UB-diff-gutter.patch
 
-Reviewed-by: 90-008 <90-008@users.noreply.github.com>
+Is there a reason you're not using `fetchpatch`?
