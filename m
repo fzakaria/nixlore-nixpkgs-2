@@ -1,38 +1,52 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] biber{,-ms}: misc biber fixes
-Date: Mon, 14 Aug 2023 12:15:47 +0000
-Message-ID: <249108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] biber: remove outdated UnicodeCollate version
+Date: Mon, 14 Aug 2023 12:15:48 +0000
+Message-ID: <249108.patch.58dc076f6fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <249108@nixpkgs.nixlore.dev>
+References: <249108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249108/commits/58dc076f6fc882937dcb8fa69733c2e315686399
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Remove outdated package from biber, update its license to use the one provided by the texlive database, add new biber-ms package.
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249108
-base-commit: b91a4d8db46ea70cf37a4acf3c3818a2b791ddfe
+ pkgs/tools/typesetting/biber/default.nix | 16 +---------------
+ 1 file changed, 1 insertion(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/biber/default.nix b/pkgs/tools/typesetting/biber/default.nix
+index 024f25dd1fb9..8136266fbab9 100644
+--- a/pkgs/tools/typesetting/biber/default.nix
++++ b/pkgs/tools/typesetting/biber/default.nix
+@@ -2,20 +2,6 @@
+ 
+ let
+   biberSource = lib.head (builtins.filter (p: p.tlType == "source") texlive.biber.pkgs);
+-
+-  # perl 5.32.0 ships with U:C 1.27
+-  UnicodeCollate_1_29 = perlPackages.buildPerlPackage rec {
+-    pname = "Unicode-Collate";
+-    version = "1.29";
+-    src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SA/SADAHIRO/${pname}-${version}.tar.gz";
+-      sha256 = "0dr4k10fgbsczh4sz7w8d0nnba38r6jrg87cm3gw4xxgn55fzj7l";
+-    };
+-    meta = {
+-      description = "Unicode Collation Algorithm";
+-      license = perlPackages.perl.meta.license;
+-    };
+-  };
+ in
+ 
+ perlPackages.buildPerlModule {
+@@ -30,7 +16,7 @@ perlPackages.buildPerlModule {
+     DateTime DateTimeFormatBuilder DateTimeCalendarJulian
+     ExtUtilsLibBuilder FileSlurper FileWhich IPCRun3 LogLog4perl LWPProtocolHttps ListAllUtils
+     ListMoreUtils MozillaCA ParseRecDescent IOString ReadonlyXS RegexpCommon TextBibTeX
+-    UnicodeCollate_1_29 UnicodeLineBreak URI XMLLibXMLSimple XMLLibXSLT XMLWriter
++    UnicodeLineBreak URI XMLLibXMLSimple XMLLibXSLT XMLWriter
+     ClassAccessor TextCSV TextCSV_XS TextRoman DataUniqid LinguaTranslit SortKey
+     TestDifferences
+     PerlIOutf8_strict
