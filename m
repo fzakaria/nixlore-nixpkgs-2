@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-nuke: 2.22.1 -> 2.23.0
-Date: Mon, 14 Aug 2023 01:19:14 +0000
-Message-ID: <245814.merged.1691975954@nixpkgs.nixlore.dev>
-In-Reply-To: <245814@nixpkgs.nixlore.dev>
-References: <245814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jcef: 654 -> 672
+Date: Mon, 14 Aug 2023 10:18:56 +0000
+Message-ID: <245717.c1677060966@nixpkgs.nixlore.dev>
+In-Reply-To: <245717@nixpkgs.nixlore.dev>
+References: <245717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245814
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245717#issuecomment-1677060966
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0cfec5a0bc879a0d25a303bf0939e55cbca5c46.
+The changes necessary for `jetbrains.jcef` are [here](https://gitlab.com/genericnerdyusername/jetbrains-updater/-/commit/172acc5b5adba73cbcd38f8d628386fe8e34f4f2) on line 204 to 220, and the changes for `jetbrains.jdk` are [here](https://gitlab.com/genericnerdyusername/jetbrains-updater/-/commit/a2849b11e85c6d7a2bfefe9a47c6d48397ac78ed)
