@@ -1,42 +1,21 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coloursum: 0.2.0 -> 0.3.0
-Date: Mon, 14 Aug 2023 04:16:19 +0000
-Message-ID: <249025.patch.a82adc890a3c@nixpkgs.nixlore.dev>
-In-Reply-To: <249025@nixpkgs.nixlore.dev>
-References: <249025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.traits: 6.4.1 -> 6.4.2
+Date: Mon, 14 Aug 2023 04:17:17 +0000
+Message-ID: <249006.r1576046677@nixpkgs.nixlore.dev>
+In-Reply-To: <249006@nixpkgs.nixlore.dev>
+References: <249006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249025/commits/a82adc890a3c03c8c298ddf0f507414a8683c921
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249006#pullrequestreview-1576046677
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/coloursum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/text/coloursum/default.nix b/pkgs/tools/text/coloursum/default.nix
-index 8391b75a67bc..93ebf6c309e4 100644
---- a/pkgs/tools/text/coloursum/default.nix
-+++ b/pkgs/tools/text/coloursum/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "coloursum";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ticky";
-     repo = "coloursum";
-     rev = "v${version}";
--    sha256 = "1piz0l7qdcvjzfykm6rzqc8s1daxp3cj3923v9cmm41bc2v0p5q0";
-+    hash = "sha256-zA2JhSnlFccSY01WMGsgF4AmrF/3BRUCcSMfoEbEPgA=";
-   };
- 
--  cargoSha256 = "08l01ivmln9gwabwa1p0gk454qyxlcpnlxx840vys476f4pw7vvf";
-+  cargoHash = "sha256-dhcTpff4h37MHNbLoYUZiolSclSGcFrMJ3kKLCZAVAw=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
+The diff looks fine.
+
+python311Packages.apptools and so on has already broken on master.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
