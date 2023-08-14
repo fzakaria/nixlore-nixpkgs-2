@@ -1,100 +1,38 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] lightstep-tracer-cpp: drop
-Date: Mon, 14 Aug 2023 16:38:41 +0000
-Message-ID: <249156.patch.54bba2f9392c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] _86Box: 4.0 -> 4.0.1
+Date: Mon, 14 Aug 2023 16:38:42 +0000
+Message-ID: <249156.patch.5d95e3c5f1ca@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/54bba2f9392c6aa0605e97c92f47036423003416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/5d95e3c5f1ca8b6b9b395cb9a99edc40e651dcc9
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenTracing projects are basically dead.
 ---
- .../lightstep-tracer-cpp/default.nix          | 36 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  6 +---
- 3 files changed, 2 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/development/libraries/lightstep-tracer-cpp/default.nix
+ pkgs/applications/emulators/86box/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
-deleted file mode 100644
-index 888e10d6a81d..000000000000
---- a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ stdenv, lib, fetchFromGitHub, pkg-config, cmake
--, opentracing-cpp, protobuf
--, enableGrpc ? false, grpc, openssl
--}:
--
--stdenv.mkDerivation rec {
--  pname = "lightstep-tracer-cpp";
--  version = "0.14.0";
--
--  src = fetchFromGitHub {
--    owner = "lightstep";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "1xr11dm94qpbx3nxb7si7zy7hzg2akj01pyxkd8pzzbvmkmic16j";
--  };
--
--  nativeBuildInputs = [
--    cmake pkg-config
--  ];
--
--  buildInputs = [
--    opentracing-cpp protobuf
--  ] ++ lib.optionals enableGrpc [
--    grpc openssl
--  ];
--
--  cmakeFlags = lib.optionals (!enableGrpc) [ "-DWITH_GRPC=OFF" ];
--
--  meta = with lib; {
--    description = "Distributed tracing system built on top of the OpenTracing standard";
--    homepage = "https://lightstep.com/";
--    license = licenses.mit;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4a663eb762a0..8f151e6610dc 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -462,6 +462,7 @@ mapAliases ({
-   libyamlcpp_0_3 = yaml-cpp_0_3; # Added 2023-01-29
-   libxkbcommon_7 = throw "libxkbcommon_7 has been removed because it is impacted by security issues and not used in nixpkgs, move to 'libxkbcommon'"; # Added 2023-01-03
-   lightdm_gtk_greeter = lightdm-gtk-greeter; # Added 2022-08-01
-+  lightstep-tracer-cpp = throw "lightstep-tracer-cpp is deprecated since 2022-08-29; the upstream recommends migration to opentelemetry projects.";
-   llama = walk; # Added 2023-01-23
+diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
+index e14d3d0d7137..3083f2dccbe1 100644
+--- a/pkgs/applications/emulators/86box/default.nix
++++ b/pkgs/applications/emulators/86box/default.nix
+@@ -10,13 +10,13 @@
  
-   # Linux kernels
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1913bfd36866..7653777677a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11707,8 +11707,6 @@ with pkgs;
-   opentelemetry-collector = callPackage ../tools/misc/opentelemetry-collector { };
-   opentelemetry-collector-contrib = callPackage ../tools/misc/opentelemetry-collector/contrib.nix { };
+ stdenv.mkDerivation rec {
+   pname = "86Box";
+-  version = "4.0";
++  version = "4.0.1";
  
--  opentracing-cpp = callPackage ../development/libraries/opentracing-cpp { };
--
-   openvswitch = callPackage ../os-specific/linux/openvswitch { };
+   src = fetchFromGitHub {
+     owner = "86Box";
+     repo = "86Box";
+     rev = "v${version}";
+-    hash = "sha256-VTfYCVEbArcYVzh3NkX1yBXhtRnGZ/+khk0KG42fs24=";
++    hash = "sha256-1005Czm4CftL96G0+sKV1wx/ogXTKS0vQAzZHtIMlKA=";
+   };
  
-   openvswitch-lts = callPackage ../os-specific/linux/openvswitch/lts.nix { };
-@@ -23821,9 +23819,7 @@ with pkgs;
- 
-   lightspark = callPackage ../misc/lightspark { };
- 
--  lightstep-tracer-cpp = callPackage ../development/libraries/lightstep-tracer-cpp {
--    protobuf = protobuf3_21;
--  };
-+  opentracing-cpp = callPackage ../development/libraries/opentracing-cpp { };
- 
-   ligolo-ng = callPackage ../tools/networking/ligolo-ng { };
- 
+   nativeBuildInputs = [
