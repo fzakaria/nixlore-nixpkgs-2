@@ -1,27 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
-Date: Mon, 14 Aug 2023 16:29:50 +0000
-Message-ID: <246115.rc1293705997@nixpkgs.nixlore.dev>
-In-Reply-To: <246115.rc1293677192@nixpkgs.nixlore.dev>
-References: <246115@nixpkgs.nixlore.dev> <246115.rc1293677192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious: unstable-2023-06-06 -> unstable-2023-08-07
+Date: Mon, 14 Aug 2023 18:46:33 +0000
+Message-ID: <246447.rc1293843742@nixpkgs.nixlore.dev>
+In-Reply-To: <246447.patch.1a3b7f61b254@nixpkgs.nixlore.dev>
+References: <246447@nixpkgs.nixlore.dev> <246447.patch.1a3b7f61b254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1293705997
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447#discussion_r1293843742
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/libconfig/src/main.rs b/pkgs/pkgs-lib/formats/libconfig/src/main.rs
-> @@ -0,0 +1,261 @@
+> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+> @@ -171,6 +202,17 @@ in
 > [...]
-> +            LibConfigValue::Bool(b) => b.to_string(),
-> +            LibConfigValue::Int(i) => match i {
-> +                LibConfigIntNumber::Oct(n) => format!("0{:o}", n),
-> +                LibConfigIntNumber::Hex(n) => format!("0x{:x}", n),
-> +                LibConfigIntNumber::Int(n) => n.to_string(),
-> +            },
-> +            LibConfigValue::Float(n) => n.to_string(),
-> +            LibConfigValue::String(s) => format!("\"{}\"", s),
+> +    hmacKeyFile = lib.mkOption {
+> +      type = types.nullOr types.path;
+> +      default = null;
+> +      description = lib.mdDoc ''
+> +        A path to a file containing the `hmac_key`. If `null`, a key will be generated automatically on first
+> +        start.
+> +
+> +        It overrides any `hmac_key` specified in {option}`services.invidious.settings`.
 
-It does, but it was done in the parsing stage. I agree it's weird to put it there, I'll move it over here.
+```suggestion
+        If non-`null`, this option overrides any `hmac_key` specified in {option}`services.invidious.settings`.
+```
