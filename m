@@ -1,27 +1,27 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 11:57:48 +0000
-Message-ID: <245243.rc1293368500@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 12:22:41 +0000
+Message-ID: <245243.rc1293390100@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.rc1293285329@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.rc1293285329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293368500
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293390100
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -205,32 +186,33 @@ gitGraph
+> @@ -145,32 +261,490 @@ for review, which allows you to sidestep this issue.
 > [...]
-> +| branch | `master` | `staging` | `staging-next` |
-> +| --- | --- | --- | --- |
-> +| Used for development | :heavy_check_mark: | :heavy_check_mark: | :x: |
-> +| Built by Hydra | :heavy_check_mark: | :x: | :heavy_check_mark: |
-> +| [Mass rebuilds](#mass-rebuilds) | :x: | :heavy_check_mark: | :warning: Only to fix Hydra builds |
-> +| Critical security fixes | :heavy_check_mark: for non-mass-rebuilds | :x: | :heavy_check_mark: for mass-rebuilds |
-> +| Automatically merged into | `staging-next` | - | `staging` |
-> +| Manually merged into | - | `staging-next` | `master` |
+> +
+> +### Writing good commit messages
+> +
+> +In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
+> +
+> +Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
+> +
+> +Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
 
-Somehow, some `heavy_check_mark`s gets replaced with the green one (image), and some other with the black one (emoji), which is harder to run with the dark theme. Not sure what's happening
+Right! It's github's signing key.
