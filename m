@@ -1,42 +1,26 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Kazuto" <Kazuto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.django-classy-tags: 4.0.0 -> 4.1.0
-Date: Mon, 14 Aug 2023 11:31:04 +0000
-Message-ID: <249073.c1677152216@nixpkgs.nixlore.dev>
-In-Reply-To: <249073@nixpkgs.nixlore.dev>
-References: <249073@nixpkgs.nixlore.dev>
+Subject: Package request: Valet Linux
+Date: Mon, 14 Aug 2023 11:32:20 +0000
+Message-ID: <249100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249073#issuecomment-1677152216
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249100
+X-GitHub-Login: Kazuto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Valet Linux is a Laravel development environment for Linux minimalists. No Vagrant, no /etc/hosts file. You can even share your sites publicly using local tunnels.
 
-  24 packages built:
+Valet Linux configures your system to always run Nginx in the background when your machine starts. Then, using DnsMasq, Valet proxies all requests on the *.test domain to point to sites installed on your local machine.
 
-- healthchecks
-- mailman-web
-- mailman-web.dist
-- python310Packages.django-classy-tags
-- python310Packages.django-classy-tags.dist
-- python310Packages.django-compressor
-- python310Packages.django-compressor.dist
-- python310Packages.django-libsass
-- python310Packages.django-libsass.dist
-- python310Packages.django-mailman3
-- python310Packages.django-mailman3.dist
-- python310Packages.django-sekizai
-- python310Packages.django-sekizai.dist
-- python311Packages.django-classy-tags
-- python311Packages.django-classy-tags.dist
-- python311Packages.django-compressor
-- python311Packages.django-compressor.dist
-- python311Packages.django-libsass
-- python311Packages.django-libsass.dist
-- python311Packages.django-mailman3
-- python311Packages.django-mailman3.dist
-- python311Packages.django-sekizai
-- python311Packages.django-sekizai.dist
-- seahub
+**Metadata**
+
+* homepage URL: https://cpriego.github.io/valet-linux/
+* source URL: https://github.com/cpriego/valet-linux
+* license: MIT
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249100
