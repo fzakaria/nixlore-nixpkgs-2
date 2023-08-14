@@ -1,17 +1,29 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Mon, 14 Aug 2023 11:10:09 +0000
-Message-ID: <248547.c1677126604@nixpkgs.nixlore.dev>
-In-Reply-To: <248547@nixpkgs.nixlore.dev>
-References: <248547@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 11:11:45 +0000
+Message-ID: <248547.rc1293330395@nixpkgs.nixlore.dev>
+In-Reply-To: <248547.patch.5fe338f4f4bf@nixpkgs.nixlore.dev>
+References: <248547@nixpkgs.nixlore.dev> <248547.patch.5fe338f4f4bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1677126604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#discussion_r1293330395
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If upstream changes that block of code that was copy-pasted, are we going to notice and change our copy?  What if they fix an LPE there?
+> diff --git a/pkgs/development/libraries/glibc/ld-fallback.patch b/pkgs/development/libraries/glibc/ld-fallback.patch
+> @@ -0,0 +1,275 @@
+> [...]
+> ++      %s/env_path_list/fallback_path_list/g
+> ++      %s/source/fsource/g
+> ++   */
+> ++  if (lfp != NULL && *lfp != '\0')
+> ++    {
+> ++      char *lfp_tmp = strdupa (lfp);
+> ++
+> ++      /* Decompose the LD_LIBRARY_PATH contents.  First determine how many
 
-Could we have this patch controlled by an off-by-default flag, build an extra copy `glibc-with-ld-fallback`, and pass `--set-interpreter ${glibc-with-ld-fallback}/bin/ld.so` when `patchelf`ing said video games?  It sounds like this feature is intended for relatively-leaf-like nodes of the package graph.
+```suggestion
++      /* Decompose the LD_FALLBACK_PATH contents.  First determine how many
+```
