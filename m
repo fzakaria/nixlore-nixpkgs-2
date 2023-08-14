@@ -1,66 +1,50 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.openllm-core: init at 0.2.27
-Date: Mon, 14 Aug 2023 13:43:26 +0000
-Message-ID: <249128.patch.364e4a23f259@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.openllm-client: init at 0.2.27
+Date: Mon, 14 Aug 2023 13:43:27 +0000
+Message-ID: <249128.patch.ebeef6bea0a4@nixpkgs.nixlore.dev>
 In-Reply-To: <249128@nixpkgs.nixlore.dev>
 References: <249128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249128/commits/364e4a23f2594430ad8045b5991c32335d1c5835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249128/commits/ebeef6bea0a44333367486563b588140e33d37ba
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/openllm-core/default.nix   | 84 +++++++++++++++++++
+ .../python-modules/openllm-client/default.nix | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/openllm-core/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openllm-client/default.nix
 
-diff --git a/pkgs/development/python-modules/openllm-core/default.nix b/pkgs/development/python-modules/openllm-core/default.nix
+diff --git a/pkgs/development/python-modules/openllm-client/default.nix b/pkgs/development/python-modules/openllm-client/default.nix
 new file mode 100644
-index 000000000000..3f2c80cf0a57
+index 000000000000..5fd2e6316bb0
 --- /dev/null
-+++ b/pkgs/development/python-modules/openllm-core/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/development/python-modules/openllm-client/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
 +, pythonOlder
-+, accelerate
-+, attrs
 +, bentoml
-+, bitsandbytes
-+, cattrs
-+, datasets
 +, hatch-fancy-pypi-readme
 +, hatch-vcs
 +, hatchling
-+, inflection
-+, mypy-extensions
-+, orjson
-+, peft
-+, ray
++, httpx
++, openllm-core
++, soundfile
 +, transformers
-+, typing-extensions
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "openllm-core";
-+  version = "0.2.27";
++  inherit (openllm-core) src version;
++  pname = "openllm-client";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "bentoml";
-+    repo = "OpenLLM";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-R69Qsx9360pJx+7oyhHdeAXUjTAdevPmaBl9gj+AA8U=";
-+  };
-+
-+  sourceRoot = "source/openllm-core";
++  sourceRoot = "source/openllm-client";
 +
 +  nativeBuildInputs = [
 +    hatch-fancy-pypi-readme
@@ -69,55 +53,45 @@ index 000000000000..3f2c80cf0a57
 +  ];
 +
 +  propagatedBuildInputs = [
-+    attrs
-+    bentoml
-+    cattrs
-+    inflection
-+    mypy-extensions
-+    orjson
-+    typing-extensions
++    httpx
++    openllm-core
 +  ];
 +
 +  passthru.optional-dependencies = {
-+    vllm = [
-+      ray
-+      # vllm
-+    ];
-+    fine-tune = [
-+      accelerate
-+      bitsandbytes
-+      datasets
-+      peft
++    grpc = [
++      bentoml
++    ] ++ bentoml.optional-dependencies.grpc;
++    agents = [
 +      transformers
-+      # trl
-+    ] ++ transformers.optional-dependencies.torch
-+      ++ transformers.optional-dependencies.tokenizers
-+      ++ transformers.optional-dependencies.accelerate;
++      # diffusers
++      soundfile
++    ] ++ transformers.agents;
++    full = passthru.optional-dependencies.grpc ++ passthru.optional-dependencies.agents;
 +  };
 +
 +  # there is no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "openllm_core" ];
++  pythonImportsCheck = [ "openllm_client" ];
 +
 +  meta = with lib; {
-+    description = "Core components for OpenLLM";
-+    homepage = "https://github.com/bentoml/OpenLLM/tree/main/openllm-core";
++    description = "Interacting with OpenLLM HTTP/gRPC server, or any BentoML server";
++    homepage = "https://github.com/bentoml/OpenLLM/tree/main/openllm-client";
 +    changelog = "https://github.com/bentoml/OpenLLM/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ natsukium ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed1951b06d49..7ccb7bdd1f7b 100644
+index 7ccb7bdd1f7b..8654883b4525 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -4008,6 +4008,8 @@ self: super: with self; {
      inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices OpenGL;
    };
  
-+  openllm-core = callPackage ../development/python-modules/openllm-core { };
++  openllm-client = callPackage ../development/python-modules/openllm-client { };
 +
-   openstep-plist = callPackage ../development/python-modules/openstep-plist { };
+   openllm-core = callPackage ../development/python-modules/openllm-core { };
  
-   glyphslib = callPackage ../development/python-modules/glyphslib { };
+   openstep-plist = callPackage ../development/python-modules/openstep-plist { };
