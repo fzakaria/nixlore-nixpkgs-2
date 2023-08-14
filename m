@@ -1,41 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.fastparquet: 2023.4.0 -> 2023.7.0
-Date: Mon, 14 Aug 2023 09:05:28 +0000
-Message-ID: <249076.patch.ae09b9d6d9fe@nixpkgs.nixlore.dev>
-In-Reply-To: <249076@nixpkgs.nixlore.dev>
-References: <249076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] vcard: init at 0.15.4
+Date: Mon, 14 Aug 2023 09:08:33 +0000
+Message-ID: <249077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249076/commits/ae09b9d6d9fe119d4bb8b2b70fd5749037fcdd22
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249077
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask/fastparquet/compare/2023.4.0...2023.7.0
----
- pkgs/development/python-modules/fastparquet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #244267.
 
-diff --git a/pkgs/development/python-modules/fastparquet/default.nix b/pkgs/development/python-modules/fastparquet/default.nix
-index 8b421b1716bc..593d677ca2f3 100644
---- a/pkgs/development/python-modules/fastparquet/default.nix
-+++ b/pkgs/development/python-modules/fastparquet/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastparquet";
--  version = "2023.4.0";
-+  version = "2023.7.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    hash = "sha256-1hWiwXjTgflQlmy0Dk2phUa1cgYBvvH99tb0TdUmDRI=";
-+    hash = "sha256-pJ0zK0upEV7TyuNMIcozugkwBlYpK/Dg6BdB0kBpn9k=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249077
+base-commit: 771b86d407c567b57d791197ec464b46a5480b0b
