@@ -1,74 +1,23 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackage.nvidia_x11.settings: nixpkgs-fmt and add opengl runpath
-Date: Mon, 14 Aug 2023 17:01:56 +0000
-Message-ID: <249158.patch.2249c1e5dc72@nixpkgs.nixlore.dev>
-In-Reply-To: <249158@nixpkgs.nixlore.dev>
-References: <249158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armcord: 3.2.1 -> 3.2.3
+Date: Mon, 14 Aug 2023 17:02:00 +0000
+Message-ID: <249094.rc1293738881@nixpkgs.nixlore.dev>
+In-Reply-To: <249094.rc1293521682@nixpkgs.nixlore.dev>
+References: <249094@nixpkgs.nixlore.dev> <249094.rc1293521682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249158/commits/2249c1e5dc72467dda4339a5d92759b6e94eba22
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249094#discussion_r1293738881
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../os-specific/linux/nvidia-x11/settings.nix | 30 +++++++++++++++----
- 1 file changed, 24 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+> @@ -48,11 +48,11 @@ stdenv.mkDerivation rec {
+>        {
+>          x86_64-linux = fetchurl {
+>            url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
+> -          sha256 = "1cfbypn9kh566s09c1bvxswpc0r11pmsvxlh4dixd5s622ia3h7r";
+> +          sha256 = "sha256-d8Xv9ecXxkUAIqCS82VKlLNne56hESYvYtSDvNvGul0=";
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index 5570228d78bf..a052cf0e48f3 100644
---- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-@@ -1,9 +1,25 @@
- nvidia_x11: sha256:
- 
--{ stdenv, lib, fetchFromGitHub, fetchpatch, pkg-config, m4, jansson, gtk2, dbus, gtk3
--, libXv, libXrandr, libXext, libXxf86vm, libvdpau
--, librsvg, wrapGAppsHook
--, withGtk2 ? false, withGtk3 ? true
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, fetchpatch
-+, pkg-config
-+, m4
-+, jansson
-+, gtk2
-+, dbus
-+, gtk3
-+, libXv
-+, libXrandr
-+, libXext
-+, libXxf86vm
-+, libvdpau
-+, librsvg
-+, wrapGAppsHook
-+, addOpenGLRunpath
-+, withGtk2 ? false
-+, withGtk3 ? true
- }:
- 
- let
-@@ -69,10 +85,10 @@ stdenv.mkDerivation {
-     fi
-   '';
- 
--  nativeBuildInputs = [ pkg-config m4 ];
-+  nativeBuildInputs = [ pkg-config m4 addOpenGLRunpath ];
- 
-   buildInputs = [ jansson libXv libXrandr libXext libXxf86vm libvdpau nvidia_x11 gtk2 dbus ]
--             ++ lib.optionals withGtk3 [ gtk3 librsvg wrapGAppsHook ];
-+    ++ lib.optionals withGtk3 [ gtk3 librsvg wrapGAppsHook ];
- 
-   installFlags = [ "PREFIX=$(out)" ];
- 
-@@ -100,6 +116,8 @@ stdenv.mkDerivation {
-   postFixup = ''
-     patchelf --set-rpath "$(patchelf --print-rpath $out/bin/$binaryName):$out/lib:${libXv}/lib" \
-       $out/bin/$binaryName
-+
-+    addOpenGLRunpath $out/bin/$binaryName
-   '';
- 
-   passthru = {
+Done
