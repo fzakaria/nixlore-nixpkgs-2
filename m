@@ -1,17 +1,15 @@
-From: "mayl" <mayl@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Sat, 12 Aug 2023 14:06:49 +0000
-Message-ID: <225513.c1675931052@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 14:31:42 +0000
+Message-ID: <225513.c1677433774@nixpkgs.nixlore.dev>
 In-Reply-To: <225513@nixpkgs.nixlore.dev>
 References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1675931052
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1677433774
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup thats it, works here on `julia_18` too.  Thanks for the input @thomasjm.
-
-Please don't feel any need to apologize for any "delay", I'm just grateful for the development work the community is putting into this.
+Okay, I think I've fixed the Julia 1.9 weak dependencies resolution issue. Want to try it out @mayl? The `DifferentialEquations` package works for me now.
