@@ -1,32 +1,30 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] lib/systems: omit optExecFormat from triples
-Date: Mon, 14 Aug 2023 10:14:44 +0000
-Message-ID: <249090.patch.4577d3ef0855@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] lib/systems: fix abi inference for aarch32-linux
+Date: Mon, 14 Aug 2023 10:14:45 +0000
+Message-ID: <249090.patch.6048cc2c35bb@nixpkgs.nixlore.dev>
 In-Reply-To: <249090@nixpkgs.nixlore.dev>
 References: <249090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090/commits/4577d3ef0855563c43cb912000f96a05ce0898ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090/commits/6048cc2c35bbcb811738b1beca39527803a5b5cd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnu-config doesn't include this.
 ---
- lib/systems/parse.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/systems/parse.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index b0f20365883f..f76434a320e4 100644
+index f76434a320e4..6f476e30823e 100644
 --- a/lib/systems/parse.nix
 +++ b/lib/systems/parse.nix
-@@ -520,7 +520,7 @@ rec {
-         cpu = cpu.name;
-         vendor = vendor.name;
-         kernel = kernelName kernel;
--        inherit optExecFormat;
-+        #inherit optExecFormat;
-         abi = abi.name;
-       };
- 
+@@ -489,6 +489,7 @@ rec {
+         else if isLinux parsed || isWindows parsed then
+           if isAarch32 parsed then
+             if parsed.vendor == vendors.apple then abis.gnu
++            else if isLinux parsed then abis.gnu
+             else if lib.versionAtLeast (parsed.cpu.version or "0") "6"
+             then abis.gnueabihf
+             else abis.gnueabi
