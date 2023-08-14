@@ -1,122 +1,29 @@
-From: "K900" <me@0upti.me>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtbase: backport patch to fix things crashing on exit
-Date: Mon, 14 Aug 2023 19:46:59 +0000
-Message-ID: <249182.patch.0f5c7b4827c6@nixpkgs.nixlore.dev>
-In-Reply-To: <249182@nixpkgs.nixlore.dev>
-References: <249182@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: virtualbox-modules-7.0.8 with kernel 6.4.10
+Date: Mon, 14 Aug 2023 19:50:20 +0000
+Message-ID: <249138.c1677965249@nixpkgs.nixlore.dev>
+In-Reply-To: <249138@nixpkgs.nixlore.dev>
+References: <249138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249182/commits/0f5c7b4827c6e54ae774f7048e2042f8d6124ada
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249138#issuecomment-1677965249
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is kind of experimental, and we decided after a conversation
-with upstream to keep it vendored for a bit and then upstream if
-nothing explodes.
+[Has been reported upstream](https://www.virtualbox.org/ticket/21796) and the cause identified to be a move of some code between kernel files.
 
-https://invent.kde.org/qt/qt/qtbase/-/commit/666ce51d4eb6b5dd312f98e2d7a18c54b59945e4
----
- .../libraries/qt-5/5.15/default.nix           |  1 +
- .../9999-backport-dbus-crash.patch            | 79 +++++++++++++++++++
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/9999-backport-dbus-crash.patch
+[This thread](https://forum.siduction.org/index.php?topic=9084.msg72003#msg72003) includes the fix which seems to be a simple off-by-one version check.
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 5ae5102abeee..59c2aabe6ee9 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -46,6 +46,7 @@ let
-       ./qtbase.patch.d/0009-qtbase-qtpluginpath.patch
-       ./qtbase.patch.d/0010-qtbase-assert.patch
-       ./qtbase.patch.d/0011-fix-header_module.patch
-+      ./qtbase.patch.d/9999-backport-dbus-crash.patch
-     ];
-     qtdeclarative = [
-       ./qtdeclarative.patch
-diff --git a/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/9999-backport-dbus-crash.patch b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/9999-backport-dbus-crash.patch
-new file mode 100644
-index 000000000000..e1aa0119aa2f
---- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.15/qtbase.patch.d/9999-backport-dbus-crash.patch
-@@ -0,0 +1,79 @@
-+commit eb0c6846a5d05d686f0686f0f1ddddcad762ad26 (HEAD -> kde/5.15)
-+Author: K900 <me@0upti.me>
-+Date:   Mon Aug 14 22:44:02 2023 +0300
-+
-+    QLibraryPrivate: Actually merge load hints
-+
-+    Or old and new load hints in mergeLoadHints() instead of just storing
-+    new ones. Andjust QLibraryPrivate::setLoadHints() to handle objects
-+    with no file name differently and just set load hints directly.
-+
-+    Mention that load hints are merged once the file name is set
-+    in the documentation for QLibrary::setLoadHints().
-+
-+    Add a regression test into tst_qfactoryloader.
-+
-+    Update and extend tst_QPluginLoader::loadHints() to take into account
-+    load hints merging.
-+
-+    Fixes: QTBUG-114480
-+    Change-Id: I3b9afaec7acde1f5ff992d913f8d7217392c7e00
-+    Reviewed-by: Qt CI Bot <qt_ci_bot@qt-project.org>
-+    Reviewed-by: Thiago Macieira <thiago.macieira@intel.com>
-+
-+diff --git a/src/corelib/plugin/qlibrary.cpp b/src/corelib/plugin/qlibrary.cpp
-+index 5d2f024267..45b5a3fe27 100644
-+--- a/src/corelib/plugin/qlibrary.cpp
-++++ b/src/corelib/plugin/qlibrary.cpp
-+@@ -526,7 +526,7 @@ void QLibraryPrivate::mergeLoadHints(QLibrary::LoadHints lh)
-+     if (pHnd.loadRelaxed())
-+         return;
-+
-+-    loadHintsInt.storeRelaxed(lh);
-++    loadHintsInt.fetchAndOrRelaxed(lh);
-+ }
-+
-+ QFunctionPointer QLibraryPrivate::resolve(const char *symbol)
-+@@ -538,6 +538,13 @@ QFunctionPointer QLibraryPrivate::resolve(const char *symbol)
-+
-+ void QLibraryPrivate::setLoadHints(QLibrary::LoadHints lh)
-+ {
-++    // Set the load hints directly for a dummy if this object is not associated
-++    // with a file. Such object is not shared between multiple instances.
-++    if (fileName.isEmpty()) {
-++        loadHintsInt.storeRelaxed(lh);
-++        return;
-++    }
-++
-+     // this locks a global mutex
-+     QMutexLocker lock(&qt_library_mutex);
-+     mergeLoadHints(lh);
-+@@ -1166,6 +1173,10 @@ QString QLibrary::errorString() const
-+     lazy symbol resolution, and will not export external symbols for resolution
-+     in other dynamically-loaded libraries.
-+
-++    \note Hints can only be cleared when this object is not associated with a
-++    file. Hints can only be added once the file name is set (\a hints will
-++    be or'ed with the old hints).
-++
-+     \note Setting this property after the library has been loaded has no effect
-+     and loadHints() will not reflect those changes.
-+
-+diff --git a/src/corelib/plugin/qpluginloader.cpp b/src/corelib/plugin/qpluginloader.cpp
-+index 0a63b93762..ceee5d6385 100644
-+--- a/src/corelib/plugin/qpluginloader.cpp
-++++ b/src/corelib/plugin/qpluginloader.cpp
-+@@ -414,10 +414,11 @@ QString QPluginLoader::errorString() const
-+ void QPluginLoader::setLoadHints(QLibrary::LoadHints loadHints)
-+ {
-+     if (!d) {
-+-        d = QLibraryPrivate::findOrCreate(QString());   // ugly, but we need a d-ptr
-++        d = QLibraryPrivate::findOrCreate({}, {}, loadHints); // ugly, but we need a d-ptr
-+         d->errorString.clear();
-++    } else {
-++        d->setLoadHints(loadHints);
-+     }
-+-    d->setLoadHints(loadHints);
-+ }
-+
-+ QLibrary::LoadHints QPluginLoader::loadHints() const
+```
+/usr/src/virtualbox-7.0.10/vboxnetflt/linux/VBoxNetFlt-linux.c line 50 reads:
+
+#if RTLNX_VER_MIN(6,5,0)
+
+But the current kernel is still 6.4. So you have to change the line into
+
+#if RTLNX_VER_MIN(6,4,0)
+```
+
+Can we apply this patch ourselves until upstream makes a new release?
