@@ -1,41 +1,42 @@
-From: "Zylanx" <Zylanx@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: omnisharp-roslyn: Can't find dotnet runtime
-Date: Mon, 14 Aug 2023 08:59:44 +0000
-Message-ID: <249075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.dask: 2023.7.1 -> 2023.8.0
+Date: Mon, 14 Aug 2023 09:05:25 +0000
+Message-ID: <249076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249075
-X-GitHub-Login: Zylanx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249076
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running OmniSharp, the program is unable to find a dotnet runtime to use at all.  
+Diff: https://github.com/dask/dask/compare/refs/tags/2023.7.1...2023.8.0
 
-When I remove the `command -v` part from the `command -v dotnet &>/dev/null` part of the script, it starts to work. Presumably because moving the command to /dev/null just isn't helping at all?
+Changelog: https://docs.dask.org/en/latest/changelog.html
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/32674125/ed3967b5-6ee7-47ae-b8bf-22a5287db1ef)
+## Description of changes
 
-![image](https://github.com/NixOS/nixpkgs/assets/32674125/2715e893-711d-4c43-a522-06aa22177295)
+## Things done
 
-### Notify maintainers
-@mdarocha 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.7, NixOS, 23.11 (Tapir), 23.11.20230802.66aedfd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos, nixos-hardware"`
- - channels(zyl): `""`
- - nixpkgs: `/etc/channels/nixpkgs/nixpkgs`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249075
+GitHub: https://github.com/NixOS/nixpkgs/pull/249076
+base-commit: 2e6e83d27af30b48fa5c5bae110e48d9c9b9d9a4
