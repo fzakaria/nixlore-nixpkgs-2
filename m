@@ -1,25 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jenselofsson" <jenselofsson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] lib/tests/triples.nix: add test suite and fix our parser so it passes
-Date: Mon, 14 Aug 2023 11:17:34 +0000
-Message-ID: <235230.c1677135506@nixpkgs.nixlore.dev>
-In-Reply-To: <235230@nixpkgs.nixlore.dev>
-References: <235230@nixpkgs.nixlore.dev>
+Subject: Re: Pixelfed nixos module can't serve images
+Date: Mon, 14 Aug 2023 12:54:49 +0000
+Message-ID: <235147.c1677263119@nixpkgs.nixlore.dev>
+In-Reply-To: <235147@nixpkgs.nixlore.dev>
+References: <235147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235230#issuecomment-1677135506
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235147#issuecomment-1677263119
+X-GitHub-Login: jenselofsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you meant to say "$cpu-$vendor-none-elf is now accepted by GNU config"
+This is still an issue for me, even after the bump to 0.11.8 here: https://github.com/NixOS/nixpkgs/pull/238307
 
-Oops, yes I did.
+My theory is that Pixelfed still sets incorrect permissions for images created in app/public. The fix that @wlcx linked to https://github.com/pixelfed/pixelfed/commit/22da2647c7f28f7e1d6a588f4549c3326aee9356 only fixes the permissions for images stored as "local", and not as "public":
+https://github.com/pixelfed/pixelfed/blob/dev/config/filesystems.php#L61
 
-I didn't like the changes to our parser to add more succeeding special cases. I don't like `$cpu-none-elf`. I am fine making it fail to parse rather than parse in a different way, however.
+The the pixelfed-module seems to store the images in storage/app/public/.../ which is why I think that they are getting the incorrect permissions.
 
-> This is impractical: all of the "Nix doubles" are non-normalized. As long as Nix uses doubles, we have to normalize them, so we're sensitive to how they are normalized.
-
-I meant from the `config` field. For the `system` field GNU config and us already agree, right?
-
-The general principle for me is that it is fine for either us or GNU config to reject something the other accepts, but they shouldn't both accept something and normalize it in a different way.
+That is at least my thoughts on it without doing too much digging around.
