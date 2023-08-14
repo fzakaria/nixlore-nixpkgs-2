@@ -1,46 +1,40 @@
-From: "Artturi" <Artturin@artturin.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "gtk2,gtk3: rename derivation name"
-Date: Mon, 14 Aug 2023 06:31:02 +0000
-Message-ID: <249046.patch.a9428864ddd3@nixpkgs.nixlore.dev>
-In-Reply-To: <249046@nixpkgs.nixlore.dev>
-References: <249046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyathena: 2.23.0 -> 3.0.6
+Date: Mon, 14 Aug 2023 06:31:53 +0000
+Message-ID: <249047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249046/commits/a9428864ddd355f2981596a5a9c773f29f345078
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249047
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It broke using `gtk3.name` in `--prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/"`
----
- pkgs/development/libraries/gtk/2.x.nix | 2 +-
- pkgs/development/libraries/gtk/3.x.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/laughingman7743/PyAthena/releases/tag/v3.0.6
 
-diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-index 015d998b3d76..539cfc37051b 100644
---- a/pkgs/development/libraries/gtk/2.x.nix
-+++ b/pkgs/development/libraries/gtk/2.x.nix
-@@ -37,7 +37,7 @@ let
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
--  pname = "gtk2";
-+  pname = "gtk+";
-   version = "2.24.33";
- 
-   src = fetchurl {
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index dc664a961c46..a527faf5a8be 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -62,7 +62,7 @@ let
- in
- 
- stdenv.mkDerivation (finalAttrs: {
--  pname = "gtk3";
-+  pname = "gtk+3";
-   version = "3.24.38";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249047
+base-commit: 475a4bd8999ee7a9d3ae266971ac0562dc70e442
