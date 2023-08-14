@@ -1,104 +1,50 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js: 2.5.299 -> 2.5.300
-Date: Mon, 14 Aug 2023 13:40:04 +0000
-Message-ID: <249127.patch.6f0c6c95e90f@nixpkgs.nixlore.dev>
-In-Reply-To: <249127@nixpkgs.nixlore.dev>
-References: <249127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.openllm: init at 0.2.22
+Date: Mon, 14 Aug 2023 13:43:25 +0000
+Message-ID: <249128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249127/commits/6f0c6c95e90f099589b016c452a13d726dd1df4f
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249128
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/requarks/wiki/releases/tag/v2.5.300
+## Description of changes
 
-Apparently they actually fixed their Node 18+ support, so we can drop
-the patchery 🎉
+Operating LLMs in production
+https://github.com/bentoml/OpenLLM
+
+The following PRs are the blocker.
+- #246582
+  - tracking information https://nixpk.gs/pr-tracker.html?pr=246582
+- #249114
+
+closes #238587
+
+cc @happysalada @dit7ya
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/web-apps/wiki-js/default.nix     | 39 +------------------
- .../web-apps/wiki-js/drop-node-check.patch    | 19 ---------
- 2 files changed, 2 insertions(+), 56 deletions(-)
- delete mode 100644 pkgs/servers/web-apps/wiki-js/drop-node-check.patch
-
-diff --git a/pkgs/servers/web-apps/wiki-js/default.nix b/pkgs/servers/web-apps/wiki-js/default.nix
-index 20fa13d1739f..b79dffc08371 100644
---- a/pkgs/servers/web-apps/wiki-js/default.nix
-+++ b/pkgs/servers/web-apps/wiki-js/default.nix
-@@ -2,48 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.299";
-+  version = "2.5.300";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-GYe05dbR8RwCzPedeCMUQTWZ51roM/V2jUPPv7o7UEU=";
-+    sha256 = "sha256-Cycq2oeB8v02VtE5KPs09+uzZqvGbJRH+J4YPDYo+yY=";
-   };
- 
--  # Implements nodejs 18 support as it's not planned to fix this before
--  # the release of v3[1] which is planned to happen in 2023, but not before
--  # NixOS 23.05. However, in the lifespan of 23.05 v16 will get EOLed, so
--  # we have to hack this on our own.
--  #
--  # The problem we fix here is that `exports."/public/"` in a `package.json`
--  # is prohibited, i.e. you cannot export full directories anymore.
--  #
--  # Unfortunately it's non-trivial to fix this because v10 of `extract-files`
--  # (where the problem is fixed) doesn't work for graphql-tools (which depends
--  # on this). Updating this as well is also quite complex because in later
--  # versions the package was split up into multiple smaller packages and
--  # thus a lot of parts of the code-base would need to be changed accordingly.
--  #
--  # Since this is the only breaking change of nodejs 17/18[2][3], this workaround
--  # will be necessary until we can upgrade to v3.
--  #
--  # [1] https://github.com/requarks/wiki/discussions/6388
--  # [2] https://nodejs.org/en/blog/release/v17.0.0
--  # [3] https://nodejs.org/en/blog/release/v18.0.0
--  patches = [ ./drop-node-check.patch ];
--  nativeBuildInputs = [ jq moreutils ];
--  postPatch = ''
--    # Dirty hack to implement nodejs-18 support.
--    <./node_modules/extract-files/package.json jq '
--      # error out loud if the structure has changed and we need to change
--      # this expression
--      if .exports|has("./public/")|not then
--        halt_error(1)
--      else
--        .exports."./public/*" = "./public/*.js" | del(.exports."./public/")
--      end
--    ' | sponge ./node_modules/extract-files/package.json
--  '';
--
-   sourceRoot = ".";
- 
-   dontBuild = true;
-diff --git a/pkgs/servers/web-apps/wiki-js/drop-node-check.patch b/pkgs/servers/web-apps/wiki-js/drop-node-check.patch
-deleted file mode 100644
-index 227649ba10d2..000000000000
---- a/pkgs/servers/web-apps/wiki-js/drop-node-check.patch
-+++ /dev/null
-@@ -1,19 +0,0 @@
--diff --git a/server/index.js b/server/index.js
--index 7cdb4f80..161ebeb7 100644
----- a/server/index.js
--+++ b/server/index.js
--@@ -8,14 +8,6 @@ const { nanoid } = require('nanoid')
-- const { DateTime } = require('luxon')
-- const { gte } = require('semver')
-- 
---// ----------------------------------------
---// Check Node.js version
---// ----------------------------------------
---if (gte(process.version, '18.0.0')) {
---  console.error('You\'re using an unsupported Node.js version. Please read the requirements.')
---  process.exit(1)
---}
---
-- // ----------------------------------------
-- // Init WIKI instance
-- // ----------------------------------------
+GitHub: https://github.com/NixOS/nixpkgs/pull/249128
+base-commit: 3f9e803102d49388de3862e340ac2f9cbe7381e8
