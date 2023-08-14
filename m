@@ -1,43 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dmarc-metrics-exporter: 0.9.1 -> 0.9.4
-Date: Mon, 14 Aug 2023 14:19:39 +0000
-Message-ID: <249135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3.pkgs.xsdata: 23.7 -> 23.8
+Date: Mon, 14 Aug 2023 14:19:40 +0000
+Message-ID: <249135.patch.777cd5d56642@nixpkgs.nixlore.dev>
+In-Reply-To: <249135@nixpkgs.nixlore.dev>
+References: <249135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249135/commits/777cd5d56642b9ab27883e61ab7baf77705c9328
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes:
-* https://github.com/jgosmann/dmarc-metrics-exporter/releases/tag/v0.9.2
-* https://github.com/jgosmann/dmarc-metrics-exporter/releases/tag/v0.9.3
-* https://github.com/jgosmann/dmarc-metrics-exporter/releases/tag/v0.9.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ChangeLog: https://github.com/tefra/xsdata/blob/v23.8/CHANGES.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249135
-base-commit: c72815391d85b2e2068088cc180744d4990512b0
+ pkgs/development/python-modules/xsdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
+index 01ce788e2399..d44bd2d8d7da 100644
+--- a/pkgs/development/python-modules/xsdata/default.nix
++++ b/pkgs/development/python-modules/xsdata/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "xsdata";
+-  version = "23.7";
++  version = "23.8";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jXnpB42P9PjEgw7NoSCGE6S14oOkHkzTBFYb9vypaqw=";
++    hash = "sha256-VfA9TIgjbwRyZq/+VQug3RlHat/OagHz4K76x8gHjlY=";
+   };
+ 
+   postPatch = ''
