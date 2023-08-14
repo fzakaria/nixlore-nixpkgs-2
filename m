@@ -1,29 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vale981" <vale981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv/stdenv.chapter.md: add information about nix-update-script and nixpkgs-update
-Date: Mon, 14 Aug 2023 20:10:45 +0000
-Message-ID: <249105.rc1293922343@nixpkgs.nixlore.dev>
-In-Reply-To: <249105.rc1293613978@nixpkgs.nixlore.dev>
-References: <249105@nixpkgs.nixlore.dev> <249105.rc1293613978@nixpkgs.nixlore.dev>
+Subject: Update request: tree-sitter update grammars
+Date: Mon, 14 Aug 2023 20:14:33 +0000
+Message-ID: <249187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249105#discussion_r1293922343
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249187
+X-GitHub-Login: vale981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -425,6 +425,16 @@ A script to be run by `maintainers/scripts/update.nix` when the package is match
-> [...]
-> +::: {.tip}
-> +A common pattern is to use the [`nix-update-script`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/nix-update.nix) attribute provided in Nixpkgs, which runs [`nix-update`](https://github.com/Mic92/nix-update):
-> +
-> +```nix
-> +passhtru.updateScript = nix-update-script { };
-> +```
-> +
-> +For simple packages, this is often enough, and will ensure that the package is updated automatically by [`nixpkgs-update`](https://ryantm.github.io/nixpkgs-update) when a new version is released.
+- Package name: tree-sitter
 
-`passthru.updateScript` is not necessary if the project is listed on Repology.
+Hi, 
+especially the `julia` grammar seems to have moved on in the last couple of months, and it would be great if someone could update the grammars.
+I could try it myself, but it seems like quite the process.
 
-It can be run manually but bot runs it periodically as well.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249187
