@@ -1,50 +1,35 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.removePrefix: Add tests
-Date: Mon, 14 Aug 2023 21:34:36 +0000
-Message-ID: <249206.patch.8fab18d4c153@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.removePrefix: Optimise
+Date: Mon, 14 Aug 2023 21:34:37 +0000
+Message-ID: <249206.patch.150217c1ac10@nixpkgs.nixlore.dev>
 In-Reply-To: <249206@nixpkgs.nixlore.dev>
 References: <249206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249206/commits/8fab18d4c153d7bd4fbb42fd81465be9206ce067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249206/commits/150217c1ac10fbef93e03694f6955029249c9aa4
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/misc.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ lib/strings.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index dcfa4c540f0c..6d55ae684771 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -349,6 +349,27 @@ runTests {
-     expected = true;
-   };
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 1eb6cf9c1afb..df891c899887 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -629,10 +629,10 @@ rec {
+             This behavior is deprecated and will throw an error in the future.''
+     (let
+       preLen = stringLength prefix;
+-      sLen = stringLength str;
+     in
+       if substring 0 preLen str == prefix then
+-        substring preLen (sLen - preLen) str
++        # -1 will take the string until the end
++        substring preLen (-1) str
+       else
+         str);
  
-+  testRemovePrefixExample1 = {
-+    expr = removePrefix "foo." "foo.bar.baz";
-+    expected = "bar.baz";
-+  };
-+  testRemovePrefixExample2 = {
-+    expr = removePrefix "xxx" "foo.bar.baz";
-+    expected = "foo.bar.baz";
-+  };
-+  testRemovePrefixEmptyPrefix = {
-+    expr = removePrefix "" "foo";
-+    expected = "foo";
-+  };
-+  testRemovePrefixEmptyString = {
-+    expr = removePrefix "foo" "";
-+    expected = "";
-+  };
-+  testRemovePrefixEmptyBoth = {
-+    expr = removePrefix "" "";
-+    expected = "";
-+  };
-+
-   testNormalizePath = {
-     expr = strings.normalizePath "//a/b//c////d/";
-     expected = "/a/b/c/d/";
