@@ -1,37 +1,32 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Adam Joseph" <54836058+amjoseph-nixpkgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] stdenv: cross: updateAutotoolsGnuConfigScriptsHook unconditionally
-Date: Mon, 14 Aug 2023 08:42:58 +0000
-Message-ID: <249071.patch.dd56442d2e22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/stdenv/cross/default.nix
+Date: Mon, 14 Aug 2023 08:42:59 +0000
+Message-ID: <249071.patch.bc21130fd0d8@nixpkgs.nixlore.dev>
 In-Reply-To: <249071@nixpkgs.nixlore.dev>
 References: <249071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249071/commits/dd56442d2e22c82c84bd5c34dad2bd64ba9e417c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249071/commits/bc21130fd0d8f5efa28bc69f3a1a2c02710e666f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We updateAutotoolsGnuConfigScriptsHook unconditionally in the native
-bootstrap; there's no reason to conditionalize it here.
+Co-authored-by: John Ericson <git@JohnEricson.me>
 ---
- pkgs/stdenv/cross/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/stdenv/cross/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index cf6a55fec208..b4b853156797 100644
+index b4b853156797..a5ca4f9500ea 100644
 --- a/pkgs/stdenv/cross/default.nix
 +++ b/pkgs/stdenv/cross/default.nix
-@@ -79,11 +79,7 @@ in lib.init bootStages ++ [
+@@ -79,7 +79,7 @@ in lib.init bootStages ++ [
          ++ lib.optionals
               (hostPlatform.isLinux && !buildPlatform.isLinux)
               [ buildPackages.patchelf ]
--        ++ lib.optional
--             (let f = p: !p.isx86 || builtins.elem p.libc [ "musl" "wasilibc" "relibc" ] || p.isiOS || p.isGenode;
--               in f hostPlatform && !(f buildPlatform) )
--             buildPackages.updateAutotoolsGnuConfigScriptsHook
--        ;
-+        ++ [ buildPackages.updateAutotoolsGnuConfigScriptsHook ];
+-        ++ [ buildPackages.updateAutotoolsGnuConfigScriptsHook ];
++        ;
      }));
    })
  
