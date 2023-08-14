@@ -1,86 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.backports-strenum: init at 1.2.4
-Date: Mon, 14 Aug 2023 21:46:22 +0000
-Message-ID: <249207.patch.9bd3f4c03057@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pyoverkiz: 1.9.1 -> 1.10.1
+Date: Mon, 14 Aug 2023 21:46:23 +0000
+Message-ID: <249207.patch.4eceab09f427@nixpkgs.nixlore.dev>
 In-Reply-To: <249207@nixpkgs.nixlore.dev>
 References: <249207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249207/commits/9bd3f4c03057b8e6b8bed7843fc016fdf700014d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249207/commits/4eceab09f427f6d5050dff286902ba728dfd1e11
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../backports-strenum/default.nix             | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/backports-strenum/default.nix
+Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.9.1...v1.10.1
 
-diff --git a/pkgs/development/python-modules/backports-strenum/default.nix b/pkgs/development/python-modules/backports-strenum/default.nix
-new file mode 100644
-index 000000000000..a23a79024a48
---- /dev/null
-+++ b/pkgs/development/python-modules/backports-strenum/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, setuptools-scm
-+, wheel
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "backports-strenum";
-+  version = "1.2.4";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "clbarnes";
-+    repo = "backports.strenum";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-AhAMVawnBMJ45a3mpthUZvqTeqeCB1Uco4MSusLyA4E=";
-+  };
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+    wheel
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "backports.strenum"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Base class for creating enumerated constants that are also subclasses of str";
-+    homepage = "https://github.com/clbarnes/backports.strenum";
-+    license = with licenses; [ psfl ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a69194411de..1dab3acea718 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1211,6 +1211,8 @@ self: super: with self; {
+Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.10.1
+---
+ pkgs/development/python-modules/pyoverkiz/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+index 7f261a3cfd1b..4dae164a0501 100644
+--- a/pkgs/development/python-modules/pyoverkiz/default.nix
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -2,6 +2,7 @@
+ , aiohttp
+ , attrs
+ , backoff
++, backports-strenum
+ , boto3
+ , buildPythonPackage
+ , fetchFromGitHub
+@@ -15,7 +16,7 @@
  
-   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
+ buildPythonPackage rec {
+   pname = "pyoverkiz";
+-  version = "1.9.1";
++  version = "1.10.1";
+   format = "pyproject";
  
-+  backports-strenum = callPackage ../development/python-modules/backports-strenum { };
-+
-   backports-zoneinfo = callPackage ../development/python-modules/backports-zoneinfo { };
+   disabled = pythonOlder "3.7";
+@@ -24,7 +25,7 @@ buildPythonPackage rec {
+     owner = "iMicknl";
+     repo = "python-overkiz-api";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-03tbWCkSAG/aE6hsPxCPuGRFPTiMgkp/tCzWScPW8YE=";
++    hash = "sha256-tb0xU1H1VrWTuObCg1+mFkzawAzrknO3fER7cN2St7U=";
+   };
  
-   bacpypes = callPackage ../development/python-modules/bacpypes { };
+   postPatch = ''
+@@ -37,11 +38,12 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    attrs
+     aiohttp
++    attrs
+     backoff
+-    pyhumps
++    backports-strenum
+     boto3
++    pyhumps
+     warrant-lite
+   ];
+ 
