@@ -1,30 +1,44 @@
-From: "nviets" <nathan.g.viets@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] rPackages.quarto: add quarto to propagatedBuildInputs
-Date: Mon, 14 Aug 2023 16:38:06 +0000
-Message-ID: <249156.patch.fa7ba667dfbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] google-cloud-sql-proxy: 2.7.0 -> 2.7.1
+Date: Mon, 14 Aug 2023 16:38:07 +0000
+Message-ID: <249156.patch.d730f22fdf0d@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/fa7ba667dfbb7be504db7020278c8b73472c5d96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/d730f22fdf0da3eed58bc7b6215ddc5c413a1eef
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/misc/google-cloud-sql-proxy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 853469be7ee3..8d20ce0b2861 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1032,6 +1032,7 @@ let
-     });
+diff --git a/pkgs/tools/misc/google-cloud-sql-proxy/default.nix b/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
+index 7257f411d521..a253d1da6c3f 100644
+--- a/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
++++ b/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
+@@ -5,18 +5,18 @@
  
-     quarto = old.quarto.overrideAttrs (attrs: {
-+      propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ pkgs.quarto ];
-       postPatch = ''
-         substituteInPlace "R/quarto.R" \
-           --replace "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = NA)" "path_env <- Sys.getenv(\"QUARTO_PATH\", unset = '${lib.getBin pkgs.quarto}/bin/quarto')"
+ buildGoModule rec {
+   pname = "google-cloud-sql-proxy";
+-  version = "2.7.0";
++  version = "2.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "GoogleCloudPlatform";
+     repo = "cloud-sql-proxy";
+     rev = "v${version}";
+-    hash = "sha256-4PB9Eaqb8teF+gmiHD2VAIFnxqiK2Nb0u+xSNAM8iMs=";
++    hash = "sha256-8UoAN5z84gGV869AgOWGrC92NdEnkw5b6QME4QKQ/mM=";
+   };
+ 
+   subPackages = [ "." ];
+ 
+-  vendorHash = "sha256-LaI7IdSyB7ETTjqIcIPDf3noEbvwlN3+KqrkSm8B6m8=";
++  vendorHash = "sha256-S2bt015AD25K6yrVGK3qv8Gq2fVifVV0AVBSt/8V9So=";
+ 
+   preCheck = ''
+     buildFlagsArray+="-short"
