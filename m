@@ -1,43 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.zeroconf: 0.79.0 -> 0.80.0
-Date: Mon, 14 Aug 2023 20:50:38 +0000
-Message-ID: <249199.patch.7d988081a8d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.librespot: relax all requirements
+Date: Mon, 14 Aug 2023 20:50:39 +0000
+Message-ID: <249199.patch.184ef4c61c15@nixpkgs.nixlore.dev>
 In-Reply-To: <249199@nixpkgs.nixlore.dev>
 References: <249199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249199/commits/7d988081a8d3122410d328823345f5947245e629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249199/commits/184ef4c61c15156cb69ef7eea5f336590ae1391a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jstasiak/python-zeroconf/compare/refs/tags/0.79.0...0.80.0
-
-Changelog: https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.80.0
 ---
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/librespot/default.nix      | 22 ++++++++-----------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index 3c5e81813c40..10e7cc86b84f 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/librespot/default.nix b/pkgs/development/python-modules/librespot/default.nix
+index 21a25729fa4b..97277f68a981 100644
+--- a/pkgs/development/python-modules/librespot/default.nix
++++ b/pkgs/development/python-modules/librespot/default.nix
+@@ -1,15 +1,15 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
+ , defusedxml
++, fetchFromGitHub
+ , protobuf
++, pycryptodomex
++, pyogg
++, pytestCheckHook
+ , pythonRelaxDepsHook
++, requests
+ , websocket-client
+-, pyogg
+ , zeroconf
+-, requests
+-, pycryptodomex
+-, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.79.0";
-+  version = "0.80.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-mIAWh5W8iDsSRTyIEot4xsLK5409tq7u/x6ULJS/bDE=";
-+    hash = "sha256-+NxLQGgTFHOPyOs8yoZvtZj0D42V6qma+PHgTGwPJsg=";
+@@ -20,10 +20,12 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "kokarare1212";
+     repo = "librespot-python";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-k9qVsxjRlUZ7vCBx00quiAR7S+YkfyoZiAKVnOOG4xM=";
    };
  
++  pythonRelaxDeps = true;
++
    nativeBuildInputs = [
+     pythonRelaxDepsHook
+   ];
+@@ -38,13 +40,6 @@ buildPythonPackage rec {
+     zeroconf
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "protobuf"
+-    "pyogg"
+-    "requests"
+-    "zeroconf"
+-  ];
+-
+   # Doesn't include any tests
+   doCheck = false;
+ 
+@@ -55,6 +50,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Open Source Spotify Client";
+     homepage = "https://github.com/kokarare1212/librespot-python";
++    changelog = "https://github.com/kokarare1212/librespot-python/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ onny ];
+   };
