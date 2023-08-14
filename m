@@ -1,58 +1,43 @@
-From: "skyrgobbler" <skyrgobbler@users.noreply.github.com>
+From: "ruuda" <ruuda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ostree-aarch64-unknown-linux-gnu-2023.2
-Date: Mon, 14 Aug 2023 19:21:53 +0000
-Message-ID: <249177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-fuzz: 0.11.0 -> 0.11.2
+Date: Mon, 14 Aug 2023 19:21:58 +0000
+Message-ID: <249178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249177
-X-GitHub-Login: skyrgobbler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249178
+X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. `nix build nixpkgs#legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.ostree`
+Update to 0.11.2.
 
-### Build log
+ * [Changelog for 0.11.2](https://github.com/rust-fuzz/cargo-fuzz/blob/a860fd92bc183f1fed45583aa78691b684e80576/CHANGELOG.md#0112)
+ * [Changelog for 0.11.1](https://github.com/rust-fuzz/cargo-fuzz/blob/a860fd92bc183f1fed45583aa78691b684e80576/CHANGELOG.md#0111)
 
-```
-       last 10 log lines:
-       >     self.compiler.preprocess(source=source,
-       >   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/distutils/unixccompiler.py", line 109, in preprocess
-       >     raise CompileError(msg)
-       > distutils.errors.CompileError: command 'gcc' failed: No such file or directory
-       > make[2]: *** [/nix/store/8xjsffchr95bdirp0xaflc5nqv9d5qaf-gobject-introspection-aarch64-unknown-linux-gnu-1.76.1-dev/share/gobject-introspection-1.0/Makefile.introspection:156: OSTree-1.0.gir] Error 1
-       > make[2]: *** Waiting for unfinished jobs....
-       > make[2]: Leaving directory '/build/libostree-2023.2'
-       > make[1]: *** [Makefile:7822: all-recursive] Error 1
-       > make[1]: Leaving directory '/build/libostree-2023.2'
-       > make: *** [Makefile:3181: all] Error 2
-```
-Full log at
-[log.log](https://github.com/NixOS/nixpkgs/files/12338861/log.log)
+## Things done
 
-
-### Additional context
-
-Whilst trying to compile a patched linux kernel for the ClockworkPi DevTerm A06 I was getting issues when cross compiling from x86_64-linux when getting to the ostree build. Interestingly if I do an emulated compilation (`nix build nixpkgs#legacyPackages.aarch64-linux.ostree`) the compilation succeeds, but I can't use this output in the full cross compilation of the linux kernel.
-
-### Notify maintainers
-
-@copumpkin @figsoda 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.7, NixOS, 23.11 (Tapir), 23.11.20230802.4a56ce9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249177
+GitHub: https://github.com/NixOS/nixpkgs/pull/249178
+base-commit: b91a4d8db46ea70cf37a4acf3c3818a2b791ddfe
