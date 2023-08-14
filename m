@@ -1,105 +1,42 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] nixos/iso-image: Remove leftover false dichotomy between console/serial
-Date: Mon, 14 Aug 2023 23:52:55 +0000
-Message-ID: <249218.patch.2de1bd778ccc@nixpkgs.nixlore.dev>
-In-Reply-To: <249218@nixpkgs.nixlore.dev>
-References: <249218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] budgie.budgie-backgrounds: 1.0 -> 2.0
+Date: Mon, 14 Aug 2023 23:53:59 +0000
+Message-ID: <249219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249218/commits/2de1bd778ccc90cef078970106bf7fc67fb23c54
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249219
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relying on the built-in UEFI console here was already necessary, so we
-are losing nothing by removing the needless `serial` call, which hung
-some systems.
+## Description of changes
 
-This also makes the implementation much easier to understand.
+https://github.com/BuddiesOfBudgie/budgie-backgrounds/releases/tag/v2.0
 
-Also, no ugly-font menu anymore!
+https://github.com/BuddiesOfBudgie/budgie-backgrounds/compare/v1.0...v2.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/installer/cd-dvd/iso-image.nix | 38 ++++++--------------
- 1 file changed, 10 insertions(+), 28 deletions(-)
-
-diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-index 2b70b75d7ccd..0b5135c088ea 100644
---- a/nixos/modules/installer/cd-dvd/iso-image.nix
-+++ b/nixos/modules/installer/cd-dvd/iso-image.nix
-@@ -200,25 +200,13 @@ let
-       "auto"
-     ]}
- 
--    # Fonts can be loaded?
--    # (This font is assumed to always be provided as a fallback by NixOS)
--    if loadfont (\$root)/EFI/boot/unicode.pf2; then
--      set with_fonts=true
--    fi
--    if [ "\$textmode" != "true" -a "\$with_fonts" == "true" ]; then
--      # Use graphical term, it can be either with background image or a theme.
--      # input is "console", while output is "gfxterm".
--      # Otherwise the failure mode is to not even enable gfxterm.
--      # Note that "with_serial" relies on the EFI console.
--      if test "\$with_serial" == "yes"; then
--        terminal_output console
--        terminal_input  console
--      else
--        terminal_output gfxterm
--        terminal_input  console
--      fi
-+    if [ "\$textmode" == "false" ]; then
-+      terminal_output gfxterm
-+      terminal_input  console
-     else
--      # Sets colors for the non-graphical term.
-+      terminal_output console
-+      terminal_input  console
-+      # Sets colors for console term.
-       set menu_color_normal=cyan/blue
-       set menu_color_highlight=white/blue
-     fi
-@@ -288,6 +276,9 @@ let
-       "search_fs_uuid"
-       "search_fs_file"
-       "echo"
-+
-+      # We're not using it anymore, but we'll leave it in so it can be used
-+      # by user, with the console using "C"
-       "serial"
- 
-       # Graphical mode stuff
-@@ -330,17 +321,10 @@ let
- 
-     cat <<EOF > $out/EFI/boot/grub.cfg
- 
--    set with_fonts=false
-     set textmode=${boolToString (config.isoImage.forceTextMode)}
--    # If you want to use serial for "terminal_*" commands, you need to set one up:
--    #   Example manual configuration:
--    #    → serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1
--    # This uses the defaults, and makes the serial terminal available.
--    set with_serial=no
--    export with_serial
--    clear
-     set timeout=${toString grubEfiTimeout}
- 
-+    clear
-     # This message will only be viewable on the default (UEFI) console.
-     echo ""
-     echo "Loading graphical boot menu..."
-@@ -352,14 +336,12 @@ let
- 
-     hiddenentry 'Text mode' --hotkey 't' {
-       loadfont (\$root)/EFI/boot/unicode.pf2
--      set with_serial=yes
-       set textmode=true
-       terminal_output console
-     }
-     hiddenentry 'GUI mode' --hotkey 'g' {
-       $(find ${config.isoImage.grubTheme} -iname '*.pf2' -printf "loadfont (\$root)/EFI/boot/grub-theme/%P\n")
-       set textmode=false
--      set with_serial=no
-       terminal_output gfxterm
-     }
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/249219
+base-commit: b20308c5082474161a4f64ac2487fa5b04c8fc5f
