@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 14:53:54 +0000
-Message-ID: <245243.c1677483497@nixpkgs.nixlore.dev>
-In-Reply-To: <245243@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update metadata for geos
+Date: Mon, 14 Aug 2023 15:51:11 +0000
+Message-ID: <245468.c1677597400@nixpkgs.nixlore.dev>
+In-Reply-To: <245468@nixpkgs.nixlore.dev>
+References: <245468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#issuecomment-1677483497
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245468#issuecomment-1677597400
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-08-14-documentation-team-meeting-notes-72/31722/1
+I think this should target the master branch.
