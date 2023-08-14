@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2,gtk3: rename derivation name
-Date: Mon, 14 Aug 2023 20:01:05 +0000
-Message-ID: <246248.c1677978264@nixpkgs.nixlore.dev>
-In-Reply-To: <246248@nixpkgs.nixlore.dev>
-References: <246248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious: unstable-2023-06-06 -> unstable-2023-08-07
+Date: Mon, 14 Aug 2023 21:18:23 +0000
+Message-ID: <246447.rc1293979464@nixpkgs.nixlore.dev>
+In-Reply-To: <246447.rc1293849564@nixpkgs.nixlore.dev>
+References: <246447@nixpkgs.nixlore.dev> <246447.rc1293849564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246248#issuecomment-1677978264
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447#discussion_r1293979464
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The schemadir is Nixpkgs-specific thing so it should be fine to change it.
+> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+> @@ -7,29 +7,60 @@ let
+> [...]
+> +      ''
+> +      # optional extra settings file
+> +      + lib.optionalString (cfg.extraSettingsFile != null) ''
+> +        configParts+=("$(cat "${cfg.extraSettingsFile})")
+> +      ''
+> +      # explicitly specified hmac key file
+> +      + lib.optionalString (cfg.hmacKeyFile != null) ''
+> +        configParts+=("$(cat "${cfg.hmacKeyFile})")
+
+Good catch, the quoting is indeed wrong. I do need `cat` though, because `jq` needs the file contents, not the file names in the final merge step.
