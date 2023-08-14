@@ -1,45 +1,50 @@
-From: "emilylange" <git@emilylange.de>
+From: "Mikhail Klementev" <blame@dumpstack.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] grafana-agent: 0.37.1 -> 0.37.2
-Date: Mon, 14 Aug 2023 16:38:01 +0000
-Message-ID: <249156.patch.cdd72ceba4dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] out-of-tree: 2.0.4 > 2.1.1
+Date: Mon, 14 Aug 2023 16:38:02 +0000
+Message-ID: <249156.patch.08634778a0b9@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/cdd72ceba4dc9cfcc01e925ade2ab69818d5aa39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/08634778a0b9e89ed3bec900d58b7e435df7d8e4
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/agent/releases/tag/v0.37.2
-https://github.com/grafana/agent/blob/v0.37.2/CHANGELOG.md
-diff: https://github.com/grafana/agent/compare/v0.37.1...v0.37.2
 ---
- pkgs/servers/monitoring/grafana-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/out-of-tree/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index 458c84a7bd4a..96ec5a8d21d6 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/development/tools/out-of-tree/default.nix b/pkgs/development/tools/out-of-tree/default.nix
+index 0fa12e417eda..a96156ca7109 100644
+--- a/pkgs/development/tools/out-of-tree/default.nix
++++ b/pkgs/development/tools/out-of-tree/default.nix
+@@ -1,15 +1,15 @@
+-{ lib, buildGoModule, fetchgit, qemu, docker, which, makeWrapper }:
++{ lib, buildGoModule, fetchgit, qemu, podman, makeWrapper }:
  
  buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.37.1";
-+  version = "0.37.2";
+   pname = "out-of-tree";
+-  version = "2.0.4";
++  version = "2.1.1";
  
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "agent";
-     rev = "v${version}";
--    hash = "sha256-0agQAz/oR6hrokAAjCLMcDrR6/f4r0BJgQHWZvGqWAE=";
-+    hash = "sha256-LeXJ//WbvlOtlomzws3Aa2FE9D4D4KF5iCjPyFyExig=";
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   src = fetchgit {
+     rev = "refs/tags/v${version}";
+     url = "https://code.dumpstack.io/tools/${pname}.git";
+-    sha256 = "sha256-D2LiSDnF7g1h0XTulctCnZ+I6FZSLA0XRd9LQLOMP9c=";
++    sha256 = "sha256-XzO8NU7A5m631PjAm0F/K7qLrD+ZDSdHXaNowGaZAPo=";
    };
  
--  vendorHash = "sha256-GfIzZ0fuRrlYLbGbYVE1HzMZfszokfixG+YVqkTyaQE=";
-+  vendorHash = "sha256-DKFXJ+1EE/92BOoGVit7ZK6U2HL8JyG9HqcA8ww3mtA=";
-   proxyVendor = true; # darwin/linux hash mismatch
+   vendorHash = "sha256-p1dqzng3ak9lrnzrEABhE1TP1lM2Ikc8bmvp5L3nUp0=";
+@@ -18,7 +18,7 @@ buildGoModule rec {
  
-   frontendYarnOfflineCache = fetchYarnDeps {
+   postFixup = ''
+     wrapProgram $out/bin/out-of-tree \
+-      --prefix PATH : "${lib.makeBinPath [ qemu ]}"
++      --prefix PATH : "${lib.makeBinPath [ qemu podman ]}"
+   '';
+ 
+   meta = with lib; {
