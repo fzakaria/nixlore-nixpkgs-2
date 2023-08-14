@@ -1,21 +1,42 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: omnisharp-roslyn: Can't find dotnet runtime
-Date: Mon, 14 Aug 2023 09:31:13 +0000
-Message-ID: <249075.c1676996694@nixpkgs.nixlore.dev>
-In-Reply-To: <249075@nixpkgs.nixlore.dev>
-References: <249075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.flux-led: 1.0.1 -> 1.0.2
+Date: Mon, 14 Aug 2023 09:33:45 +0000
+Message-ID: <249083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249075#issuecomment-1676996694
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I am not the only one having this issue
+Diff: https://github.com/Danielhiversen/flux_led/compare/refs/tags/1.0.1...1.0.2
 
-I talked about this in the PR that introduced the bug (https://github.com/NixOS/nixpkgs/pull/235041#issuecomment-1664072919).
+Changelog: https://github.com/Danielhiversen/flux_led/releases/tag/1.0.2
 
-I have made a proof of concept for a fix: https://github.com/TomaSajt/nixpkgs/commit/ed60ed3562fd9497a0cbae6208ee6a94cf277b9e
+## Description of changes
 
-I will open a PR for this, now that I know that I am not the only one experiencing this.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249083
+base-commit: d03b899c289e3f3f030260f02bdfa0b70b0aff0b
