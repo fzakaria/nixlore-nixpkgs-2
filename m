@@ -1,39 +1,68 @@
-From: "Florian Warzecha" <liketechnik@disroot.org>
+From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] wb32-dfu-updater: apply suggestions from code review
-Date: Mon, 14 Aug 2023 16:37:53 +0000
-Message-ID: <249156.patch.68c2e23dc6b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] coursier: Fix LD path for libz.so.1
+Date: Mon, 14 Aug 2023 16:37:54 +0000
+Message-ID: <249156.patch.0a090e789d82@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/68c2e23dc6b9499893d45cbb619a2b7bebea8a1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/0a090e789d822f9f50882f1aa58abd111aa7d414
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
- pkgs/by-name/wb/wb32-dfu-updater/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/tools/coursier/default.nix | 22 +++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/wb/wb32-dfu-updater/package.nix b/pkgs/by-name/wb/wb32-dfu-updater/package.nix
-index df040c3a7112..fb144b7d6e2b 100644
---- a/pkgs/by-name/wb/wb32-dfu-updater/package.nix
-+++ b/pkgs/by-name/wb/wb32-dfu-updater/package.nix
-@@ -1,5 +1,4 @@
--{ callPackage
--, lib
-+{ lib
- , stdenv
- , fetchFromGitHub
- , cmake
-@@ -14,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "WestberryTech";
-     repo = finalAttrs.pname;
-     rev = finalAttrs.version;
--    sha256 = "sha256-DKsDVO00JFhR9hIZksFVJLRwC6PF9LCRpf++QywFO2w=";
-+    hash = "sha256-DKsDVO00JFhR9hIZksFVJLRwC6PF9LCRpf++QywFO2w=";
+diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
+index f768064fbe87..61aec684a1ec 100644
+--- a/pkgs/development/tools/coursier/default.nix
++++ b/pkgs/development/tools/coursier/default.nix
+@@ -1,21 +1,34 @@
+ { lib, stdenv, fetchurl, makeWrapper, jre, writeScript, common-updater-scripts
+-, coreutils, git, gnused, nix, nixfmt }:
++, coreutils, git, gnused, nix, zlib }:
+ 
++let
++  libPath = lib.makeLibraryPath [
++    zlib # libz.so.1
++  ];
++in
+ stdenv.mkDerivation rec {
+   pname = "coursier";
+   version = "2.1.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
+-    sha256 = "aih4gkfSFTyZtw61NfB2JcNjfmxYWi1kWNGooI+110E=";
++    hash = "sha256-aih4gkfSFTyZtw61NfB2JcNjfmxYWi1kWNGooI+110E=";
    };
  
-   nativeBuildInputs = [ cmake ];
++  dontUnpack = true;
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  buildCommand = ''
++  installPhase = ''
++    runHook preInstall
++
+     install -Dm555 $src $out/bin/cs
+     patchShebangs $out/bin/cs
+-    wrapProgram $out/bin/cs --prefix PATH ":" ${jre}/bin
++    wrapProgram $out/bin/cs \
++      --prefix PATH ":" ${lib.makeBinPath [ jre ]} \
++      --prefix LD_LIBRARY_PATH ":" ${libPath}
++
++    runHook postInstall
+   '';
+ 
+   passthru.updateScript = writeScript "update.sh" ''
+@@ -38,5 +51,6 @@ stdenv.mkDerivation rec {
+     description = "Scala library to fetch dependencies from Maven / Ivy repositories";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ adelbertc nequissimus ];
++    platforms = platforms.all;
+   };
+ }
