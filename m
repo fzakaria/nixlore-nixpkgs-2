@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yuzu: 1515 -> 1522, yuzu-ea: 3788 -> 3805
-Date: Mon, 14 Aug 2023 10:50:36 +0000
-Message-ID: <249055.merged.1692010236@nixpkgs.nixlore.dev>
-In-Reply-To: <249055@nixpkgs.nixlore.dev>
-References: <249055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.customisation.makeScope: Make `overrideScope` consistent with `makeScopeWithSplicing`
+Date: Mon, 14 Aug 2023 10:54:54 +0000
+Message-ID: <248988.rc1293314814@nixpkgs.nixlore.dev>
+In-Reply-To: <248988.rc1292940144@nixpkgs.nixlore.dev>
+References: <248988@nixpkgs.nixlore.dev> <248988.rc1292940144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249055
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248988#discussion_r1293314814
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aca019905a3fe451c77a50d39dfcc6daa04e7aa7.
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -269,9 +269,8 @@ rec {
+>      let self = f self // {
+>            newScope = scope: newScope (self // scope);
+>            callPackage = self.newScope {};
+> -          overrideScope = g: lib.warn
+> -            "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: super: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern."
+> -            (makeScope newScope (lib.fixedPoints.extends (lib.flip g) f));
+> +          overrideScope = g: makeScope newScope (lib.fixedPoints.extends g f);
+> +          # Add a warning after 23.11 and remove after 24.05.
+
+Agree.  Looks like this was resolved in the latest push.
