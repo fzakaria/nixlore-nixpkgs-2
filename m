@@ -1,35 +1,72 @@
 From: "Roman Timushev" <rtimush@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] maintainers: add rtimush
-Date: Mon, 14 Aug 2023 16:38:22 +0000
-Message-ID: <249156.patch.eac529065ac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] scala-update: init at 0.2.2
+Date: Mon, 14 Aug 2023 16:38:23 +0000
+Message-ID: <249156.patch.6c1485eaa578@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/eac529065ac9462e2a8bd49002484dd0a999d692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/6c1485eaa578fef7372284065f30f84fbab0cb5d
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/sc/scala-update/package.nix | 47 ++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scala-update/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7776132cf5b6..6c834689f3c7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15226,6 +15226,12 @@
-     githubId = 47790121;
-     name = "Ryan Burns";
-   };
-+  rtimush = {
-+    email = "rtimush@gmail.com";
-+    github = "rtimush";
-+    githubId = 831307;
-+    name = "Roman Timushev";
+diff --git a/pkgs/by-name/sc/scala-update/package.nix b/pkgs/by-name/sc/scala-update/package.nix
+new file mode 100644
+index 000000000000..d15292c4d32e
+--- /dev/null
++++ b/pkgs/by-name/sc/scala-update/package.nix
+@@ -0,0 +1,47 @@
++{ lib, stdenv, coursier, buildGraalvmNativeImage }:
++
++let
++  baseName = "scala-update";
++  version = "0.2.2";
++  deps = stdenv.mkDerivation {
++    name = "${baseName}-deps-${version}";
++    buildCommand = ''
++      export COURSIER_CACHE=$(pwd)
++      ${coursier}/bin/cs fetch io.github.kitlangton:scala-update_2.13:${version} > deps
++      mkdir -p $out/share/java
++      cp $(< deps) $out/share/java/
++    '';
++    outputHashMode = "recursive";
++    outputHashAlgo = "sha256";
++    outputHash = "kNnFzzHn+rFq4taqRYjBYaDax0MHW+vIoSFVN3wxA8M=";
 +  };
-   rtreffer = {
-     email = "treffer+nixos@measite.de";
-     github = "rtreffer";
++in buildGraalvmNativeImage {
++  pname = baseName;
++  inherit version;
++
++  buildInputs = [ deps ];
++
++  src = "${deps}/share/java/${baseName}_2.13-${version}.jar";
++
++  extraNativeImageBuildArgs =
++    [ "--no-fallback" "--enable-url-protocols=https" "update.Main" ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    native-image ''${nativeImageBuildArgs[@]} -cp $(JARS=("${deps}/share/java"/*.jar); IFS=:; echo "''${JARS[*]}")
++
++    runHook postBuild
++  '';
++
++  installCheckPhase = ''
++    $out/bin/${baseName} --version | grep -q "${version}"
++  '';
++
++  meta = with lib; {
++    description = "Update your Scala dependencies interactively";
++    homepage = "https://github.com/kitlangton/scala-update";
++    license = licenses.asl20;
++    maintainers = [ maintainers.rtimush ];
++  };
++}
