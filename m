@@ -1,21 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 06:44:43 +0000
-Message-ID: <245243.c1676767107@nixpkgs.nixlore.dev>
-In-Reply-To: <245243@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 07:44:03 +0000
+Message-ID: <245243.rc1293085752@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#issuecomment-1676767107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293085752
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice work! Good to see this happening.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -1,77 +1,193 @@
+> -# How to contribute
+> +# Contributing to Nixpkgs
+> +
+> +This document is for people wanting to contribute to the implementation of Nixpkgs.
+> +This involves interacting with implementation changes that are proposed using [GitHub](https://github.com/) [pull requests](https://docs.github.com/pull-requests) to the [Nixpkgs](https://github.com/nixos/nixpkgs/) repository (which you're in right now).
+> +
+> +As such, a GitHub account is required, which you can sign up for [here](https://github.com/signup).
 
-> * Various sections in the Nixpkgs manual for contributing to specific parts, like [this one](https://github.com/NixOS/nixpkgs/blob/58b1c722f70fff9e967f140f714f19022cc219d1/doc/languages-frameworks/python.section.md#contributing-contributing) for Python (which has taken the `#contributing` anchor..), or [this one](https://github.com/NixOS/nixpkgs/blob/58b1c722f70fff9e967f140f714f19022cc219d1/doc/languages-frameworks/r.section.md#updating-the-package-set-updating-the-package-set) for R
+We had contributors mailing patches, but it was rare https://discourse.nixos.org/c/inbox/16.
 
-As an example, where would the Python-specific contributing part go to? `**/README.md`? And how is that to be discovered then by say somebody new that wants to contribute? I suggest having a section in `CONTRIBUTING.md`, like the Nixpkgs manual, that covers the larger/common languages/frameworks, essentially just linking to the corresponding `README.md`.
-
-Maybe after that we could use a tool (e.g. sphinx or whatever we use now for the manual) to compile the various `README.md` into a contributing manual.
+Maybe we can phrase it in such way that generally speaking GitHub is recommended but not required.
