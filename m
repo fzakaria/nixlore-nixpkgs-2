@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy change: pushing to protected branches is now blocked
-Date: Mon, 14 Aug 2023 14:48:51 +0000
-Message-ID: <249117.c1677468093@nixpkgs.nixlore.dev>
-In-Reply-To: <249117@nixpkgs.nixlore.dev>
-References: <249117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_rssh: unstable-2023-03-18 -> 1.1.0
+Date: Mon, 14 Aug 2023 14:54:27 +0000
+Message-ID: <249074.r1577029995@nixpkgs.nixlore.dev>
+In-Reply-To: <249074@nixpkgs.nixlore.dev>
+References: <249074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249117#issuecomment-1677468093
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249074#pullrequestreview-1577029995
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> which already [almost never](https://github.com/tweag/rfcs/blob/no-direct-pushes/rfcs/0156-no-direct-pushes.md#direct-pushes-listing) happens anyways.
+Approved.
 
-Link is 404.
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
