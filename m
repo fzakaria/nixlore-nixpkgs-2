@@ -1,17 +1,24 @@
-From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-desktop: add missing gsettings schemas on kaccess
-Date: Mon, 14 Aug 2023 13:08:57 +0000
-Message-ID: <243088.c1677285310@nixpkgs.nixlore.dev>
-In-Reply-To: <243088@nixpkgs.nixlore.dev>
-References: <243088@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 13:09:47 +0000
+Message-ID: <243088.rc1293438172@nixpkgs.nixlore.dev>
+In-Reply-To: <243088.patch.a37e23c8caef@nixpkgs.nixlore.dev>
+References: <243088@nixpkgs.nixlore.dev> <243088.patch.a37e23c8caef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243088#issuecomment-1677285310
-X-GitHub-Login: Alper-Celik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243088#discussion_r1293438172
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Final nit: can you fix the spelling of "access" everywhere? It's two C's and two S's.
+> diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+> @@ -58,7 +58,14 @@
+>  , runCommandLocal
+>  , makeWrapper
+>  }:
+> -
+> +let
+> +  # run gsettings with desktop schemas for using in "kcm_accces" kcm
 
-sorry if i am missing but it looks like every access is written with like "access"
+Here
