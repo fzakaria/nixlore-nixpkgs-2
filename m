@@ -1,27 +1,23 @@
-From: "swesterfeld" <swesterfeld@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gst123: init at 0.4.1
-Date: Mon, 14 Aug 2023 12:54:12 +0000
-Message-ID: <248105.rc1293421884@nixpkgs.nixlore.dev>
-In-Reply-To: <248105.rc1292685985@nixpkgs.nixlore.dev>
-References: <248105@nixpkgs.nixlore.dev> <248105.rc1292685985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
+Date: Mon, 14 Aug 2023 13:07:35 +0000
+Message-ID: <248547.c1677283308@nixpkgs.nixlore.dev>
+In-Reply-To: <248547@nixpkgs.nixlore.dev>
+References: <248547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248105#discussion_r1293421884
-X-GitHub-Login: swesterfeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1677283308
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/gst123/default.nix b/pkgs/applications/audio/gst123/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +, pkg-config
-> +, wrapGAppsHook
-> +, gst_all_1
-> +, gtk3
-> +, ncurses
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+@amjoseph-nixpkgs
 
-Well, I am not really the right person to give a useful opinion on whether using `rec` or `finalAttrs` is better for new packages, but I changed it now.
+> If upstream changes that block of code that was copy-pasted, are we going to notice and change our copy? What if they fix an LPE there?
+
+Yes, I think I fixed that locally similarly to your suggestion above, re-building to check now.
+
+> Could we have this patch controlled by an off-by-default flag, build an extra copy `glibc-with-ld-fallback`, and pass `--set-interpreter ${glibc-with-ld-fallback}/bin/ld.so` when `patchelf`ing said video games? It sounds like this feature is intended for relatively-leaf-like nodes of the package graph.
+
+Sure, a separate `glibc` will solve Steam issues. But doing this to the default `glibc` also allows to cheaply replace `libpulse` with https://github.com/oxij/libcardiacarrest at build-time and then replace back with `libpulse` on per-app basis at runtime, for instance.
