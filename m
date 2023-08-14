@@ -1,46 +1,30 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxPackages.nvidia_x11.settings: fix runpath
-Date: Mon, 14 Aug 2023 17:01:54 +0000
-Message-ID: <249158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackage.nvidia_x11*: Remove another nvidia-settings library
+Date: Mon, 14 Aug 2023 17:01:55 +0000
+Message-ID: <249158.patch.877980c41089@nixpkgs.nixlore.dev>
+In-Reply-To: <249158@nixpkgs.nixlore.dev>
+References: <249158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249158/commits/877980c41089488cc5eb9684e127c998dcbfd932
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow up for #248128
-
-While that fixes the crashes, it does not have full functionality without a way to find `libnvidia-ml`.
-
-However just using `addOpenGLRunpath` does not work since the driver also published a version of the library that doesn't have the above-mentioned fix.
-
-So this PR both removes that broken library and adds the driver runpath to `nvidia-settings`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249158
-base-commit: 6221aed0d178321afb7be995ec83a0a5c9b1f514
+ pkgs/os-specific/linux/nvidia-x11/builder.sh | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+index 07a9961a1bab..b7824f209776 100755
+--- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
++++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
+@@ -64,6 +64,7 @@ installPhase() {
+     for i in $lib32 $out; do
+         rm -f $i/lib/lib{glx,nvidia-wfb}.so.* # handled separately
+         rm -f $i/lib/libnvidia-gtk* # built from source
++        rm -f $i/lib/libnvidia-wayland-client* # built from source
+         if [ "$useGLVND" = "1" ]; then
+             # Pre-built libglvnd
+             rm $i/lib/lib{GL,GLX,EGL,GLESv1_CM,GLESv2,OpenGL,GLdispatch}.so.*
