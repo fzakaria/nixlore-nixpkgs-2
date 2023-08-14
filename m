@@ -1,26 +1,35 @@
-From: "nadanke" <nadanke@users.noreply.github.com>
+From: "whentze" <whentze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gpu-screen-recorder requires libcuda.so.1
+Subject: Should `security.pki.caCertificateBlacklist` warn instead of error when encountering certificates not in the trust store?
 Date: Mon, 14 Aug 2023 09:16:06 +0000
-Message-ID: <249079@nixpkgs.nixlore.dev>
+Message-ID: <249080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249079
-X-GitHub-Login: nadanke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249080
+X-GitHub-Login: whentze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-When installing and then trying to run gpu-screen-recorder like
-`gpu-screen-recorder -w DP-1 -c mp4 -f 60 -o test.mkv`
 
-I get: `/run/current-system/sw/bin/gpu-screen-recorder: error while loading shared libraries: libcuda.so.1: cannot open shared object file: No such file or directory`
+You can use [security.pki.caCertificateBlacklist](https://search.nixos.org/options?channel=23.05&show=security.pki.caCertificateBlacklist&from=0&size=50&sort=relevance&type=packages&query=caCertificateBlacklist) to opt out of importing certain certificates from Mozilla's trust store. This is a very useful option for people who want to be extra cautious.
 
-On a AMD 7900 XTX, so no nvidia drivers or CUDA installed. When doing `services.xserver.videoDrivers = [ "nvidia" ];` the library is found, but no cuda device can be initialized.
+However, if a certificate that's on the blocklist gets removed by upstream (which is quite common, the lesser-known and lesser-trustworthy CAs are both the most likely to get blocklisted and to get removed upstream), the module will give a build error like this:
 
-This same command worked when used with the same hardware on Arch.
+```
+Certs in blocklist but not in cert store: {'Hongkong Post Root CA 1'}
+```
 
-I noticed that the [nix file for the package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/gpu-screen-recorder/default.nix) does some stuff with a `libcuda.so` (no `.1`)
+In practice, this has some quite regrettable consequences. Folks who are proactive about CA management are punished by frequent breakage when they update nixpkgs. Worse: if you then remove those CAs from the blocklist, everything builds fine, but if the CAs are re-added to the original trust store (for instance because you downgraded nixpkgs again) you will silently start trusting them again! It is also highly inconvenient for anybody trying to write re-usable NixOS modules using this option that are supposed to work on several NixOS releases.
+
+I think it would be much better if this was a warning, not a build error.
+
+This behavior is inherited from `buildcatrust`: https://github.com/lukegb/buildcatrust/blob/2f613c36ddb3d0e032d2e145fe05bc4c7eb3d7d9/buildcatrust/cli.py#L128
+Therefore, we might have to carry more patches for that if we want to change it.
+
+### Notify maintainers
+
+This module doesn't seem to have any maintainers declared.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249079
+GitHub: https://github.com/NixOS/nixpkgs/issues/249080
