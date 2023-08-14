@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] ggshield: 1.19.1 -> 1.20.0
-Date: Mon, 14 Aug 2023 16:38:43 +0000
-Message-ID: <249156.patch.66352bf49901@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] checkov: 2.5.10 -> 2.5.13
+Date: Mon, 14 Aug 2023 16:38:44 +0000
+Message-ID: <249156.patch.f5c1a11d5d6a@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/66352bf4990162fe5097032b4615f24748543139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/f5c1a11d5d6a639c7f262c09308dd0dd3f9a77fb
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GitGuardian/ggshield/compare/refs/tags/v1.19.1...v1.20.0
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.5.10...2.5.13
 
-Changelog: https://github.com/GitGuardian/ggshield/blob/1.20.0/CHANGELOG.md
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.5.13
 ---
- pkgs/tools/security/ggshield/default.nix | 4 ++--
+ pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/ggshield/default.nix b/pkgs/tools/security/ggshield/default.nix
-index f2cf2e9050d8..e24aff905f12 100644
---- a/pkgs/tools/security/ggshield/default.nix
-+++ b/pkgs/tools/security/ggshield/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index e38475acf806..efb0f9790a76 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -22,14 +22,14 @@ with py.pkgs;
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "ggshield";
--  version = "1.19.1";
-+  version = "1.20.0";
-   format = "pyproject";
+ buildPythonApplication rec {
+   pname = "checkov";
+-  version = "2.5.10";
++  version = "2.5.13";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "GitGuardian";
-     repo = "ggshield";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yAH1MWviOfo5m7esvnm6KlcQeS62aIqgFD4hzBMbHVU=";
-+    hash = "sha256-J2kz8PcR6f7u9+pI1jGAYCakSwj0/WKskQLWuYC5+Hs=";
+     owner = "bridgecrewio";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0S4sNJv3kWgZGK40xBVJ3n4PGS7ms2pJap2nyWnK4Mg=";
++    hash = "sha256-s8FG7LgcMro7nUDpJWwyXaBqjgdvV8QVZvvHfMUbIEA=";
    };
  
-   pythonRelaxDeps = true;
+   patches = [
