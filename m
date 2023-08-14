@@ -1,25 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sagikazarmark" <sagikazarmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fcitx5: pass FCITX_ADDON_DIRS to fcitx5-qt via configtool
-Date: Mon, 14 Aug 2023 09:06:11 +0000
-Message-ID: <246319.rc1293197879@nixpkgs.nixlore.dev>
-In-Reply-To: <246319.rc1293134575@nixpkgs.nixlore.dev>
-References: <246319@nixpkgs.nixlore.dev> <246319.rc1293134575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oapi-codegen: 1.13.0 -> 1.13.3
+Date: Mon, 14 Aug 2023 09:07:25 +0000
+Message-ID: <246450.c1676961445@nixpkgs.nixlore.dev>
+In-Reply-To: <246450@nixpkgs.nixlore.dev>
+References: <246450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246319#discussion_r1293197879
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246450#issuecomment-1676961445
+X-GitHub-Login: sagikazarmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-> @@ -12,7 +20,12 @@ symlinkJoin {
->        --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
->        --suffix XDG_DATA_DIRS : "$out/share" \
->        --suffix PATH : "$out/bin" \
-> -      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}
-> +      --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}"
-> +
-> +    ${lib.optionalString (fcitx5-configtool != null)''
-
-yes
+Looks like another PR has been merged in the meantime.
