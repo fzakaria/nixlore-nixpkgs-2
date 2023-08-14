@@ -1,39 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.policyuniverse: 1.5.1.20230725 -> 1.5.1.20230813
-Date: Mon, 14 Aug 2023 06:22:43 +0000
-Message-ID: <249042.patch.425df5b716e9@nixpkgs.nixlore.dev>
-In-Reply-To: <249042@nixpkgs.nixlore.dev>
-References: <249042@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] cargo-llvm-cov: 0.5.24 -> 0.5.25
+Date: Mon, 14 Aug 2023 06:22:44 +0000
+Message-ID: <249041.patch.825b2bb217d6@nixpkgs.nixlore.dev>
+In-Reply-To: <249041@nixpkgs.nixlore.dev>
+References: <249041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249042/commits/425df5b716e9301abaca5879dd7cf39049b0f504
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249041/commits/825b2bb217d69ac1c561979f427a75aefc8da6cd
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit 8720f814e4534f044f6d13ebf621d7e93a03e466)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/python-modules/policyuniverse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/policyuniverse/default.nix b/pkgs/development/python-modules/policyuniverse/default.nix
-index 7dd625b83c62..9e905b548e41 100644
---- a/pkgs/development/python-modules/policyuniverse/default.nix
-+++ b/pkgs/development/python-modules/policyuniverse/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+index 15fd02bba6e1..681242cbf898 100644
+--- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
++++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage rec {
-   pname = "policyuniverse";
--  version = "1.5.1.20230725";
-+  version = "1.5.1.20230813";
-   format = "setuptools";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-llvm-cov";
+-  version = "0.5.24";
++  version = "0.5.25";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
+   src = fetchCrate {
      inherit pname version;
--    hash = "sha256-N0yQSVgSYx2D5wpixBMrxPq8ddKcGr/vfnsGn+Smrac=";
-+    hash = "sha256-XKb8mAS59H9IeNyWiltYf8QPDyzZni5JALWA4E58i2s=";
+-    sha256 = "sha256-Woayb/SgSCHwYYYezQXsna9N0Jot0/iga+jrOhjsSvc=";
++    sha256 = "sha256-4ctwvDLluJsLWJPInoFGqxmEzlEuBtEJb3/x+q/5pDA=";
    };
+-  cargoSha256 = "sha256-8rP/wtDFH7hL3jt/QpWqriRwxlm0E2QvIqbCLiN7ZiM=";
++  cargoSha256 = "sha256-QghbQYfoCd+ppNz/g5NlCnrFYpsjesQlcgMCEKUgN2k=";
  
-   # Tests are not shipped and there are no GitHub tags
+   # skip tests which require llvm-tools-preview
+   checkFlags = [
