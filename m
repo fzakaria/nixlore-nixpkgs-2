@@ -1,13 +1,13 @@
-From: "jeff-hykin" <jeff-hykin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Mon, 14 Aug 2023 20:40:53 +0000
-Message-ID: <248547.rc1293949609@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 20:43:22 +0000
+Message-ID: <248547.rc1293951590@nixpkgs.nixlore.dev>
 In-Reply-To: <248547.rc1292733153@nixpkgs.nixlore.dev>
 References: <248547@nixpkgs.nixlore.dev> <248547.rc1292733153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#discussion_r1293949609
-X-GitHub-Login: jeff-hykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#discussion_r1293951590
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  set of programs without changing the system default. For instance, if you
 > +  have different GPUs requiring different libGL's (though, specifically for
 
-> In case of nixpkgs, wouldn't it be an option in that case to wrap each program requiring a different libGL (using makeWrapper) setting LD_LIBRARY_PATH accordingly?
-
-I don't think this can be done in general because of subprocesses. If python is wrapped with a LD_LIBRARY_PATH, then all of its subprocesses would have that ENV var. That would be very problematic for python dependencies
+In general you're right, but we're talking about a very specific case and I'm not sure if there's any case where different parts of a python env require different libGLs, hence the question.
