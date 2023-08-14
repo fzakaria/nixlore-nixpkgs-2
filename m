@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.thread-table:_0.1.0_=E2=86=92_1.0?= =?utf-8?q?.0?=
-Date: Mon, 14 Aug 2023 18:29:44 +0000
-Message-ID: <248867.merged.1692037784@nixpkgs.nixlore.dev>
-In-Reply-To: <248867@nixpkgs.nixlore.dev>
-References: <248867@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pymc3
+Date: Mon, 14 Aug 2023 18:32:34 +0000
+Message-ID: <248880.c1677866119@nixpkgs.nixlore.dev>
+In-Reply-To: <248880@nixpkgs.nixlore.dev>
+References: <248880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248867
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248880#issuecomment-1677866119
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 737212ecc8254b746b29302cd377e72eb78db070.
+See https://search.nixos.org/packages?channel=unstable&show=python311Packages.pymc
