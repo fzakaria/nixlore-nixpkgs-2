@@ -1,42 +1,36 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] nix-du: 1.0.0 -> 1.1.0
-Date: Mon, 14 Aug 2023 16:38:36 +0000
-Message-ID: <249156.patch.c8c10fa475d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] qemu: 8.1.1 -> 8.1.2
+Date: Mon, 14 Aug 2023 16:38:37 +0000
+Message-ID: <249156.patch.5513402f55a6@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/c8c10fa475d9870cb694c7cf056dc45e41d77917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/5513402f55a60e0ae0c9dd72290ca3ce8eca5711
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix-du/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/virtualization/qemu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix-du/default.nix b/pkgs/tools/package-management/nix-du/default.nix
-index 37b42e29bb14..3f9814b36ac5 100644
---- a/pkgs/tools/package-management/nix-du/default.nix
-+++ b/pkgs/tools/package-management/nix-du/default.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 24d2e8dc217b..58221279e336 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString xenSupport "-xen"
+     + lib.optionalString hostCpuOnly "-host-cpu-only"
+     + lib.optionalString nixosTestRunner "-for-vm-tests";
+-  version = "8.1.1";
++  version = "8.1.2";
  
- rustPlatform.buildRustPackage rec {
-   pname = "nix-du";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "symphorien";
-     repo = "nix-du";
-     rev = "v${version}";
--    sha256 = "sha256-JU0kXMS4vCMdm3nOJM92Bit16141iuBnjRaV+HXiReQ=";
-+    sha256 = "sha256-Ft0j9kcR5HTSX0K09OKZMIUz25PR/isqZQIKmlNjqNE=";
+   src = fetchurl {
+     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-N84u9eUA+3UvaBEXxotFEYMD6kmn4mvVQIDO1U+rfe8=";
++    hash = "sha256-VBUmp2RXbrSU0v9exGrrJT5i6ikDXRwjwKivTmzU8Ic=";
    };
  
--  cargoSha256 = "sha256-DX0jpp1ujaeesW7iQWZ5/xAzGndOQqBmQZbBpMEI9u0=";
-+  cargoSha256 = "sha256-x+NONRKF7b0tADG2flgBKo32wx/TyXm7Z0bd9ZbbES8=";
- 
-   doCheck = true;
-   nativeCheckInputs = [ nix graphviz ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ]
