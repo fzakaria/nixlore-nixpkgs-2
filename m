@@ -1,44 +1,38 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] lib/systems: replicate cygwin/msvc parsing hack when unparsing
-Date: Mon, 14 Aug 2023 10:14:32 +0000
-Message-ID: <249090.patch.2648eb264df6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] lib/systems: show respect where deserved
+Date: Mon, 14 Aug 2023 10:14:33 +0000
+Message-ID: <249090.patch.693d04f2bac6@nixpkgs.nixlore.dev>
 In-Reply-To: <249090@nixpkgs.nixlore.dev>
 References: <249090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090/commits/2648eb264df6739323371d6d4f4401592356466f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090/commits/693d04f2bac6f54953ca4c2bbb6181eaf3a4c03c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For almost a decade nixpkgs has parsed `*-*-{cygwin,msvc}` as being
-ABIs for a common kernel (windows), rather than as kernels.  It
-isn't really reasonable to change nixpkgs' handling at this point,
-so this commit replicates the special-case hack when unparsing, in
-order to ensure that `(unparse . parse)==id`.
+The eminent Donald E. Knuth should be recognized as having equal
+standing with such entities as IBM, Apple, and the Personal
+Computer.  We should acknowledge this by including him as a "vendor".
+
+Also, `gnu-config` recognizes `mmix-knuth-*` triples (and in fact
+requires `vendor="knuth"` when `cpu="mmix"`) -- so we sort of have
+to.  But we should do it anyways.
 ---
- lib/systems/parse.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ lib/systems/parse.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 6eb4f27cc519..feac2268f829 100644
+index feac2268f829..06956e1853fb 100644
 --- a/lib/systems/parse.nix
 +++ b/lib/systems/parse.nix
-@@ -496,7 +496,15 @@ rec {
-                           gnuNetBSDDefaultExecFormat cpu != kernel.execFormat)
-         kernel.execFormat.name;
-     optAbi = lib.optionalString (abi != abis.unknown) "-${abi.name}";
--  in "${cpu.name}-${vendor.name}-${kernelName kernel}${optExecFormat}${optAbi}";
-+  in
-+    # gnu-config considers "mingw32" and "cygwin" to be kernels.
-+    # This is obviously bogus, which is why nixpkgs has historically
-+    # parsed them differently.  However for regression testing
-+    # reasons (see lib/tests/triples.nix) we need to replicate this
-+    # quirk when unparsing in order to round-trip correctly.
-+    if      abi == abis.cygnus        then "${cpu.name}-${vendor.name}-cygwin"
-+    else if kernel == kernels.windows then "${cpu.name}-${vendor.name}-mingw32"
-+    else "${cpu.name}-${vendor.name}-${kernelName kernel}${optExecFormat}${optAbi}";
- 
-   ################################################################################
- 
+@@ -221,6 +221,8 @@ rec {
+   vendors = setTypes types.openVendor {
+     apple = {};
+     pc = {};
++    knuth = {};
++
+     # Actually matters, unlocking some MinGW-w64-specific options in GCC. See
+     # bottom of https://sourceforge.net/p/mingw-w64/wiki2/Unicode%20apps/
+     w64 = {};
