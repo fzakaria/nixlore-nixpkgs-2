@@ -1,19 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2023.1.4 -> 2023.2
-Date: Mon, 14 Aug 2023 00:57:51 +0000
-Message-ID: <247219.r1575939726@nixpkgs.nixlore.dev>
-In-Reply-To: <247219@nixpkgs.nixlore.dev>
-References: <247219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.sel init at 0.4.0
+Date: Mon, 14 Aug 2023 13:08:11 +0000
+Message-ID: <247479.r1576812620@nixpkgs.nixlore.dev>
+In-Reply-To: <247479@nixpkgs.nixlore.dev>
+References: <247479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247219#pullrequestreview-1575939726
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247479#pullrequestreview-1576812620
+X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works fine for me so far 👍🏻
-
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+Reviewed-by: Alizter <Alizter@users.noreply.github.com>
