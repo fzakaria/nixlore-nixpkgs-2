@@ -1,41 +1,82 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.vega: 3.6.0 -> 4.0.0; python310Packages.altair: 5.0.1 -> unstable-2023-08-12
-Date: Mon, 14 Aug 2023 15:18:06 +0000
-Message-ID: <249106.c1677531971@nixpkgs.nixlore.dev>
-In-Reply-To: <249106@nixpkgs.nixlore.dev>
-References: <249106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix useDotnetFromEnv's DOTNET_ROOT detection
+Date: Mon, 14 Aug 2023 15:18:57 +0000
+Message-ID: <249091.c1677533265@nixpkgs.nixlore.dev>
+In-Reply-To: <249091@nixpkgs.nixlore.dev>
+References: <249091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249106#issuecomment-1677531971
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249091#issuecomment-1677533265
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages failed to build:
+  46 packages built:
 
-- streamlit (python310Packages.streamlit)
-- streamlit.dist (python310Packages.streamlit.dist)
-- python311Packages.streamlit
-- python311Packages.streamlit.dist
+- ArchiSteamFarm
+- BeatSaberModManager
+- alttpr-opentracker
+- audiobookshelf
+- avalonia-ilspy
+- boogie
+- btcpayserver
+- btcpayserver-altcoins
+- certdump
+- csharp-ls
+- dafny
+- denaro
+- depotdownloader
+- discordchatexporter-cli
+- eventstore
+- fable
+- formula
+- fsautocomplete
+- galaxy-buds-client
+- git-credential-manager
+- ilspycmd
+- inklecate
+- jackett
+- jellyfin
+- kavita
+- marksman
+- mqttmultimeter
+- msbuild
+- nbxplorer
+- netcoredbg
+- networkminer
+- omnisharp-roslyn
+- openra
+- opentabletdriver
+- osu-lazer
+- pbm
+- pinta
+- ps3-disc-dumper
+- roslyn
+- ryujinx
+- scarab
+- slskd
+- space-station-14-launcher
+- tone
+- wasabibackend
+- xivlauncher
 
-  16 packages built:
+---
 
-- python310Packages.altair
-- python310Packages.altair.dist
-- python310Packages.anywidget
-- python310Packages.anywidget.dist
-- python310Packages.ipytablewidgets
-- python310Packages.ipytablewidgets.dist
-- python310Packages.vega
-- python310Packages.vega.dist
-- python311Packages.altair
-- python311Packages.altair.dist
-- python311Packages.anywidget
-- python311Packages.anywidget.dist
-- python311Packages.ipytablewidgets
-- python311Packages.ipytablewidgets.dist
-- python311Packages.vega
-- python311Packages.vega.dist
+This rebuilt quite a few packages, however, the actual packages affected were:
+
+- because of `useDotnetFromEnv`
+  - omnisharp-roslyn
+  - fsautocomplete
+  - everything build with `buildDotnetGlobalTool`
+    - csharp-ls
+    - fable
+    - pbm
+- because of not wrapping with `icu` in `combinePackages`
+  - BeatSaberModManager
+  - space-station-14-launcher
+  - fsautocomplete
+
+There should not be a problem with the `icu` change though, as it is included in the build process: [link1](https://github.com/NixOS/nixpkgs/blob/71bf61d89b23ce33bd1334ca670ac20ff21008bb/pkgs/build-support/dotnet/build-dotnet-module/default.nix#L162) [link2](https://github.com/NixOS/nixpkgs/blob/71bf61d89b23ce33bd1334ca670ac20ff21008bb/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix#L35)
