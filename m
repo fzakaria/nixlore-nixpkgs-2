@@ -1,27 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.customisation.makeScope: Make `overrideScope` consistent with `makeScopeWithSplicing`
-Date: Mon, 14 Aug 2023 15:52:13 +0000
-Message-ID: <248988.rc1293660017@nixpkgs.nixlore.dev>
-In-Reply-To: <248988.rc1293613666@nixpkgs.nixlore.dev>
-References: <248988@nixpkgs.nixlore.dev> <248988.rc1293613666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aravis: 0.8.28 -> 0.8.30
+Date: Mon, 14 Aug 2023 15:54:38 +0000
+Message-ID: <248644.r1577154403@nixpkgs.nixlore.dev>
+In-Reply-To: <248644@nixpkgs.nixlore.dev>
+References: <248644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248988#discussion_r1293660017
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248644#pullrequestreview-1577154403
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -269,10 +269,11 @@ rec {
-> [...]
-> -          overrideScope = g: lib.warn
-> -            "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: super: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern."
-> -            (makeScope newScope (lib.fixedPoints.extends (lib.flip g) f));
-> -          overrideScope' = g: makeScope newScope (lib.fixedPoints.extends g f);
-> +          overrideScope = g: makeScope newScope (lib.fixedPoints.extends g f);
-> +          # Remove after 24.05 is released.
-> +          overrideScope' = g: lib.warn
-> +            "`overrideScope'` (from `lib.makeScope`) has been renamed to `overrideScope`."
+Approved.
 
-Uses warnIf now
+Tested and working with a real USB3Vision camera on `aarch64-darwin` and `x86_64-linux`.
+
+Tests do not pass on Darwin with the sandbox enabled due to an upstream issue related to networking but that is a minor issue for now.
+
+Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
