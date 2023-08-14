@@ -1,10 +1,12 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "Leandro Reina" <leandro.reina@ororatech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.astropy: Fix cross compilation
-Date: Mon, 14 Aug 2023 12:43:27 +0000
-Message-ID: <249112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyerfa: Fix cross compilation
+Date: Mon, 14 Aug 2023 12:43:28 +0000
+Message-ID: <249112.patch.d6c2f48b07fa@nixpkgs.nixlore.dev>
+In-Reply-To: <249112@nixpkgs.nixlore.dev>
+References: <249112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249112/commits/d6c2f48b07fa252af01a5db34ee0d7be354c0e2c
 X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,34 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Fixes the build time error:
 `ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'`.
-
-Depends on #249111
-
-## Description of changes
-
-Added `numpy` on `nativeBuildInputs`, so that it's available at build time when cross compiling.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross compiled from x86_64-linux)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249112
-base-commit: 88160d555ddad2927d4b064d66bf10196f1ab24b
+ pkgs/development/python-modules/pyerfa/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyerfa/default.nix b/pkgs/development/python-modules/pyerfa/default.nix
+index 4b9c5039f36a..bcfb8013ef7d 100644
+--- a/pkgs/development/python-modules/pyerfa/default.nix
++++ b/pkgs/development/python-modules/pyerfa/default.nix
+@@ -2,7 +2,6 @@
+ , buildPythonPackage
+ , fetchPypi
+ , jinja2
+-, oldest-supported-numpy
+ , setuptools-scm
+ , wheel
+ , liberfa
+@@ -24,7 +23,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     jinja2
+-    oldest-supported-numpy
++    numpy
+     packaging
+     setuptools-scm
+     wheel
