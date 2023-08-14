@@ -1,40 +1,42 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat: perl 5.38 locale issues
-Date: Mon, 14 Aug 2023 17:41:19 +0000
-Message-ID: <249167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat-unwrapped: patch for perl 5.38 locale issues
+Date: Mon, 14 Aug 2023 17:41:20 +0000
+Message-ID: <249167.patch.b4bf3a54f2ba@nixpkgs.nixlore.dev>
+In-Reply-To: <249167@nixpkgs.nixlore.dev>
+References: <249167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249167/commits/b4bf3a54f2ba9b7dac23ac1f542240e7e5f215f3
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The recent perl update introduces character rendering and locale issues: https://github.com/weechat/weechat/issues/1996
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249167
-base-commit: 24a6b33776897700f8adf4b4449ceeb375c255ba
+ pkgs/applications/networking/irc/weechat/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index 6b2d7b380b9d..5defcf1b699f 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, lib
++{ stdenv, fetchurl, fetchpatch, lib
+ , ncurses, openssl, aspell, gnutls, gettext
+ , zlib, curl, pkg-config, libgcrypt
+ , cmake, libobjc, libresolv, libiconv
+@@ -46,6 +46,13 @@ let
+         hash = "sha256-iA29zo5zs/SAKggsShp8YZQ9vFhn16lWleTkY8ZTWpI=";
+       };
+ 
++      patches = lib.optional (perlSupport && lib.versionAtLeast perl.version "5.38") (fetchpatch {
++        name = "perl538-locale.patch";
++        url = "https://github.com/weechat/weechat/commit/c5eb982424150894959b978d98dcf6a005eb6c9f.patch";
++        excludes = [ "ChangeLog.adoc" ];
++        sha256 = "sha256-SSDZy4/c12LOxjvFMuJSv6gJEX298wF62/gQLQ/geiU=";
++      });
++
+       outputs = [ "out" "man" ] ++ map (p: p.name) enabledPlugins;
+ 
+       cmakeFlags = with lib; [
