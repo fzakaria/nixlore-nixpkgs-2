@@ -1,22 +1,23 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/picom: add `package` option
-Date: Mon, 14 Aug 2023 16:49:56 +0000
-Message-ID: <248390.rc1293726955@nixpkgs.nixlore.dev>
-In-Reply-To: <248390.rc1293106706@nixpkgs.nixlore.dev>
-References: <248390@nixpkgs.nixlore.dev> <248390.rc1293106706@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 16:56:47 +0000
+Message-ID: <248390.rc1293733670@nixpkgs.nixlore.dev>
+In-Reply-To: <248390.patch.e0fad0515b78@nixpkgs.nixlore.dev>
+References: <248390@nixpkgs.nixlore.dev> <248390.patch.e0fad0515b78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#discussion_r1293726955
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#discussion_r1293733670
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
-> @@ -61,6 +61,8 @@ in {
->        '';
->      };
+> @@ -301,13 +303,13 @@ in {
+>        };
 >  
-> +    package = mkPackageOption pkgs "picom" { };
+>        serviceConfig = {
+> -        ExecStart = "${pkgs.picom}/bin/picom --config ${configFile}";
+> +        ExecStart = "${getExe cfg.package} --config ${configFile}";
 
-Still, it's better to use the MD version which makes it easy to backport changes to 23.05 if needed.
+This will need `meta.mainProgram` to be set in `picom-next` in order for the option to be useful. I can do that as part of this PR or separately.
