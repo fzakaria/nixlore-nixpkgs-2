@@ -1,19 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coloursum: 0.2.0 -> 0.3.0
-Date: Mon, 14 Aug 2023 12:29:06 +0000
-Message-ID: <249025.c1677228266@nixpkgs.nixlore.dev>
-In-Reply-To: <249025@nixpkgs.nixlore.dev>
-References: <249025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepmenu: 1.3.1 -> 1.4.0
+Date: Mon, 14 Aug 2023 12:29:27 +0000
+Message-ID: <248839.r1576748789@nixpkgs.nixlore.dev>
+In-Reply-To: <248839@nixpkgs.nixlore.dev>
+References: <248839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249025#issuecomment-1677228266
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248839#pullrequestreview-1576748789
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249025` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+diff LGTM, waiting for ofborg
 
-- coloursum
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
