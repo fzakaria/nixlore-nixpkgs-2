@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jbgosselin" <jbgosselin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lilex: init at 2.200
-Date: Mon, 14 Aug 2023 11:15:17 +0000
-Message-ID: <241666.r1576646761@nixpkgs.nixlore.dev>
-In-Reply-To: <241666@nixpkgs.nixlore.dev>
-References: <241666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aenum: 3.1.12 -> 3.1.15
+Date: Mon, 14 Aug 2023 15:07:28 +0000
+Message-ID: <241853.r1577060902@nixpkgs.nixlore.dev>
+In-Reply-To: <241853@nixpkgs.nixlore.dev>
+References: <241853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241666#pullrequestreview-1576646761
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241853#pullrequestreview-1577060902
+X-GitHub-Login: jbgosselin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: jbgosselin <jbgosselin@users.noreply.github.com>
