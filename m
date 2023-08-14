@@ -1,47 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] op-geth: 1.101200.1 -> 1.101301.1
-Date: Mon, 14 Aug 2023 16:37:41 +0000
-Message-ID: <249156.patch.ba9a901114bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] opentofu: 1.6.0-alpha2 -> 1.6.0-alpha3
+Date: Mon, 14 Aug 2023 16:37:42 +0000
+Message-ID: <249156.patch.99e7fab251da@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/ba9a901114bf8e9ba1ca22a1026dec696b8d618f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/99e7fab251dad3dc1fa98491a5358aac2ae0bdf3
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/opentofu/opentofu/compare/v1.6.0-alpha2...v1.6.0-alpha3
+
+Changelog: https://github.com/opentofu/opentofu/blob/v1.6.0-alpha3/CHANGELOG.md
 ---
- pkgs/applications/blockchains/optimism/geth.nix | 6 +++---
+ pkgs/applications/networking/cluster/opentofu/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/optimism/geth.nix b/pkgs/applications/blockchains/optimism/geth.nix
-index 0bc975e58802..3bf7e923032f 100644
---- a/pkgs/applications/blockchains/optimism/geth.nix
-+++ b/pkgs/applications/blockchains/optimism/geth.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/networking/cluster/opentofu/default.nix b/pkgs/applications/networking/cluster/opentofu/default.nix
+index f98f9eb110a9..1a27df9b36dd 100644
+--- a/pkgs/applications/networking/cluster/opentofu/default.nix
++++ b/pkgs/applications/networking/cluster/opentofu/default.nix
+@@ -14,15 +14,15 @@
+ let
+   package =  buildGoModule rec {
+     pname = "opentofu";
+-    version = "1.6.0-alpha2";
++    version = "1.6.0-alpha3";
  
- buildGoModule rec {
-   pname = "op-geth";
--  version = "1.101200.1";
-+  version = "1.101301.1";
+     src = fetchFromGitHub {
+       owner = "opentofu";
+       repo = "opentofu";
+       rev = "v${version}";
+-      hash = "sha256-29vF5vWCPxJJHsQ1dkLcIaqEQVYxp2YjZ4LK5r4/dlo=";
++      hash = "sha256-D95YzliadhhcOx8gW+lhECiYBtezsS8rj0Tz/29azlA=";
+     };
+-    vendorHash = "sha256-qhnQ47K9N7HoTMUXhX2RlUuQaCgeAB/Sshh56A5rhpk=";
++    vendorHash = "sha256-SbGdmPTJRSMDhqg0GEfdiQ+2Uw7xmz0Kcyrr1ANlKo4=";
+     ldflags = [ "-s" "-w" ];
  
-   src = fetchFromGitHub {
-     owner = "ethereum-optimism";
-     repo = "op-geth";
-     rev = "v${version}";
--    hash = "sha256-xF/KaN/O0Hn3W2a11ivdgLVr5gR14dW5807r1snQ9xw=";
-+    hash = "sha256-3W246cY2l0ZkeaCuDbq/TvKacTKqX7iPs5MMy1+7LxY=";
-     fetchSubmodules = true;
-   };
- 
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/utils"
-   ];
- 
--  vendorHash = "sha256-5G0wPQaP2MofQQO1AiFa1BF8zarRnYyNYscbZ4Ku44o=";
-+  vendorHash = "sha256-CqmhIz03qrcEetiWjR5A+TCW0ACrxL1UzugcKzTVme0=";
- 
-   # Fix for usb-related segmentation faults on darwin
-   propagatedBuildInputs =
+     postConfigure = ''
