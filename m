@@ -1,59 +1,119 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Fix some recent issues with the iso image
-Date: Mon, 14 Aug 2023 23:52:45 +0000
-Message-ID: <249218@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] nixos/iso-image: Make modules list easier to manage
+Date: Mon, 14 Aug 2023 23:52:46 +0000
+Message-ID: <249218.patch.fad94acaa895@nixpkgs.nixlore.dev>
+In-Reply-To: <249218@nixpkgs.nixlore.dev>
+References: <249218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249218/commits/fad94acaa895bc702e6920579b86c8d9bd9bb42f
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+With a bash array.
 
-This:
-
- - Revamps a bit of the code to be more understandable
- - Fixes a hang on at least the Steam Deck
- - Removes needless complexity around text mode
- - Fixes semantics of the "internal" `graphicalGrub` option
- - Fixes rotation on a single device (Steam Deck) in a generic way (by sheer luck!)
- - Makes sure the generated config is valid (!!)
-
-They are the issues I was personally able to reproduce.
-
-Do read the commit messages, they may help understanding the changes!
-
-## Things to do
-
- - [ ] Ask people who had issues since the GRUB update to test
- - [ ] Test on AArch64 (e.g. with Tow-Boot, and verify serial with Tow-Boot)
- - [ ] Update GRUB with the latest tag [in another PR]
-
-## Things done
-
-I tested this on a few UEFI systems here already, without issues. But other than the Steam Deck, none of them had issues *before the GRUB upgrade*, and I had not tested the iso since.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change is morally a no-op.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249218
-base-commit: 41b68b215fa9d255d688822a269352c289ea81f7
+ nixos/modules/installer/cd-dvd/iso-image.nix | 73 ++++++++++++++++----
+ 1 file changed, 60 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index c430048d6598..7f56421ba139 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -250,18 +250,61 @@ let
+     touch $out/EFI/nixos-installer-image
+ 
+     # ALWAYS required modules.
+-    MODULES="fat iso9660 part_gpt part_msdos \
+-             normal boot linux configfile loopback chain halt \
+-             efifwsetup efi_gop \
+-             ls search search_label search_fs_uuid search_fs_file \
+-             gfxmenu gfxterm gfxterm_background gfxterm_menu test all_video loadenv \
+-             exfat ext2 ntfs btrfs hfsplus udf \
+-             videoinfo png \
+-             echo serial \
+-            "
++    MODULES=(
++      # Basic modules for filesystems and partition schemes
++      "fat"
++      "iso9660"
++      "part_gpt"
++      "part_msdos"
++      "exfat"
++      "ext2"
++      "ntfs"
++      "btrfs"
++      "hfsplus"
++      "udf"
++
++      # Basic stuff
++      "normal"
++      "boot"
++      "linux"
++      "configfile"
++      "loopback"
++      "chain"
++      "halt"
++
++      # Allows rebooting into firmware setup interface
++      "efifwsetup"
++
++      # EFI Graphics Output Protocol
++      "efi_gop"
++
++      # User commands
++      "ls"
++
++      # System commands
++      "search"
++      "search_label"
++      "search_fs_uuid"
++      "search_fs_file"
++      "echo"
++      "serial"
++
++      # Graphical mode stuff
++      "gfxmenu"
++      "gfxterm"
++      "gfxterm_background"
++      "gfxterm_menu"
++      "test"
++      "loadenv"
++      "all_video"
++      "videoinfo"
++
++      # File types for graphical mode
++      "png"
++    )
+ 
+     echo "Building GRUB with modules:"
+-    for mod in $MODULES; do
++    for mod in ''${MODULES[@]}; do
+       echo " - $mod"
+     done
+ 
+@@ -270,14 +313,18 @@ let
+     for mod in efi_uga; do
+       if [ -f ${grubPkgs.grub2_efi}/lib/grub/${grubPkgs.grub2_efi.grubTarget}/$mod.mod ]; then
+         echo " - $mod"
+-        MODULES+=" $mod"
++        MODULES+=("$mod")
+       fi
+     done
+ 
+     # Make our own efi program, we can't rely on "grub-install" since it seems to
+     # probe for devices, even with --skip-fs-probe.
+-    grub-mkimage --directory=${grubPkgs.grub2_efi}/lib/grub/${grubPkgs.grub2_efi.grubTarget} -o $out/EFI/boot/boot${targetArch}.efi -p /EFI/boot -O ${grubPkgs.grub2_efi.grubTarget} \
+-      $MODULES
++    grub-mkimage \
++      --directory=${grubPkgs.grub2_efi}/lib/grub/${grubPkgs.grub2_efi.grubTarget} \
++      -o $out/EFI/boot/boot${targetArch}.efi \
++      -p /EFI/boot \
++      -O ${grubPkgs.grub2_efi.grubTarget} \
++      ''${MODULES[@]}
+     cp ${grubPkgs.grub2_efi}/share/grub/unicode.pf2 $out/EFI/boot/
+ 
+     cat <<EOF > $out/EFI/boot/grub.cfg
