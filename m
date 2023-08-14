@@ -1,42 +1,65 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monitor: 0.16.1 -> 0.17.0
-Date: Mon, 14 Aug 2023 03:38:47 +0000
-Message-ID: <249019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] monitor: 0.16.1 -> 0.17.0
+Date: Mon, 14 Aug 2023 03:38:48 +0000
+Message-ID: <249019.patch.dd7d7cd54e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <249019@nixpkgs.nixlore.dev>
+References: <249019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249019/commits/dd7d7cd54e3c55f61075e8772bb6dfc7ec958218
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/stsdc/monitor/compare/0.16.1...0.17.0
-
-## Description of changes
-
-~~(Will test the wingpanel indicator soon)~~ done
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249019
-base-commit: 85efefd8f44f444794fff7e8edfdfdf95dc7c645
+ pkgs/applications/system/monitor/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/system/monitor/default.nix b/pkgs/applications/system/monitor/default.nix
+index e3917ce0e014..ca3c5e0faef7 100644
+--- a/pkgs/applications/system/monitor/default.nix
++++ b/pkgs/applications/system/monitor/default.nix
+@@ -9,6 +9,7 @@
+ , pantheon
+ , python3
+ , curl
++, flatpak
+ , gettext
+ , glib
+ , gtk3
+@@ -27,13 +28,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "monitor";
+-  version = "0.16.1";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stsdc";
+     repo = "monitor";
+     rev = version;
+-    sha256 = "sha256-ZTsb1xcJ7eeCEPebZW0anmG1SUPAzZakw4WzJql9VTQ=";
++    sha256 = "sha256-GUNMA4CRO4cKBjNr7i8yRflstbT8g2ciDHppjUUbAOc=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -49,6 +50,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     curl
++    flatpak
+     glib
+     gtk3
+     json-glib
+@@ -85,7 +87,8 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = gitUpdater {
+-      ignoredVersions = "ci.*";
++      # Upstream frequently tags these to fix CI, which are mostly irrelevant to us.
++      ignoredVersions = "-";
+     };
+   };
+ 
