@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.ninja: export BIN_DIR constant
-Date: Mon, 14 Aug 2023 18:21:51 +0000
-Message-ID: <248826.merged.1692037311@nixpkgs.nixlore.dev>
-In-Reply-To: <248826@nixpkgs.nixlore.dev>
-References: <248826@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.thread-table:_0.1.0_=E2=86=92_1.0?= =?utf-8?q?.0?=
+Date: Mon, 14 Aug 2023 18:29:44 +0000
+Message-ID: <248867.merged.1692037784@nixpkgs.nixlore.dev>
+In-Reply-To: <248867@nixpkgs.nixlore.dev>
+References: <248867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248826
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248867
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as f11e74cdd7f4004afc00cf61f103fe93380b6e2a.
+Merged into master as 737212ecc8254b746b29302cd377e72eb78db070.
