@@ -1,27 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] lib.systems.parse: remove now-unnecessary windows hackery
-Date: Mon, 14 Aug 2023 12:29:16 +0000
-Message-ID: <249090.rc1293396232@nixpkgs.nixlore.dev>
-In-Reply-To: <249090.rc1293393464@nixpkgs.nixlore.dev>
-References: <249090@nixpkgs.nixlore.dev> <249090.rc1293393464@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_freecad_0.20.2_=E2=86=92_0.21.0?=
+Date: Mon, 14 Aug 2023 12:30:44 +0000
+Message-ID: <249109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090#discussion_r1293396232
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249109
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -496,7 +496,15 @@ rec {
-> [...]
-> +    # gnu-config considers "mingw32" and "cygwin" to be kernels.
-> +    # This is obviously bogus, which is why nixpkgs has historically
-> +    # parsed them differently.  However for regression testing
-> +    # reasons (see lib/tests/triples.nix) we need to replicate this
-> +    # quirk when unparsing in order to round-trip correctly.
-> +    if      abi == abis.cygnus        then "${cpu.name}-${vendor.name}-cygwin"
-> +    else if kernel == kernels.windows then "${cpu.name}-${vendor.name}-mingw32"
-> +    else "${cpu.name}-${vendor.name}-${kernelName kernel}${optExecFormat}${optAbi}";
+- Package name: freecad
+- Latest released version: 0.21.0
+- Current version on the unstable channel: 0.20.2
+- Current version on the stable/release channel: 0.20.2
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Does your testing current use `examples.nix`? I think we can just skip the `...-{mingw32,cygwin}` test cases but to test `...-windows-gnu` and `...-windows-msvc` to be able to land something before the migration of `examples.nix` is complete.
+**Notify maintainers**
+
+@viric   
+@gebner  
+@AndersonTorres
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249109
