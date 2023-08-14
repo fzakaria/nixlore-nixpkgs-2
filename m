@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pspp: 1.4.1 -> 1.6.2
-Date: Mon, 14 Aug 2023 18:36:39 +0000
-Message-ID: <245215.c1677872117@nixpkgs.nixlore.dev>
-In-Reply-To: <245215@nixpkgs.nixlore.dev>
-References: <245215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] Clean up contributing documentation
+Date: Mon, 14 Aug 2023 19:06:07 +0000
+Message-ID: <245243.merged.1692039967@nixpkgs.nixlore.dev>
+In-Reply-To: <245243@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245215#issuecomment-1677872117
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for the delay, currently [camp](https://events.ccc.de/camp/2023/infos/index.html)ing with a bunch of friends
+Merged into master as 50d11650a71acbead4f84e75b5900680a1edd3f2.
