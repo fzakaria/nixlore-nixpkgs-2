@@ -1,44 +1,60 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: =?utf-8?q?Laure=CE=B7t?= <laurent@fainsin.bzh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] opentofu: 1.6.0-alpha2 -> 1.6.0-alpha3
-Date: Mon, 14 Aug 2023 16:37:42 +0000
-Message-ID: <249156.patch.99e7fab251da@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] bemoji: init at 0.3.0
+Date: Mon, 14 Aug 2023 16:37:43 +0000
+Message-ID: <249156.patch.843a5121e42e@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/99e7fab251dad3dc1fa98491a5358aac2ae0bdf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/843a5121e42ef6db41fa5b53e41c55093eeba720
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opentofu/opentofu/compare/v1.6.0-alpha2...v1.6.0-alpha3
-
-Changelog: https://github.com/opentofu/opentofu/blob/v1.6.0-alpha3/CHANGELOG.md
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
+Co-authored-by: Nikodem Rabuliński <nikodem@rabulinski.com>
 ---
- pkgs/applications/networking/cluster/opentofu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/be/bemoji/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/be/bemoji/package.nix
 
-diff --git a/pkgs/applications/networking/cluster/opentofu/default.nix b/pkgs/applications/networking/cluster/opentofu/default.nix
-index f98f9eb110a9..1a27df9b36dd 100644
---- a/pkgs/applications/networking/cluster/opentofu/default.nix
-+++ b/pkgs/applications/networking/cluster/opentofu/default.nix
-@@ -14,15 +14,15 @@
- let
-   package =  buildGoModule rec {
-     pname = "opentofu";
--    version = "1.6.0-alpha2";
-+    version = "1.6.0-alpha3";
- 
-     src = fetchFromGitHub {
-       owner = "opentofu";
-       repo = "opentofu";
-       rev = "v${version}";
--      hash = "sha256-29vF5vWCPxJJHsQ1dkLcIaqEQVYxp2YjZ4LK5r4/dlo=";
-+      hash = "sha256-D95YzliadhhcOx8gW+lhECiYBtezsS8rj0Tz/29azlA=";
-     };
--    vendorHash = "sha256-qhnQ47K9N7HoTMUXhX2RlUuQaCgeAB/Sshh56A5rhpk=";
-+    vendorHash = "sha256-SbGdmPTJRSMDhqg0GEfdiQ+2Uw7xmz0Kcyrr1ANlKo4=";
-     ldflags = [ "-s" "-w" ];
- 
-     postConfigure = ''
+diff --git a/pkgs/by-name/be/bemoji/package.nix b/pkgs/by-name/be/bemoji/package.nix
+new file mode 100644
+index 000000000000..68f83bf43287
+--- /dev/null
++++ b/pkgs/by-name/be/bemoji/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "bemoji";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "marty-oehme";
++    repo = "bemoji";
++    rev = version;
++    hash = "sha256-XXNrUaS06UHF3cVfIfWjGF1sdPE709W2tFhfwTitzNs=";
++  };
++
++  strictDeps = true;
++  dontBuild = true;
++
++  postInstall = ''
++    install -Dm555 bemoji -t $out/bin
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/marty-oehme/bemoji/";
++    description = "Emoji picker with support for bemenu/wofi/rofi/dmenu and wayland/X11";
++    license = licenses.mit;
++    mainProgram = "bemoji";
++    platforms = platforms.all;
++    maintainers = with maintainers; [ laurent-f1z1 ];
++  };
++}
