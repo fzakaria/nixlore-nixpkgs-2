@@ -1,109 +1,76 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] lib.systems.parse: remove parts of windows hackery that are no longer needed
-Date: Mon, 14 Aug 2023 10:14:51 +0000
-Message-ID: <249090.patch.e1015c75d5cd@nixpkgs.nixlore.dev>
-In-Reply-To: <249090@nixpkgs.nixlore.dev>
-References: <249090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix useDotnetFromEnv's DOTNET_ROOT detection
+Date: Mon, 14 Aug 2023 10:26:13 +0000
+Message-ID: <249091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090/commits/e1015c75d5cd75455f7bc22a2a5f5f33d4c8993e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249091
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 3f32d4541dd4a08765a307363b368471c72d0348 bumped our
-gnu-config to 2023-07-31, which includes
-91f6a7f616b161c25ba2001861a40e662e18c4ad "config.sub: Accept
-LLVM-style $cpu-$vendor-windows-{gnu,msvc}".
+## Description of changes
 
-That commit allows us to remove some of the windows-triple hackery,
-but the part that makes "cygnus" a valid ABI (note: this is
-different from the part that makes "cygwin" a kernel!) cannot (yet)
-be removed.
+Closes https://github.com/NixOS/nixpkgs/issues/249075
+
+This PR tries to fix the detection of locally installed dotnet versions, when using a package built with `useDotnetFromEnv = true;`
+
+(Original PR introducing this feature: https://github.com/NixOS/nixpkgs/pull/235041)
+
+The issue is that the original PR's detection was trying to find the correct `DOTNET_ROOT` from the currently installed binary, by running `which dotnet` and going up some levels in the parent directories.
+
+I found that doing that is not correct because `which dotnet` will result in the symlink's path (`/run/current-system/sw/bin/dotnet` or `/etc/profiles/per-user/<user>/bin/dotnet`)
+
+Using `realpath`, however, we can reach the `/nix/store` location of the program.
+
+In `dotnetCorePackages.sdk_6_0` (aka. `dotnet-sdk`) the actual binary is located at `$out/dotnet`. There is also `$out/bin/dotnet` which is just a symlink to the actual.
+
+So running `realpath $(which dotnet)` will result in `$out/dotnet` which is great.
+(`realpath` will follow a symlink chain until it reaches a normal file).
+
+However when using `dotnetCorePackages.combinePackages` to have multiple sdks installed, `realpath $(which dotnet)` will result in `$out/bin/dotnet`, because `$out/bin/dotnet` is not actually a symlink, but the result of running `wrapProgram`. The wrapper adds `dotnet-sdk.icu` to the `LD_LIBRARY_PATH`.
+(PR where this was added: https://github.com/NixOS/nixpkgs/pull/187118)
+
+My fix was to remove this wrapper, so `realpath` can find the actual binary.
+
 ---
- lib/systems/parse.nix | 29 +++++++++--------------------
- 1 file changed, 9 insertions(+), 20 deletions(-)
 
-diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index 7640365ac432..5b3457b34dab 100644
---- a/lib/systems/parse.nix
-+++ b/lib/systems/parse.nix
-@@ -353,7 +353,7 @@ rec {
- 
-     gnueabi      = { float = "soft"; inherit (gnu) kernels; };
-     gnueabihf    = { float = "hard"; inherit (gnu) kernels; };
--    gnu          = { kernels = [ "freebsd12" "freebsd13" "linux" ];
-+    gnu          = { kernels = [ "freebsd12" "freebsd13" "linux" "windows" ];
-       assertions = [
-         { assertion = platform: !platform.isAarch32;
-           message = ''
-@@ -388,7 +388,7 @@ rec {
-     uclibc       = { kernels = [ "linux" ]; };
- 
-     # in gnu-config triples, this abi is actually the empty string "" rather than "-unknown"
--    unknown = { kernels = [ "darwin" "freebsd12" "freebsd13" "freebsd" "genode" "solaris2" "solaris" "ghcjs" "mmixware" "netbsd" "none" "" "openbsd" "redox" "wasi" ]; };
-+    unknown = { kernels = [ "darwin" "freebsd12" "freebsd13" "freebsd" "genode" "solaris2" "solaris" "ghcjs" "mmixware" "netbsd" "none" "" "openbsd" "redox" "wasi" "windows" ]; };
-   };
- 
-   ################################################################################
-@@ -445,14 +445,8 @@ rec {
-       then { cpu = elemAt l 0; kernel = "none"; abi = "unknown"; }
-       else throw "Target specification with 1 components is ambiguous";
-     "2" = # We only do 2-part hacks for things Nix already supports
--      if elemAt l 1 == "cygwin"
--        then { cpu = elemAt l 0;                      kernel = "windows";  abi = "cygnus";   }
--      # MSVC ought to be the default ABI so this case isn't needed. But then it
--      # becomes difficult to handle the gnu* variants for Aarch32 correctly for
--      # minGW. So it's easier to make gnu* the default for the MinGW, but
--      # hack-in MSVC for the non-MinGW case right here.
--      else if elemAt l 1 == "windows"
--        then { cpu = elemAt l 0;                      kernel = "windows";  abi = "msvc";     }
-+      if (elemAt l 1) == "cygwin"
-+        then { cpu = elemAt l 0;                      kernel = "windows";  abi = "cygnus"; }
-       else if (elemAt l 1) == "elf"
-         then { cpu = elemAt l 0;                      kernel = "";         abi = elemAt l 1; }
-       else   { cpu = elemAt l 0;                      kernel = elemAt l 1;                   };
-@@ -522,7 +516,7 @@ rec {
-       vendor =
-           if vendor_ == vendors.unknown then clobberedVendor
-           else if vendor_ != vendors."" then vendor_
--          else if (isx86_64 parsed || isi686 parsed) &&
-+          else if ((isx86_64 parsed || isi686 parsed) && !isWindows parsed) &&
-                   parsed.abi == abis.gnu then
-                     vendors.unknown  # nixpkgs-specific behavior
-           else if (isx86_64 parsed || isAarch64 parsed) &&
-@@ -530,7 +524,8 @@ rec {
-                   parsed.kernel == kernels.darwin &&
-                   parsed.abi == abis.unknown then
-                     vendors.apple    # nixpkgs-specific behavior
--          else if isx86 parsed && isLinux parsed then vendors.pc
-+          else if isx86 parsed && (isLinux parsed || isWindows parsed) then vendors.pc
-+          else if isWindows parsed && vendor_ == vendors."" then clobberedVendor
-           else if (args?abi && (args.abi=="eabi" || args.abi=="eabihf")) && !(isLinux parsed || isNetBSD parsed) then vendor_
-           else if isx86 parsed then vendors.pc
-           else clobberedVendor;
-@@ -540,13 +535,8 @@ rec {
-                else                                   getKernel args.kernel;
-       abi =
-         /**/ if args ? abi       then getAbi args.abi
--        else if isLinux parsed || isWindows parsed then
--          if isAarch32 parsed then
--            if parsed.vendor == vendors.apple then abis.gnu
--            else if isLinux parsed then abis.gnu
--            else if lib.versionAtLeast (parsed.cpu.version or "0") "6"
--            then abis.gnueabihf
--            else abis.gnueabi
-+        else if isLinux parsed then
-+          if isAarch32 parsed && parsed.vendor == vendors.apple then abis.gnu
-           else abis.gnu
-         else                     abis.unknown;
-     };
-@@ -599,7 +589,6 @@ rec {
-     # reasons (see lib/tests/triples.nix) we need to replicate this
-     # quirk when unparsing in order to round-trip correctly.
-     if      abi == "cygnus"     then "${cpu}${optVendor}-cygwin"
--    else if kernel == "windows" then "${cpu}${optVendor}-mingw32"
-     else "${cpu}${optVendor}${optKernel}${optExecFormat}${optAbi}";
- 
-   # To "canonicalize" a triple is to parse it and then unparse (turn
+I am not yet sure why the wrapping with `icu` was needed if the non-combined binary didn't have it in the `LD_LIBRARY_PATH`.
+
+@GGG-KILLER, as the original author of the commit with the wrapper, can you tell us why the wrapping was needed?
+
+I will look for any packages where this removal would cause an issue.
+
+---
+
+If this PR is merged, we will need to make sure that for every installable dotnet there is an uninterrupted symlink-chain to `$out/dotnet`.
+
+AFAIK, `sdk_x_0` `runtime_x_0`, `aspnetcore_x_0`, and their combinations with `combinePackages` now all conform to this pattern.
+
+---
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249091
+base-commit: 529baf7aec16a8b96f5097580aebfb40be406d1f
