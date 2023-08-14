@@ -1,61 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] runme: 1.7.6 -> 1.7.7
-Date: Mon, 14 Aug 2023 16:38:25 +0000
-Message-ID: <249156.patch.ed6e62f55162@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python311Packages.pycatch22: 0.4.3 -> 0.4.4
+Date: Mon, 14 Aug 2023 16:38:26 +0000
+Message-ID: <249156.patch.02c58a4de2de@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/ed6e62f551629ae38c0b4bb8cbd9c015c43bdef2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/02c58a4de2def6791350c1af3abd5623967df699
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/stateful/runme/compare/v1.7.6...v1.7.7
-
-Changelog: https://github.com/stateful/runme/releases/tag/v1.7.7
 ---
- pkgs/development/tools/misc/runme/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pycatch22/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/runme/default.nix b/pkgs/development/tools/misc/runme/default.nix
-index b11573355aef..67a69db81426 100644
---- a/pkgs/development/tools/misc/runme/default.nix
-+++ b/pkgs/development/tools/misc/runme/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , installShellFiles
- , nodejs
-+, python3
- , runtimeShell
- , stdenv
- , testers
-@@ -11,16 +12,16 @@
+diff --git a/pkgs/development/python-modules/pycatch22/default.nix b/pkgs/development/python-modules/pycatch22/default.nix
+index 5fea89e740a3..60a7b9eeccd4 100644
+--- a/pkgs/development/python-modules/pycatch22/default.nix
++++ b/pkgs/development/python-modules/pycatch22/default.nix
+@@ -8,7 +8,7 @@
  
- buildGo121Module rec {
-   pname = "runme";
--  version = "1.7.6";
-+  version = "1.7.7";
+ buildPythonPackage rec {
+   pname = "pycatch22";
+-  version = "0.4.3";
++  version = "0.4.4";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "stateful";
-     repo = "runme";
-     rev = "v${version}";
--    hash = "sha256-gYaC1ROvW4wFrOKt1Wjl/ExhWX0ZQXHW6n6N70tXa+E=";
-+    hash = "sha256-ZM8gdZ26XAlC+j6U0+oQJIb+5gOGFUAYHPP82kA1ogU=";
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "DynamicsAndNeuralSystems";
+     repo = "pycatch22";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-wjMklOzU9I3Y2HdZ+rOTiffoKda+6X9zwDsmB+HXrSY=";
++    hash = "sha256-l41LLo9k075EL8rV48bwa4Yw12XuqNJSDYtd9kyqS3U=";
    };
  
--  vendorHash = "sha256-/eofPpXmfpc7Vjz97hjKXH/Fl/EAk0zrnI279iit7MI=";
-+  vendorHash = "sha256-nKH4hT0J9QfrDdvovu/XNxU4PtZYKkfqEBiCTNLWyRA=";
- 
    nativeBuildInputs = [
-     installShellFiles
-@@ -28,6 +29,7 @@ buildGo121Module rec {
- 
-   nativeCheckInputs = [
-     nodejs
-+    python3
-   ];
- 
-   subPackages = [
