@@ -1,54 +1,15 @@
-From: "Alexandre Acebedo" <alexandre@acebedo.fr>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtkgreet: add support for svg icons
-Date: Mon, 14 Aug 2023 15:08:24 +0000
-Message-ID: <249142.patch.dbcf59a84dce@nixpkgs.nixlore.dev>
-In-Reply-To: <249142@nixpkgs.nixlore.dev>
-References: <249142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] nixVersions.nix_2_15: 2.15.1 -> 2.15.2
+Date: Mon, 14 Aug 2023 15:08:36 +0000
+Message-ID: <249122.merged.1692025716@nixpkgs.nixlore.dev>
+In-Reply-To: <249122@nixpkgs.nixlore.dev>
+References: <249122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249142/commits/dbcf59a84dce9752d99372967cb1b34c37cf8658
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249122
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/display-managers/greetd/gtkgreet.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/display-managers/greetd/gtkgreet.nix b/pkgs/applications/display-managers/greetd/gtkgreet.nix
-index 39beea377e1e..cc78e8758489 100644
---- a/pkgs/applications/display-managers/greetd/gtkgreet.nix
-+++ b/pkgs/applications/display-managers/greetd/gtkgreet.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromSourcehut
-+, wrapGAppsHook
- , pkg-config
- , cmake
- , meson
-@@ -8,6 +9,7 @@
- , gtk3
- , gtk-layer-shell
- , json_c
-+, librsvg
- , scdoc
- }:
- 
-@@ -27,6 +29,7 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     cmake
-+    wrapGAppsHook
-   ];
- 
-   buildInputs = [
-@@ -34,6 +37,7 @@ stdenv.mkDerivation rec {
-     gtk-layer-shell
-     json_c
-     scdoc
-+    librsvg
-   ];
- 
-   mesonFlags = [
+Merged into release-23.05 as 09a137528c3aea3780720d19f99cd706f52c3823.
