@@ -1,26 +1,19 @@
-From: "Kazuto" <Kazuto@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Valet Linux
-Date: Mon, 14 Aug 2023 11:32:20 +0000
-Message-ID: <249100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 2.2.2 -> 2.3
+Date: Mon, 14 Aug 2023 11:32:57 +0000
+Message-ID: <249072.c1677155283@nixpkgs.nixlore.dev>
+In-Reply-To: <249072@nixpkgs.nixlore.dev>
+References: <249072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249100
-X-GitHub-Login: Kazuto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249072#issuecomment-1677155283
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Valet Linux is a Laravel development environment for Linux minimalists. No Vagrant, no /etc/hosts file. You can even share your sites publicly using local tunnels.
+Result of `nixpkgs-review pr 249072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Valet Linux configures your system to always run Nginx in the background when your machine starts. Then, using DnsMasq, Valet proxies all requests on the *.test domain to point to sites installed on your local machine.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://cpriego.github.io/valet-linux/
-* source URL: https://github.com/cpriego/valet-linux
-* license: MIT
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/249100
+- ncdu
