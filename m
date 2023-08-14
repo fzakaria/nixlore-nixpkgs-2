@@ -1,28 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/install-tools: Add manpages to packages instead of seperating them
-Date: Mon, 14 Aug 2023 22:19:32 +0000
-Message-ID: <248701.rc1294021858@nixpkgs.nixlore.dev>
-In-Reply-To: <248701.patch.307da96e176c@nixpkgs.nixlore.dev>
-References: <248701@nixpkgs.nixlore.dev> <248701.patch.307da96e176c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.0.2 -> 9.1.1
+Date: Mon, 14 Aug 2023 22:20:33 +0000
+Message-ID: <249031.c1678158722@nixpkgs.nixlore.dev>
+In-Reply-To: <249031@nixpkgs.nixlore.dev>
+References: <249031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248701#discussion_r1294021858
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249031#issuecomment-1678158722
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-> @@ -184,8 +184,8 @@ in rec {
->      '';
->  
->  
-> -  # Generate the NixOS manpages.
-> -  manpages = runCommand "nixos-manpages"
-> +  # Generate the configuration.nix manual package
+Result of `nixpkgs-review pr 249031` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  # Generate the `man configuration.nix` package
-```
+  1 package built:
 
-Precise and greppable
+- saga
+
+[Changelogs](https://sourceforge.net/p/saga-gis/wiki/SAGA%20Release%20Information/)
