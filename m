@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 16:32:17 +0000
-Message-ID: <245243.rc1293708464@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.rc1293274590@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.rc1293274590@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 16:34:01 +0000
+Message-ID: <245243.rc1293710010@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.rc1293285329@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.rc1293285329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293708464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293710010
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -145,32 +261,490 @@ for review, which allows you to sidestep this issue.
 > [...]
 > +
-> +- Instead of making manually making and committing the changes, use [`git cherry-pick -x`](https://git-scm.com/docs/git-cherry-pick) for each commit from the pull request you'd like to backport.
-> +  Either `git cherry-pick -x <commit>` when the reason for the backport is obvious (such as minor versions, fixes, etc.), otherwise use `git cherry-pick -xe <commit>` to add a reason for the backport to the commit message.
-> +  Here is [an example](https://github.com/nixos/nixpkgs/commit/5688c39af5a6c5f3d646343443683da880eaefb8) of this.
+> +### Writing good commit messages
 > +
-> +  > **Warning**
-> +  > Ensure the commits exists on the master branch.
-> +  > In the case of squashed or rebased merges, the commit hash will change and the new commits can be found in the merge message at the bottom of the master pull request.
+> +In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
+> +
+> +Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
+> +
+> +Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
 
-Fyi this was previously in [`CONTRIBUTING.md#backporting-changes`](https://github.com/NixOS/nixpkgs/blob/25c37880ecac49691bfa4b5dcb3fc89ad80cb5b7/CONTRIBUTING.md#backporting-changes), a section that was partially [duplicated in the manual](https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches)!
+Yeah, this sentence was previously also [in CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/25c37880ecac49691bfa4b5dcb3fc89ad80cb5b7/CONTRIBUTING.md#writing-good-commit-messages) so I don't think we need to discuss it here.
