@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] kube-bench: 0.6.17 -> 0.6.18
-Date: Mon, 14 Aug 2023 16:38:50 +0000
-Message-ID: <249156.patch.557a15518265@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python311Packages.pyacaia-async: 0.0.7 -> 0.0.8
+Date: Mon, 14 Aug 2023 16:38:51 +0000
+Message-ID: <249156.patch.db3678366e33@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/557a15518265a9c03ea742bfe4625ef09907ab0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/db3678366e33cd583be94136c8894395f8115048
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/kube-bench/default.nix | 4 ++--
+ pkgs/development/python-modules/pyacaia-async/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/kube-bench/default.nix b/pkgs/tools/security/kube-bench/default.nix
-index 0d154eac1381..b0b8d8d7a70a 100644
---- a/pkgs/tools/security/kube-bench/default.nix
-+++ b/pkgs/tools/security/kube-bench/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pyacaia-async/default.nix b/pkgs/development/python-modules/pyacaia-async/default.nix
+index 35fd7839b609..3001e33937f8 100644
+--- a/pkgs/development/python-modules/pyacaia-async/default.nix
++++ b/pkgs/development/python-modules/pyacaia-async/default.nix
+@@ -9,7 +9,7 @@
  
- buildGoModule rec {
-   pname = "kube-bench";
--  version = "0.6.17";
-+  version = "0.6.18";
+ buildPythonPackage rec {
+   pname = "pyacaia-async";
+-  version = "0.0.7";
++  version = "0.0.8";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9pXW8PVJhaYi9uKArIJcXbQ6FbCjFA4z9f5M3DLKnng=";
-+    hash = "sha256-2ZbkghPZYRrxBS6mlwpjhwJYAcKSsUsG0V8sd3n9CZg=";
+   disabled = pythonOlder "3.9";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "pyacaia_async";
+     inherit version;
+-    hash = "sha256-G3+mp/+skczj/GpvrzI/vSaZ/RC3vQz2d/hiD5WpGzM=";
++    hash = "sha256-9aZmlw+u4fUa+TRh1COmViWAUQQ0MN2nFKY0t1hS+ko=";
    };
  
-   vendorHash = "sha256-dBN6Yi8HtS9LzXr08jhw1hqDwS8a4UqrYaRpM+RzvVM=";
+   nativeBuildInputs = [
