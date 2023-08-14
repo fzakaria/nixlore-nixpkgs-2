@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 17:08:21 +0000
-Message-ID: <245243.rc1293745401@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.rc1293439534@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.rc1293439534@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 17:14:44 +0000
+Message-ID: <245243.rc1293751218@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.rc1293342519@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.rc1293342519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293745401
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293751218
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -0,0 +1,837 @@
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -16,30 +16,75 @@ This file contains general contributing information, but individual parts also h
 > [...]
-> +## Package tests
 > +
-> +To run the main types of tests locally:
+> +> **Note**
+> +> Be aware that contributing implies licensing those contributions under the terms of [COPYING](./COPYING), an MIT-like license.
 > +
-> +- Run package-internal tests with `nix-build --attr pkgs.PACKAGE.passthru.tests`
-> +- Run [NixOS tests](https://nixos.org/manual/nixos/unstable/#sec-nixos-tests) with `nix-build --attr nixosTest.NAME`, where `NAME` is the name of the test listed in `nixos/tests/all-tests.nix`
-> +- Run [global package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests) with `nix-build --attr tests.PACKAGE`, where `PACKAGE` is the name of the test listed in `pkgs/test/default.nix`
-> +- See `lib/tests/NAME.nix` for instructions on running specific library tests
+> +0. Set up a local version of Nixpkgs to work with using GitHub and Git
+> +   1. [Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo#forking-a-repository) the [Nixpkgs repository](https://github.com/nixos/nixpkgs/).
+> +   1. [Clone the forked repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#cloning-your-forked-repository) into a local `nixpkgs` directory.
+> +   1. [Configure the upstream Nixpkgs repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#configuring-git-to-sync-your-fork-with-the-upstream-repository).
 
-Good point, I'd like to defer that to the future when I get to cleaning up the pull request template and the its corresponding section
+Ok good to know. I was just confused when reading through the source code.
