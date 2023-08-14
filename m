@@ -1,79 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.librespot: relax all requirements
-Date: Mon, 14 Aug 2023 20:50:39 +0000
-Message-ID: <249199.patch.184ef4c61c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] onthespot: specify license
+Date: Mon, 14 Aug 2023 20:50:40 +0000
+Message-ID: <249199.patch.2b22c7d93cd4@nixpkgs.nixlore.dev>
 In-Reply-To: <249199@nixpkgs.nixlore.dev>
 References: <249199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249199/commits/184ef4c61c15156cb69ef7eea5f336590ae1391a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249199/commits/2b22c7d93cd46242594978fdaee06f14a08a0c09
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add changelog to meta
 ---
- .../python-modules/librespot/default.nix      | 22 ++++++++-----------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ pkgs/applications/misc/onthespot/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/librespot/default.nix b/pkgs/development/python-modules/librespot/default.nix
-index 21a25729fa4b..97277f68a981 100644
---- a/pkgs/development/python-modules/librespot/default.nix
-+++ b/pkgs/development/python-modules/librespot/default.nix
-@@ -1,15 +1,15 @@
+diff --git a/pkgs/applications/misc/onthespot/default.nix b/pkgs/applications/misc/onthespot/default.nix
+index 642c76563329..2a37f90d3bf3 100644
+--- a/pkgs/applications/misc/onthespot/default.nix
++++ b/pkgs/applications/misc/onthespot/default.nix
+@@ -1,9 +1,9 @@
  { lib
- , buildPythonPackage
+-, python3
 -, fetchFromGitHub
- , defusedxml
+ , copyDesktopItems
+-, wrapQtAppsHook
 +, fetchFromGitHub
- , protobuf
-+, pycryptodomex
-+, pyogg
-+, pytestCheckHook
- , pythonRelaxDepsHook
-+, requests
- , websocket-client
--, pyogg
- , zeroconf
--, requests
--, pycryptodomex
--, pytestCheckHook
+ , makeDesktopItem
++, python3
++, wrapQtAppsHook
  }:
  
- buildPythonPackage rec {
-@@ -20,10 +20,12 @@ buildPythonPackage rec {
+ python3.pkgs.buildPythonApplication rec {
+@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
    src = fetchFromGitHub {
-     owner = "kokarare1212";
-     repo = "librespot-python";
+     owner = "casualsnek";
+     repo = "onthespot";
 -    rev = "v${version}";
 +    rev = "refs/tags/v${version}";
-     hash = "sha256-k9qVsxjRlUZ7vCBx00quiAR7S+YkfyoZiAKVnOOG4xM=";
+     hash = "sha256-VaJBNsT7uNOGY43GnzhUqDQNiPoFZcc2UaIfOKgkufg=";
    };
  
-+  pythonRelaxDeps = true;
-+
-   nativeBuildInputs = [
-     pythonRelaxDepsHook
-   ];
-@@ -38,13 +40,6 @@ buildPythonPackage rec {
-     zeroconf
-   ];
+@@ -54,11 +54,12 @@ python3.pkgs.buildPythonApplication rec {
+     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
  
--  pythonRelaxDeps = [
--    "protobuf"
--    "pyogg"
--    "requests"
--    "zeroconf"
--  ];
--
-   # Doesn't include any tests
-   doCheck = false;
- 
-@@ -55,6 +50,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Open Source Spotify Client";
-     homepage = "https://github.com/kokarare1212/librespot-python";
-+    changelog = "https://github.com/kokarare1212/librespot-python/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ onny ];
+-  meta = {
++  meta = with lib; {
+     description = " QT based Spotify music downloader written in Python";
+     homepage = "https://github.com/casualsnek/onthespot";
+-    license = lib.licenses.gpl2;
+-    maintainers = with lib.maintainers; [ onny ];
+-    platforms = lib.platforms.linux;
++    changelog = "https://github.com/casualsnek/onthespot/releases/tag/v${version}";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ onny ];
++    platforms = platforms.linux;
    };
+ }
