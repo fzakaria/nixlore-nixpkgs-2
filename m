@@ -1,36 +1,37 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lilypond: 2.24.1 -> 2.24.2
-Date: Mon, 14 Aug 2023 08:09:24 +0000
-Message-ID: <249066.patch.41aaf94522a4@nixpkgs.nixlore.dev>
-In-Reply-To: <249066@nixpkgs.nixlore.dev>
-References: <249066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.textual: 0.28.1 -> 0.32.0
+Date: Mon, 14 Aug 2023 08:24:22 +0000
+Message-ID: <249062.c1676898982@nixpkgs.nixlore.dev>
+In-Reply-To: <249062@nixpkgs.nixlore.dev>
+References: <249062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249066/commits/41aaf94522a42f7e6349c855e022b51ab75a1a27
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249062#issuecomment-1676898982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/lilypond/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 249062` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index b9f59934efea..17c271793aa5 100644
---- a/pkgs/misc/lilypond/default.nix
-+++ b/pkgs/misc/lilypond/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lilypond";
--  version = "2.24.1";
-+  version = "2.24.2";
- 
-   src = fetchurl {
-     url = "http://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
--    sha256 = "sha256-1cWQh1ZKXNbwilK6gOfWUJuRxYXkQ4XcwPo5Jl0YFQk=";
-+    sha256 = "sha256-eUTmENe08d5Mccz+H73TIB9U+sVFYb3NBIkU+Nu2Ckg=";
-   };
- 
-   postInstall = ''
+  2 packages failed to build:
+
+- browsr
+- browsr.dist
+
+  14 packages built:
+
+- dooit
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- python310Packages.textual
+- python310Packages.textual-universal-directorytree
+- python310Packages.textual-universal-directorytree.dist
+- python310Packages.textual.dist
+- python311Packages.textual
+- python311Packages.textual-universal-directorytree
+- python311Packages.textual-universal-directorytree.dist
+- python311Packages.textual.dist
+- rich-cli
+- rich-cli.dist
