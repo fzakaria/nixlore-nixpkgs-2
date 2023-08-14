@@ -1,17 +1,17 @@
-From: "nephalemsec" <nephalemsec@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feishin: init at 0.2.0
-Date: Sun, 13 Aug 2023 23:50:57 +0000
-Message-ID: <219005.c1676499003@nixpkgs.nixlore.dev>
-In-Reply-To: <219005@nixpkgs.nixlore.dev>
-References: <219005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip: add stripExclude
+Date: Mon, 14 Aug 2023 12:37:28 +0000
+Message-ID: <218783.c1677239168@nixpkgs.nixlore.dev>
+In-Reply-To: <218783@nixpkgs.nixlore.dev>
+References: <218783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/219005#issuecomment-1676499003
-X-GitHub-Login: nephalemsec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218783#issuecomment-1677239168
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Update to 0.3.0 already in nixpkgs master. Please give it a try and otherwise open a new issue :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hahaha my bad buddy, been away for a few weeks and didn't realise this got merged. Good job!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2538
