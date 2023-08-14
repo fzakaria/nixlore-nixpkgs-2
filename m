@@ -1,40 +1,20 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gst123: sort attributes and remove `with lib;`
-Date: Mon, 14 Aug 2023 17:08:34 +0000
-Message-ID: <249160.patch.2f103cb1fc9e@nixpkgs.nixlore.dev>
-In-Reply-To: <249160@nixpkgs.nixlore.dev>
-References: <249160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix useDotnetFromEnv's DOTNET_ROOT detection
+Date: Mon, 14 Aug 2023 17:15:01 +0000
+Message-ID: <249091.c1677737004@nixpkgs.nixlore.dev>
+In-Reply-To: <249091@nixpkgs.nixlore.dev>
+References: <249091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249160/commits/2f103cb1fc9ed5b1f3751251535318178c9d03ea
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249091#issuecomment-1677737004
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gst123/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> Did you test using the result of `combinePackages` outside of Nix (ie. by building a project with the `dotnet` cli or running a framework-dependant binary). Cause I think that the wrapper with the `icu` library was included for this reason - otherwise in such an usage dotnet can't with the globalization lib
 
-diff --git a/pkgs/applications/audio/gst123/default.nix b/pkgs/applications/audio/gst123/default.nix
-index f6f4d11ca705..37b343f540b4 100644
---- a/pkgs/applications/audio/gst123/default.nix
-+++ b/pkgs/applications/audio/gst123/default.nix
-@@ -40,13 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  meta = {
-+    broken = stdenv.isDarwin;
-     description = "GStreamer based command line media player";
-     homepage = "https://space.twc.de/~stefan/gst123.php";
--    license = licenses.lgpl2Plus;
-+    license = lib.licenses.lgpl2Plus;
-     mainProgram = "gst123";
--    maintainers = with maintainers; [ swesterfeld ];
-+    maintainers = with lib.maintainers; [ swesterfeld ];
-     inherit (ncurses.meta) platforms;
--    broken = stdenv.isDarwin;
-   };
- })
+I have not tested this, because I don't really know many packages using multi-versioned SDKs.
+However, considering that this `icu` wrapping was only included in `combinePackages` and not the standalone packages, I'd believe that an `icu` dependent project using a single SDK would also have an issue.
+
+That said, I don't really know how or why the `icu` is used, or why it's in a different library if it's so important.
