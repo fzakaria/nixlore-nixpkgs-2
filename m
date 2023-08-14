@@ -1,41 +1,55 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <ludovicopiero@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] armcord: 3.2.1 -> 3.2.3
-Date: Mon, 14 Aug 2023 10:43:32 +0000
-Message-ID: <249094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] armcord: 3.2.1 -> 3.2.3
+Date: Mon, 14 Aug 2023 10:43:33 +0000
+Message-ID: <249094.patch.810ec794359b@nixpkgs.nixlore.dev>
+In-Reply-To: <249094@nixpkgs.nixlore.dev>
+References: <249094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249094/commits/810ec794359b1aa7439b337796a8d364b92b9b4e
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/ArmCord/ArmCord/releases/tag/v3.2.3
-Closes #248734
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249094
-base-commit: 848219e767d29102979429a39a3d29e9eb533164
+ .../networking/instant-messengers/armcord/default.nix    | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+index 82da4dedc943..d5f8b3aa9da2 100644
+--- a/pkgs/applications/networking/instant-messengers/armcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+@@ -39,7 +39,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "armcord";
+-  version = "3.2.1";
++  version = "3.2.3";
+ 
+   src =
+     let
+@@ -48,11 +48,11 @@ stdenv.mkDerivation rec {
+       {
+         x86_64-linux = fetchurl {
+           url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
+-          sha256 = "1cfbypn9kh566s09c1bvxswpc0r11pmsvxlh4dixd5s622ia3h7r";
++          hash = "sha256-d8Xv9ecXxkUAIqCS82VKlLNne56hESYvYtSDvNvGul0=";
+         };
+         aarch64-linux = fetchurl {
+           url = "${base}/v${version}/ArmCord_${version}_arm64.deb";
+-          sha256 = "0mb6az0mzjz2zal7igigjcigg3phn2ijfw04igpl7q2rg6ha3z00";
++          hash = "sha256-yqZ4hl+E4IEEEuKhfyDYY1Lyz5/Nekrf8uxoJr1B8w8=";
+         };
+       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+@@ -131,7 +131,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Lightweight, alternative desktop client for Discord";
+-    homepage = "https://github.com/ArmCord/ArmCord";
++    homepage = "https://armcord.app";
++    downloadPage = "https://github.com/ArmCord/ArmCord";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.osl3;
+     maintainers = with maintainers; [ wrmilling ];
