@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 12:22:41 +0000
-Message-ID: <245243.rc1293390100@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 12:36:10 +0000
+Message-ID: <245243.rc1293402791@nixpkgs.nixlore.dev>
 In-Reply-To: <245243.rc1293285329@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev> <245243.rc1293285329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293390100
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293402791
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
 
-Right! It's github's signing key.
+So effectively, all trust is removed in case of a squash-merge/rebase-merge because having a github signature does not require anything except a github account. At least for me, having github signing a commit is equal to not having a signature at all. YMMV of course.
