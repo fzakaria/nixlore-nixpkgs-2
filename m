@@ -1,36 +1,49 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buck2: include prelude in passthru, minor tweaks
-Date: Mon, 14 Aug 2023 04:24:11 +0000
-Message-ID: <249026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buck2: minor tweaks
+Date: Mon, 14 Aug 2023 04:24:12 +0000
+Message-ID: <249026.patch.d75363e01a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <249026@nixpkgs.nixlore.dev>
+References: <249026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249026/commits/d75363e01a4a7b533219086bb00a4a2a2aa525d3
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249026
-base-commit: 56eca94bd3ee4c773eba91c161a3832a744b8230
+ .../development/tools/build-managers/buck2/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/buck2/default.nix b/pkgs/development/tools/build-managers/buck2/default.nix
+index bb4e224f6eb2..6becdfc280d3 100644
+--- a/pkgs/development/tools/build-managers/buck2/default.nix
++++ b/pkgs/development/tools/build-managers/buck2/default.nix
+@@ -33,12 +33,12 @@ let
+   buck2-version = "2023-08-01";
+   src =
+     let
+-      hashes = builtins.fromJSON (builtins.readFile ./hashes.json);
+-      sha256 = hashes."${stdenv.hostPlatform.system}";
++      allHashes = builtins.fromJSON (builtins.readFile ./hashes.json);
++      hash = allHashes."${stdenv.hostPlatform.system}";
+       url = "https://github.com/facebook/buck2/releases/download/${buck2-version}/buck2-${suffix}.zst";
+-    in fetchurl { inherit url sha256; };
++    in fetchurl { inherit url hash; };
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "buck2";
+   version = "unstable-${buck2-version}"; # TODO (aseipp): kill 'unstable' once a non-prerelease is made
+   inherit src;
+@@ -77,7 +77,7 @@ stdenv.mkDerivation {
+     homepage = "https://buck2.build";
+     changelog = "https://github.com/facebook/buck2/releases/tag/${buck2-version}";
+     license = with licenses; [ asl20 /* or */ mit ];
+-    mainProgram = "buck2";
++    mainProgram = pname;
+     maintainers = with maintainers; [ thoughtpolice ];
+     platforms = [
+       "x86_64-linux" "aarch64-linux"
