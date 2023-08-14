@@ -1,46 +1,25 @@
-From: "RobinBoers" <RobinBoers@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode.fhs: won't start first time
-Date: Mon, 14 Aug 2023 07:12:01 +0000
-Message-ID: <246509.c1676795919@nixpkgs.nixlore.dev>
-In-Reply-To: <246509@nixpkgs.nixlore.dev>
-References: <246509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5: pass FCITX_ADDON_DIRS to fcitx5-qt via configtool
+Date: Mon, 14 Aug 2023 08:10:46 +0000
+Message-ID: <246319.rc1293134575@nixpkgs.nixlore.dev>
+In-Reply-To: <246319.patch.6750d3cbdd59@nixpkgs.nixlore.dev>
+References: <246319@nixpkgs.nixlore.dev> <246319.patch.6750d3cbdd59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246509#issuecomment-1676795919
-X-GitHub-Login: RobinBoers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246319#discussion_r1293134575
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is anyone running into this issue when running their entire system and VSCode from `nixos-unstable`?
+> diff --git a/pkgs/tools/inputmethods/fcitx5/with-addons.nix b/pkgs/tools/inputmethods/fcitx5/with-addons.nix
+> @@ -12,7 +20,12 @@ symlinkJoin {
+>        --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
+>        --suffix XDG_DATA_DIRS : "$out/share" \
+>        --suffix PATH : "$out/bin" \
+> -      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}
+> +      --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath (lib.flatten (map (x: x.extraLdLibraries or []) addons))}"
+> +
+> +    ${lib.optionalString (fcitx5-configtool != null)''
 
-Yes exactly the same problem on NixOS unstable, but I also had the problem on 23.05. I installed VSCode (v1.81.0) via home-manager like this:
-
-```nix
-{ config, pkgs, lib, ... }:
-
-let
-  system = builtins.currentSystem;
-  extensions = (import (builtins.fetchGit {
-    url = "https://github.com/nix-community/nix-vscode-extensions";
-    ref = "refs/heads/master";
-    rev = "1c6da5a92510184f159dc8e73eb340331166134d";
-  })).extensions.${system};
-in {
-  home.packages = with pkgs; [
-    (vscode-with-extensions.override {
-      vscodeExtensions = with extensions.vscode-marketplace; [
-        ...
-      ];
-    })
-  ];
-}
-```
-
-Edit:
-I get these errors as well:
-
-```text
-Warning: 'ozone-platform-hint' is not in the list of known options, but still passed to Electron/Chromium.
-Warning: 'enable-features' is not in the list of known options, but still passed to Electron/Chromium.
-```
+When would `fcitx5-configtool` be `null`?
