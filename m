@@ -1,57 +1,50 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "rypervenche" <rypervenche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nimbo: 0.2.4 -> 0.3.0
-Date: Mon, 14 Aug 2023 02:25:45 +0000
-Message-ID: <249009.patch.87c629f19e5e@nixpkgs.nixlore.dev>
-In-Reply-To: <249009@nixpkgs.nixlore.dev>
-References: <249009@nixpkgs.nixlore.dev>
+Subject: Locales (LC_MESSAGES) aren't working for certain packages
+Date: Mon, 14 Aug 2023 02:27:02 +0000
+Message-ID: <249010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249009/commits/87c629f19e5ee33e24a550aeb300f593ee3e8482
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249010
+X-GitHub-Login: rypervenche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nimbo/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+### Describe the bug
+When using the Finnish locale, certain packages seem to not respect the LC_MESSAGES for that language. I haven't tested many other locales yet or a lot of different packages, but I did notice a few that this seems to be the case with. I'm also not sure if this is an issue with how some packages were built or with something in the NixOS environment. These translations work on my Gentoo machines with the same package versions. I'm also very new to NixOS, so please forgive me if I've missed anything important.
 
-diff --git a/pkgs/applications/misc/nimbo/default.nix b/pkgs/applications/misc/nimbo/default.nix
-index 5ad86eeccd44..e5e673a7a189 100644
---- a/pkgs/applications/misc/nimbo/default.nix
-+++ b/pkgs/applications/misc/nimbo/default.nix
-@@ -7,19 +7,22 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "nimbo";
--  version = "0.2.4";
-+  version = "0.3.0";
-   disabled = python3.pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "nimbo-sh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1fs28s9ynfxrb4rzba6cmik0kl0q0vkpb4zdappsq62jqf960k24";
-+    sha256 = "YC5T02Sw22Uczufbyts8l99oCQW4lPq0gPMRXCoKsvw=";
-   };
- 
-+  # Rich + Colorama are added in `propagatedBuildInputs`
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "awscli>=1.19<2.0" ""
-+      --replace "awscli>=1.19<2.0" "" \
-+      --replace "colorama==0.4.3" "" \
-+      --replace "rich>=10.1.0" ""
-   '';
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -31,6 +34,8 @@ python3.pkgs.buildPythonApplication rec {
-     click
-     pyyaml
-     pydantic
-+    rich
-+    colorama
-   ];
- 
-   # nimbo tests require an AWS instance
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set locale to Finnish in configuration.nix: `i18n.defaultLocale = "fi_FI.UTF-8";`
+2. As a non-root user type `su -`. Instead of saying "Salasana: ", it says "Password: ". I've tested this with "fr_FR.UTF-8" as well and verified that the source code does indeed have translations for these two languages.
+3. A GUI package that I also noticed this with is `blueman-applet` from the `blueman` package. The tray menu should be completely translated, but is completely in English for me.
+
+### Expected behavior
+Text should be translated into the locale that I am using.
+
+### Additional context
+I can see that the LC_MESSAGES files for these two programs exist and contain the translations in the .mo files.
+```
+rypervenche@jodi:/nix/store$ fd blueman | rg 'fi/LC_MESSAGES'
+zfmrng2pwdxqzs3cx5vi9qwcyy25i3zy-blueman-2.3.5/share/locale/fi/LC_MESSAGES/blueman.mo
+lwmgh1f947ammhmslmys3qxx1qm11yd9-blueman-2.3.5/share/locale/fi/LC_MESSAGES/blueman.mo
+
+rypervenche@jodi:/nix/store$ fd util-linux | rg 'fi/LC_MESSAGES'
+v54ban0gh2iv2giy9kbl7mkckp56mldy-util-linux-2.39-lib/share/locale/fi/LC_MESSAGES/util-linux.mo
+c67kb57rfi56aibv5xdb34wgbndb6sdl-util-linux-2.38.1-lib/share/locale/fi/LC_MESSAGES/util-linux.mo
+```
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.45, NixOS, 23.05 (Stoat), 23.05.2753.3fe694c4156b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249010
