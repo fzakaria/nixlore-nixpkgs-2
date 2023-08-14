@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymilvus: 2.2.13 -> 2.2.15
-Date: Mon, 14 Aug 2023 12:09:59 +0000
-Message-ID: <249061.merged.1692014999@nixpkgs.nixlore.dev>
-In-Reply-To: <249061@nixpkgs.nixlore.dev>
-References: <249061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jupyterlab-lsp: mark as broken for Jupyterlab > 4
+Date: Mon, 14 Aug 2023 12:10:28 +0000
+Message-ID: <249082.r1576721981@nixpkgs.nixlore.dev>
+In-Reply-To: <249082@nixpkgs.nixlore.dev>
+References: <249082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249061
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249082#pullrequestreview-1576721981
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4424cfc6cbd62dbea3a30c5e2f393fab5bcd3620.
+Approved.
+
+LGTM
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
