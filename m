@@ -1,50 +1,123 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.openllm: init at 0.2.22
-Date: Mon, 14 Aug 2023 13:43:25 +0000
-Message-ID: <249128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.openllm-core: init at 0.2.27
+Date: Mon, 14 Aug 2023 13:43:26 +0000
+Message-ID: <249128.patch.364e4a23f259@nixpkgs.nixlore.dev>
+In-Reply-To: <249128@nixpkgs.nixlore.dev>
+References: <249128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249128/commits/364e4a23f2594430ad8045b5991c32335d1c5835
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Operating LLMs in production
-https://github.com/bentoml/OpenLLM
-
-The following PRs are the blocker.
-- #246582
-  - tracking information https://nixpk.gs/pr-tracker.html?pr=246582
-- #249114
-
-closes #238587
-
-cc @happysalada @dit7ya
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249128
-base-commit: 3f9e803102d49388de3862e340ac2f9cbe7381e8
+ .../python-modules/openllm-core/default.nix   | 84 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/openllm-core/default.nix
+
+diff --git a/pkgs/development/python-modules/openllm-core/default.nix b/pkgs/development/python-modules/openllm-core/default.nix
+new file mode 100644
+index 000000000000..3f2c80cf0a57
+--- /dev/null
++++ b/pkgs/development/python-modules/openllm-core/default.nix
+@@ -0,0 +1,84 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, accelerate
++, attrs
++, bentoml
++, bitsandbytes
++, cattrs
++, datasets
++, hatch-fancy-pypi-readme
++, hatch-vcs
++, hatchling
++, inflection
++, mypy-extensions
++, orjson
++, peft
++, ray
++, transformers
++, typing-extensions
++}:
++
++buildPythonPackage rec {
++  pname = "openllm-core";
++  version = "0.2.27";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "bentoml";
++    repo = "OpenLLM";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-R69Qsx9360pJx+7oyhHdeAXUjTAdevPmaBl9gj+AA8U=";
++  };
++
++  sourceRoot = "source/openllm-core";
++
++  nativeBuildInputs = [
++    hatch-fancy-pypi-readme
++    hatch-vcs
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    attrs
++    bentoml
++    cattrs
++    inflection
++    mypy-extensions
++    orjson
++    typing-extensions
++  ];
++
++  passthru.optional-dependencies = {
++    vllm = [
++      ray
++      # vllm
++    ];
++    fine-tune = [
++      accelerate
++      bitsandbytes
++      datasets
++      peft
++      transformers
++      # trl
++    ] ++ transformers.optional-dependencies.torch
++      ++ transformers.optional-dependencies.tokenizers
++      ++ transformers.optional-dependencies.accelerate;
++  };
++
++  # there is no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "openllm_core" ];
++
++  meta = with lib; {
++    description = "Core components for OpenLLM";
++    homepage = "https://github.com/bentoml/OpenLLM/tree/main/openllm-core";
++    changelog = "https://github.com/bentoml/OpenLLM/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ natsukium ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ed1951b06d49..7ccb7bdd1f7b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4008,6 +4008,8 @@ self: super: with self; {
+     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices OpenGL;
+   };
+ 
++  openllm-core = callPackage ../development/python-modules/openllm-core { };
++
+   openstep-plist = callPackage ../development/python-modules/openstep-plist { };
+ 
+   glyphslib = callPackage ../development/python-modules/glyphslib { };
