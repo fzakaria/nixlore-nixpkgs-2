@@ -1,38 +1,59 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] lib/systems: show respect where deserved
-Date: Mon, 14 Aug 2023 10:14:33 +0000
-Message-ID: <249090.patch.693d04f2bac6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] lib/systems: factor tripleFromSkeleton out of tripleFromSystem
+Date: Mon, 14 Aug 2023 10:14:34 +0000
+Message-ID: <249090.patch.11b3084784e6@nixpkgs.nixlore.dev>
 In-Reply-To: <249090@nixpkgs.nixlore.dev>
 References: <249090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090/commits/693d04f2bac6f54953ca4c2bbb6181eaf3a4c03c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090/commits/11b3084784e61e710a3314041e0b59ae712312eb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The eminent Donald E. Knuth should be recognized as having equal
-standing with such entities as IBM, Apple, and the Personal
-Computer.  We should acknowledge this by including him as a "vendor".
-
-Also, `gnu-config` recognizes `mmix-knuth-*` triples (and in fact
-requires `vendor="knuth"` when `cpu="mmix"`) -- so we sort of have
-to.  But we should do it anyways.
+tripleFromSkeleton contains the same logic found in
+tripleFromSystem, but is capable of operating on unvalidated
+attrsets-of-strings.
 ---
- lib/systems/parse.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ lib/systems/parse.nix | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-index feac2268f829..06956e1853fb 100644
+index 06956e1853fb..6c95a206fb5b 100644
 --- a/lib/systems/parse.nix
 +++ b/lib/systems/parse.nix
-@@ -221,6 +221,8 @@ rec {
-   vendors = setTypes types.openVendor {
-     apple = {};
-     pc = {};
-+    knuth = {};
+@@ -497,16 +497,29 @@ rec {
+       lib.optionalString (kernel.name == "netbsd" &&
+                           gnuNetBSDDefaultExecFormat cpu != kernel.execFormat)
+         kernel.execFormat.name;
+-    optAbi = lib.optionalString (abi != abis.unknown) "-${abi.name}";
++    in
++      tripleFromSkeleton {
++        cpu = cpu.name;
++        vendor = vendor.name;
++        kernel = kernelName kernel;
++        inherit optExecFormat;
++        abi = abi.name;
++      };
 +
-     # Actually matters, unlocking some MinGW-w64-specific options in GCC. See
-     # bottom of https://sourceforge.net/p/mingw-w64/wiki2/Unicode%20apps/
-     w64 = {};
++  tripleFromSkeleton = { cpu, vendor, kernel, optExecFormat?"", abi }: let
++    optAbi = lib.optionalString (abi != "unknown") "-${abi}";
++
++    # this allows to print a "vendorless" skeleton
++    optVendor = lib.optionalString (vendor != null) "-${vendor}";
+   in
+     # gnu-config considers "mingw32" and "cygwin" to be kernels.
+     # This is obviously bogus, which is why nixpkgs has historically
+     # parsed them differently.  However for regression testing
+     # reasons (see lib/tests/triples.nix) we need to replicate this
+     # quirk when unparsing in order to round-trip correctly.
+-    if      abi == abis.cygnus        then "${cpu.name}-${vendor.name}-cygwin"
+-    else if kernel == kernels.windows then "${cpu.name}-${vendor.name}-mingw32"
+-    else "${cpu.name}-${vendor.name}-${kernelName kernel}${optExecFormat}${optAbi}";
++    if      abi == "cygnus"     then "${cpu}${optVendor}-cygwin"
++    else if kernel == "windows" then "${cpu}${optVendor}-mingw32"
++    else "${cpu}${optVendor}-${kernel}${optExecFormat}${optAbi}";
+ 
+   ################################################################################
+ 
