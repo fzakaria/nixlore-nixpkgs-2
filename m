@@ -1,47 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ian M. Jones" <ian@ianmjones.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] fastly: 10.4.0 -> 10.5.0
-Date: Mon, 14 Aug 2023 16:38:57 +0000
-Message-ID: <249156.patch.914f68f127bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] scd2html: init at 1.0.0
+Date: Mon, 14 Aug 2023 16:38:58 +0000
+Message-ID: <249156.patch.78eec20f3e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/914f68f127bc194bb69b8b25ea6955540ddb07c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/78eec20f3e9c3383bda2bd8556de799fb0544ebb
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/fastly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/scd2html/package.nix | 43 ++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scd2html/package.nix
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index 498394cda0ce..9202d899faae 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "10.4.0";
-+  version = "10.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NEbQ4GoZXnFes6jvqKDg4T8eDAHHEYytJ7W7qeZSCmE=";
-+    hash = "sha256-aLO48gExo8rIFp20Yf4LwN+0wROnn6dzQDqzveYPg2E=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-mpN4YCiuL2jrZ4r/YOUhQSOBlGGHndQyrB9GT5mTAyI=";
-+  vendorHash = "sha256-H1cD4FZr1612/O1GjHZrKrUQi5H/EkDA3Tkqio95UdY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+diff --git a/pkgs/by-name/sc/scd2html/package.nix b/pkgs/by-name/sc/scd2html/package.nix
+new file mode 100644
+index 000000000000..17cd4f211685
+--- /dev/null
++++ b/pkgs/by-name/sc/scd2html/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromSourcehut
++, scdoc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "scd2html";
++  version = "1.0.0";
++
++  src = fetchFromSourcehut {
++    owner = "~bitfehler";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-oZSHv5n/WOrvy77tC94Z8pYugLpHkcv7U1PrzR+8fHM=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    scdoc
++  ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace "LDFLAGS+=-static" "LDFLAGS+="
++  '';
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "scd2html generates HTML from scdoc source files";
++    homepage = "https://git.sr.ht/~bitfehler/scd2html";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ianmjones ];
++    platforms = platforms.linux;
++    mainProgram = "scd2html";
++  };
++}
