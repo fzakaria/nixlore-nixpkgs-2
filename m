@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python311Packages.niaarm: 0.3.2 -> 0.3.3
-Date: Mon, 14 Aug 2023 16:39:02 +0000
-Message-ID: <249156.patch.62d5dc678beb@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python311Packages.censys: 2.2.7 -> 2.2.8
+Date: Mon, 14 Aug 2023 16:39:03 +0000
+Message-ID: <249156.patch.3d4022768fcf@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/62d5dc678beba7526d594bdf847a1074e1296423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/3d4022768fcfeed85c8ed14460257e1ff44e2595
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/niaarm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/censys/censys-python/compare/refs/tags/v2.2.7...v2.2.8
 
-diff --git a/pkgs/development/python-modules/niaarm/default.nix b/pkgs/development/python-modules/niaarm/default.nix
-index fd2d7df76e2d..90d063a5114b 100644
---- a/pkgs/development/python-modules/niaarm/default.nix
-+++ b/pkgs/development/python-modules/niaarm/default.nix
-@@ -11,7 +11,7 @@
+Changelog: https://github.com/censys/censys-python/releases/tag/v2.2.8
+---
+ pkgs/development/python-modules/censys/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
+index 1c815da26474..15fba8b6a654 100644
+--- a/pkgs/development/python-modules/censys/default.nix
++++ b/pkgs/development/python-modules/censys/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "niaarm";
--  version = "0.3.2";
-+  version = "0.3.3";
+   pname = "censys";
+-  version = "2.2.7";
++  version = "2.2.8";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -19,8 +19,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "firefly-cpp";
-     repo = "NiaARM";
--    rev = version;
--    hash = "sha256-9/VGr/Ci9f8SiuofX1vWVF/E4eoeQ0ESj9raQk53Zp4=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-kWOJfADqtC8YdZUlifKeiaS2a2cgcsMgCf0IHJt4NKY=";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "censys";
+     repo = "censys-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tIWrDbtNKTN4WYc0Zy03omauExarg9770d57tAuq4c0=";
++    hash = "sha256-9g0UmG2MJN1GB4ny/BvMV0ipID4w9e5P+NJnpd6DqeI=";
    };
  
    nativeBuildInputs = [
