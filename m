@@ -1,60 +1,40 @@
-From: =?utf-8?q?Laure=CE=B7t?= <laurent@fainsin.bzh>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] bemoji: init at 0.3.0
-Date: Mon, 14 Aug 2023 16:37:43 +0000
-Message-ID: <249156.patch.843a5121e42e@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python311Packages.softlayer: 6.1.9 -> 6.1.10
+Date: Mon, 14 Aug 2023 16:37:44 +0000
+Message-ID: <249156.patch.0ef8e73abd51@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/843a5121e42ef6db41fa5b53e41c55093eeba720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/0ef8e73abd51160853bd4f4385f12f0ea2b0857a
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
-Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
-Co-authored-by: Nikodem Rabuliński <nikodem@rabulinski.com>
 ---
- pkgs/by-name/be/bemoji/package.nix | 32 ++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/be/bemoji/package.nix
+ pkgs/development/python-modules/softlayer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/be/bemoji/package.nix b/pkgs/by-name/be/bemoji/package.nix
-new file mode 100644
-index 000000000000..68f83bf43287
---- /dev/null
-+++ b/pkgs/by-name/be/bemoji/package.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "bemoji";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "marty-oehme";
-+    repo = "bemoji";
-+    rev = version;
-+    hash = "sha256-XXNrUaS06UHF3cVfIfWjGF1sdPE709W2tFhfwTitzNs=";
-+  };
-+
-+  strictDeps = true;
-+  dontBuild = true;
-+
-+  postInstall = ''
-+    install -Dm555 bemoji -t $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/marty-oehme/bemoji/";
-+    description = "Emoji picker with support for bemenu/wofi/rofi/dmenu and wayland/X11";
-+    license = licenses.mit;
-+    mainProgram = "bemoji";
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ laurent-f1z1 ];
-+  };
-+}
+diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
+index 767d91b1220b..aa8f3bbe4141 100644
+--- a/pkgs/development/python-modules/softlayer/default.nix
++++ b/pkgs/development/python-modules/softlayer/default.nix
+@@ -21,7 +21,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "softlayer";
+-  version = "6.1.9";
++  version = "6.1.10";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "softlayer-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-mYezVJSBtZuNT6mG544dJhRFh26M4nN4nE3tUVB3cZQ=";
++    hash = "sha256-0NLa+kEArKqfqytnxbzXnX/OVhYFBKZO9odXGR0AoSA=";
+   };
+ 
+   postPatch = ''
