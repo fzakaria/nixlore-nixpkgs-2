@@ -1,40 +1,31 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {mdadm,tmux,tailscale}: `meta.mainProgram`
-Date: Mon, 14 Aug 2023 17:54:34 +0000
-Message-ID: <249168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mdadm: meta.mainProgram
+Date: Mon, 14 Aug 2023 17:54:35 +0000
+Message-ID: <249168.patch.5425b0ddaf34@nixpkgs.nixlore.dev>
+In-Reply-To: <249168@nixpkgs.nixlore.dev>
+References: <249168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249168/commits/5425b0ddaf343316e3bbfd57ad8ca81e65113730
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Filling in `mainProgram` for some command-line tools.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See #246386
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249168
-base-commit: cb81c2b288b2c939151220d112d5eae48ad973d5
+ pkgs/os-specific/linux/mdadm/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/mdadm/default.nix b/pkgs/os-specific/linux/mdadm/default.nix
+index 05e0600928a3..e7aa16d3dd39 100644
+--- a/pkgs/os-specific/linux/mdadm/default.nix
++++ b/pkgs/os-specific/linux/mdadm/default.nix
+@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
+     description = "Programs for managing RAID arrays under Linux";
+     homepage = "http://neil.brown.name/blog/mdadm";
+     license = licenses.gpl2;
++    mainProgram = "mdadm";
+     maintainers = with maintainers; [ ekleog ];
+     platforms = platforms.linux;
+   };
