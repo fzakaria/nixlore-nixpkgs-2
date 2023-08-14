@@ -1,40 +1,51 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "Leandro Reina" <leandro.reina@ororatech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinxHook: Fix cross compilation
-Date: Mon, 14 Aug 2023 16:48:08 +0000
-Message-ID: <249157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinxHook: Fix cross compilation
+Date: Mon, 14 Aug 2023 16:48:09 +0000
+Message-ID: <249157.patch.a3916398458f@nixpkgs.nixlore.dev>
+In-Reply-To: <249157@nixpkgs.nixlore.dev>
+References: <249157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249157/commits/a3916398458f9dee7efb6cc12bc2b1d28980d38e
 X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build of wrapt. Also removed the now irrelevant workaround on beautifulsoup4.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross compiled from x86_64-linux)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Failed due to using host sphinx instead of build one.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249157
-base-commit: e6fccd39a1afbeab3355b2c9f1262ddb0336a962
+ pkgs/development/interpreters/python/hooks/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix                     | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 74aff43f7cae..306c33a91fdd 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -221,9 +221,9 @@ in {
+     inherit (pkgs.buildPackages) makeWrapper;
+   };
+ 
+-  sphinxHook = callPackage ({ makePythonHook, sphinx, installShellFiles }:
++  sphinxHook = callPackage ({ makePythonHook, installShellFiles }:
+     makePythonHook {
+       name = "python${python.pythonVersion}-sphinx-hook";
+-      propagatedBuildInputs = [ sphinx installShellFiles ];
++      propagatedBuildInputs = [ pythonForBuild.pkgs.sphinx installShellFiles ];
+     } ./sphinx-hook.sh) {};
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 97704fc3e532..1366a150f5be 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1350,9 +1350,7 @@ self: super: with self; {
+ 
+   beautiful-date = callPackage ../development/python-modules/beautiful-date { };
+ 
+-  beautifulsoup4 = callPackage ../development/python-modules/beautifulsoup4 {
+-    inherit (python.pythonForBuild.pkgs) sphinxHook; # hook splicing broken since #194205
+-  };
++  beautifulsoup4 = callPackage ../development/python-modules/beautifulsoup4 { };
+ 
+   beautifultable = callPackage ../development/python-modules/beautifultable { };
+ 
