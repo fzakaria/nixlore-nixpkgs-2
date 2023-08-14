@@ -1,19 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokio-console: 0.1.7 -> 0.1.9
-Date: Mon, 14 Aug 2023 11:39:37 +0000
-Message-ID: <248948.r1576680726@nixpkgs.nixlore.dev>
-In-Reply-To: <248948@nixpkgs.nixlore.dev>
-References: <248948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpfmon: 2.51 -> 2.52
+Date: Mon, 14 Aug 2023 11:46:12 +0000
+Message-ID: <249036.c1677173121@nixpkgs.nixlore.dev>
+In-Reply-To: <249036@nixpkgs.nixlore.dev>
+References: <249036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248948#pullrequestreview-1576680726
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249036#issuecomment-1677173121
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 249036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let's wait 48 hours to ofborg, and then merge this.
+  1 package built:
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+- bpfmon
