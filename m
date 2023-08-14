@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policy change: pushing to protected branches is now blocked
-Date: Mon, 14 Aug 2023 13:34:28 +0000
-Message-ID: <249117.c1677329772@nixpkgs.nixlore.dev>
-In-Reply-To: <249117@nixpkgs.nixlore.dev>
-References: <249117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crc: 2.15.0 -> 2.25.0
+Date: Mon, 14 Aug 2023 13:35:05 +0000
+Message-ID: <249119.c1677330744@nixpkgs.nixlore.dev>
+In-Reply-To: <249119@nixpkgs.nixlore.dev>
+References: <249119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249117#issuecomment-1677329772
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249119#issuecomment-1677330744
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that releases should also work without direct pushes, which is being discussed in https://github.com/NixOS/release-wiki/pull/70, so this exception should be removed in the future
+Result of `nixpkgs-review pr 249119` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- crc
