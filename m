@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.dvc: 3.14.0 -> 3.15.2
-Date: Mon, 14 Aug 2023 06:07:26 +0000
-Message-ID: <249038.patch.36078c2be728@nixpkgs.nixlore.dev>
-In-Reply-To: <249038@nixpkgs.nixlore.dev>
-References: <249038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Amend hacks of removing $(pwd)
+Date: Mon, 14 Aug 2023 06:13:40 +0000
+Message-ID: <248817.merged.1691993620@nixpkgs.nixlore.dev>
+In-Reply-To: <248817@nixpkgs.nixlore.dev>
+References: <248817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249038/commits/36078c2be72844f55e8ee3c02e6a0cbe6eb4f9fd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248817
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iterative/dvc/releases/tag/3.15.2
----
- pkgs/development/python-modules/dvc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
-index 2de9aebc0975..3feb18263233 100644
---- a/pkgs/development/python-modules/dvc/default.nix
-+++ b/pkgs/development/python-modules/dvc/default.nix
-@@ -55,14 +55,14 @@
- 
- buildPythonPackage rec {
-   pname = "dvc";
--  version = "3.14.0";
-+  version = "3.15.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-UVDzcbVRG94vM7s78uscsJ7Oq8HvHowAN2Hj+thbrvU=";
-+    hash = "sha256-dp4WovmiSHgjk48aq4BjEed80XFHgd61BkRQbYgxp0A=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as aab90d871408d39bc2bc46560e591bb0829b4595.
