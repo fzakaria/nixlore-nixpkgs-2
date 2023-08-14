@@ -1,41 +1,108 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "Jack Connors" <jack.connors@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vintagestory: 1.18.7 -> 1.18.8
-Date: Mon, 14 Aug 2023 02:41:25 +0000
-Message-ID: <249012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vintagestory: 1.18.7 -> 1.18.8
+Date: Mon, 14 Aug 2023 02:41:26 +0000
+Message-ID: <249012.patch.a50269d14196@nixpkgs.nixlore.dev>
+In-Reply-To: <249012@nixpkgs.nixlore.dev>
+References: <249012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249012/commits/a50269d1419600892dfe84c87b517748f938500b
 X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 see: https://www.vintagestory.at/blog.html/news/v1188-net7-migration-completed-r363/
 also removed mono/dotnet4 and experimental build since dotnet7 is now fully implimented
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249012
-base-commit: c26c708048cdafdffe8d3ca84b8f72b1037cb69f
+ pkgs/games/vintagestory/default.nix | 40 +++++++----------------------
+ 1 file changed, 9 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/games/vintagestory/default.nix b/pkgs/games/vintagestory/default.nix
+index e7ab08384067..b0f5b54bc93e 100644
+--- a/pkgs/games/vintagestory/default.nix
++++ b/pkgs/games/vintagestory/default.nix
+@@ -4,7 +4,6 @@
+ , makeWrapper
+ , makeDesktopItem
+ , copyDesktopItems
+-, mono
+ , xorg
+ , gtk2
+ , sqlite
+@@ -16,36 +15,22 @@
+ , libglvnd
+ , pipewire
+ , libpulseaudio
+-, experimental ? false
+ , dotnet-runtime_7
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vintagestory";
+-  version = if experimental then "1.18.8-rc.1" else "1.18.7";
++  version = "1.18.8";
+ 
+-  src =
+-    if experimental
+-    then
+-      (fetchurl {
+-        url = "https://cdn.vintagestory.at/gamefiles/unstable/vs_client_linux-x64_${version}.tar.gz";
+-        hash = "sha256-FxyAJTiLENTp5QxPKRgsiOhkMXz88CTn3QRvIHtOH+A=";
+-      })
+-    else
+-      (fetchurl {
+-        url = "https://cdn.vintagestory.at/gamefiles/stable/vs_archive_${version}.tar.gz";
+-        hash = "sha256-geJoNxBxODXQeTExLdTOaH84asjo2yg2xFm8Pj0IMc0=";
+-      });
++  src = fetchurl {
++    url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${version}.tar.gz";
++    hash = "sha256-q7MxmsWCGODOt/hCkCPz964m7az27SddIRBJ1vYg02k=";
++  };
+ 
+ 
+   nativeBuildInputs = [ makeWrapper copyDesktopItems ];
+ 
+-  buildInputs =
+-    if experimental then [
+-      dotnet-runtime_7
+-    ] else [
+-      mono
+-    ];
++  buildInputs = [ dotnet-runtime_7 ];
+ 
+   runtimeLibs = lib.makeLibraryPath ([
+     gtk2
+@@ -65,7 +50,7 @@ stdenv.mkDerivation rec {
+ 
+   desktopItems = makeDesktopItem {
+     name = "vintagestory";
+-    desktopName = if experimental then "Vintage Story Experimental .net 7" else "Vintage Story";
++    desktopName = "Vintage Story";
+     exec = "vintagestory";
+     icon = "vintagestory";
+     comment = "Innovate and explore in a sandbox world";
+@@ -83,21 +68,14 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  preFixup = (if experimental then ''
++  preFixup = ''
+     makeWrapper ${dotnet-runtime_7}/bin/dotnet $out/bin/vintagestory \
+       --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
+       --add-flags $out/share/vintagestory/Vintagestory.dll
+     makeWrapper ${dotnet-runtime_7}/bin/dotnet $out/bin/vintagestory-server \
+       --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
+       --add-flags $out/share/vintagestory/VintagestoryServer.dll
+-  '' else ''
+-    makeWrapper ${mono}/bin/mono $out/bin/vintagestory \
+-      --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
+-      --add-flags $out/share/vintagestory/Vintagestory.exe
+-    makeWrapper ${mono}/bin/mono $out/bin/vintagestory-server \
+-      --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
+-      --add-flags $out/share/vintagestory/VintagestoryServer.exe
+-  '') + ''
++  '' + ''
+     find "$out/share/vintagestory/assets/" -not -path "*/fonts/*" -regex ".*/.*[A-Z].*" | while read -r file; do
+       local filename="$(basename -- "$file")"
+       ln -sf "$filename" "''${file%/*}"/"''${filename,,}"
