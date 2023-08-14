@@ -1,15 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "asininemonkey" <asininemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-bin: 1.13.3 -> 1.14.1
-Date: Mon, 14 Aug 2023 05:21:23 +0000
-Message-ID: <228364.merged.1691990483@nixpkgs.nixlore.dev>
-In-Reply-To: <228364@nixpkgs.nixlore.dev>
-References: <228364@nixpkgs.nixlore.dev>
+Subject: Re: Bug: gnomeExtensions.extension-list - GLib.FileError
+Date: Mon, 14 Aug 2023 16:48:16 +0000
+Message-ID: <228504.c1677693692@nixpkgs.nixlore.dev>
+In-Reply-To: <228504@nixpkgs.nixlore.dev>
+References: <228504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228364
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228504#issuecomment-1677693692
+X-GitHub-Login: asininemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e08591bb820a0b8aadc0169c1c945333379b2002.
+@piegamesde How would one do this? I only have the following overlay currently defined:
+
+```
+  nixpkgs.config = {
+    packageOverrides = pkgs: with pkgs; {
+      unstable = import nixos-unstable {
+        config = config.nixpkgs.config;
+      };
+    };
+  };
+```
+
+And:
+
+```
+pkgs.unstable.gnomeExtensions.extension-list
+```
+
+But this still results in the same error I originally reported with no compiled schema file that I can see. How should I overlay the whole `gnomeExtensions` attribute?
