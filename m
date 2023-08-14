@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jmp: unstable-2021-10-03 -> 0.0.4
-Date: Mon, 14 Aug 2023 15:28:56 +0000
-Message-ID: <249146.c1677553083@nixpkgs.nixlore.dev>
-In-Reply-To: <249146@nixpkgs.nixlore.dev>
-References: <249146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasel: set mainProgram
+Date: Mon, 14 Aug 2023 15:29:15 +0000
+Message-ID: <249145.merged.1692026955@nixpkgs.nixlore.dev>
+In-Reply-To: <249145@nixpkgs.nixlore.dev>
+References: <249145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249146#issuecomment-1677553083
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249145
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.jmp
+Merged into master as d6c69dbd740aa602f619a7e793bfd12669e87ded.
