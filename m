@@ -1,40 +1,31 @@
-From: "Irene Knapp" <ireneista@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] tenacity: 1.3.1 -> 1.3.2
-Date: Mon, 14 Aug 2023 16:38:10 +0000
-Message-ID: <249156.patch.5bd5ee7906a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] qt6.qtwebengine: fix platform detection on darwin
+Date: Mon, 14 Aug 2023 16:38:11 +0000
+Message-ID: <249156.patch.b9eb04863257@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/5bd5ee7906a7ff456f331062ca09863087ce6b9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/b9eb048632579f44b9be196028aa246f4dd87531
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/tenacity/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
-index 04dd28e0b5c9..d9c1ba89fbb8 100644
---- a/pkgs/applications/audio/tenacity/default.nix
-+++ b/pkgs/applications/audio/tenacity/default.nix
-@@ -49,14 +49,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tenacity";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "tenacityteam";
-     repo = pname;
-+    fetchSubmodules = true;
-     rev = "v${version}";
--    sha256 = "sha256-wesnay+UQiPSDaRuSo86MgHdElN4s0rPIvokZhKM7GI=";
-+    hash = "sha256-JgmAuCfXP345xgg5jac8Sa0cBSsWJbtoYmVV0DLcIkk=";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+index 5d9aa71e8537..9614dc2831b4 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+@@ -166,7 +166,7 @@ qtModule {
+       src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
+   ''
+   + lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace configure.cmake \
++    substituteInPlace configure.cmake src/gn/CMakeLists.txt \
+       --replace "AppleClang" "Clang"
+     substituteInPlace cmake/Functions.cmake \
+       --replace "/usr/bin/xcrun" "${xcbuild}/bin/xcrun"
