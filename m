@@ -1,19 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ligo: 0.69.0 -> 0.71.1
-Date: Mon, 14 Aug 2023 07:49:05 +0000
-Message-ID: <247985.c1676841356@nixpkgs.nixlore.dev>
-In-Reply-To: <247985@nixpkgs.nixlore.dev>
-References: <247985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] glibcCross: use a libgcc built separately from gcc
+Date: Mon, 14 Aug 2023 09:19:29 +0000
+Message-ID: <247900.c1676980747@nixpkgs.nixlore.dev>
+In-Reply-To: <247900@nixpkgs.nixlore.dev>
+References: <247900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247985#issuecomment-1676841356
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247900#issuecomment-1676980747
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- ligo
+Figured out how to do this without a rebuild of native `stdenv`; base has been switched to `master`.
