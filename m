@@ -1,21 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 09:46:08 +0000
-Message-ID: <245243.r1576491011@nixpkgs.nixlore.dev>
-In-Reply-To: <245243@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 10:09:35 +0000
+Message-ID: <245243.rc1293270616@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#pullrequestreview-1576491011
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293270616
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -1,77 +1,193 @@
+> [...]
+> +
+> +When a PR is created, it will be pre-populated with some checkboxes detailed below:
+> +
+> +#### Tested using sandboxing
+> +
+> +When sandbox builds are enabled, Nix will setup an isolated environment for each build process. It is used to remove further hidden dependencies set by the build environment to improve reproducibility. This includes access to the network during the build outside of `fetch*` functions and files outside the Nix store. Depending on the operating system access to other resources are blocked as well (ex. inter process communication is isolated on Linux); see [sandbox](https://nixos.org/nix/manual/#conf-sandbox) in Nix manual for details.
+> +
+> +Sandboxing is not enabled by default in Nix due to a small performance hit on each build. In pull requests for [nixpkgs](https://github.com/NixOS/nixpkgs/) people are asked to test builds with sandboxing enabled (see `Tested using sandboxing` in the pull request template) because in [Hydra](https://nixos.org/hydra/) sandboxing is also used.
 
-This is moving in the right direction and is clearly better than what we had before.
-
-Users are now able to navigate the repository and find out about the related documentation, instead of going to a hidden nixpkgs manual URL.
-
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+Is the performance hit the reason? I thought it was because the sandbox is not available on all platforms.
