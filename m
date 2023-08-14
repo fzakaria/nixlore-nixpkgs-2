@@ -1,34 +1,41 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "gkleen" <gkleen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Policy change: pushing to protected branches is now blocked
-Date: Mon, 14 Aug 2023 13:11:20 +0000
-Message-ID: <249117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pynitrokey: fix build
+Date: Mon, 14 Aug 2023 13:12:10 +0000
+Message-ID: <249118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249117
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249118
+X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting this week, we[^1] are enabling branch protection on Nixpkgs to require pull requests for all commits to the `master` and `release-*` branches. This will prevent the almost 200 Nixpkgs committers from pushing directly to those branches, which already [almost never](https://github.com/tweag/rfcs/blob/no-direct-pushes/rfcs/0156-no-direct-pushes.md#direct-pushes-listing) happens anyways.
+## Description of changes
 
-[^1]: @zimbatm will enable it, with support by @infinisil
+weakened some version constraints to get `pynitrokey` to build again.
+Updating `spsdk` (so it accepts the newer version of `cryptography`) causes tests to fail, which is why I did this instead.
 
-Unless this causes major problems, we intend to keep this enabled permanently. Please use this issue to report any problems you encounter because of this.
+## Things done
 
-## What branches are affected?
-
-The `master` and `release-*` branches that are consumed by Hydra.
-
-## What if I need to push?
-
-Please contact the release managers as they will be added to the exception list.
-
-In general, we expect that the PR workflow will be enough for the vast majority of cases.
-
-## Background
-
-This change was originally proposed almost 3 years ago with closed [RFC 79](https://github.com/NixOS/rfcs/pull/79) when direct pushes were way more frequent at [about 5%](https://github.com/NixOS/rfcs/pull/156#discussion_r1271478363). Very recently a new attempt was started with [RFC 156](https://github.com/NixOS/rfcs/pull/156), for which @infinisil computed that nowadays [only 0.05%](https://github.com/tweag/rfcs/blob/no-direct-pushes/rfcs/0156-no-direct-pushes.md#direct-pushes-listing) of commits are pushed directly. The RFC was struggling to get enough shepherds, when @zimbatm rightly [pointed out](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$2iwqtCYk2v02KqhELQulRdzQb20TuckPaKUIhk5myIU?via=nixos.org&via=matrix.org&via=nixos.dev) that such simple decisions shouldn't be blocked, following up with the proposal to just enable it and try it out.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a nehttps://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.mdw NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249117
+GitHub: https://github.com/NixOS/nixpkgs/pull/249118
+base-commit: 68c071f1c4841b00c56db0507d3e742a6424834a
