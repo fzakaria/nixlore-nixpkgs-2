@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tidal-hifi: 5.5.0 -> 5.6.0
-Date: Mon, 14 Aug 2023 15:02:08 +0000
-Message-ID: <249018.c1677505065@nixpkgs.nixlore.dev>
-In-Reply-To: <249018@nixpkgs.nixlore.dev>
-References: <249018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05]: Updates to cargo-deny
+Date: Mon, 14 Aug 2023 15:14:45 +0000
+Message-ID: <249045.c1677526697@nixpkgs.nixlore.dev>
+In-Reply-To: <249045@nixpkgs.nixlore.dev>
+References: <249045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249018#issuecomment-1677505065
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249045#issuecomment-1677526697
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try to respond to your questions you added via edit to your original comment later today or maybe tomorrow!
+ofborg is failing because the rustc on 23.05 is not new enough
