@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.langchain: 0.0.254 -> 0.0.263
-Date: Mon, 14 Aug 2023 12:13:30 +0000
-Message-ID: <249049.merged.1692015210@nixpkgs.nixlore.dev>
-In-Reply-To: <249049@nixpkgs.nixlore.dev>
-References: <249049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.8.5 -> 3.8.6
+Date: Mon, 14 Aug 2023 12:25:18 +0000
+Message-ID: <249035.c1677223193@nixpkgs.nixlore.dev>
+In-Reply-To: <249035@nixpkgs.nixlore.dev>
+References: <249035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249049
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249035#issuecomment-1677223193
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3278e72542db7024932a8cad52d62d52487b963b.
+Result of `nixpkgs-review pr 249035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- flexget
+- flexget.dist
