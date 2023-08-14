@@ -1,28 +1,19 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nuclear: 0.6.27 -> 0.6.30
-Date: Mon, 14 Aug 2023 19:27:42 +0000
-Message-ID: <249097.rc1293883469@nixpkgs.nixlore.dev>
-In-Reply-To: <249097.patch.ccffaecb98a6@nixpkgs.nixlore.dev>
-References: <249097@nixpkgs.nixlore.dev> <249097.patch.ccffaecb98a6@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 19:27:56 +0000
+Message-ID: <249097.r1577508379@nixpkgs.nixlore.dev>
+In-Reply-To: <249097@nixpkgs.nixlore.dev>
+References: <249097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249097#discussion_r1293883469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249097#pullrequestreview-1577508379
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
-> @@ -1,33 +1,35 @@
-> [...]
-> -  appimageTools,
-> -  lib,
-> -  fetchurl,
-> -}: let
-> +{ appimageTools
-> +, lib
-> +, fetchurl
-> +,
+Approved.
 
-```suggestion
-```
+lgtm otherwise
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
