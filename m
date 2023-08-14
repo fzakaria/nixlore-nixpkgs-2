@@ -1,29 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 11:02:27 +0000
-Message-ID: <245243.rc1293322380@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.rc1293285329@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.rc1293285329@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 11:26:54 +0000
+Message-ID: <245243.rc1293342519@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293322380
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293342519
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -145,32 +261,490 @@ for review, which allows you to sidestep this issue.
+> @@ -16,30 +16,75 @@ This file contains general contributing information, but individual parts also h
 > [...]
 > +
-> +### Writing good commit messages
+> +> **Note**
+> +> Be aware that contributing implies licensing those contributions under the terms of [COPYING](./COPYING), an MIT-like license.
 > +
-> +In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
-> +
-> +Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
-> +
-> +Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
+> +0. Set up a local version of Nixpkgs to work with using GitHub and Git
+> +   1. [Fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo#forking-a-repository) the [Nixpkgs repository](https://github.com/nixos/nixpkgs/).
+> +   1. [Clone the forked repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#cloning-your-forked-repository) into a local `nixpkgs` directory.
+> +   1. [Configure the upstream Nixpkgs repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo#configuring-git-to-sync-your-fork-with-the-upstream-repository).
 
-> And if the merger has a signing key configured, the new commit will be committed with that key
-
-IIRC that's not true. Github would need access to that private key, wouldn't it? AFAIK it is only committed using the github signing key!
+works when rendered in through GitHub, but I think you meant `1.`, `2.`, `3.`
