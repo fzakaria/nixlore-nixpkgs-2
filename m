@@ -1,29 +1,21 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 16:03:16 +0000
-Message-ID: <245243.rc1293675861@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.rc1293025523@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.rc1293025523@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 16:08:14 +0000
+Message-ID: <245243.c1677626644@nixpkgs.nixlore.dev>
+In-Reply-To: <245243@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293675861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#issuecomment-1677626644
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -0,0 +1,114 @@
-> [...]
-> +## Reviewing contributions
-> +
-> +### Individual maintainer list
-> +
-> +When adding users to [`maintainer-list.nix`](./maintainer-list.nix), the following
-> +checks should be performed:
-> +
-> +- If the user has specified a GPG key, verify that the commit is
+> I suggest having a section in `CONTRIBUTING.md`, like the Nixpkgs manual, that covers the larger/common languages/frameworks, essentially just linking to the corresponding `README.md`.
 
-Yeah, this section was just moved from https://nixos.org/manual/nixpkgs/stable/#reviewing-contributions-individual-maintainer-list, I don't want to update it just yet, but that's a good future change.
+@FRidh This would fit into the new `pkgs/README.md`, but that can be in a future change.
 
-Note that there is also some documentation in the `maintainers-list.nix` file itself.
+> Maybe after that we could use a tool (e.g. sphinx or whatever we use now for the manual) to compile the various README.md into a contributing manual.
+
+I like the idea! It's a bit ironic to move away from rendering the docs ourselves only to render them ourselves again later, but it does make sense when looking at the whole thing :P
