@@ -1,41 +1,43 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] cargo-public-api: add curl dependency
-Date: Mon, 14 Aug 2023 06:22:56 +0000
-Message-ID: <249043.patch.768dee07781d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] cargo-public-api: 0.31.2 -> 0.31.3
+Date: Mon, 14 Aug 2023 06:22:57 +0000
+Message-ID: <249043.patch.24d51934700b@nixpkgs.nixlore.dev>
 In-Reply-To: <249043@nixpkgs.nixlore.dev>
 References: <249043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249043/commits/768dee07781d6966786b9ca1b4eb4bd408884cd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249043/commits/24d51934700b4d4ff30f55d4179664dcbaf7c42f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bc9e913c3f6881e4602c5956b342642090456c84)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit a7221aa8aa2029ccdaedb0af416e2d64e453b63f)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-public-api/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
-index b0ce2e782c0c..223707accc41 100644
+index 223707accc41..913755b64812 100644
 --- a/pkgs/development/tools/rust/cargo-public-api/default.nix
 +++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
-@@ -2,6 +2,7 @@
- , rustPlatform
- , fetchCrate
- , pkg-config
-+, curl
- , openssl
- , stdenv
- , darwin
-@@ -20,7 +21,7 @@ rustPlatform.buildRustPackage rec {
+@@ -10,14 +10,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-public-api";
+-  version = "0.31.2";
++  version = "0.31.3";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-LSCFJrZuQoUk8DqfQayfwPVTIU00SxHrelx7NItqqWM=";
++    hash = "sha256-oSjfNbId5jEHeLiJ3FMoNqwLZg6iyr3ZqpcfKvEnpac=";
+   };
+ 
+-  cargoHash = "sha256-aFY5FSXquN1h28CBluuP/tNDmjFfi2dNjAdoXR3CH4Y=";
++  cargoHash = "sha256-VHHEQafQfRqmdscuWpN+NdcfEc1sTt+lKLg26aM9QQE=";
  
    nativeBuildInputs = [ pkg-config ];
  
--  buildInputs = [ openssl ]
-+  buildInputs = [ curl openssl ]
-     ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
- 
-   # Tests fail
