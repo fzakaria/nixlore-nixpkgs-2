@@ -1,32 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tshark: 4.0.5 -> 4.0.6
-Date: Mon, 14 Aug 2023 20:18:33 +0000
-Message-ID: <249188.patch.c17e718988ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wireshark: 4.0.6 -> 4.0.7
+Date: Mon, 14 Aug 2023 20:18:34 +0000
+Message-ID: <249188.patch.c8a314e869c4@nixpkgs.nixlore.dev>
 In-Reply-To: <249188@nixpkgs.nixlore.dev>
 References: <249188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249188/commits/c17e718988ee8a42fbb18235a9e2d23f5895261b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249188/commits/c8a314e869c47deb89faee24216cbac8ad3908f5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bd4871d9d17d79b15d4823c03951a32434d7dd3e)
+(cherry picked from commit adb2a4f7846dfec27da1d3dd256a1e7358d5dc96)
 ---
- pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index ff794e0588b9..50ef0bab7982 100644
+index 50ef0bab7982..ce01fec02e18 100644
 --- a/pkgs/applications/networking/sniffers/wireshark/default.nix
 +++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
 @@ -49,7 +49,7 @@
  assert withQt -> qt6 != null;
  
  let
--  version = "4.0.5";
-+  version = "4.0.6";
+-  version = "4.0.6";
++  version = "4.0.7";
    variant = if withQt then "qt" else "cli";
  in
  stdenv.mkDerivation {
@@ -34,8 +34,17 @@ index ff794e0588b9..50ef0bab7982 100644
      repo = "wireshark";
      owner = "wireshark";
      rev = "v${version}";
--    hash = "sha256-9U0V2oLVyzq+3HxvOuD8Uzj1tjoMtYBws43fn5RfGhQ=";
-+    hash = "sha256-hQpnD1BWOdb1YuG2BaQI+q1EkkTF1Du/HezrYr/Fl7w=";
+-    hash = "sha256-hQpnD1BWOdb1YuG2BaQI+q1EkkTF1Du/HezrYr/Fl7w=";
++    hash = "sha256-CjSf4CfzgiXvmraM3lYBVLSfdDBSuFNIgeatj0OjYSQ=";
    };
  
    cmakeFlags = [
+@@ -177,7 +177,7 @@ stdenv.mkDerivation {
+     '';
+ 
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ bjornfor fpletz ];
++    maintainers = with maintainers; [ bjornfor fpletz paveloom ];
+     mainProgram = if withQt then "wireshark" else "tshark";
+   };
+ }
