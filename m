@@ -1,32 +1,203 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] glibcCross: use a libgcc built separately from gcc
-Date: Mon, 14 Aug 2023 15:23:37 +0000
-Message-ID: <247900.c1677541928@nixpkgs.nixlore.dev>
-In-Reply-To: <247900@nixpkgs.nixlore.dev>
-References: <247900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jupyterlab_server: run tests
+Date: Mon, 14 Aug 2023 19:42:56 +0000
+Message-ID: <247814.c1677956835@nixpkgs.nixlore.dev>
+In-Reply-To: <247814@nixpkgs.nixlore.dev>
+References: <247814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247900#issuecomment-1677541928
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247814#issuecomment-1677956835
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building `pkgsCross.armv7l-hf-multiplatform.glibc` fails ([full build log](https://gist.githubusercontent.com/Majiir/704c3a0df4ed615ed30641cfb1b4b47e/raw/a98cf2795426151a04af0c0c927a887d24f04dc0/gistfile0.txt)):
+Result of `nixpkgs-review pr 247814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-       > In file included from ../../.././gcc/options.h:8,
-       >                  from ../../.././gcc/tm.h:23,
-       >                  from /build/gcc-12.3.0/libgcc/libgcc2.c:29:
-       > /build/gcc-12.3.0/libgcc/../gcc/config/arm/arm-opts.h:29:10: fatal error: arm-isa.h: No such file or directory
-       >    29 | #include "arm-isa.h"
-       >       |          ^~~~~~~~~~~
-       > compilation terminated.
-       > make: *** [Makefile:501: _muldi3.o] Error 1
-```
+  12 packages marked as broken and skipped:
 
-Bisect results:
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab-lsp.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-lsp.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.treex
+- python311Packages.treex.dist
 
-- 32301623bc11 is good
-- 36909cfb3d0e and 1fea17366181 fail with `infinite recursion encountered`
-- 89e7eaacb38c fails with the `arm-isa.h` error above
+  37 packages failed to build:
+
+- manim
+- manim.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.elegy
+- python310Packages.elegy.dist
+- python310Packages.encodec
+- python310Packages.encodec.dist
+- python310Packages.layoutparser
+- python310Packages.layoutparser.dist
+- python310Packages.pdfplumber
+- python310Packages.pdfplumber.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.treex
+- python310Packages.treex.dist
+- python310Packages.unstructured-inference
+- python310Packages.unstructured-inference.dist
+- python310Packages.vector
+- python310Packages.vector.dist
+- python310Packages.vega
+- python310Packages.vega.dist
+- python311Packages.encodec
+- python311Packages.encodec.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist
+- python311Packages.unstructured-inference
+- python311Packages.unstructured-inference.dist
+- python311Packages.vega
+- python311Packages.vega.dist
+- tts
+- tts.dist
+- wolfram-notebook
+
+  130 packages built:
+
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- ihaskell
+- jupyter
+- jupyter.dist
+- labplot
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.augmax
+- python310Packages.augmax.dist
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.einops
+- python310Packages.einops.dist
+- python310Packages.experiment-utilities
+- python310Packages.experiment-utilities.dist
+- python310Packages.jupyter
+- python310Packages.jupyter-contrib-core
+- python310Packages.jupyter-contrib-core.dist
+- python310Packages.jupyter-contrib-nbextensions
+- python310Packages.jupyter-contrib-nbextensions.dist
+- python310Packages.jupyter-nbextensions-configurator
+- python310Packages.jupyter-nbextensions-configurator.dist
+- python310Packages.jupyter.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-git.dist
+- python310Packages.jupyterlab.dist
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_launcher.dist
+- python310Packages.jupyterlab_server
+- python310Packages.jupyterlab_server.dist
+- python310Packages.jupytext
+- python310Packages.jupytext.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.mkdocs-jupyter
+- python310Packages.mkdocs-jupyter.dist
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python310Packages.nbdime
+- python310Packages.nbdime.dist
+- python310Packages.nikola
+- python310Packages.nikola.dist
+- python310Packages.nix-kernel
+- python310Packages.nix-kernel.dist
+- python310Packages.notebook
+- python310Packages.notebook.dist
+- python310Packages.notedown
+- python310Packages.notedown.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python310Packages.phik
+- python310Packages.phik.dist
+- python310Packages.pymoo
+- python310Packages.pymoo.dist
+- python310Packages.qgrid
+- python310Packages.qgrid.dist
+- python310Packages.xarray-einstats
+- python310Packages.xarray-einstats.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.augmax
+- python311Packages.augmax.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.einops
+- python311Packages.einops.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.jupyter
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-contrib-core.dist
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.jupyter-contrib-nbextensions.dist
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-nbextensions-configurator.dist
+- python311Packages.jupyter.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-git.dist
+- python311Packages.jupyterlab.dist
+- python311Packages.jupyterlab_launcher
+- python311Packages.jupyterlab_launcher.dist
+- python311Packages.jupyterlab_server
+- python311Packages.jupyterlab_server.dist
+- python311Packages.jupytext
+- python311Packages.jupytext.dist
+- python311Packages.mkdocs-jupyter
+- python311Packages.mkdocs-jupyter.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python311Packages.nbdime
+- python311Packages.nbdime.dist
+- python311Packages.nikola
+- python311Packages.nikola.dist
+- python311Packages.nix-kernel
+- python311Packages.nix-kernel.dist
+- python311Packages.notebook
+- python311Packages.notebook.dist
+- python311Packages.notedown
+- python311Packages.notedown.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
+- python311Packages.qgrid
+- python311Packages.qgrid.dist
+- quarto
+- sage
+- sageWithDoc
