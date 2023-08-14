@@ -1,27 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 10:30:15 +0000
-Message-ID: <245243.rc1293290835@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.patch.1e1cd398d449@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.patch.1e1cd398d449@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 11:02:27 +0000
+Message-ID: <245243.rc1293322380@nixpkgs.nixlore.dev>
+In-Reply-To: <245243.rc1293285329@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev> <245243.rc1293285329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293290835
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293322380
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
-> @@ -1,693 +1,63 @@
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -145,32 +261,490 @@ for review, which allows you to sidestep this issue.
 > [...]
-> -  not
-> -
-> -  ```nix
-> -  { arg1, arg2 }:
-> -    assert system == "i686-linux";
-> -      stdenv.mkDerivation { ...
-> -  ```
-> +This section has been moved to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+> +
+> +### Writing good commit messages
+> +
+> +In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
+> +
+> +Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
+> +
+> +Pull requests should not be squash merged in order to keep complete commit messages and GPG signatures intact and must not be when the change doesn't make sense as a single commit.
 
-These types of links, while useful when browsing through a browser, now hardcode the branch. I think you can just use relative links.
+> And if the merger has a signing key configured, the new commit will be committed with that key
+
+IIRC that's not true. Github would need access to that private key, wouldn't it? AFAIK it is only committed using the github signing key!
