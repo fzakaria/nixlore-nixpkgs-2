@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] lib.systems.parse: remove now-unnecessary windows hackery
-Date: Mon, 14 Aug 2023 12:26:18 +0000
-Message-ID: <249090.rc1293393464@nixpkgs.nixlore.dev>
-In-Reply-To: <249090.patch.e1015c75d5cd@nixpkgs.nixlore.dev>
-References: <249090@nixpkgs.nixlore.dev> <249090.patch.e1015c75d5cd@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 12:29:16 +0000
+Message-ID: <249090.rc1293396232@nixpkgs.nixlore.dev>
+In-Reply-To: <249090.rc1293393464@nixpkgs.nixlore.dev>
+References: <249090@nixpkgs.nixlore.dev> <249090.rc1293393464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090#discussion_r1293393464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090#discussion_r1293396232
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else if kernel == kernels.windows then "${cpu.name}-${vendor.name}-mingw32"
 > +    else "${cpu.name}-${vendor.name}-${kernelName kernel}${optExecFormat}${optAbi}";
 
-I think this *should* be possible to eliminate. You changed the normal form so the config we used in in `examples.nix` is in normal form. I would like to instead start migrating us to use `...-windows-gnu` for the `config` in `examples`, and keep `...-windows-gnu` as the normal form.
+Does your testing current use `examples.nix`? I think we can just skip the `...-{mingw32,cygwin}` test cases but to test `...-windows-gnu` and `...-windows-msvc` to be able to land something before the migration of `examples.nix` is complete.
