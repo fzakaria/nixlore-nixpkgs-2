@@ -1,12 +1,12 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 10:09:35 +0000
-Message-ID: <245243.rc1293270616@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 10:11:20 +0000
+Message-ID: <245243.rc1293272215@nixpkgs.nixlore.dev>
 In-Reply-To: <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
 References: <245243@nixpkgs.nixlore.dev> <245243.patch.de5a39f5e7d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293270616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293272215
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
 > @@ -1,77 +1,193 @@
 > [...]
-> +
-> +When a PR is created, it will be pre-populated with some checkboxes detailed below:
-> +
-> +#### Tested using sandboxing
-> +
-> +When sandbox builds are enabled, Nix will setup an isolated environment for each build process. It is used to remove further hidden dependencies set by the build environment to improve reproducibility. This includes access to the network during the build outside of `fetch*` functions and files outside the Nix store. Depending on the operating system access to other resources are blocked as well (ex. inter process communication is isolated on Linux); see [sandbox](https://nixos.org/nix/manual/#conf-sandbox) in Nix manual for details.
-> +
-> +Sandboxing is not enabled by default in Nix due to a small performance hit on each build. In pull requests for [nixpkgs](https://github.com/NixOS/nixpkgs/) people are asked to test builds with sandboxing enabled (see `Tested using sandboxing` in the pull request template) because in [Hydra](https://nixos.org/hydra/) sandboxing is also used.
+> +nix-shell -p nixpkgs-review --run "nixpkgs-review pr 12345"
+> +```
+> -In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
+> +Alternatively, with flakes (and analogously for the other commands below):
+> 
+> -Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
+> +```ShellSession
+> +nix run nixpkgs#nixpkgs-review -- pr 12345
 
-Is the performance hit the reason? I thought it was because the sandbox is not available on all platforms.
+I thought we kept flakes out of the official documentation in Nixpkgs.
