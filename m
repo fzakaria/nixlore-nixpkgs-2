@@ -1,29 +1,19 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv/stdenv.chapter.md: add information about nix-update-script and nixpkgs-update
-Date: Mon, 14 Aug 2023 20:29:15 +0000
-Message-ID: <249105.rc1293939704@nixpkgs.nixlore.dev>
-In-Reply-To: <249105.rc1293613978@nixpkgs.nixlore.dev>
-References: <249105@nixpkgs.nixlore.dev> <249105.rc1293613978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetGlobalTool: fix typo
+Date: Mon, 14 Aug 2023 20:29:33 +0000
+Message-ID: <249176.r1577602178@nixpkgs.nixlore.dev>
+In-Reply-To: <249176@nixpkgs.nixlore.dev>
+References: <249176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249105#discussion_r1293939704
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249176#pullrequestreview-1577602178
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -425,6 +425,16 @@ A script to be run by `maintainers/scripts/update.nix` when the package is match
-> [...]
-> +::: {.tip}
-> +A common pattern is to use the [`nix-update-script`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/nix-update.nix) attribute provided in Nixpkgs, which runs [`nix-update`](https://github.com/Mic92/nix-update):
-> +
-> +```nix
-> +passhtru.updateScript = nix-update-script { };
-> +```
-> +
-> +For simple packages, this is often enough, and will ensure that the package is updated automatically by [`nixpkgs-update`](https://ryantm.github.io/nixpkgs-update) when a new version is released.
+Approved.
 
-> `passthru.updateScript` is not necessary if the project is listed on Repology.
+LGTM !
 
-Can we add that to the docs?
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
