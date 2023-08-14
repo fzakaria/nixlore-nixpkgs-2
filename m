@@ -1,97 +1,112 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.ipytablewidgets: init at 0.3.1
-Date: Mon, 14 Aug 2023 12:06:29 +0000
-Message-ID: <249106.patch.6696352d750e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.vega: 3.6.0 -> 4.0.0
+Date: Mon, 14 Aug 2023 12:06:30 +0000
+Message-ID: <249106.patch.a820df6a3671@nixpkgs.nixlore.dev>
 In-Reply-To: <249106@nixpkgs.nixlore.dev>
 References: <249106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249106/commits/6696352d750eb91df293a1322dee5375865b2d5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249106/commits/a820df6a367121f369b3d29b0bef4bc5c2d7f204
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ipytablewidgets/default.nix               | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipytablewidgets/default.nix
+Diff: https://github.com/vega/ipyvega/compare/v3.6.0...v4.0.0
 
-diff --git a/pkgs/development/python-modules/ipytablewidgets/default.nix b/pkgs/development/python-modules/ipytablewidgets/default.nix
-new file mode 100644
-index 000000000000..6e05a3a36f0a
---- /dev/null
-+++ b/pkgs/development/python-modules/ipytablewidgets/default.nix
-@@ -0,0 +1,58 @@
+Changelog: https://github.com/vega/ipyvega/releases/tag/v4.0.0
+---
+ .../python-modules/vega/default.nix           | 68 ++++++++++++++++---
+ 1 file changed, 59 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vega/default.nix b/pkgs/development/python-modules/vega/default.nix
+index 57f9e18486f3..b071612562aa 100644
+--- a/pkgs/development/python-modules/vega/default.nix
++++ b/pkgs/development/python-modules/vega/default.nix
+@@ -1,20 +1,71 @@
+-{ lib, buildPythonPackage , fetchPypi, pythonOlder
+-, jupyter-core, pandas, ipywidgets, jupyter }:
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pytestCheckHook
 +, pythonOlder
++, pythonRelaxDepsHook
++, altair
++, ipytablewidgets
 +, ipywidgets
-+, jupyter-packaging
++, jupyter
++, jupyter-core
 +, jupyterlab
-+, lz4
-+, numpy
 +, pandas
-+, setuptools
-+, traitlets
-+, traittypes
-+, wheel
++, poetry-core
++, pytestCheckHook
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "ipytablewidgets";
-+  version = "0.3.1";
+ 
+ buildPythonPackage rec {
+   pname = "vega";
+-  version = "3.6.0";
+-  disabled = pythonOlder "3.6";
++  version = "4.0.0";
 +  format = "pyproject";
 +
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-14vIih+r/PHLxhgG29YtwuosSBLpewD2CluWpH2+pLc=";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cO+7Ynbv/+uoNUOPQvDNZji04llHUBlm95Cyfy+Ny80=";
++    hash = "sha256-v1/8taHdN1n9+gy7L+g/wAJ2x9FwYCaxZiEdFqLct1Y=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "poetry.masonry.api" "poetry.core.masonry.api"
++  '';
++
 +  nativeBuildInputs = [
-+    jupyter-packaging
-+    jupyterlab
-+    setuptools
-+    wheel
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "pandas"
 +  ];
 +
 +  propagatedBuildInputs = [
-+    ipywidgets
-+    lz4
-+    numpy
++    ipytablewidgets
++    jupyter
++    jupyter-core
 +    pandas
-+    traitlets
-+    traittypes
 +  ];
 +
++  passthru.optional-dependencies = {
++    widget = [
++      ipywidgets
++    ];
++    jupyterlab = [
++      jupyterlab
++    ];
+   };
+ 
+-  propagatedBuildInputs = [ jupyter jupyter-core pandas ipywidgets ];
 +  nativeCheckInputs = [
++    altair
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "ipytablewidgets" ];
-+
-+  meta = with lib; {
-+    description = "Traitlets and widgets to efficiently data tables (e.g. Pandas DataFrame) using the jupyter notebook";
-+    homepage = "https://github.com/progressivis/ipytablewidgets";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ natsukium ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74793e41fb21..fd9da7036a3d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5215,6 +5215,8 @@ self: super: with self; {
++  disabledTestPaths = [
++    # these tests are broken with jupyter-notebook >= 7
++    "vega/tests/test_entrypoint.py"
++  ];
  
-   ipyparallel = callPackage ../development/python-modules/ipyparallel { };
+-  # currently, recommonmark is broken on python3
+-  doCheck = false;
+   pythonImportsCheck = [ "vega" ];
  
-+  ipytablewidgets = callPackage ../development/python-modules/ipytablewidgets { };
-+
-   ipython_genutils = callPackage ../development/python-modules/ipython_genutils { };
- 
-   ipython = callPackage ../development/python-modules/ipython { };
+   meta = with lib; {
+@@ -28,6 +79,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/vega/ipyvega";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ teh ];
+-    platforms = platforms.unix;
+   };
+ }
