@@ -1,42 +1,43 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crc: 2.15.0 -> 2.25.0
-Date: Mon, 14 Aug 2023 13:24:31 +0000
-Message-ID: <249119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crc: 2.15.0 -> 2.25.0
+Date: Mon, 14 Aug 2023 13:24:32 +0000
+Message-ID: <249119.patch.a2812d01b6b7@nixpkgs.nixlore.dev>
+In-Reply-To: <249119@nixpkgs.nixlore.dev>
+References: <249119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249119/commits/a2812d01b6b731a6028a0bd5dd0c8afa00e88564
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: NA
-
-diff: https://github.com/crc-org/crc/compare/v2.15.0...v2.25.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249119
-base-commit: b16cdbe2027a56a525f575e7d6aa6971d3d918f2
+ pkgs/applications/networking/cluster/crc/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/crc/default.nix b/pkgs/applications/networking/cluster/crc/default.nix
+index 6f975de875db..b71cc4e12019 100644
+--- a/pkgs/applications/networking/cluster/crc/default.nix
++++ b/pkgs/applications/networking/cluster/crc/default.nix
+@@ -14,10 +14,9 @@ let
+   okdVersion = "4.12.0-0.okd-2023-02-18-033438";
+   podmanVersion = "4.3.1";
+   writeKey = "cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
+-  gitHash = "sha256-zk/26cG2Rt3jpbhKgprtq2vx7pIQVi7cPUA90uoQa80=";
+ in
+ buildGoModule rec {
+-  version = "2.15.0";
++  version = "2.25.0";
+   pname = "crc";
+   gitCommit = "72256c3cb00ac01519b26658dd5cfb0dd09b37a1";
+   modRoot = "cmd/crc";
+@@ -26,7 +25,7 @@ buildGoModule rec {
+     owner = "crc-org";
+     repo = "crc";
+     rev = "v${version}";
+-    hash = gitHash;
++    hash = "sha256-p0pMWdiAaYGDBGFWaKctWlMdKHmkMEz642lhufyGrE8=";
+   };
+ 
+   vendorHash = null;
