@@ -1,108 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.textual: 0.28.1 -> 0.32.0
-Date: Mon, 14 Aug 2023 07:44:29 +0000
-Message-ID: <249062.patch.db4fa6837790@nixpkgs.nixlore.dev>
-In-Reply-To: <249062@nixpkgs.nixlore.dev>
-References: <249062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.soupsieve: 2.4 -> 2.4.1
+Date: Mon, 14 Aug 2023 07:47:15 +0000
+Message-ID: <249063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249062/commits/db4fa6837790174e94f7c9d6f6aff8c92f7d4dbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249063
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Textualize/textual/compare/refs/tags/v0.28.1...v0.32.0
+Changelog: https://github.com/facelessuser/soupsieve/releases/tag/2.4.1
 
-Changelog: https://github.com/Textualize/textual/releases/tag/v0.32.0
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/textual/default.nix        | 40 +++++++++++--------
- 1 file changed, 23 insertions(+), 17 deletions(-)
-
-diff --git a/pkgs/development/python-modules/textual/default.nix b/pkgs/development/python-modules/textual/default.nix
-index 99b71d277381..9fc1623a39ef 100644
---- a/pkgs/development/python-modules/textual/default.nix
-+++ b/pkgs/development/python-modules/textual/default.nix
-@@ -1,28 +1,28 @@
- { lib
-+, aiohttp
- , buildPythonPackage
-+, click
- , fetchFromGitHub
--, poetry-core
--, mkdocs-exclude
--, markdown-it-py
--, mdit-py-plugins
--, linkify-it-py
- , importlib-metadata
--, rich
--, typing-extensions
--, aiohttp
--, click
- , jinja2
-+, linkify-it-py
-+, markdown-it-py
-+, mdit-py-plugins
-+, mkdocs-exclude
- , msgpack
-+, poetry-core
- , pytest-aiohttp
- , pytestCheckHook
- , pythonOlder
-+, rich
- , syrupy
- , time-machine
-+, typing-extensions
- }:
- 
- buildPythonPackage rec {
-   pname = "textual";
--  version = "0.28.1";
-+  version = "0.32.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "Textualize";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tSCMKM9Wv4crl6SLcIc2r6QY6U3RBTW8yfAjkYLV3eE=";
-+    hash = "sha256-hsqVZoQ3PJm0GD5EVfmtwD/7ZcN+xu3kCBbS1q+atf8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,15 +39,15 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    rich
--    markdown-it-py
--    mdit-py-plugins
--    linkify-it-py
--    importlib-metadata
-     aiohttp
-     click
--    msgpack
-+    importlib-metadata
-+    linkify-it-py
-+    markdown-it-py
-+    mdit-py-plugins
-     mkdocs-exclude
-+    msgpack
-+    rich
-   ] ++ lib.optionals (pythonOlder "3.11") [
-     typing-extensions
-   ];
-@@ -65,6 +65,12 @@ buildPythonPackage rec {
-     "tests/snapshot_tests/test_snapshots.py"
-   ];
- 
-+  disabledTests = [
-+    # Assertion issues
-+    "test_textual_env_var"
-+    "test_softbreak_split_links_rendered_correctly"
-+  ];
-+
-   pythonImportsCheck = [
-     "textual"
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/249063
+base-commit: f4c11b80885cbb150f98056d68c813179ca0d31b
