@@ -1,31 +1,92 @@
-From: "Julien Malka" <julien@malka.sh>
+From: "Yifei Sun" <ysun+git@stepbrobd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixos/tang: add to release notes
-Date: Mon, 14 Aug 2023 16:38:18 +0000
-Message-ID: <249156.patch.8cf3daf7e0f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] xwaylandvideobridge: init at 0.2
+Date: Mon, 14 Aug 2023 16:38:19 +0000
+Message-ID: <249156.patch.378e977c0b68@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/8cf3daf7e0f969c9272d000ce1196c7cb8e12f6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/378e977c0b6836b9b7d44c70115d85c5d3f3bb05
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+added xwaylandvideobridge (https://github.com/NixOS/nixpkgs/issues/222741)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 40880ae154d1..d74dc5b93cdd 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -72,6 +72,8 @@
- 
- - [stalwart-mail](https://stalw.art), an all-in-one email server (SMTP, IMAP, JMAP). Available as [services.stalwart-mail](#opt-services.stalwart-mail.enable).
- 
-+- [tang](https://github.com/latchset/tang), a server for binding data to network presence. Available as [services.tang](#opt-services.tang.enable).
+Co-authored-by: Dacio Romero <dacioromero@gmail.com>
+---
+ .../wayland/xwaylandvideobridge/default.nix   | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/wayland/xwaylandvideobridge/default.nix
+
+diff --git a/pkgs/tools/wayland/xwaylandvideobridge/default.nix b/pkgs/tools/wayland/xwaylandvideobridge/default.nix
+new file mode 100644
+index 000000000000..83b2186c8ab1
+--- /dev/null
++++ b/pkgs/tools/wayland/xwaylandvideobridge/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, cmake
++, extra-cmake-modules
++, pkg-config
++, qtbase
++, qtquickcontrols2
++, qtx11extras
++, kdelibs4support
++, kpipewire
++, wrapQtAppsHook
++}:
 +
- - [Jool](https://nicmx.github.io/Jool/en/index.html), a kernelspace NAT64 and SIIT implementation, providing translation between IPv4 and IPv6. Available as [networking.jool.enable](#opt-networking.jool.enable).
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xwaylandvideobridge";
++  version = "0.2";
++
++  src = fetchFromGitLab {
++    domain = "invent.kde.org";
++    owner = "system";
++    repo = "xwaylandvideobridge";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-79Z4BH7C85ZF+1Zivs3bTey7IdUnaDKhvZxzL6sDqUs=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    extra-cmake-modules
++    pkg-config
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qtbase
++    qtquickcontrols2
++    qtx11extras
++    kdelibs4support
++    kpipewire
++  ];
++
++  meta = {
++    description = "Utility to allow streaming Wayland windows to X applications";
++    homepage = "https://invent.kde.org/system/xwaylandvideobridge";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ stepbrobd ];
++    platforms = lib.platforms.linux;
++    mainProgram = "xwaylandvideobridge";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26581cda3aec..5a2c8a435977 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27521,6 +27521,8 @@ with pkgs;
  
- - [Apache Guacamole](https://guacamole.apache.org/), a cross-platform, clientless remote desktop gateway. Available as [services.guacamole-server](#opt-services.guacamole-server.enable) and [services.guacamole-client](#opt-services.guacamole-client.enable) services.
+   xwayland = callPackage ../servers/x11/xorg/xwayland.nix { };
+ 
++  xwaylandvideobridge = libsForQt5.callPackage ../tools/wayland/xwaylandvideobridge { };
++
+   yaws = callPackage ../servers/http/yaws { };
+ 
+   youtrack = callPackage ../servers/jetbrains/youtrack.nix { };
