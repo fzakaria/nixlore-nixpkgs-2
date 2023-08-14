@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mmengine: 0.7.4 -> 0.8.4
-Date: Sun, 13 Aug 2023 15:01:23 +0000
-Message-ID: <245146.closed.1691938883@nixpkgs.nixlore.dev>
-In-Reply-To: <245146@nixpkgs.nixlore.dev>
-References: <245146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] Clean up contributing documentation
+Date: Mon, 14 Aug 2023 02:57:56 +0000
+Message-ID: <245243.c1676599460@nixpkgs.nixlore.dev>
+In-Reply-To: <245243@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245146
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#issuecomment-1676599460
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Okay so I worked a whole bunch more on this and think it's _mostly_ ready. I made a decent effort at trying to keep the Git log bearable, though some commits at the end got rather messy.
+
+And yes, the contributor documentation is _still_ messy even after all of this work, but it's _better_ than before. Especially the `CONTRIBUTING.md` document is like almost readable and makes sense now, that's where I made the most changes. I will highlight the sections I wrote/rewrote for reviewers. Don't bother with everything else, that was just moved.
