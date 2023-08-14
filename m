@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsview: 1.2.2 -> 1.3.0
-Date: Mon, 14 Aug 2023 11:31:47 +0000
-Message-ID: <247575.merged.1692012707@nixpkgs.nixlore.dev>
-In-Reply-To: <247575@nixpkgs.nixlore.dev>
-References: <247575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ligo: 0.69.0 -> 0.71.1
+Date: Mon, 14 Aug 2023 12:38:08 +0000
+Message-ID: <247985.merged.1692016688@nixpkgs.nixlore.dev>
+In-Reply-To: <247985@nixpkgs.nixlore.dev>
+References: <247985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247575
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247985
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f546bd2bcca63e8edf0c08abcac9254357198e8.
+Merged into master as 07e39553a57820c409dec0d89466d1f4cec4a5e0.
