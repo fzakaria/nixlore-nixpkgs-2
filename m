@@ -1,29 +1,29 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] invidious: unstable-2023-06-06 -> unstable-2023-08-07
-Date: Mon, 14 Aug 2023 18:46:33 +0000
-Message-ID: <246447.rc1293843742@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 18:48:08 +0000
+Message-ID: <246447.rc1293845199@nixpkgs.nixlore.dev>
 In-Reply-To: <246447.patch.1a3b7f61b254@nixpkgs.nixlore.dev>
 References: <246447@nixpkgs.nixlore.dev> <246447.patch.1a3b7f61b254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447#discussion_r1293843742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447#discussion_r1293845199
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
-> @@ -171,6 +202,17 @@ in
-> [...]
-> +    hmacKeyFile = lib.mkOption {
-> +      type = types.nullOr types.path;
-> +      default = null;
-> +      description = lib.mdDoc ''
-> +        A path to a file containing the `hmac_key`. If `null`, a key will be generated automatically on first
-> +        start.
-> +
-> +        It overrides any `hmac_key` specified in {option}`services.invidious.settings`.
+> @@ -7,29 +7,60 @@ let
+>  
+>    settingsFile = settingsFormat.generate "invidious-settings" cfg.settings;
+>  
+> +  finalHmacKeyFile =
+> +    if cfg.hmacKeyFile != null
+> +    then cfg.hmacKeyFile
+> +    else "/var/lib/invidious/hmac_key";
 
 ```suggestion
-        If non-`null`, this option overrides any `hmac_key` specified in {option}`services.invidious.settings`.
+  generatedHmacKeyFile = "/var/lib/invidious/hmac_key";
 ```
+
+This value is only ever used when `hmacKeyFile` is null.
