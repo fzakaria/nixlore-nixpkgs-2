@@ -1,53 +1,55 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "Luiz Ferraz" <luiz@lferraz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] serioussam: init at 1.10.6b
-Date: Mon, 14 Aug 2023 16:37:32 +0000
-Message-ID: <249156@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] turso-cli: 0.85.3 -> 0.86.3
+Date: Mon, 14 Aug 2023 16:37:33 +0000
+Message-ID: <249156.patch.d1d42021cb18@nixpkgs.nixlore.dev>
+In-Reply-To: <249156@nixpkgs.nixlore.dev>
+References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/d1d42021cb18403afaf663612a93dba37dad9135
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Open source game engine version developed by Croteam for Serious Sam Classic.
-(This runs Serious Sam: The First Encounter and Serious San: The Second Encounter. Those are proprietary FPS games. The engine is libre but the assets are not)
-
-### Old stuff no longer relevant
-I'm making this as a draft because I need help on it. I am hit by this odd bug https://github.com/tx00100xt/SeriousSamClassic/issues/17. However I still don't know if it is caused by the nix derivation or by my computer. So I need someone else who builds this package and runs it to see if your graphics are also messed up like mine.
-
-Note that this is also kind of half-assed, I didn't give an explanation for the assets and didn't fully try The Second Encounter, I only tried Serious Sam: The First Encounter. The Second Encounter isn't even correctly patched and certainly doesn't run. So only test The First Encounter.
-
-Instructions:
-- Get this nix code the way you like and build it, nixpkgs-review might be the easiest way
-- Somehow copy everything from https://github.com/tx00100xt/SeriousSamClassic/tree/main/SamTFE in `~/.local/share/Serious-Engine/serioussam`. See https://github.com/tx00100xt/SeriousSamClassic/issues/17#issuecomment-1676404784
-- Copy assets into `~/.local/share/Serious-Engine/serioussam`. See https://github.com/tx00100xt/SeriousSamClassic/#running-the-game for the list of files required.
-- Run result/bin/serioussam
-- Now a window should have appeared. Wait until you hear music and press Left Click on your mouse. You should now see a demo where someone says "Here comes trouble". Report to me if the demo looks normally or if it is messed up like [this](https://user-images.githubusercontent.com/34945377/260311882-1d8494c0-d002-49f3-bd88-76843b398ae8.png)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249156
-base-commit: 216b111fb87091632d077898df647d1438fc2edb
+ pkgs/development/tools/turso-cli/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
+index 0859e1a362c2..3fde1157181f 100644
+--- a/pkgs/development/tools/turso-cli/default.nix
++++ b/pkgs/development/tools/turso-cli/default.nix
+@@ -4,19 +4,20 @@
+   buildGo121Module,
+   fetchFromGitHub,
+   installShellFiles,
++  nix-update-script,
+ }:
+ buildGo121Module rec {
+   pname = "turso-cli";
+-  version = "0.85.3";
++  version = "0.86.3";
+ 
+   src = fetchFromGitHub {
+     owner = "tursodatabase";
+     repo = "turso-cli";
+     rev = "v${version}";
+-    hash = "sha256-dJpHrqPyikkUnE4Un1fGOEJL49U5IiInYeSWmI04r18=";
++    hash = "sha256-hTqjNQSScQzCUBs4pYgxRnRvUSoQXXeZIceSZAR1Oa0=";
+   };
+ 
+-  vendorHash = "sha256-Hv4CacBrRX2YT3AkbNzyWrA9Ex6YMDPrPvezukwMkTE=";
++  vendorHash = "sha256-EqND/W+NNatoBUMXWrsjNPfxAtX0oUASUxN6Rmhp7SQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -38,6 +39,8 @@ buildGo121Module rec {
+       --zsh <($out/bin/turso completion zsh)
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "This is the command line interface (CLI) to Turso.";
+     homepage = "https://turso.tech";
