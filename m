@@ -1,36 +1,39 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "Ctem" <ctem@onebigeyeball.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] mediainfo-gui: 23.07 -> 23.10
-Date: Mon, 14 Aug 2023 16:38:32 +0000
-Message-ID: <249156.patch.5b5f2aec0a7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] ardour: 7.5 -> 8.0
+Date: Mon, 14 Aug 2023 16:38:33 +0000
+Message-ID: <249156.patch.5ef5bbf9ab5f@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/5b5f2aec0a7f16d9c554c296979b03d4169964f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/5ef5bbf9ab5fd27feb1425f3cac3d0041d26db97
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mediainfo-gui/default.nix | 4 ++--
+ pkgs/applications/audio/ardour/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
-index a830bffd7d72..d2e8c7aa59e9 100644
---- a/pkgs/applications/misc/mediainfo-gui/default.nix
-+++ b/pkgs/applications/misc/mediainfo-gui/default.nix
-@@ -6,11 +6,11 @@ let
- in
+diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+index ab9b2ebcd961..9a97b8d3c1be 100644
+--- a/pkgs/applications/audio/ardour/default.nix
++++ b/pkgs/applications/audio/ardour/default.nix
+@@ -58,14 +58,14 @@
+ }:
  stdenv.mkDerivation rec {
-   pname = "mediainfo-gui";
--  version = "23.07";
-+  version = "23.10";
+   pname = "ardour";
+-  version = "7.5";
++  version = "8.0";
  
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    hash = "sha256-ttfanimZX9NKIhAIJbhD50wyx7xnrbARZrG+7epJ9dA=";
-+    hash = "sha256-t0OuJSHZ2Oi5pYUNfCop3jC6d321JzjQ37oXzARnduc=";
+   # We can't use `fetchFromGitea` here, as attempting to fetch release archives from git.ardour.org
+   # result in an empty archive. See https://tracker.ardour.org/view.php?id=7328 for more info.
+   src = fetchgit {
+     url = "git://git.ardour.org/ardour/ardour.git";
+     rev = version;
+-    hash = "sha256-cmYt6fGYuuVs6YhAXaO9AG6TrYLDVUaE1/iC67rt76I=";
++    hash = "sha256-ZL8aTq2OsCWwLUUx5XYbH4eRN+Xz+oMAj9IS07RfTag=";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   bundledContent = fetchzip {
