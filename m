@@ -1,15 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Mon, 14 Aug 2023 14:31:42 +0000
-Message-ID: <225513.c1677433774@nixpkgs.nixlore.dev>
-In-Reply-To: <225513@nixpkgs.nixlore.dev>
-References: <225513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: allow arbitrary arguments
+Date: Mon, 14 Aug 2023 16:44:45 +0000
+Message-ID: <225184.c1677688495@nixpkgs.nixlore.dev>
+In-Reply-To: <225184@nixpkgs.nixlore.dev>
+References: <225184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1677433774
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225184#issuecomment-1677688495
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I think I've fixed the Julia 1.9 weak dependencies resolution issue. Want to try it out @mayl? The `DifferentialEquations` package works for me now.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2540
