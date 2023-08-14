@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pygithub: 1.59.0 -> 1.59.1
-Date: Mon, 14 Aug 2023 06:46:12 +0000
-Message-ID: <249052.patch.db66792785b5@nixpkgs.nixlore.dev>
-In-Reply-To: <249052@nixpkgs.nixlore.dev>
-References: <249052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyfritzhome: 0.6.8 -> 0.6.9
+Date: Mon, 14 Aug 2023 06:47:11 +0000
+Message-ID: <249048.c1676769551@nixpkgs.nixlore.dev>
+In-Reply-To: <249048@nixpkgs.nixlore.dev>
+References: <249048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249052/commits/db66792785b55e8701c72fce73f75daccde72305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249048#issuecomment-1676769551
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PyGithub/PyGithub/compare/refs/tags/v1.59.0...v1.59.1
+Result of `nixpkgs-review pr 249048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/PyGithub/PyGithub/raw/v1.59.1/doc/changes.rst
----
- pkgs/development/python-modules/pygithub/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/development/python-modules/pygithub/default.nix b/pkgs/development/python-modules/pygithub/default.nix
-index 0ac5e65f5fd8..a42c41a392dd 100644
---- a/pkgs/development/python-modules/pygithub/default.nix
-+++ b/pkgs/development/python-modules/pygithub/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pygithub";
--  version = "1.59.0";
-+  version = "1.59.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "PyGithub";
-     repo = "PyGithub";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-bfXf1lwTpoyf6Pn4J0KR99xUh28VPszlbcYSbqKfyFQ=";
-+    hash = "sha256-tzM2+nLBHTbKlQ7HLmNRq4Kn62vmz1MaGyZsnaJSrgQ=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+- home-assistant-component-tests.fritzbox
+- python310Packages.pyfritzhome
+- python310Packages.pyfritzhome.dist
+- python311Packages.pyfritzhome
+- python311Packages.pyfritzhome.dist
