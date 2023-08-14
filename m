@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.customisation.makeScope: Make `overrideScope` consistent with `makeScopeWithSplicing`
-Date: Mon, 14 Aug 2023 05:20:14 +0000
-Message-ID: <248988.rc1292982656@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 05:20:50 +0000
+Message-ID: <248988.rc1292982888@nixpkgs.nixlore.dev>
 In-Reply-To: <248988.rc1292940144@nixpkgs.nixlore.dev>
 References: <248988@nixpkgs.nixlore.dev> <248988.rc1292940144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248988#discussion_r1292982656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248988#discussion_r1292982888
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +          overrideScope = g: makeScope newScope (lib.fixedPoints.extends g f);
 > +          # Add a warning after 23.11 and remove after 24.05.
 
-I meant remove it after 24.05 is branched off
+I'll tweak these, push coming soon.
