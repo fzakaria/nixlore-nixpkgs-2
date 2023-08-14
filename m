@@ -1,15 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] treewide: cleanup `sourceRoot` and `setSourceRoot` usage
-Date: Mon, 14 Aug 2023 12:00:11 +0000
-Message-ID: <248683.c1677190792@nixpkgs.nixlore.dev>
-In-Reply-To: <248683@nixpkgs.nixlore.dev>
-References: <248683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.langchain: 0.0.254 -> 0.0.263
+Date: Mon, 14 Aug 2023 12:13:20 +0000
+Message-ID: <249049.r1576725827@nixpkgs.nixlore.dev>
+In-Reply-To: <249049@nixpkgs.nixlore.dev>
+References: <249049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248683#issuecomment-1677190792
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249049#pullrequestreview-1576725827
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @AndersonTorres @drupol @Ma27 @amarshall @mweinelt @Janik-Haag
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
