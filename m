@@ -1,15 +1,23 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.pandoc: fix build on i686-linux
-Date: Mon, 14 Aug 2023 20:20:41 +0000
-Message-ID: <249170.c1678002897@nixpkgs.nixlore.dev>
-In-Reply-To: <249170@nixpkgs.nixlore.dev>
-References: <249170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vulcan-api: fix issue with cchardet/faust-cchardet
+Date: Mon, 14 Aug 2023 20:20:55 +0000
+Message-ID: <249186.c1678003233@nixpkgs.nixlore.dev>
+In-Reply-To: <249186@nixpkgs.nixlore.dev>
+References: <249186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249170#issuecomment-1678002897
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249186#issuecomment-1678003233
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was already using memory patch on staging-next, rebuilding with these commits cherry-picked
+Result of `nixpkgs-review pr 249186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.vulcan
+- python310Packages.vulcan-api
+- python310Packages.vulcan-api.dist
+- python311Packages.vulcan-api
+- python311Packages.vulcan-api.dist
