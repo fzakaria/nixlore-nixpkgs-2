@@ -1,24 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.okta: 2.8.0 -> 2.9.2
-Date: Mon, 14 Aug 2023 20:10:29 +0000
-Message-ID: <249185.c1677990042@nixpkgs.nixlore.dev>
-In-Reply-To: <249185@nixpkgs.nixlore.dev>
-References: <249185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv/stdenv.chapter.md: add information about nix-update-script and nixpkgs-update
+Date: Mon, 14 Aug 2023 20:10:45 +0000
+Message-ID: <249105.rc1293922343@nixpkgs.nixlore.dev>
+In-Reply-To: <249105.rc1293613978@nixpkgs.nixlore.dev>
+References: <249105@nixpkgs.nixlore.dev> <249105.rc1293613978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249185#issuecomment-1677990042
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249105#discussion_r1293922343
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -425,6 +425,16 @@ A script to be run by `maintainers/scripts/update.nix` when the package is match
+> [...]
+> +::: {.tip}
+> +A common pattern is to use the [`nix-update-script`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/nix-update.nix) attribute provided in Nixpkgs, which runs [`nix-update`](https://github.com/Mic92/nix-update):
+> +
+> +```nix
+> +passhtru.updateScript = nix-update-script { };
+> +```
+> +
+> +For simple packages, this is often enough, and will ensure that the package is updated automatically by [`nixpkgs-update`](https://ryantm.github.io/nixpkgs-update) when a new version is released.
 
-  6 packages built:
+`passthru.updateScript` is not necessary if the project is listed on Repology.
 
-- gimme-aws-creds
-- gimme-aws-creds.dist
-- python310Packages.okta
-- python310Packages.okta.dist
-- python311Packages.okta
-- python311Packages.okta.dist
+It can be run manually but bot runs it periodically as well.
