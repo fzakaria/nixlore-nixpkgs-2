@@ -1,79 +1,135 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] blacken-docs: init at 1.15.0
-Date: Mon, 14 Aug 2023 21:26:31 +0000
-Message-ID: <249205.patch.bb63262236cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nbqa: init at 1.7.0
+Date: Mon, 14 Aug 2023 21:26:32 +0000
+Message-ID: <249205.patch.bee09858ceef@nixpkgs.nixlore.dev>
 In-Reply-To: <249205@nixpkgs.nixlore.dev>
 References: <249205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249205/commits/bb63262236cc938ca6ea43bc76155d228f2f51c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249205/commits/bee09858ceef2102a3bc232bc60ed259607d5eca
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
-(cherry picked from commit e295e134ff9b22157c56c5f554debbb270feca58)
+Co-authored-by: Kirill Radzikhovskyy <kirillrdy@gmail.com>
+(cherry picked from commit ba9b639ddd505853c3a91037e727758184a27589)
 ---
- pkgs/tools/misc/blacken-docs/default.nix | 38 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/misc/blacken-docs/default.nix
+ pkgs/tools/misc/nbqa/default.nix | 93 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 +
+ 2 files changed, 95 insertions(+)
+ create mode 100644 pkgs/tools/misc/nbqa/default.nix
 
-diff --git a/pkgs/tools/misc/blacken-docs/default.nix b/pkgs/tools/misc/blacken-docs/default.nix
+diff --git a/pkgs/tools/misc/nbqa/default.nix b/pkgs/tools/misc/nbqa/default.nix
 new file mode 100644
-index 000000000000..186f1d393ac3
+index 000000000000..214ab79abd63
 --- /dev/null
-+++ b/pkgs/tools/misc/blacken-docs/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/tools/misc/nbqa/default.nix
+@@ -0,0 +1,93 @@
 +{ black
++, blacken-docs
 +, fetchFromGitHub
 +, lib
 +, python3
++, ruff
 +}:
 +python3.pkgs.buildPythonApplication rec {
-+  pname = "blacken-docs";
-+  version = "1.15.0";
-+  format = "pyproject";
++  pname = "nbqa";
++  version = "1.7.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "adamchainz";
-+    repo = "blacken-docs";
++    owner = "nbQA-dev";
++    repo = "nbQA";
 +    rev = version;
-+    hash = "sha256-3FGuFOAHCcybPwujWlh58NWtuF5CebaKTgBWgCGpSL8=";
++    hash = "sha256-CTF5HisBS44Ta18cVT04UrMIF30WmEBwZBGW7fkKXwk=";
 +  };
 +
-+  nativeBuildInputs = [
-+    python3.pkgs.setuptools
++  passthru.optional-dependencies = {
++    black = [ black ];
++    blacken-docs = [ blacken-docs ];
++    flake8 = [ python3.pkgs.flake8 ];
++    isort = [ python3.pkgs.isort ];
++    jupytext = [ python3.pkgs.jupytext ];
++    mypy = [ python3.pkgs.mypy ];
++    pylint = [ python3.pkgs.pylint ];
++    pyupgrade = [ python3.pkgs.pyupgrade ];
++    ruff = [ ruff ];
++  };
++
++  propagatedBuildInputs = with python3.pkgs;
++    [
++      autopep8
++      ipython
++      tokenize-rt
++      tomli
++    ]
++    ++ builtins.attrValues passthru.optional-dependencies;
++
++  postPatch = ''
++    # Force using the Ruff executable rather than the Python package
++    substituteInPlace nbqa/__main__.py --replace 'if shell:' 'if shell or main_command == "ruff":'
++  '';
++
++  preCheck = ''
++    # Allow the tests to run `nbqa` itself from the path
++    export PATH="$out/bin":"$PATH"
++  '';
++
++  nativeCheckInputs =
++    [
++      black
++      ruff
++    ]
++    ++ (with python3.pkgs; [
++      autoflake
++      flake8
++      isort
++      jupytext
++      mdformat
++      pre-commit-hooks
++      pydocstyle
++      pylint
++      pytestCheckHook
++      pyupgrade
++      yapf
++    ]);
++
++  disabledTests = [
++    # Test data not found
++    "test_black_multiple_files"
++    "test_black_return_code"
++    "test_grep"
++    "test_jupytext_on_folder"
++    "test_mypy_works"
++    "test_running_in_different_dir_works"
++    "test_unable_to_reconstruct_message_pythonpath"
++    "test_with_subcommand"
 +  ];
 +
-+  propagatedBuildInputs = [
-+    black
-+  ];
-+
-+  nativeCheckInputs = [
-+    black
-+    python3.pkgs.pytestCheckHook
++  disabledTestPaths = [
++    # Test data not found
++    "tests/test_include_exclude.py"
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/adamchainz/blacken-docs";
-+    changelog = "https://github.com/adamchainz/blacken-docs/blob/${src.rev}/CHANGELOG.rst";
-+    description = "Run Black on Python code blocks in documentation files";
++    homepage = "https://github.com/nbQA-dev/nbQA";
++    changelog = "https://nbqa.readthedocs.io/en/latest/history.html";
++    description = "Run ruff, isort, pyupgrade, mypy, pylint, flake8, black, blacken-docs, and more on Jupyter Notebooks";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ l0b0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 013f734429cd..8bc796bbd48c 100644
+index 8bc796bbd48c..6fc788b143d0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6498,6 +6498,8 @@ with pkgs;
+@@ -10488,6 +10488,8 @@ with pkgs;
  
-   bbin = callPackage ../development/tools/bbin { };
+   nb = callPackage ../tools/misc/nb { };
  
-+  blacken-docs = callPackage ../tools/misc/blacken-docs { };
++  nbqa = callPackage ../tools/misc/nbqa { };
 +
-   bore = callPackage ../tools/networking/bore {
-     inherit (darwin) Libsystem;
-     inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
+   kb = callPackage ../tools/misc/kb { };
+ 
+   notable = callPackage ../applications/misc/notable { };
