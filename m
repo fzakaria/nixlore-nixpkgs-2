@@ -1,15 +1,17 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.cnvkit: Change to use pytest and build on current master
-Date: Mon, 14 Aug 2023 11:14:09 +0000
-Message-ID: <231118.c1677131416@nixpkgs.nixlore.dev>
-In-Reply-To: <231118@nixpkgs.nixlore.dev>
-References: <231118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaka-packager: init at 2.6.1
+Date: Mon, 14 Aug 2023 19:16:02 +0000
+Message-ID: <231366.c1677921848@nixpkgs.nixlore.dev>
+In-Reply-To: <231366@nixpkgs.nixlore.dev>
+References: <231366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231118#issuecomment-1677131416
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231366#issuecomment-1677921848
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cnvkit patch in the comment mentioned above does not work well enough for the test suite to be passed. It might be a good idea to merge this after cnvkit has been updated to use pomegranate 1.x.y: I don't think anything else depends on these packages.
+It would be nice to have this.
+
+A quick skim of the [build instructions](https://github.com/shaka-project/shaka-packager/blob/main/docs/source/build_instructions.md) persuaded me that repackaging the binaries is reasonable for now.
