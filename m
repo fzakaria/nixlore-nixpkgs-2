@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.33.73 -> 4.33.84
-Date: Mon, 14 Aug 2023 17:04:18 +0000
-Message-ID: <248730.merged.1692032658@nixpkgs.nixlore.dev>
-In-Reply-To: <248730@nixpkgs.nixlore.dev>
-References: <248730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: dev-2023-07 -> dev-2023-08
+Date: Mon, 14 Aug 2023 17:31:10 +0000
+Message-ID: <248994.r1577319508@nixpkgs.nixlore.dev>
+In-Reply-To: <248994@nixpkgs.nixlore.dev>
+References: <248994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248730
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248994#pullrequestreview-1577319508
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d58f7137e0ed0dd90efebbea0254548bd0babcb6.
+Approved.
+
+Reviewed-by: Astavie <Astavie@users.noreply.github.com>
