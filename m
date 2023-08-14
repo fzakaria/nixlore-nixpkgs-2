@@ -1,42 +1,348 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat-unwrapped: patch for perl 5.38 locale issues
-Date: Mon, 14 Aug 2023 17:41:20 +0000
-Message-ID: <249167.patch.b4bf3a54f2ba@nixpkgs.nixlore.dev>
-In-Reply-To: <249167@nixpkgs.nixlore.dev>
-References: <249167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.settings: fix runpath
+Date: Mon, 14 Aug 2023 17:41:34 +0000
+Message-ID: <249158.c1677796687@nixpkgs.nixlore.dev>
+In-Reply-To: <249158@nixpkgs.nixlore.dev>
+References: <249158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249167/commits/b4bf3a54f2ba9b7dac23ac1f542240e7e5f215f3
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249158#issuecomment-1677796687
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/weechat/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 249158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 6b2d7b380b9d..5defcf1b699f 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, lib
-+{ stdenv, fetchurl, fetchpatch, lib
- , ncurses, openssl, aspell, gnutls, gettext
- , zlib, curl, pkg-config, libgcrypt
- , cmake, libobjc, libresolv, libiconv
-@@ -46,6 +46,13 @@ let
-         hash = "sha256-iA29zo5zs/SAKggsShp8YZQ9vFhn16lWleTkY8ZTWpI=";
-       };
- 
-+      patches = lib.optional (perlSupport && lib.versionAtLeast perl.version "5.38") (fetchpatch {
-+        name = "perl538-locale.patch";
-+        url = "https://github.com/weechat/weechat/commit/c5eb982424150894959b978d98dcf6a005eb6c9f.patch";
-+        excludes = [ "ChangeLog.adoc" ];
-+        sha256 = "sha256-SSDZy4/c12LOxjvFMuJSv6gJEX298wF62/gQLQ/geiU=";
-+      });
-+
-       outputs = [ "out" "man" ] ++ map (p: p.name) enabledPlugins;
- 
-       cmakeFlags = with lib; [
+  32 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy340
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy390
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy390
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy340
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy390
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390.bin
+
+  12 packages failed to build:
+
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy340
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy340
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy340.bin
+
+  280 packages built:
+
+- bumblebee
+- gwe
+- linuxKernel.packages.linux_4_14.nvidia_x11
+- linuxKernel.packages.linux_4_14.nvidia_x11.bin
+- linuxKernel.packages.linux_4_14.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_14.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_4_14.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11
+- linuxKernel.packages.linux_4_19.nvidia_x11.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_19.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_4_19.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11
+- linuxKernel.packages.linux_5_10.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11
+- linuxKernel.packages.linux_5_15.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy340
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11
+- linuxKernel.packages.linux_5_4.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11
+- linuxKernel.packages.linux_6_1.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy340
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy340 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy340)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy340.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy340.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy390 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy390.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy390.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_legacy470.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_6_4.nvidia_x11
+- linuxKernel.packages.linux_6_4.nvidia_x11.bin
+- linuxKernel.packages.linux_6_4.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_4.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_4.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_4.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_6_4_hardened.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11
+- linuxKernel.packages.linux_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy340
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy390
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.firmware
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.lib32
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_zen.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11.bin
+- linuxKernel.packages.linux_zen.nvidia_x11.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_vulkan_beta.lib32
+- primus
+- xpraWithNvenc
+- xpraWithNvenc.dist
