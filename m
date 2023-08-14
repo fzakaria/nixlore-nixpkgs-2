@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] draft: ligo: 0.69.0 -> 0.70.0
-Date: Mon, 14 Aug 2023 12:38:27 +0000
-Message-ID: <244357.closed.1692016707@nixpkgs.nixlore.dev>
-In-Reply-To: <244357@nixpkgs.nixlore.dev>
-References: <244357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Jupyter extensions: make sure to run tests (as much as possible)
+Date: Mon, 14 Aug 2023 13:10:20 +0000
+Message-ID: <244492.c1677287309@nixpkgs.nixlore.dev>
+In-Reply-To: <244492@nixpkgs.nixlore.dev>
+References: <244492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244357
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244492#issuecomment-1677287309
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Lately I have been looking for the reasons why those packages fail to build and it doesn't seem to be related to this update/PR.
