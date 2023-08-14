@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.05] wireshark: 4.0.5 -> 4.0.7
-Date: Mon, 14 Aug 2023 22:02:43 +0000
-Message-ID: <249188.c1678137016@nixpkgs.nixlore.dev>
-In-Reply-To: <249188@nixpkgs.nixlore.dev>
-References: <249188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: fix UB in diff gutter
+Date: Mon, 14 Aug 2023 22:06:03 +0000
+Message-ID: <249163.r1577717242@nixpkgs.nixlore.dev>
+In-Reply-To: <249163@nixpkgs.nixlore.dev>
+References: <249163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249188#issuecomment-1678137016
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249163#pullrequestreview-1577717242
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build wireshark
+Tested locally, seems to work as intended. LGTM
