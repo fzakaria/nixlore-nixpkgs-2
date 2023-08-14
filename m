@@ -1,51 +1,47 @@
-From: "Jason Felice" <jason.m.felice@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] kak-lsp: fix build on Darwin
-Date: Mon, 14 Aug 2023 16:37:40 +0000
-Message-ID: <249156.patch.4e378bd9cbe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] op-geth: 1.101200.1 -> 1.101301.1
+Date: Mon, 14 Aug 2023 16:37:41 +0000
+Message-ID: <249156.patch.ba9a901114bf@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/4e378bd9cbe3bad8ca3d1df1ab197c14f239f2ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/ba9a901114bf8e9ba1ca22a1026dec696b8d618f
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/kak-lsp/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix     | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/blockchains/optimism/geth.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/kak-lsp/default.nix b/pkgs/tools/misc/kak-lsp/default.nix
-index 7ef363f75aa0..baa2bb81791b 100644
---- a/pkgs/tools/misc/kak-lsp/default.nix
-+++ b/pkgs/tools/misc/kak-lsp/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, rustPlatform, Security, SystemConfiguration }:
-+{ stdenv, lib, fetchFromGitHub, rustPlatform, CoreServices, Security, SystemConfiguration }:
+diff --git a/pkgs/applications/blockchains/optimism/geth.nix b/pkgs/applications/blockchains/optimism/geth.nix
+index 0bc975e58802..3bf7e923032f 100644
+--- a/pkgs/applications/blockchains/optimism/geth.nix
++++ b/pkgs/applications/blockchains/optimism/geth.nix
+@@ -8,13 +8,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "kak-lsp";
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage rec {
+ buildGoModule rec {
+   pname = "op-geth";
+-  version = "1.101200.1";
++  version = "1.101301.1";
  
-   cargoSha256 = "sha256-g63Kfi4xJZO/+fq6eK2iB1dUGoSGWIIRaJr8BWO/txM=";
- 
--  buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
- 
-   meta = with lib; {
-     description = "Kakoune Language Server Protocol Client";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7539c8ede564..b53144948ecc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9734,7 +9734,7 @@ with pkgs;
-   kaffeine = libsForQt5.callPackage ../applications/video/kaffeine { };
- 
-   kak-lsp = callPackage ../tools/misc/kak-lsp {
--    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
-+    inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+   src = fetchFromGitHub {
+     owner = "ethereum-optimism";
+     repo = "op-geth";
+     rev = "v${version}";
+-    hash = "sha256-xF/KaN/O0Hn3W2a11ivdgLVr5gR14dW5807r1snQ9xw=";
++    hash = "sha256-3W246cY2l0ZkeaCuDbq/TvKacTKqX7iPs5MMy1+7LxY=";
+     fetchSubmodules = true;
    };
  
-   kakoune-cr = callPackage ../tools/misc/kakoune-cr { crystal = crystal_1_2; };
+@@ -33,7 +33,7 @@ buildGoModule rec {
+     "cmd/utils"
+   ];
+ 
+-  vendorHash = "sha256-5G0wPQaP2MofQQO1AiFa1BF8zarRnYyNYscbZ4Ku44o=";
++  vendorHash = "sha256-CqmhIz03qrcEetiWjR5A+TCW0ACrxL1UzugcKzTVme0=";
+ 
+   # Fix for usb-related segmentation faults on darwin
+   propagatedBuildInputs =
