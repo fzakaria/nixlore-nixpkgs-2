@@ -1,15 +1,17 @@
-From: "heraldofsolace" <heraldofsolace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider : added udev to extraLdPath
-Date: Mon, 14 Aug 2023 17:31:01 +0000
-Message-ID: <249107.c1677775086@nixpkgs.nixlore.dev>
-In-Reply-To: <249107@nixpkgs.nixlore.dev>
-References: <249107@nixpkgs.nixlore.dev>
+Subject: Re: Policy change: pushing to protected branches is now blocked
+Date: Mon, 14 Aug 2023 17:32:08 +0000
+Message-ID: <249117.c1677778901@nixpkgs.nixlore.dev>
+In-Reply-To: <249117@nixpkgs.nixlore.dev>
+References: <249117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249107#issuecomment-1677775086
-X-GitHub-Login: heraldofsolace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249117#issuecomment-1677778901
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having these errors in GoLand as well. Probably worth adding to other products too
+@FRidh I'm pretty sure that setting is not enabled. Indeed as an example, https://github.com/NixOS/nixpkgs/pull/249150 was merged 1 hour ago (when the setting was already in effect), and it was merged without any reviews.
+
+The good thing is that dismissing reviews does allow merging again, even if it's your own PR. And even better: To dismiss reviews you have to give a reason, I tested this here: https://github.com/infinisil/github-test/pull/2#pullrequestreview-1577305009
