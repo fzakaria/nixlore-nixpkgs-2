@@ -1,40 +1,39 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] path-of-building: 2.30.1 -> 2.31.0
-Date: Mon, 14 Aug 2023 18:30:05 +0000
-Message-ID: <249173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] path-of-building: 2.30.1 -> 2.31.0
+Date: Mon, 14 Aug 2023 18:30:06 +0000
+Message-ID: <249173.patch.2b50eb792a03@nixpkgs.nixlore.dev>
+In-Reply-To: <249173@nixpkgs.nixlore.dev>
+References: <249173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249173/commits/2b50eb792a0356d758fe597644c1739347831a40
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds support for the upcoming 3.22 update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249173
-base-commit: 737212ecc8254b746b29302cd377e72eb78db070
+ pkgs/games/path-of-building/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+index a6a51664b088..050961957ba7 100644
+--- a/pkgs/games/path-of-building/default.nix
++++ b/pkgs/games/path-of-building/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, runCommand, unzip, meson, ninja, pkg-config, qtbase, qttools, wrapQtAppsHook, luajit }:
+ let
+-  dataVersion = "2.30.1";
++  dataVersion = "2.31.0";
+   frontendVersion = "unstable-2023-04-09";
+ in
+ stdenv.mkDerivation {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+       owner = "PathOfBuildingCommunity";
+       repo = "PathOfBuilding";
+       rev = "v${dataVersion}";
+-      hash = "sha256-2itcALgl8eDkZylb/hmePDMILM4RxW2u5LYLbg+NNJ4=";
++      hash = "sha256-romuFNd80TuskJUp/UqmI3hPjVMxE/xoBTpQVCu5MBI=";
+     };
+ 
+     nativeBuildInputs = [ unzip ];
