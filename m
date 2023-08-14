@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbx: 0.8.11 -> 0.8.18
-Date: Mon, 14 Aug 2023 12:21:17 +0000
-Message-ID: <249104.c1677218226@nixpkgs.nixlore.dev>
-In-Reply-To: <249104@nixpkgs.nixlore.dev>
-References: <249104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: cross: updateAutotoolsGnuConfigScriptsHook unconditionally
+Date: Mon, 14 Aug 2023 12:22:08 +0000
+Message-ID: <249071.c1677219374@nixpkgs.nixlore.dev>
+In-Reply-To: <249071@nixpkgs.nixlore.dev>
+References: <249071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249104#issuecomment-1677218226
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249071#issuecomment-1677219374
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- dbx
-- dbx.dist
+Are you saying it already is an unconditional extra dep in the native bootstrap? Then I don't we need this bit at all!
