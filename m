@@ -1,15 +1,15 @@
-From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/howdy: init
-Date: Tue, 08 Aug 2023 20:37:31 +0000
-Message-ID: <216245.c1670274854@nixpkgs.nixlore.dev>
-In-Reply-To: <216245@nixpkgs.nixlore.dev>
-References: <216245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools: add update script
+Date: Mon, 14 Aug 2023 14:02:38 +0000
+Message-ID: <216318.closed.1692021758@nixpkgs.nixlore.dev>
+In-Reply-To: <216318@nixpkgs.nixlore.dev>
+References: <216318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216245#issuecomment-1670274854
-X-GitHub-Login: SimonBrandner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/216318
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, you're right, it does seem to work just fine on my end as well, sorry for complaining
+Closed without merging.
