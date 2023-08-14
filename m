@@ -1,27 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: 0.6.27 -> 0.6.30
-Date: Mon, 14 Aug 2023 21:53:20 +0000
-Message-ID: <249097.rc1294004701@nixpkgs.nixlore.dev>
-In-Reply-To: <249097.rc1293883469@nixpkgs.nixlore.dev>
-References: <249097@nixpkgs.nixlore.dev> <249097.rc1293883469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicati: 2.0.6.3 -> 2.0.7.1
+Date: Mon, 14 Aug 2023 21:53:22 +0000
+Message-ID: <249144.rc1294004722@nixpkgs.nixlore.dev>
+In-Reply-To: <249144.patch.95f63c3207ef@nixpkgs.nixlore.dev>
+References: <249144@nixpkgs.nixlore.dev> <249144.patch.95f63c3207ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249097#discussion_r1294004701
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249144#discussion_r1294004722
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
-> @@ -1,33 +1,35 @@
+> diff --git a/pkgs/tools/backup/duplicati/default.nix b/pkgs/tools/backup/duplicati/default.nix
+> @@ -2,13 +2,13 @@
 > [...]
-> -  appimageTools,
-> -  lib,
-> -  fetchurl,
-> -}: let
-> +{ appimageTools
-> +, lib
-> +, fetchurl
-> +,
+>    channel = "beta";
+> -  build_date = "2021-06-17";
+> +  build_date = "2023-05-25";
+>  
+>    src = fetchzip {
+>      url = "https://github.com/duplicati/duplicati/releases/download/v${version}-${version}_${channel}_${build_date}/duplicati-${version}_${channel}_${build_date}.zip";
+> -    sha256 = "sha256-usMwlmer6rLgP46wGVkaAIocUW4MjuEpVWdX7rRcghg=";
+> +    sha256 = "sha256-isPmRC6N+gEZgvJ0bgeFf5kOQJsicZOsGnT+CAGgg+U=";
 
-Nixpkgs-fmt just moves commas to start lines. There was a trailing comma in original inputs that should be removed.
+```suggestion
+    hash = "sha256-isPmRC6N+gEZgvJ0bgeFf5kOQJsicZOsGnT+CAGgg+U=";
+```
