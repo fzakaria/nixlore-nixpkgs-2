@@ -1,57 +1,40 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "Irene Knapp" <ireneista@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] outline: 0.71.0 -> 0.72.2
-Date: Mon, 14 Aug 2023 16:38:09 +0000
-Message-ID: <249156.patch.590dea3543a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] tenacity: 1.3.1 -> 1.3.2
+Date: Mon, 14 Aug 2023 16:38:10 +0000
+Message-ID: <249156.patch.5bd5ee7906a7@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/590dea3543a86beeeee1a72f80b45022fa6dd7f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/5bd5ee7906a7ff456f331062ca09863087ce6b9f
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/outline/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/audio/tenacity/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index d879bc589c3a..7adf281ff9be 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
+index 04dd28e0b5c9..d9c1ba89fbb8 100644
+--- a/pkgs/applications/audio/tenacity/default.nix
++++ b/pkgs/applications/audio/tenacity/default.nix
+@@ -49,14 +49,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.71.0";
-+  version = "0.72.2";
+   pname = "tenacity";
+-  version = "1.3.1";
++  version = "1.3.2";
  
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "tenacityteam";
+     repo = pname;
++    fetchSubmodules = true;
      rev = "v${version}";
--    hash = "sha256-vwYq5b+cMYf/gnpCwLEpErYKqYw/RwcvyBjhp+5+bTY=";
-+    hash = "sha256-y54EYWI1DbxosUflp5z+b4i1vO1qDju8LxEK0nt4S/g=";
+-    sha256 = "sha256-wesnay+UQiPSDaRuSo86MgHdElN4s0rPIvokZhKM7GI=";
++    hash = "sha256-JgmAuCfXP345xgg5jac8Sa0cBSsWJbtoYmVV0DLcIkk=";
    };
  
-   nativeBuildInputs = [ makeWrapper yarn2nix-moretea.fixup_yarn_lock ];
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-j9iaxXfMlG9dT6fvYgPQg6Y0QvCRiBU1peO0YgsGHOY=";
-+    hash = "sha256-uXWBYZAjMA88NtADA4s2kB4Ubb2atrW6F4kAzDGA1WI=";
-   };
- 
-   configurePhase = ''
-@@ -63,7 +63,8 @@ stdenv.mkDerivation rec {
-     makeWrapper ${nodejs}/bin/node $out/bin/outline-server \
-       --add-flags $build/server/index.js \
-       --set NODE_ENV production \
--      --set NODE_PATH $node_modules
-+      --set NODE_PATH $node_modules \
-+      --prefix PATH : ${lib.makeBinPath [ nodejs ]} # required to run migrations
- 
-     runHook postInstall
-   '';
+   postPatch = ''
