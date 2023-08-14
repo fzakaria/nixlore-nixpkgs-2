@@ -1,27 +1,27 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "swesterfeld" <swesterfeld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Mon, 14 Aug 2023 12:18:42 +0000
-Message-ID: <248547.rc1293386519@nixpkgs.nixlore.dev>
-In-Reply-To: <248547.rc1293342733@nixpkgs.nixlore.dev>
-References: <248547@nixpkgs.nixlore.dev> <248547.rc1293342733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst123: init at 0.4.1
+Date: Mon, 14 Aug 2023 12:54:12 +0000
+Message-ID: <248105.rc1293421884@nixpkgs.nixlore.dev>
+In-Reply-To: <248105.rc1292685985@nixpkgs.nixlore.dev>
+References: <248105@nixpkgs.nixlore.dev> <248105.rc1292685985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#discussion_r1293386519
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248105#discussion_r1293421884
+X-GitHub-Login: swesterfeld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/ld-fallback.patch b/pkgs/development/libraries/glibc/ld-fallback.patch
-> @@ -0,0 +1,275 @@
+> diff --git a/pkgs/applications/audio/gst123/default.nix b/pkgs/applications/audio/gst123/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +@@ -2160,6 +2203,17 @@ _dl_map_object (struct link_map *loader, const char *name,
-> + 	}
-> + #endif
+> +, pkg-config
+> +, wrapGAppsHook
+> +, gst_all_1
+> +, gtk3
+> +, ncurses
+> +}:
 > +
-> ++      /* Try the LD_FALLBACK_PATH environment variable.  */
-> ++      /* Made by copying LD_LIBRARY_PATH snippet above followed by
-> ++          %s/env_path_list/fallback_path_list/g
-> ++          %s/LA_SER_LIBPATH/LA_SER_DEFAULT/g
+> +stdenv.mkDerivation rec {
 
-Well, it specifically means "I got this path from LD_LIBRARY_PATH", so I wanted a different value there. I guess, it would be cleaner to make up another enum value.
+Well, I am not really the right person to give a useful opinion on whether using `rec` or `finalAttrs` is better for new packages, but I changed it now.
