@@ -1,15 +1,19 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.jcef: 654 -> 672
-Date: Mon, 14 Aug 2023 00:57:32 +0000
-Message-ID: <245717.c1676524602@nixpkgs.nixlore.dev>
-In-Reply-To: <245717@nixpkgs.nixlore.dev>
-References: <245717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-nuke: 2.22.1 -> 2.23.0
+Date: Mon, 14 Aug 2023 01:13:27 +0000
+Message-ID: <245814.c1676533379@nixpkgs.nixlore.dev>
+In-Reply-To: <245814@nixpkgs.nixlore.dev>
+References: <245814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245717#issuecomment-1676524602
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245814#issuecomment-1676533379
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine for me, +1 for @GenericNerdyUsername if possible but already 2023.2 in the pipeline (#247219)
+Result of `nixpkgs-review pr 245814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- aws-nuke
