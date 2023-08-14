@@ -1,63 +1,82 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "smufa" <smufa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove direct push detection GitHub action
-Date: Mon, 14 Aug 2023 16:11:16 +0000
-Message-ID: <249151.patch.5ab9271508e3@nixpkgs.nixlore.dev>
-In-Reply-To: <249151@nixpkgs.nixlore.dev>
-References: <249151@nixpkgs.nixlore.dev>
+Subject: Hardware acceleration not working on chromium based browsers
+Date: Mon, 14 Aug 2023 16:13:50 +0000
+Message-ID: <249152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249151/commits/5ab9271508e3b5c69f91bd0cdff48ce7534ae51b
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249152
+X-GitHub-Login: smufa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are trying out not allowing direct pushes anymore, so this is not necessary anymore, unless we later revert it again (unlikely): https://github.com/NixOS/nixpkgs/issues/249117
----
- .github/workflows/direct-push.yml | 37 -------------------------------
- 1 file changed, 37 deletions(-)
- delete mode 100644 .github/workflows/direct-push.yml
+### Describe the bug
+Hardware acceleration doesn't seem to be working on chromium based browsers. I'm using an nvidia gtx 1060 and have tried multiple nvidia drivers but it doesn't help (tried stable, beta, vulkan, vulkan_beta, legacy_470). The browsers I tried are ungoogled-chromium, google-chrome and brave
 
-diff --git a/.github/workflows/direct-push.yml b/.github/workflows/direct-push.yml
-deleted file mode 100644
-index 9046022af662..000000000000
---- a/.github/workflows/direct-push.yml
-+++ /dev/null
-@@ -1,37 +0,0 @@
--name: "Direct Push Warning"
--on:
--  push:
--    branches:
--     - master
--     - release-**
--permissions:
--  contents: read
--
--jobs:
--  build:
--    permissions:
--      contents: write  # for peter-evans/commit-comment to comment on commit
--    runs-on: ubuntu-latest
--    if: github.repository_owner == 'NixOS'
--    env:
--      GITHUB_SHA: ${{ github.sha }}
--      GITHUB_REPOSITORY: ${{ github.repository }}
--    steps:
--    - name: Check if commit is a merge commit
--      id: ismerge
--      run: |
--        ISMERGE=$(curl -H 'Accept: application/vnd.github.groot-preview+json' -H "authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" https://api.github.com/repos/${{ env.GITHUB_REPOSITORY }}/commits/${{ env.GITHUB_SHA }}/pulls | jq -r '.[] | select(.merge_commit_sha == "${{ env.GITHUB_SHA }}") | any')
--        echo "ismerge=$ISMERGE" >> $GITHUB_OUTPUT
--    # github events are eventually consistent, so wait until changes propagate to thier DB
--    - run: sleep 60
--      if: steps.ismerge.outputs.ismerge != 'true'
--    - name: Warn if the commit was a direct push
--      if: steps.ismerge.outputs.ismerge != 'true'
--      uses: peter-evans/commit-comment@v2
--      with:
--        body: |
--          @${{ github.actor }}, you pushed a commit directly to master/release branch
--          instead of going through a Pull Request.
--
--          That's highly discouraged beyond the few exceptions listed
--          on https://github.com/NixOS/nixpkgs/issues/118661
+Edit: Tested with seperate computer with intel iGPU and it doesn't have this problem.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix run nixpkgs#ungoogled-chromium
+
+### Expected behavior
+chrome://gpu should look like this:
+![image](https://github.com/NixOS/nixpkgs/assets/61389912/c04e0792-d3f1-4b03-9709-a0b49ad4a4f7)
+but looks like this:
+![image](https://github.com/NixOS/nixpkgs/assets/61389912/c16971bb-6d57-49bf-9514-fab6233aaabc)
+
+### Additional context
+The browsers print this to stdout:
+```console
+[18044:18044:0814/180808.944506:ERROR:chrome_browser_cloud_management_controller.cc(162)] Cloud management controller initialization aborted as CBCM is not enabled.
+warning: queue 0x27940034b8d0 destroyed while proxies still attached:
+  wl_registry@2 still attached
+[18086:18086:0814/180809.076535:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
+[18086:18086:0814/180809.076680:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
+[18086:18086:0814/180809.076990:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
+[18086:18086:0814/180809.077059:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
+[18086:18086:0814/180809.077105:ERROR:shared_image_factory.cc(725)] CreateSharedImage: could not create backing.
+[18086:18086:0814/180809.077177:ERROR:shared_image_factory.cc(579)] DestroySharedImage: Could not find shared image mailbox
+[18086:18086:0814/180809.077362:ERROR:gpu_service_impl.cc(1008)] Exiting GPU process because some drivers can't recover from errors. GPU process will restart shortly.
+[18044:18044:0814/180809.084298:ERROR:gpu_process_host.cc(952)] GPU process exited unexpectedly: exit_code=8704
+warning: queue 0x27940034b8d0 destroyed while proxies still attached:
+  wl_registry@2 still attached
+[18180:18180:0814/180809.156743:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
+[18180:18180:0814/180809.156832:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
+[18180:18180:0814/180809.157000:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
+[18180:18180:0814/180809.157058:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
+[18180:18180:0814/180809.157101:ERROR:shared_image_factory.cc(725)] CreateSharedImage: could not create backing.
+[18180:18180:0814/180809.157152:ERROR:shared_image_factory.cc(579)] DestroySharedImage: Could not find shared image mailbox
+[18180:18180:0814/180809.157250:ERROR:gpu_service_impl.cc(1008)] Exiting GPU process because some drivers can't recover from errors. GPU process will restart shortly.
+[18044:18044:0814/180809.164044:ERROR:gpu_process_host.cc(952)] GPU process exited unexpectedly: exit_code=8704
+[18150:1:0814/180809.170403:ERROR:command_buffer_proxy_impl.cc(128)] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+warning: queue 0x27940034b8d0 destroyed while proxies still attached:
+  wl_registry@2 still attached
+[18189:18189:0814/180809.235076:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
+[18189:18189:0814/180809.235147:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=SCANOUT
+[18189:18189:0814/180809.235288:ERROR:gbm_wrapper.cc(253)] Failed to export buffer to dma_buf: No such file or directory (2)
+[18189:18189:0814/180809.235329:ERROR:gbm_pixmap_wayland.cc(75)] Cannot create bo with format= RGBA_8888 and usage=GPU_READ
+[18189:18189:0814/180809.235358:ERROR:shared_image_factory.cc(725)] CreateSharedImage: could not create backing.
+[18189:18189:0814/180809.235389:ERROR:shared_image_factory.cc(579)] DestroySharedImage: Could not find shared image mailbox
+[18189:18189:0814/180809.235462:ERROR:gpu_service_impl.cc(1008)] Exiting GPU process because some drivers can't recover from errors. GPU process will restart shortly.
+[18150:1:0814/180809.238016:ERROR:command_buffer_proxy_impl.cc(325)] GPU state invalid after WaitForGetOffsetInRange.
+[18044:18044:0814/180809.239997:ERROR:gpu_process_host.cc(952)] GPU process exited unexpectedly: exit_code=8704
+[18115:7:0814/180809.256945:ERROR:command_buffer_proxy_impl.cc(128)] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+```
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.7-zen1, NixOS, 23.11 (Tapir), 23.11.20230810.ce5e4a6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Might be connected to #244742, but none of the fixes seem to help so I'm not sure, also no graphical glitches.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249152
