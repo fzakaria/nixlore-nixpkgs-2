@@ -1,45 +1,34 @@
-From: "noisypine" <noisypine@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kate wont open ssh folder
-Date: Mon, 14 Aug 2023 13:09:38 +0000
-Message-ID: <249116@nixpkgs.nixlore.dev>
+Subject: Policy change: pushing to protected branches is now blocked
+Date: Mon, 14 Aug 2023 13:11:20 +0000
+Message-ID: <249117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249116
-X-GitHub-Login: noisypine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249117
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When I open a remote ssh folder in Kate, the folder opens in the sidebar, but its empty
+Starting this week, we[^1] are enabling branch protection on Nixpkgs to require pull requests for all commits to the `master` and `release-*` branches. This will prevent the almost 200 Nixpkgs committers from pushing directly to those branches, which already [almost never](https://github.com/tweag/rfcs/blob/no-direct-pushes/rfcs/0156-no-direct-pushes.md#direct-pushes-listing) happens anyways.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open remote folder in Kate
-2. Select remote folder from Network area in Dolphin file picker
-3. Open sidebar projects tab to see name of folder at top but no contents
+[^1]: @zimbatm will enable it, with support by @infinisil
 
-### Expected behavior
-Directory structure should show up in the projects area of sidebar in addition to the folder name
+Unless this causes major problems, we intend to keep this enabled permanently. Please use this issue to report any problems you encounter because of this.
 
-### Additional context
-I can open a local folder and the directory shows up as it should, only remote isn't working.
-I also tried switching to unstable channel(even though its the same package version) and had the same result
+## What branches are affected?
 
-### Notify maintainers
-@tteggel
+The `master` and `release-*` branches that are consumed by Hydra.
 
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.45, NixOS, 23.05 (Stoat), 23.05.2775.720e61ed8de1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - channels(user): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+## What if I need to push?
+
+Please contact the release managers as they will be added to the exception list.
+
+In general, we expect that the PR workflow will be enough for the vast majority of cases.
+
+## Background
+
+This change was originally proposed almost 3 years ago with closed [RFC 79](https://github.com/NixOS/rfcs/pull/79) when direct pushes were way more frequent at [about 5%](https://github.com/NixOS/rfcs/pull/156#discussion_r1271478363). Very recently a new attempt was started with [RFC 156](https://github.com/NixOS/rfcs/pull/156), for which @infinisil computed that nowadays [only 0.05%](https://github.com/tweag/rfcs/blob/no-direct-pushes/rfcs/0156-no-direct-pushes.md#direct-pushes-listing) of commits are pushed directly. The RFC was struggling to get enough shepherds, when @zimbatm rightly [pointed out](https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$2iwqtCYk2v02KqhELQulRdzQb20TuckPaKUIhk5myIU?via=nixos.org&via=matrix.org&via=nixos.dev) that such simple decisions shouldn't be blocked, following up with the proposal to just enable it and try it out.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249116
+GitHub: https://github.com/NixOS/nixpkgs/issues/249117
