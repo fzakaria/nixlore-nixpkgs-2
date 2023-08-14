@@ -1,28 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Mon, 14 Aug 2023 06:32:15 +0000
-Message-ID: <245243.rc1293025523@nixpkgs.nixlore.dev>
-In-Reply-To: <245243.patch.d5148f23330d@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev> <245243.patch.d5148f23330d@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 06:44:43 +0000
+Message-ID: <245243.c1676767107@nixpkgs.nixlore.dev>
+In-Reply-To: <245243@nixpkgs.nixlore.dev>
+References: <245243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#discussion_r1293025523
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#issuecomment-1676767107
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -0,0 +1,114 @@
-> [...]
-> +## Reviewing contributions
-> +
-> +### Individual maintainer list
-> +
-> +When adding users to [`maintainer-list.nix`](./maintainer-list.nix), the following
-> +checks should be performed:
-> +
-> +- If the user has specified a GPG key, verify that the commit is
+Nice work! Good to see this happening.
 
-Nowadays it is possible to use ssh keys for commit signing.
-There's nothing written here about how to add that information to the maintainers list.
+> * Various sections in the Nixpkgs manual for contributing to specific parts, like [this one](https://github.com/NixOS/nixpkgs/blob/58b1c722f70fff9e967f140f714f19022cc219d1/doc/languages-frameworks/python.section.md#contributing-contributing) for Python (which has taken the `#contributing` anchor..), or [this one](https://github.com/NixOS/nixpkgs/blob/58b1c722f70fff9e967f140f714f19022cc219d1/doc/languages-frameworks/r.section.md#updating-the-package-set-updating-the-package-set) for R
+
+As an example, where would the Python-specific contributing part go to? `**/README.md`? And how is that to be discovered then by say somebody new that wants to contribute? I suggest having a section in `CONTRIBUTING.md`, like the Nixpkgs manual, that covers the larger/common languages/frameworks, essentially just linking to the corresponding `README.md`.
+
+Maybe after that we could use a tool (e.g. sphinx or whatever we use now for the manual) to compile the various `README.md` into a contributing manual.
