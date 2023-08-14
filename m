@@ -1,20 +1,18 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix useDotnetFromEnv's DOTNET_ROOT detection
-Date: Mon, 14 Aug 2023 17:15:01 +0000
-Message-ID: <249091.c1677737004@nixpkgs.nixlore.dev>
-In-Reply-To: <249091@nixpkgs.nixlore.dev>
-References: <249091@nixpkgs.nixlore.dev>
+Subject: Re: Policy change: pushing to protected branches is now blocked
+Date: Mon, 14 Aug 2023 17:20:49 +0000
+Message-ID: <249117.c1677747097@nixpkgs.nixlore.dev>
+In-Reply-To: <249117@nixpkgs.nixlore.dev>
+References: <249117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249091#issuecomment-1677737004
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249117#issuecomment-1677747097
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you test using the result of `combinePackages` outside of Nix (ie. by building a project with the `dotnet` cli or running a framework-dependant binary). Cause I think that the wrapper with the `icu` library was included for this reason - otherwise in such an usage dotnet can't with the globalization lib
+@Ma27 [pointed out](https://github.com/NixOS/rfcs/pull/156#issuecomment-1677672565) that it looks like PR's can't be merged anymore when a committer requested changes (though it seems like those reviews can be dismissed? Edit: Confirmed, can be dismissed), additionally auto-merge seems to be available now:
+![2023-08-14_19-15](https://github.com/NixOS/nixpkgs/assets/20525370/320775ea-1da5-4487-a09e-11f5adc95597)
 
-I have not tested this, because I don't really know many packages using multi-versioned SDKs.
-However, considering that this `icu` wrapping was only included in `combinePackages` and not the standalone packages, I'd believe that an `icu` dependent project using a single SDK would also have an issue.
-
-That said, I don't really know how or why the `icu` is used, or why it's in a different library if it's so important.
+It doesn't seem inherently bad, but I did not expect that to happen.
