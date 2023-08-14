@@ -1,31 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.jupyterlab-lsp: mark as broken for Jupyterlab > 4
-Date: Mon, 14 Aug 2023 09:28:34 +0000
-Message-ID: <249082.patch.145bcb6dbf2e@nixpkgs.nixlore.dev>
-In-Reply-To: <249082@nixpkgs.nixlore.dev>
-References: <249082@nixpkgs.nixlore.dev>
+Subject: Re: omnisharp-roslyn: Can't find dotnet runtime
+Date: Mon, 14 Aug 2023 09:31:13 +0000
+Message-ID: <249075.c1676996694@nixpkgs.nixlore.dev>
+In-Reply-To: <249075@nixpkgs.nixlore.dev>
+References: <249075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249082/commits/145bcb6dbf2e76d86bec248d2744a8eb2de99f15
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249075#issuecomment-1676996694
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab-lsp/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+So I am not the only one having this issue
 
-diff --git a/pkgs/development/python-modules/jupyterlab-lsp/default.nix b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-index 5ebdb8ae5f59..b7d5ce4cf0c9 100644
---- a/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-@@ -28,5 +28,8 @@ buildPythonPackage rec {
-     license = licenses.bsd3;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ ];
-+    # No support for Jupyterlab > 4
-+    # https://github.com/jupyter-lsp/jupyterlab-lsp/pull/949
-+    broken = lib.versionAtLeast jupyterlab.version "4.0";
-   };
- }
+I talked about this in the PR that introduced the bug (https://github.com/NixOS/nixpkgs/pull/235041#issuecomment-1664072919).
+
+I have made a proof of concept for a fix: https://github.com/TomaSajt/nixpkgs/commit/ed60ed3562fd9497a0cbae6208ee6a94cf277b9e
+
+I will open a PR for this, now that I know that I am not the only one experiencing this.
