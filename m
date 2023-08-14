@@ -1,24 +1,46 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.policyuniverse: 1.5.1.20230725 -> 1.5.1.20230813
-Date: Mon, 14 Aug 2023 07:08:09 +0000
-Message-ID: <249042.c1676791601@nixpkgs.nixlore.dev>
-In-Reply-To: <249042@nixpkgs.nixlore.dev>
-References: <249042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygithub: 1.59.0 -> 1.59.1
+Date: Mon, 14 Aug 2023 07:12:26 +0000
+Message-ID: <249052.c1676796386@nixpkgs.nixlore.dev>
+In-Reply-To: <249052@nixpkgs.nixlore.dev>
+References: <249052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249042#issuecomment-1676791601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249052#issuecomment-1676796386
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 249052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  28 packages built:
 
-- checkov
-- checkov.dist
-- python310Packages.policyuniverse
-- python310Packages.policyuniverse.dist
-- python311Packages.policyuniverse
-- python311Packages.policyuniverse.dist
+- azure-cli
+- azure-cli.dist
+- cligh
+- cligh.dist
+- ghrepo-stats (python310Packages.ghrepo-stats)
+- ghrepo-stats.dist (python310Packages.ghrepo-stats.dist)
+- mathlibtools (python310Packages.mathlibtools)
+- mathlibtools.dist (python310Packages.mathlibtools.dist)
+- python310Packages.criticality-score
+- python310Packages.criticality-score.dist
+- python310Packages.howdoi
+- python310Packages.howdoi.dist
+- python310Packages.keep
+- python310Packages.keep.dist
+- python310Packages.pygithub
+- python310Packages.pygithub.dist
+- python311Packages.criticality-score
+- python311Packages.criticality-score.dist
+- python311Packages.ghrepo-stats
+- python311Packages.ghrepo-stats.dist
+- python311Packages.howdoi
+- python311Packages.howdoi.dist
+- python311Packages.keep
+- python311Packages.keep.dist
+- python311Packages.mathlibtools
+- python311Packages.mathlibtools.dist
+- python311Packages.pygithub
+- python311Packages.pygithub.dist
