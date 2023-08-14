@@ -1,54 +1,52 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] lib.systems.parse: remove now-unnecessary windows hackery
-Date: Mon, 14 Aug 2023 10:14:30 +0000
-Message-ID: <249090@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] gnu-config: use the unpackPhase, so .override({patches=...}) works
+Date: Mon, 14 Aug 2023 10:14:31 +0000
+Message-ID: <249090.patch.1182947c9524@nixpkgs.nixlore.dev>
+In-Reply-To: <249090@nixpkgs.nixlore.dev>
+References: <249090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090/commits/1182947c95242057e051fda0d25e501af9a9c336
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Prior to this PR, gnu-config did its unpacking in the `buildPhase`,
+which mean that `.override({ patches = ... })` couldn't be used to
+test out patches to `gnu-config`.
 
-This is
-
-- https://github.com/NixOS/nixpkgs/pull/235230
-
-rebased onto and updated for
-
-- https://github.com/NixOS/nixpkgs/pull/247325
-
-Other than the rebase, the only changes relative to the above PR are in the last commit of this PR.
-
-Surprisingly little of the cygwin/mingw hackery was able to be eliminated due to gnu-config commit 91f6a7f616b161c25ba2001861a40e662e18c4ad.  But some of it was.
-
-This PR does not cause a mass-rebuild.  It has its base branch set to `staging` simply because #247325 hasn't merged back to `master` yet.
-
-I've also used https://github.com/NixOS/nixpkgs/pull/249088 to test this with @Ericson2314's proposed patch [found here](https://lists.gnu.org/archive/html/config-patches/2023-08/msg00006.html), and all the tests (unsurprisingly) still pass.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This PR fixes that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249090
-base-commit: 0fc50aecd97a77fe77221e95fd09393a77c38531
+ .../libraries/gnu-config/default.nix           | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnu-config/default.nix b/pkgs/development/libraries/gnu-config/default.nix
+index 75a20bbbc355..8cdc96472bdd 100644
+--- a/pkgs/development/libraries/gnu-config/default.nix
++++ b/pkgs/development/libraries/gnu-config/default.nix
+@@ -23,9 +23,21 @@ in stdenv.mkDerivation {
+   pname = "gnu-config";
+   version = "2023-07-31";
+ 
+-  buildCommand = ''
+-    install -Dm755 ${configGuess} $out/config.guess
+-    install -Dm755 ${configSub} $out/config.sub
++  unpackPhase = ''
++    runHook preUnpack
++    cp ${configGuess} ./config.guess
++    cp ${configSub} ./config.sub
++    runHook postUnpack
++  '';
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 ./config.guess $out/config.guess
++    install -Dm755 ./config.sub $out/config.sub
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
