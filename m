@@ -1,87 +1,17 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level/impure.nix: fix overlay directory check
-Date: Mon, 14 Aug 2023 17:38:08 +0000
-Message-ID: <249165.patch.eace1c0daea6@nixpkgs.nixlore.dev>
-In-Reply-To: <249165@nixpkgs.nixlore.dev>
-References: <249165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove direct push detection GitHub action
+Date: Mon, 14 Aug 2023 17:39:22 +0000
+Message-ID: <249151.r1577339394@nixpkgs.nixlore.dev>
+In-Reply-To: <249151@nixpkgs.nixlore.dev>
+References: <249151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249165/commits/eace1c0daea6aade2733644292e0f4bb82c9bdb9
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249151#pullrequestreview-1577339394
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix 2.16 and newer return true for `pathExists (path + "/.")` regardless
-of whether `path` is a file or directory.
----
- pkgs/top-level/impure.nix | 39 ++++++++++++++++++++++-----------------
- 1 file changed, 22 insertions(+), 17 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
-index 4d847e280f4b..ff6a296bf095 100644
---- a/pkgs/top-level/impure.nix
-+++ b/pkgs/top-level/impure.nix
-@@ -37,7 +37,12 @@ in
-   # collections of packages.  These collection of packages are part of the
-   # fix-point made by Nixpkgs.
-   overlays ? let
--      isDir = path: builtins.pathExists (path + "/.");
-+      lib = import ../../lib;
-+      inherit (lib.filesystem) pathType;
-+      isDir = path: {
-+        symlink = builtins.pathExists (toString path + "/");
-+        directory = true;
-+      }.${pathType path} or false;
-       pathOverlays = try (toString <nixpkgs-overlays>) "";
-       homeOverlaysFile = homeDir + "/.config/nixpkgs/overlays.nix";
-       homeOverlaysDir = homeDir + "/.config/nixpkgs/overlays";
-@@ -45,18 +50,22 @@ in
-         # check if the path is a directory or a file
-         if isDir path then
-           # it's a directory, so the set of overlays from the directory, ordered lexicographically
--          let content = builtins.readDir path; in
--          map (n: import (path + ("/" + n)))
--            (builtins.filter
--              (n:
--                (builtins.match ".*\\.nix" n != null &&
--                 # ignore Emacs lock files (.#foo.nix)
--                 builtins.match "\\.#.*" n == null) ||
--                builtins.pathExists (path + ("/" + n + "/default.nix")))
--              (builtins.attrNames content))
-+          overlaysDir path
-         else
-           # it's a file, so the result is the contents of the file itself
--          import path;
-+          overlaysFile path;
-+      overlaysDir = path:
-+        let content = builtins.readDir path; in
-+        map (n: import (path + ("/" + n)))
-+          (builtins.filter
-+            (n:
-+              (builtins.match ".*\\.nix" n != null &&
-+               # ignore Emacs lock files (.#foo.nix)
-+               builtins.match "\\.#.*" n == null) ||
-+              builtins.pathExists (path + ("/" + n + "/default.nix")))
-+            (builtins.attrNames content));
-+      overlaysFile = path:
-+        import path;
-     in
-       if pathOverlays != "" && builtins.pathExists pathOverlays then overlays pathOverlays
-       else if builtins.pathExists homeOverlaysFile && builtins.pathExists homeOverlaysDir then
-@@ -65,13 +74,9 @@ in
-           Please remove one of them and try again.
-         ''
-       else if builtins.pathExists homeOverlaysFile then
--        if isDir homeOverlaysFile then
--          throw (homeOverlaysFile + " should be a file")
--        else overlays homeOverlaysFile
-+        overlaysFile homeOverlaysFile
-       else if builtins.pathExists homeOverlaysDir then
--        if !(isDir homeOverlaysDir) then
--          throw (homeOverlaysDir + " should be a directory")
--        else overlays homeOverlaysDir
-+        overlaysDir homeOverlaysDir
-       else []
- 
- , crossOverlays ? []
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
