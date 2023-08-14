@@ -1,44 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Niko Cantero" <97130632+Nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] google-cloud-sql-proxy: 2.7.0 -> 2.7.1
-Date: Mon, 14 Aug 2023 16:38:07 +0000
-Message-ID: <249156.patch.d730f22fdf0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] headphones-toolbox: 0.0.4 -> 0.0.5
+Date: Mon, 14 Aug 2023 16:38:08 +0000
+Message-ID: <249156.patch.41f520084a5a@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/d730f22fdf0da3eed58bc7b6215ddc5c413a1eef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/41f520084a5a6d0f1941ed8a43ca4d5cb1ab3b44
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/google-cloud-sql-proxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/he/headphones-toolbox/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/google-cloud-sql-proxy/default.nix b/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
-index 7257f411d521..a253d1da6c3f 100644
---- a/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
-+++ b/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
-@@ -5,18 +5,18 @@
+diff --git a/pkgs/by-name/he/headphones-toolbox/package.nix b/pkgs/by-name/he/headphones-toolbox/package.nix
+index ceaa22bb66f7..9f520d7c4875 100644
+--- a/pkgs/by-name/he/headphones-toolbox/package.nix
++++ b/pkgs/by-name/he/headphones-toolbox/package.nix
+@@ -8,11 +8,11 @@
  
- buildGoModule rec {
-   pname = "google-cloud-sql-proxy";
--  version = "2.7.0";
-+  version = "2.7.1";
+ stdenv.mkDerivation (finalAttrs: {
+   name = "headphones-toolbox";
+-  version = "0.0.4";
++  version = "0.0.5";
  
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "cloud-sql-proxy";
-     rev = "v${version}";
--    hash = "sha256-4PB9Eaqb8teF+gmiHD2VAIFnxqiK2Nb0u+xSNAM8iMs=";
-+    hash = "sha256-8UoAN5z84gGV869AgOWGrC92NdEnkw5b6QME4QKQ/mM=";
+   src = fetchurl {
+-    url = "https://github.com/george-norton/headphones-toolbox/releases/download/headphones-toolbox-beta-v5/ploopy-headphones-toolbox_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-47F/bTi7ctIbfRnYVbksYUsHmL+3KYWccNg5dKPGR/U=";
++    url = "https://github.com/ploopyco/headphones-toolbox/releases/download/app-v${finalAttrs.version}/ploopy-headphones-toolbox_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-lWjmpybGcL3sbBng8zCTUtwYhlrQ6cCrKkhiu+g9MsE=";
    };
  
-   subPackages = [ "." ];
+   nativeBuildInputs = [
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--  vendorHash = "sha256-LaI7IdSyB7ETTjqIcIPDf3noEbvwlN3+KqrkSm8B6m8=";
-+  vendorHash = "sha256-S2bt015AD25K6yrVGK3qv8Gq2fVifVV0AVBSt/8V9So=";
- 
-   preCheck = ''
-     buildFlagsArray+="-short"
+   meta = with lib; {
+     description = "A UI for configuring Ploopy Headphones";
+-    homepage = "https://github.com/george-norton/headphones-toolbox";
++    homepage = "https://github.com/ploopyco/headphones-toolbox/";
+     maintainers = with maintainers; [ knarkzel nyanbinary ];
+     license = licenses.gpl3Only;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
