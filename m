@@ -1,13 +1,13 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/picom: add `package` option
-Date: Mon, 14 Aug 2023 16:46:57 +0000
-Message-ID: <248390.rc1293724042@nixpkgs.nixlore.dev>
+Date: Mon, 14 Aug 2023 16:49:56 +0000
+Message-ID: <248390.rc1293726955@nixpkgs.nixlore.dev>
 In-Reply-To: <248390.rc1293106706@nixpkgs.nixlore.dev>
 References: <248390@nixpkgs.nixlore.dev> <248390.rc1293106706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#discussion_r1293724042
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#discussion_r1293726955
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    package = mkPackageOption pkgs "picom" { };
 
-As of d36f950d40536, `mkPackageOptionMD` is an alias for `mkPackageOption` :)
+Still, it's better to use the MD version which makes it easy to backport changes to 23.05 if needed.
