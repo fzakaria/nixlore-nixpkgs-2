@@ -1,42 +1,86 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pyoverkiz: 1.9.1 -> 1.10.1
-Date: Mon, 14 Aug 2023 21:46:21 +0000
-Message-ID: <249207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.backports-strenum: init at 1.2.4
+Date: Mon, 14 Aug 2023 21:46:22 +0000
+Message-ID: <249207.patch.9bd3f4c03057@nixpkgs.nixlore.dev>
+In-Reply-To: <249207@nixpkgs.nixlore.dev>
+References: <249207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249207/commits/9bd3f4c03057b8e6b8bed7843fc016fdf700014d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.9.1...v1.10.1
-
-Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.10.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249207
-base-commit: b91a4d8db46ea70cf37a4acf3c3818a2b791ddfe
+ .../backports-strenum/default.nix             | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/backports-strenum/default.nix
+
+diff --git a/pkgs/development/python-modules/backports-strenum/default.nix b/pkgs/development/python-modules/backports-strenum/default.nix
+new file mode 100644
+index 000000000000..a23a79024a48
+--- /dev/null
++++ b/pkgs/development/python-modules/backports-strenum/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, setuptools
++, setuptools-scm
++, wheel
++}:
++
++buildPythonPackage rec {
++  pname = "backports-strenum";
++  version = "1.2.4";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "clbarnes";
++    repo = "backports.strenum";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-AhAMVawnBMJ45a3mpthUZvqTeqeCB1Uco4MSusLyA4E=";
++  };
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++    wheel
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "backports.strenum"
++  ];
++
++  meta = with lib; {
++    description = "Base class for creating enumerated constants that are also subclasses of str";
++    homepage = "https://github.com/clbarnes/backports.strenum";
++    license = with licenses; [ psfl ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6a69194411de..1dab3acea718 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1211,6 +1211,8 @@ self: super: with self; {
+ 
+   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
+ 
++  backports-strenum = callPackage ../development/python-modules/backports-strenum { };
++
+   backports-zoneinfo = callPackage ../development/python-modules/backports-zoneinfo { };
+ 
+   bacpypes = callPackage ../development/python-modules/bacpypes { };
