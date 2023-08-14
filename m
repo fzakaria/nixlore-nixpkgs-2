@@ -1,19 +1,17 @@
-From: "Alizter" <Alizter@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-lsp: 1.14.2 -> 1.16.2
-Date: Mon, 14 Aug 2023 13:32:51 +0000
-Message-ID: <248825.c1677327132@nixpkgs.nixlore.dev>
-In-Reply-To: <248825@nixpkgs.nixlore.dev>
-References: <248825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coloursum: 0.2.0 -> 0.3.0
+Date: Mon, 14 Aug 2023 13:34:01 +0000
+Message-ID: <249025.c1677329046@nixpkgs.nixlore.dev>
+In-Reply-To: <249025@nixpkgs.nixlore.dev>
+References: <249025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248825#issuecomment-1677327132
-X-GitHub-Login: Alizter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249025#issuecomment-1677329046
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> By the way, 0.3.0 includes [shell integration](https://github.com/ticky/coloursum#shell-integration). It'd be nice to have a nixos module for that. Any volunteers? :)
 
-  1 package built:
-
-- ligo
+I wish I could. But I don't know how to write and test NixOS Modules.
