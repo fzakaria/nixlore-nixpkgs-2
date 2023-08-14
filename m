@@ -1,21 +1,30 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tidal-hifi: 5.5.0 -> 5.6.0
-Date: Mon, 14 Aug 2023 11:29:18 +0000
-Message-ID: <249018.c1677149817@nixpkgs.nixlore.dev>
-In-Reply-To: <249018@nixpkgs.nixlore.dev>
-References: <249018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokio-console: 0.1.7 -> 0.1.9
+Date: Mon, 14 Aug 2023 11:35:41 +0000
+Message-ID: <248948.rc1293350049@nixpkgs.nixlore.dev>
+In-Reply-To: <248948.rc1292869919@nixpkgs.nixlore.dev>
+References: <248948@nixpkgs.nixlore.dev> <248948.rc1292869919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249018#issuecomment-1677149817
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248948#discussion_r1293350049
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please fix the merge conflict?
+> diff --git a/pkgs/development/tools/tokio-console/default.nix b/pkgs/development/tools/tokio-console/default.nix
+> @@ -6,19 +6,21 @@
+> [...]
+> +  version = "0.1.9";
+>  
+>    src = fetchFromGitHub {
+>      owner = "tokio-rs";
+>      repo = "console";
+>      rev = "tokio-console-v${version}";
+> -    sha256 = "sha256-yTNLKpBkzzN0X73CjN/UXRGjAGOnCCgJa6A6loA6baM=";
+> +    sha256 = "sha256-zISgEhUmAfHErq4AelbnSwtKjtxYH//pbLUAlPKxQYk=";
 
-I honestly don't even know how. It only shows on GitHub, and not on my local copy (which is up to date with nixpkgs/master). Should I just use the GH web UI to do it? Is there something I need to pull? I have never seen such a thing on GH's UI before.
+This is changing little by little.
+Deprecation via warnings would trigger too much warnings - at least 25k files IIRC.
 
-Are pull requests supposed to be made to nixpkgs/nixos-unstable, nixpkgs-unstable, or master? The CONTRIBUTING.md only mentions how to handle release branches for backporting.
-
-Why does the unstable channel seem to be at tidal-hifi 5.5.0? The master branch (I assumed where PRs are supposed to be made, and rebase from) is at 5.1.0, which is why I'm confused about the conflict.
+https://github.com/NixOS/nixpkgs/issues/245473
