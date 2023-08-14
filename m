@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "magnouvean" <magnouvean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libretranslate: init
-Date: Mon, 14 Aug 2023 10:27:20 +0000
-Message-ID: <243050.c1677072218@nixpkgs.nixlore.dev>
-In-Reply-To: <243050@nixpkgs.nixlore.dev>
-References: <243050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g4music: init at 2.4
+Date: Mon, 14 Aug 2023 17:58:55 +0000
+Message-ID: <242943.rc1293797394@nixpkgs.nixlore.dev>
+In-Reply-To: <242943.rc1293008678@nixpkgs.nixlore.dev>
+References: <242943@nixpkgs.nixlore.dev> <242943.rc1293008678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#issuecomment-1677072218
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242943#discussion_r1293797394
+X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/audio/g4music/default.nix b/pkgs/applications/audio/g4music/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    owner = "neithern";
+> +    repo = "g4music";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-y3G34NQEKPc145jLr98I6GaflzzgMVCCFLdcJDVkn8I=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1058
+This appears to have been needed in the previous version (2.4), but I have now moved the version to 3.2 (see latest commit) and thus I have also removed this now
