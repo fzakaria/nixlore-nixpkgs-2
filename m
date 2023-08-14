@@ -1,29 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-fuzz: 0.11.0 -> 0.11.2
-Date: Mon, 14 Aug 2023 21:14:52 +0000
-Message-ID: <249178.rc1293976930@nixpkgs.nixlore.dev>
-In-Reply-To: <249178.patch.cc6ea4f1b226@nixpkgs.nixlore.dev>
-References: <249178@nixpkgs.nixlore.dev> <249178.patch.cc6ea4f1b226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.twilio: 8.5.0 -> 8.6.0
+Date: Mon, 14 Aug 2023 21:23:20 +0000
+Message-ID: <249196.c1678086100@nixpkgs.nixlore.dev>
+In-Reply-To: <249196@nixpkgs.nixlore.dev>
+References: <249196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249178#discussion_r1293976930
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249196#issuecomment-1678086100
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-fuzz/default.nix b/pkgs/development/tools/rust/cargo-fuzz/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> +  version = "0.11.2";
->  
->    src = fetchFromGitHub {
->      owner = "rust-fuzz";
->      repo = "cargo-fuzz";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-vjKo0L7sYrC7qWdOGSJDWpL04tmNjO3QRwAIRHN/DiI=";
-> +    rev = "${version}";
+Result of `nixpkgs-review pr 249196` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    rev = version;
-```
+  5 packages built:
+
+- home-assistant-component-tests.twilio
+- python310Packages.twilio
+- python310Packages.twilio.dist
+- python311Packages.twilio
+- python311Packages.twilio.dist
