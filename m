@@ -1,112 +1,262 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python310Packages.vega: 3.6.0 -> 4.0.0
-Date: Mon, 14 Aug 2023 12:06:30 +0000
-Message-ID: <249106.patch.a820df6a3671@nixpkgs.nixlore.dev>
-In-Reply-To: <249106@nixpkgs.nixlore.dev>
-References: <249106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.dask: 2023.7.1 -> 2023.8.0
+Date: Mon, 14 Aug 2023 12:09:36 +0000
+Message-ID: <249076.c1677203019@nixpkgs.nixlore.dev>
+In-Reply-To: <249076@nixpkgs.nixlore.dev>
+References: <249076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249106/commits/a820df6a367121f369b3d29b0bef4bc5c2d7f204
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249076#issuecomment-1677203019
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vega/ipyvega/compare/v3.6.0...v4.0.0
+Result of `nixpkgs-review pr 249076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/vega/ipyvega/releases/tag/v4.0.0
----
- .../python-modules/vega/default.nix           | 68 ++++++++++++++++---
- 1 file changed, 59 insertions(+), 9 deletions(-)
+  18 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/python-modules/vega/default.nix b/pkgs/development/python-modules/vega/default.nix
-index 57f9e18486f3..b071612562aa 100644
---- a/pkgs/development/python-modules/vega/default.nix
-+++ b/pkgs/development/python-modules/vega/default.nix
-@@ -1,20 +1,71 @@
--{ lib, buildPythonPackage , fetchPypi, pythonOlder
--, jupyter-core, pandas, ipywidgets, jupyter }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, pythonRelaxDepsHook
-+, altair
-+, ipytablewidgets
-+, ipywidgets
-+, jupyter
-+, jupyter-core
-+, jupyterlab
-+, pandas
-+, poetry-core
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "vega";
--  version = "3.6.0";
--  disabled = pythonOlder "3.6";
-+  version = "4.0.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cO+7Ynbv/+uoNUOPQvDNZji04llHUBlm95Cyfy+Ny80=";
-+    hash = "sha256-v1/8taHdN1n9+gy7L+g/wAJ2x9FwYCaxZiEdFqLct1Y=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "pandas"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    ipytablewidgets
-+    jupyter
-+    jupyter-core
-+    pandas
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    widget = [
-+      ipywidgets
-+    ];
-+    jupyterlab = [
-+      jupyterlab
-+    ];
-   };
- 
--  propagatedBuildInputs = [ jupyter jupyter-core pandas ipywidgets ];
-+  nativeCheckInputs = [
-+    altair
-+    pytestCheckHook
-+  ];
-+
-+  disabledTestPaths = [
-+    # these tests are broken with jupyter-notebook >= 7
-+    "vega/tests/test_entrypoint.py"
-+  ];
- 
--  # currently, recommonmark is broken on python3
--  doCheck = false;
-   pythonImportsCheck = [ "vega" ];
- 
-   meta = with lib; {
-@@ -28,6 +79,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/vega/ipyvega";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ teh ];
--    platforms = platforms.unix;
-   };
- }
+- python310Packages.caffe
+- python310Packages.caffe.bin
+- python310Packages.caffeWithCuda
+- python310Packages.caffeWithCuda.bin
+- python310Packages.qiskit
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-machine-learning.dist
+- python310Packages.qiskit.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.sunpy
+- python310Packages.sunpy.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.sunpy
+- python311Packages.sunpy.dist
+
+  42 packages failed to build:
+
+- intensity-normalization (python310Packages.intensity-normalization)
+- intensity-normalization.dist (python310Packages.intensity-normalization.dist)
+- python310Packages.albumentations
+- python310Packages.albumentations.dist
+- python310Packages.clifford
+- python310Packages.clifford.dist
+- python310Packages.coffea
+- python310Packages.coffea.dist
+- python310Packages.dask-awkward
+- python310Packages.dask-awkward.dist
+- python310Packages.dask-glm
+- python310Packages.dask-glm.dist
+- python310Packages.dask-ml
+- python310Packages.dask-ml.dist
+- python310Packages.datashader
+- python310Packages.datashader.dist
+- python310Packages.devito
+- python310Packages.devito.dist
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.insightface
+- python310Packages.insightface.dist
+- python310Packages.intake
+- python310Packages.intake.dist
+- python310Packages.sparse
+- python310Packages.sparse.dist
+- python310Packages.spectral-cube
+- python310Packages.spectral-cube.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python311Packages.albumentations
+- python311Packages.albumentations.dist
+- python311Packages.devito
+- python311Packages.devito.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.intake
+- python311Packages.intake.dist
+- python311Packages.intensity-normalization
+- python311Packages.intensity-normalization.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+
+  178 packages built:
+
+- easyocr (python310Packages.easyocr)
+- easyocr.dist (python310Packages.easyocr.dist)
+- home-assistant-component-tests.dremel_3d_printer
+- home-assistant-component-tests.environment_canada
+- napari (python310Packages.napari)
+- napari.dist (python310Packages.napari.dist)
+- ome_zarr (python310Packages.ome-zarr)
+- ome_zarr.dist (python310Packages.ome-zarr.dist)
+- python310Packages.aplpy
+- python310Packages.aplpy.dist
+- python310Packages.batchgenerators
+- python310Packages.batchgenerators.dist
+- python310Packages.boxx
+- python310Packages.boxx.dist
+- python310Packages.bpycv
+- python310Packages.bpycv.dist
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.casa-formats-io
+- python310Packages.casa-formats-io.dist
+- python310Packages.dask
+- python310Packages.dask-gateway
+- python310Packages.dask-gateway.dist
+- python310Packages.dask-histogram
+- python310Packages.dask-histogram.dist
+- python310Packages.dask-image
+- python310Packages.dask-image.dist
+- python310Packages.dask-jobqueue
+- python310Packages.dask-jobqueue.dist
+- python310Packages.dask-mpi
+- python310Packages.dask-mpi.dist
+- python310Packages.dask.dist
+- python310Packages.distributed
+- python310Packages.distributed.dist
+- python310Packages.dremel3dpy
+- python310Packages.dremel3dpy.dist
+- python310Packages.env-canada
+- python310Packages.env-canada.dist
+- python310Packages.glymur
+- python310Packages.glymur.dist
+- python310Packages.handout
+- python310Packages.handout.dist
+- python310Packages.imagecorruptions
+- python310Packages.imagecorruptions.dist
+- python310Packages.imageio
+- python310Packages.imageio.dist
+- python310Packages.intake-parquet
+- python310Packages.intake-parquet.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.lime
+- python310Packages.lime.dist
+- python310Packages.mmcv
+- python310Packages.mmcv.dist
+- python310Packages.moviepy
+- python310Packages.moviepy.dist
+- python310Packages.mung
+- python310Packages.mung.dist
+- python310Packages.muscima
+- python310Packages.muscima.dist
+- python310Packages.napari-console
+- python310Packages.napari-console.dist
+- python310Packages.napari-svg
+- python310Packages.napari-svg.dist
+- python310Packages.omrdatasettools
+- python310Packages.omrdatasettools.dist
+- python310Packages.pims
+- python310Packages.pims.dist
+- python310Packages.psd-tools
+- python310Packages.psd-tools.dist
+- python310Packages.pyfftw
+- python310Packages.pyfftw.dist
+- python310Packages.pyvista
+- python310Packages.pyvista.dist
+- python310Packages.scikit-image
+- python310Packages.scikit-image.dist
+- python310Packages.sfepy
+- python310Packages.sfepy.dist
+- python310Packages.slicedimage
+- python310Packages.slicedimage.dist
+- python310Packages.streamz
+- python310Packages.streamz.dist
+- python310Packages.stumpy
+- python310Packages.stumpy.dist
+- python310Packages.stytra
+- python310Packages.stytra.dist
+- python310Packages.test-tube
+- python310Packages.test-tube.dist
+- python310Packages.tifffile
+- python310Packages.tifffile.dist
+- python310Packages.zcs
+- python310Packages.zcs.dist
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.caffe
+- python311Packages.caffe.bin
+- python311Packages.caffeWithCuda
+- python311Packages.caffeWithCuda.bin
+- python311Packages.casa-formats-io
+- python311Packages.casa-formats-io.dist
+- python311Packages.dask
+- python311Packages.dask-gateway
+- python311Packages.dask-gateway.dist
+- python311Packages.dask-histogram
+- python311Packages.dask-histogram.dist
+- python311Packages.dask-image
+- python311Packages.dask-image.dist
+- python311Packages.dask-jobqueue
+- python311Packages.dask-jobqueue.dist
+- python311Packages.dask-mpi
+- python311Packages.dask-mpi.dist
+- python311Packages.dask.dist
+- python311Packages.distributed
+- python311Packages.distributed.dist
+- python311Packages.dremel3dpy
+- python311Packages.dremel3dpy.dist
+- python311Packages.easyocr
+- python311Packages.easyocr.dist
+- python311Packages.env-canada
+- python311Packages.env-canada.dist
+- python311Packages.glymur
+- python311Packages.glymur.dist
+- python311Packages.handout
+- python311Packages.handout.dist
+- python311Packages.imagecorruptions
+- python311Packages.imagecorruptions.dist
+- python311Packages.imageio
+- python311Packages.imageio.dist
+- python311Packages.intake-parquet
+- python311Packages.intake-parquet.dist
+- python311Packages.lime
+- python311Packages.lime.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mung
+- python311Packages.mung.dist
+- python311Packages.muscima
+- python311Packages.muscima.dist
+- python311Packages.napari-console
+- python311Packages.napari-console.dist
+- python311Packages.napari-svg
+- python311Packages.napari-svg.dist
+- python311Packages.ome-zarr
+- python311Packages.ome-zarr.dist
+- python311Packages.omrdatasettools
+- python311Packages.omrdatasettools.dist
+- python311Packages.pims
+- python311Packages.pims.dist
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist
+- python311Packages.pyfftw
+- python311Packages.pyfftw.dist
+- python311Packages.pyvista
+- python311Packages.pyvista.dist
+- python311Packages.scikit-image
+- python311Packages.scikit-image.dist
+- python311Packages.sfepy
+- python311Packages.sfepy.dist
+- python311Packages.slicedimage
+- python311Packages.slicedimage.dist
+- python311Packages.streamz
+- python311Packages.streamz.dist
+- python311Packages.test-tube
+- python311Packages.test-tube.dist
+- python311Packages.tifffile
+- python311Packages.tifffile.dist
+- tartube
+- tartube-yt-dlp
+- tartube-yt-dlp.dist
+- tartube.dist
+- tts
+- tts.dist
