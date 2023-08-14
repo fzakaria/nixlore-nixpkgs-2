@@ -1,41 +1,31 @@
-From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
+From: "TheBrainScrambler" <34945377+TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ioquake3: fix incorrect license gpl2Only -> gpl2Plus
-Date: Mon, 14 Aug 2023 16:18:23 +0000
-Message-ID: <249154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ioquake3: fix incorrect license gpl2Only -> gpl2Plus
+Date: Mon, 14 Aug 2023 16:18:24 +0000
+Message-ID: <249154.patch.bbc9b757ebe7@nixpkgs.nixlore.dev>
+In-Reply-To: <249154@nixpkgs.nixlore.dev>
+References: <249154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249154/commits/bbc9b757ebe701a061e06d9fe0cdc419027ec287
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ioquake/ioq3/blob/main/code/cgame/cg_consolecmds.c#L9
-line 9-10 "either version 2 of the License, or (at your option) any later version."
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249154
-base-commit: 300da0a691403072b6620f9b3985a83eff76d7b8
+ pkgs/games/quake3/ioquake/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/quake3/ioquake/default.nix b/pkgs/games/quake3/ioquake/default.nix
+index f0d8ea56693b..c2ab3920ba42 100644
+--- a/pkgs/games/quake3/ioquake/default.nix
++++ b/pkgs/games/quake3/ioquake/default.nix
+@@ -59,7 +59,7 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     homepage = "https://ioquake3.org/";
+     description = "First person shooter engine based on the Quake 3: Arena and Quake 3: Team Arena";
+-    license = licenses.gpl2Only;
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ rvolosatovs eelco abbradar ];
+   };
