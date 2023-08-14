@@ -1,55 +1,31 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildDotnetGlobalTool: fix typo
-Date: Mon, 14 Aug 2023 19:09:19 +0000
-Message-ID: <249176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildDotnetGlobalTool: fix typo
+Date: Mon, 14 Aug 2023 19:09:20 +0000
+Message-ID: <249176.patch.9646cb5c499a@nixpkgs.nixlore.dev>
+In-Reply-To: <249176@nixpkgs.nixlore.dev>
+References: <249176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249176/commits/9646cb5c499a8f6d7ba113cee6a3caff2f4a85e8
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-There was a typo in the original file, `dontBuld` instead of `dontBuild`.
-
-It wasn't noticable in the output, because `installPhase` was overriden, so none of the built files were placed into `$out`.
-Now, the original build will actually be skipped.
-
-I found also the option `dontDotnetBuild`, but `dontBuild` is just a bit easier.
-
-I still can't seem to be able to run the packages without the patches I proposed in https://github.com/NixOS/nixpkgs/pull/249091, but with the patches, the packages still ran like normal.
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- csharp-ls
-- fable
-- pbm
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249176
-base-commit: 50d11650a71acbead4f84e75b5900680a1edd3f2
+ pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
+index 5e63aa669c56..16cf029ca345 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
+@@ -32,7 +32,7 @@ buildDotnetModule (args // {
+ 
+   useDotnetFromEnv = true;
+ 
+-  dontBuld = true;
++  dontBuild = true;
+ 
+   installPhase = ''
+     runHook preInstall
