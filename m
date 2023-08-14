@@ -1,41 +1,56 @@
-From: "Leandro Reina" <leandro.reina@ororatech.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.astropy: Fix cross compilation
-Date: Mon, 14 Aug 2023 12:43:29 +0000
-Message-ID: <249112.patch.d2cc563c1fca@nixpkgs.nixlore.dev>
-In-Reply-To: <249112@nixpkgs.nixlore.dev>
-References: <249112@nixpkgs.nixlore.dev>
+Subject: NixOS VM Test OCR seems slow
+Date: Mon, 14 Aug 2023 12:53:07 +0000
+Message-ID: <249113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249112/commits/d2cc563c1fca0857fa1c3a18caf13c761a1ba34a
-X-GitHub-Login: kip93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249113
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build time error:
-`ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'`.
----
- pkgs/development/python-modules/astropy/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
-index 2176a6ff1fc3..539bf7bff482 100644
---- a/pkgs/development/python-modules/astropy/default.nix
-+++ b/pkgs/development/python-modules/astropy/default.nix
-@@ -7,7 +7,6 @@
- , astropy-extension-helpers
- , cython
- , jinja2
--, oldest-supported-numpy
- , setuptools-scm
- , wheel
- 
-@@ -42,7 +41,7 @@ buildPythonPackage {
-     astropy-extension-helpers
-     cython
-     jinja2
--    oldest-supported-numpy
-+    numpy
-     setuptools-scm
-     wheel
-   ];
+OCR appears to take on the order of ten seconds to run for a single screenshot.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `cd` to a fresh directory
+2. `rm key key.pub; nix run nix/2.17.0#hydraJobs.tests.nix-copy.driverInteractive`
+3. `test_script()`
+4. make both the "client" window and the terminal visible; watch them
+
+### Expected behavior
+
+OCR is faster and/or we run it in a resource friendly way.
+
+Possible improvements
+- Refine the measurements so we can easily make out which part is slow
+   - waiting for the screenshot to download
+   - waiting for the ocr
+   - waiting for the machine to boot (nice to have; can be inferred manually from the other two)
+- Add exponential backoff such that slow tests and tests that time out don't occupy a core for 90% of the time. Ideally the initial backoff period matches the OCR time.
+- Pick a faster OCR implementation
+- Preprocess the screenshot to remove all-black areas
+- Wait a small fraction of a second before taking the screenshot. I believe a tiny delay would be worth it if it means that a 10 second delay can be avoided in a decent number of cases.
+
+### Screenshots
+
+### Additional context
+
+- Noticed in https://github.com/NixOS/nix/pull/8569
+
+### Notify maintainers
+
+@tfc
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249113
