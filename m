@@ -1,41 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lions-tech" <lions-tech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyfritzhome: 0.6.8 -> 0.6.9
-Date: Mon, 14 Aug 2023 06:35:11 +0000
-Message-ID: <249048.patch.87c7808621e8@nixpkgs.nixlore.dev>
-In-Reply-To: <249048@nixpkgs.nixlore.dev>
-References: <249048@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Warn, that `nixos-install` deletes existing files under /home
+Date: Mon, 14 Aug 2023 06:38:56 +0000
+Message-ID: <248896.c1676760962@nixpkgs.nixlore.dev>
+In-Reply-To: <248896@nixpkgs.nixlore.dev>
+References: <248896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249048/commits/87c7808621e8f3ed38900c5afd88bc6091c06487
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248896#issuecomment-1676760962
+X-GitHub-Login: lions-tech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hthiery/python-fritzhome/compare/refs/tags/0.6.8...0.6.9
----
- pkgs/development/python-modules/pyfritzhome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Trying to `umount /mnt/home` I received the error message `umount: /mnt/home: not mounted.`. The weird thing is, that `lsblk` shows that `/dev/sda4` is mounted under `/mnt/home`. If I `mount /dev/sda4 /mnt/home`, `lsblk` will show `/mnt/home` as mountpoint _twice_ (never seen such output before). 
 
-diff --git a/pkgs/development/python-modules/pyfritzhome/default.nix b/pkgs/development/python-modules/pyfritzhome/default.nix
-index 2cc602050c15..5a158aa3e25e 100644
---- a/pkgs/development/python-modules/pyfritzhome/default.nix
-+++ b/pkgs/development/python-modules/pyfritzhome/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyfritzhome";
--  version = "0.6.8";
-+  version = "0.6.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "hthiery";
-     repo = "python-fritzhome";
-     rev = "refs/tags/${version}";
--    hash = "sha256-MIWRBwqVuS1iEuWxsE1yuGS2zHYVgnH2G4JJk7Yct6s=";
-+    hash = "sha256-BhJkUbTAzMkzWINVoBDG2Vnf4Fd+kX1oBkXWD7UNbTw=";
-   };
- 
-   propagatedBuildInputs = [
+It seems like this is not `nixos-install`'s fault. I will close this issue - thank you for your help.
+
+**Edit:** This was absolutely my fault: I think I did `mount /dev/sda4 /mnt/home` _before_ I did `mount /dev/sda2 /mnt`. That of course led to confusion.
