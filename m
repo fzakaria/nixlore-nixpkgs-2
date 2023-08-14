@@ -1,51 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] flare-floss: 2.2.0 -> 2.3.0
-Date: Mon, 14 Aug 2023 20:54:56 +0000
-Message-ID: <249201.patch.0f01294e398a@nixpkgs.nixlore.dev>
-In-Reply-To: <249201@nixpkgs.nixlore.dev>
-References: <249201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.ocrmypdf: 14.3.0 -> 14.4.0
+Date: Mon, 14 Aug 2023 20:59:25 +0000
+Message-ID: <249202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249201/commits/0f01294e398a07bebb5f23d2c28896d1a36fcacb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249202
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mandiant/flare-floss/compare/refs/tags/v2.2.0...v2.3.0
+## Description of changes
+Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v14.3.0...v14.4.0
 
-Changelog: https://github.com/mandiant/flare-floss/releases/tag/v2.3.0
+Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v14.4.0/docs/release_notes.rst
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/flare-floss/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/flare-floss/default.nix b/pkgs/tools/security/flare-floss/default.nix
-index 283c761680b1..6bebc2f07716 100644
---- a/pkgs/tools/security/flare-floss/default.nix
-+++ b/pkgs/tools/security/flare-floss/default.nix
-@@ -27,7 +27,7 @@ let
- in
- py.pkgs.buildPythonPackage rec {
-   pname = "flare-floss";
--  version = "2.2.0";
-+  version = "2.3.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-@@ -35,7 +35,7 @@ py.pkgs.buildPythonPackage rec {
-     repo = "flare-floss";
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true; # for tests
--    hash = "sha256-Oa0DMl7RKNfA00shcc4y1sNd2OiKCf0sA0EUC5gByBI=";
-+    hash = "sha256-tOLnve5XBc3TtSgucPIddBHD0YJhsRpRduXsKrtJ/eQ=";
-   };
- 
-   postPatch = ''
-@@ -50,6 +50,7 @@ py.pkgs.buildPythonPackage rec {
-     halo
-     networkx
-     pydantic
-+    rich
-     tabulate
-     tqdm
-     viv-utils
+GitHub: https://github.com/NixOS/nixpkgs/pull/249202
+base-commit: fd91dcf3107361981d703f09e95fe02299b57ba3
