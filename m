@@ -1,40 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: cross: updateAutotoolsGnuConfigScriptsHook unconditionally
-Date: Mon, 14 Aug 2023 08:42:57 +0000
-Message-ID: <249071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: cross: updateAutotoolsGnuConfigScriptsHook unconditionally
+Date: Mon, 14 Aug 2023 08:42:58 +0000
+Message-ID: <249071.patch.dd56442d2e22@nixpkgs.nixlore.dev>
+In-Reply-To: <249071@nixpkgs.nixlore.dev>
+References: <249071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249071/commits/dd56442d2e22c82c84bd5c34dad2bd64ba9e417c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We updateAutotoolsGnuConfigScriptsHook unconditionally in the native bootstrap; there's no reason to conditionalize it here.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We updateAutotoolsGnuConfigScriptsHook unconditionally in the native
+bootstrap; there's no reason to conditionalize it here.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249071
-base-commit: 450d6437aeda4c90bb948f6f1f7d25a005ab9bb2
+ pkgs/stdenv/cross/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+
+diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+index cf6a55fec208..b4b853156797 100644
+--- a/pkgs/stdenv/cross/default.nix
++++ b/pkgs/stdenv/cross/default.nix
+@@ -79,11 +79,7 @@ in lib.init bootStages ++ [
+         ++ lib.optionals
+              (hostPlatform.isLinux && !buildPlatform.isLinux)
+              [ buildPackages.patchelf ]
+-        ++ lib.optional
+-             (let f = p: !p.isx86 || builtins.elem p.libc [ "musl" "wasilibc" "relibc" ] || p.isiOS || p.isGenode;
+-               in f hostPlatform && !(f buildPlatform) )
+-             buildPackages.updateAutotoolsGnuConfigScriptsHook
+-        ;
++        ++ [ buildPackages.updateAutotoolsGnuConfigScriptsHook ];
+     }));
+   })
+ 
