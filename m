@@ -1,55 +1,48 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.linear_operator: 0.4.0 -> 0.5.1
-Date: Mon, 14 Aug 2023 02:34:34 +0000
-Message-ID: <249011.patch.39151c541c5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.gpytorch: 1.10 -> 1.11
+Date: Mon, 14 Aug 2023 02:34:35 +0000
+Message-ID: <249011.patch.c9196ec1f1d9@nixpkgs.nixlore.dev>
 In-Reply-To: <249011@nixpkgs.nixlore.dev>
 References: <249011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249011/commits/39151c541c5b16e6efeb7d5c6e84bbc71454e852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249011/commits/c9196ec1f1d928c325b7b647a927a604c5407231
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/linear_operator/default.nix | 6 ++++--
+ pkgs/development/python-modules/gpytorch/default.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/linear_operator/default.nix b/pkgs/development/python-modules/linear_operator/default.nix
-index 48fb004c14c4..baecb5a732f6 100644
---- a/pkgs/development/python-modules/linear_operator/default.nix
-+++ b/pkgs/development/python-modules/linear_operator/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, jaxtyping
- , scipy
- , torch
- , pytestCheckHook
-@@ -8,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/gpytorch/default.nix b/pkgs/development/python-modules/gpytorch/default.nix
+index f914bc326ba9..74d85d801f69 100644
+--- a/pkgs/development/python-modules/gpytorch/default.nix
++++ b/pkgs/development/python-modules/gpytorch/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "linear_operator";
--  version = "0.4.0";
-+  version = "0.5.1";
+   pname = "gpytorch";
+-  version = "1.10";
++  version = "1.11";
    format = "pyproject";
  
    src = fetchFromGitHub {
      owner = "cornellius-gp";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-0f3F3k3xJACbx42jtwsAmjZwPAOfLywZs8VOrwWicc4=";
-+    hash = "sha256-7NkcvVDwFaLHBZZhq7aKY3cWxe90qeKmodP6cVsdrPM=";
+-    hash = "sha256-KY3ItkVjBfIYMkZAmD56EBGR9YN/MRN7b2K3zrK6Qmk=";
++    hash = "sha256-cpkfjx5G/4duL1Rr4nkHTHi03TDcYbcx3bKP2Ny7Ijo=";
    };
  
    postPatch = ''
-@@ -24,6 +25,7 @@ buildPythonPackage rec {
-   '';
- 
-   propagatedBuildInputs = [
-+    jaxtyping
-     scipy
-     torch
+@@ -40,6 +40,8 @@ buildPythonPackage rec {
+     # flaky numerical tests
+     "test_classification_error"
+     "test_matmul_matrix_broadcast"
++    # https://github.com/cornellius-gp/gpytorch/issues/2396
++    "test_t_matmul_matrix"
    ];
+ 
+   meta = with lib; {
