@@ -1,54 +1,53 @@
-From: "Lionello Lunesu" <lio+git@lunesu.com>
+From: =?utf-8?q?L=C6=B0=C6=A1ng_Vi=E1=BB=87t_Ho=C3=A0ng?= <tcm4095@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] dmd: remove references to dmd-bootstrap
-Date: Mon, 14 Aug 2023 16:37:47 +0000
-Message-ID: <249156.patch.e365e054e0b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] qView: 5.0 -> 6.1
+Date: Mon, 14 Aug 2023 16:37:48 +0000
+Message-ID: <249156.patch.62639328c51c@nixpkgs.nixlore.dev>
 In-Reply-To: <249156@nixpkgs.nixlore.dev>
 References: <249156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/e365e054e0b9b0b31a17d5c614077e91917fda0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249156/commits/62639328c51c612e8c0edc8104f8a6663e8549ea
 X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #111475
 ---
- pkgs/development/compilers/dmd/generic.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/applications/graphics/qview/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/dmd/generic.nix b/pkgs/development/compilers/dmd/generic.nix
-index fb79aa77420d..0f6abb574a59 100644
---- a/pkgs/development/compilers/dmd/generic.nix
-+++ b/pkgs/development/compilers/dmd/generic.nix
-@@ -6,6 +6,7 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, removeReferencesTo
- , makeWrapper
- , which
- , writeTextFile
-@@ -20,7 +21,8 @@
- , installShellFiles
- , git
- , unzip
--, dmd_bin ? "${callPackage ./bootstrap.nix { }}/bin"
-+, dmdBootstrap ? callPackage ./bootstrap.nix { }
-+, dmd_bin ? "${dmdBootstrap}/bin"
+diff --git a/pkgs/applications/graphics/qview/default.nix b/pkgs/applications/graphics/qview/default.nix
+index e5d148da8e6a..b52431e723e8 100644
+--- a/pkgs/applications/graphics/qview/default.nix
++++ b/pkgs/applications/graphics/qview/default.nix
+@@ -6,17 +6,19 @@
+ , qttools
+ , qtimageformats
+ , qtsvg
++, qtx11extras
++, x11Support ? true
  }:
  
- let
-@@ -210,6 +212,12 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
+ mkDerivation rec {
+   pname = "qview";
+-  version = "5.0";
++  version = "6.1";
  
-+  preFixup = ''
-+    find $out/bin -type f -exec ${removeReferencesTo}/bin/remove-references-to -t ${dmd_bin}/dmd '{}' +
-+  '';
-+
-+  disallowedReferences = [ dmdBootstrap ];
-+
+   src = fetchFromGitHub {
+     owner = "jurplel";
+     repo = "qView";
+     rev = version;
+-    hash = "sha256-VQ0H9iPrrxO9e/kMo7yZ/zN5I2qDWBCAFacS9uGuZLI=";
++    hash = "sha256-h1K1Smfy875NoHtgUrOvZZp0IgcQdbyuQhXU9ndM4bA=";
+   };
+ 
+   nativeBuildInputs = [ qmake ];
+@@ -26,7 +28,7 @@ mkDerivation rec {
+     qttools
+     qtimageformats
+     qtsvg
+-  ];
++  ] ++ lib.optionals x11Support [ qtx11extras ];
+ 
    meta = with lib; {
-     description = "Official reference compiler for the D language";
-     homepage = "https://dlang.org/";
+     description = "Practical and minimal image viewer";
