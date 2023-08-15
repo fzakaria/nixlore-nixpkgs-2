@@ -1,75 +1,93 @@
 From: "Aldwin Vlasblom" <aldwin@avaq.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python310Packages.bce-python-sdk: init at 0.8.87
-Date: Tue, 15 Aug 2023 08:52:15 +0000
-Message-ID: <249297.patch.c746d37b5dff@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python310Packages.pdf2docx: init at 0.5.6
+Date: Tue, 15 Aug 2023 08:52:16 +0000
+Message-ID: <249297.patch.072a50540546@nixpkgs.nixlore.dev>
 In-Reply-To: <249297@nixpkgs.nixlore.dev>
 References: <249297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297/commits/c746d37b5dffe629f9b6e3bedaf7ca1c2c2c6801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297/commits/072a50540546fbfd13571849917c15a90af25865
 X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bce-python-sdk/default.nix | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/python-modules/bce-python-sdk/default.nix
+ .../python-modules/pdf2docx/default.nix       | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pdf2docx/default.nix
 
-diff --git a/pkgs/development/python-modules/bce-python-sdk/default.nix b/pkgs/development/python-modules/bce-python-sdk/default.nix
+diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
 new file mode 100644
-index 000000000000..d85bdf136204
+index 000000000000..435c553f4da4
 --- /dev/null
-+++ b/pkgs/development/python-modules/bce-python-sdk/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pdf2docx/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
++, fetchFromGitHub
 +, buildPythonPackage
-+, fetchPypi
-+, future
-+, pycryptodome
-+, six
++, pythonRelaxDepsHook
++, pytestCheckHook
++, pymupdf
++, fire
++, fonttools
++, numpy
++, opencv4
++, tkinter
++, python-docx
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bce-python-sdk";
-+  version = "0.8.87";
++  pname = "pdf2docx";
++  version = "0.5.6";
 +  format = "setuptools";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-vgTf1HiD/R/1m24zq/vB+Dt2KzacfwePrfe1q0jB0qk=";
++  src = fetchFromGitHub {
++    owner = "dothinking";
++    repo = "pdf2docx";
++    rev = "v${version}";
++    hash = "sha256-NrT4GURQIJbqnHstfJrPzwLXT9c2oGBi4QJ6eGIFwu4=";
 +  };
 +
++  nativeBuildInputs = [ pytestCheckHook pythonRelaxDepsHook ];
++  pythonRemoveDeps = [ "opencv-python" ];
++
++  preBuild = "echo '${version}' > version.txt";
++
++  pytestFlagsArray = [ "-v" "./test/test.py::TestConversion" ];
++
++  # Test fails due to "RuntimeError: cannot find builtin font with name 'Arial'":
++  disabledTests = [ "test_unnamed_fonts" ];
++
 +  propagatedBuildInputs = [
-+    future
-+    pycryptodome
-+    six
++    tkinter
++    pymupdf
++    fire
++    fonttools
++    numpy
++    opencv4
++    python-docx
 +  ];
 +
-+  # there is no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "baidubce" ];
-+
 +  meta = with lib; {
-+    description = "Baidu Cloud Engine Python SDK";
-+    homepage = "http://bce.baidu.com/";
-+    license = licenses.asl20;
++    description = "Convert PDF to DOCX";
++    homepage = "https://github.com/dothinking/pdf2docx";
++    changelog = "https://github.com/dothinking/pdf2docx/releases/tag/${src.rev}";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ happysalada ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f4c896b79a7..ded8609a3c0d 100644
+index ded8609a3c0d..26cfdc534a36 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1275,6 +1275,8 @@ self: super: with self; {
+@@ -7768,6 +7768,8 @@ self: super: with self; {
  
-   bcdoc = callPackage ../development/python-modules/bcdoc { };
+   pdb2pqr = callPackage ../development/python-modules/pdb2pqr { };
  
-+  bce-python-sdk = callPackage ../development/python-modules/bce-python-sdk { };
++  pdf2docx = callPackage ../development/python-modules/pdf2docx { };
 +
-   bcf = callPackage ../development/python-modules/bcf { };
+   pdf2image = callPackage ../development/python-modules/pdf2image { };
  
-   bcg = callPackage ../development/python-modules/bcg { };
+   pdfkit = callPackage ../development/python-modules/pdfkit { };
