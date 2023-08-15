@@ -1,42 +1,78 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apparency: init at 1.5.1
-Date: Tue, 15 Aug 2023 07:57:37 +0000
-Message-ID: <249290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apparency: init at 1.5.1
+Date: Tue, 15 Aug 2023 07:57:38 +0000
+Message-ID: <249290.patch.afd4607cf467@nixpkgs.nixlore.dev>
+In-Reply-To: <249290@nixpkgs.nixlore.dev>
+References: <249290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249290/commits/afd4607cf467aaaca99468584256d6d1345c6290
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Apparency allows you to see the notarization, gatekeeper and code signing statuses of macOS apps.
-
-https://www.mothersruin.com/software/Apparency/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249290
-base-commit: 9d710eac430830fb1ea3c57ab59f419d336d81a8
+ pkgs/os-specific/darwin/apparency/default.nix | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/os-specific/darwin/apparency/default.nix
+
+diff --git a/pkgs/os-specific/darwin/apparency/default.nix b/pkgs/os-specific/darwin/apparency/default.nix
+new file mode 100644
+index 000000000000..0bae99c14b37
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apparency/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, fetchurl
++, stdenv
++, undmg
++}:
++
++stdenv.mkDerivation {
++  pname = "apparency";
++  version = "1.5.1";
++
++  src = fetchurl {
++    url = "https://web.archive.org/web/20230815073821/https://www.mothersruin.com/software/downloads/Apparency.dmg";
++    hash = "sha256-JpaBdlt8kTNFzK/yZVZ+ZFJ3DnPQbogJC7QBmtSVkoQ=";
++  };
++
++  nativeBuildInputs = [ undmg ];
++
++  sourceRoot = "Apparency.app";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Applications/Apparency.app $out/bin
++    cp -R . $out/Applications/Apparency.app
++    ln -s ../Applications/Apparency.app/Contents/MacOS/appy $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "The App That Opens Apps";
++    homepage = "https://www.mothersruin.com/software/Apparency/";
++    license = lib.licenses.unfreeRedistributable;
++    maintainers = with lib.maintainers; [ Enzime ];
++    mainProgram = "appy";
++    platforms = lib.platforms.darwin;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c17c195aa1e1..969200ac67f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27441,6 +27441,8 @@ with pkgs;
+     alsa-ucm-conf
+     alsa-utils;
+ 
++  apparency = callPackage ../os-specific/darwin/apparency { };
++
+   arm-trusted-firmware = callPackage ../misc/arm-trusted-firmware { };
+   inherit (arm-trusted-firmware)
+     buildArmTrustedFirmware
