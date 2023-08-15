@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 2.6.2 -> 2.6.3
-Date: Tue, 15 Aug 2023 07:34:29 +0000
-Message-ID: <249284.patch.6117bf787ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <249284@nixpkgs.nixlore.dev>
-References: <249284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aw-core: 0.5.14 -> 0.5.15
+Date: Tue, 15 Aug 2023 07:37:02 +0000
+Message-ID: <249271.c1678535725@nixpkgs.nixlore.dev>
+In-Reply-To: <249271@nixpkgs.nixlore.dev>
+References: <249271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249284/commits/6117bf787ce6196d3b9f69b1bc829b5cbf98be3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249271#issuecomment-1678535725
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 249271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index 5b8c3e941248..78bfd893062b 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "skaffold";
--  version = "2.6.2";
-+  version = "2.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    hash = "sha256-dCGUTt5pqT3HmlUNIdrgKFvMVhyosyQFElFHBswTbio=";
-+    hash = "sha256-Jguy1h1Gb94cHGfXpiUF6A9MsRPA8lg99ej5uDtRp1s=";
-   };
- 
-   vendorHash = null;
+  15 packages built:
+
+- activitywatch
+- aw-qt
+- aw-qt.dist
+- aw-watcher-afk
+- aw-watcher-afk.dist
+- aw-watcher-window
+- aw-watcher-window.dist
+- python310Packages.aw-client
+- python310Packages.aw-client.dist
+- python310Packages.aw-core
+- python310Packages.aw-core.dist
+- python311Packages.aw-client
+- python311Packages.aw-client.dist
+- python311Packages.aw-core
+- python311Packages.aw-core.dist
