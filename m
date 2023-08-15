@@ -1,17 +1,42 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules: Add declarationPositions
-Date: Tue, 15 Aug 2023 03:18:07 +0000
-Message-ID: <249243.c1678369130@nixpkgs.nixlore.dev>
-In-Reply-To: <249243@nixpkgs.nixlore.dev>
-References: <249243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.torch: Allow CUDA 8.7
+Date: Tue, 15 Aug 2023 03:19:44 +0000
+Message-ID: <249250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249243#issuecomment-1678369130
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249250
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I found another bug: cleverly defined options such as `programs.firefox.nativeMessagingHosts.ff2mpv`and `services.thanos.query.query.max-concurrent` from dynamically generated modules have a null location. This is kind of reasonable; but what should the API actually do here?
+## Description of changes
 
-I think the most *useful* thing to do is to just use the old file name as a fallback and either: `{file = "blah.nix"; line = 1; column = 1;}`, or `{file = "blah.nix"; line = null; column = null;}`. Thoughts on which one is a better idea?
+This PR adds CUDA 8.7 capabilities to the PyTorch whitelist. While 8.7 has not been added to the place linked in the comment, it is still accepted by PyTorch. See: https://github.com/pytorch/pytorch/issues/94438 and the PRs that follow.
+
+Built and tested on an NVIDIA Jetson Orin NX with CUDA from [jetpack-nixos](https://github.com/anduril/jetpack-nixos).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249250
+base-commit: ea95c0917609e5c48023cc7c6141bea2fdf13970
