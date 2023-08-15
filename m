@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-08-11
-Date: Tue, 15 Aug 2023 11:30:44 +0000
-Message-ID: <248496.c1678783822@nixpkgs.nixlore.dev>
-In-Reply-To: <248496@nixpkgs.nixlore.dev>
-References: <248496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cataclysm-dda-git: 2022-08-20 -> 2023-08-09-1243
+Date: Tue, 15 Aug 2023 13:08:54 +0000
+Message-ID: <248163.c1678910849@nixpkgs.nixlore.dev>
+In-Reply-To: <248163@nixpkgs.nixlore.dev>
+References: <248163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496#issuecomment-1678783822
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248163#issuecomment-1678910849
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `arrow-cpp` remains broken on `*-darwin` (because of protobuf also, perhaps)
-  https://hydra.nixos.org/build/231677049/nixlog/2/tail
-  https://github.com/NixOS/nixpkgs/pull/249420
+@ofborg build cataclysm-dda-git
+
+It seems the specific error was fixed now, but ofborg gives up after one hour.
