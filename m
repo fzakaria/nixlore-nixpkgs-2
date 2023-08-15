@@ -1,19 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psmisc: 23.5 -> 23.6
-Date: Tue, 15 Aug 2023 10:12:48 +0000
-Message-ID: <248592.c1678710578@nixpkgs.nixlore.dev>
-In-Reply-To: <248592@nixpkgs.nixlore.dev>
-References: <248592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2: 2.28.1 -> 2.28.2
+Date: Tue, 15 Aug 2023 10:12:59 +0000
+Message-ID: <248655.r1578299979@nixpkgs.nixlore.dev>
+In-Reply-To: <248655@nixpkgs.nixlore.dev>
+References: <248655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248592#issuecomment-1678710578
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248655#pullrequestreview-1578299979
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another possible avenue is change of `killall` behaviour around https://github.com/nhorman/rng-tools/blob/master/tests/rngtestjitter.sh#L6
+Approved.
 
-`psmisc` added a `kill()` fallback in case `pidfd_send_signal()` returns `ENOSYS`:  https://gitlab.com/psmisc/psmisc/-/commit/6892e321e7042e3df60a5501a1c59d076e8a856f
+Built on:
+- [x] `x86_64-linux` workstation packageset
+- [x] `powerpc64le-linux` workstation packageset
+- [x] `aarch64-linux` laptop packageset (cross from `x86_64-linux`)
+- [x] `mips64el-linux` mixed `n32`/`64` router packageset (cross from `x86_64-linux`)
 
-Could it be that you are running some kind of sandbox (like docker) and it filters `pidfd_send_signal()` with some other error errorcode like `EPERM`?
+Reviewed-by: ghost <ghost@users.noreply.github.com>
