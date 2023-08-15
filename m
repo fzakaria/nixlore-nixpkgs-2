@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "omasanori" <omasanori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Specilisation Old Generation Boot Entries
-Date: Tue, 15 Aug 2023 05:10:32 +0000
-Message-ID: <247507.c1678435182@nixpkgs.nixlore.dev>
-In-Reply-To: <247507@nixpkgs.nixlore.dev>
-References: <247507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune-unwrapped: 2022.10.31 -> 2023.08.05
+Date: Tue, 15 Aug 2023 12:13:41 +0000
+Message-ID: <247388.c1678833094@nixpkgs.nixlore.dev>
+In-Reply-To: <247388@nixpkgs.nixlore.dev>
+References: <247388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247507#issuecomment-1678435182
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247388#issuecomment-1678833094
+X-GitHub-Login: omasanori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by #245739.
+@rapenne-s @vrthra ping?
