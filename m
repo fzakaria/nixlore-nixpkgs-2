@@ -1,17 +1,41 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Rahul75-dev" <Rahul75-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gickup: init at 0.10.17
-Date: Tue, 15 Aug 2023 02:47:40 +0000
-Message-ID: <249240.r1577900510@nixpkgs.nixlore.dev>
-In-Reply-To: <249240@nixpkgs.nixlore.dev>
-References: <249240@nixpkgs.nixlore.dev>
+Subject: report
+Date: Tue, 15 Aug 2023 02:49:41 +0000
+Message-ID: <249246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249240#pullrequestreview-1577900510
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249246
+X-GitHub-Login: Rahul75-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+### Describe the bug
+A clear and concise description of what the bug is.
 
-Invert the order of commits.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249246
