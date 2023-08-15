@@ -1,15 +1,19 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "ajmasia" <ajmasia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atlauncher: 3.4.28.1 -> 3.4.30.0
-Date: Tue, 15 Aug 2023 10:52:26 +0000
-Message-ID: <244855.c1678746902@nixpkgs.nixlore.dev>
-In-Reply-To: <244855@nixpkgs.nixlore.dev>
-References: <244855@nixpkgs.nixlore.dev>
+Subject: Re: Insync don't open again after config and close
+Date: Tue, 15 Aug 2023 12:51:03 +0000
+Message-ID: <244813.c1678880587@nixpkgs.nixlore.dev>
+In-Reply-To: <244813@nixpkgs.nixlore.dev>
+References: <244813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244855#issuecomment-1678746902
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244813#issuecomment-1678880587
+X-GitHub-Login: ajmasia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone please review and/or merge this? It fixes a breaking issue within the Nix expression for ATLauncher that's needed more than the version bump.
+From the system tray it opens, but since the icon is not painted you have to guess where the click is. Is there any way to launch the click action from the terminal?
+
+Thanks @hellwolf for investigate it!
+
+![image](https://github.com/NixOS/nixpkgs/assets/23419327/8880a4c1-f9d3-426f-8241-e41cfa4ee6f1)
