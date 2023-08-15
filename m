@@ -1,17 +1,23 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "ncdu: 2.2.2 -> 2.3"
-Date: Tue, 15 Aug 2023 20:09:41 +0000
-Message-ID: <249380.c1679538141@nixpkgs.nixlore.dev>
-In-Reply-To: <249380@nixpkgs.nixlore.dev>
-References: <249380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-plugins: 11.0.0 -> 12.0.0
+Date: Tue, 15 Aug 2023 20:12:12 +0000
+Message-ID: <249115.rc1295064083@nixpkgs.nixlore.dev>
+In-Reply-To: <249115.rc1294075721@nixpkgs.nixlore.dev>
+References: <249115@nixpkgs.nixlore.dev> <249115.rc1294075721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249380#issuecomment-1679538141
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249115#discussion_r1295064083
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure if you want to commit to that branch, for nixos branches they are advanced by stuff from the master when builds are successful. likely thats also the case for nixpkgs-unstable, also it would be nice to give some motivation why you want to revert that commit. 
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23984,9 +23984,7 @@ with pkgs;
+>    ngtcp2 = callPackage ../development/libraries/ngtcp2 { };
+>    ngtcp2-gnutls = callPackage ../development/libraries/ngtcp2/gnutls.nix { };
+>  
+> -  nix-plugins = callPackage ../development/libraries/nix-plugins {
+> -    nix = nixVersions.nix_2_16;
 
-i am not using ncdu, so idk whats going on there, but thats what i recognize when scrolling over the PR
+Good point
