@@ -1,39 +1,40 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/36] jackaudio: change wafHook to waf.hook
-Date: Tue, 15 Aug 2023 03:22:54 +0000
-Message-ID: <249251.patch.058e90366c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/36] nfd: change wafHook to waf.hook
+Date: Tue, 15 Aug 2023 03:22:55 +0000
+Message-ID: <249251.patch.64c13f095ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <249251@nixpkgs.nixlore.dev>
 References: <249251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249251/commits/058e90366c4922bae9412a5bda26c7b97851fab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249251/commits/64c13f095ba942d1cb472e92a73f91e437efbdaf
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/jackaudio/default.nix | 4 ++--
+ pkgs/servers/nfd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
-index 21ed258e2be7..01ad92c74aee 100644
---- a/pkgs/misc/jackaudio/default.nix
-+++ b/pkgs/misc/jackaudio/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, pkg-config, python3Packages, makeWrapper
- , libsamplerate, libsndfile, readline, eigen, celt
+diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
+index 30f1140ab50e..e790d07a8f66 100644
+--- a/pkgs/servers/nfd/default.nix
++++ b/pkgs/servers/nfd/default.nix
+@@ -8,7 +8,7 @@
+ , pkg-config
+ , sphinx
+ , systemd
 -, wafHook
 +, waf
- # Darwin Dependencies
- , aften, AudioUnit, CoreAudio, libobjc, Accelerate
+ , websocketpp
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
+ , withWebSocket ? true
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
  
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+-  nativeBuildInputs = [ pkg-config sphinx wafHook ];
++  nativeBuildInputs = [ pkg-config sphinx waf.hook ];
+   buildInputs = [ libpcap ndn-cxx openssl websocketpp ] ++ lib.optional withSystemd systemd;
  
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ pkg-config python makeWrapper wafHook ];
-+  nativeBuildInputs = [ pkg-config python makeWrapper waf.hook ];
-   buildInputs = [ libsamplerate libsndfile readline eigen celt
-     optDbus optPythonDBus optLibffado optAlsaLib optLibopus
-   ] ++ lib.optionals stdenv.isDarwin [
+   wafConfigureFlags = [
