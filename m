@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyditz: use python3Packages
-Date: Tue, 15 Aug 2023 07:11:35 +0000
-Message-ID: <248065.c1678514196@nixpkgs.nixlore.dev>
-In-Reply-To: <248065@nixpkgs.nixlore.dev>
-References: <248065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dysnomia: use supervisor from python3Packages
+Date: Tue, 15 Aug 2023 07:11:37 +0000
+Message-ID: <248070.c1678514207@nixpkgs.nixlore.dev>
+In-Reply-To: <248070@nixpkgs.nixlore.dev>
+References: <248070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248065#issuecomment-1678514196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248070#issuecomment-1678514207
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
