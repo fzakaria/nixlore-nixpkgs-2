@@ -1,19 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-08-13
-Date: Tue, 15 Aug 2023 18:11:23 +0000
-Message-ID: <248920.r1579130850@nixpkgs.nixlore.dev>
-In-Reply-To: <248920@nixpkgs.nixlore.dev>
-References: <248920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: init at 0.1.7
+Date: Tue, 15 Aug 2023 18:58:38 +0000
+Message-ID: <248581.c1679438211@nixpkgs.nixlore.dev>
+In-Reply-To: <248581@nixpkgs.nixlore.dev>
+References: <248581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248920#pullrequestreview-1579130850
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#issuecomment-1679438211
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I'm trying to remove "lib" as a dependency of "out"
 
-running the main variant for a bit, i don't see any super obvious problems on my setup
-
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Maybe change the build command from "--workspace" to "-p" "veilid-server" "-p" "veilid-cli"?
