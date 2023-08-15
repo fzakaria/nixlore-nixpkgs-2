@@ -1,40 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.pandas-stubs: 1.5.3.230321 -> 2.0.3.230814
-Date: Tue, 15 Aug 2023 09:34:38 +0000
-Message-ID: <249289.c1678662051@nixpkgs.nixlore.dev>
-In-Reply-To: <249289@nixpkgs.nixlore.dev>
-References: <249289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 1.12.1 -> 1.13.0
+Date: Tue, 15 Aug 2023 09:40:01 +0000
+Message-ID: <249056.c1678667381@nixpkgs.nixlore.dev>
+In-Reply-To: <249056@nixpkgs.nixlore.dev>
+References: <249056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249289#issuecomment-1678662051
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249056#issuecomment-1678667381
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Say if you need help.
 
-  22 packages built:
+Surely could use some.
 
-- openai-full
-- openai-full.dist
-- python310Packages.detectron2
-- python310Packages.detectron2.dist
-- python310Packages.layoutparser
-- python310Packages.layoutparser.dist
-- python310Packages.pandas-stubs
-- python310Packages.pandas-stubs.dist
-- python310Packages.pdfplumber
-- python310Packages.pdfplumber.dist
-- python310Packages.unstructured-inference
-- python310Packages.unstructured-inference.dist
-- python311Packages.detectron2
-- python311Packages.detectron2.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.pandas-stubs
-- python311Packages.pandas-stubs.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
-- python311Packages.unstructured-inference
-- python311Packages.unstructured-inference.dist
+Adding ld flags as such can make it build, but still cannot run with broken rpaths.
+```diff
+-- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+@@ -1,6 +1,8 @@
+ { lib
+ , fetchFromGitHub
+ , imagemagick
++, mesa
++, libdrm
+ , flutter
+ , makeDesktopItem
+ , gnome
+@@ -47,6 +49,8 @@ flutter.buildFlutterApplication rec {
+       --subst-var out
+   '';
+
++  env.NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath [ mesa libdrm ]}";
++
+   meta = with lib; {
+     description = "Chat with your friends (matrix client)";
+     homepage = "https://fluffychat.im/";
+```
