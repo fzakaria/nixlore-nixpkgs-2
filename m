@@ -1,39 +1,29 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mixxx: 2.3.5 -> 2.3.6
-Date: Tue, 15 Aug 2023 10:38:30 +0000
-Message-ID: <249313.patch.ab9cf80e428a@nixpkgs.nixlore.dev>
-In-Reply-To: <249313@nixpkgs.nixlore.dev>
-References: <249313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Sphinx: 5.3.0 -> 7.1.2
+Date: Tue, 15 Aug 2023 10:38:41 +0000
+Message-ID: <249230.rc1294437874@nixpkgs.nixlore.dev>
+In-Reply-To: <249230.rc1294432808@nixpkgs.nixlore.dev>
+References: <249230@nixpkgs.nixlore.dev> <249230.rc1294432808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249313/commits/ab9cf80e428a8814cecb173efce840cc56b025eb
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249230#discussion_r1294437874
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/audio/mixxx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+> @@ -30,29 +30,30 @@
+> [...]
+> +    repo = "sphinx";
+>      rev = "refs/tags/v${version}";
+> -    hash = "sha256-80bVg1rfBebgSOKbWkzP84vpm39iLgM8lWlVD64nSsQ=";
+>      postFetch = ''
+>        cd $out
+>        mv tests/roots/test-images/testimäge.png \
+> -        tests/roots/test-images/testimæge.png
+> +         tests/roots/test-images/testimæge.png
 
-diff --git a/pkgs/applications/audio/mixxx/default.nix b/pkgs/applications/audio/mixxx/default.nix
-index 0c660c3af580..f10cedba5af2 100644
---- a/pkgs/applications/audio/mixxx/default.nix
-+++ b/pkgs/applications/audio/mixxx/default.nix
-@@ -52,13 +52,13 @@
- 
- mkDerivation rec {
-   pname = "mixxx";
--  version = "2.3.5";
-+  version = "2.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "mixxxdj";
-     repo = "mixxx";
-     rev = version;
--    sha256 = "sha256-NAp7RoYSI6BRw7C0ejW4pCJJYx9BG8D+BGVCVTDrggQ=";
-+    hash = "sha256-VdgCsd/7vMFUleOU0ESoZDQ8yhQSsLZADVi4XI76Ouw=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+For alignment - since they are not in the same line, aligning them this way highlights the modified character.
+
+(Should this be reported upstream?)
