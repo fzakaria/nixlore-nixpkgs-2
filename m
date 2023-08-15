@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rokuecp: 0.18.0 -> 0.18.1
-Date: Tue, 15 Aug 2023 10:23:57 +0000
-Message-ID: <249283.merged.1692095037@nixpkgs.nixlore.dev>
-In-Reply-To: <249283@nixpkgs.nixlore.dev>
-References: <249283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyipp: 0.14.2 -> 0.14.3
+Date: Tue, 15 Aug 2023 10:24:06 +0000
+Message-ID: <249282.merged.1692095046@nixpkgs.nixlore.dev>
+In-Reply-To: <249282@nixpkgs.nixlore.dev>
+References: <249282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249282
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92c20bebccd1300ebc33a2db032082d8356f5445.
+Merged into master as 9c1178badc7a977b05e2ccf72fed7fca38b23603.
