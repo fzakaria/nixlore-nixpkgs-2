@@ -1,44 +1,44 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensc: add patch for CVE-2023-2977
-Date: Tue, 15 Aug 2023 21:42:00 +0000
-Message-ID: <249403.patch.a80126137c60@nixpkgs.nixlore.dev>
-In-Reply-To: <249403@nixpkgs.nixlore.dev>
-References: <249403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssh-tpm-agent: init at 0.3.1
+Date: Tue, 15 Aug 2023 21:42:04 +0000
+Message-ID: <249404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249403/commits/a80126137c60faa3cd7f7519a404c2ef1ad0b9b3
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249404
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/opensc/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
-index 51e9434f82e8..9b5b6fba8b24 100644
---- a/pkgs/tools/security/opensc/default.nix
-+++ b/pkgs/tools/security/opensc/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, zlib, readline, openssl
- , libiconv, pcsclite, libassuan, libXt
-+, fetchpatch
- , docbook_xsl, libxslt, docbook_xml_dtd_412
- , Carbon, PCSC, buildPackages
- , withApplePCSC ? stdenv.isDarwin
-@@ -16,6 +17,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Yo8dwk7+d6q+hi7DmJ0GJM6/pmiDOiyEm/tEBSbCU8k=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-2977.patch";
-+      url = "https://github.com/OpenSC/OpenSC/commit/81944d1529202bd28359bede57c0a15deb65ba8a.patch";
-+      hash = "sha256-rCeYYKPtv3pii5zgDP5x9Kl2r98p3uxyBSCYlPJZR/s=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
-   buildInputs = [
-     zlib readline openssl libassuan
+Adds the `ssh-tpm-agent` package
+
+https://github.com/Foxboron/ssh-tpm-agent
+
+Fixes #281090
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249404
+base-commit: 647a569075b8618c5bc53a2a434072e08613b3a4
