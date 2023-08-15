@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: unstable-2023-08-08 -> unstable-2023-08-15
-Date: Tue, 15 Aug 2023 17:32:31 +0000
-Message-ID: <249361.r1579067100@nixpkgs.nixlore.dev>
-In-Reply-To: <249361@nixpkgs.nixlore.dev>
-References: <249361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jamesdsp: 2.6.0 -> 2.6.1
+Date: Tue, 15 Aug 2023 17:35:08 +0000
+Message-ID: <249346.c1679340665@nixpkgs.nixlore.dev>
+In-Reply-To: <249346@nixpkgs.nixlore.dev>
+References: <249346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249361#pullrequestreview-1579067100
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249346#issuecomment-1679340665
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+@pasqui23 Hi, I added 2 commits in this PR, could you please let me know if it's OK for you?
