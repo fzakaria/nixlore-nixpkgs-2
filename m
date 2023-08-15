@@ -1,44 +1,59 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssh-tpm-agent: init at 0.3.1
-Date: Tue, 15 Aug 2023 21:42:04 +0000
-Message-ID: <249404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssh-tpm-agent: init at 0.3.1
+Date: Tue, 15 Aug 2023 21:42:05 +0000
+Message-ID: <249404.patch.be8502a95cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <249404@nixpkgs.nixlore.dev>
+References: <249404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249404/commits/be8502a95cb1f806d63690f0512b76fbec82b483
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the `ssh-tpm-agent` package
-
-https://github.com/Foxboron/ssh-tpm-agent
-
-Fixes #281090
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249404
-base-commit: 647a569075b8618c5bc53a2a434072e08613b3a4
+ pkgs/by-name/ss/ssh-tpm-agent/package.nix | 34 +++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ss/ssh-tpm-agent/package.nix
+
+diff --git a/pkgs/by-name/ss/ssh-tpm-agent/package.nix b/pkgs/by-name/ss/ssh-tpm-agent/package.nix
+new file mode 100644
+index 000000000000..a7335db8daa0
+--- /dev/null
++++ b/pkgs/by-name/ss/ssh-tpm-agent/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildGo122Module
++, fetchFromGitHub
++, openssl
++}:
++
++buildGo122Module rec {
++  pname = "ssh-tpm-agent";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "Foxboron";
++    repo = "ssh-tpm-agent";
++    rev = "v${version}";
++    hash = "sha256-8CGSiCOcns4cWkYWqibs6hAFRipYabKPCpkhxF4OE8w=";
++  };
++
++  proxyVendor = true;
++
++  vendorHash = "sha256-zUAIesBeuh1zlxXcjKSNmMawZGgUr9z3NzT0XKn/YCQ=";
++
++  buildInputs = [
++    openssl
++  ];
++
++  meta = with lib; {
++    description = "SSH agent with support for TPM sealed keys for public key authentication";
++    homepage = "https://github.com/Foxboron/ssh-agent-tpm";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ sgo ];
++    mainProgram = "ssh-tpm-agent";
++  };
++}
