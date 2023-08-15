@@ -1,27 +1,27 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
-Date: Tue, 15 Aug 2023 12:01:08 +0000
-Message-ID: <246115.rc1294504319@nixpkgs.nixlore.dev>
-In-Reply-To: <246115.rc1293680288@nixpkgs.nixlore.dev>
-References: <246115@nixpkgs.nixlore.dev> <246115.rc1293680288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] invidious: unstable-2023-06-06 -> unstable-2023-08-07
+Date: Tue, 15 Aug 2023 12:05:05 +0000
+Message-ID: <246447.rc1294509164@nixpkgs.nixlore.dev>
+In-Reply-To: <246447.rc1293849564@nixpkgs.nixlore.dev>
+References: <246447@nixpkgs.nixlore.dev> <246447.rc1293849564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1294504319
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246447#discussion_r1294509164
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+> @@ -7,29 +7,60 @@ let
 > [...]
-> +      pkgs.runCommandLocal name
-> +        {
-> +          json = builtins.toJSON value;
-> +          passAsFile = [ "json" ];
-> +        } ''
-> +        < $jsonPath ${generator}/bin/libconfig-generator > "$out"
-> +      '';
-> +  };
+> +      ''
+> +      # optional extra settings file
+> +      + lib.optionalString (cfg.extraSettingsFile != null) ''
+> +        configParts+=("$(cat "${cfg.extraSettingsFile})")
+> +      ''
+> +      # explicitly specified hmac key file
+> +      + lib.optionalString (cfg.hmacKeyFile != null) ''
+> +        configParts+=("$(cat "${cfg.hmacKeyFile})")
 
-That seems to be based on the assumption of a large input, which I hadn't considered. I think correctness still comes first though.
+Oh weird, I can definitely see a `<` in my suggestion!
