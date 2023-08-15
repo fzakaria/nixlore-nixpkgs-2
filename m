@@ -1,19 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.respx: 0.20.1 -> 0.20.2
-Date: Tue, 15 Aug 2023 10:24:47 +0000
-Message-ID: <248870.c1678721975@nixpkgs.nixlore.dev>
-In-Reply-To: <248870@nixpkgs.nixlore.dev>
-References: <248870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psmisc: 23.5 -> 23.6
+Date: Tue, 15 Aug 2023 10:25:41 +0000
+Message-ID: <248592.c1678722881@nixpkgs.nixlore.dev>
+In-Reply-To: <248592@nixpkgs.nixlore.dev>
+References: <248592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248870#issuecomment-1678721975
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248592#issuecomment-1678722881
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this PR can go to master, but past bumps seem to have gone to staging.
+No, I think `psmisc` is a distraction. `killall` only kills `rngd`, but not `rngtest` (which should return actual status).
 
-Usually all `httpx`-related packages are updated together. Then it fges to `staging` as there are a lot of rebuilds. 
+`rngtest` returns `1` error code when `rngtest` detects a problem in random quality:
 
-`anthropic` was fixed with https://github.com/NixOS/nixpkgs/pull/248354
+> rngtest: FIPS 140-2 successes: 99                                                                                                                                                                                                              
+> rngtest: FIPS 140-2 failures: 1     
+> FAIL rngtestjitter.sh (exit status: 1)                                                                                                                                                                                                         
+
+```
+EXIT STATUS
+       ...
+       1 if no errors happen, but at least one block fails the FIPS tests.
+       ...
+```
