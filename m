@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dysnomia: use supervisor from python3Packages
-Date: Tue, 15 Aug 2023 07:11:37 +0000
-Message-ID: <248070.c1678514207@nixpkgs.nixlore.dev>
-In-Reply-To: <248070@nixpkgs.nixlore.dev>
-References: <248070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snappy: fix build with clang16
+Date: Tue, 15 Aug 2023 07:12:30 +0000
+Message-ID: <248308.r1578072271@nixpkgs.nixlore.dev>
+In-Reply-To: <248308@nixpkgs.nixlore.dev>
+References: <248308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248070#issuecomment-1678514207
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248308#pullrequestreview-1578072271
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2543
+Thanks!
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
