@@ -1,13 +1,13 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] veilid: init at 0.1.7
-Date: Tue, 15 Aug 2023 14:37:52 +0000
-Message-ID: <248581.rc1294683909@nixpkgs.nixlore.dev>
-In-Reply-To: <248581.patch.bd69aeb4ed15@nixpkgs.nixlore.dev>
-References: <248581@nixpkgs.nixlore.dev> <248581.patch.bd69aeb4ed15@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2023 14:45:46 +0000
+Message-ID: <248581.rc1294693194@nixpkgs.nixlore.dev>
+In-Reply-To: <248581.rc1294683909@nixpkgs.nixlore.dev>
+References: <248581@nixpkgs.nixlore.dev> <248581.rc1294683909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#discussion_r1294683909
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#discussion_r1294693194
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +, rustPlatform
 > +, protobuf
 
-What is protobuf needed for? I made a dev flake for veilid and so far I've only needed capnproto
+the opentelemetry crate. Let me try without it.
