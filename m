@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-plugins: 11.0.0 -> 12.0.0
-Date: Tue, 15 Aug 2023 23:56:06 +0000
-Message-ID: <249115.r1579615088@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2023 23:56:13 +0000
+Message-ID: <249115.merged.1692143773@nixpkgs.nixlore.dev>
 In-Reply-To: <249115@nixpkgs.nixlore.dev>
 References: <249115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249115#pullrequestreview-1579615088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249115
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 7595678a02d44fe0248bb0632dd763b30a3073f0.
