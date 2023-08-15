@@ -1,20 +1,27 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btcpayserver: 1.11.1 -> 1.11.2
-Date: Tue, 15 Aug 2023 16:49:17 +0000
-Message-ID: <249344.r1579005754@nixpkgs.nixlore.dev>
-In-Reply-To: <249344@nixpkgs.nixlore.dev>
-References: <249344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix spotify_player build for macos
+Date: Tue, 15 Aug 2023 16:55:06 +0000
+Message-ID: <249210.rc1294875738@nixpkgs.nixlore.dev>
+In-Reply-To: <249210.patch.34f8d5399650@nixpkgs.nixlore.dev>
+References: <249210@nixpkgs.nixlore.dev> <249210.patch.34f8d5399650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249344#pullrequestreview-1579005754
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249210#discussion_r1294875738
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/spotify-player/default.nix b/pkgs/applications/audio/spotify-player/default.nix
+> @@ -8,6 +8,9 @@
+>  , dbus
+>  , fontconfig
+>  , libsixel
+> +, stdenv
+> +, darwin
+> +, makeWrapper
 
-- [x] `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh` produces the same content as this PR.
-- [x] Pkgs `btcpayserver`, `btcpayserver-altcoins` build on `x86_64-linux`
-
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+Can you please use `makeBinaryWrapper`, especially if you're looking to get it working on Darwin archs.
+```suggestion
+, makeBinaryWrapper
+```
