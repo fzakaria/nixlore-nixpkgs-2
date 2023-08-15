@@ -1,93 +1,91 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.aws-encryption-sdk: init at 3.1.1
-Date: Tue, 15 Aug 2023 07:41:22 +0000
-Message-ID: <249286.patch.212f361bc57a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] aws-encryption-sdk-cli: init at 4.1.0
+Date: Tue, 15 Aug 2023 07:41:23 +0000
+Message-ID: <249286.patch.c8866dd30227@nixpkgs.nixlore.dev>
 In-Reply-To: <249286@nixpkgs.nixlore.dev>
 References: <249286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249286/commits/212f361bc57af3a2f0526f178c1ad93eb3c56090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249286/commits/c8866dd30227d2353beb14ddeb294c16d59d5536
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aws-encryption-sdk/default.nix            | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/aws-encryption-sdk/default.nix
+ .../admin/aws-encryption-sdk-cli/default.nix  | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/tools/admin/aws-encryption-sdk-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/aws-encryption-sdk/default.nix b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
+diff --git a/pkgs/tools/admin/aws-encryption-sdk-cli/default.nix b/pkgs/tools/admin/aws-encryption-sdk-cli/default.nix
 new file mode 100644
-index 000000000000..6088e22e80d7
+index 000000000000..29b51a678dbf
 --- /dev/null
-+++ b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/tools/admin/aws-encryption-sdk-cli/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
-+, buildPythonPackage
++, python3Packages
 +, fetchPypi
-+, attrs
-+, boto3
-+, cryptography
-+, setuptools
-+, wrapt
-+, mock
-+, pytest
-+, pytest-mock
-+, pytestCheckHook
++, nix-update-script
++, testers
++, aws-encryption-sdk-cli
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "aws-encryption-sdk";
-+  version = "3.1.1";
++python3Packages.buildPythonApplication rec {
++  pname = "aws-encryption-sdk-cli";
++  version = "4.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-jV+/AY/GjWscrL5N0Df9gFKWx3Nqn+RX62hNBT9/lWM=";
++    hash = "sha256-OCbt0OkDVfpzUIogbsKzaPAle2L6l6N3cmZoS2hEaSM=";
 +  };
 +
-+  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3Packages; [
 +    attrs
-+    boto3
-+    cryptography
-+    setuptools
-+    wrapt
++    aws-encryption-sdk
++    base64io
 +  ];
 +
 +  doCheck = true;
 +
-+  nativeCheckInputs = [
++  nativeCheckInputs = with python3Packages; [
 +    mock
-+    pytest
 +    pytest-mock
 +    pytestCheckHook
 +  ];
 +
 +  disabledTestPaths = [
 +    # requires networking
-+    "examples"
 +    "test/integration"
 +  ];
 +
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = aws-encryption-sdk-cli;
++      command = "aws-encryption-cli --version";
++    };
++  };
++
 +  meta = with lib; {
-+    homepage = "https://aws-encryption-sdk-python.readthedocs.io/";
-+    changelog = "https://github.com/aws/aws-encryption-sdk-python/blob/v${version}/CHANGELOG.rst";
-+    description = "Fully compliant, native Python implementation of the AWS Encryption SDK.";
++    homepage = "https://aws-encryption-sdk-cli.readthedocs.io/";
++    changelog = "https://github.com/aws/aws-encryption-sdk-cli/blob/v${version}/CHANGELOG.rst";
++    description = "CLI wrapper around aws-encryption-sdk-python";
 +    license = licenses.apsl20;
 +    maintainers = with maintainers; [ anthonyroussel ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4f8349a68939..5b794ecb7e4d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -903,6 +903,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dd3d3e9cc05c..706d3fe1b5f0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3246,6 +3246,8 @@ with pkgs;
  
-   aws-adfs = callPackage ../development/python-modules/aws-adfs { };
+   aliyun-cli = callPackage ../tools/admin/aliyun-cli { };
  
-+  aws-encryption-sdk = callPackage ../development/python-modules/aws-encryption-sdk { };
++  aws-encryption-sdk-cli = callPackage ../tools/admin/aws-encryption-sdk-cli { };
 +
-   aws-lambda-builders = callPackage ../development/python-modules/aws-lambda-builders { };
+   aws-iam-authenticator = callPackage ../tools/security/aws-iam-authenticator { };
  
-   aws-sam-translator = callPackage ../development/python-modules/aws-sam-translator { };
+   awscli = callPackage ../tools/admin/awscli { };
