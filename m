@@ -1,23 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Locales (LC_MESSAGES) aren't working for certain packages
-Date: Tue, 15 Aug 2023 08:13:49 +0000
-Message-ID: <249010.c1678571630@nixpkgs.nixlore.dev>
-In-Reply-To: <249010@nixpkgs.nixlore.dev>
-References: <249010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.tiler: unpin setuptools-scm dependency
+Date: Tue, 15 Aug 2023 08:20:38 +0000
+Message-ID: <248949.rc1294317790@nixpkgs.nixlore.dev>
+In-Reply-To: <248949.patch.62cf93c451a3@nixpkgs.nixlore.dev>
+References: <248949@nixpkgs.nixlore.dev> <248949.patch.62cf93c451a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249010#issuecomment-1678571630
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248949#discussion_r1294317790
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a random example of a library that does call `bindtextdomain()` at init is `gnutls`: https://github.com/gnutls/gnutls/blob/master/lib/global.c#L269
+> diff --git a/pkgs/development/python-modules/tiler/default.nix b/pkgs/development/python-modules/tiler/default.nix
+> @@ -17,8 +20,19 @@ buildPythonPackage rec {
+> [...]
+> +      hash = "sha256-TMr3LJtiKUxJv2pAzAd8CWs3AtWsF0YS79NzKBN5TKM=";
+> +    })
+> +  ];
+> +
+>    nativeBuildInputs = [
+>      setuptools
+> +    setuptools-scm
+> +    wheel
 
-```
-#ifdef HAVE_DCGETTEXT
-	bindtextdomain(PACKAGE, LOCALEDIR);
-#endif
-```
-
-I think `linux-pam` should adapt the same approach.
+I don't know much about how `build` works, but do we need `wheel` for nativeBuildInputs? Your patch seems to remove it from pyproject.toml.
