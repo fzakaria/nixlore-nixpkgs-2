@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wl-mirror: 0.13.1 -> 0.13.2
-Date: Tue, 15 Aug 2023 09:01:43 +0000
-Message-ID: <248531.r1578199607@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2023 09:01:49 +0000
+Message-ID: <248531.merged.1692090109@nixpkgs.nixlore.dev>
 In-Reply-To: <248531@nixpkgs.nixlore.dev>
 References: <248531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248531#pullrequestreview-1578199607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248531
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9e3eb3ce02984300bc538d4475c9983983fc3e84.
