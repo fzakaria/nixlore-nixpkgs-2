@@ -1,49 +1,27 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Calibre: Segmentation fault when dragging books
-Date: Tue, 15 Aug 2023 23:28:21 +0000
-Message-ID: <249417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparency: init at 1.5.1
+Date: Tue, 15 Aug 2023 23:33:13 +0000
+Message-ID: <249290.rc1295238735@nixpkgs.nixlore.dev>
+In-Reply-To: <249290.rc1294892385@nixpkgs.nixlore.dev>
+References: <249290@nixpkgs.nixlore.dev> <249290.rc1294892385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249417
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249290#discussion_r1295238735
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Calibre Segmentation fault after attempting to combine two books by dragging one onto the other
+> diff --git a/pkgs/os-specific/darwin/apparency/default.nix b/pkgs/os-specific/darwin/apparency/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +stdenv.mkDerivation {
+> +  pname = "apparency";
+> +  version = "1.5.1";
+> +
+> +  src = fetchurl {
+> +    url = "https://web.archive.org/web/20230815073821/https://www.mothersruin.com/software/downloads/Apparency.dmg";
+> +    sha256 = "sha256-JpaBdlt8kTNFzK/yZVZ+ZFJ3DnPQbogJC7QBmtSVkoQ=";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch Calibre
-2. Drag one book onto another (may have to create entries)
-3. Calibre should crash
-
-### Expected behavior
-A popup confirming the merging of books
-
-### Additional context
-Originally was on hyprland (which I'm in the middle of setting up) and tried to combine books, but it wasn't letting me drag them at all, so i switched back to sway and could drag them, but instantly crashed as soon as i let go. 
-
-Core dump [attached.](https://github.com/NixOS/nixpkgs/files/12353675/coredump.txt)
-
-### Notify maintainers
-
-@pSub 
-@AndersonTorres 
-
-### Metadata
-```console
-shaun@natrix ~> nix-shell -p nix-info --run "nix-info -m"                                     
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.10, NixOS, 23.11 (Tapir), 23.11.20230814.6e28791`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos-23.05"`
- - channels(shaun): `""`
- - nixpkgs: `/nix/store/fdy2b9n83ksarxhddniyb6wxzh9628g6-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/249417
+Updated :+1:
