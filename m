@@ -1,27 +1,38 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "ocelik94" <ocelik94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Tue, 15 Aug 2023 15:25:48 +0000
-Message-ID: <249297.rc1294775273@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.rc1294350028@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.rc1294350028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains-toolbox: 2.0.1.16621 -> 2.0.2.16660
+Date: Tue, 15 Aug 2023 15:26:48 +0000
+Message-ID: <249350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294775273
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249350
+X-GitHub-Login: ocelik94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddleocr/requirements-txt.patch b/pkgs/development/python-modules/paddleocr/requirements-txt.patch
-> @@ -0,0 +1,26 @@
-> [...]
-> + premailer
-> +@@ -16,4 +12,4 @@ openpyxl
-> + attrdict
-> + Polygon3
-> + lanms-neo==1.0.2
-> +-PyMuPDF<1.21.0
-> +\ No newline at end of file
-> ++PyMuPDF
+## Description of changes
 
-Oh. Right. My mistake. I had put version 2.7.0.0 in based on what I saw released on pypi, but later found out that the corresponding source code was not n GitHub (yet), so I switched to 2.6 but forgot to change the version.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249350
+base-commit: 609397e683536d706b6e054567230a386560dea9
