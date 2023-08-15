@@ -1,28 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison: M5b -> M5c
-Date: Tue, 15 Aug 2023 17:02:18 +0000
-Message-ID: <249137.c1679299028@nixpkgs.nixlore.dev>
-In-Reply-To: <249137@nixpkgs.nixlore.dev>
-References: <249137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opensearch: 2.8.0 -> 2.9.0
+Date: Tue, 15 Aug 2023 17:12:03 +0000
+Message-ID: <249257.c1679311094@nixpkgs.nixlore.dev>
+In-Reply-To: <249257@nixpkgs.nixlore.dev>
+References: <249257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249137#issuecomment-1679299028
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249257#issuecomment-1679311094
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Ping me 36h to merge.
-> 
-> Unsure what you meant here @AndersonTorres.
+Dear @shyim,
 
-I think this is OK to be merged. 
-So I will wait 36h.
-If someone notices something wrong, then it can be fixed.
-If no one complains, then I will hit the merge button.
-
-But github has no such a thing as a notification/reminder.
-
-So I'm asking for an at-ping after that grace period.
-
-Capisce?
+I added 2 commits, let me know if you're OK with that.
