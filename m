@@ -1,26 +1,28 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pylint-venv: 3.0.1 -> 3.0.2
-Date: Tue, 15 Aug 2023 10:09:49 +0000
-Message-ID: <249305.c1678707910@nixpkgs.nixlore.dev>
-In-Reply-To: <249305@nixpkgs.nixlore.dev>
-References: <249305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Tue, 15 Aug 2023 10:10:07 +0000
+Message-ID: <249297.rc1294418008@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1294348460@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1294348460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249305#issuecomment-1678707910
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294418008
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/paddleocr/requirements-txt.patch b/pkgs/development/python-modules/paddleocr/requirements-txt.patch
+> @@ -0,0 +1,26 @@
+> [...]
+> + pyclipper
+> + lmdb
+> + tqdm
+> + numpy
+> +-visualdl
+> + rapidfuzz
+> +-opencv-python==4.6.0.66
+> +-opencv-contrib-python==4.6.0.66
 
-  8 packages built:
-
-- python310Packages.pylint-venv
-- python310Packages.pylint-venv.dist
-- spyder (python310Packages.spyder)
-- spyder.dist (python310Packages.spyder.dist)
-- python311Packages.pylint-venv
-- python311Packages.pylint-venv.dist
-- python311Packages.spyder
-- python311Packages.spyder.dist
+Yes, `opencv4` includes `opencv-contrib-python`.
+https://github.com/NixOS/nixpkgs/blob/6e287913f7b1ef537c97aa301b67c34ea46b640f/pkgs/development/libraries/opencv/4.x.nix#L38
