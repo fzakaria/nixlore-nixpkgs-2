@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] linuxPackages.nvidia_x11.settings: fix runpath
-Date: Tue, 15 Aug 2023 00:44:20 +0000
-Message-ID: <249225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11.settings: fix runpath
+Date: Tue, 15 Aug 2023 00:44:21 +0000
+Message-ID: <249158.c1678274306@nixpkgs.nixlore.dev>
+In-Reply-To: <249158@nixpkgs.nixlore.dev>
+References: <249158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249158#issuecomment-1678274306
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #249158.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/249225
-base-commit: 6e359351ed9221f4ae0c3b1d7849008c7234cead
+Successfully created backport PR for `release-23.05`:
+- #249225
