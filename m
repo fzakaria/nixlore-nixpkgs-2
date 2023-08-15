@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-smartctl-exporter: 0.9.1 -> 0.10.0
-Date: Tue, 15 Aug 2023 09:55:39 +0000
-Message-ID: <249308.patch.b11a36879f87@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prometheus-exporters: fix smartctl test
+Date: Tue, 15 Aug 2023 09:55:40 +0000
+Message-ID: <249308.patch.2b42b842edcd@nixpkgs.nixlore.dev>
 In-Reply-To: <249308@nixpkgs.nixlore.dev>
 References: <249308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249308/commits/b11a36879f87250c59ac35108f3524a3b0e0dc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249308/commits/2b42b842edcdb0772a4e1566f6bf3e5abf154617
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/smartctl-exporter/default.nix     | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/prometheus-exporters.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix b/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
-index df21ef09f9f1..c25882a201b6 100644
---- a/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "smartctl_exporter";
--  version = "0.9.1";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus-community";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fc1NZ5QwzR/jJkeaDm5PMT4wBFFlqZOXKTJMBJWKJJ8=";
-+    hash = "sha256-M4d8l9EbOZsi2ubyRo7KSBYewcC9NidW/Rf1QVVIvo8=";
-   };
- 
--  vendorSha256 = "sha256-lQKuT5dzjDHFpRSmcXpKD1RJDlEv+0kcxENkv3mT4FU=";
-+  vendorHash = "sha256-0WLI+nLhRkf1CGhSer1Jkv1nUho5sxIbTE/Mf5JmX7U=";
- 
-   ldflags = [
-     "-X github.com/prometheus/common/version.Version=${version}"
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 64e2811beb06..d86f8ac634e8 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -1200,7 +1200,7 @@ let
+       };
+       exporterTest = ''
+         wait_until_succeeds(
+-            'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "Device unavailable"'
++            'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "Unable to detect device type"'
+         )
+       '';
+     };
