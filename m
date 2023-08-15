@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-doc: 0.5.9 -> 0.5.10
-Date: Tue, 15 Aug 2023 05:19:07 +0000
-Message-ID: <248998.merged.1692076747@nixpkgs.nixlore.dev>
-In-Reply-To: <248998@nixpkgs.nixlore.dev>
-References: <248998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: init at 0.1.7
+Date: Tue, 15 Aug 2023 05:51:54 +0000
+Message-ID: <248581.rc1294201221@nixpkgs.nixlore.dev>
+In-Reply-To: <248581.rc1293918598@nixpkgs.nixlore.dev>
+References: <248581@nixpkgs.nixlore.dev> <248581.rc1293918598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248998
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#discussion_r1294201221
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2501addf2d61a3052128659883fee33435edd669.
+> diff --git a/pkgs/tools/networking/veilid/default.nix b/pkgs/tools/networking/veilid/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  outputs = [ "out" "lib" ];
+> +
+> +  postInstall = ''
+> +    moveToOutput "lib" "$lib"
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Veilid allows anyone to build a distributed, private app";
+
+Done, thanks!
