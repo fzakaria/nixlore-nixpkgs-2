@@ -1,29 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gptman: 0.8.3 -> 1.0.1
-Date: Tue, 15 Aug 2023 03:16:42 +0000
-Message-ID: <249027.rc1294145425@nixpkgs.nixlore.dev>
-In-Reply-To: <249027.patch.0e0f04c01915@nixpkgs.nixlore.dev>
-References: <249027@nixpkgs.nixlore.dev> <249027.patch.0e0f04c01915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: cleanup `sourceRoot` and `setSourceRoot` usage
+Date: Tue, 15 Aug 2023 03:53:52 +0000
+Message-ID: <248683.merged.1692071632@nixpkgs.nixlore.dev>
+In-Reply-To: <248683@nixpkgs.nixlore.dev>
+References: <248683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249027#discussion_r1294145425
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248683
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gptman/default.nix b/pkgs/tools/system/gptman/default.nix
-> @@ -1,23 +1,29 @@
-> [...]
->    };
->  
-> -  cargoSha256 = "sha256-3PRGPZGymccRo9dtQZgMMEL29x+GiUkTzgc8uAB/ocQ=";
-> +  cargoHash = "sha256-voslPSh7n31cGTKaayKXomgiXWVTutuc4FxfnZUDejc=";
->  
->    buildInputs = lib.optional stdenv.isDarwin libiconv;
->  
-> +  buildFeatures = [ "cli"];
-
-```suggestion
-  buildFeatures = [ "cli" ];
-```
+Merged into staging as 3eb7f7a63b9e48762d00d4e9afcf96336a833264.
