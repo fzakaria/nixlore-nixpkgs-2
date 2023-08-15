@@ -1,46 +1,60 @@
-From: "eigengrau" <eigengrau@users.noreply.github.com>
+From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_soulseekqt:_don=E2=80=99t_linger_in_a_read-only_dir?= =?utf-8?q?ectory_after_installing?=
-Date: Tue, 15 Aug 2023 06:43:44 +0000
-Message-ID: <249276@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_soulseekqt:_don=E2=80=99t_linger_in_a_read-only_dir?= =?utf-8?q?ectory_after_installing?=
+Date: Tue, 15 Aug 2023 06:43:45 +0000
+Message-ID: <249276.patch.922e463e3de6@nixpkgs.nixlore.dev>
+In-Reply-To: <249276@nixpkgs.nixlore.dev>
+References: <249276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249276/commits/922e463e3de6a0267a76574e8c5857de86d7f61a
 X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-It appears that the strip phase assumes that CWD is writable now (when using mktemp) and will otherwise fail with:
+It appears that the strip phase assumes that CWD is writable now (when using
+mktemp) and will otherwise fail with:
 
     mktemp: failed to create file via template 'striperr.XXXXXX': No such file or directory
 
-We now avoid this error by sticking to the build-directory and referencing files from the AppImage by path.
+We now avoid this error by sticking to the build-directory and referencing files
+from the AppImage by path.
 
 References: #248569
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249276
-base-commit: e61fa374f84d06fd01579cb17833079049f1e2cd
+ .../networking/p2p/soulseekqt/default.nix            | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/soulseekqt/default.nix b/pkgs/applications/networking/p2p/soulseekqt/default.nix
+index 3faf7ce6a76b..9587bd0a9304 100644
+--- a/pkgs/applications/networking/p2p/soulseekqt/default.nix
++++ b/pkgs/applications/networking/p2p/soulseekqt/default.nix
+@@ -28,24 +28,20 @@ mkDerivation rec {
+   buildInputs = [ qtmultimedia stdenv.cc.cc ];
+ 
+   installPhase = ''
+-      # directory in /nix/store so readonly
+-      cd $appextracted
+-
+-      binary="$(readlink AppRun)"
++      binary="$(realpath ${appextracted}/AppRun)"
+       install -Dm755 $binary -t $out/bin
+ 
+       # fixup and install desktop file
+       desktop-file-install --dir $out/share/applications \
+         --set-key Exec --set-value $binary \
+         --set-key Comment --set-value "${meta.description}" \
+-        --set-key Categories --set-value Network default.desktop
++        --set-key Categories --set-value Network ${appextracted}/default.desktop
+       mv $out/share/applications/default.desktop $out/share/applications/SoulseekQt.desktop
+-
+       #TODO: write generic code to read icon path from $binary.desktop
+-      icon="$(readlink .DirIcon)"
++      icon="$(realpath ${appextracted}/.DirIcon)"
+       for size in 16 32 48 64 72 96 128 192 256 512 1024; do
+         mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+-        convert -resize "$size"x"$size" $icon $out/share/icons/hicolor/"$size"x"$size"/apps/$icon
++        convert -resize "$size"x"$size" $icon $out/share/icons/hicolor/"$size"x"$size"/apps/$(basename $icon)
+       done
+     '';
+ 
