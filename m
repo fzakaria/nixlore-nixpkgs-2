@@ -1,38 +1,65 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rspamd: add patch fixing memory leak
-Date: Tue, 15 Aug 2023 05:08:10 +0000
-Message-ID: <249263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rspamd: add patch fixing memory leak
+Date: Tue, 15 Aug 2023 05:08:11 +0000
+Message-ID: <249263.patch.ea87ec9bed02@nixpkgs.nixlore.dev>
+In-Reply-To: <249263@nixpkgs.nixlore.dev>
+References: <249263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249263/commits/ea87ec9bed0267625a0ca4ccb02b3d03d2bb84da
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249263
-base-commit: 156e07145ba1e04fa0b484a3e690269addce9d32
+ pkgs/servers/mail/rspamd/default.nix | 32 +++++++++++++++++++++++++---
+ 1 file changed, 29 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
+index 579a664e6370..eb96fa9738e3 100644
+--- a/pkgs/servers/mail/rspamd/default.nix
++++ b/pkgs/servers/mail/rspamd/default.nix
+@@ -1,6 +1,23 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, perl
+-, glib, luajit, openssl, pcre, pkg-config, sqlite, ragel, icu
+-, hyperscan, jemalloc, blas, lapack, lua, libsodium
++{ stdenv
++, lib
++, fetchFromGitHub
++, fetchpatch2
++, cmake
++, perl
++, glib
++, luajit
++, openssl
++, pcre
++, pkg-config
++, sqlite
++, ragel
++, icu
++, hyperscan
++, jemalloc
++, blas
++, lapack
++, lua
++, libsodium
+ , withBlas ? true
+ , withHyperscan ? stdenv.isx86_64
+ , withLuaJIT ? stdenv.isx86_64
+@@ -20,6 +37,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-GuWuJK73RE+cS8451m+bcmpZNQEzmZtexm19xgdDQeU=";
+   };
+ 
++  patches = [
++    # Fix leak in `gzip` function
++    # https://github.com/rspamd/rspamd/issues/4564
++    (fetchpatch2 {
++      url = "https://github.com/rspamd/rspamd/commit/ffbab4fbf218514845b8e5209aec044621b1f460.patch";
++      hash = "sha256-ltkC/mZcYmGoSFILaTTRB/UWSn36flEbuJP4Buys05Y=";
++    })
++  ];
++
+   hardeningEnable = [ "pie" ];
+ 
+   nativeBuildInputs = [ cmake pkg-config perl ];
