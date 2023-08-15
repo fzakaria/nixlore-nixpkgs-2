@@ -1,48 +1,44 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Old NixOS QEMU VM disk images no longer work
-Date: Tue, 15 Aug 2023 08:57:48 +0000
-Message-ID: <249300@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] gcc: don't use old cross-compiler build a new native compiler
+Date: Tue, 15 Aug 2023 08:57:56 +0000
+Message-ID: <249301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249300
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249301
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-When my `darwin.linux-builder` stopped working, I realized that pre-#236656 NixOS disk images no longer work, showing an error like: 
+Closes #244871
 
+This commit checks for the following situation: we are
+
+- cross-building a native compiler `build!=(host==target)`
+- using a cross-compiler `(build==host)!=target` which is *older than* the compiler being built.
+
+This configuration often fails (see https://github.com/NixOS/nixpkgs/issues/244871 for one example).
+
+We check both the cross-compiler itself as well as the cross-compiler which was used to build the copy of libgcc against which the target libc is linked.
+
+An example of this situation would be
 ```
-starting device mapper and LVM...
-waiting for device /dev/disk/by-label/nixos to appear.......................
-Timed out waiting for device /dev/disk/by-label/nixos, trying to mount anyway.
-mounting /dev/disk/by-label/nixos on /...
-[   21.840445] /dev/disk/by-label/nixos: Can't open blockdev
-mount: mounting /dev/disk/by-label/nixos on /mnt-root/ failed: No such file or directory
-
-An error occurred in stage 1 of the boot process, which must mount the
-root filesystem on `/mnt-root' and then start stage 2.  Press one
-of the following keys:
-
-  r) to reboot immediately
-  *) to ignore the error and continue
+nix-build -A pkgsCross.aarch64-multiplatform.gcc13
 ```
+since the current nixpkgs default version of gcc is `gcc12`.
 
-As we can't drop into a shell here, we can't manually mount the root partition which means we are unable to use our old disk image.
+If you need to cross-build a newer-than-default-gcc-version native compiler for a different platform, you must first build a newer-than-default-gcc-version cross-compiler which targets that platform.  Previously, the user had to figure out how to hack in this upgrade on their own.  The code added by this commit inserts the extra compiler build automatically.  There are fallback `assert`s to warn us if this automation for some reason does not kick in (or you use `.overrideAttrs` to circumvent it).
 
-The main breaking change in that PR is that the rootfs needs to be labelled as `nixos`.
+## Things done
 
-You can migrate your VM disk images manually by using the old VM run script, then running `sudo e2label /dev/vda nixos`. In the case of `darwin.linux-builder`, the path to this script can be found in your old profiles e.g. `/nix/var/nix/profiles/system-N-link/Library/LaunchDaemons/org.nixos.linux-builder.plist`.
-
-### Expected behavior
-
-It would be nice if there was an automated migration as most, if not all, disk images are going to be ext4, so it should be possible to use the old logic to find the rootfs and use `e2label` to change its label. Alternatively, a manual migration script which users can run on their disk images would be great too for users who want to retain the disk images after this PR.
-
-### Notify maintainers
-
-@nikstur
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] powerpc64le-linux
+  - [x] aarch64-linux (cross from `x86_64-linux`)
+  - [ ] mips64el-linux (cross from `x86_64-linux`)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249300
+GitHub: https://github.com/NixOS/nixpkgs/pull/249301
+base-commit: b1e020dcfeebed911b90f8267053613aaeba3aa3
