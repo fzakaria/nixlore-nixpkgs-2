@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Locales (LC_MESSAGES) aren't working for certain packages
-Date: Tue, 15 Aug 2023 11:01:04 +0000
-Message-ID: <249010.c1678755092@nixpkgs.nixlore.dev>
-In-Reply-To: <249010@nixpkgs.nixlore.dev>
-References: <249010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.2.8 -> 1.3.1
+Date: Tue, 15 Aug 2023 11:03:00 +0000
+Message-ID: <248648.c1678756858@nixpkgs.nixlore.dev>
+In-Reply-To: <248648@nixpkgs.nixlore.dev>
+References: <248648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249010#issuecomment-1678755092
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248648#issuecomment-1678756858
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asked `linux-pam` maintainers in https://github.com/linux-pam/linux-pam/issues/602 if they are open to add a form of lookup path.
+> Someone needs to check if the screensharing patch is still needed
+
+Ah I forgot the original poster erroneously closed that upstream issue that's currently linked on the patch without the problem actually being resolved... But coincidentally, it does look like it works now (it was not working when that issue was closed) so I'll say the patch is no longer necessary
+
+Also #249081 is superseding this since it bumps to 1.3.2
