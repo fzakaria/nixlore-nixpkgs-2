@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.awesomeversion: 23.5.0 -> 23.8.0
-Date: Tue, 15 Aug 2023 14:26:16 +0000
-Message-ID: <249320.c1679023602@nixpkgs.nixlore.dev>
-In-Reply-To: <249320@nixpkgs.nixlore.dev>
-References: <249320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-browser: 23.7.1.1215-1 -> 23.9.1.962-1
+Date: Tue, 15 Aug 2023 14:26:29 +0000
+Message-ID: <249159.closed.1692109589@nixpkgs.nixlore.dev>
+In-Reply-To: <249159@nixpkgs.nixlore.dev>
+References: <249159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249320#issuecomment-1679023602
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249159
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some failure will probably be fixed with #249338.
+Closed without merging.
