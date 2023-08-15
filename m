@@ -1,27 +1,15 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Tue, 15 Aug 2023 14:24:56 +0000
-Message-ID: <249297.rc1294667709@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.rc1294350028@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.rc1294350028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.awesomeversion: 23.5.0 -> 23.8.0
+Date: Tue, 15 Aug 2023 14:26:16 +0000
+Message-ID: <249320.c1679023602@nixpkgs.nixlore.dev>
+In-Reply-To: <249320@nixpkgs.nixlore.dev>
+References: <249320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294667709
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249320#issuecomment-1679023602
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddleocr/requirements-txt.patch b/pkgs/development/python-modules/paddleocr/requirements-txt.patch
-> @@ -0,0 +1,26 @@
-> [...]
-> + premailer
-> +@@ -16,4 +12,4 @@ openpyxl
-> + attrdict
-> + Polygon3
-> + lanms-neo==1.0.2
-> +-PyMuPDF<1.21.0
-> +\ No newline at end of file
-> ++PyMuPDF
-
-I believe `format = "setuptools"` is the default, so things don't change from adding that.
+Some failure will probably be fixed with #249338.
