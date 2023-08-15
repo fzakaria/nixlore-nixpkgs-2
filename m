@@ -1,23 +1,15 @@
-From: "takac" <takac@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix spotify_player build for macos
-Date: Tue, 15 Aug 2023 08:24:23 +0000
-Message-ID: <249210.rc1294320991@nixpkgs.nixlore.dev>
-In-Reply-To: <249210.rc1294311418@nixpkgs.nixlore.dev>
-References: <249210@nixpkgs.nixlore.dev> <249210.rc1294311418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 1.12.1 -> 1.13.0
+Date: Tue, 15 Aug 2023 08:26:04 +0000
+Message-ID: <249056.c1678584450@nixpkgs.nixlore.dev>
+In-Reply-To: <249056@nixpkgs.nixlore.dev>
+References: <249056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249210#discussion_r1294320991
-X-GitHub-Login: takac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249056#issuecomment-1678584450
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/spotify-player/default.nix b/pkgs/applications/audio/spotify-player/default.nix
-> @@ -26,15 +29,25 @@ rustPlatform.buildRustPackage rec {
->    nativeBuildInputs = [
->      pkg-config
->      cmake
-> +  ] ++ lib.optional stdenv.isDarwin [
-> +    rustPlatform.bindgenHook
-
-Seems like it wasn't required for the Linux build, but will add it.
+Say if you need help.
