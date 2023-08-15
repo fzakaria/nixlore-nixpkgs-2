@@ -1,24 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.http_proxy_connect_module: 2020.07.24 -> 2021-11-19
-Date: Mon, 14 Aug 2023 16:02:06 +0000
-Message-ID: <157731.rc1293674576@nixpkgs.nixlore.dev>
-In-Reply-To: <157731.patch.1851f7f5b5b6@nixpkgs.nixlore.dev>
-References: <157731@nixpkgs.nixlore.dev> <157731.patch.1851f7f5b5b6@nixpkgs.nixlore.dev>
+Subject: Re: Remove end-of-life spidermonkey versions (78, 91, 102, 115, 128, 140)
+Date: Tue, 15 Aug 2023 12:57:40 +0000
+Message-ID: <157874.c1678890866@nixpkgs.nixlore.dev>
+In-Reply-To: <157874@nixpkgs.nixlore.dev>
+References: <157874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157731#discussion_r1293674576
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157874#issuecomment-1678890866
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -7,8 +7,8 @@ let
->        name = "http_proxy_connect_module_generic";
->        owner = "chobits";
->        repo = "ngx_http_proxy_connect_module";
-> -      rev = "96ae4e06381f821218f368ad0ba964f87cbe0266";
-> -      sha256 = "1nc7z31i7x9dzp67kzgvs34hs6ps749y26wcpi3wf5mm63i803rh";
-> +      rev = "6dce7204426255f3fde5ec7a71a43454c6e9ca84";
-
-Upstream now has some tags. Can we switch to that ? https://github.com/chobits/ngx_http_proxy_connect_module/releases
+The next GJS ([>= 1.77.2](https://gitlab.gnome.org/GNOME/gjs/-/commit/d5b820da904dfab22096b2426fa46fe93fea7da7), as part of GNOME 45) will depend on spidermonkey 115 ~~(not packaged yet unfortunately)~~
