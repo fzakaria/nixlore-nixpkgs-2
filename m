@@ -1,17 +1,25 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appgate-sdp: 6.2.0 -> 6.2.1
-Date: Tue, 15 Aug 2023 12:20:00 +0000
-Message-ID: <249309.r1578450323@nixpkgs.nixlore.dev>
-In-Reply-To: <249309@nixpkgs.nixlore.dev>
-References: <249309@nixpkgs.nixlore.dev>
+Subject: Package request: python3.pyinstaller
+Date: Tue, 15 Aug 2023 12:26:08 +0000
+Message-ID: <249327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249309#pullrequestreview-1578450323
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249327
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
+Freeze (package) Python programs into stand-alone executables.
+
+**Metadata**
+
+* homepage URL: https://www.pyinstaller.org
+* source URL: https://github.com/pyinstaller/pyinstaller
+* license: gpl2
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249327
