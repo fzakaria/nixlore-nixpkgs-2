@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Make `lib` more unified and overridable
-Date: Wed, 02 Aug 2023 17:38:25 +0000
-Message-ID: <157056.c1662677618@nixpkgs.nixlore.dev>
-In-Reply-To: <157056@nixpkgs.nixlore.dev>
-References: <157056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: trim propagatedBuildOutputs to reduce closure size
+Date: Tue, 15 Aug 2023 13:42:15 +0000
+Message-ID: <157093.c1678954358@nixpkgs.nixlore.dev>
+In-Reply-To: <157093@nixpkgs.nixlore.dev>
+References: <157093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157056#issuecomment-1662677618
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/157093#issuecomment-1678954358
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase is needed.
+Closing as this was resolved by https://github.com/NixOS/nixpkgs/pull/226108
