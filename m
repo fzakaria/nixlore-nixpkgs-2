@@ -1,93 +1,173 @@
 From: "Aldwin Vlasblom" <aldwin@avaq.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python310Packages.pdf2docx: init at 0.5.6
-Date: Tue, 15 Aug 2023 08:52:16 +0000
-Message-ID: <249297.patch.072a50540546@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python310Packages.paddleocr: init at 2.6.1.0
+Date: Tue, 15 Aug 2023 08:52:17 +0000
+Message-ID: <249297.patch.453b604d4b99@nixpkgs.nixlore.dev>
 In-Reply-To: <249297@nixpkgs.nixlore.dev>
 References: <249297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297/commits/072a50540546fbfd13571849917c15a90af25865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297/commits/453b604d4b99e55f3ab69030b41600578082ff79
 X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pdf2docx/default.nix       | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pdf2docx/default.nix
+ .../python-modules/paddleocr/default.nix      | 106 ++++++++++++++++++
+ .../paddleocr/remove-import-imaug.patch       |  20 ++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 128 insertions(+)
+ create mode 100644 pkgs/development/python-modules/paddleocr/default.nix
+ create mode 100644 pkgs/development/python-modules/paddleocr/remove-import-imaug.patch
 
-diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
+diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
 new file mode 100644
-index 000000000000..435c553f4da4
+index 000000000000..b8c5c00101ca
 --- /dev/null
-+++ b/pkgs/development/python-modules/pdf2docx/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/development/python-modules/paddleocr/default.nix
+@@ -0,0 +1,106 @@
 +{ lib
-+, fetchFromGitHub
 +, buildPythonPackage
 +, pythonRelaxDepsHook
-+, pytestCheckHook
-+, pymupdf
++, fetchFromGitHub
++, attrdict
++, beautifulsoup4
++, cython
 +, fire
 +, fonttools
++, lmdb
++, lxml
 +, numpy
 +, opencv4
-+, tkinter
++, openpyxl
++, pdf2docx
++, pillow
++, premailer
++, pyclipper
++, pymupdf
 +, python-docx
++, rapidfuzz
++, scikit-image
++, shapely
++, tqdm
++, paddlepaddle
++, lanms-neo
++, polygon3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pdf2docx";
-+  version = "0.5.6";
-+  format = "setuptools";
++let
++
++in buildPythonPackage rec {
++  pname = "paddleocr";
++  version = "2.6.1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "dothinking";
-+    repo = "pdf2docx";
-+    rev = "v${version}";
-+    hash = "sha256-NrT4GURQIJbqnHstfJrPzwLXT9c2oGBi4QJ6eGIFwu4=";
++    owner = "PaddlePaddle";
++    repo = "PaddleOCR";
++    rev = "df54a7b4223c64a8480380f618fe95de3b8cf73b";
++    hash = "sha256-H8sBu6+ApquJy/Kr56cYuAuBEz3cDTPh1QutfyzDnG4=";
 +  };
 +
-+  nativeBuildInputs = [ pytestCheckHook pythonRelaxDepsHook ];
-+  pythonRemoveDeps = [ "opencv-python" ];
++  # TODO: The tests depend, among possibly other things, on `cudatoolkit`.
++  # But Cudatoolkit fails to install.
++  # preCheck = "export HOME=$TMPDIR";
++  # nativeCheckInputs = with pkgs; [ which cudatoolkit ];
++  doCheck = false;
 +
-+  preBuild = "echo '${version}' > version.txt";
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++  pythonRelaxDeps = [ "PyMuPDF" ];
++  pythonRemoveDeps = [
++    "imgaug"
++    "visualdl"
++    "opencv-python"
++    "opencv-contrib-python"
++  ];
 +
-+  pytestFlagsArray = [ "-v" "./test/test.py::TestConversion" ];
-+
-+  # Test fails due to "RuntimeError: cannot find builtin font with name 'Arial'":
-+  disabledTests = [ "test_unnamed_fonts" ];
++  patches = [
++    # The `ppocr.data.imaug` re-exports the `IaaAugment` and `CopyPaste`
++    # classes. These classes depend on the `imgaug` package which is
++    # unmaintained and has been removed from nixpkgs.
++    #
++    # The image OCR feature of PaddleOCR doesn't use these classes though, so
++    # they work even after stripping the the `IaaAugment` and `CopyPaste`
++    # exports. It probably breaks some of the OCR model creation tooling that
++    # PaddleOCR provides, however.
++    ./remove-import-imaug.patch
++  ];
 +
 +  propagatedBuildInputs = [
-+    tkinter
-+    pymupdf
++    attrdict
++    beautifulsoup4
++    cython
 +    fire
 +    fonttools
++    lmdb
++    lxml
 +    numpy
 +    opencv4
++    openpyxl
++    pdf2docx
++    pillow
++    premailer
++    pyclipper
++    pymupdf
 +    python-docx
++    rapidfuzz
++    scikit-image
++    shapely
++    tqdm
++    paddlepaddle
++    lanms-neo
++    polygon3
 +  ];
 +
 +  meta = with lib; {
-+    description = "Convert PDF to DOCX";
-+    homepage = "https://github.com/dothinking/pdf2docx";
-+    changelog = "https://github.com/dothinking/pdf2docx/releases/tag/${src.rev}";
-+    license = licenses.gpl3Only;
++    homepage = "https://github.com/PaddlePaddle/PaddleOCR";
++    license = licenses.asl20;
++    description = "Multilingual OCR toolkits based on PaddlePaddle";
++    longDescription = ''
++      PaddleOCR aims to create multilingual, awesome, leading, and practical OCR
++      tools that help users train better models and apply them into practice.
++    '';
 +    maintainers = with maintainers; [ happysalada ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/paddleocr/remove-import-imaug.patch b/pkgs/development/python-modules/paddleocr/remove-import-imaug.patch
+new file mode 100644
+index 000000000000..1fde02996993
+--- /dev/null
++++ b/pkgs/development/python-modules/paddleocr/remove-import-imaug.patch
+@@ -0,0 +1,20 @@
++diff --git a/ppocr/data/imaug/__init__.py b/ppocr/data/imaug/__init__.py
++index 121582b4..a6987c75 100644
++--- a/ppocr/data/imaug/__init__.py
+++++ b/ppocr/data/imaug/__init__.py
++@@ -16,7 +16,6 @@ from __future__ import division
++ from __future__ import print_function
++ from __future__ import unicode_literals
++
++-from .iaa_augment import IaaAugment
++ from .make_border_map import MakeBorderMap
++ from .make_shrink_map import MakeShrinkMap
++ from .random_crop_data import EastRandomCropData, RandomCropImgMask
++@@ -30,7 +29,6 @@ from .rec_img_aug import BaseDataAugmentation, RecAug, RecConAug, RecResizeImg,
++     RFLRecResizeImg, SVTRRecAug
++ from .ssl_img_aug import SSLRotateResize
++ from .randaugment import RandAugment
++-from .copy_paste import CopyPaste
++ from .ColorJitter import ColorJitter
++ from .operators import *
++ from .label_ops import *
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ded8609a3c0d..26cfdc534a36 100644
+index 26cfdc534a36..2ab377a0720b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7768,6 +7768,8 @@ self: super: with self; {
+@@ -1185,6 +1185,8 @@ self: super: with self; {
  
-   pdb2pqr = callPackage ../development/python-modules/pdb2pqr { };
+   paddle2onnx = callPackage ../development/python-modules/paddle2onnx { };
  
-+  pdf2docx = callPackage ../development/python-modules/pdf2docx { };
++  paddleocr = callPackage ../development/python-modules/paddleocr { };
 +
-   pdf2image = callPackage ../development/python-modules/pdf2image { };
+   paddlepaddle = callPackage ../development/python-modules/paddlepaddle { };
  
-   pdfkit = callPackage ../development/python-modules/pdfkit { };
+   pulumi = callPackage ../development/python-modules/pulumi { inherit (pkgs) pulumi; };
