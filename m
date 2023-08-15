@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.txtai: 5.5.1 -> 6.0.0
-Date: Tue, 15 Aug 2023 07:39:42 +0000
-Message-ID: <249285.patch.f3bac2c9c795@nixpkgs.nixlore.dev>
-In-Reply-To: <249285@nixpkgs.nixlore.dev>
-References: <249285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] aws-encryption-sdk-cli: init at 4.1.0
+Date: Tue, 15 Aug 2023 07:41:20 +0000
+Message-ID: <249286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249285/commits/f3bac2c9c795a5ac9f9ee03d0e1cc27241ef9635
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249286
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/txtai/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
-index acf1db58d2a6..1d4413a6dce9 100644
---- a/pkgs/development/python-modules/txtai/default.nix
-+++ b/pkgs/development/python-modules/txtai/default.nix
-@@ -52,7 +52,7 @@
- , unittestCheckHook
- }:
- let
--  version = "5.5.1";
-+  version = "6.0.0";
-   api = [ aiohttp fastapi uvicorn ];
-   # cloud = [ apache-libcloud ];
-   console = [ rich ];
-@@ -104,8 +104,8 @@ buildPythonPackage {
-   src = fetchFromGitHub {
-     owner = "neuml";
-     repo = "txtai";
--    rev = "v${version}";
--    hash = "sha256-h6TwWzLYfFg5x2QMIstAZ5pkxfHobBU+b4gb0HiayzY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-lGRdSUSQGdxe+I4WrUkE4hIyyJ1HcFn3cXO3zd27fsM=";
-   };
- 
-   nativeBuildInputs = [
+* python311Packages.base64io: init at 1.0.3
+  * See https://base64io-python.readthedocs.io/
+
+* python311Packages.aws-encryption-sdk: init at 3.1.1
+  * https://aws-encryption-sdk-python.readthedocs.io/
+
+* aws-encryption-sdk-cli: init at 4.1.0
+  * See https://aws-encryption-sdk-cli.readthedocs.io/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249286
+base-commit: c23971d59051532c698a6d2e32d35b4bc5739db2
