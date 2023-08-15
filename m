@@ -1,27 +1,22 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "meebey" <meebey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: 0.6.27 -> 0.6.30
-Date: Tue, 15 Aug 2023 20:40:43 +0000
-Message-ID: <249097.rc1295090025@nixpkgs.nixlore.dev>
-In-Reply-To: <249097.rc1294003803@nixpkgs.nixlore.dev>
-References: <249097@nixpkgs.nixlore.dev> <249097.rc1294003803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zef: 0.18.2 -> 0.18.3
+Date: Tue, 15 Aug 2023 20:49:00 +0000
+Message-ID: <249370.c1679592384@nixpkgs.nixlore.dev>
+In-Reply-To: <249370@nixpkgs.nixlore.dev>
+References: <249370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249097#discussion_r1295090025
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249370#issuecomment-1679592384
+X-GitHub-Login: meebey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
-> @@ -1,33 +1,35 @@
-> [...]
-> -      homepage = "https://nuclear.js.org/";
-> -      license = licenses.agpl3Plus;
-> -      maintainers = with maintainers; [NotAShelf ivar];
-> -      platforms = ["x86_64-linux"];
-> -    };
-> -  }
-> +  meta = with lib; {
-> +    mainProgram = "${pname}-${version}";
+Builds for me on aarch64-darwin:
 
-I've moved mainProgram to the end, anything else I should change or can I mark this as resolved?
+    [nix-shell:~/.cache/nixpkgs-review/pr-249370-12]$ cat report.md
+    Result of `nixpkgs-review pr 249370` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+      1 package built:
+
+- zef
