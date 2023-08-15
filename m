@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytest-playwright: 0.3.3 -> 0.4.2
-Date: Tue, 15 Aug 2023 02:32:31 +0000
-Message-ID: <249244.patch.35e22b28cd8a@nixpkgs.nixlore.dev>
-In-Reply-To: <249244@nixpkgs.nixlore.dev>
-References: <249244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.openllm: init at 0.2.22
+Date: Tue, 15 Aug 2023 02:39:07 +0000
+Message-ID: <249128.rc1294131919@nixpkgs.nixlore.dev>
+In-Reply-To: <249128.rc1293483838@nixpkgs.nixlore.dev>
+References: <249128@nixpkgs.nixlore.dev> <249128.rc1293483838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249244/commits/35e22b28cd8a9f3c14c8c489447c67fa00cd0082
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249128#discussion_r1294131919
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-playwright/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/openllm/default.nix b/pkgs/development/python-modules/openllm/default.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +      tensorflow
+> +    ];
+> +    ggml = [
+> +      # ctransformers
+> +    ];
+> +    gptq = [
+> +      # auto-gptq
+> +      # triton
 
-diff --git a/pkgs/development/python-modules/pytest-playwright/default.nix b/pkgs/development/python-modules/pytest-playwright/default.nix
-index f2a8d4bf1dc8..53766a3134a5 100644
---- a/pkgs/development/python-modules/pytest-playwright/default.nix
-+++ b/pkgs/development/python-modules/pytest-playwright/default.nix
-@@ -14,16 +14,16 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-playwright";
--  version = "0.3.3";
-+  version = "0.4.2";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "playwright-pytest";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2xdRW8Q10x6mtNs/EdAsgrOtVmvLAOdbIGXfyeB8ZAg=";
-+    hash = "sha256-yYFzaIPYOsuvS8bGcuwQQNS/CtvGUe1XQdORmfEJQmU=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+I can confirm, it's `openai-triton`
