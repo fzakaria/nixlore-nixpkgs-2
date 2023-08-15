@@ -1,19 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teams-for-linux: 1.2.8 -> 1.3.2
-Date: Tue, 15 Aug 2023 11:40:49 +0000
-Message-ID: <249081.r1578390134@nixpkgs.nixlore.dev>
-In-Reply-To: <249081@nixpkgs.nixlore.dev>
-References: <249081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparency: init at 1.5.1
+Date: Tue, 15 Aug 2023 11:43:52 +0000
+Message-ID: <249290.rc1294484446@nixpkgs.nixlore.dev>
+In-Reply-To: <249290.rc1294469081@nixpkgs.nixlore.dev>
+References: <249290@nixpkgs.nixlore.dev> <249290.rc1294469081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249081#pullrequestreview-1578390134
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249290#discussion_r1294484446
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/darwin/apparency/default.nix b/pkgs/os-specific/darwin/apparency/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  nativeBuildInputs = [ undmg ];
+> +
+> +  sourceRoot = "Apparency.app";
+> +
+> +  installPhase = ''
+> +    mkdir -p "$out/Applications/Apparency.app"
+> +    cp -R . "$out/Applications/Apparency.app"
+> +  '';
 
-I feel like I'm being a little nitpicky, but could you update the second commit's message to fit the contributing guidelines? 😅
-
-Something like "teams-for-linux: remove wayland patch for screensharing fixed upstream"
+Updated 👍
