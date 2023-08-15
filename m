@@ -1,173 +1,161 @@
 From: "Aldwin Vlasblom" <aldwin@avaq.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.paddleocr: init at 2.6.1.0
-Date: Tue, 15 Aug 2023 08:52:17 +0000
-Message-ID: <249297.patch.453b604d4b99@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.paddlepaddle: add cuda support
+Date: Tue, 15 Aug 2023 08:52:18 +0000
+Message-ID: <249297.patch.e8036dd191c1@nixpkgs.nixlore.dev>
 In-Reply-To: <249297@nixpkgs.nixlore.dev>
 References: <249297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297/commits/453b604d4b99e55f3ab69030b41600578082ff79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297/commits/e8036dd191c118b7c945f4bb7bf5204212ec0deb
 X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/paddleocr/default.nix      | 106 ++++++++++++++++++
- .../paddleocr/remove-import-imaug.patch       |  20 ++++
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 128 insertions(+)
- create mode 100644 pkgs/development/python-modules/paddleocr/default.nix
- create mode 100644 pkgs/development/python-modules/paddleocr/remove-import-imaug.patch
+ .../paddlepaddle/binary-hashes.nix            | 17 +++++----
+ .../python-modules/paddlepaddle/default.nix   | 37 ++++++++++++++-----
+ pkgs/top-level/python-packages.nix            |  8 +++-
+ 3 files changed, 44 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
-new file mode 100644
-index 000000000000..b8c5c00101ca
---- /dev/null
-+++ b/pkgs/development/python-modules/paddleocr/default.nix
-@@ -0,0 +1,106 @@
-+{ lib
-+, buildPythonPackage
-+, pythonRelaxDepsHook
-+, fetchFromGitHub
-+, attrdict
-+, beautifulsoup4
-+, cython
-+, fire
-+, fonttools
-+, lmdb
-+, lxml
-+, numpy
-+, opencv4
-+, openpyxl
-+, pdf2docx
-+, pillow
-+, premailer
-+, pyclipper
-+, pymupdf
-+, python-docx
-+, rapidfuzz
-+, scikit-image
-+, shapely
-+, tqdm
-+, paddlepaddle
-+, lanms-neo
-+, polygon3
-+}:
-+
-+let
-+
-+in buildPythonPackage rec {
-+  pname = "paddleocr";
-+  version = "2.6.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "PaddlePaddle";
-+    repo = "PaddleOCR";
-+    rev = "df54a7b4223c64a8480380f618fe95de3b8cf73b";
-+    hash = "sha256-H8sBu6+ApquJy/Kr56cYuAuBEz3cDTPh1QutfyzDnG4=";
+diff --git a/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix b/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
+index 20f6646c9527..49ff8cb39836 100644
+--- a/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
++++ b/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
+@@ -1,23 +1,27 @@
+-{ pythonVersion, system }:
++{ pythonVersion, system, cudaSupport ? false }:
+ let
+   all = {
+     x86_64-linux = {
+       platform = "manylinux1_x86_64";
+-      hashes = {
++      cpu = {
+         cp39 = "sha256-Yu/FWoMhYp+behAth/jH0FKlf2LJr8TyvL9MBwmuews=";
+         cp310 = "sha256-O7d/5LY2dEMf5gW5WrN3xzIIEi2vT0RWoMeVOk5lATk=";
+       };
++      gpu = {
++        cp39 = "sha256-XHREY27jc+BrVyCJgpMvPVOFiKgPwuiNXPXO3biMLnc=";
++        cp310 = "sha256-oTEBa26o5g6ruuTBgUljjDqign5fXmCn0EnL/0mv+ao=";
++      };
+     };
+     x86_64-darwin = {
+       platform = "macosx_10_9_x86_64";
+-      hashes = {
++      cpu = {
+         cp39 = "sha256-5g9b2gC6uosMpoJiobpj8yToIS6ifAFRvLEqnc/o/QQ=";
+         cp310 = "sha256-2c1hjwNCOOOx9tVfBk+Pyk/pF0m/2tAmRsBH91834eM=";
+       };
+     };
+     aarch64-darwin = {
+       platform = "macosx_11_0_arm64";
+-      hashes = {
++      cpu = {
+         cp39 = "sha256-JhYNTOx1UkuNf/63lHXBDry6FQjPnbIB8jU5jKcyX2k=";
+         cp310 = "sha256-4ltYEYm2OzPBc6D2bQt2dEh6Sz+5m1mMKGGYgQGLSAY=";
+       };
+@@ -26,9 +30,8 @@ let
+     # Satisfy ofborg:
+     aarch64-linux = {platform = ""; hashes = {cp39 = ""; cp310 = "";};};
+   };
+-  selected = all."${system}";
+ in
+ {
+-  hash = selected.hashes."${pythonVersion}";
+-  platform = selected.platform;
++  hash = all."${system}"."${if cudaSupport then "gpu" else "cpu"}"."${pythonVersion}";
++  platform = all."${system}".platform;
+ }
+diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+index 449cbeb6e446..ece0b763b50b 100644
+--- a/pkgs/development/python-modules/paddlepaddle/default.nix
++++ b/pkgs/development/python-modules/paddlepaddle/default.nix
+@@ -9,6 +9,8 @@
+ , openssl_1_1
+ , zlib
+ , setuptools
++, cudaSupport ? false
++, cudaPackages_11 ? {}
+ # runtime dependencies
+ , httpx
+ , numpy
+@@ -21,11 +23,15 @@
+ }:
+ 
+ let
+-  pname = "paddlepaddle";
++  pname = "paddlepaddle${if cudaSupport then "_gpu" else ""}";
+   version = "2.5.0";
+   format = "wheel";
+   pyShortVersion = "cp${builtins.replaceStrings ["."] [""] python.pythonVersion}";
+-  hashAndPlatform = import ./binary-hashes.nix { pythonVersion = pyShortVersion; system = stdenv.system; };
++  hashAndPlatform = import ./binary-hashes.nix {
++    inherit cudaSupport;
++    pythonVersion = pyShortVersion;
++    system = stdenv.system;
 +  };
+   src = fetchPypi ({
+     inherit pname version format;
+     dist = pyShortVersion;
+@@ -38,16 +44,27 @@ buildPythonPackage {
+ 
+   disabled = pythonOlder "3.9" || pythonAtLeast "3.11";
+ 
+-  nativeBuildInputs = lib.optionals stdenv.isLinux [
+-    autoPatchelfHook
+-  ];
+-
+-  buildInputs = [
++  libraryPath = lib.makeLibraryPath (
+     # TODO: remove openssl_1_1 and zlib, maybe by building paddlepaddle from
+     # source as suggested in the following comment:
+     # https://github.com/NixOS/nixpkgs/pull/243583#issuecomment-1641450848
+-    openssl_1_1
+-    zlib
++    [ openssl_1_1 zlib ] ++ lib.optionals cudaSupport (with cudaPackages_11; [
++      cudatoolkit.lib
++      cudatoolkit.out
++      cudnn
++    ])
++  );
 +
-+  # TODO: The tests depend, among possibly other things, on `cudatoolkit`.
-+  # But Cudatoolkit fails to install.
-+  # preCheck = "export HOME=$TMPDIR";
-+  # nativeCheckInputs = with pkgs; [ which cudatoolkit ];
-+  doCheck = false;
++  postFixup = lib.optionalString stdenv.isLinux ''
++    function fixRunPath {
++      p=$(patchelf --print-rpath $1)
++      patchelf --set-rpath "$p:$libraryPath" $1
++    }
 +
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+  pythonRelaxDeps = [ "PyMuPDF" ];
-+  pythonRemoveDeps = [
-+    "imgaug"
-+    "visualdl"
-+    "opencv-python"
-+    "opencv-contrib-python"
-+  ];
++    fixRunPath $out/lib/python${python.pythonVersion}/site-packages/paddle/fluid/libpaddle.so
++  '';
 +
-+  patches = [
-+    # The `ppocr.data.imaug` re-exports the `IaaAugment` and `CopyPaste`
-+    # classes. These classes depend on the `imgaug` package which is
-+    # unmaintained and has been removed from nixpkgs.
-+    #
-+    # The image OCR feature of PaddleOCR doesn't use these classes though, so
-+    # they work even after stripping the the `IaaAugment` and `CopyPaste`
-+    # exports. It probably breaks some of the OCR model creation tooling that
-+    # PaddleOCR provides, however.
-+    ./remove-import-imaug.patch
-+  ];
-+
-+  propagatedBuildInputs = [
-+    attrdict
-+    beautifulsoup4
-+    cython
-+    fire
-+    fonttools
-+    lmdb
-+    lxml
-+    numpy
-+    opencv4
-+    openpyxl
-+    pdf2docx
-+    pillow
-+    premailer
-+    pyclipper
-+    pymupdf
-+    python-docx
-+    rapidfuzz
-+    scikit-image
-+    shapely
-+    tqdm
-+    paddlepaddle
-+    lanms-neo
-+    polygon3
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/PaddlePaddle/PaddleOCR";
-+    license = licenses.asl20;
-+    description = "Multilingual OCR toolkits based on PaddlePaddle";
-+    longDescription = ''
-+      PaddleOCR aims to create multilingual, awesome, leading, and practical OCR
-+      tools that help users train better models and apply them into practice.
-+    '';
-+    maintainers = with maintainers; [ happysalada ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/paddleocr/remove-import-imaug.patch b/pkgs/development/python-modules/paddleocr/remove-import-imaug.patch
-new file mode 100644
-index 000000000000..1fde02996993
---- /dev/null
-+++ b/pkgs/development/python-modules/paddleocr/remove-import-imaug.patch
-@@ -0,0 +1,20 @@
-+diff --git a/ppocr/data/imaug/__init__.py b/ppocr/data/imaug/__init__.py
-+index 121582b4..a6987c75 100644
-+--- a/ppocr/data/imaug/__init__.py
-++++ b/ppocr/data/imaug/__init__.py
-+@@ -16,7 +16,6 @@ from __future__ import division
-+ from __future__ import print_function
-+ from __future__ import unicode_literals
-+
-+-from .iaa_augment import IaaAugment
-+ from .make_border_map import MakeBorderMap
-+ from .make_shrink_map import MakeShrinkMap
-+ from .random_crop_data import EastRandomCropData, RandomCropImgMask
-+@@ -30,7 +29,6 @@ from .rec_img_aug import BaseDataAugmentation, RecAug, RecConAug, RecResizeImg,
-+     RFLRecResizeImg, SVTRRecAug
-+ from .ssl_img_aug import SSLRotateResize
-+ from .randaugment import RandAugment
-+-from .copy_paste import CopyPaste
-+ from .ColorJitter import ColorJitter
-+ from .operators import *
-+ from .label_ops import *
++  buildInputs = [
+     setuptools
+   ];
+ 
+@@ -69,6 +86,6 @@ buildPythonPackage {
+     homepage = "https://github.com/PaddlePaddle/Paddle";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ happysalada ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    platforms = [ "x86_64-linux" ] ++ optionals (!cudaSupport) [ "x86_64-darwin" "aarch64-darwin" ];
+   };
+ }
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 26cfdc534a36..2ab377a0720b 100644
+index 2ab377a0720b..57049f20a0b9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1185,6 +1185,8 @@ self: super: with self; {
+@@ -1187,7 +1187,13 @@ self: super: with self; {
  
-   paddle2onnx = callPackage ../development/python-modules/paddle2onnx { };
+   paddleocr = callPackage ../development/python-modules/paddleocr { };
  
-+  paddleocr = callPackage ../development/python-modules/paddleocr { };
+-  paddlepaddle = callPackage ../development/python-modules/paddlepaddle { };
++  paddlepaddle = callPackage ../development/python-modules/paddlepaddle {
++    cudaSupport = pkgs.config.cudaSupport or false;
++  };
 +
-   paddlepaddle = callPackage ../development/python-modules/paddlepaddle { };
++  paddlepaddle-gpu = callPackage ../development/python-modules/paddlepaddle {
++    cudaSupport = true;
++  };
  
    pulumi = callPackage ../development/python-modules/pulumi { inherit (pkgs) pulumi; };
+ 
