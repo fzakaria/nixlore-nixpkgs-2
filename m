@@ -1,64 +1,36 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] gcc: check that target libc was built with libgcc version matching gcc
-Date: Tue, 15 Aug 2023 08:58:04 +0000
-Message-ID: <249301.patch.82aece407c63@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] libgcc: assert that it is built by gcc of same version
+Date: Tue, 15 Aug 2023 08:58:05 +0000
+Message-ID: <249301.patch.760460086170@nixpkgs.nixlore.dev>
 In-Reply-To: <249301@nixpkgs.nixlore.dev>
 References: <249301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249301/commits/82aece407c63c1e271ec5619665dd768c872bf6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249301/commits/760460086170439ce712a6dc3f6912baa0cb8bd9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit checks that libgcc is being built by gcc, and that the
+gcc it is being built by is exactly the same version.  Any other
+combination of compiler and libgcc is unlikely to work.
 ---
- .../compilers/gcc/common/builder.nix          |  3 ++-
- .../compilers/gcc/common/libgcc.nix           | 20 +++++++++++++++++++
- 2 files changed, 22 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/gcc/libgcc/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
-index d836930df18c..f825d32f906d 100644
---- a/pkgs/development/compilers/gcc/common/builder.nix
-+++ b/pkgs/development/compilers/gcc/common/builder.nix
-@@ -10,7 +10,8 @@ in
- 
- originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
-   passthru = let
--    target_libc = if stdenv.targetPlatform != stdenv.buildPlatform
-+    target_libc = if finalAttrs.withoutTargetLibc then null
-+                  else if finalAttrs.finalPackage.libcCross != null
-                   then finalAttrs.finalPackage.libcCross
-                   else finalAttrs.finalPackage.stdenv.cc.libc;
-     target_libgcc = target_libc.passthru.libgcc or null;
-diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
-index 4ab6eb2b3b44..803ae0b72cb2 100644
---- a/pkgs/development/compilers/gcc/common/libgcc.nix
-+++ b/pkgs/development/compilers/gcc/common/libgcc.nix
-@@ -16,6 +16,26 @@ drv: lib.pipe drv
- 
- ([
- 
-+  # Check that the version of GCC exactly matches the version of
-+  # libgcc (if any) used to build its target-glibc.  For an example
-+  # of the problems that occur if this happens, see
-+  # https://github.com/NixOS/nixpkgs/issues/244871
-+  (pkg: pkg.overrideAttrs (finalAttrs: previousAttrs: {
+diff --git a/pkgs/development/libraries/gcc/libgcc/default.nix b/pkgs/development/libraries/gcc/libgcc/default.nix
+index e2fbf55876fa..f63feca2af21 100644
+--- a/pkgs/development/libraries/gcc/libgcc/default.nix
++++ b/pkgs/development/libraries/gcc/libgcc/default.nix
+@@ -137,4 +137,10 @@ in stdenv.mkDerivation (finalAttrs: {
+     ln -s "$out/lib/gcc/${stdenv.hostPlatform.config}/${finalAttrs.version}"/* "$out/lib"
+     ln -s "$dev/lib/gcc/${stdenv.hostPlatform.config}/${finalAttrs.version}/include"/* "$dev/include/"
+   '';
 +
-+    # We put the assertion on the `meta` attribute to ensure that
-+    # we can examine `finalAttrs` without creating any infinite
-+    # recursions.  The meta checks (even the non-recursive ones)
-+    # will force this assertion.
-+    meta = let
-+      inherit (finalAttrs) finalPackage;
-+      inherit (finalPackage.passthru) target_libc target_libgcc;
-+    in
-+      assert (finalPackage.version != target_libgcc.version or finalPackage.version)
-+             -> throw
-+               "${finalPackage.name} version does not match target libgcc version ${target_libgcc.name} (from target libc ${target_libc.name})";
-+      previousAttrs.meta;
-+  }))
-+
-   (pkg: pkg.overrideAttrs (previousAttrs:
-     lib.optionalAttrs (
-       targetPlatform != hostPlatform &&
++  meta =
++    assert !stdenv.cc.cc.isGNU -> throw "you must use GCC to compile libgcc";
++    assert (stdenv.cc.cc.version != finalAttrs.finalPackage.version)
++           -> throw "you tried to use ${stdenv.cc.cc.name} (${stdenv.cc.cc}) to compile ${finalAttrs.finalPackage.name}";
++    { };
+ })
