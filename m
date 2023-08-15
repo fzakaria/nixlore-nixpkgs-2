@@ -1,50 +1,41 @@
-From: "kjhoerr" <kjhoerr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bug: gnomeExtensions.extension-list - GLib.FileError
-Date: Tue, 15 Aug 2023 15:48:42 +0000
-Message-ID: <228504.c1679173047@nixpkgs.nixlore.dev>
-In-Reply-To: <228504@nixpkgs.nixlore.dev>
-References: <228504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-rapidjson: 1.9 -> 1.10
+Date: Tue, 15 Aug 2023 23:32:46 +0000
+Message-ID: <228169.c1679759485@nixpkgs.nixlore.dev>
+In-Reply-To: <228169@nixpkgs.nixlore.dev>
+References: <228169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/228504#issuecomment-1679173047
-X-GitHub-Login: kjhoerr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228169#issuecomment-1679759485
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it working in flakes - see my full [flake.nix here](https://github.com/kjhoerr/dotfiles/blob/5e44146ce07c5e23381514ad945f16298b6ec952/flake.nix). From how I had it laid out I just needed to add the overlays array that tracked to the pkgs spec I made for my home-manager configs, and then add that to my existing NixOS configuration outputs. Hopefully this is more adaptable to basic flake.nix usage:
+Result of `nixpkgs-review pr 228169` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-{
-  inputs = {
-    nixos-pkgs.url = "github:NixOS/nixpkgs/nixos-23.05";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    #...
-  };
-  outputs = { nixpkgs, ... }:
-    let
-      system = "x86_64-linux";
-      lib = inputs.nixos-pkgs.lib;
-      pkgs = import nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
-      osOverlays = [
-        (self: super: {
-          # Override gnomeExtensions with unstable variant
-          inherit (pkgs) gnomeExtensions;
-        })
-      ];
-      #...
-    in {
-      nixosConfigurations.MyComputer = lib.nixosSystem {
-        inherit system;
-        modules = [
-          {
-            nixpkgs.overlays = osOverlays;
-          }
-        ];
-      };
-    };
-}
-```
+  4 packages marked as broken and skipped:
+
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-rigetti.dist
+- python311Packages.cirq.dist
+
+  16 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.cirq-rigetti.dist
+- python310Packages.cirq.dist
+- python310Packages.pyquil
+- python310Packages.pyquil.dist
+- python310Packages.python-rapidjson
+- python310Packages.python-rapidjson.dist
+- python310Packages.rpcq
+- python310Packages.rpcq.dist
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python311Packages.python-rapidjson
+- python311Packages.python-rapidjson.dist
+- python311Packages.rpcq
+- python311Packages.rpcq.dist
