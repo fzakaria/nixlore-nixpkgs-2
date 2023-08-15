@@ -1,21 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Locales (LC_MESSAGES) aren't working for certain packages
-Date: Tue, 15 Aug 2023 06:56:50 +0000
-Message-ID: <249010.c1678502573@nixpkgs.nixlore.dev>
-In-Reply-To: <249010@nixpkgs.nixlore.dev>
-References: <249010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-lsp: 1.14.2 -> 1.16.2
+Date: Tue, 15 Aug 2023 07:04:31 +0000
+Message-ID: <248825.rc1294260229@nixpkgs.nixlore.dev>
+In-Reply-To: <248825.patch.2692a91d1486@nixpkgs.nixlore.dev>
+References: <248825@nixpkgs.nixlore.dev> <248825.patch.2692a91d1486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249010#issuecomment-1678502573
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248825#discussion_r1294260229
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think normally the locale directory is passed to `gettext` calls via `bindtextdomain()`: https://github.com/shadow-maint/shadow/blob/master/src/su.c#L1008
+> diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+> @@ -7,41 +7,47 @@
+>  , fetchurl
+>  , lib
+>  , ocaml
+> +, version ? "1.16.2"
 
-```
-	(void) bindtextdomain (PACKAGE, LOCALEDIR);
-```
-
-I see one for `su`, but not for `linux-pam` (but maybe it's well-hidden). I would guess that for Gentoo everything is stored in `/usr/share/locale/fi/LC_MESSAGES/*.mo` and is always visible.
+I like this solution, but I would like to have @vbgl's thoughts on it
