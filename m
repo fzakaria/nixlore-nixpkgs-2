@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armcord: 3.2.1 -> 3.2.3
-Date: Tue, 15 Aug 2023 02:45:54 +0000
-Message-ID: <249094.c1678352487@nixpkgs.nixlore.dev>
-In-Reply-To: <249094@nixpkgs.nixlore.dev>
-References: <249094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gickup: init at 0.10.17
+Date: Tue, 15 Aug 2023 02:47:24 +0000
+Message-ID: <249240.rc1294134836@nixpkgs.nixlore.dev>
+In-Reply-To: <249240.patch.164b8d48da8e@nixpkgs.nixlore.dev>
+References: <249240@nixpkgs.nixlore.dev> <249240.patch.164b8d48da8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249094#issuecomment-1678352487
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249240#discussion_r1294134836
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/tools/backup/gickup/default.nix b/pkgs/tools/backup/gickup/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  pname = "gickup";
+> +  version = "0.10.17";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cooperspencer";
+> +    repo = "gickup";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-tiQmb7bBWb99k23lS+d+YR14y4YeYPWqccl/2DLv7Dk=";
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-249094-to-release-23.05 origin/release-23.05
-cd .worktree/backport-249094-to-release-23.05
-git checkout -b backport-249094-to-release-23.05
-ancref=$(git merge-base 848219e767d29102979429a39a3d29e9eb533164 810ec794359b1aa7439b337796a8d364b92b9b4e)
-git cherry-pick -x $ancref..810ec794359b1aa7439b337796a8d364b92b9b4e
-```
+use hash and vendorHash
