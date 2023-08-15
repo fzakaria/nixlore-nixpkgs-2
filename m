@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] google-cloud-cpp: 2.4.0 -> 2.14.0
-Date: Tue, 15 Aug 2023 07:08:50 +0000
-Message-ID: <248536.merged.1692083330@nixpkgs.nixlore.dev>
-In-Reply-To: <248536@nixpkgs.nixlore.dev>
-References: <248536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyditz: use python3Packages
+Date: Tue, 15 Aug 2023 07:11:35 +0000
+Message-ID: <248065.c1678514196@nixpkgs.nixlore.dev>
+In-Reply-To: <248065@nixpkgs.nixlore.dev>
+References: <248065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248536
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248065#issuecomment-1678514196
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 08287aa0e1b6991420980fdc612e42799c81f4e0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2543
