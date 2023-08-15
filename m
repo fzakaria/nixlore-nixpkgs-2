@@ -1,17 +1,17 @@
-From: "Eken-beep" <Eken-beep@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wmenu: 0.1.2 -> 0.1.4
-Date: Tue, 15 Aug 2023 10:20:57 +0000
-Message-ID: <249028.c1678718183@nixpkgs.nixlore.dev>
-In-Reply-To: <249028@nixpkgs.nixlore.dev>
-References: <249028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: init at 0.1.7
+Date: Tue, 15 Aug 2023 10:22:08 +0000
+Message-ID: <248581.r1578309209@nixpkgs.nixlore.dev>
+In-Reply-To: <248581@nixpkgs.nixlore.dev>
+References: <248581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249028#issuecomment-1678718183
-X-GitHub-Login: Eken-beep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#pullrequestreview-1578309209
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You should change the hash and may remove a patch.
+Approved.
 
-Patch not needed after updating hash, my bad.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
