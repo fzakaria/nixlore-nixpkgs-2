@@ -1,42 +1,200 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] budgie.magpie: init at 0.9.2, replace Mutter with it on Budgie
-Date: Tue, 15 Aug 2023 10:22:27 +0000
-Message-ID: <249312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] budgie.magpie: init at 0.9.2
+Date: Tue, 15 Aug 2023 10:22:28 +0000
+Message-ID: <249312.patch.16e347c83d42@nixpkgs.nixlore.dev>
+In-Reply-To: <249312@nixpkgs.nixlore.dev>
+References: <249312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249312/commits/16e347c83d42899c8f890fb5b0534eb5c368317c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This should solve #249261.
-
-Closes #249261
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249312
-base-commit: 698e5d9ceab1c673efc2b7eee06e3a375dce8477
+ pkgs/desktops/budgie/default.nix        |   1 +
+ pkgs/desktops/budgie/magpie/default.nix | 163 ++++++++++++++++++++++++
+ 2 files changed, 164 insertions(+)
+ create mode 100644 pkgs/desktops/budgie/magpie/default.nix
+
+diff --git a/pkgs/desktops/budgie/default.nix b/pkgs/desktops/budgie/default.nix
+index afe954610fff..73eca3942023 100644
+--- a/pkgs/desktops/budgie/default.nix
++++ b/pkgs/desktops/budgie/default.nix
+@@ -8,4 +8,5 @@ lib.makeScope pkgs.newScope (self: with self; {
+   budgie-desktop-with-plugins = callPackage ./budgie-desktop/wrapper.nix { };
+   budgie-gsettings-overrides = callPackage ./budgie-gsettings-overrides { };
+   budgie-screensaver = callPackage ./budgie-screensaver { };
++  magpie = callPackage ./magpie { };
+ })
+diff --git a/pkgs/desktops/budgie/magpie/default.nix b/pkgs/desktops/budgie/magpie/default.nix
+new file mode 100644
+index 000000000000..15e59f801a23
+--- /dev/null
++++ b/pkgs/desktops/budgie/magpie/default.nix
+@@ -0,0 +1,163 @@
++{ fetchFromGitHub
++, runCommand
++, lib
++, fetchpatch
++, stdenv
++, pkg-config
++, gnome
++, gettext
++, gobject-introspection
++, cairo
++, colord
++, lcms2
++, pango
++, json-glib
++, libstartup_notification
++, libcanberra
++, ninja
++, xvfb-run
++, xkeyboard_config
++, libxcvt
++, libxkbfile
++, libXdamage
++, libxkbcommon
++, libXtst
++, libinput
++, libdrm
++, gsettings-desktop-schemas
++, glib
++, gtk3
++, gnome-desktop
++, pipewire
++, libgudev
++, libwacom
++, mesa
++, meson
++, xorgserver
++, python3
++, wrapGAppsHook
++, gi-docgen
++, sysprof
++, libsysprof-capture
++, desktop-file-utils
++, libcap_ng
++, graphene
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "magpie";
++  version = "0.9.2";
++
++  outputs = [ "out" "dev" "devdoc" ];
++
++  src = fetchFromGitHub {
++    owner = "BuddiesOfBudgie";
++    repo = "magpie";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-GoilHdESFgpwt8+Uqzrnf8jBpeaSak1uHTlkNcQdgtk=";
++  };
++
++  patches = [
++    # Fix build with separate sysprof.
++    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2572
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/285a5a4d54ca83b136b787ce5ebf1d774f9499d5.patch";
++      sha256 = "/npUE3idMSTVlFptsDpZmGWjZ/d2gqruVlJKq4eF4xU=";
++    })
++  ];
++
++  mesonFlags = [
++    "-Degl_device=true"
++    "-Dprofiler=true"
++    "-Ddocs=true"
++    "-Dwith_shared_components=true"
++  ];
++
++  propagatedBuildInputs = [
++    # required for pkg-config to detect magpie-clutter
++    json-glib
++    libXtst
++    libcap_ng
++    graphene
++  ];
++
++  nativeBuildInputs = [
++    desktop-file-utils
++    gettext
++    libxcvt
++    mesa # needed for gbm
++    meson
++    ninja
++    xvfb-run
++    pkg-config
++    python3
++    wrapGAppsHook
++    gi-docgen
++    xorgserver
++  ];
++
++  buildInputs = [
++    cairo
++    glib
++    gnome-desktop
++    gnome.gnome-settings-daemon
++    gobject-introspection
++    gsettings-desktop-schemas
++    gtk3
++    libcanberra
++    libdrm
++    libgudev
++    libinput
++    libstartup_notification
++    libwacom
++    libxkbcommon
++    libxkbfile
++    libXdamage
++    colord
++    lcms2
++    pango
++    pipewire
++    sysprof # for D-Bus interfaces
++    libsysprof-capture
++    xkeyboard_config
++  ];
++
++  postPatch = ''
++    patchShebangs src/backends/native/gen-default-modes.py
++    # Magpie doesn't install any .desktop files
++    substituteInPlace meson/meson-postinstall.sh --replace "update-desktop-database" "# update-desktop-database"
++  '';
++
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    # TODO: Move this into a directory devhelp can find.
++    moveToOutput "share/magpie-0/doc" "$devdoc"
++  '';
++
++  # Install udev files into our own tree.
++  PKG_CONFIG_UDEV_UDEVDIR = "${placeholder "out"}/lib/udev";
++
++  separateDebugInfo = true;
++
++  passthru = {
++    libdir = "${finalAttrs.finalPackage}/lib/magpie-0";
++
++    tests = {
++      libdirExists = runCommand "magpie-libdir-exists" {} ''
++        if [[ ! -d ${finalAttrs.finalPackage.libdir} ]]; then
++          echo "passthru.libdir should contain a directory, “${finalAttrs.finalPackage.libdir}” is not one."
++          exit 1
++        fi
++        touch $out
++      '';
++    };
++  };
++
++  meta = with lib; {
++    description = "Softish fork of Mutter 43.x";
++    homepage = "https://github.com/BuddiesOfBudgie/magpie";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ federicoschonborn ];
++    platforms = platforms.linux;
++  };
++})
