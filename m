@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.photoprism: Rotating images fails.
-Date: Tue, 15 Aug 2023 11:57:36 +0000
-Message-ID: <249120.c1678811506@nixpkgs.nixlore.dev>
-In-Reply-To: <249120@nixpkgs.nixlore.dev>
-References: <249120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sea-orm-cli: 0.11.3 -> 0.12.2
+Date: Tue, 15 Aug 2023 11:59:25 +0000
+Message-ID: <249231.r1578421330@nixpkgs.nixlore.dev>
+In-Reply-To: <249231@nixpkgs.nixlore.dev>
+References: <249231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249120#issuecomment-1678811506
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249231#pullrequestreview-1578421330
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this issue is related to users at all. It is just the sandbox capability is too tight. I can send a PR.
+Approved.
+
+Reviewed-by: traxys <traxys@users.noreply.github.com>
