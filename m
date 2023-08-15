@@ -1,13 +1,13 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gptman: 0.8.3 -> 1.0.1
-Date: Tue, 15 Aug 2023 02:35:05 +0000
-Message-ID: <249027.rc1294130472@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2023 02:37:14 +0000
+Message-ID: <249027.rc1294131153@nixpkgs.nixlore.dev>
 In-Reply-To: <249027.rc1294125333@nixpkgs.nixlore.dev>
 References: <249027@nixpkgs.nixlore.dev> <249027.rc1294125333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249027#discussion_r1294130472
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249027#discussion_r1294131153
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoTestFlags = [ "--workspace" "--all-features" ];
 
-I'm OK with enabling `cli` feature only. But I think it's better to stay in line with upstream. See https://github.com/rust-disk-partition-management/gptman/blob/b0c3567c19c1b23f95b5de665a58d611301e3706/.github/workflows/release.yml#L25.
+that's the only feature
