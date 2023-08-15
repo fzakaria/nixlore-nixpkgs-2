@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.casbin: 1.23.0 -> 1.23.1
-Date: Tue, 15 Aug 2023 10:59:56 +0000
-Message-ID: <249317.patch.02fc87d9639e@nixpkgs.nixlore.dev>
-In-Reply-To: <249317@nixpkgs.nixlore.dev>
-References: <249317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams-for-linux: 1.2.8 -> 1.3.2
+Date: Tue, 15 Aug 2023 11:04:07 +0000
+Message-ID: <249081.r1578351342@nixpkgs.nixlore.dev>
+In-Reply-To: <249081@nixpkgs.nixlore.dev>
+References: <249081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249317/commits/02fc87d9639ee7d37afea9bfb1c1ec1e9379ece3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249081#pullrequestreview-1578351342
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/casbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
-index bee1e89512c6..ce337cb8de3c 100644
---- a/pkgs/development/python-modules/casbin/default.nix
-+++ b/pkgs/development/python-modules/casbin/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "casbin";
--  version = "1.23.0";
-+  version = "1.23.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "pycasbin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CPbWPDimbarmltwren63hRj/B7LF9+5osiQAZ6sWsks=";
-+    hash = "sha256-jL02G4Z2Lhy/02Lb7aSUDEKg2h34UXJbwMFaDSPgc+U=";
-   };
- 
-   propagatedBuildInputs = [
+I did some testing and it looks like the `screensharing-wayland-hack-fix.patch` is no longer necessary. Do you think you could remove the file and the `patches = [ ... ]` lines in this PR?
+
+Thanks again!
