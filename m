@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: report
-Date: Tue, 15 Aug 2023 02:52:14 +0000
-Message-ID: <249246.c1678355600@nixpkgs.nixlore.dev>
-In-Reply-To: <249246@nixpkgs.nixlore.dev>
-References: <249246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.openllm: init at 0.2.22
+Date: Tue, 15 Aug 2023 02:52:28 +0000
+Message-ID: <249128.c1678355720@nixpkgs.nixlore.dev>
+In-Reply-To: <249128@nixpkgs.nixlore.dev>
+References: <249128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249246#issuecomment-1678355600
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249128#issuecomment-1678355720
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like accidental opening from template.
+Other than the 2 comments I put, this looks good to me.
