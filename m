@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pydicom: 2.3.1 -> 2.4.2
-Date: Tue, 15 Aug 2023 09:33:34 +0000
-Message-ID: <248944.merged.1692092014@nixpkgs.nixlore.dev>
-In-Reply-To: <248944@nixpkgs.nixlore.dev>
-References: <248944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wmenu: 0.1.2 -> 0.1.4
+Date: Tue, 15 Aug 2023 09:35:15 +0000
+Message-ID: <249028.c1678662690@nixpkgs.nixlore.dev>
+In-Reply-To: <249028@nixpkgs.nixlore.dev>
+References: <249028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248944
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249028#issuecomment-1678662690
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d8712480a0a5d48dc79243cce709d01992b41f3.
+Huh! I didn't have a look at the patch when executing above nixpkgs-review... I wonder why it did not fail. Maybe I have wmenu somewhere in my store under the old hash.
+
+@natsukium thanks for having a look!
