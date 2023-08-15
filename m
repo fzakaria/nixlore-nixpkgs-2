@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocaml-protoc-plugin: init at 4.3.1
-Date: Tue, 15 Aug 2023 08:54:50 +0000
-Message-ID: <248155.c1678616063@nixpkgs.nixlore.dev>
-In-Reply-To: <248155@nixpkgs.nixlore.dev>
-References: <248155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-mirror: 0.13.1 -> 0.13.2
+Date: Tue, 15 Aug 2023 09:01:43 +0000
+Message-ID: <248531.r1578199607@nixpkgs.nixlore.dev>
+In-Reply-To: <248531@nixpkgs.nixlore.dev>
+References: <248531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248155#issuecomment-1678616063
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248531#pullrequestreview-1578199607
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moving this PR in draft until the feedback has been addressed, feel free to remove it from draft when it's done, so we can see it again appearing in our list of PRs to review. Thanks!
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
