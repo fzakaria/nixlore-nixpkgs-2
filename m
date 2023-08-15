@@ -1,69 +1,69 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "adomixaszvers" <adomixaszvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.nsz: add format
-Date: Tue, 15 Aug 2023 06:06:19 +0000
-Message-ID: <249272.patch.1c537fc7a8a1@nixpkgs.nixlore.dev>
-In-Reply-To: <249272@nixpkgs.nixlore.dev>
-References: <249272@nixpkgs.nixlore.dev>
+Subject: `xorgxrdp` uses unpatched `xrdp` sources
+Date: Tue, 15 Aug 2023 06:17:06 +0000
+Message-ID: <249273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249272/commits/1c537fc7a8a1fd87e960b48331fb8e55d9ca8afa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249273
+X-GitHub-Login: adomixaszvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
-- equalize content
----
- .../python-modules/nsz/default.nix            | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+### Describe the bug
+`xrdp` sources are patched with additional [fields](https://github.com/NixOS/nixpkgs/blob/b51db7ec1be773cc478a3f7060e04721f2a5c881/pkgs/applications/networking/remote/xrdp/dynamic_config.patch#L9) of xrdp client config. Unfortunately, `xorgxrdp` packaged with unpatched `xrdp` sources as seen [here](https://github.com/NixOS/nixpkgs/blob/b51db7ec1be773cc478a3f7060e04721f2a5c881/pkgs/applications/networking/remote/xrdp/default.nix#L31). This causes `model` and `layout` fields be overridden by value of `rsakeys_ini_file`.
 
-diff --git a/pkgs/development/python-modules/nsz/default.nix b/pkgs/development/python-modules/nsz/default.nix
-index 3056f0dc4b38..e9d6edbfa80a 100644
---- a/pkgs/development/python-modules/nsz/default.nix
-+++ b/pkgs/development/python-modules/nsz/default.nix
-@@ -1,4 +1,10 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pycryptodome, enlighten, zstandard
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pycryptodome
-+, pythonOlder
-+, enlighten
-+, zstandard
- , withGUI ? true
- , kivy
- }:
-@@ -6,6 +12,9 @@
- buildPythonPackage rec {
-   pname = "nsz";
-   version = "4.4.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "nicoboss";
-@@ -14,8 +23,11 @@ buildPythonPackage rec {
-     hash = "sha256-glK4CK7D33FfLqHLxVr4kkb887/A9tqxPwWpcXYZu/0=";
-   };
- 
--  propagatedBuildInputs = [pycryptodome enlighten zstandard ]
--    ++ lib.optional withGUI kivy;
-+  propagatedBuildInputs = [
-+    pycryptodome
-+    enlighten
-+    zstandard
-+  ] ++ lib.optional withGUI kivy;
- 
-   # do not check, as nsz requires producation keys
-   # dumped from a Nintendo Switch.
-@@ -23,7 +35,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/nicoboss/nsz";
--    description = "NSZ - Homebrew compatible NSP/XCI compressor/decompressor";
-+    description = "Homebrew compatible NSP/XCI compressor/decompressor";
-     changelog = "https://github.com/nicoboss/nsz/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ eyjhb ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable `xrdp` service by
+```nix
+{ services.xrdp.enable = true; }
+```
+2. Login to xrdp session.
+3. Check xkb settings.
+```console
+$ setxkbmap -print -verbose 10
+Setting verbose level to 10
+locale is C
+Trying to load rules file ./rules/base...
+Trying to load rules file /nix/store/01s51slwz2i6z019p6qb9298ws86zmq5-setxkbmap-1.3.2/share/X11/xkb/rules/base...
+Success.
+Applied rules from base:
+rules:      base
+model:      /run/xrdp/rsakeys.ini
+layout:     s.ini
+Trying to build keymap using the following components:
+keycodes:   xfree86+aliases(qwerty)
+types:      complete
+compat:     complete
+symbols:    pc+s.ini
+geometry:   pc(pc104)
+xkb_keymap {
+	xkb_keycodes  { include "xfree86+aliases(qwerty)"	};
+	xkb_types     { include "complete"	};
+	xkb_compat    { include "complete"	};
+	xkb_symbols   { include "pc+s.ini"	};
+	xkb_geometry  { include "pc(pc104)"	};
+};
+```
+### Expected behavior
+xkb settings should contain appropriate values. For example: `model` - pc104 and and `layout` - us.
+
+### Notify maintainers
+@chvp
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.44, NixOS, 23.05 (Stoat), 23.05.20230809.9034b46`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `""`
+ - nixpkgs: `/home/adomas/.config/flakeInputs/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249273
