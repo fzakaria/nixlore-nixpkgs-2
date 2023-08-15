@@ -1,40 +1,60 @@
-From: "apraga" <apraga@users.noreply.github.com>
+From: "Alexis Praga" <alexis.praga@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Multiqc : init at 1.15
-Date: Tue, 15 Aug 2023 12:32:31 +0000
-Message-ID: <249329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] spectra: init at 0.0.11.
+Date: Tue, 15 Aug 2023 12:32:32 +0000
+Message-ID: <249329.patch.0838b6fcce55@nixpkgs.nixlore.dev>
+In-Reply-To: <249329@nixpkgs.nixlore.dev>
+References: <249329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249329/commits/0838b6fcce557e9dc7dbd066ad961fdf34687d60
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New package for generating repoints in bioinformatics.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Dependency for multiqc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249329
-base-commit: 54cfbd1a979cfe3cf7cf5ab6fbacaf4e4b2a3275
+ .../python-modules/spectra/default.nix        | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spectra/default.nix
+
+diff --git a/pkgs/development/python-modules/spectra/default.nix b/pkgs/development/python-modules/spectra/default.nix
+new file mode 100644
+index 000000000000..c6788acfce9c
+--- /dev/null
++++ b/pkgs/development/python-modules/spectra/default.nix
+@@ -0,0 +1,20 @@
++{ buildPythonPackage, colormath, fetchPypi, lib }:
++
++buildPythonPackage rec {
++  version = "0.0.11";
++  pname = "spectra";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-jrNipRh8tjzuE80BGGeZwMeRo6077FeyeRMuElIXYrg=";
++  };
++  doCheck = false;
++  propagatedBuildInputs = [ colormath ];
++
++  meta = with lib; {
++    description = "Python library that makes color math, color scales, and color-space conversion easy";
++    homepage = "https://github.com/jsvine/spectra";
++    license = licenses.mit;
++    maintainers = with maintainers; [ apraga ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7197a85ef138..37cc2101cf1e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13933,6 +13933,8 @@ self: super: with self; {
+ 
+   speaklater3 = callPackage ../development/python-modules/speaklater3 { };
+ 
++  spectra = callPackage ../development/python-modules/spectra { };
++
+   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
+ 
+   speechbrain = callPackage ../development/python-modules/speechbrain { };
