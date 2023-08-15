@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05]: Updates to cargo-deny
-Date: Tue, 15 Aug 2023 13:09:13 +0000
-Message-ID: <249045.c1678911203@nixpkgs.nixlore.dev>
-In-Reply-To: <249045@nixpkgs.nixlore.dev>
-References: <249045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liberation_ttf_v2: 2.1.0 -> 2.1.5
+Date: Tue, 15 Aug 2023 13:43:11 +0000
+Message-ID: <248865.c1678955580@nixpkgs.nixlore.dev>
+In-Reply-To: <248865@nixpkgs.nixlore.dev>
+References: <248865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249045#issuecomment-1678911203
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248865#issuecomment-1678955580
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a patch release and theoretically shouldn't have any breaking changes, but in practice it still ends up breaking things either because of fixing unsoundness, changes to the nightly feature set, or new bugs being introduced. So the usual practice is to not update rust in stable branches. If you really want cargo-deny 0.14.1 in 23.05, consider patching it so it does compile with rust 1.69.0.
+> This broke `liberation-fonts-v1`, and by extension libreoffice.
+
+Could we catch something like this already before merging? It was fixed quite quickly by #249059, but that fix hasn't propagated to `nixos-unstable`, yet.
