@@ -1,27 +1,29 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veilid: init at 0.1.7
-Date: Tue, 15 Aug 2023 02:52:13 +0000
-Message-ID: <248581.rc1294136566@nixpkgs.nixlore.dev>
-In-Reply-To: <248581.rc1293918598@nixpkgs.nixlore.dev>
-References: <248581@nixpkgs.nixlore.dev> <248581.rc1293918598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gptman: 0.8.3 -> 1.0.1
+Date: Tue, 15 Aug 2023 03:16:42 +0000
+Message-ID: <249027.rc1294145425@nixpkgs.nixlore.dev>
+In-Reply-To: <249027.patch.0e0f04c01915@nixpkgs.nixlore.dev>
+References: <249027@nixpkgs.nixlore.dev> <249027.patch.0e0f04c01915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#discussion_r1294136566
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249027#discussion_r1294145425
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/veilid/default.nix b/pkgs/tools/networking/veilid/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/tools/system/gptman/default.nix b/pkgs/tools/system/gptman/default.nix
+> @@ -1,23 +1,29 @@
 > [...]
-> +  outputs = [ "out" "lib" ];
-> +
-> +  postInstall = ''
-> +    moveToOutput "lib" "$lib"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Veilid allows anyone to build a distributed, private app";
+>    };
+>  
+> -  cargoSha256 = "sha256-3PRGPZGymccRo9dtQZgMMEL29x+GiUkTzgc8uAB/ocQ=";
+> +  cargoHash = "sha256-voslPSh7n31cGTKaayKXomgiXWVTutuc4FxfnZUDejc=";
+>  
+>    buildInputs = lib.optional stdenv.isDarwin libiconv;
+>  
+> +  buildFeatures = [ "cli"];
 
-Good to know!
+```suggestion
+  buildFeatures = [ "cli" ];
+```
