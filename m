@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-sign: init at unstable-2022-08-08
-Date: Tue, 15 Aug 2023 21:40:47 +0000
-Message-ID: <248478.rc1295144144@nixpkgs.nixlore.dev>
-In-Reply-To: <248478.rc1294861060@nixpkgs.nixlore.dev>
-References: <248478@nixpkgs.nixlore.dev> <248478.rc1294861060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-08-11
+Date: Tue, 15 Aug 2023 21:46:17 +0000
+Message-ID: <248496.c1679661603@nixpkgs.nixlore.dev>
+In-Reply-To: <248496@nixpkgs.nixlore.dev>
+References: <248496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248478#discussion_r1295144144
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496#issuecomment-1679661603
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pdf-sign/default.nix b/pkgs/tools/graphics/pdf-sign/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    owner = "svenssonaxel";
-> +    repo = "pdf-sign";
-> +    rev = "98742c6b12ebe2ca3ba375c695f43b52fe38b362";
-> +    hash = "sha256-5GRk0T1iLqmvWI8zvZE3OWEHPS0/zN/Ie9brjZiFpqc=";
-> +  };
-> +
-> +  patches = [
-> +    (substituteAll {
-
-Have you tried ?
+I was worried that #245641 might have been what broke Swift, but reverting it didn’t make a difference. I’ve started a `git bisect`, but it’s probably going to take a little while.
