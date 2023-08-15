@@ -1,33 +1,26 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.inifiles:_fix_for_OCaml_=E2=89=A5_5.0?=
-Date: Tue, 15 Aug 2023 10:07:57 +0000
-Message-ID: <249310.patch.46e9940b97e7@nixpkgs.nixlore.dev>
-In-Reply-To: <249310@nixpkgs.nixlore.dev>
-References: <249310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pylint-venv: 3.0.1 -> 3.0.2
+Date: Tue, 15 Aug 2023 10:09:49 +0000
+Message-ID: <249305.c1678707910@nixpkgs.nixlore.dev>
+In-Reply-To: <249305@nixpkgs.nixlore.dev>
+References: <249305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249310/commits/46e9940b97e75bb9f2c51c8e6b0a62d5340f8cf5
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249305#issuecomment-1678707910
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/inifiles/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 249305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/inifiles/default.nix b/pkgs/development/ocaml-modules/inifiles/default.nix
-index cbeae7bca839..9e3cf1f2ba1e 100644
---- a/pkgs/development/ocaml-modules/inifiles/default.nix
-+++ b/pkgs/development/ocaml-modules/inifiles/default.nix
-@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace inifiles.ml --replace 'String.lowercase ' 'String.lowercase_ascii '
-+  '';
-+
-   nativeBuildInputs = [ ocaml findlib ];
-   propagatedBuildInputs = [ ocaml_pcre ];
- 
+  8 packages built:
+
+- python310Packages.pylint-venv
+- python310Packages.pylint-venv.dist
+- spyder (python310Packages.spyder)
+- spyder.dist (python310Packages.spyder.dist)
+- python311Packages.pylint-venv
+- python311Packages.pylint-venv.dist
+- python311Packages.spyder
+- python311Packages.spyder.dist
