@@ -1,27 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veilid: init at 0.1.7
-Date: Tue, 15 Aug 2023 05:51:54 +0000
-Message-ID: <248581.rc1294201221@nixpkgs.nixlore.dev>
-In-Reply-To: <248581.rc1293918598@nixpkgs.nixlore.dev>
-References: <248581@nixpkgs.nixlore.dev> <248581.rc1293918598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages_5_0.parany: 13.0.1 -> 14.0.0
+Date: Tue, 15 Aug 2023 06:18:58 +0000
+Message-ID: <248930.c1678476231@nixpkgs.nixlore.dev>
+In-Reply-To: <248930@nixpkgs.nixlore.dev>
+References: <248930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#discussion_r1294201221
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248930#issuecomment-1678476231
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/veilid/default.nix b/pkgs/tools/networking/veilid/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  outputs = [ "out" "lib" ];
-> +
-> +  postInstall = ''
-> +    moveToOutput "lib" "$lib"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Veilid allows anyone to build a distributed, private app";
-
-Done, thanks!
+Please also clean up the derivation (`domainslib` & version 12 can be cleaned away).
