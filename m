@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goose: 3.14.0 -> 3.15.0
-Date: Tue, 15 Aug 2023 02:24:26 +0000
-Message-ID: <249242.patch.9c904a4d2aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <249242@nixpkgs.nixlore.dev>
-References: <249242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: update meta.description and meta.homepage
+Date: Tue, 15 Aug 2023 02:25:13 +0000
+Message-ID: <249227.rc1294126898@nixpkgs.nixlore.dev>
+In-Reply-To: <249227.patch.30a96d031a67@nixpkgs.nixlore.dev>
+References: <249227@nixpkgs.nixlore.dev> <249227.patch.30a96d031a67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249242/commits/9c904a4d2aa079f1b9b3f00d771877afc846fcd6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249227#discussion_r1294126898
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goose/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
+> @@ -21,10 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    description = "C++ port of the Java Topology Suite (JTS)";
+> -    homepage = "https://trac.osgeo.org/geos";
+> +    description = "C/C++ library for computational geometry with a focus on algorithms used in geographic information systems (GIS) software";
+> +    homepage = "https://libgeos.org";
+>      license = licenses.lgpl21Only;
+>      maintainers = teams.geospatial.members;
+>      pkgConfigModules = [ "geos" ];
+> +    mainProgram = "geosop";
 
-diff --git a/pkgs/tools/misc/goose/default.nix b/pkgs/tools/misc/goose/default.nix
-index e4e34f86d212..8e163a3fb42b 100644
---- a/pkgs/tools/misc/goose/default.nix
-+++ b/pkgs/tools/misc/goose/default.nix
-@@ -6,17 +6,17 @@
- 
- buildGoModule rec {
-   pname = "goose";
--  version = "3.14.0";
-+  version = "3.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "pressly";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-4WBYfxEmEuFZM+Qt2miw6GxuV5B2nc4XXeyDQi1IISg=";
-+    hash = "sha256-BpCyBd5ogwpZussfKTCnCAcAnvT6jmlvLj2892+bZsg=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-zsqulNAPcGVp6+ClYtRwM5U6YwRak4ttSLbgPWDxtbI=";
-+  vendorHash = "sha256-hOTP9fR0kK4aPJ0xlgwjl/D7O5rUfy9Xb1ruLV/uk1U=";
- 
-   # end-to-end tests require a docker daemon
-   postPatch = ''
+Squash the commits, and use `geos: update meta attrs` as title.
