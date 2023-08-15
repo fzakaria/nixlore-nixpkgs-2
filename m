@@ -1,15 +1,16 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux gasket kernel module for google coral tpu devices
-Date: Tue, 15 Aug 2023 01:42:42 +0000
-Message-ID: <244009.c1678308471@nixpkgs.nixlore.dev>
-In-Reply-To: <244009@nixpkgs.nixlore.dev>
-References: <244009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Paddlepaddle init
+Date: Tue, 15 Aug 2023 02:07:22 +0000
+Message-ID: <243583.c1678328040@nixpkgs.nixlore.dev>
+In-Reply-To: <243583@nixpkgs.nixlore.dev>
+References: <243583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244009#issuecomment-1678308471
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243583#issuecomment-1678328040
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a new patch that allows building with 6.4 kernels as well. https://github.com/google/gasket-driver/commit/8aca235839fb5ba4d5ef6cfbe783837667e381f1
+great work, @Avaq!
+I look forward to your PR, even a draft is fine.
