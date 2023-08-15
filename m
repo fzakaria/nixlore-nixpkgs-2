@@ -1,17 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Tue, 15 Aug 2023 09:23:43 +0000
-Message-ID: <247766.c1678647860@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-kde: init at unstable-2023-08-15
+Date: Tue, 15 Aug 2023 10:22:52 +0000
+Message-ID: <247601.c1678720105@nixpkgs.nixlore.dev>
+In-Reply-To: <247601@nixpkgs.nixlore.dev>
+References: <247601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1678647860
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247601#issuecomment-1678720105
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-snapshot seems to start and work for me, for quick debug I left some notes in 292b174103a22e7ad1b15e9fd33e07eb1f09e977.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-![](https://github.com/NixOS/nixpkgs/assets/20080233/a066e61d-b6af-4d08-9306-ccfea6c9eb4e)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2544
