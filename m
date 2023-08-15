@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] prometheus-smartctl-exporter: 0.9.1 -> 0.10.0
-Date: Tue, 15 Aug 2023 14:28:03 +0000
-Message-ID: <249342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: 0.9.1 -> 0.10.0
+Date: Tue, 15 Aug 2023 14:28:04 +0000
+Message-ID: <249308.c1679026144@nixpkgs.nixlore.dev>
+In-Reply-To: <249308@nixpkgs.nixlore.dev>
+References: <249308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249308#issuecomment-1679026144
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #249308.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/249342
-base-commit: 771590c85bd3e42a6f048ef55305bbcdc2a510cd
+Successfully created backport PR for `release-23.05`:
+- #249342
