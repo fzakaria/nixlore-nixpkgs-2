@@ -1,15 +1,30 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dissect: 3.8 -> 3.8.1
-Date: Tue, 15 Aug 2023 09:50:35 +0000
-Message-ID: <249298.c1678677866@nixpkgs.nixlore.dev>
-In-Reply-To: <249298@nixpkgs.nixlore.dev>
-References: <249298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fakeredis: 2.17.0 -> 2.18.0
+Date: Tue, 15 Aug 2023 09:50:38 +0000
+Message-ID: <249302.c1678677910@nixpkgs.nixlore.dev>
+In-Reply-To: <249302@nixpkgs.nixlore.dev>
+References: <249302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249298#issuecomment-1678677866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249302#issuecomment-1678677910
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 249302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- baserow
+- baserow.dist
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.fakeredis
+- python310Packages.fakeredis.dist
+- python310Packages.fastapi-mail
+- python310Packages.fastapi-mail.dist
+- python311Packages.fakeredis
+- python311Packages.fakeredis.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
