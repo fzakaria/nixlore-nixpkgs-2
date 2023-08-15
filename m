@@ -1,68 +1,93 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.base64io: init at 1.0.3
-Date: Tue, 15 Aug 2023 07:41:21 +0000
-Message-ID: <249286.patch.751f2037b730@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.aws-encryption-sdk: init at 3.1.1
+Date: Tue, 15 Aug 2023 07:41:22 +0000
+Message-ID: <249286.patch.212f361bc57a@nixpkgs.nixlore.dev>
 In-Reply-To: <249286@nixpkgs.nixlore.dev>
 References: <249286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249286/commits/751f2037b730cb3a6fb879c5502cb51c7bc36b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249286/commits/212f361bc57af3a2f0526f178c1ad93eb3c56090
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/base64io/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/base64io/default.nix
+ .../aws-encryption-sdk/default.nix            | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aws-encryption-sdk/default.nix
 
-diff --git a/pkgs/development/python-modules/base64io/default.nix b/pkgs/development/python-modules/base64io/default.nix
+diff --git a/pkgs/development/python-modules/aws-encryption-sdk/default.nix b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
 new file mode 100644
-index 000000000000..8e5b121759fc
+index 000000000000..6088e22e80d7
 --- /dev/null
-+++ b/pkgs/development/python-modules/base64io/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, attrs
++, boto3
++, cryptography
++, setuptools
++, wrapt
 +, mock
++, pytest
++, pytest-mock
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "base64io";
-+  version = "1.0.3";
++  pname = "aws-encryption-sdk";
++  version = "3.1.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-JPLQ/nZcNTOeGy0zqpX5E3sbdltZQWT60QFsFYJ6cHM=";
++    hash = "sha256-jV+/AY/GjWscrL5N0Df9gFKWx3Nqn+RX62hNBT9/lWM=";
 +  };
++
++  propagatedBuildInputs = [
++    attrs
++    boto3
++    cryptography
++    setuptools
++    wrapt
++  ];
++
++  doCheck = true;
 +
 +  nativeCheckInputs = [
 +    mock
++    pytest
++    pytest-mock
 +    pytestCheckHook
 +  ];
 +
++  disabledTestPaths = [
++    # requires networking
++    "examples"
++    "test/integration"
++  ];
++
 +  meta = with lib; {
-+    homepage = "https://base64io-python.readthedocs.io/";
-+    changelog = "https://github.com/aws/base64io-python/blob/${version}/CHANGELOG.rst";
-+    description = "Python stream implementation for base64 encoding/decoding";
++    homepage = "https://aws-encryption-sdk-python.readthedocs.io/";
++    changelog = "https://github.com/aws/aws-encryption-sdk-python/blob/v${version}/CHANGELOG.rst";
++    description = "Fully compliant, native Python implementation of the AWS Encryption SDK.";
 +    license = licenses.apsl20;
 +    maintainers = with maintainers; [ anthonyroussel ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1dab3acea718..4f8349a68939 100644
+index 4f8349a68939..5b794ecb7e4d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1239,6 +1239,8 @@ self: super: with self; {
+@@ -903,6 +903,8 @@ self: super: with self; {
  
-   base58check = callPackage ../development/python-modules/base58check { };
+   aws-adfs = callPackage ../development/python-modules/aws-adfs { };
  
-+  base64io = callPackage ../development/python-modules/base64io { };
++  aws-encryption-sdk = callPackage ../development/python-modules/aws-encryption-sdk { };
 +
-   baseline = callPackage ../development/python-modules/baseline { };
+   aws-lambda-builders = callPackage ../development/python-modules/aws-lambda-builders { };
  
-   baselines = callPackage ../development/python-modules/baselines { };
+   aws-sam-translator = callPackage ../development/python-modules/aws-sam-translator { };
