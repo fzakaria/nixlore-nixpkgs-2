@@ -1,38 +1,62 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacsPackages.consult-gh: init at 20230706.438
-Date: Tue, 15 Aug 2023 02:51:32 +0000
-Message-ID: <249247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacsPackages.power-mode: remove
+Date: Tue, 15 Aug 2023 02:51:33 +0000
+Message-ID: <249247.patch.4c3c4df8c3e5@nixpkgs.nixlore.dev>
+In-Reply-To: <249247@nixpkgs.nixlore.dev>
+References: <249247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249247/commits/4c3c4df8c3e502c2aa2f50cbc1f743ba1fef7375
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Because it was MELPA'd.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249247
-base-commit: 01c84dba9232995ed758ee1de0fc26f56e77bd56
+ .../emacs/elisp-packages/manual-packages.nix  |  2 --
+ .../manual-packages/power-mode/default.nix    | 22 -------------------
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/power-mode/default.nix
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 9ed5f23dead0..7f4aad5df872 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -65,8 +65,6 @@ in
+ 
+   pod-mode = callPackage ./manual-packages/pod-mode { };
+ 
+-  power-mode = callPackage ./manual-packages/power-mode { };
+-
+   prisma-mode = callPackage ./manual-packages/prisma-mode { };
+ 
+   structured-haskell-mode = self.shm;
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/power-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/power-mode/default.nix
+deleted file mode 100644
+index bd6a2996d6e1..000000000000
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/power-mode/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ trivialBuild
+-, fetchFromGitHub
+-, emacs
+-}:
+-
+-trivialBuild rec {
+-  pname = "power-mode";
+-  version = "0.pre+unstable=2021-06-06";
+-
+-  src = fetchFromGitHub {
+-    owner = "elizagamedev";
+-    repo  = "power-mode.el";
+-    rev = "940e0aa36220f863e8f43840b4ed634b464fbdbb";
+-    hash = "sha256-Wy8o9QTWqvH9cP7xsTpF5QSd4mWNIPXJTadoADKeHWY=";
+-  };
+-
+-  meta = {
+-    homepage = "https://github.com/elizagamedev/power-mode.el";
+-    description = "Imbue Emacs with power!";
+-    inherit (emacs.meta) platforms;
+-  };
+-}
