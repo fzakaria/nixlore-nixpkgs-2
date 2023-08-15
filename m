@@ -1,15 +1,15 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver: 22.2.2 -> 23.0.4
-Date: Tue, 15 Aug 2023 08:28:49 +0000
-Message-ID: <232348.c1678587404@nixpkgs.nixlore.dev>
-In-Reply-To: <232348@nixpkgs.nixlore.dev>
-References: <232348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tideways-daemon: init at 1.8.28
+Date: Tue, 15 Aug 2023 17:40:52 +0000
+Message-ID: <232079.c1679346828@nixpkgs.nixlore.dev>
+In-Reply-To: <232079@nixpkgs.nixlore.dev>
+References: <232079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232348#issuecomment-1678587404
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232079#issuecomment-1679346828
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stumbled across this one today and have seen that there is a newer version of dbeaver out, here a PR that bumps it to the newest one without any additional patches necessary (at least locally): https://github.com/NixOS/nixpkgs/pull/249293
+@shyim Do you think you could have a look at this PR at some point?
