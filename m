@@ -1,38 +1,64 @@
-From: "rhousand" <rhousand@users.noreply.github.com>
+From: "Ryan Housand" <rhousand@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gickup: init at 0.10.17
-Date: Tue, 15 Aug 2023 02:02:18 +0000
-Message-ID: <249240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gickup: init at 0.10.17
+Date: Tue, 15 Aug 2023 02:02:19 +0000
+Message-ID: <249240.patch.164b8d48da8e@nixpkgs.nixlore.dev>
+In-Reply-To: <249240@nixpkgs.nixlore.dev>
+References: <249240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249240/commits/164b8d48da8e9e827c4a22ef81c88bc1d0ad2f2d
 X-GitHub-Login: rhousand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ x ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ x ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249240
-base-commit: 848219e767d29102979429a39a3d29e9eb533164
+ pkgs/tools/backup/gickup/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/backup/gickup/default.nix
+
+diff --git a/pkgs/tools/backup/gickup/default.nix b/pkgs/tools/backup/gickup/default.nix
+new file mode 100644
+index 000000000000..d362d8bd5201
+--- /dev/null
++++ b/pkgs/tools/backup/gickup/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "gickup";
++  version = "0.10.17";
++
++  src = fetchFromGitHub {
++    owner = "cooperspencer";
++    repo = "gickup";
++    rev = "v${version}";
++    sha256 = "sha256-tiQmb7bBWb99k23lS+d+YR14y4YeYPWqccl/2DLv7Dk=";
++  };
++
++  vendorSha256 = "sha256-DWGrs/ZKMKgVfwU7W+dktLELbW9Co7cmDy9pWVP5p2w=";
++
++  meta = with lib; {
++    description = "Backup all your repositories with Ease.";
++    homepage = "https://github.com/cooperspencer/gickup";
++    maintainers = with maintainers; [ rhousand ];
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0ce71f677689..83d12091e634 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1734,6 +1734,8 @@ with pkgs;
+ 
+   github-copilot-cli = callPackage ../tools/misc/github-copilot-cli { };
+ 
++  gickup = callPackage ../tools/backup/gickup { };
++
+   gfshare = callPackage ../tools/security/gfshare { };
+ 
+   gh-actions-cache = callPackage ../tools/misc/gh-actions-cache { };
