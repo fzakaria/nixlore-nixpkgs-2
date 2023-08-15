@@ -1,27 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "YarekTyshchenko" <YarekTyshchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparency: init at 1.5.1
-Date: Tue, 15 Aug 2023 11:44:22 +0000
-Message-ID: <249290.rc1294484791@nixpkgs.nixlore.dev>
-In-Reply-To: <249290.rc1294472711@nixpkgs.nixlore.dev>
-References: <249290@nixpkgs.nixlore.dev> <249290.rc1294472711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teams-for-linux: 1.2.8 -> 1.3.2
+Date: Tue, 15 Aug 2023 11:51:21 +0000
+Message-ID: <249081.c1678804372@nixpkgs.nixlore.dev>
+In-Reply-To: <249081@nixpkgs.nixlore.dev>
+References: <249081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249290#discussion_r1294484791
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249081#issuecomment-1678804372
+X-GitHub-Login: YarekTyshchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apparency/default.nix b/pkgs/os-specific/darwin/apparency/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  sourceRoot = "Apparency.app";
-> +
-> +  installPhase = ''
-> +    mkdir -p "$out/Applications/Apparency.app"
-> +    cp -R . "$out/Applications/Apparency.app"
-> +  '';
-> +
-> +  meta = with lib; {
-
-Fixed 👍
+No probs. This is my first contribution and I'd like to get all the details right. Thank you for taking the time to review!
