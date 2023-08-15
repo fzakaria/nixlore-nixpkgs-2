@@ -1,45 +1,50 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "Frederick Schwalbe" <frederick@fschwal.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backport release-23.05: helix: fix UB in diff gutter
-Date: Tue, 15 Aug 2023 23:04:28 +0000
-Message-ID: <249414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helix: fix UB in diff gutter
+Date: Tue, 15 Aug 2023 23:04:29 +0000
+Message-ID: <249414.patch.6a9cb4f7a08c@nixpkgs.nixlore.dev>
+In-Reply-To: <249414@nixpkgs.nixlore.dev>
+References: <249414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249414/commits/6a9cb4f7a08c525ed81e367e261483b4c8bdb736
 X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Applies the fix from #249163 to the release branch. This had to be done manually due to some merge conflicts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Applies https://github.com/helix-editor/helix/pull/7227 as a patch
+until the fix is included in the next release.
 ---
+ pkgs/applications/editors/helix/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Could someone confirm that this definitely does alleviate the bug when cherry-picked to this branch?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/249414
-base-commit: 7015545275881870a520d88d4c12d8a2f220f39b
+diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
+index 1000b700a3e3..b47f7aaceed4 100644
+--- a/pkgs/applications/editors/helix/default.nix
++++ b/pkgs/applications/editors/helix/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, lib, rustPlatform, installShellFiles, makeWrapper, callPackage }:
++{ fetchFromGitHub, fetchpatch, lib, rustPlatform, installShellFiles, makeWrapper, callPackage }:
+ 
+ let
+   version = "23.05";
+@@ -13,13 +13,18 @@ let
+   grammars = callPackage ./grammars.nix { };
+ in rustPlatform.buildRustPackage {
+   inherit src version;
+-
+   pname = "helix";
+   # This release tarball includes source code for the tree-sitter grammars,
+   # which is not ordinarily part of the repository.
+   cargoSha256 = "sha256-/LCtfyDAA2JuioBD/CDMv6OOxM0B9A3PpuVP/YY5oF0=";
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
++  patches = [
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/helix-editor/helix/pull/7227.patch";
++      hash = "sha256-dObMKHNJfc5TODUjZ28TVxuTen02rl8HzcXpFWnhB1k=";
++    })
++  ];
+ 
+   postInstall = ''
+     # We self build the grammar files
