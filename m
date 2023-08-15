@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] debianutils: 5.7 -> 5.8
-Date: Tue, 15 Aug 2023 21:05:26 +0000
-Message-ID: <249390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] debianutils: 5.7 -> 5.8
+Date: Tue, 15 Aug 2023 21:05:27 +0000
+Message-ID: <249318.c1679613770@nixpkgs.nixlore.dev>
+In-Reply-To: <249318@nixpkgs.nixlore.dev>
+References: <249318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249318#issuecomment-1679613770
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #249318.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/249390
-base-commit: 6bd56dd3c88ab7524c66c8442b347bb40253dfc8
+Successfully created backport PR for `release-23.05`:
+- #249390
