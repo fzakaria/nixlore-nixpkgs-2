@@ -1,17 +1,17 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium: 115.0.5790.170 rendering issues
-Date: Tue, 15 Aug 2023 14:59:11 +0000
-Message-ID: <249325.c1679084587@nixpkgs.nixlore.dev>
-In-Reply-To: <249325@nixpkgs.nixlore.dev>
-References: <249325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gdal: introduce a gdalMinimal variant with a smaller closure size
+Date: Tue, 15 Aug 2023 15:03:12 +0000
+Message-ID: <249220.r1578749776@nixpkgs.nixlore.dev>
+In-Reply-To: <249220@nixpkgs.nixlore.dev>
+References: <249220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249325#issuecomment-1679084587
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249220#pullrequestreview-1578749776
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's useful information. Thanks for sharing.
+Approved.
 
-I did try a reboot but that had no effect. I guess the fix was eventually triggered by cache expiring.
+Reviewed-by: FRidh <FRidh@users.noreply.github.com>
