@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyipp: 0.14.2 -> 0.14.3
-Date: Tue, 15 Aug 2023 10:24:06 +0000
-Message-ID: <249282.merged.1692095046@nixpkgs.nixlore.dev>
-In-Reply-To: <249282@nixpkgs.nixlore.dev>
-References: <249282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.dissect: 3.8 -> 3.8.1
+Date: Tue, 15 Aug 2023 10:24:21 +0000
+Message-ID: <249298.c1678721540@nixpkgs.nixlore.dev>
+In-Reply-To: <249298@nixpkgs.nixlore.dev>
+References: <249298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249298#issuecomment-1678721540
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c1178badc7a977b05e2ccf72fed7fca38b23603.
+@ofborg build python311Packages.dissect python311Packages.dissect-target python311Packages.dissect-xfs
