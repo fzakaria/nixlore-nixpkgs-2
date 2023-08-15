@@ -1,45 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "asciimoth" <asciimoth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlc: 1.19.1 -> 1.20.0
-Date: Tue, 15 Aug 2023 05:25:52 +0000
-Message-ID: <249265.patch.7524f7a7b458@nixpkgs.nixlore.dev>
-In-Reply-To: <249265@nixpkgs.nixlore.dev>
-References: <249265@nixpkgs.nixlore.dev>
+Subject: Documentation: Add instructions for updating maintainer's GPG key
+Date: Tue, 15 Aug 2023 05:26:42 +0000
+Message-ID: <249266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249265/commits/7524f7a7b458bd13cf8fee45a6a64a395aad4ec6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249266
+X-GitHub-Login: asciimoth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
 
-diff --git a/pkgs/development/tools/database/sqlc/default.nix b/pkgs/development/tools/database/sqlc/default.nix
-index 0fac85bcad94..dfe0cac81f89 100644
---- a/pkgs/development/tools/database/sqlc/default.nix
-+++ b/pkgs/development/tools/database/sqlc/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
- let
--  version = "1.19.1";
-+  version = "1.20.0";
- in
- buildGoModule {
-   pname = "sqlc";
-@@ -11,11 +11,11 @@ buildGoModule {
-     owner = "kyleconroy";
-     repo = "sqlc";
-     rev    = "v${version}";
--    sha256 = "sha256-xZogHQ44amdhFewovFd1TWrul0wlofUqo46Ay13Mnig=";
-+    sha256 = "sha256-ITW5jIlNoiW7sl6s5jCVRELglauZzSPmAj3PXVpdIGA=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-owH+Gd6K+RzBRhWEs99qQLXV3UWysEkLinEFvzSzXIU=";
-+  vendorHash = "sha256-5ZJPHdjg3QCB/hJ+C7oXSfzBfg0fZ+kFyMXqC7KpJmY=";
- 
-   subPackages = [ "cmd/sqlc" ];
- 
+From [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and/or [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) it is not clear how to update information about the maintainer's GPG key in the maintainer-list.nix.
+Should the update commit be signed with a new key or an old one?
+What should the maintainer do if the old key is revoked or lost?
+
+## Proposal
+
+Describe in [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) the procedure for updating maintainer information for common cases. Including for the GPG key change case.
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249266
