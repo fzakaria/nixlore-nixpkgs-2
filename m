@@ -1,19 +1,15 @@
-From: "ORichterSec" <ORichterSec@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djent: init at 1.0
-Date: Tue, 15 Aug 2023 07:20:24 +0000
-Message-ID: <245719.c1678521451@nixpkgs.nixlore.dev>
-In-Reply-To: <245719@nixpkgs.nixlore.dev>
-References: <245719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt: include qttranslations properly
+Date: Tue, 15 Aug 2023 19:18:22 +0000
+Message-ID: <246022.c1679467242@nixpkgs.nixlore.dev>
+In-Reply-To: <246022@nixpkgs.nixlore.dev>
+References: <246022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245719#issuecomment-1678521451
-X-GitHub-Login: ORichterSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246022#issuecomment-1679467242
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good. Please change `sha256` to `hash`.
-> 
-> Also doesn't cross compile to aarch64 just like https://github.com/NixOS/nixpkgs/pull/245757/files
-
-I have changed the `lib.platforms.all` to `lib.platforms.linux`. The build on darwin does not succeed right now, therefor i excluded it. But the build on aarch64-linux seems to work (https://github.com/NixOS/nixpkgs/pull/245719/checks?check_run_id=15875585518).
+I'm just going to merge this before we accumulate more treewide horkage.
