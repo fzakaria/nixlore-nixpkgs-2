@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Morantoine" <Morantoine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.pylint-venv: add changelog to meta
-Date: Tue, 15 Aug 2023 09:25:36 +0000
-Message-ID: <249305.patch.e26528b4ba17@nixpkgs.nixlore.dev>
-In-Reply-To: <249305@nixpkgs.nixlore.dev>
-References: <249305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 6.27.1 -> 6.29.1, signal-desktop-beta: 6.24.0-beta.1 -> 6.30.0-beta.2
+Date: Tue, 15 Aug 2023 09:26:25 +0000
+Message-ID: <249089.c1678651310@nixpkgs.nixlore.dev>
+In-Reply-To: <249089@nixpkgs.nixlore.dev>
+References: <249089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249305/commits/e26528b4ba172af1ade0acc43d0bc7b44dcfb1df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249089#issuecomment-1678651310
+X-GitHub-Login: Morantoine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint-venv/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Since these are two different packages, maybe split up the commits for signal-desktop and signal-desktop-beta, thank you +1
 
-diff --git a/pkgs/development/python-modules/pylint-venv/default.nix b/pkgs/development/python-modules/pylint-venv/default.nix
-index c7d267fce49f..1ba6e062989a 100644
---- a/pkgs/development/python-modules/pylint-venv/default.nix
-+++ b/pkgs/development/python-modules/pylint-venv/default.nix
-@@ -33,6 +33,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module to make pylint respect virtual environments";
-     homepage = "https://github.com/jgosmann/pylint-venv/";
-+    changelog = "https://github.com/jgosmann/pylint-venv/blob/v${version}/CHANGES.md";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+Sure, done
