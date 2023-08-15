@@ -1,36 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grpc: fix build on darwin-x86_64
-Date: Tue, 15 Aug 2023 03:13:55 +0000
-Message-ID: <249249.patch.b535e9c21a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <249249@nixpkgs.nixlore.dev>
-References: <249249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules: Add declarationPositions
+Date: Tue, 15 Aug 2023 03:18:07 +0000
+Message-ID: <249243.c1678369130@nixpkgs.nixlore.dev>
+In-Reply-To: <249243@nixpkgs.nixlore.dev>
+References: <249243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249249/commits/b535e9c21a0adf7146ed376f3e2b917d792b29d8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249243#issuecomment-1678369130
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/grpc/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+OK, I found another bug: cleverly defined options such as `programs.firefox.nativeMessagingHosts.ff2mpv`and `services.thanos.query.query.max-concurrent` from dynamically generated modules have a null location. This is kind of reasonable; but what should the API actually do here?
 
-diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-index 70034f2d2e4f..e6c812b85a55 100644
---- a/pkgs/development/libraries/grpc/default.nix
-+++ b/pkgs/development/libraries/grpc/default.nix
-@@ -88,8 +88,11 @@ stdenv.mkDerivation rec {
-     export LD_LIBRARY_PATH=$(pwd)''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH
-   '';
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=unknown-warning-option"
--    + lib.optionalString stdenv.isAarch64 "-Wno-error=format-security";
-+  env.NIX_CFLAGS_COMPILE = toString ([
-+    "-Wno-error"
-+  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-+    "-fno-aligned-allocation"
-+  ]);
- 
-   enableParallelBuilds = true;
- 
+I think the most *useful* thing to do is to just use the old file name as a fallback and either: `{file = "blah.nix"; line = 1; column = 1;}`, or `{file = "blah.nix"; line = null; column = null;}`. Thoughts on which one is a better idea?
