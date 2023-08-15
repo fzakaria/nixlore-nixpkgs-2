@@ -1,60 +1,75 @@
 From: "Alexis Praga" <alexis.praga@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] spectra: init at 0.0.11.
-Date: Tue, 15 Aug 2023 12:32:32 +0000
-Message-ID: <249329.patch.0838b6fcce55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pyaml-env: init at 1.2.1
+Date: Tue, 15 Aug 2023 12:32:33 +0000
+Message-ID: <249329.patch.227c6f48b8b4@nixpkgs.nixlore.dev>
 In-Reply-To: <249329@nixpkgs.nixlore.dev>
 References: <249329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249329/commits/0838b6fcce557e9dc7dbd066ad961fdf34687d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249329/commits/227c6f48b8b4c25099da14a0430de4e3f488ab64
 X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependency for multiqc.
+Dependency for multiqc
 ---
- .../python-modules/spectra/default.nix        | 20 +++++++++++++++++++
+ .../python-modules/pyaml-env/default.nix      | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/spectra/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyaml-env/default.nix
 
-diff --git a/pkgs/development/python-modules/spectra/default.nix b/pkgs/development/python-modules/spectra/default.nix
+diff --git a/pkgs/development/python-modules/pyaml-env/default.nix b/pkgs/development/python-modules/pyaml-env/default.nix
 new file mode 100644
-index 000000000000..c6788acfce9c
+index 000000000000..5e5fdc02a660
 --- /dev/null
-+++ b/pkgs/development/python-modules/spectra/default.nix
-@@ -0,0 +1,20 @@
-+{ buildPythonPackage, colormath, fetchPypi, lib }:
++++ b/pkgs/development/python-modules/pyaml-env/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, pyaml
++}:
 +
 +buildPythonPackage rec {
-+  version = "0.0.11";
-+  pname = "spectra";
++  pname = "pyaml_env";
++  version = "1.2.1";
++  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-jrNipRh8tjzuE80BGGeZwMeRo6077FeyeRMuElIXYrg=";
++    hash =  "sha256-bV3JjIyC33Q6EywZbnmWMFDJ/rBbCm8l8613dx09lbA=";
 +  };
-+  doCheck = false;
-+  propagatedBuildInputs = [ colormath ];
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    pyaml
++  ];
++
++  pythonImportsCheck = [ "pyaml" ];
 +
 +  meta = with lib; {
-+    description = "Python library that makes color math, color scales, and color-space conversion easy";
-+    homepage = "https://github.com/jsvine/spectra";
++    description = "Python YAML configuration with environment variables parsing";
++    mainProgram = "pyaml_env";
++    homepage = "https://github.com/mkaranasou/pyaml_env";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ apraga ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7197a85ef138..37cc2101cf1e 100644
+index 37cc2101cf1e..65e500ba49c7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13933,6 +13933,8 @@ self: super: with self; {
+@@ -10370,6 +10370,8 @@ self: super: with self; {
  
-   speaklater3 = callPackage ../development/python-modules/speaklater3 { };
+   pyaml = callPackage ../development/python-modules/pyaml { };
  
-+  spectra = callPackage ../development/python-modules/spectra { };
++  pyaml-env = callPackage ../development/python-modules/pyaml-env { };
 +
-   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
+   pyannotate = callPackage ../development/python-modules/pyannotate { };
  
-   speechbrain = callPackage ../development/python-modules/speechbrain { };
+   pyannote-audio = callPackage ../development/python-modules/pyannote-audio { };
