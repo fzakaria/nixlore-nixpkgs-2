@@ -1,29 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Sun, 13 Aug 2023 19:47:36 +0000
-Message-ID: <240498.rc1292846655@nixpkgs.nixlore.dev>
-In-Reply-To: <240498.rc1281758658@nixpkgs.nixlore.dev>
-References: <240498@nixpkgs.nixlore.dev> <240498.rc1281758658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vcpkg: init at 2023-08-02
+Date: Tue, 15 Aug 2023 00:42:08 +0000
+Message-ID: <240543.c1678272999@nixpkgs.nixlore.dev>
+In-Reply-To: <240543@nixpkgs.nixlore.dev>
+References: <240543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1292846655
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240543#issuecomment-1678272999
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-> @@ -46,23 +88,87 @@ backendStdenv.mkDerivation {
-> [...]
-> +  # The out output leverages the same functionality which backs the `symlinkJoin` function in
-> +  # Nixpkgs:
-> +  # https://github.com/NixOS/nixpkgs/blob/d8b2a92df48f9b08d68b0132ce7adfbdbc1fbfac/pkgs/build-support/trivial-builders/default.nix#L510
-> +  #
-> +  # That should allow us to emulate "fat" default outputs without having to actually create them.
-> +  #
-> +  # It is important that this run after the autoPatchelfHook, otherwise the symlinks in out will reference libraries in lib, creating a circular dependency.
-> +  postPhases = [ "postPatchelf" ];
+While testing more extensively how vcpkg behaves with the package, I noticed a problem: vcpkg has some runtime dependencies to build packages. For example, a package could need autoconf to be built, or perl, or other things. Even if we add them into the path of the vcpkg executable, it is the cmake executable being used by the user's project that is responsible to find those external programs.
 
-`postPhases` is more rare than overriding `buildPhase` certainly. However, it's in the manual as something which can be set to add additional phases beyond the standard ones given to us. (Handy docs link: https://nixos.org/manual/nixpkgs/stable/#ssec-controlling-phases).
+I did some digging around in vcpkg's internals and I can see that `z_vcpkg_find_acquire_program_find_external` doing a normal cmake `find_program`, which ultimately fails if the package was not added the user's shell/flake shell.
 
-Since we need to run it after `patchelf`, which is itself run during an extremely late stage, it felt right to add a custom phase to do the join.
+I'm thinking right now that it might be reasonable to just leave it like that as other package managers also behave the same way. It's just not very user friendly.
