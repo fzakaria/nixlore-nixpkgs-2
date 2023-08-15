@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/haproxy: allow to specify haproxy package
-Date: Tue, 15 Aug 2023 11:38:46 +0000
-Message-ID: <246181.r1578388158@nixpkgs.nixlore.dev>
-In-Reply-To: <246181@nixpkgs.nixlore.dev>
-References: <246181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
+Date: Tue, 15 Aug 2023 12:01:08 +0000
+Message-ID: <246115.rc1294504319@nixpkgs.nixlore.dev>
+In-Reply-To: <246115.rc1293680288@nixpkgs.nixlore.dev>
+References: <246115@nixpkgs.nixlore.dev> <246115.rc1293680288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246181#pullrequestreview-1578388158
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1294504319
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +      pkgs.runCommandLocal name
+> +        {
+> +          json = builtins.toJSON value;
+> +          passAsFile = [ "json" ];
+> +        } ''
+> +        < $jsonPath ${generator}/bin/libconfig-generator > "$out"
+> +      '';
+> +  };
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+That seems to be based on the assumption of a large input, which I hadn't considered. I think correctness still comes first though.
