@@ -1,40 +1,62 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ipympl: unbreak by adding missing dependency
-Date: Tue, 15 Aug 2023 16:20:41 +0000
-Message-ID: <249356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ipympl: unbreak
+Date: Tue, 15 Aug 2023 16:20:42 +0000
+Message-ID: <249356.patch.63c1fb205837@nixpkgs.nixlore.dev>
+In-Reply-To: <249356@nixpkgs.nixlore.dev>
+References: <249356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249356/commits/63c1fb205837723f4c9f1a646e4434a6632d59d3
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package was failing to build due to missing `ipython_genutils` dependency; also added some other dependencies declared in `setup.py` presumably present in the closure but not declared in this expression.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249356
-base-commit: ef44ea0b2c18cb9882513553b1b04a1807c7264e
+ .../python-modules/ipympl/default.nix          | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipympl/default.nix b/pkgs/development/python-modules/ipympl/default.nix
+index f227d5d7c778..9863064f16ea 100644
+--- a/pkgs/development/python-modules/ipympl/default.nix
++++ b/pkgs/development/python-modules/ipympl/default.nix
+@@ -1,9 +1,14 @@
+ { lib
+ , buildPythonPackage
++, pythonOlder
+ , fetchPypi
+ , ipykernel
++, ipython_genutils
+ , ipywidgets
+ , matplotlib
++, numpy
++, pillow
++, traitlets
+ }:
+ 
+ buildPythonPackage rec {
+@@ -11,13 +16,22 @@ buildPythonPackage rec {
+   version = "0.9.3";
+   format = "wheel";
+ 
++  disabled = pythonOlder "3.5";
++
+   src = fetchPypi {
+     inherit pname version format;
+     hash = "sha256-0RPNVYkbr+myfvmbbdERqHvra7KuVQxAQpInIQO+gBM=";
+   };
+ 
+-
+-  propagatedBuildInputs = [ ipykernel ipywidgets matplotlib ];
++  propagatedBuildInputs = [
++    ipykernel
++    ipython_genutils
++    ipywidgets
++    matplotlib
++    numpy
++    pillow
++    traitlets
++  ];
+ 
+   # There are no unit tests in repository
+   doCheck = false;
