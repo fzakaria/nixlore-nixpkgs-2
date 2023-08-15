@@ -1,17 +1,27 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv/stdenv.chapter.md: add information about nix-update-script and nixpkgs-update
-Date: Tue, 15 Aug 2023 14:10:39 +0000
-Message-ID: <249105.r1578644593@nixpkgs.nixlore.dev>
-In-Reply-To: <249105@nixpkgs.nixlore.dev>
-References: <249105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Tue, 15 Aug 2023 14:16:56 +0000
+Message-ID: <249297.rc1294657294@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1294352216@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1294352216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249105#pullrequestreview-1578644593
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294657294
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    autoPatchelfHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    openssl_1_1
+> +    zlib
+> +    setuptools # TODO: Why is this needed?
 
-Reviewed-by: kjeremy <kjeremy@users.noreply.github.com>
+Yes , leaving it like this and removing the why is this needed comment is fine.
