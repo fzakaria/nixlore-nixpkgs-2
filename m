@@ -1,45 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.dissect: 3.8 -> 3.8.1
-Date: Tue, 15 Aug 2023 08:54:16 +0000
-Message-ID: <249298.patch.794044e79d09@nixpkgs.nixlore.dev>
-In-Reply-To: <249298@nixpkgs.nixlore.dev>
-References: <249298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Tue, 15 Aug 2023 08:55:43 +0000
+Message-ID: <249297.rc1294347791@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.patch.453b604d4b99@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.patch.453b604d4b99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249298/commits/794044e79d09a6e370a10ae0268e5f7e0a002ec5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294347791
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect/compare/refs/tags/3.8...3.8.1
+> diff --git a/pkgs/development/python-modules/paddleocr/remove-import-imaug.patch b/pkgs/development/python-modules/paddleocr/remove-import-imaug.patch
+> @@ -0,0 +1,20 @@
+> [...]
+> + from .make_border_map import MakeBorderMap
+> + from .make_shrink_map import MakeShrinkMap
+> + from .random_crop_data import EastRandomCropData, RandomCropImgMask
+> +@@ -30,7 +29,6 @@ from .rec_img_aug import BaseDataAugmentation, RecAug, RecConAug, RecResizeImg,
+> +     RFLRecResizeImg, SVTRRecAug
+> + from .ssl_img_aug import SSLRotateResize
+> + from .randaugment import RandAugment
+> +-from .copy_paste import CopyPaste
 
-Changelog: https://github.com/fox-it/dissect/releases/tag/3.8.1
----
- pkgs/development/python-modules/dissect/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
-index 236371c41b96..01b1907a95df 100644
---- a/pkgs/development/python-modules/dissect/default.nix
-+++ b/pkgs/development/python-modules/dissect/default.nix
-@@ -32,16 +32,16 @@
- 
- buildPythonPackage rec {
-   pname = "dissect";
--  version = "3.8";
-+  version = "3.8.1";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "fox-it";
-     repo = "dissect";
-     rev = "refs/tags/${version}";
--    hash = "sha256-TEzIKEGAp+1QHJtnPp5JhopuVVBNo9/Cwj0z3YcBCcg=";
-+    hash = "sha256-WbKzmLeGsvzFA/bTTCqBEj/unbnzKQFzHFPRG411Cos=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+These are paths from where `imgaug` was being imported. The `IaaAugment` and `CopyPaste` classes are reexported from this file, but unused by the code that runs the actual OCR on images. It probably breaks some of the OCR model creation tooling that PaddleOCR supposedly provides.
