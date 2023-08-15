@@ -1,44 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] gcc: don't use old cross-compiler build a new native compiler
-Date: Tue, 15 Aug 2023 08:57:56 +0000
-Message-ID: <249301@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] default-gcc-version: init
+Date: Tue, 15 Aug 2023 08:57:57 +0000
+Message-ID: <249301.patch.8fcb42683344@nixpkgs.nixlore.dev>
+In-Reply-To: <249301@nixpkgs.nixlore.dev>
+References: <249301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249301/commits/8fcb42683344cf247a28a80db6264ea09f48d692
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #244871
-
-This commit checks for the following situation: we are
-
-- cross-building a native compiler `build!=(host==target)`
-- using a cross-compiler `(build==host)!=target` which is *older than* the compiler being built.
-
-This configuration often fails (see https://github.com/NixOS/nixpkgs/issues/244871 for one example).
-
-We check both the cross-compiler itself as well as the cross-compiler which was used to build the copy of libgcc against which the target libc is linked.
-
-An example of this situation would be
-```
-nix-build -A pkgsCross.aarch64-multiplatform.gcc13
-```
-since the current nixpkgs default version of gcc is `gcc12`.
-
-If you need to cross-build a newer-than-default-gcc-version native compiler for a different platform, you must first build a newer-than-default-gcc-version cross-compiler which targets that platform.  Previously, the user had to figure out how to hack in this upgrade on their own.  The code added by this commit inserts the extra compiler build automatically.  There are fallback `assert`s to warn us if this automation for some reason does not kick in (or you use `.overrideAttrs` to circumvent it).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] powerpc64le-linux
-  - [x] aarch64-linux (cross from `x86_64-linux`)
-  - [ ] mips64el-linux (cross from `x86_64-linux`)
-
+This commit lifts the default gcc version to a top-level attribute
+so it can be overridden.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249301
-base-commit: b1e020dcfeebed911b90f8267053613aaeba3aa3
+ pkgs/top-level/all-packages.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b47c2e749ebf..3bd0a58a4d59 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15597,14 +15597,12 @@ with pkgs;
+ 
+   gbforth = callPackage ../development/compilers/gbforth { };
+ 
+-  inherit (let
+-      num =
+-        if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
+-        else 12;
+-      numS = toString num;
+-    in {
+-      gcc = pkgs.${"gcc${numS}"};
+-      gccFun = callPackage (../development/compilers/gcc + "/${numS}");
++  default-gcc-version =
++    if (with stdenv.targetPlatform; isVc4 || libc == "relibc") then 6
++    else 12;
++  inherit ({
++      gcc = pkgs.${"gcc${toString default-gcc-version}"};
++      gccFun = callPackage (../development/compilers/gcc + "/${toString default-gcc-version}");
+     }) gcc gccFun;
+   gcc-unwrapped = gcc.cc;
+ 
