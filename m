@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: deprecate useHardenedMalloc
-Date: Tue, 15 Aug 2023 16:29:26 +0000
-Message-ID: <248040.c1679258133@nixpkgs.nixlore.dev>
-In-Reply-To: <248040@nixpkgs.nixlore.dev>
-References: <248040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u2ps: init at 1.2
+Date: Tue, 15 Aug 2023 17:18:25 +0000
+Message-ID: <248008.rc1294896785@nixpkgs.nixlore.dev>
+In-Reply-To: <248008.patch.95a20b3f39be@nixpkgs.nixlore.dev>
+References: <248008@nixpkgs.nixlore.dev> <248008.patch.95a20b3f39be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248040#issuecomment-1679258133
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248008#discussion_r1294896785
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/text/u2ps/default.nix b/pkgs/tools/text/u2ps/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    repo = "u2ps";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-sa0CL47PwYVDykxzF8KeWhz7HXAX6jZ0AcfecD+aFyg=";
+> +  };
+> +
+> +  buildInputs = [ ghostscript_headless ];
+> +
+> +  meta = with lib; {
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/66
+Could you please sort the `meta` attributes alphabetically?
