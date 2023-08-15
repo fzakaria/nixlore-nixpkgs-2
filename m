@@ -1,29 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Tue, 15 Aug 2023 15:25:37 +0000
-Message-ID: <249297.rc1294774855@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.patch.453b604d4b99@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.patch.453b604d4b99@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2023 15:25:48 +0000
+Message-ID: <249297.rc1294775273@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1294350028@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1294350028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294774855
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294775273
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
-> @@ -0,0 +1,97 @@
+> diff --git a/pkgs/development/python-modules/paddleocr/requirements-txt.patch b/pkgs/development/python-modules/paddleocr/requirements-txt.patch
+> @@ -0,0 +1,26 @@
 > [...]
-> +  pname = "paddleocr";
-> +  version = "2.7.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "PaddlePaddle";
-> +    repo = "PaddleOCR";
-> +    rev = "df54a7b4223c64a8480380f618fe95de3b8cf73b";
-> +    sha256 = "H8sBu6+ApquJy/Kr56cYuAuBEz3cDTPh1QutfyzDnG4=";
+> + premailer
+> +@@ -16,4 +12,4 @@ openpyxl
+> + attrdict
+> + Polygon3
+> + lanms-neo==1.0.2
+> +-PyMuPDF<1.21.0
+> +\ No newline at end of file
+> ++PyMuPDF
 
-```suggestion
-    hash = "sha256-H8sBu6+ApquJy/Kr56cYuAuBEz3cDTPh1QutfyzDnG4=";
-```
+Oh. Right. My mistake. I had put version 2.7.0.0 in based on what I saw released on pypi, but later found out that the corresponding source code was not n GitHub (yet), so I switched to 2.6 but forgot to change the version.
