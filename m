@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] terraform-providers: update 2023-08-15
-Date: Tue, 15 Aug 2023 07:49:12 +0000
-Message-ID: <249248.merged.1692085752@nixpkgs.nixlore.dev>
-In-Reply-To: <249248@nixpkgs.nixlore.dev>
-References: <249248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.nsz: 4.3.0 -> 4.4.0
+Date: Tue, 15 Aug 2023 07:50:29 +0000
+Message-ID: <249272.r1578112196@nixpkgs.nixlore.dev>
+In-Reply-To: <249272@nixpkgs.nixlore.dev>
+References: <249272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249248
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249272#pullrequestreview-1578112196
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58c6633940a51b9e58eb651c825a396cc18b9599.
+Approved.
+
+LGTM :)
+
+Reviewed-by: eyJhb <eyJhb@users.noreply.github.com>
