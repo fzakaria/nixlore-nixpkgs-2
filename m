@@ -1,17 +1,25 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liberation_ttf_v2: 2.1.0 -> 2.1.5
-Date: Tue, 15 Aug 2023 13:43:11 +0000
-Message-ID: <248865.c1678955580@nixpkgs.nixlore.dev>
-In-Reply-To: <248865@nixpkgs.nixlore.dev>
-References: <248865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veilid: init at 0.1.7
+Date: Tue, 15 Aug 2023 14:37:52 +0000
+Message-ID: <248581.rc1294683909@nixpkgs.nixlore.dev>
+In-Reply-To: <248581.patch.bd69aeb4ed15@nixpkgs.nixlore.dev>
+References: <248581@nixpkgs.nixlore.dev> <248581.patch.bd69aeb4ed15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248865#issuecomment-1678955580
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248581#discussion_r1294683909
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This broke `liberation-fonts-v1`, and by extension libreoffice.
+> diff --git a/pkgs/tools/networking/veilid/default.nix b/pkgs/tools/networking/veilid/default.nix
+> @@ -0,0 +1,55 @@
+> +{ lib
+> +, stdenv
+> +, AppKit
+> +, Security
+> +, fetchFromGitLab
+> +, rustPlatform
+> +, protobuf
 
-Could we catch something like this already before merging? It was fixed quite quickly by #249059, but that fix hasn't propagated to `nixos-unstable`, yet.
+What is protobuf needed for? I made a dev flake for veilid and so far I've only needed capnproto
