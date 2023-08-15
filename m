@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dissect: 3.8 -> 3.8.1
-Date: Tue, 15 Aug 2023 10:22:35 +0000
-Message-ID: <249298.c1678719844@nixpkgs.nixlore.dev>
-In-Reply-To: <249298@nixpkgs.nixlore.dev>
-References: <249298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rokuecp: 0.18.0 -> 0.18.1
+Date: Tue, 15 Aug 2023 10:23:57 +0000
+Message-ID: <249283.merged.1692095037@nixpkgs.nixlore.dev>
+In-Reply-To: <249283@nixpkgs.nixlore.dev>
+References: <249283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249298#issuecomment-1678719844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249283
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I guess nothing is built because `dissect` is a "meta-module".
+Merged into master as 92c20bebccd1300ebc33a2db032082d8356f5445.
