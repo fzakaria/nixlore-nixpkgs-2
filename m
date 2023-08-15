@@ -1,38 +1,75 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.fcitx5: make use of the newly added settings option
-Date: Tue, 15 Aug 2023 00:44:21 +0000
-Message-ID: <249226@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackage.nvidia_x11.settings: nixpkgs-fmt and add opengl runpath
+Date: Tue, 15 Aug 2023 00:44:22 +0000
+Message-ID: <249225.patch.b173e6933336@nixpkgs.nixlore.dev>
+In-Reply-To: <249225@nixpkgs.nixlore.dev>
+References: <249225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249226
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249225/commits/b173e6933336063babec6778232d00fc9f58372e
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 2249c1e5dc72467dda4339a5d92759b6e94eba22)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249226
-base-commit: 467e4c2e93125bf686aba67b04e53baaf3fd6cd8
+ .../os-specific/linux/nvidia-x11/settings.nix | 30 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+index 454a72739b3d..850dd040ac85 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+@@ -1,9 +1,25 @@
+ nvidia_x11: sha256:
+ 
+-{ stdenv, lib, fetchFromGitHub, fetchpatch, pkg-config, m4, jansson, gtk2, dbus, gtk3
+-, libXv, libXrandr, libXext, libXxf86vm, libvdpau
+-, librsvg, wrapGAppsHook
+-, withGtk2 ? false, withGtk3 ? true
++{ stdenv
++, lib
++, fetchFromGitHub
++, fetchpatch
++, pkg-config
++, m4
++, jansson
++, gtk2
++, dbus
++, gtk3
++, libXv
++, libXrandr
++, libXext
++, libXxf86vm
++, libvdpau
++, librsvg
++, wrapGAppsHook
++, addOpenGLRunpath
++, withGtk2 ? false
++, withGtk3 ? true
+ }:
+ 
+ let
+@@ -75,10 +91,10 @@ stdenv.mkDerivation {
+     fi
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config m4 ];
++  nativeBuildInputs = [ pkg-config m4 addOpenGLRunpath ];
+ 
+   buildInputs = [ jansson libXv libXrandr libXext libXxf86vm libvdpau nvidia_x11 gtk2 dbus ]
+-             ++ lib.optionals withGtk3 [ gtk3 librsvg wrapGAppsHook ];
++    ++ lib.optionals withGtk3 [ gtk3 librsvg wrapGAppsHook ];
+ 
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+@@ -106,6 +122,8 @@ stdenv.mkDerivation {
+   postFixup = ''
+     patchelf --set-rpath "$(patchelf --print-rpath $out/bin/$binaryName):$out/lib:${libXv}/lib" \
+       $out/bin/$binaryName
++
++    addOpenGLRunpath $out/bin/$binaryName
+   '';
+ 
+   passthru = {
