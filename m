@@ -1,41 +1,30 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chatgpt-retrieval-plugin: mark broken
-Date: Tue, 15 Aug 2023 07:57:51 +0000
-Message-ID: <249291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chatgpt-retrieval-plugin: mark broken
+Date: Tue, 15 Aug 2023 07:57:52 +0000
+Message-ID: <249291.patch.b7ff25684dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <249291@nixpkgs.nixlore.dev>
+References: <249291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249291/commits/b7ff25684dd52caeb1480dfb50186f0d555f79b5
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The project is not very well maintained and isn't really moving forward. They don't have the concept of optional dependencies, so updating it requires packaging supabase, which requires packaging postgrest ...
-It doesn't look like the project is going in the right direction, so I'm happy to mark the package as broken for now until someone steps up to maintain it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249291
-base-commit: c23971d59051532c698a6d2e32d35b4bc5739db2
+ pkgs/servers/chatgpt-retrieval-plugin/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/chatgpt-retrieval-plugin/default.nix b/pkgs/servers/chatgpt-retrieval-plugin/default.nix
+index b7accc881e61..05f7216209cd 100644
+--- a/pkgs/servers/chatgpt-retrieval-plugin/default.nix
++++ b/pkgs/servers/chatgpt-retrieval-plugin/default.nix
+@@ -63,6 +63,7 @@ python3Packages.buildPythonApplication {
+   };
+ 
+   meta = with lib; {
++    broken = true; # dependencies are not up to date, the project doesn't look well maintained, this doesn't look like it's going in the right direction. I'm happy to handle maintainership to whoever wants to.
+     homepage = "https://github.com/openai/chatgpt-retrieval-plugin";
+     description = "Tool to search and find personal or work documents by asking questions in everyday language";
+     license = licenses.mit;
