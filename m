@@ -1,21 +1,27 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "codifryed" <codifryed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_agate:_3.3.0_=E2=86=92_3.3.1?=
-Date: Tue, 15 Aug 2023 21:31:33 +0000
-Message-ID: <248685.r1579461393@nixpkgs.nixlore.dev>
-In-Reply-To: <248685@nixpkgs.nixlore.dev>
-References: <248685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
+Date: Tue, 15 Aug 2023 21:39:49 +0000
+Message-ID: <248972.rc1295143478@nixpkgs.nixlore.dev>
+In-Reply-To: <248972.patch.0824756d056e@nixpkgs.nixlore.dev>
+References: <248972@nixpkgs.nixlore.dev> <248972.patch.0824756d056e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248685#pullrequestreview-1579461393
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#discussion_r1295143478
+X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix b/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  postInstall = ''
+> +    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.desktop" -t "$out/share/applications/"
+> +    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.metainfo.xml" -t "$out/share/metainfo/"
+> +    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.png" -t "$out/share/icons/hicolor/256x256/apps/"
+> +    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.svg" -t "$out/share/icons/hicolor/scalable/apps/"
+> +  '';
+> +
+> +  dontWrapQtApps = true;
 
-Thank you! IMHO this is ready to merge whenever ofborg has confirmed tests now pass -- it's late evening here so I'll come back to hit the merge button in ~12h, feel free to ping me directly if somehow I forget :)
-
-(or if another committer does a pass on this after ofborg has completed, feel free to press the button in my stead)
-
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Out of curiousity, why is this needed/preferred?
