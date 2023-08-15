@@ -1,45 +1,19 @@
-From: "Alexandre Acebedo" <alexandre@acebedo.fr>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regreet: add support for svg icons
-Date: Tue, 15 Aug 2023 20:06:19 +0000
-Message-ID: <249384.patch.368126c2712a@nixpkgs.nixlore.dev>
-In-Reply-To: <249384@nixpkgs.nixlore.dev>
-References: <249384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.65.0 -> 0.65.1
+Date: Tue, 15 Aug 2023 20:06:32 +0000
+Message-ID: <249331.c1679534249@nixpkgs.nixlore.dev>
+In-Reply-To: <249331@nixpkgs.nixlore.dev>
+References: <249331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249384/commits/368126c2712a8d113422d2f2aeceb3dc24129b1e
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249331#issuecomment-1679534249
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/display-managers/greetd/regreet.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 249331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/display-managers/greetd/regreet.nix b/pkgs/applications/display-managers/greetd/regreet.nix
-index 6cd336821cca..254589c7a43e 100644
---- a/pkgs/applications/display-managers/greetd/regreet.nix
-+++ b/pkgs/applications/display-managers/greetd/regreet.nix
-@@ -2,9 +2,11 @@
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
-+, wrapGAppsHook
- , glib
- , gtk4
- , pango
-+, librsvg
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -22,8 +24,8 @@ rustPlatform.buildRustPackage rec {
- 
-   buildFeatures = [ "gtk4_8" ];
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ glib gtk4 pango ];
-+  nativeBuildInputs = [ pkg-config wrapGAppsHook];
-+  buildInputs = [ glib gtk4 pango librsvg ];
- 
-   meta = with lib; {
-     description = "Clean and customizable greeter for greetd";
+  1 package built:
+
+- portfolio
