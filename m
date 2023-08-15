@@ -1,27 +1,27 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Tue, 15 Aug 2023 14:16:56 +0000
-Message-ID: <249297.rc1294657294@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.rc1294352216@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.rc1294352216@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2023 14:21:27 +0000
+Message-ID: <249297.rc1294663706@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1294350028@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1294350028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294657294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294663706
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/development/python-modules/paddleocr/requirements-txt.patch b/pkgs/development/python-modules/paddleocr/requirements-txt.patch
+> @@ -0,0 +1,26 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    autoPatchelfHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    openssl_1_1
-> +    zlib
-> +    setuptools # TODO: Why is this needed?
+> + premailer
+> +@@ -16,4 +12,4 @@ openpyxl
+> + attrdict
+> + Polygon3
+> + lanms-neo==1.0.2
+> +-PyMuPDF<1.21.0
+> +\ No newline at end of file
+> ++PyMuPDF
 
-Yes , leaving it like this and removing the why is this needed comment is fine.
+Looking at the PR, two packages are missing the format argument. For paddleocr, it should be setuptools i think. Does it still do that if you have the format argument ?
