@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metal-cli: 0.15.0 -> 0.16.0
-Date: Tue, 15 Aug 2023 15:29:40 +0000
-Message-ID: <249351.patch.11c867b60504@nixpkgs.nixlore.dev>
-In-Reply-To: <249351@nixpkgs.nixlore.dev>
-References: <249351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Tue, 15 Aug 2023 15:34:16 +0000
+Message-ID: <249297.rc1294785990@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.patch.072a50540546@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.patch.072a50540546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249351/commits/11c867b605042deb15415397993ad081ed9966d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1294785990
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metal-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +, opencv4
+> +, tkinter
+> +, python-docx
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pdf2docx";
+> +  version = "0.5.6";
 
-diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
-index 313ef80ee4ea..52811b02c435 100644
---- a/pkgs/development/tools/metal-cli/default.nix
-+++ b/pkgs/development/tools/metal-cli/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "metal-cli";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "equinix";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-O/SO4cHcENiecbZoMLNTnT4uQR8NF0N9Xq0pBCwbdy8=";
-+    hash = "sha256-aZzz8KVvvhpdHAQ1QzSafc9Byu7bB9SobFjSad5RVPg=";
-   };
- 
--  vendorHash = "sha256-cq0OH+YeEvflpEfMu3PGumhtbDSmLjAkTYas4m4UVfA=";
-+  vendorHash = "sha256-1pVf5d05zuKmFHTdKnuDKbvKggVea0Z8vppj/hOw1rs=";
- 
-   ldflags = [
-     "-s"
+```suggestion
+  version = "0.5.6";
+  format = "setuptools";
+
+```
