@@ -1,19 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Tue, 15 Aug 2023 03:23:29 +0000
-Message-ID: <247766.c1678372395@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] glibcCross: use a libgcc built separately from gcc
+Date: Tue, 15 Aug 2023 03:27:42 +0000
+Message-ID: <247900.r1577921096@nixpkgs.nixlore.dev>
+In-Reply-To: <247900@nixpkgs.nixlore.dev>
+References: <247900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1678372395
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247900#pullrequestreview-1577921096
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that in theory it should be not possible to build mutter right now without [meson: Update the syprof wrap to 45.alpha and sysprof-6](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3142) (so do mutter 43 and the will-have-to-be-packaged-soon magpie).
+Approved.
 
-Edit: Ugh, I guess `substituteInPlace meson.build --replace "dependency('sysprof-4')" "dependency('sysprof-6')"` should be enough to get our builds pass, if we just want the D-Bus interface path and we don't use the subprojects.
+Build successful, and it fixes the `mbuffer` issue. :tada: I tested it on my armv7l hardware (cross-compiled from x86_64) to be sure.
 
-Edit 2: Pushed.
+I'm also trying to cross-compile my whole armv7l system on this branch, but currently running into build failures on latest master (unrelated to this PR). I'll update if I get a successful build or run into any problems.
+
+I spent some time reading through your commits. I'm not qualified to give these changes a critical review, but it generally looks good to me.
+
+Thank you for your efforts on this and for looking after the core bits of nixpkgs!
+
+Reviewed-by: Majiir <Majiir@users.noreply.github.com>
