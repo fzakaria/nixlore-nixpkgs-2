@@ -1,25 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/install-tools: Add manpages to packages instead of seperating them
-Date: Mon, 14 Aug 2023 22:29:25 +0000
-Message-ID: <248701.r1577677313@nixpkgs.nixlore.dev>
-In-Reply-To: <248701@nixpkgs.nixlore.dev>
-References: <248701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.influxdb: fix after Pandas bump
+Date: Tue, 15 Aug 2023 00:04:05 +0000
+Message-ID: <248967.c1678249436@nixpkgs.nixlore.dev>
+In-Reply-To: <248967@nixpkgs.nixlore.dev>
+References: <248967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248701#pullrequestreview-1577677313
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248967#issuecomment-1678249436
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Done a proofreading. Feel free to commit what you agree with.
-- Tested in a VM
-  - `man <tool>`
-  - `man configuration.nix`
-- Confirmed that we don't seem to have html pages for the nixos-* commands yet. Let's not do that in this pr.
-
-:rocket: Can be merged when suggestions have been considered.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+@fabaff, any chance of getting this merged today?
