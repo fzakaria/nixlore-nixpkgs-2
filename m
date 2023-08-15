@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.casbin: 1.23.0 -> 1.23.1
-Date: Tue, 15 Aug 2023 11:55:42 +0000
-Message-ID: <249317.merged.1692100542@nixpkgs.nixlore.dev>
-In-Reply-To: <249317@nixpkgs.nixlore.dev>
-References: <249317@nixpkgs.nixlore.dev>
+Subject: Re: nixos.photoprism: Rotating images fails.
+Date: Tue, 15 Aug 2023 11:57:36 +0000
+Message-ID: <249120.c1678811506@nixpkgs.nixlore.dev>
+In-Reply-To: <249120@nixpkgs.nixlore.dev>
+References: <249120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249120#issuecomment-1678811506
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32e8028c1c6d16f8783fb226fe1ab5b5cd5603ed.
+I don't think this issue is related to users at all. It is just the sandbox capability is too tight. I can send a PR.
