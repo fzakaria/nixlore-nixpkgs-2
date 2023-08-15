@@ -1,48 +1,193 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gdal: introduce a gdalMinimal variant with a smaller closure size
-Date: Tue, 15 Aug 2023 00:02:49 +0000
-Message-ID: <249220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gdal: introduce 'useMinimalFeatures' flag to reduce closure size
+Date: Tue, 15 Aug 2023 00:02:50 +0000
+Message-ID: <249220.patch.fd60db1e4176@nixpkgs.nixlore.dev>
+In-Reply-To: <249220@nixpkgs.nixlore.dev>
+References: <249220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249220/commits/fd60db1e417646955c51da23110bc7d5e5678ed2
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Summary: GDAL has an atrociously large closure weighing in at over
+1.3GiB. This makes many things such as packaging PostGIS/PostgreSQL
+inside Docker images, or even copying closures, perform pretty poorly.
 
-This is intended to reduce the support burden and closure size of using `gdal`; in contexts like PostGIS, it's possible to expose GDAL (and the one quadrillion lines of code it pulls in) through PostgreSQL. This isn't always desireable; an overlay may want to make some features optional. And even ignoring that, `gdal` is currently incredibly bloated and depends on nearly everything under the sun.
+More importantly, adding unlimited surface area to GDAL is effectively
+a support and maintenance burden. This is one of the major motivators
+of this patch: to make it possible to reduce the number of supported
+raster formats and thus scope support and maintence to specific subsets
+of functionality.
 
-`gdal` versus `gdalMinimal` yields a closure size reduction from 1.1GiB to 430MiB:
-```
-austin@GANON:~/src/nixpkgs$ nix path-info -Srh ./result | tail -1
-/nix/store/g6yblqa0gb1n3s5ndm628fndd0acn4dd-gdal-3.7.1                     1.1G
-austin@GANON:~/src/nixpkgs$ nix path-info -Srh ./result-2 | tail -1
-/nix/store/81i50vd3i5hs8jkkwqyp257y98jjkjqp-gdal-3.7.1                   434.1M
-austin@GANON:~/src/nixpkgs$ 
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249220
-base-commit: b20308c5082474161a4f64ac2487fa5b04c8fc5f
+ pkgs/development/libraries/gdal/default.nix | 123 +++++++++++---------
+ pkgs/top-level/all-packages.nix             |   4 +
+ 2 files changed, 69 insertions(+), 58 deletions(-)
+
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index 4b29d8f61838..77763fe6ccda 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -3,6 +3,9 @@
+ , callPackage
+ , fetchFromGitHub
+ 
++, useMinimalFeatures ? false
++, useTiledb ? (!useMinimalFeatures) && !(stdenv.isDarwin && stdenv.isx86_64)
++
+ , bison
+ , cmake
+ , gtest
+@@ -55,7 +58,6 @@
+ , libspatialite
+ , sqlite
+ , libtiff
+-, useTiledb ? !(stdenv.isDarwin && stdenv.isx86_64)
+ , tiledb
+ , libwebp
+ , xercesc
+@@ -101,63 +103,68 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DGDAL_USE_TILEDB=OFF"
+   ];
+ 
+-  buildInputs = [
+-    armadillo
+-    c-blosc
+-    brunsli
+-    cfitsio
+-    crunch
+-    curl
+-    cryptopp
+-    libdeflate
+-    expat
+-    libgeotiff
+-    geos
+-    giflib
+-    libheif
+-    dav1d  # required by libheif
+-    libaom  # required by libheif
+-    libde265  # required by libheif
+-    rav1e  # required by libheif
+-    x265  # required by libheif
+-    hdf4
+-    hdf5-cpp
+-    libjpeg
+-    json_c
+-    libjxl
+-    libhwy  # required by libjxl
+-    lerc
+-    xz
+-    libxml2
+-    lz4
+-    libmysqlclient
+-    netcdf
+-    openjpeg
+-    openssl
+-    pcre2
+-    libpng
+-    poppler
+-    postgresql
+-    proj
+-    qhull
+-    libspatialite
+-    sqlite
+-    libtiff
+-    gtest
+-  ] ++ lib.optionals useTiledb [
+-    tiledb
+-  ] ++ [
+-    libwebp
+-    zlib
+-    zstd
+-    python3
+-    python3.pkgs.numpy
+-  ] ++ lib.optionals (!stdenv.isDarwin) [
+-    # tests for formats enabled by these packages fail on macos
+-    arrow-cpp
+-    openexr
+-    xercesc
+-  ] ++ lib.optional stdenv.isDarwin libiconv;
++  buildInputs =
++    let
++      tileDbDeps = lib.optionals useTiledb [ tiledb ];
++
++      darwinDeps = lib.optionals stdenv.isDarwin [ libiconv ];
++      nonDarwinDeps = lib.optionals (!stdenv.isDarwin) [
++        # tests for formats enabled by these packages fail on macos
++        arrow-cpp
++        openexr
++        xercesc
++      ];
++    in [
++      armadillo
++      c-blosc
++      brunsli
++      cfitsio
++      crunch
++      curl
++      cryptopp
++      libdeflate
++      expat
++      libgeotiff
++      geos
++      giflib
++      libheif
++      dav1d  # required by libheif
++      libaom  # required by libheif
++      libde265  # required by libheif
++      rav1e  # required by libheif
++      x265  # required by libheif
++      hdf4
++      hdf5-cpp
++      libjpeg
++      json_c
++      libjxl
++      libhwy  # required by libjxl
++      lerc
++      xz
++      libxml2
++      lz4
++      libmysqlclient
++      netcdf
++      openjpeg
++      openssl
++      pcre2
++      libpng
++      poppler
++      postgresql
++      proj
++      qhull
++      libspatialite
++      sqlite
++      libtiff
++      gtest
++      libwebp
++      zlib
++      zstd
++      python3
++      python3.pkgs.numpy
++    ] ++ tileDbDeps
++      ++ darwinDeps
++      ++ nonDarwinDeps;
+ 
+   postInstall = ''
+     wrapPythonPrograms
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90db43fe89bf..e790a9e8d840 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21315,6 +21315,10 @@ with pkgs;
+ 
+   gdal = callPackage ../development/libraries/gdal { };
+ 
++  gdalMinimal = callPackage ../development/libraries/gdal {
++    useMinimalFeatures = true;
++  };
++
+   gdcm = callPackage ../development/libraries/gdcm {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices Cocoa;
+   };
