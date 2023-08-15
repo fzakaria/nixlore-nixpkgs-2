@@ -1,22 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-lsp: 1.14.2 -> 1.16.2
-Date: Tue, 15 Aug 2023 09:51:06 +0000
-Message-ID: <248825.rc1294399156@nixpkgs.nixlore.dev>
-In-Reply-To: <248825.rc1294260229@nixpkgs.nixlore.dev>
-References: <248825@nixpkgs.nixlore.dev> <248825.rc1294260229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: re-add USE_SYSTEM_FREETYPE functionality
+Date: Tue, 15 Aug 2023 09:51:22 +0000
+Message-ID: <248753.c1678678561@nixpkgs.nixlore.dev>
+In-Reply-To: <248753@nixpkgs.nixlore.dev>
+References: <248753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248825#discussion_r1294399156
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248753#issuecomment-1678678561
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
-> @@ -7,41 +7,47 @@
->  , fetchurl
->  , lib
->  , ocaml
-> +, version ? "1.16.2"
-
-This is fine but the default value is wrong: it must be computed from the value of `ocaml.version`.
+I could successfully build and run. It didn't crash like before.
