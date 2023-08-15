@@ -1,8 +1,8 @@
 From: "averyvigolo" <averyvigolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pihole: init at various
-Date: Tue, 15 Aug 2023 22:24:46 +0000
-Message-ID: <224881.closed.1692138286@nixpkgs.nixlore.dev>
+Date: Tue, 15 Aug 2023 22:27:08 +0000
+Message-ID: <224881.reopened.1692138428@nixpkgs.nixlore.dev>
 In-Reply-To: <224881@nixpkgs.nixlore.dev>
 References: <224881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
