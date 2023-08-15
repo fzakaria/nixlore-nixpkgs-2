@@ -1,53 +1,45 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: budgie-desktop will not build with mutter 45 / libmutter-13
-Date: Tue, 15 Aug 2023 04:48:42 +0000
-Message-ID: <249261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mashumaro: 3.8.1 -> 3.9
+Date: Tue, 15 Aug 2023 04:51:05 +0000
+Message-ID: <249254.c1678424872@nixpkgs.nixlore.dev>
+In-Reply-To: <249254@nixpkgs.nixlore.dev>
+References: <249254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249261
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249254#issuecomment-1678424872
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 249254` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- Build budgie.budgie-desktop on the [`gnome`](https://github.com/NixOS/nixpkgs/tree/gnome) branch.
+  4 packages failed to build:
 
-### Build log
+- python310Packages.dbt-snowflake
+- python310Packages.dbt-snowflake.dist
+- python311Packages.dbt-snowflake
+- python311Packages.dbt-snowflake.dist
 
-```
-Run-time dependency libmutter-12 found: NO (tried pkgconfig and cmake)
-Run-time dependency libmutter-11 found: NO (tried pkgconfig and cmake)
-Run-time dependency libmutter-10 found: NO (tried pkgconfig)
+  20 packages built:
 
-src/wm/meson.build:45:21: ERROR: Dependency "libmutter-10" not found, tried pkgconfig
-
-A full log can be found at /build/source/build/meson-logs/meson-log.txt
-```
-
-### Additional context
-
-Solution will be one of:
-
-1. Pin mutter to 43 (we already have one for Pantheon, we also pinned gnome-settings-daemon).
-2. Pin mutter to 44.
-3. Package and use magpie (requires unreleased budgie-desktop commits).
-
-Note that in my experience old mutter / mutter forks can (still) have run-time issues when using new GLib (or I-don't-know-what), previous examples (when I tried mutter 42.9 and GLib 2.76) are [this crash](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2955) and [this log spam](https://gitlab.gnome.org/GNOME/mutter/-/issues/2566) and it will be a nice idea to actually test the desktop on the `gnome` branch. No need to rush to a decision but according to GNOME's [schedule](https://wiki.gnome.org/FortyFive) the release should happen in a month.
-
-These MRs might help if you have build issues with sysprof:
-
-- [build: Fix Sysprof interface path with split sysprof package](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2572)
-- [meson: Update the sysprof wrap to 45.alpha and sysprof-6](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3142)
-
-### Notify maintainers
-
-@FedericoSchonborn
-
-### Metadata
-
-*No response.*
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/249261
+- dbt (python310Packages.dbt-core)
+- dbt.dist (python310Packages.dbt-core.dist)
+- python310Packages.dbt-bigquery
+- python310Packages.dbt-bigquery.dist
+- python310Packages.dbt-postgres
+- python310Packages.dbt-postgres.dist
+- python310Packages.dbt-redshift
+- python310Packages.dbt-redshift.dist
+- python310Packages.mashumaro
+- python310Packages.mashumaro.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.dbt-core
+- python311Packages.dbt-core.dist
+- python311Packages.dbt-postgres
+- python311Packages.dbt-postgres.dist
+- python311Packages.dbt-redshift
+- python311Packages.dbt-redshift.dist
+- python311Packages.mashumaro
+- python311Packages.mashumaro.dist
