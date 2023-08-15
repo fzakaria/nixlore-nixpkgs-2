@@ -1,38 +1,109 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawterm: macosx metal support
-Date: Tue, 15 Aug 2023 00:48:29 +0000
-Message-ID: <249229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawterm: macosx metal support
+Date: Tue, 15 Aug 2023 00:48:30 +0000
+Message-ID: <249229.patch.ad0bbf0c1e53@nixpkgs.nixlore.dev>
+In-Reply-To: <249229@nixpkgs.nixlore.dev>
+References: <249229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249229/commits/ad0bbf0c1e5313af430ce2a74d9c480ff7d57618
 X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249229
-base-commit: 848219e767d29102979429a39a3d29e9eb533164
+ pkgs/tools/admin/drawterm/default.nix | 42 ++++++++++++++++++---------
+ 1 file changed, 29 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
+index 32421a62da59..78bd5813ea49 100644
+--- a/pkgs/tools/admin/drawterm/default.nix
++++ b/pkgs/tools/admin/drawterm/default.nix
+@@ -5,6 +5,7 @@
+ , installShellFiles
+ , makeWrapper
+ , xorg
++, darwin
+ , pkg-config
+ , wayland-scanner
+ , pipewire
+@@ -15,16 +16,19 @@
+ , pulseaudio
+ , config
+ }:
++let
++  plat = if stdenv.targetPlatform.isDarwin then "osx-cocoa" else config;
++in
+ 
+ stdenv.mkDerivation {
+   pname = "drawterm";
+-  version = "unstable-2023-06-27";
++  version = "unstable-2023-08-14";
+ 
+   src = fetchFrom9Front {
+     owner = "plan9front";
+     repo = "drawterm";
+-    rev = "36debf46ac184a22c6936345d22e4cfad995948c";
+-    hash = "sha256-ebqw1jqeRC0FWeUIO/HaEovuwzU6+B48TjZbVJXByvA=";
++    rev = "0085f650ef3f481692b52c5389a3483421834998";
++    hash = "sha256-AiXyMc9M3dwcyaJe4dKe2ClOAAGH6DgZP7s8pNVrXU8=";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -32,15 +36,17 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ installShellFiles ] ++ {
+     linux = [ pkg-config wayland-scanner ];
+     unix = [ makeWrapper ];
+-  }."${config}" or (throw "unsupported CONF");
++    osx-cocoa = [ makeWrapper ];
++  }."${plat}" or (throw "unsupported CONF");
+ 
+   buildInputs = {
+     linux = [ pipewire wayland wayland-protocols libxkbcommon wlr-protocols ];
+-    unix = [ xorg.libX11 xorg.libXt ];
+-  }."${config}" or (throw "unsupported CONF");
++    unix = with xorg; [ libX11 libXt ];
++    osx-cocoa = with darwin.apple_sdk.frameworks; [ Metal Cocoa QuartzCore ];
++  }."${plat}" or (throw "unsupported CONF");
+ 
+-  # TODO: macos
+-  makeFlags = [ "CONF=${config}" ];
++  makeFlags = [ "CONF=${plat}" ]
++    ++ lib.optional (plat == "osx-cocoa") "CC=clang";
+ 
+   installPhase = {
+     linux = ''
+@@ -52,17 +58,27 @@ stdenv.mkDerivation {
+       install -Dm755 -t $out/bin/ drawterm.bin
+       makeWrapper ${pulseaudio}/bin/padsp $out/bin/drawterm --add-flags $out/bin/drawterm.bin
+     '';
+-  }."${config}" or (throw "unsupported CONF") + ''
++    osx-cocoa = ''
++      mkdir -p $out/{Applications,bin}
++      mv drawterm gui-cocoa/drawterm.app/
++      mv gui-cocoa/drawterm.app $out/Applications/
++      makeWrapper $out/Applications/drawterm.app/drawterm $out/bin/drawterm
++    '';
++  }."${plat}" or (throw "unsupported CONF") + ''
+     installManPage drawterm.1
+   '';
+ 
+   passthru.updateScript = unstableGitUpdater { shallowClone = false; };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Connect to Plan 9 CPU servers from other operating systems.";
+     homepage = "https://drawterm.9front.org/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ luc65r moody ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ luc65r moody ];
++    # Use config instead of plat here so drawterm-wayland fails to build for darwin
++    platforms = with lib; {
++      unix = platforms.all;
++      linux = platforms.linux;
++    }."${config}" or (throw "unsupported CONF");
+   };
+ }
