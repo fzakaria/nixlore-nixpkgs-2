@@ -1,27 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/influxdb2: automatic initial setup and nixos tests
-Date: Wed, 16 Aug 2023 11:52:52 +0000
-Message-ID: <249211.rc1295779458@nixpkgs.nixlore.dev>
-In-Reply-To: <249211.rc1295762280@nixpkgs.nixlore.dev>
-References: <249211@nixpkgs.nixlore.dev> <249211.rc1295762280@nixpkgs.nixlore.dev>
+Subject: Re: chromium: 115.0.5790.170 rendering issues
+Date: Wed, 16 Aug 2023 11:55:12 +0000
+Message-ID: <249325.c1680466339@nixpkgs.nixlore.dev>
+In-Reply-To: <249325@nixpkgs.nixlore.dev>
+References: <249325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#discussion_r1295779458
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249325#issuecomment-1680466339
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
-> @@ -53,6 +110,57 @@ in
-> [...]
-> +          if test -e "$STATE_DIRECTORY/.first_startup"; then
-> +            ${getExe pkgs.influxdb2-cli} setup \
-> +              --configs-path /dev/null \
-> +              --org ${escapeShellArg initCfg.organization} \
-> +              --bucket ${escapeShellArg initCfg.bucket} \
-> +              --username ${escapeShellArg initCfg.username} \
-> +              --password "$(< ${escapeShellArg initCfg.passwordFile})" \
-> +              --token "$(< ${escapeShellArg initCfg.tokenFile})" \
-
-Also we can (and should IMO) make use of `LoadCredential`.
+Thanks for the cross reference @emilylange I agree.
