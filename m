@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "vegaelle" <vegaelle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] commitizen: 2.42.1 -> 3.5.2
-Date: Wed, 16 Aug 2023 04:42:14 +0000
-Message-ID: <238521.closed.1692160934@nixpkgs.nixlore.dev>
-In-Reply-To: <238521@nixpkgs.nixlore.dev>
-References: <238521@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch on unstable
+Date: Wed, 16 Aug 2023 10:05:50 +0000
+Message-ID: <238101.c1680324297@nixpkgs.nixlore.dev>
+In-Reply-To: <238101@nixpkgs.nixlore.dev>
+References: <238101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238521
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1680324297
+X-GitHub-Login: vegaelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I’m having the same issue, on wayland (sway) and a AMD GPU. None of the workarounds listed in this thread are working for me, and if I run steam in a X11 session, it works without problem.
