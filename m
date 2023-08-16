@@ -1,74 +1,29 @@
-From: "hulr" <hulr@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cava: 0.9.0 -> 0.9.1
-Date: Wed, 16 Aug 2023 19:01:34 +0000
-Message-ID: <249598.patch.677f85296c2e@nixpkgs.nixlore.dev>
-In-Reply-To: <249598@nixpkgs.nixlore.dev>
-References: <249598@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] eslint_d: add meta.mainProgram
+Date: Wed, 16 Aug 2023 19:01:35 +0000
+Message-ID: <249597.patch.628a6fb5b9bc@nixpkgs.nixlore.dev>
+In-Reply-To: <249597@nixpkgs.nixlore.dev>
+References: <249597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249598/commits/677f85296c2ec7e2cf2e0e183f1ccff19926debd
-X-GitHub-Login: hulr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249597/commits/628a6fb5b9bc71c62121ea6bfb515ad811bd86b4
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/karlstav/cava/releases/tag/0.9.1
 ---
- pkgs/applications/audio/cava/default.nix | 36 +++++++++++++++++-------
- 1 file changed, 26 insertions(+), 10 deletions(-)
+ pkgs/development/tools/eslint_d/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/audio/cava/default.nix b/pkgs/applications/audio/cava/default.nix
-index 1e8b3047de72..87d1b3ba9d8b 100644
---- a/pkgs/applications/audio/cava/default.nix
-+++ b/pkgs/applications/audio/cava/default.nix
-@@ -1,9 +1,25 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, alsa-lib, fftw,
--  libpulseaudio, ncurses, iniparser }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, alsa-lib
-+, fftw
-+, iniparser
-+, libpulseaudio
-+, ncurses
-+, pkgconf
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "cava";
--  version = "0.9.0";
-+  version = "0.9.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "karlstav";
-+    repo = "cava";
-+    rev = version;
-+    hash = "sha256-W/2B9iTcO2F2vHQzcbg/6pYBwe+rRNfADdOiw4NY9Jk=";
-+  };
- 
-   buildInputs = [
-     alsa-lib
-@@ -13,14 +29,14 @@ stdenv.mkDerivation rec {
-     iniparser
-   ];
- 
--  src = fetchFromGitHub {
--    owner = "karlstav";
--    repo = "cava";
--    rev = version;
--    sha256 = "sha256-mIgkvgVcbRdE29lSLojIzIsnwZgnQ+B2sgScDWrLyd8=";
--  };
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkgconf
-+  ];
- 
--  nativeBuildInputs = [ autoreconfHook ];
-+  preAutoreconf = ''
-+    echo ${version} > version
-+  '';
- 
-   meta = with lib; {
-     description = "Console-based Audio Visualizer for Alsa";
+diff --git a/pkgs/development/tools/eslint_d/default.nix b/pkgs/development/tools/eslint_d/default.nix
+index abaf5857cf79..a49dbfdefc7a 100644
+--- a/pkgs/development/tools/eslint_d/default.nix
++++ b/pkgs/development/tools/eslint_d/default.nix
+@@ -20,5 +20,6 @@ buildNpmPackage rec {
+     homepage = "github.com/mantoni/eslint_d.js";
+     license = licenses.mit;
+     maintainers = [ maintainers.ehllie ];
++    mainProgram = "eslint_d";
+   };
+ }
