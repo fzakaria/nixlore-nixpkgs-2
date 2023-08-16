@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] file: 5.44 -> 5.45
-Date: Wed, 16 Aug 2023 04:59:54 +0000
-Message-ID: <247040.merged.1692161994@nixpkgs.nixlore.dev>
-In-Reply-To: <247040@nixpkgs.nixlore.dev>
-References: <247040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.janestreet: 0.15 -> 0.16
+Date: Wed, 16 Aug 2023 06:21:41 +0000
+Message-ID: <247022.rc1295427869@nixpkgs.nixlore.dev>
+In-Reply-To: <247022.patch.4e17705ac534@nixpkgs.nixlore.dev>
+References: <247022@nixpkgs.nixlore.dev> <247022.patch.4e17705ac534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247040
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247022#discussion_r1295427869
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ffe4cde3b76946e0f4dfe1ef6f0421ce28643c59.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -747,6 +752,40 @@ let
+> [...]
+> +          piqi-ocaml = self.piqi-ocaml.override { inherit piqi; };
+> +        };
+> +
+> +      ppx_bap = callPackage ../development/ocaml-modules/ppx_bap { };
+> +
+> +      torch = callPackage ../development/ocaml-modules/torch {
+> +        inherit (pkgs.python3Packages) torch;
+> +      };
+
+Please leave `torch` alone (see #249474).
