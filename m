@@ -1,121 +1,115 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ideamaker: remove after being marked broken for over 18 months
-Date: Wed, 16 Aug 2023 17:52:18 +0000
-Message-ID: <249582.patch.a3529827e233@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] jucipp: remove after being marked broken for over 18 months
+Date: Wed, 16 Aug 2023 17:52:19 +0000
+Message-ID: <249582.patch.cf4c2790b862@nixpkgs.nixlore.dev>
 In-Reply-To: <249582@nixpkgs.nixlore.dev>
 References: <249582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249582/commits/a3529827e233b06f11970e98318a717fad83649e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249582/commits/cf4c2790b862a9b822c2555bd5400b9a276b9dea
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit 1d00429e59300942c7c74d69c18a91be1f9ca66b by Luke Granger-Brown on 2021-05-02 (commited on 2021-05-02)
+It was marked in commit e42a282a1aee07c962e79080464aa28bf035f479 by Sandro Jäckel on 2021-03-19 (commited on 2021-03-19)
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/applications/misc/ideamaker/default.nix | 79 --------------------
+ pkgs/applications/editors/jucipp/default.nix | 73 --------------------
  pkgs/top-level/all-packages.nix              |  2 -
- 2 files changed, 81 deletions(-)
- delete mode 100644 pkgs/applications/misc/ideamaker/default.nix
+ 2 files changed, 75 deletions(-)
+ delete mode 100644 pkgs/applications/editors/jucipp/default.nix
 
-diff --git a/pkgs/applications/misc/ideamaker/default.nix b/pkgs/applications/misc/ideamaker/default.nix
+diff --git a/pkgs/applications/editors/jucipp/default.nix b/pkgs/applications/editors/jucipp/default.nix
 deleted file mode 100644
-index 619a821a32c6..000000000000
---- a/pkgs/applications/misc/ideamaker/default.nix
+index 01ab62c6de4f..000000000000
+--- a/pkgs/applications/editors/jucipp/default.nix
 +++ /dev/null
-@@ -1,79 +0,0 @@
--{ stdenv
--, autoPatchelfHook
--, curl
--, dpkg
--, fetchurl
--, gcc
--, lib
--, libGLU
--, libcork
--, makeDesktopItem
--, qt5
--, quazip
--, zlib
--}:
+@@ -1,73 +0,0 @@
+-{ lib, stdenv, fetchgit, dconf, gtksourceview3, at-spi2-core, gtksourceviewmm,
+-  boost, libepoxy, cmake, aspell, llvmPackages, libgit2, pkg-config, pcre,
+-  libXdmcp, libxkbcommon, libpthreadstubs, wrapGAppsHook, aspellDicts, gtkmm3,
+-  coreutils, glibc, dbus, openssl, libxml2, gnumake, ctags }:
+-
 -stdenv.mkDerivation rec {
--  pname = "ideamaker";
--  version = "4.0.1";
--
--  src = fetchurl {
--    # N.B. Unfortunately ideamaker adds a number after the patch number in
--    # their release scheme which is not referenced anywhere other than in
--    # the download URL. Because of this, I have chosen to not use ${version}
--    # and just handwrite the correct values in the following URL, hopefully
--    # avoiding surprises for the next person that comes to update this
--    # package.
--    url = "https://download.raise3d.com/ideamaker/release/4.0.1/ideaMaker_4.0.1.4802-ubuntu_amd64.deb";
--    sha256 = "0a1jcakdglcr4kz0kyq692dbjk6aq2yqcp3i6gzni91k791h49hp";
--  };
--
--  nativeBuildInputs = [ autoPatchelfHook dpkg qt5.wrapQtAppsHook ];
--  buildInputs = [
--    curl
--    gcc.cc.lib
--    libGLU
--    libcork
--    qt5.qtbase
--    qt5.qtserialport
--    quazip
--    zlib
--  ];
--
--  unpackPhase = ''
--    runHook preUnpack
--    dpkg-deb -x $src .
--    runHook postUnpack
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/{bin,share/pixmaps}
--
--    cp usr/lib/x86_64-linux-gnu/ideamaker/ideamaker $out/bin
--    ln -s "${desktopItem}/share/applications" $out/share/
--    cp usr/share/ideamaker/icons/ideamaker-icon.png $out/share/pixmaps/${pname}.png
--
--    runHook postInstall
--  '';
--
--  desktopItem = makeDesktopItem {
--    name = pname;
--    exec = pname;
--    icon = pname;
--    desktopName = "Ideamaker";
--    genericName = meta.description;
--    categories = [ "Utility" "Viewer" "Engineering" ];
--    mimeTypes = [ "application/sla" ];
--  };
+-  pname = "juicipp";
+-  version = "1.2.3";
 -
 -  meta = with lib; {
--    homepage = "https://www.raise3d.com/ideamaker/";
--    description = "Raise3D's 3D slicer software";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ lovesegfault ];
--    broken = true;  # Segfaults on startup.
+-    homepage = "https://github.com/cppit/jucipp";
+-    description = "A lightweight, platform independent C++-IDE with support for C++11, C++14, and experimental C++17 features depending on libclang version";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ xnwdd ];
+-    # error: token ""1.1"" is not valid in preprocessor expression
+-    # TODO: fix pname being different from the attribute name
+-    broken = true;
 -  };
+-
+-  src = fetchgit {
+-    url = "https://github.com/cppit/jucipp.git";
+-    rev = "refs/tags/v${version}";
+-    deepClone = true;
+-    sha256 = "0xp6ijnrggskjrvscp204bmdpz48l5a8nxr9abp17wni6akb5wiq";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config wrapGAppsHook cmake ];
+-  buildInputs = [
+-    dbus
+-    openssl
+-    libxml2
+-    gtksourceview3
+-    at-spi2-core
+-    pcre
+-    libepoxy
+-    boost
+-    libXdmcp
+-    aspell
+-    libgit2
+-    libxkbcommon
+-    gtkmm3
+-    libpthreadstubs
+-    gtksourceviewmm
+-    llvmPackages.clang.cc
+-    llvmPackages.lldb
+-    dconf
+-  ];
+-
+-
+-  lintIncludes = let
+-    p = "arguments.emplace_back(\"-I";
+-    e = "\");";
+-    v = lib.getVersion llvmPackages.clang;
+-  in
+-    p+llvmPackages.libcxx.dev+"/include/c++/v1"+e
+-    +p+llvmPackages.clang-unwrapped.lib+"/lib/clang/"+v+"/include/"+e
+-    +p+glibc.dev+"/include"+e;
+-
+-  preConfigure = ''
+-    sed -i 's|liblldb LIBLLDB_LIBRARIES|liblldb LIBNOTHING|g' CMakeLists.txt
+-    sed -i 's|> arguments;|> arguments; ${lintIncludes}|g' src/source_clang.cc
+-  '';
+-  cmakeFlags = [ "-DLIBLLDB_LIBRARIES=${lib.makeLibraryPath [ llvmPackages.lldb ]}/liblldb.so" ];
+-  postInstall = ''
+-    mv $out/bin/juci $out/bin/.juci
+-    makeWrapper "$out/bin/.juci" "$out/bin/juci" \
+-      --set PATH "${lib.makeBinPath [ ctags coreutils llvmPackages.clang.cc cmake gnumake llvmPackages.clang.bintools llvmPackages.clang ]}" \
+-      --set NO_AT_BRIDGE 1 \
+-      --set ASPELL_CONF "dict-dir ${aspellDicts.en}/lib/aspell"
+-  '';
+-
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2f89fdc520c6..dfd52a337d2f 100644
+index dfd52a337d2f..fae85630591e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32620,8 +32620,6 @@ with pkgs;
+@@ -9504,8 +9504,6 @@ with pkgs;
  
-   id3v2 = callPackage ../applications/audio/id3v2 { };
+   jove = callPackage ../applications/editors/jove { };
  
--  ideamaker = libsForQt5.callPackage ../applications/misc/ideamaker { };
+-  jucipp = callPackage ../applications/editors/jucipp { };
 -
-   identity = callPackage ../applications/graphics/identity { };
+   jugglinglab = callPackage ../tools/misc/jugglinglab { };
  
-   ifenslave = callPackage ../os-specific/linux/ifenslave { };
+   jupp = callPackage ../applications/editors/jupp { };
