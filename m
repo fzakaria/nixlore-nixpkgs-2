@@ -1,29 +1,29 @@
-From: "bbhoss" <bbhoss@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.certifi: 2023.05.07 -> 2023.07.22
-Date: Wed, 16 Aug 2023 17:19:03 +0000
-Message-ID: <249462.c1680995735@nixpkgs.nixlore.dev>
-In-Reply-To: <249462@nixpkgs.nixlore.dev>
-References: <249462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-burn: unstable-2021-04-29 -> unstable-2023-04-13
+Date: Wed, 16 Aug 2023 17:34:28 +0000
+Message-ID: <249554.rc1296233497@nixpkgs.nixlore.dev>
+In-Reply-To: <249554.patch.6a9e12d552a5@nixpkgs.nixlore.dev>
+References: <249554@nixpkgs.nixlore.dev> <249554.patch.6a9e12d552a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249462#issuecomment-1680995735
-X-GitHub-Login: bbhoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249554#discussion_r1296233497
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Update certifi, resolving [CVE-2023-37920](https://github.com/advisories/GHSA-xqr8-7jwr-rhp7).
-> 
-> That shouldn't affect us, since:
-> 
-> ```
->   postPatch = ''
->     # Use our system-wide ca-bundle instead of the bundled one
->     rm -v "certifi/cacert.pem"
->     ln -snvf "${cacert}/etc/ssl/certs/ca-bundle.crt" "certifi/cacert.pem"
->   '';
-> ```
-> 
-> and #245750
+> diff --git a/pkgs/applications/misc/gpu-burn/default.nix b/pkgs/applications/misc/gpu-burn/default.nix
+> @@ -1,45 +1,64 @@
+> [...]
+> +  cudapath = symlinkJoin {
+> +    name = "cuda-deps";
+> +    paths = with cudaPackages; [
+> +      cuda_cudart
+> +      cuda_nvcc
+> +      libcublas
+> +    ];
+> +  };
 
-thanks for mentioning that @ajs124. glad it's not a real security issue then. still, my container scanner is detecting this CVE as being present, likely it's just checking the certifi version number. i'm sure I'm not the only one affected so maybe it should still be bumped.
+Looking at the readme, we could drop `symlinkJoin` and pass `makeFlags = [ "LDFLAGS=-L..." "CFLAGS=-I... NVCCFLAGS=-ccbin..." ]` instead. This way we probably would eliminate e.g. nvcc from the runtime closure
+
+I don't mind the current way though
