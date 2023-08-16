@@ -1,40 +1,68 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] playerctl: support cross compilation
-Date: Wed, 16 Aug 2023 10:52:26 +0000
-Message-ID: <249512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] playerctl: support cross compilation
+Date: Wed, 16 Aug 2023 10:52:27 +0000
+Message-ID: <249512.patch.67df31a8984a@nixpkgs.nixlore.dev>
+In-Reply-To: <249512@nixpkgs.nixlore.dev>
+References: <249512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249512/commits/67df31a8984ab3067af5b65446d2808b0aedadc6
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-documentation build requires an emulator when cross compiling; pass `withDocs = false` to disable.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+documentation build requires an emulator when cross compiling;
+pass `withDocs = false` to disable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249512
-base-commit: 33d44f01508ebece5e5dfce3d1584ecc3964702f
+ pkgs/tools/audio/playerctl/default.nix | 31 +++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/audio/playerctl/default.nix b/pkgs/tools/audio/playerctl/default.nix
+index b28ab390e01c..8740c273eef3 100644
+--- a/pkgs/tools/audio/playerctl/default.nix
++++ b/pkgs/tools/audio/playerctl/default.nix
+@@ -1,4 +1,17 @@
+-{ lib, stdenv, meson, ninja, fetchFromGitHub, glib, pkg-config, gtk-doc, docbook_xsl, gobject-introspection }:
++{ lib
++, stdenv
++, buildPackages
++, docbook_xsl
++, fetchFromGitHub
++, glib
++, gobject-introspection
++, gtk-doc
++, meson
++, mesonEmulatorHook
++, ninja
++, pkg-config
++, withDocs ? stdenv.hostPlatform.emulatorAvailable buildPackages
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "playerctl";
+@@ -11,10 +24,22 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-OiGKUnsKX0ihDRceZoNkcZcEAnz17h2j2QUOSVcxQEY=";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config gtk-doc docbook_xsl gobject-introspection ];
++  nativeBuildInputs = [
++    docbook_xsl
++    gobject-introspection
++    gtk-doc
++    meson
++    ninja
++    pkg-config
++  ] ++ lib.optionals (withDocs && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
++  ];
+   buildInputs = [ glib ];
+ 
+-  mesonFlags = [ "-Dbash-completions=true" ];
++  mesonFlags = [
++    "-Dbash-completions=true"
++    (lib.mesonBool "gtk-doc" withDocs)
++  ];
+ 
+   meta = with lib; {
+     description = "Command-line utility and library for controlling media players that implement MPRIS";
