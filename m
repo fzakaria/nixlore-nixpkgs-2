@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/35] Merge staging-next-23.05 into staging-23.05
-Date: Wed, 16 Aug 2023 18:00:57 +0000
-Message-ID: <249583.patch.447213b8b747@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/35] postgresql_11: 11.20 -> 11.21
+Date: Wed, 16 Aug 2023 18:00:58 +0000
+Message-ID: <249583.patch.b17e349bed28@nixpkgs.nixlore.dev>
 In-Reply-To: <249583@nixpkgs.nixlore.dev>
 References: <249583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249583/commits/447213b8b7472c62665c79045986e493493ee60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249583/commits/b17e349bed28d73ff6f9fd71349df1a4fe48b18d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 447213b8b7472c62665c79045986e493493ee60b is a merge and has no patch of its own.]
+https://www.postgresql.org/docs/release/11.21/
+(cherry picked from commit 1ee0ac674f22d44fe2c4010a852a17ca8dc39d06)
+---
+ pkgs/servers/sql/postgresql/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 0df5b97cf3cf..c37b831303a7 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -289,10 +289,12 @@ let
+   };
+ 
+   mkPackages = self: {
++    # TODO: remove ahead of 23.11 branchoff
++    # "PostgreSQL 11 will stop receiving fixes on November 9, 2023"
+     postgresql_11 = self.callPackage generic {
+-      version = "11.20";
++      version = "11.21";
+       psqlSchema = "11.1"; # should be 11, but changing it is invasive
+-      hash = "sha256-PXyIgvZKfphTSgRCV9/uerrXelt9oSUI2F1yK5i1rM4=";
++      hash = "sha256-B7CDdHHV3XeyUWazRxjzuhCBa2rWHmkeb8VHzz/P+FA=";
+       this = self.postgresql_11;
+       thisAttr = "postgresql_11";
+       inherit self;
