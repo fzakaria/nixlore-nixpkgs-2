@@ -1,24 +1,18 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.worldengine fix
-Date: Wed, 16 Aug 2023 12:56:28 +0000
-Message-ID: <248573.rc1295854339@nixpkgs.nixlore.dev>
-In-Reply-To: <248573.rc1295485814@nixpkgs.nixlore.dev>
-References: <248573@nixpkgs.nixlore.dev> <248573.rc1295485814@nixpkgs.nixlore.dev>
+Subject: Re: `dockerTools.mergeImages` fails during `cp -R --no-clobber inputs/*/* image/`
+Date: Wed, 16 Aug 2023 13:16:30 +0000
+Message-ID: <248616.c1680587692@nixpkgs.nixlore.dev>
+In-Reply-To: <248616@nixpkgs.nixlore.dev>
+References: <248616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248573#discussion_r1295854339
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248616#issuecomment-1680587692
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyplatec/default.nix b/pkgs/development/python-modules/pyplatec/default.nix
-> @@ -13,11 +13,14 @@ buildPythonPackage rec {
->      sha256 = "0kqx33flcrrlipccmqs78d14pj5749bp85b6k5fgaq2c7yzz02jg";
->    };
->  
-> +  patches = [
-> +    ./flags.patch
-> +  ];
+> Might happen that someone is overlaying old coreutils
 
-I copied the way the old versions did it, not sure why they removed the flag, but env.NIX_CFLAGS_COMPILE works too so I changed the fix. But the build failure doesn't seem to be GCC specific (it breaks C++17 rules) so I didn't make it optional.
+True, but then apparently they have a legacy software problem, in which case they should use overrides only where it is necessary, instead of a blanket override in an overlay. It is not realistic to expect all of Nixpkgs to work with arbitrary changes.
+The cost of such compat logic isn't worth it; certainly not in this case, until proven otherwise. If they contribute a full time maintainer it is worth it, and if they have a legacy software problem they probably can.
