@@ -1,42 +1,81 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "Leandro Reina" <leandro.reina@ororatech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cobs: init at 1.2.0
-Date: Wed, 16 Aug 2023 11:49:25 +0000
-Message-ID: <249524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.cobs: init at 1.2.0
+Date: Wed, 16 Aug 2023 11:49:26 +0000
+Message-ID: <249524.patch.0c517cc8109e@nixpkgs.nixlore.dev>
+In-Reply-To: <249524@nixpkgs.nixlore.dev>
+References: <249524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249524/commits/0c517cc8109e10e4856c864e6814205bcbc277f3
 X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the cobs python package.
-
-~Depends on #249520~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross compiled from x86_64-linux)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249524
-base-commit: b83164e5fa8700ffbe9f9902868da305fb5c1be8
+ .../python-modules/cobs/default.nix           | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cobs/default.nix
+
+diff --git a/pkgs/development/python-modules/cobs/default.nix b/pkgs/development/python-modules/cobs/default.nix
+new file mode 100644
+index 000000000000..4ea171d94291
+--- /dev/null
++++ b/pkgs/development/python-modules/cobs/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "cobs";
++  version = "1.2.0";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-2TsQtTcNyIaJYK77cK2x9zpOYQexaRgwekru79PtuPY=";
++  };
++
++  checkPhase = ''
++    runHook preCheck
++
++    python -m cobs.cobs.test
++    python -m cobs.cobsr.test
++
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [
++    "cobs"
++    "cobs.cobs"
++    "cobs.cobsr"
++  ];
++
++  meta = with lib; {
++    description = "Python functions for encoding and decoding COBS";
++    longDescription = ''
++      COBS is a method of encoding a packet of bytes into a form that contains no bytes with value zero (0x00). The input packet of bytes can contain bytes in the full range of 0x00 to 0xFF. The COBS encoded packet is guaranteed to generate packets with bytes only in the range 0x01 to 0xFF. Thus, in a communication protocol, packet boundaries can be reliably delimited with 0x00 bytes.
++    '';
++    homepage = "https://github.com/cmcqueen/cobs-python/";
++    license = licenses.mit;
++    maintainers = [ teams.ororatech ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 446eccfa1955..45d17225dffd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1977,6 +1977,8 @@ self: super: with self; {
+ 
+   cock = callPackage ../development/python-modules/cock { };
+ 
++  cobs = callPackage ../development/python-modules/cobs { };
++
+   class-doc = callPackage ../development/python-modules/class-doc { };
+ 
+   cliche = callPackage ../development/python-modules/cliche { };
