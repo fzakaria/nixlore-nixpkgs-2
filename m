@@ -1,13 +1,13 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Wed, 16 Aug 2023 14:55:02 +0000
-Message-ID: <249297.rc1296042668@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.patch.e8036dd191c1@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.patch.e8036dd191c1@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 14:55:51 +0000
+Message-ID: <249297.rc1296043789@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1296042668@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1296042668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1296042668
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1296043789
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    };
 
-```suggestion
-    };
+See https://github.com/NixOS/nixpkgs/pull/249297#issuecomment-1680769951
+Maybe I can just add:
+
+```nix
+{
     aarch64-linux = {
-        ....
+      platform = "";
+      hashes = {cp39 = ""; cp310 = "";};
     };
+}
 ```
-just adding this here so we don't forget.
-I think the ... are not so obscure, but let me know if you need more detailed advice.
-(The reason is that ofborg will not be happy without all the main platforms being addressed or or explicitely disabled).
