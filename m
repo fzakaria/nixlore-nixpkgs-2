@@ -1,15 +1,17 @@
-From: "BeneSim" <BeneSim@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium: 115.0.5790.170 rendering issues
-Date: Wed, 16 Aug 2023 07:57:20 +0000
-Message-ID: <249325.c1680139601@nixpkgs.nixlore.dev>
-In-Reply-To: <249325@nixpkgs.nixlore.dev>
-References: <249325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensc: add patch for CVE-2023-2977
+Date: Wed, 16 Aug 2023 08:03:39 +0000
+Message-ID: <249403.r1580026462@nixpkgs.nixlore.dev>
+In-Reply-To: <249403@nixpkgs.nixlore.dev>
+References: <249403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249325#issuecomment-1680139601
-X-GitHub-Login: BeneSim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249403#pullrequestreview-1580026462
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much, struggled with this for days :+1:
+Approved.
+
+Reviewed-by: michaeladler <michaeladler@users.noreply.github.com>
