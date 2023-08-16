@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microsoft-edge 114.0.1823.79 -> 115.0.190.188
-Date: Tue, 15 Aug 2023 19:46:50 +0000
-Message-ID: <246633.merged.1692128810@nixpkgs.nixlore.dev>
-In-Reply-To: <246633@nixpkgs.nixlore.dev>
-References: <246633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] file: 5.44 -> 5.45
+Date: Wed, 16 Aug 2023 04:59:54 +0000
+Message-ID: <247040.merged.1692161994@nixpkgs.nixlore.dev>
+In-Reply-To: <247040@nixpkgs.nixlore.dev>
+References: <247040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246633
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247040
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ed9856be002a730234a1a1ed9dcd9dd10cbdb40.
+Merged into staging as ffe4cde3b76946e0f4dfe1ef6f0421ce28643c59.
