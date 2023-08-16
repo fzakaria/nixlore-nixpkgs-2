@@ -1,123 +1,73 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] nile: init at 1.0.0
-Date: Wed, 16 Aug 2023 18:05:50 +0000
-Message-ID: <249584.patch.4d5658d7bd41@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] heroic: 2.8.0 -> 2.9.1
+Date: Wed, 16 Aug 2023 18:05:51 +0000
+Message-ID: <249584.patch.0e012f05c757@nixpkgs.nixlore.dev>
 In-Reply-To: <249584@nixpkgs.nixlore.dev>
 References: <249584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249584/commits/4d5658d7bd41b4d4fa5dbc2b2992dba58dc37cdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249584/commits/0e012f05c757c66d8d8f03bb165028afd1b2cc12
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Now also depends upon nile.
 ---
- pkgs/games/nile/default.nix     | 84 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/games/nile/default.nix
+ pkgs/games/heroic/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/games/nile/default.nix b/pkgs/games/nile/default.nix
-new file mode 100644
-index 000000000000..beb444ae11ec
---- /dev/null
-+++ b/pkgs/games/nile/default.nix
-@@ -0,0 +1,84 @@
-+{ lib
-+, writeScript
-+, buildPythonApplication
-+, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+, requests
-+, protobuf
-+, pycryptodome
-+, zstandard
-+, json5
-+, platformdirs
-+, cacert
-+}:
-+
-+buildPythonApplication rec {
-+  pname = "nile";
-+  version = "1.0.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "imLinguin";
-+    repo = "nile";
-+    rev = "f5f3b96f6483c59cfc646afbda6e97cb0bd94778";
-+    hash = "sha256-HibY3U9/MibEDwHY+YiErW/pz6qwtps8wwjhznTISgA=";
-+  };
-+
-+  disabled = pythonOlder "3.8";
-+
-+  propagatedBuildInputs = [
-+    setuptools
-+    requests
-+    protobuf
-+    pycryptodome
-+    zstandard
-+    json5
-+    platformdirs
-+  ];
-+
-+  pyprojectAppendix = ''
-+    [tool.setuptools.packages.find]
-+    include = ["nile*"]
-+  '';
-+
-+  postPatch = ''
-+    echo "$pyprojectAppendix" >> pyproject.toml
-+  '';
-+
-+  pythonImportsCheck = [ "nile" ];
-+
-+  meta = with lib; {
-+    description = "Unofficial Amazon Games client";
-+    homepage = "https://github.com/imLinguin/nile";
-+    license = with licenses; [ gpl3 ];
-+    maintainers = with maintainers; [ aidalgol ];
-+  };
-+
-+  # Upstream does not create git tags when bumping the version, so we have to
-+  # extract it from the source code on the main branch.
-+  passthru.updateScript = writeScript "gogdl-update-script" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell -i bash -p curl gnused jq common-updater-scripts
-+    set -eou pipefail;
-+
-+    owner=imLinguin
-+    repo=nile
-+    path='nile/__init__.py'
-+
-+    version=$(
-+      curl --cacert "${cacert}/etc/ssl/certs/ca-bundle.crt" \
-+      https://raw.githubusercontent.com/$owner/$repo/main/$path |
-+      sed -n 's/^\s*version\s*=\s*"\([0-9]\.[0-9]\.[0-9]\)"\s*$/\1/p')
-+
-+    commit=$(curl --cacert "${cacert}/etc/ssl/certs/ca-bundle.crt" \
-+      https://api.github.com/repos/$owner/$repo/commits?path=$path |
-+      jq -r '.[0].sha')
-+
-+    update-source-version \
-+      ${pname} \
-+      "$version" \
-+      --file=./pkgs/games/nile/default.nix \
-+      --rev=$commit
-+  '';
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 877a88a0ff10..45d23ae6da23 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37600,6 +37600,8 @@ with pkgs;
+diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+index 1baf9cbf8163..94ca8329ffdd 100644
+--- a/pkgs/games/heroic/default.nix
++++ b/pkgs/games/heroic/default.nix
+@@ -10,23 +10,24 @@
+ , electron
+ , gogdl
+ , legendary-gl
++, nile
+ }:
  
-   nexuiz = callPackage ../games/nexuiz { };
+ let appName = "heroic";
+ in stdenv.mkDerivation rec {
+   pname = "heroic-unwrapped";
+-  version = "2.8.0";
++  version = "2.9.1";
  
-+  nile = python3Packages.callPackage ../games/nile { };
-+
-   ninvaders = callPackage ../games/ninvaders { };
+   src = fetchFromGitHub {
+     owner = "Heroic-Games-Launcher";
+     repo = "HeroicGamesLauncher";
+     rev = "v${version}";
+-    hash = "sha256-AZwJRBkWuzBPT+ADVHabiK2KRXe6clZFa0IO99BO2Wk=";
++    hash = "sha256-1FtAcp6cG2qRfWrAgCOQ87DzMvszqqhObfSzepezBGc=";
+   };
  
-   njam = callPackage ../games/njam { };
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-xiLK0D9+oL2UMD7b/9htOQJEpYCNayKW+KJ/vNVCgsw=";
++    hash = "sha256-KEzTjtoBcHNJxC/7W/Bft75JZuZUSHieOOAwhbr5d3s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -74,7 +75,11 @@ in stdenv.mkDerivation rec {
+     chmod -R u+w "$out/share/${appName}/public/bin" "$out/share/${appName}/build/bin"
+     rm -rf "$out/share/${appName}/public/bin" "$out/share/${appName}/build/bin"
+     mkdir -p "$out/share/${appName}/build/bin/${binPlatform}"
+-    ln -s "${gogdl}/bin/gogdl" "${legendary-gl}/bin/legendary" "$out/share/${appName}/build/bin/${binPlatform}"
++    ln -s \
++      "${gogdl}/bin/gogdl" \
++      "${legendary-gl}/bin/legendary" \
++      "${nile}"/bin/nile \
++      "$out/share/${appName}/build/bin/${binPlatform}"
+ 
+     makeWrapper "${electron}/bin/electron" "$out/bin/heroic" \
+       --inherit-argv0 \
+@@ -92,7 +97,7 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "A Native GOG and Epic Games Launcher for Linux, Windows and Mac";
++    description = "A Native GOG, Epic, and Amazon Games Launcher for Linux, Windows and Mac";
+     homepage = "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher";
+     changelog = "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases";
+     license = licenses.gpl3Only;
