@@ -1,30 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.dvc-data: 2.13.1 -> 2.14.0
-Date: Wed, 16 Aug 2023 06:51:59 +0000
-Message-ID: <249481.patch.f4220f727ac9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.dvclive: 2.13.1 -> 2.14.0
+Date: Wed, 16 Aug 2023 06:52:00 +0000
+Message-ID: <249481.patch.a0d05d644a0b@nixpkgs.nixlore.dev>
 In-Reply-To: <249481@nixpkgs.nixlore.dev>
 References: <249481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249481/commits/f4220f727ac95f733109c31741981fa48bdc2e73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249481/commits/a0d05d644a0b4ba099e1df2e6748a9a961336089
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/iterative/dvc-data/releases/tag/2.14.0
+Changelog: https://github.com/iterative/dvclive/releases/tag/2.14.0
 ---
- pkgs/development/python-modules/dvc-data/default.nix | 4 ++--
+ pkgs/development/python-modules/dvclive/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dvc-data/default.nix b/pkgs/development/python-modules/dvc-data/default.nix
-index 9dfcbd400da7..d59d7361408b 100644
---- a/pkgs/development/python-modules/dvc-data/default.nix
-+++ b/pkgs/development/python-modules/dvc-data/default.nix
+diff --git a/pkgs/development/python-modules/dvclive/default.nix b/pkgs/development/python-modules/dvclive/default.nix
+index a2d501bfa156..187d66999079 100644
+--- a/pkgs/development/python-modules/dvclive/default.nix
++++ b/pkgs/development/python-modules/dvclive/default.nix
 @@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "dvc-data";
+   pname = "dvclive";
 -  version = "2.13.1";
 +  version = "2.14.0";
    format = "pyproject";
@@ -34,8 +34,8 @@ index 9dfcbd400da7..d59d7361408b 100644
      owner = "iterative";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-RmUwo7NcbDjRf+sVgthno+ZvxXhMDwmoTfiN7cJM/5s=";
-+    hash = "sha256-tXUGQI3TwBEHW+wxNn14zUx6PhzAwe5NX+78JIdTI5c=";
+-    hash = "sha256-g2pRr8a+Rp2zIoB+Mmrb99nfbhrEQKTmJ6lfOOqiCrs=";
++    hash = "sha256-aFES2+ZpbrVoMbIOW73ec1HD/tKhKTiZ0tAIV5vx/OQ=";
    };
  
    SETUPTOOLS_SCM_PRETEND_VERSION = version;
