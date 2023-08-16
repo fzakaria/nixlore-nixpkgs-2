@@ -1,43 +1,86 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.msgspec: 0.18.0 -> 0.18.1
-Date: Wed, 16 Aug 2023 21:37:39 +0000
-Message-ID: <249627.patch.5a747c08443d@nixpkgs.nixlore.dev>
-In-Reply-To: <249627@nixpkgs.nixlore.dev>
-References: <249627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.emoji: 2.7.0 -> 2.8.0
+Date: Wed, 16 Aug 2023 21:43:27 +0000
+Message-ID: <249625.c1681308701@nixpkgs.nixlore.dev>
+In-Reply-To: <249625@nixpkgs.nixlore.dev>
+References: <249625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249627/commits/5a747c08443daff0a2626ad73d98f67a9b5adc74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249625#issuecomment-1681308701
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jcrist/msgspec/compare/refs/tags/0.18.0...0.18.1
+Result of `nixpkgs-review pr 249625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/jcrist/msgspec/releases/tag/0.18.1
----
- pkgs/development/python-modules/msgspec/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  10 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/python-modules/msgspec/default.nix b/pkgs/development/python-modules/msgspec/default.nix
-index 2c3a0b153e43..89ccbb63ff60 100644
---- a/pkgs/development/python-modules/msgspec/default.nix
-+++ b/pkgs/development/python-modules/msgspec/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "msgspec";
--  version = "0.18.0";
-+  version = "0.18.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "jcrist";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-FZq8SEtn/p7x43Je2d0gIGDi8S4uz4cdV0KkQecCFT4=";
-+    hash = "sha256-cacwbl5JYqQGXhdt/F0nhX032GCw8RwFi0XBsn7dlq0=";
-   };
- 
-   # Requires libasan to be accessible
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+
+  2 packages failed to build:
+
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+
+  50 packages built:
+
+- deltachat-cursed
+- deltachat-cursed.dist
+- dinghy (python310Packages.dinghy)
+- dinghy.dist (python310Packages.dinghy.dist)
+- home-assistant-component-tests.google
+- home-assistant-component-tests.local_calendar
+- home-assistant-component-tests.rainbird
+- komikku
+- libretranslate (python310Packages.libretranslate)
+- libretranslate.dist (python310Packages.libretranslate.dist)
+- ntfy
+- ntfy.dist
+- octoprint
+- octoprint.dist
+- opsdroid
+- opsdroid.dist
+- python310Packages.argos-translate-files
+- python310Packages.argos-translate-files.dist
+- python310Packages.argostranslate
+- python310Packages.argostranslate.dist
+- python310Packages.emoji
+- python310Packages.emoji.dist
+- python310Packages.gcal-sync
+- python310Packages.gcal-sync.dist
+- python310Packages.ical
+- python310Packages.ical.dist
+- python310Packages.locationsharinglib
+- python310Packages.locationsharinglib.dist
+- python310Packages.pyrainbird
+- python310Packages.pyrainbird.dist
+- python310Packages.stanza
+- python310Packages.stanza.dist
+- python310Packages.translatehtml
+- python310Packages.translatehtml.dist
+- python311Packages.dinghy
+- python311Packages.dinghy.dist
+- python311Packages.emoji
+- python311Packages.emoji.dist
+- python311Packages.gcal-sync
+- python311Packages.gcal-sync.dist
+- python311Packages.ical
+- python311Packages.ical.dist
+- python311Packages.locationsharinglib
+- python311Packages.locationsharinglib.dist
+- python311Packages.pyrainbird
+- python311Packages.pyrainbird.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- terraform-compliance
+- terraform-compliance.dist
