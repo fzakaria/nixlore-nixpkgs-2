@@ -1,40 +1,79 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.datefinder: init at 0.7.3
-Date: Wed, 16 Aug 2023 14:42:41 +0000
-Message-ID: <249552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.datefinder: init at 0.7.3
+Date: Wed, 16 Aug 2023 14:42:42 +0000
+Message-ID: <249552.patch.26d2c8bbea35@nixpkgs.nixlore.dev>
+In-Reply-To: <249552@nixpkgs.nixlore.dev>
+References: <249552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249552/commits/26d2c8bbea353c87461a91cdf056e8facded5418
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add Python package `datefinder`: https://pypi.org/project/datefinder.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249552
-base-commit: 1e95ab3b7161b86cd6a011b815db7b346d31c232
+ .../python-modules/datefinder/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/datefinder/default.nix
+
+diff --git a/pkgs/development/python-modules/datefinder/default.nix b/pkgs/development/python-modules/datefinder/default.nix
+new file mode 100644
+index 000000000000..938f25ee1d70
+--- /dev/null
++++ b/pkgs/development/python-modules/datefinder/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, python-dateutil
++, pytz
++, regex
++}:
++
++buildPythonPackage rec {
++  pname = "datefinder";
++  version = "0.7.3";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "akoumjian";
++    repo = "datefinder";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-uOSwS+mHgbvEL+rTfs4Ax9NvJnhYemxFVqqDssy2i7g=";
++  };
++
++  propagatedBuildInputs = [
++    regex
++    pytz
++    python-dateutil
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "datefinder" ];
++
++  meta = {
++    description = "Extract datetime objects from strings";
++    homepage = "https://github.com/akoumjian/datefinder";
++    license = lib.licenses.mit;
++    maintainers = lib.teams.deshaw.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ae5a5da09ff4..2234757e9f59 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2463,6 +2463,8 @@ self: super: with self; {
+ 
+   datauri = callPackage ../development/python-modules/datauri { };
+ 
++  datefinder = callPackage ../development/python-modules/datefinder { };
++
+   dateparser = callPackage ../development/python-modules/dateparser { };
+ 
+   datetime = callPackage ../development/python-modules/datetime { };
