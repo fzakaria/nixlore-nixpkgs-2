@@ -1,27 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-cursor: init at 2.0.0
-Date: Wed, 16 Aug 2023 17:04:27 +0000
-Message-ID: <249423.rc1296199914@nixpkgs.nixlore.dev>
-In-Reply-To: <249423.rc1296195816@nixpkgs.nixlore.dev>
-References: <249423@nixpkgs.nixlore.dev> <249423.rc1296195816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "ncdu: 2.2.2 -> 2.3"
+Date: Wed, 16 Aug 2023 17:14:35 +0000
+Message-ID: <249380.c1680984147@nixpkgs.nixlore.dev>
+In-Reply-To: <249380@nixpkgs.nixlore.dev>
+References: <249380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249423#discussion_r1296199914
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249380#issuecomment-1680984147
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/google-cursor/default.nix b/pkgs/data/icons/google-cursor/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share/icons
-> +    cp -r GoogleDot-* $out/share/icons
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "An opensource cursor theme inspired by Google.";
-
-I'll amend my commit with that later today, thanks.
+no reasoning given for revert. wrong branch. feel free to fix and reopen, but this change isn't useful, as is.
