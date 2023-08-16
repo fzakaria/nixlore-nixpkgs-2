@@ -1,15 +1,27 @@
-From: "raehik" <raehik@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: default GHC 9.2 -> 9.4, Stackage 21 and hackage update
-Date: Tue, 15 Aug 2023 10:24:52 +0000
-Message-ID: <240387.c1678722036@nixpkgs.nixlore.dev>
-In-Reply-To: <240387@nixpkgs.nixlore.dev>
-References: <240387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
+Date: Wed, 16 Aug 2023 17:40:53 +0000
+Message-ID: <240498.rc1296239658@nixpkgs.nixlore.dev>
+In-Reply-To: <240498.rc1281621946@nixpkgs.nixlore.dev>
+References: <240498@nixpkgs.nixlore.dev> <240498.rc1281621946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240387#issuecomment-1678722036
-X-GitHub-Login: raehik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1296239658
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`text-icu` and dependency errors on it should be fixed once cabal2nix uses https://github.com/NixOS/cabal2nix/commit/0365d9b77086d26ca5197fb48019cedbb0dce5d2 (unsure if it's connected to the Hackage release)
+> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
+> @@ -54,3 +54,52 @@ for your specific card(s).
+> [...]
+> +For CUDA redistributables:
+> +
+> +1. Go to NVIDIA's index of CUDA redistributables: <https://developer.download.nvidia.com/compute/cuda/redist/>
+> +2. Copy the `redistrib_*.json` corresponding to the release to `pkgs/development/compilers/cudatoolkit/redist/manifests`.
+> +3. Generate the `redistrib_features_*.json` file by running:
+> +
+> +    ```bash
+> +    nix run github:ConnorBaker/cuda-redist-find-features -- <path to manifest>
+
+No, definitely not a blocker
