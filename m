@@ -1,90 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: firewalld pkg support inside networking option (only iptables and nftables are supported) or please create services.firewalld with options
-Date: Wed, 16 Aug 2023 20:14:51 +0000
-Message-ID: <249609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sokol: unstable-2022-06-13 -> unstable-2023-08-04
+Date: Wed, 16 Aug 2023 20:16:36 +0000
+Message-ID: <249610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249609
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249610
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Metadata**
+## Description of changes
 
-* homepage URL: https://mynixos.com/nixpkgs/option/networking.firewall.package
+Simple version bump, `sokol` is designed to use the latest version of the header and shouldn't contain any breaking changes.
 
-```
-networking.firewall = {
-   enable = true
-   package = pkgs.firewalld;
-};
-```
+## Things done
 
-```
-[xol@f32219db85cad7598ad495297a3e1b08:~]  sudo nixos-rebuild switch
-building Nix...
-building the system configuration...
-these 14 derivations will be built:
-  /nix/store/35hnzjwwdbjxyxs14qq5bhxw6yy5pj66-system-path.drv
-  /nix/store/s1j18nvb2gwpj1h8da4kak74l0ng0nv5-dbus-1.drv
-  /nix/store/wmr6s1hbna2wwsyxxzzn3wkglxylj9ja-X-Restart-Triggers.drv
-  /nix/store/73gwp7w8a5j476gjhszmvhacpx7jsdwf-unit-dbus.service.drv
-  /nix/store/qndv8rh9g5928lhpg0f1d9h4c4xxpjz9-X-Restart-Triggers.drv
-  /nix/store/c679lvk2wsxklvxg0gagx66qif23am1z-unit-polkit.service.drv
-  /nix/store/y76xz0lzkhyabn7xgzxzfr6s1incvd7g-unit-accounts-daemon.service.drv
-  /nix/store/qx4hl7mskp3b14yfk8ckzwf2h44xqz1w-system-units.drv
-  /nix/store/5v69sfxs0c6z0ndqgbzyngjjl6cibvly-system-crontab.drv
-  /nix/store/s134l18218knz6zf0dv9qri5ksjlwzmw-crontabs.drv
-  /nix/store/9lwbbzcdwapv3ww2qwshpgjhknmrnd6h-unit-dbus.service.drv
-  /nix/store/ygf8gq6bw0j0k85aijm8kzb9k1mzjysk-user-units.drv
-  /nix/store/55lnr4kw4r8xqgwqa1977r8syrcc5389-etc.drv
-  /nix/store/x4fk72agkl6jn5im4pkk52aaqxdvil9z-nixos-system-f32219db85cad7598ad495297a3e1b08-23.11pre514857.caac0eb6bdca.drv
-building '/nix/store/35hnzjwwdbjxyxs14qq5bhxw6yy5pj66-system-path.drv'...
-created 16308 symlinks in user environment
-gtk-update-icon-cache: Cache file created successfully.
-building '/nix/store/qndv8rh9g5928lhpg0f1d9h4c4xxpjz9-X-Restart-Triggers.drv'...
-building '/nix/store/s1j18nvb2gwpj1h8da4kak74l0ng0nv5-dbus-1.drv'...
-building '/nix/store/5v69sfxs0c6z0ndqgbzyngjjl6cibvly-system-crontab.drv'...
-building '/nix/store/y76xz0lzkhyabn7xgzxzfr6s1incvd7g-unit-accounts-daemon.service.drv'...
-building '/nix/store/wmr6s1hbna2wwsyxxzzn3wkglxylj9ja-X-Restart-Triggers.drv'...
-building '/nix/store/s134l18218knz6zf0dv9qri5ksjlwzmw-crontabs.drv'...
-building '/nix/store/c679lvk2wsxklvxg0gagx66qif23am1z-unit-polkit.service.drv'...
-building '/nix/store/73gwp7w8a5j476gjhszmvhacpx7jsdwf-unit-dbus.service.drv'...
-building '/nix/store/9lwbbzcdwapv3ww2qwshpgjhknmrnd6h-unit-dbus.service.drv'...
-building '/nix/store/qx4hl7mskp3b14yfk8ckzwf2h44xqz1w-system-units.drv'...
-building '/nix/store/ygf8gq6bw0j0k85aijm8kzb9k1mzjysk-user-units.drv'...
-building '/nix/store/55lnr4kw4r8xqgwqa1977r8syrcc5389-etc.drv'...
-building '/nix/store/x4fk72agkl6jn5im4pkk52aaqxdvil9z-nixos-system-f32219db85cad7598ad495297a3e1b08-23.11pre514857.caac0eb6bdca.drv'...
-stopping the following units: accounts-daemon.service
-activating the configuration...
-setting up /etc...
-reloading user units for xol...
-setting up tmpfiles
-reloading the following units: dbus.service
-restarting the following units: polkit.service
-starting the following units: accounts-daemon.service
-the following new units were started: libvirtd.service
-warning: the following units failed: firewall.service
-
-× firewall.service - Firewall
-     Loaded: loaded (/etc/systemd/system/firewall.service; enabled; preset: enabled)
-     Active: failed (Result: exit-code) since Wed 2023-08-16 22:08:49 CEST; 1s ago
-   Duration: 12h 38min 5.379s
-    Process: 69212 ExecStart=firewall-start (code=exited, status=127)
-   Main PID: 69212 (code=exited, status=127)
-         IP: 0B in, 0B out
-        CPU: 13ms
-
-sie 16 22:08:49 f32219db85cad7598ad495297a3e1b08 systemd[1]: Starting Firewall...
-sie 16 22:08:49 f32219db85cad7598ad495297a3e1b08 firewall-start[69235]: /nix/store/j4jg0fn7zdnadkinjki5zc6ly2apy49g-firewall-start/bin/firewall-start: line 4: iptables: command not found
-sie 16 22:08:49 f32219db85cad7598ad495297a3e1b08 systemd[1]: firewall.service: Main process exited, code=exited, status=127/n/a
-sie 16 22:08:49 f32219db85cad7598ad495297a3e1b08 systemd[1]: firewall.service: Failed with result 'exit-code'.
-sie 16 22:08:49 f32219db85cad7598ad495297a3e1b08 systemd[1]: Failed to start Firewall.
-warning: error(s) occurred while switching to the new configuration
-[xol@f32219db85cad7598ad495297a3e1b08:~] sudo systemctl status firewalld
-Unit firewalld.service could not be found.
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249609
+GitHub: https://github.com/NixOS/nixpkgs/pull/249610
+base-commit: 53d7ae9de93fd8a30b9c5d5db035d6f7edfe9487
