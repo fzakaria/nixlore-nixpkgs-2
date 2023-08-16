@@ -1,58 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.trio: 0.22.0 -> 0.22.2
-Date: Wed, 16 Aug 2023 21:09:43 +0000
-Message-ID: <249622.patch.f65bb01566ee@nixpkgs.nixlore.dev>
-In-Reply-To: <249622@nixpkgs.nixlore.dev>
-References: <249622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] textual-paint: init at 0.1.0
+Date: Wed, 16 Aug 2023 21:10:04 +0000
+Message-ID: <249623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249622/commits/f65bb01566ee8e38b45311a737483d8cfde81058
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249623
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trio/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
-index fb985e890a77..f7d88cb5892c 100644
---- a/pkgs/development/python-modules/trio/default.nix
-+++ b/pkgs/development/python-modules/trio/default.nix
-@@ -18,13 +18,13 @@
- 
- buildPythonPackage rec {
-   pname = "trio";
--  version = "0.22.0";
-+  version = "0.22.2";
-   format = "setuptools";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zmjxxUAKR7E3xaTecsfJAb1OeiT73r/ptB3oxsBOqs8=";
-+    hash = "sha256-OIfPGMi8yJRDNCAwVGg4jax2ky6WaK+hxJqjgGtqzLM=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -51,8 +51,10 @@ buildPythonPackage rec {
-   ];
- 
-   preCheck = ''
--    substituteInPlace trio/tests/test_subprocess.py \
-+    substituteInPlace trio/_tests/test_subprocess.py \
-       --replace "/bin/sleep" "${coreutils}/bin/sleep"
-+
-+    export HOME=$(mktemp -d)
-   '';
- 
-   # It appears that the build sandbox doesn't include /etc/services, and these tests try to use it.
-@@ -68,6 +70,7 @@ buildPythonPackage rec {
- 
-   pytestFlagsArray = [
-     "-W" "ignore::DeprecationWarning"
-+    "-p" "trio._tests.pytest_plugin"
-   ];
- 
-   meta = {
+https://github.com/1j01/textual-paint
+
+also adds its dependencies, https://github.com/getcuia/ochre and https://github.com/getcuia/stransi
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249623
+base-commit: fe19e3c3b1ebd0152edbc448b14b04cb7694df89
