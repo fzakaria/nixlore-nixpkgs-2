@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] libvirt updates (up to 9.6.0)
-Date: Wed, 16 Aug 2023 18:08:26 +0000
-Message-ID: <249572.r1581172219@nixpkgs.nixlore.dev>
-In-Reply-To: <249572@nixpkgs.nixlore.dev>
-References: <249572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-component: unstable-2023-08-03 -> unstable-2023-08-16
+Date: Wed, 16 Aug 2023 18:21:41 +0000
+Message-ID: <249570.r1581190440@nixpkgs.nixlore.dev>
+In-Reply-To: <249570@nixpkgs.nixlore.dev>
+References: <249570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249572#pullrequestreview-1581172219
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249570#pullrequestreview-1581190440
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-This is a lot of bumping for the stable branch, and the patch looks quite simple https://gitlab.com/libvirt/libvirt/-/commit/9a47442366fcf8a7b6d7422016d7bbb6764a1098
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
