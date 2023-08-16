@@ -1,30 +1,17 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] {syncthing,syncthing-discovery,syncthing-relay}: unpin go1.19
-Date: Wed, 16 Aug 2023 09:41:31 +0000
-Message-ID: <249500.patch.7c1a782ba663@nixpkgs.nixlore.dev>
-In-Reply-To: <249500@nixpkgs.nixlore.dev>
-References: <249500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/influxdb2: automatic initial setup and nixos tests
+Date: Wed, 16 Aug 2023 09:42:01 +0000
+Message-ID: <249211.c1680289804@nixpkgs.nixlore.dev>
+In-Reply-To: <249211@nixpkgs.nixlore.dev>
+References: <249211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249500/commits/7c1a782ba663d00163d3571772b6644873a01990
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#issuecomment-1680289804
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+> Sure we could do that, but how would you propose to make this simpler? Since there's no first class provisioning in influx there'll always be a lot of "manual" work to get it done
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ded768cc63a7..1915e53a7bf0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35442,7 +35442,6 @@ with pkgs;
- 
-   inherit (callPackages ../applications/networking/syncthing {
-     inherit (darwin) autoSignDarwinBinariesHook;
--    buildGoModule = buildGo119Module; # go 1.20 build failure
-    })
-     syncthing
-     syncthing-discovery
+That's why I said "figure out", maybe ansible, maybe terraform, surely there can be better ways than the current scripting.
