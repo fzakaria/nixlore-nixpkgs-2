@@ -1,44 +1,64 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: fixup after protobuf bump
-Date: Wed, 16 Aug 2023 00:04:18 +0000
-Message-ID: <249420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: fixup after protobuf bump
+Date: Wed, 16 Aug 2023 00:04:19 +0000
+Message-ID: <249420.patch.1da9ecb9dc2c@nixpkgs.nixlore.dev>
+In-Reply-To: <249420@nixpkgs.nixlore.dev>
+References: <249420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249420/commits/1da9ecb9dc2cfa20928ddc66357f276b0040e07f
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This solves a CMake dependency resolution issue. Arrows `FindProtobufAlt` module looks for `Protobuf` with an uppercase P, which is matched by another find module that is provided by CMake itself. When it gets to look for `grpc` that tries to resolve `protobuf` with a lowercase p, which is matched by the upstream provided `protobuf-config.cmake`. At this point conflicting target definitions are detected and the configuration process aborts.
-
-The patch proposed here modifies the arrow module so that it will `protobuf-config.cmake` as well.
-
-Targeting #248496.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249420
-base-commit: bc80066085de15e1f189f4b5b7c40581eae0d9a7
+ .../arrow-cpp/cmake-find-protobuf.patch        | 18 ++++++++++++++++++
+ .../libraries/arrow-cpp/default.nix            |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/libraries/arrow-cpp/cmake-find-protobuf.patch
+
+diff --git a/pkgs/development/libraries/arrow-cpp/cmake-find-protobuf.patch b/pkgs/development/libraries/arrow-cpp/cmake-find-protobuf.patch
+new file mode 100644
+index 000000000000..5655c151e2f6
+--- /dev/null
++++ b/pkgs/development/libraries/arrow-cpp/cmake-find-protobuf.patch
+@@ -0,0 +1,18 @@
++diff --git a/cmake_modules/FindProtobufAlt.cmake b/cmake_modules/FindProtobufAlt.cmake
++index d29f757ae..61c6e16e1 100644
++--- a/cmake_modules/FindProtobufAlt.cmake
+++++ b/cmake_modules/FindProtobufAlt.cmake
++@@ -22,11 +22,8 @@ else()
++ endif()
++ 
++ set(find_package_args)
++-if(ProtobufAlt_FIND_VERSION)
++-  list(APPEND find_package_args ${ProtobufAlt_FIND_VERSION})
++-endif()
++ if(ProtobufAlt_FIND_QUIETLY)
++   list(APPEND find_package_args QUIET)
++ endif()
++-find_package(Protobuf ${find_package_args})
++-set(ProtobufAlt_FOUND ${Protobuf_FOUND})
+++find_package(protobuf ${find_package_args})
+++set(ProtobufAlt_FOUND ${protobuf_FOUND})
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index 4d89ce139671..c1bbc3e303d1 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
+@@ -122,6 +122,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     # patch to fix python-test
+     ./darwin.patch
++    ./cmake-find-protobuf.patch
+   ];
+ 
+   nativeBuildInputs = [
+@@ -169,6 +170,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   cmakeFlags = [
++    "-DCMAKE_FIND_PACKAGE_PREFER_CONFIG=ON"
+     "-DARROW_BUILD_SHARED=${if enableShared then "ON" else "OFF"}"
+     "-DARROW_BUILD_STATIC=${if enableShared then "OFF" else "ON"}"
+     "-DARROW_BUILD_TESTS=ON"
