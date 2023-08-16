@@ -1,27 +1,42 @@
-From: "saikatdas0790" <saikatdas0790@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: NAPS2 - Not Another PDF Scanner
-Date: Wed, 16 Aug 2023 11:46:51 +0000
-Message-ID: <249522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Seafile 10
+Date: Wed, 16 Aug 2023 11:47:35 +0000
+Message-ID: <249523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249522
-X-GitHub-Login: saikatdas0790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249523
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-NAPS2 is free and open source scanning software for Windows, Mac and Linux.
+Update to latest stable seafile version (major update 9 -> 10). This come with a small change of the module to execute migration.
 
-Easily scan with devices from Canon, Brother, HP, Epson, Fujitsu, and more. Then save to PDF, TIFF, JPEG, or PNG with a single click.
+Fixes https://github.com/NixOS/nixpkgs/issues/272025
 
-**Metadata**
+## Things done
 
-* homepage URL: https://www.naps2.com/
-* source URL: https://github.com/cyanfish/naps2
-* license: GNU GENERAL PUBLIC LICENSE
-* platforms: linux
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249522
+GitHub: https://github.com/NixOS/nixpkgs/pull/249523
+base-commit: 9c92005e364c02dc987d9f47e89f0feec14d7eae
