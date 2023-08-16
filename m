@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "acarrico" <acarrico@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose: 3.14.0 -> 3.15.0
-Date: Wed, 16 Aug 2023 00:31:49 +0000
-Message-ID: <249242.merged.1692145909@nixpkgs.nixlore.dev>
-In-Reply-To: <249242@nixpkgs.nixlore.dev>
-References: <249242@nixpkgs.nixlore.dev>
+Subject: abcde doesn't work with single track CDs (patched upstream)
+Date: Wed, 16 Aug 2023 00:37:36 +0000
+Message-ID: <249422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249242
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249422
+X-GitHub-Login: acarrico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c728b59162ce78769c6091c580e602559bb0a6b9.
+@gebner, abcde doesn't work with single track CDs, and has been patched [upstream](https://github.com/glanois/abcde/issues/3).
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.1, NixOS, 23.05 (Stoat), 23.05.1748.e11142026e2`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249422
