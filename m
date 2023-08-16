@@ -1,39 +1,60 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "Martim Monis" <35880776+creaaidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sokol: unstable-2022-06-13 -> unstable-2023-08-04
+Subject: [PATCH 1/1] add invidious system user and group
 Date: Wed, 16 Aug 2023 20:16:37 +0000
-Message-ID: <249610.patch.3a9295f8d132@nixpkgs.nixlore.dev>
-In-Reply-To: <249610@nixpkgs.nixlore.dev>
-References: <249610@nixpkgs.nixlore.dev>
+Message-ID: <249611.patch.1243edb2430a@nixpkgs.nixlore.dev>
+In-Reply-To: <249611@nixpkgs.nixlore.dev>
+References: <249611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249610/commits/3a9295f8d1329de9a078f718f6068b1b51fc2aca
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249611/commits/1243edb2430a327dae86e5bce9fd28cf9c95a9e0
+X-GitHub-Login: rosxz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add invidious system user, group and less relevant systemd service group.
+The invidious system user and group are relevant for the extra settings file option, as without them one cannot (afaik), for example, use Agenix to create a file with permission invidious:invidious with hmac_key secret within.
 ---
- pkgs/development/libraries/sokol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/web-apps/invidious.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/libraries/sokol/default.nix b/pkgs/development/libraries/sokol/default.nix
-index daf1509e5852..b84f42490e33 100644
---- a/pkgs/development/libraries/sokol/default.nix
-+++ b/pkgs/development/libraries/sokol/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+index 61c52ee03dc6..069811f859ee 100644
+--- a/nixos/modules/services/web-apps/invidious.nix
++++ b/nixos/modules/services/web-apps/invidious.nix
+@@ -7,6 +7,19 @@ let
  
- stdenv.mkDerivation {
-   pname = "sokol";
--  version = "unstable-2022-06-13";
-+  version = "unstable-2023-08-04";
+   settingsFile = settingsFormat.generate "invidious-settings" cfg.settings;
  
-   src = fetchFromGitHub {
-     owner = "floooh";
-     repo = "sokol";
--    rev = "3c7016105f3b7463f0cfc74df8a55642e5448c11";
--    sha256 = "sha256-dKHb6GTp5aJPuWWXI4ZYnhgdXs23gGWyPymGPGwxcLY=";
-+    rev = "47d92ff86298fc96b3b84d93d0ee8c8533d3a2d2";
-+    sha256 = "sha256-TsM5wK9a2ectrAY8VnrMPaxCNV3e1yW92SBBCHgs+0k=";
++  hostConfig = {
++    users.users.invidious = {
++        isSystemUser = true;
++        group = "invidious";
++        # uid = config.ids.uids.invidious;
++        description = "Invidious web service user";
++    };
++
++    users.groups.invidious = {
++        # gid = config.ids.gids.invidious;
++    };
++  };
++
+   serviceConfig = {
+     systemd.services.invidious = {
+       description = "Invidious (An alternative YouTube front-end)";
+@@ -118,6 +131,7 @@ let
+ 
+       serviceConfig = {
+         User = "invidious";
++        Group = "invidious";
+       };
+     };
+   };
+@@ -257,6 +271,7 @@ in
    };
  
-   dontBuild = true;
+   config = lib.mkIf cfg.enable (lib.mkMerge [
++    hostConfig
+     serviceConfig
+     localDatabaseConfig
+     nginxConfig
