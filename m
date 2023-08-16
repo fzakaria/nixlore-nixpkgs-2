@@ -1,13 +1,13 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.poetry-core: 1.5.1 -> 1.6.1
-Date: Wed, 16 Aug 2023 22:45:07 +0000
-Message-ID: <244535.rc1296509359@nixpkgs.nixlore.dev>
-In-Reply-To: <244535.patch.df047df64c1f@nixpkgs.nixlore.dev>
-References: <244535@nixpkgs.nixlore.dev> <244535.patch.df047df64c1f@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 22:51:55 +0000
+Message-ID: <244535.rc1296512652@nixpkgs.nixlore.dev>
+In-Reply-To: <244535.rc1296509359@nixpkgs.nixlore.dev>
+References: <244535@nixpkgs.nixlore.dev> <244535.rc1296509359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244535#discussion_r1296509359
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244535#discussion_r1296512652
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -          self.tomli-w
 > -        ];
 
-Can this override go away completely?
+Yes. This was only needed because poetry used a different version of poetry-core than what's in pythonPackages.
