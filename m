@@ -1,21 +1,35 @@
-From: "pietdevries94" <pietdevries94@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: 1.34.3 > 1.37.0
-Date: Wed, 16 Aug 2023 07:05:14 +0000
-Message-ID: <246551.c1680074683@nixpkgs.nixlore.dev>
-In-Reply-To: <246551@nixpkgs.nixlore.dev>
-References: <246551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
+Date: Wed, 16 Aug 2023 12:55:48 +0000
+Message-ID: <246115.rc1295853329@nixpkgs.nixlore.dev>
+In-Reply-To: <246115.patch.3530342dccf3@nixpkgs.nixlore.dev>
+References: <246115@nixpkgs.nixlore.dev> <246115.patch.3530342dccf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246551#issuecomment-1680074683
-X-GitHub-Login: pietdevries94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1295853329
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for your contribution! The change looks good to me.
-> 
-> To prevent future inconsistencies, would you please add `passthru.updateScript = . /update.sh;` to the python module?
+> diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +          inherit name;
+> +
+> +          dontUnpack = true;
+> +
+> +          json = builtins.toJSON value;
+> +          passAsFile = [ "json" ];
+> +
+> +          buildInputs = [ libconfig-generator ];
 
-I have added the line to the the other passthru stuff
-Also, version 1.37.0 is out, so I updated it that step further.
-The update script missed a jq import, which the script used, so I also added that
+```suggestion
+          nativeBuildInputs = [ libconfig-generator ];
+          strictDeps = true;
+```
+
+`nativeBuildInputs` should fix cross use.
+`strictDeps` applies some restrictions that also apply to cross, so you have a better chance of getting it right.
+
+A bit more is necessary to properly support cross. I'd highly recommend these attrs, whereas my other comment is more optional as I consider a feature with slightly broken cross to be better than no feature at all.
