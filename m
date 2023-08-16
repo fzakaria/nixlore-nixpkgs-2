@@ -1,40 +1,45 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_cvc5:_1.0.5_=E2=86=92_1.0.6?=
-Date: Wed, 16 Aug 2023 19:41:49 +0000
-Message-ID: <249603@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_cvc5:_1.0.5_=E2=86=92_1.0.6?=
+Date: Wed, 16 Aug 2023 19:41:50 +0000
+Message-ID: <249603.patch.ae68d70536da@nixpkgs.nixlore.dev>
+In-Reply-To: <249603@nixpkgs.nixlore.dev>
+References: <249603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249603/commits/ae68d70536dad1a96d6ce94092f50354694b453b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/cvc5/cvc5/blob/cvc5-1.0.6/NEWS.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249603
-base-commit: 1b554166d96562d5539a6445efd68214b06c6032
+ pkgs/applications/science/logic/cvc5/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/cvc5/default.nix b/pkgs/applications/science/logic/cvc5/default.nix
+index 23310163f279..5357e1df5454 100644
+--- a/pkgs/applications/science/logic/cvc5/default.nix
++++ b/pkgs/applications/science/logic/cvc5/default.nix
+@@ -2,19 +2,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cvc5";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src = fetchFromGitHub {
+     owner  = "cvc5";
+     repo   = "cvc5";
+     rev    = "cvc5-${version}";
+-    hash  = "sha256-l+L59QLLrAEVkAZjhxICJpa+j+jr1k/7B61JlapXGRI=";
++    hash  = "sha256-pZiXAO92cwnYtaVMDFBEmk+NzDf4eKdc0eY0RltofPA=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cmake flex ];
+   buildInputs = [
+     cadical.dev symfpu gmp gtest libantlr3c antlr3_4 boost jdk
+-    (python3.withPackages (ps: with ps; [ pyparsing toml ]))
++    (python3.withPackages (ps: with ps; [ pyparsing tomli ]))
+   ];
+ 
+   preConfigure = ''
