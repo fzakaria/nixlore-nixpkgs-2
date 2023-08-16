@@ -1,28 +1,27 @@
 From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Wed, 16 Aug 2023 16:14:05 +0000
-Message-ID: <249297.rc1296146353@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.rc1294788860@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.rc1294788860@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 16:14:34 +0000
+Message-ID: <249297.rc1296147002@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1296042668@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1296042668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1296146353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1296147002
 X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix b/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +    rev = "d792b312c18870bad8c16f7cbac3e48dd4683abc";
-> +    sha256 = "mJo7++JF/NEPI4/g/+8+UpXAR/pPgmr2Mlaaj79kRNQ=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace requirements.txt \
-> +      --replace 'opencv-python>=4.5' ""
-> +  '';
+> +    };
+> +    aarch64-darwin = {
+> +      platform = "macosx_11_0_arm64";
+> +      hashes = {
+> +        cp39 = "sha256-JhYNTOx1UkuNf/63lHXBDry6FQjPnbIB8jU5jKcyX2k=";
+> +        cp310 = "sha256-4ltYEYm2OzPBc6D2bQt2dEh6Sz+5m1mMKGGYgQGLSAY=";
+> +      };
+> +    };
 
-Fixed! :D
-I had to skip 1 of 27 tests because it depends on availability of Arial as a system font.
+Done
