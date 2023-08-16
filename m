@@ -1,86 +1,40 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdg-dbus-proxy: use `finalAttrs` pattern
-Date: Wed, 16 Aug 2023 04:10:29 +0000
-Message-ID: <249456.patch.253a0637876f@nixpkgs.nixlore.dev>
-In-Reply-To: <249456@nixpkgs.nixlore.dev>
-References: <249456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmospwd: init at 5.1
+Date: Wed, 16 Aug 2023 04:11:05 +0000
+Message-ID: <249457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249456/commits/253a0637876f2115d534869a083dea1accabb7ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249457
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/xdg-dbus-proxy/default.nix      | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/xdg-dbus-proxy/default.nix b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-index 32eaf135d28c..845a8fcfdc49 100644
---- a/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-+++ b/pkgs/development/libraries/xdg-dbus-proxy/default.nix
-@@ -1,32 +1,32 @@
--{ stdenv
--, lib
-+{ dbus
-+, docbook-xsl-nons
-+, docbook_xml_dtd_43
- , fetchurl
-+, glib
-+, lib
-+, libxslt
- , meson
- , ninja
- , pkg-config
--, libxslt
--, docbook-xsl-nons
--, docbook_xml_dtd_43
--, dbus
--, glib
-+, stdenv
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-dbus-proxy";
-   version = "0.1.5";
- 
-   src = fetchurl {
--    url = "https://github.com/flatpak/xdg-dbus-proxy/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Bh3Pr4oGUOX9nVQy3+iL2nSeoNB53BNjBL/s+84GYfs=";
-+    url = "https://github.com/flatpak/xdg-dbus-proxy/releases/download/${finalAttrs.version}/xdg-dbus-proxy-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Bh3Pr4oGUOX9nVQy3+iL2nSeoNB53BNjBL/s+84GYfs=";
-   };
- 
-   nativeBuildInputs = [
-+    docbook-xsl-nons
-+    docbook_xml_dtd_43
-+    libxslt
-     meson
-     ninja
-     pkg-config
--    libxslt
--    docbook-xsl-nons
--    docbook_xml_dtd_43
-   ];
- 
-   buildInputs = [
-@@ -40,12 +40,12 @@ stdenv.mkDerivation rec {
-   # dbus[2345]: Failed to start message bus: Failed to open "/etc/dbus-1/session.conf": No such file or directory
-   doCheck = false;
- 
--  meta = with lib; {
-+  meta = {
-     description = "DBus proxy for Flatpak and others";
-     homepage = "https://github.com/flatpak/xdg-dbus-proxy";
--    license = licenses.lgpl21Plus;
--    maintainers = with maintainers; [ jtojnar ];
--    platforms = platforms.linux;
-+    license = lib.licenses.lgpl21Plus;
-     mainProgram = "xdg-dbus-proxy";
-+    maintainers = with lib.maintainers; [ jtojnar ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+Tracked in #81418
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249457
+base-commit: 13cb0c1af220467a25fd5e09ba823dc279f105cc
