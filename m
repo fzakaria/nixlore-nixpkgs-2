@@ -1,38 +1,44 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.flask-marshmallow: 0.14.0 -> 0.15.0
-Date: Wed, 16 Aug 2023 02:18:02 +0000
-Message-ID: <249441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.flask-marshmallow: rename from flask_marshmallow
+Date: Wed, 16 Aug 2023 02:18:03 +0000
+Message-ID: <249441.patch.79ce52869dec@nixpkgs.nixlore.dev>
+In-Reply-To: <249441@nixpkgs.nixlore.dev>
+References: <249441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249441/commits/79ce52869decf895295baf2dc086ebfbec439ea0
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249441
-base-commit: f409c8996879f458ccc04961c6a4d56acff32787
+ pkgs/top-level/python-aliases.nix  | 1 +
+ pkgs/top-level/python-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 7f6d7e44ac68..adb9851f5887 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -131,6 +131,7 @@ mapAliases ({
+   filemagic = throw "inactive since 2014, so use python-magic instead"; # added 2022-11-19
+   flaskbabel = flask-babel; # added 2023-01-19
+   flask_login = flask-login; # added 2022-10-17
++  flask_marshmallow = flask-marshmallow; # added 2023-08-16
+   flask-restplus = throw "flask-restplus is no longer maintained, use flask-restx instead"; # added 2023-02-21
+   flask_sqlalchemy = flask-sqlalchemy; # added 2022-07-20
+   flask_testing = flask-testing; # added 2022-04-25
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1dab3acea718..3d8116d33a7b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3822,7 +3822,7 @@ self: super: with self; {
+ 
+   flask-mailman = callPackage ../development/python-modules/flask-mailman { };
+ 
+-  flask_marshmallow = callPackage ../development/python-modules/flask-marshmallow { };
++  flask-marshmallow = callPackage ../development/python-modules/flask-marshmallow { };
+ 
+   flask_migrate = callPackage ../development/python-modules/flask-migrate { };
+ 
