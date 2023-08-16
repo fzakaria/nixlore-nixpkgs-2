@@ -1,48 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.dataclasses-json: 0.5.9 -> 0.5.14
-Date: Wed, 16 Aug 2023 20:18:46 +0000
-Message-ID: <249606.c1681217193@nixpkgs.nixlore.dev>
-In-Reply-To: <249606@nixpkgs.nixlore.dev>
-References: <249606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker-*: 1.0.1 -> 1.0.2
+Date: Wed, 16 Aug 2023 20:19:15 +0000
+Message-ID: <249559.r1581353600@nixpkgs.nixlore.dev>
+In-Reply-To: <249559@nixpkgs.nixlore.dev>
+References: <249559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249606#issuecomment-1681217193
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249559#pullrequestreview-1581353600
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  18 packages failed to build:
+Result of `nixpkgs-review pr 249559` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- json-schema-for-humans (python310Packages.json-schema-for-humans)
-- json-schema-for-humans.dist (python310Packages.json-schema-for-humans.dist)
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.python-youtube
-- python310Packages.python-youtube.dist
-- python310Packages.spyse-python
-- python310Packages.spyse-python.dist
-- python311Packages.json-schema-for-humans
-- python311Packages.json-schema-for-humans.dist
-- python311Packages.python-youtube
-- python311Packages.python-youtube.dist
-- python311Packages.spyse-python
-- python311Packages.spyse-python.dist
-- sublime-music
-- sublime-music.dist
+  3 packages built:
 
-  9 packages built:
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server
 
-- home-assistant-component-tests.sia
-- python310Packages.dataclasses-json
-- python310Packages.dataclasses-json.dist
-- python310Packages.pysiaalarm
-- python310Packages.pysiaalarm.dist
-- python311Packages.dataclasses-json
-- python311Packages.dataclasses-json.dist
-- python311Packages.pysiaalarm
-- python311Packages.pysiaalarm.dist
+-----
+
+Result of `nixpkgs-review pr 249559` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server
+
+-----
+
+Result of `nixpkgs-review pr 249559` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server
+
+-----
+
+Result of `nixpkgs-review pr 249559` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
