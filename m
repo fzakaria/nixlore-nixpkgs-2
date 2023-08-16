@@ -1,29 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muse: 3.1.1 -> 4.1.0; add meta.mainProgram and other fixes
-Date: Wed, 16 Aug 2023 09:22:12 +0000
-Message-ID: <249245.r1580175054@nixpkgs.nixlore.dev>
-In-Reply-To: <249245@nixpkgs.nixlore.dev>
-References: <249245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmospwd: init at 5.1
+Date: Wed, 16 Aug 2023 09:23:26 +0000
+Message-ID: <249457.r1580166952@nixpkgs.nixlore.dev>
+In-Reply-To: <249457@nixpkgs.nixlore.dev>
+References: <249457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249245#pullrequestreview-1580175054
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249457#pullrequestreview-1580166952
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 249245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- muse
-
----
-
-(ARM hardware runs OOM on `nixpkgs-review`, sigh…)
-
-Tested on `x86_64-linux` / X11 and `aarch64-linux` / Wayland, LGTM.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+One concern is that `cmospwd` has not been maintained for around 15 years (the content in the tarball is dated from 2008).
