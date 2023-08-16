@@ -1,27 +1,46 @@
-From: "jezcope" <jezcope@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gitless_0.8.8_=E2=86=92_0.9.17?=
-Date: Wed, 16 Aug 2023 13:42:04 +0000
-Message-ID: <249543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jupyterhub: 4.0.1 -> 4.0.2
+Date: Wed, 16 Aug 2023 13:42:09 +0000
+Message-ID: <249509.c1680633835@nixpkgs.nixlore.dev>
+In-Reply-To: <249509@nixpkgs.nixlore.dev>
+References: <249509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249543
-X-GitHub-Login: jezcope
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249509#issuecomment-1680633835
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original author of gitless has not committed any code to it since 2021, and the version currently in nixpkgs errors out when trying to do anything useful with it. @goldstar611 has forked and continued to develop it though: https://github.com/goldstar611/gitless
-- Package name: gitless
-- Latest released version: 0.9.17
-- Current version on the unstable channel: 0.8.8
-- Current version on the stable/release channel: 0.8.8
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 249509` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers:** @cransom
+  28 packages built:
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/249543
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
