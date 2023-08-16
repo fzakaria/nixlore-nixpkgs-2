@@ -1,23 +1,25 @@
-From: "Jerry" <42114389+JerrySM64@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Shotcut is now a Qt6 application
-Date: Wed, 16 Aug 2023 13:15:34 +0000
-Message-ID: <249538.patch.67f36139656f@nixpkgs.nixlore.dev>
-In-Reply-To: <249538@nixpkgs.nixlore.dev>
-References: <249538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.certifi: 2023.05.07 -> 2023.07.22
+Date: Wed, 16 Aug 2023 13:16:36 +0000
+Message-ID: <249462.c1680587843@nixpkgs.nixlore.dev>
+In-Reply-To: <249462@nixpkgs.nixlore.dev>
+References: <249462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249538/commits/67f36139656f76cf67cc4f2bf28ff5595c14004e
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249462#issuecomment-1680587843
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 83668 +++++++++++++++---------------
- 1 file changed, 41834 insertions(+), 41834 deletions(-)
+> Update certifi, resolving [CVE-2023-37920](https://github.com/advisories/GHSA-xqr8-7jwr-rhp7).
 
-[nixlore: this patch is 2871064 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/67f36139656f76cf67cc4f2bf28ff5595c14004e.patch
+That shouldn't affect us, since:
+```
+  postPatch = ''
+    # Use our system-wide ca-bundle instead of the bundled one
+    rm -v "certifi/cacert.pem"
+    ln -snvf "${cacert}/etc/ssl/certs/ca-bundle.crt" "certifi/cacert.pem"
+  '';
+```
+and https://github.com/NixOS/nixpkgs/pull/245750
