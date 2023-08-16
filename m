@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam: bind Linux-PAM locales from pam-specific folder
-Date: Wed, 16 Aug 2023 08:19:57 +0000
-Message-ID: <249487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam: bind Linux-PAM locales from pam-specific folder (upstream patch)
+Date: Wed, 16 Aug 2023 08:19:58 +0000
+Message-ID: <249487.patch.d0c42dfaa7db@nixpkgs.nixlore.dev>
+In-Reply-To: <249487@nixpkgs.nixlore.dev>
+References: <249487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249487/commits/d0c42dfaa7db23fdc1b62b3632ef464c968bb11c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `pam` packa looks up locales already registered via `bindtextdomain()`:
+Without the change `pam` packa looks up locales already registered via
+`bindtextdomain()`:
 
 - shadow: /nix/store/ymcln55n92xm25sk2pipqbcp5xghwc3j-shadow-4.13/share/locale/
 - glibc: /nix/store/ibp4camsx1mlllwzh32yyqcq2r2xsy1a-glibc-2.37-8/share/locale
@@ -32,30 +35,48 @@ After the change:
     $ LANGUAGE=fi ./result-su/bin/su
     Salasana:
     su: Tunnistautumisvirhe
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249487
-base-commit: df9537506709430d3e32e4f0214940a15c0c597c
+ pkgs/os-specific/linux/pam/default.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index b16bebbe3d60..9a0b2161ce47 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -1,5 +1,8 @@
+-{ lib, stdenv, buildPackages, fetchurl, flex, cracklib, db4, gettext, audit, libxcrypt
++{ lib, stdenv, buildPackages, fetchurl
++, fetchpatch
++, flex, cracklib, db4, gettext, audit, libxcrypt
+ , nixosTests
++, autoreconfHook269, pkg-config-unwrapped
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -11,12 +14,24 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-5OxxMakdpEUSV0Jo9JPG2MoQXIcJFpG46bVspoXU+U0=";
+   };
+ 
+-  patches = [ ./suid-wrapper-path.patch ];
++  patches = [
++    ./suid-wrapper-path.patch
++    # Pull support for localization on non-default --prefix:
++    #   https://github.com/NixOS/nixpkgs/issues/249010
++    #   https://github.com/linux-pam/linux-pam/pull/604
++    (fetchpatch {
++      name = "bind-locales.patch";
++      url = "https://github.com/linux-pam/linux-pam/commit/77bd338125cde583ecdfb9fd69619bcd2baf15c2.patch";
++      hash = "sha256-tlc9RcLZpEH315NFD4sdN9yOco8qhC6+bszl4OHm+AI=";
++    })
++  ];
+ 
+   outputs = [ "out" "doc" "man" /* "modules" */ ];
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  nativeBuildInputs = [ flex ]
++  # autoreconfHook269 is needed for `bind-locales.patch` above
++  # pkg-config-unwrapped is needed for `AC_CHECK_LIB` and `AC_SEARCH_LIBS`
++  nativeBuildInputs = [ flex autoreconfHook269 pkg-config-unwrapped ]
+     ++ lib.optional stdenv.buildPlatform.isDarwin gettext;
+ 
+   buildInputs = [ cracklib db4 libxcrypt ]
