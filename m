@@ -1,26 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: add support for svg icons
-Date: Wed, 16 Aug 2023 14:17:17 +0000
-Message-ID: <249515.rc1295988585@nixpkgs.nixlore.dev>
-In-Reply-To: <249515.rc1295900981@nixpkgs.nixlore.dev>
-References: <249515@nixpkgs.nixlore.dev> <249515.rc1295900981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.49.0 -> 0.50.0
+Date: Wed, 16 Aug 2023 14:19:35 +0000
+Message-ID: <249540.c1680708845@nixpkgs.nixlore.dev>
+In-Reply-To: <249540@nixpkgs.nixlore.dev>
+References: <249540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249515#discussion_r1295988585
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249540#issuecomment-1680708845
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
-> @@ -22,9 +24,9 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoHash = "sha256-dC7yVJdR7mO0n+sxWwigM1Q4tbDv5ZuOINHHlUIPdA0=";
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> +  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
->  
-> -  buildInputs = [ gtk3 gdk-pixbuf ] ++ lib.optional withWayland gtk-layer-shell;
-> +  buildInputs = [ gtk3 gdk-pixbuf librsvg ] ++ lib.optional withWayland gtk-layer-shell;
+Result of `nixpkgs-review pr 249540` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-yes please, thanks for testing!
+  1 package built:
+
+- difftastic
