@@ -1,38 +1,66 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ligolo-ng: 0.4.3 -> 0.4.4
-Date: Wed, 16 Aug 2023 09:30:02 +0000
-Message-ID: <249497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ligolo-ng: 0.4.3 -> 0.4.4
+Date: Wed, 16 Aug 2023 09:30:03 +0000
+Message-ID: <249497.patch.62bf40dea385@nixpkgs.nixlore.dev>
+In-Reply-To: <249497@nixpkgs.nixlore.dev>
+References: <249497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249497/commits/62bf40dea38560839e051f8a1a92a36e7648a490
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249497
-base-commit: 8f937650add64ea9b23a73a8e8a69d947b143d3b
+ pkgs/tools/networking/ligolo-ng/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix             | 4 +---
+ 2 files changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/networking/ligolo-ng/default.nix b/pkgs/tools/networking/ligolo-ng/default.nix
+index fabd4de1f49f..d4b4dca3326f 100644
+--- a/pkgs/tools/networking/ligolo-ng/default.nix
++++ b/pkgs/tools/networking/ligolo-ng/default.nix
+@@ -2,23 +2,23 @@
+ 
+ buildGoModule rec {
+   pname = "ligolo-ng";
+-  version = "0.4.3";
++  version = "0.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "tnpitsecurity";
+     repo = "ligolo-ng";
+     rev = "v${version}";
+-    hash = "sha256-O/qiznQs+x7qBYXVItd0W7a0irEzRf0We7kW7HHLqcw=";
++    hash = "sha256-bv611kvjyXvWVkWpymQn4NLtDAYuXnNi1c3yT3t3p+8=";
+   };
+ 
++  vendorHash = "sha256-MEG1p8PJinFOPIU9+9cxtU9FweCgVMYX8KojQ3ZhKKs=";
++
+   postConfigure = ''
+     export CGO_ENABLED=0
+   '';
+ 
+   ldflags = [ "-s" "-w" "-extldflags '-static'" ];
+ 
+-  vendorHash = "sha256-If0K6DmkGk3AmO3eb/ocAl1RJeBN/xgY7dOh9lnVLh8=";
+-
+   doCheck = false; # tests require network access
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ded768cc63a7..7c790ac074cc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23670,9 +23670,7 @@ with pkgs;
+ 
+   lightstep-tracer-cpp = callPackage ../development/libraries/lightstep-tracer-cpp { };
+ 
+-  ligolo-ng = callPackage ../tools/networking/ligolo-ng {
+-    buildGoModule = buildGo119Module; # go 1.20 build failure
+-  };
++  ligolo-ng = callPackage ../tools/networking/ligolo-ng { };
+ 
+   linenoise = callPackage ../development/libraries/linenoise { };
+ 
