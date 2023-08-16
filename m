@@ -1,15 +1,15 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glibc: implement `LD_FALLBACK_PATH` environment variable
-Date: Wed, 16 Aug 2023 14:28:37 +0000
-Message-ID: <248547.c1680725104@nixpkgs.nixlore.dev>
-In-Reply-To: <248547@nixpkgs.nixlore.dev>
-References: <248547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-conduit: 0.5.0 -> 0.6.0
+Date: Wed, 16 Aug 2023 14:30:09 +0000
+Message-ID: <248409.merged.1692196209@nixpkgs.nixlore.dev>
+In-Reply-To: <248409@nixpkgs.nixlore.dev>
+References: <248409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248547#issuecomment-1680725104
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248409
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jeff-hykin see https://github.com/cachix/devenv/issues/773 ,  https://github.com/NixOS/nixpkgs/pull/248777, and https://github.com/Atry/nix-ld-so-cache-test
+Merged into master as e57875a2c484c93c97220b4b149e0147411e6f2e.
