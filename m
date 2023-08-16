@@ -1,42 +1,39 @@
-From: "rosxz" <rosxz@users.noreply.github.com>
+From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add to invidious service a system user and group
-Date: Wed, 16 Aug 2023 20:16:36 +0000
-Message-ID: <249611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sokol: unstable-2022-06-13 -> unstable-2023-08-04
+Date: Wed, 16 Aug 2023 20:16:37 +0000
+Message-ID: <249610.patch.3a9295f8d132@nixpkgs.nixlore.dev>
+In-Reply-To: <249610@nixpkgs.nixlore.dev>
+References: <249610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249611
-X-GitHub-Login: rosxz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249610/commits/3a9295f8d1329de9a078f718f6068b1b51fc2aca
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Add invidious system user, group and less relevant systemd service group.
- The invidious system user and group are relevant for the extra settings file option, as without them one cannot (afaik), for example, use Agenix to create a file with permissions invidious:invidious with hmac_key secret within (fails during chowning process, because user doesn't exist).
- The changes proposed are already in use for other services within nixpkgs (transmission, nextcloud) and imo make sense.
- I've tested on my local machine and works fine (cant be bothered to test properly rn)
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249611
-base-commit: bfd953b2c6de4f550f75461bcc5768b6f966be10
+ pkgs/development/libraries/sokol/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/sokol/default.nix b/pkgs/development/libraries/sokol/default.nix
+index daf1509e5852..b84f42490e33 100644
+--- a/pkgs/development/libraries/sokol/default.nix
++++ b/pkgs/development/libraries/sokol/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "sokol";
+-  version = "unstable-2022-06-13";
++  version = "unstable-2023-08-04";
+ 
+   src = fetchFromGitHub {
+     owner = "floooh";
+     repo = "sokol";
+-    rev = "3c7016105f3b7463f0cfc74df8a55642e5448c11";
+-    sha256 = "sha256-dKHb6GTp5aJPuWWXI4ZYnhgdXs23gGWyPymGPGwxcLY=";
++    rev = "47d92ff86298fc96b3b84d93d0ee8c8533d3a2d2";
++    sha256 = "sha256-TsM5wK9a2ectrAY8VnrMPaxCNV3e1yW92SBBCHgs+0k=";
+   };
+ 
+   dontBuild = true;
