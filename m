@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: 116.0.1 -> 116.0.2
-Date: Wed, 16 Aug 2023 01:47:46 +0000
-Message-ID: <249334.merged.1692150466@nixpkgs.nixlore.dev>
-In-Reply-To: <249334@nixpkgs.nixlore.dev>
-References: <249334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cursor: init at 2.0.0
+Date: Wed, 16 Aug 2023 01:48:06 +0000
+Message-ID: <249423.r1579684168@nixpkgs.nixlore.dev>
+In-Reply-To: <249423@nixpkgs.nixlore.dev>
+References: <249423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249334
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249423#pullrequestreview-1579684168
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f409c8996879f458ccc04961c6a4d56acff32787.
+The derivation code looks pretty good to me.  The only improvement I could suggest is building from source rather than fetching prebuilt artefacts, but I'm not sure this matters much for packages that don't contain any executable code.
