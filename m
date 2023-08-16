@@ -1,48 +1,40 @@
-From: "VAWVAW" <VAWVAW@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/luksboot: yubikey passphrase retries don't work with passphrase reuse
-Date: Wed, 16 Aug 2023 10:46:50 +0000
-Message-ID: <249511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] playerctl: support cross compilation
+Date: Wed, 16 Aug 2023 10:52:26 +0000
+Message-ID: <249512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249511
-X-GitHub-Login: VAWVAW
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249512
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Using Yubikey based 2FA for luks unlocking, when you put in the wrong password it says to retry but also reuses the same wrong passphrase resulting in a loop where the same password is tried 3 times and then boot fails.
+documentation build requires an emulator when cross compiling; pass `withDocs = false` to disable.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Setup Yubikey based FDE following [the wiki](https://nixos.wiki/wiki/Yubikey_based_Full_Disk_Encryption_(FDE)_on_NixOS).
-2. Make sure `boot.initrd.luks.reusePassphrases` is true (default).
-3. Enter a wrong passphrase during boot.
+## Description of changes
 
-### Expected behavior
-I can retry with another passphrase.
+## Things done
 
-### Screenshots
-![IMG_20230816_124032_400-1](https://github.com/NixOS/nixpkgs/assets/94846592/bff119ae-0880-4455-a26e-e2a4207331a4)
-![IMG_20230816_123948_504-1](https://github.com/NixOS/nixpkgs/assets/94846592/815b2203-5bf5-4687-8523-16118afa0bde)
-
-### Additional context
-In [the unlocking code](https://github.com/NixOS/nixpkgs/blob/bfd953b2c6de4f550f75461bcc5768b6f966be10/nixos/modules/system/boot/luksroot.nix#L287) the passphrase is stored for reuse before verifying it is right and not deleted before the retry where it is reused instead of querying the user.
-
-### Notify maintainers
-@winterqt @ncfavier
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.41, NixOS, 23.11 (Tapir), 23.11.20230726.c9cf070`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/store/9kf2q1cd2nqy7azvgvv3bvm3n4mrvmrb-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249511
+GitHub: https://github.com/NixOS/nixpkgs/pull/249512
+base-commit: 33d44f01508ebece5e5dfce3d1584ecc3964702f
