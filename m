@@ -1,29 +1,47 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] wit-bindgen: add meta.mainProgram
-Date: Wed, 16 Aug 2023 19:17:09 +0000
-Message-ID: <249601.patch.5b039a882db1@nixpkgs.nixlore.dev>
-In-Reply-To: <249601@nixpkgs.nixlore.dev>
-References: <249601@nixpkgs.nixlore.dev>
+Subject: Woodpecker CI does not work correctly out of the box
+Date: Wed, 16 Aug 2023 19:21:16 +0000
+Message-ID: <249602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249601/commits/5b039a882db126bd12b41a9fed72dd85aed1e20b
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249602
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wit-bindgen/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Describe the bug
+Unstable versions of Woodpecker have been updated to 1.0+ which changes how the software works. It introduces backends (ssh, local, docker, kubernetes).
 
-diff --git a/pkgs/tools/misc/wit-bindgen/default.nix b/pkgs/tools/misc/wit-bindgen/default.nix
-index 44b28cbc8c35..db2d5c1470fb 100644
---- a/pkgs/tools/misc/wit-bindgen/default.nix
-+++ b/pkgs/tools/misc/wit-bindgen/default.nix
-@@ -28,5 +28,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/bytecodealliance/wit-bindgen";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ xrelkd ];
-+    mainProgram = "wit-bindgen";
-   };
- }
+- exec backend as referenced in configuration.nix doesn't exist anymore
+- local backend seems to need plugin-git (https://github.com/woodpecker-ci/plugin-git which can be built using buildGoPackage -- you can use `gitMinimal` for the clone part it's lighter than `git`) and apparently has issues passing the token to clone private repos (haven't investigated further)
+- daemon needs a configuration file (that can apparently be empty) for some things. I'm not sure if it needs to be writable.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use services.woodpecker-*.package = unstablePkgs.woodpecker-*;
+2. Errors out in the logs / the systemd service when started.
+
+### Expected behavior
+I expected to use upstream package/module to work directly
+
+### Additional context
+- Agent and server must be of the same version otherwise it doesn't work
+- It makes some non-reversibles migrations to the DB so beware of your DB if you care about it ~
+
+### Notify maintainers
+@ambroisie @techknowlogick @adamcstephens
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.45, NixOS, 23.05 (Stoat)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249602
