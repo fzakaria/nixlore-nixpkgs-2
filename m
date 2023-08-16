@@ -1,17 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "baptistepottier" <baptistepottier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: include Guest Additions ISO
-Date: Wed, 16 Aug 2023 19:02:50 +0000
-Message-ID: <249588.c1681129991@nixpkgs.nixlore.dev>
-In-Reply-To: <249588@nixpkgs.nixlore.dev>
-References: <249588@nixpkgs.nixlore.dev>
+Subject: Naming of `datadog_trace` instead of `ddtrace` in PHP Extensions
+Date: Wed, 16 Aug 2023 19:06:04 +0000
+Message-ID: <249599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249588#issuecomment-1681129991
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249599
+X-GitHub-Login: baptistepottier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This change increases the closure size 5 % (969 -> 1020 MiB).
+### Describe the bug
+php is unable to find datadog-trace.so (and it's normal)
 
-For comparison, 38bca18244c229a19cec3c0e2239f1247f2af184 ("virtualbox: 7.0.6 -> 7.0.8") was a 34 % increase (722 -> 969 MiB).
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. create a shell with php and datadog_trace extension
+php.withExtensions ({ enabled, all }: with all; [ xdebug curl opcache openssl datadog_trace])
+2. run nix-shell and run php -v
+3. it display "Warning: PHP Startup: Unable to load dynamic library '/nix/store/qi72nhxwvbysg35nbvf89q3ywad46xyc-php-datadog_trace-0.89.0/lib/php/extensions/datadog_trace.so' (tried: /nix/store/........;" and the extension isnt' loaded
+
+
+### Additional context
+the extension is well installed but php configuration is looking for a wrong one (the original should be named ddtrace.so and the package is looking for datadog_trace.so
+
+### Notify maintainers
+
+@drupol
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249599
