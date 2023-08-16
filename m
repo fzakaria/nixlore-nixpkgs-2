@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keymapper: 2.6.2 -> 2.7.0
-Date: Wed, 16 Aug 2023 01:09:21 +0000
-Message-ID: <249371.r1579654947@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 01:09:27 +0000
+Message-ID: <249371.merged.1692148167@nixpkgs.nixlore.dev>
 In-Reply-To: <249371@nixpkgs.nixlore.dev>
 References: <249371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249371#pullrequestreview-1579654947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249371
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 9d937ac850184ce30058126aefcef73070748809.
