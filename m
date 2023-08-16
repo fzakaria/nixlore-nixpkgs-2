@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire 0.3.77 (upstream) pavucontrol and plasma-pa device duplication
-Date: Wed, 16 Aug 2023 08:16:59 +0000
-Message-ID: <249179.c1680166884@nixpkgs.nixlore.dev>
-In-Reply-To: <249179@nixpkgs.nixlore.dev>
-References: <249179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] click: 0.4.2 -> 0.6.2
+Date: Wed, 16 Aug 2023 08:17:29 +0000
+Message-ID: <249314.r1580056228@nixpkgs.nixlore.dev>
+In-Reply-To: <249314@nixpkgs.nixlore.dev>
+References: <249314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249179#issuecomment-1680166884
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249314#pullrequestreview-1580056228
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess there are more prerequisite commits to be backported then.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
