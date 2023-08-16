@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cargo-llvm-cov: fix tests, mark broken as needed
-Date: Sat, 12 Aug 2023 03:38:10 +0000
-Message-ID: <197478.rc1292030942@nixpkgs.nixlore.dev>
-In-Reply-To: <197478.patch.cefb386e7813@nixpkgs.nixlore.dev>
-References: <197478@nixpkgs.nixlore.dev> <197478.patch.cefb386e7813@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 21:32:17 +0000
+Message-ID: <197478.rc1296450827@nixpkgs.nixlore.dev>
+In-Reply-To: <197478.rc1292030942@nixpkgs.nixlore.dev>
+References: <197478@nixpkgs.nixlore.dev> <197478.rc1292030942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197478#discussion_r1292030942
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197478#discussion_r1296450827
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # `cargo-llvm-cov` reads these environment variables to find these binaries,
 > +  # which are needed to run the tests
 
-I don't think it should go here, but can you add a similar note about why the tests would break in the future (referencing the conversations we've had here + the upstream issue I filed)?
+Done in a new commit, lmk whether what I wrote is adequate
