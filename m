@@ -1,40 +1,38 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.budgie: Re-add checks for budgie-wm
-Date: Wed, 16 Aug 2023 15:42:35 +0000
-Message-ID: <249561.patch.ba96b6bdaaa2@nixpkgs.nixlore.dev>
-In-Reply-To: <249561@nixpkgs.nixlore.dev>
-References: <249561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] okteto: 2.18.3 -> 2.19.0
+Date: Wed, 16 Aug 2023 15:43:00 +0000
+Message-ID: <249562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249561/commits/ba96b6bdaaa276fbb6d0007a7b196017ac169077
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249562
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the shell of the desktop, it is still a good idea to do something with it.
----
- nixos/tests/budgie.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/nixos/tests/budgie.nix b/nixos/tests/budgie.nix
-index 34ee1e303de9..19d9b2bd0bed 100644
---- a/nixos/tests/budgie.nix
-+++ b/nixos/tests/budgie.nix
-@@ -52,10 +52,16 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-           machine.wait_for_window("budgie-daemon")
-           machine.wait_until_succeeds("pgrep budgie-panel")
-           machine.wait_for_window("budgie-panel")
-+          # We don't check xwininfo for this one.
-+          # See https://github.com/NixOS/nixpkgs/pull/216737#discussion_r1155312754
-+          machine.wait_until_succeeds("pgrep budgie-wm")
- 
-       with subtest("Open MATE terminal"):
-           machine.succeed("su - ${user.name} -c 'DISPLAY=:0 mate-terminal >&2 &'")
-           machine.wait_for_window("Terminal")
-+
-+      with subtest("Check if budgie-wm has ever coredumped"):
-+          machine.fail("coredumpctl --json=short | grep budgie-wm")
-           machine.sleep(20)
-           machine.screenshot("screen")
-     '';
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249562
+base-commit: af13ed448331981a9deb30c8019c52e0e5cc1233
