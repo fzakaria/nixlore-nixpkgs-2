@@ -1,13 +1,13 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Wed, 16 Aug 2023 08:52:31 +0000
-Message-ID: <249297.rc1295586967@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 08:54:10 +0000
+Message-ID: <249297.rc1295589009@nixpkgs.nixlore.dev>
 In-Reply-To: <249297.rc1294774235@nixpkgs.nixlore.dev>
 References: <249297@nixpkgs.nixlore.dev> <249297.rc1294774235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295586967
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295589009
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "PaddleOCR";
 > +    rev = "df54a7b4223c64a8480380f618fe95de3b8cf73b";
 
-Does this upgrade to 2.7?
+Yes
