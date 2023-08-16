@@ -1,45 +1,59 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "innat-asj" <innat-asj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opensc: add patch for CVE-2023-2977
-Date: Wed, 16 Aug 2023 18:53:08 +0000
-Message-ID: <249592.patch.6a7d676a1b47@nixpkgs.nixlore.dev>
-In-Reply-To: <249592@nixpkgs.nixlore.dev>
-References: <249592@nixpkgs.nixlore.dev>
+Subject: cross-compilation from x86_64 to arm64
+Date: Wed, 16 Aug 2023 18:57:11 +0000
+Message-ID: <249593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249592/commits/6a7d676a1b476ebb5af442a641ed8b9e04f28133
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249593
+X-GitHub-Login: innat-asj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a80126137c60faa3cd7f7519a404c2ef1ad0b9b3)
----
- pkgs/tools/security/opensc/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+I am seeking for some tools and encounter this packages (nixpkgs) from this [comment](https://github.com/pypa/setuptools/issues/2679#issuecomment-881891719). Apologies if it is not aligned with the issue protocol. 
 
-diff --git a/pkgs/tools/security/opensc/default.nix b/pkgs/tools/security/opensc/default.nix
-index 51e9434f82e8..9b5b6fba8b24 100644
---- a/pkgs/tools/security/opensc/default.nix
-+++ b/pkgs/tools/security/opensc/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, zlib, readline, openssl
- , libiconv, pcsclite, libassuan, libXt
-+, fetchpatch
- , docbook_xsl, libxslt, docbook_xml_dtd_412
- , Carbon, PCSC, buildPackages
- , withApplePCSC ? stdenv.isDarwin
-@@ -16,6 +17,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Yo8dwk7+d6q+hi7DmJ0GJM6/pmiDOiyEm/tEBSbCU8k=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-2977.patch";
-+      url = "https://github.com/OpenSC/OpenSC/commit/81944d1529202bd28359bede57c0a15deb65ba8a.patch";
-+      hash = "sha256-rCeYYKPtv3pii5zgDP5x9Kl2r98p3uxyBSCYlPJZR/s=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
-   buildInputs = [
-     zlib readline openssl libassuan
+**Target**
+
+I have some python scripts and using Cython I can obfuscate them. I am using Windows (WSL) with x86_64 arch. The obfuscated compiled (`.so`) will be run on Jeston TX2 (an aarch64 arch) device. Now using standard setup tools, I have faced several issues while trying to cross compilation. 
+
+Installing cross-compiler toolchain.
+
+```bash
+sudo apt update
+sudo apt install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
+sudo apt install g++-aarch64-linux-gnu
+```
+
+```python
+# main.py
+from distutils.core import setup
+from distutils.extension import Extension                       
+from Cython.Distutils import build_ext  
+
+ext_modules = [
+    Extension(
+        "main",  
+        ["main.py"],
+    )
+]
+setup(
+    name = 'Excavator Detection',
+    cmdclass = {'build_ext': build_ext},                     
+    ext_modules = ext_modules,
+    extra_compile_args=['-march=armv8-a', '-mcpu=cortex-a57']
+)
+```
+```bash
+# bash.sh
+export CC=aarch64-linux-gnu-gcc
+export CXX=aarch64-linux-gnu-g++
+python setup.py build_ext --inplace
+```
+
+It doesn't work.  There are also semantic level issue with setup tools in this case, [such as](https://github.com/cython/cython/issues/5009).
+
+Now, I was wondering if I can solve this using nixpkgs. 
+Sorry I didn't dig enough about nixpkgs and its doc. However any suggestion would be highly appreciated. thnx.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249593
