@@ -1,46 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.oauthenticator: 16.0.4 -> 16.0.5
-Date: Wed, 16 Aug 2023 22:10:13 +0000
-Message-ID: <249630.c1681333771@nixpkgs.nixlore.dev>
-In-Reply-To: <249630@nixpkgs.nixlore.dev>
-References: <249630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Remove long (18+ months) broken packages
+Date: Wed, 16 Aug 2023 22:11:45 +0000
+Message-ID: <249582.rc1296487962@nixpkgs.nixlore.dev>
+In-Reply-To: <249582.patch.1d4dbdd07b91@nixpkgs.nixlore.dev>
+References: <249582@nixpkgs.nixlore.dev> <249582.patch.1d4dbdd07b91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249630#issuecomment-1681333771
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249582#discussion_r1296487962
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30320,7 +30314,7 @@ with pkgs;
+>  
+>    atomPackages = dontRecurseIntoAttrs (callPackage ../applications/editors/atom { });
+>  
+> -  inherit (atomPackages) atom atom-beta;
+> +  inherit (atomPackages) atom;
 
-  28 packages built:
-
-- python310Packages.batchspawner
-- python310Packages.batchspawner.dist
-- python310Packages.dockerspawner
-- python310Packages.dockerspawner.dist
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-ldapauthenticator.dist
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-systemdspawner.dist
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterhub-tmpauthenticator.dist
-- python310Packages.jupyterhub.dist
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.dockerspawner
-- python311Packages.dockerspawner.dist
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-ldapauthenticator.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.jupyterhub-tmpauthenticator.dist
-- python311Packages.jupyterhub.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
+This is what's erroring, you removed the source for atom but not atom, only atom-beta
