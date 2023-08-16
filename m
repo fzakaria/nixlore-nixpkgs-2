@@ -1,49 +1,40 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkd: Reload (not restart) when only .network units change
-Date: Wed, 16 Aug 2023 23:02:51 +0000
-Message-ID: <249643.patch.189b14246a19@nixpkgs.nixlore.dev>
-In-Reply-To: <249643@nixpkgs.nixlore.dev>
-References: <249643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3.pkgs.{cmake,ninja}: add __version__ to stub
+Date: Wed, 16 Aug 2023 23:12:05 +0000
+Message-ID: <249644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249643/commits/189b14246a1992ff2454f75ae3478141fed2488b
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249644
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Underneath, systemd-networkd’s reload is just `networkctl reload`. Per
-`man networkctl`, calling `reload` is expected to fully handle new,
-modified, and removed .network files, but it only handles *new* .netdev
-files. For simplicity, assume .network -> reload and .netdev -> restart.
+## Description of changes
 
-It’s desirable to perform reload instead of restart, as restart has the
-potential to bring down interfaces, resulting in a loss of network
-connectivity.
+The `__version__` field is surprisingly used by `scikit-build-core`'s tests.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/system/boot/networkd.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 6d0afcc57fcc..756632a45f90 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -2812,9 +2812,16 @@ let
- 
-       environment.etc."systemd/networkd.conf" = renderConfig cfg.config;
- 
--      systemd.services.systemd-networkd = {
-+      systemd.services.systemd-networkd = let
-+        isReloadableUnitFileName = unitFileName: strings.hasSuffix ".network" unitFileName;
-+        partitionedUnitFiles = lib.partition isReloadableUnitFileName unitFiles;
-+        reloadableUnitFiles = partitionedUnitFiles.right;
-+        nonReloadableUnitFiles = partitionedUnitFiles.wrong;
-+        unitFileSources = unitFiles: map (x: x.source) (attrValues unitFiles);
-+      in {
-         wantedBy = [ "multi-user.target" ];
--        restartTriggers = map (x: x.source) (attrValues unitFiles) ++ [
-+        reloadTriggers = unitFileSources reloadableUnitFiles;
-+        restartTriggers = unitFileSources nonReloadableUnitFiles ++ [
-           config.environment.etc."systemd/networkd.conf".source
-         ];
-         aliases = [ "dbus-org.freedesktop.network1.service" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/249644
+base-commit: 86797b2008511751bfb4e9abf085d8bdea1d547f
