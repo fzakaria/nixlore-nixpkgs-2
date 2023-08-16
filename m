@@ -1,58 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.meraki: 1.34.0 -> 1.36.0
-Date: Wed, 16 Aug 2023 22:10:05 +0000
-Message-ID: <249632.patch.dc0009d9fc7e@nixpkgs.nixlore.dev>
-In-Reply-To: <249632@nixpkgs.nixlore.dev>
-References: <249632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.oauthenticator: 16.0.4 -> 16.0.5
+Date: Wed, 16 Aug 2023 22:10:13 +0000
+Message-ID: <249630.c1681333771@nixpkgs.nixlore.dev>
+In-Reply-To: <249630@nixpkgs.nixlore.dev>
+References: <249630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249632/commits/dc0009d9fc7e8f86e0461539cf6684d3664b4254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249630#issuecomment-1681333771
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/meraki/dashboard-api-python/releases/tag/1.36.0
----
- pkgs/development/python-modules/meraki/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 249630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/meraki/default.nix b/pkgs/development/python-modules/meraki/default.nix
-index ba70066bfff4..2a7db95a730b 100644
---- a/pkgs/development/python-modules/meraki/default.nix
-+++ b/pkgs/development/python-modules/meraki/default.nix
-@@ -1,18 +1,21 @@
- { lib
-+, aiohttp
- , buildPythonPackage
- , fetchPypi
--, aiohttp
-+, pythonOlder
- , requests
- }:
- 
- buildPythonPackage rec {
-   pname = "meraki";
--  version = "1.34.0";
-+  version = "1.36.0";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rAFoIKHrhHRqcXmvbzlFKFIaHxVLp6CJUhNASwHhpPk=";
-+    hash = "sha256-VkXA5eEIEcyPlyI566rwtmIGauxD4ra0Q4ccH4ojc0U=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -20,6 +23,9 @@ buildPythonPackage rec {
-     requests
-   ];
- 
-+  # All tests require an API key
-+  doCheck = false;
-+
-   pythonImportsCheck = [
-     "meraki"
-   ];
+  28 packages built:
+
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
