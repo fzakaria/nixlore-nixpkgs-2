@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pdf-sign: init at unstable-2022-08-08
-Date: Wed, 16 Aug 2023 11:37:58 +0000
-Message-ID: <248478.rc1295764585@nixpkgs.nixlore.dev>
-In-Reply-To: <248478.rc1294859524@nixpkgs.nixlore.dev>
-References: <248478@nixpkgs.nixlore.dev> <248478.rc1294859524@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 11:53:11 +0000
+Message-ID: <248478.rc1295779827@nixpkgs.nixlore.dev>
+In-Reply-To: <248478.rc1294861060@nixpkgs.nixlore.dev>
+References: <248478@nixpkgs.nixlore.dev> <248478.rc1294861060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248478#discussion_r1295764585
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248478#discussion_r1295779827
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/graphics/pdf-sign/default.nix b/pkgs/tools/graphics/pdf-sign/default.nix
 > @@ -0,0 +1,55 @@
 > [...]
+> +    owner = "svenssonaxel";
+> +    repo = "pdf-sign";
+> +    rev = "98742c6b12ebe2ca3ba375c695f43b52fe38b362";
+> +    hash = "sha256-5GRk0T1iLqmvWI8zvZE3OWEHPS0/zN/Ie9brjZiFpqc=";
+> +  };
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp pdf-sign pdf-create-empty $out/bin
-> +    patchShebangs $out/bin
-> +  '';
-> +
-> +  meta = {
+> +  patches = [
+> +    (substituteAll {
 
-Alright
+Fair enough, let's keep it like that for the moment.
