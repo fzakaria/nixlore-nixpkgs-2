@@ -1,82 +1,121 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] hottext: remove after being marked broken for over 18 months
-Date: Wed, 16 Aug 2023 17:52:17 +0000
-Message-ID: <249582.patch.ceaf2ca17268@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] ideamaker: remove after being marked broken for over 18 months
+Date: Wed, 16 Aug 2023 17:52:18 +0000
+Message-ID: <249582.patch.a3529827e233@nixpkgs.nixlore.dev>
 In-Reply-To: <249582@nixpkgs.nixlore.dev>
 References: <249582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249582/commits/ceaf2ca172684e28f2a0390793679b5a7623827d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249582/commits/a3529827e233b06f11970e98318a717fad83649e
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was marked in commit d1acd89e0116ff88eba80541027429fc922612e9 by Emery Hemingway on 2022-01-02 (commited on 2022-01-07)
+It was marked in commit 1d00429e59300942c7c74d69c18a91be1f9ca66b by Luke Granger-Brown on 2021-05-02 (commited on 2021-05-02)
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/tools/text/hottext/default.nix | 40 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 --
- 2 files changed, 42 deletions(-)
- delete mode 100644 pkgs/tools/text/hottext/default.nix
+ pkgs/applications/misc/ideamaker/default.nix | 79 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 2 files changed, 81 deletions(-)
+ delete mode 100644 pkgs/applications/misc/ideamaker/default.nix
 
-diff --git a/pkgs/tools/text/hottext/default.nix b/pkgs/tools/text/hottext/default.nix
+diff --git a/pkgs/applications/misc/ideamaker/default.nix b/pkgs/applications/misc/ideamaker/default.nix
 deleted file mode 100644
-index f6c70013b4ce..000000000000
---- a/pkgs/tools/text/hottext/default.nix
+index 619a821a32c6..000000000000
+--- a/pkgs/applications/misc/ideamaker/default.nix
 +++ /dev/null
-@@ -1,40 +0,0 @@
--{ lib, nimPackages, fetchurl, gentium, makeDesktopItem }:
--
--nimPackages.buildNimPackage rec {
--  pname = "hottext";
--  version = "1.4";
--
--  nimBinOnly = true;
+@@ -1,79 +0,0 @@
+-{ stdenv
+-, autoPatchelfHook
+-, curl
+-, dpkg
+-, fetchurl
+-, gcc
+-, lib
+-, libGLU
+-, libcork
+-, makeDesktopItem
+-, qt5
+-, quazip
+-, zlib
+-}:
+-stdenv.mkDerivation rec {
+-  pname = "ideamaker";
+-  version = "4.0.1";
 -
 -  src = fetchurl {
--    url = "https://git.sr.ht/~ehmry/hottext/archive/v${version}.tar.gz";
--    sha256 = "sha256-hIUofi81zowSMbt1lUsxCnVzfJGN3FEiTtN8CEFpwzY=";
+-    # N.B. Unfortunately ideamaker adds a number after the patch number in
+-    # their release scheme which is not referenced anywhere other than in
+-    # the download URL. Because of this, I have chosen to not use ${version}
+-    # and just handwrite the correct values in the following URL, hopefully
+-    # avoiding surprises for the next person that comes to update this
+-    # package.
+-    url = "https://download.raise3d.com/ideamaker/release/4.0.1/ideaMaker_4.0.1.4802-ubuntu_amd64.deb";
+-    sha256 = "0a1jcakdglcr4kz0kyq692dbjk6aq2yqcp3i6gzni91k791h49hp";
 -  };
 -
--  buildInputs = with nimPackages; [
--    pixie
--    sdl2
+-  nativeBuildInputs = [ autoPatchelfHook dpkg qt5.wrapQtAppsHook ];
+-  buildInputs = [
+-    curl
+-    gcc.cc.lib
+-    libGLU
+-    libcork
+-    qt5.qtbase
+-    qt5.qtserialport
+-    quazip
+-    zlib
 -  ];
 -
--  HOTTEXT_FONT_PATH = "${gentium}/share/fonts/truetype/GentiumPlus-Regular.ttf";
--
--  desktopItem = makeDesktopItem {
--    categories = [ "Utility" ];
--    comment = meta.description;
--    desktopName = pname;
--    exec = pname;
--    name = pname;
--  };
--
--  postInstall = ''
--    cp -r $desktopItem/* $out
+-  unpackPhase = ''
+-    runHook preUnpack
+-    dpkg-deb -x $src .
+-    runHook postUnpack
 -  '';
 -
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/{bin,share/pixmaps}
+-
+-    cp usr/lib/x86_64-linux-gnu/ideamaker/ideamaker $out/bin
+-    ln -s "${desktopItem}/share/applications" $out/share/
+-    cp usr/share/ideamaker/icons/ideamaker-icon.png $out/share/pixmaps/${pname}.png
+-
+-    runHook postInstall
+-  '';
+-
+-  desktopItem = makeDesktopItem {
+-    name = pname;
+-    exec = pname;
+-    icon = pname;
+-    desktopName = "Ideamaker";
+-    genericName = meta.description;
+-    categories = [ "Utility" "Viewer" "Engineering" ];
+-    mimeTypes = [ "application/sla" ];
+-  };
+-
 -  meta = with lib; {
--    broken = true; # Needs to be updated to latest Pixie API.
--    description = "Simple RSVP speed-reading utility";
--    license = licenses.unlicense;
--    homepage = "https://git.sr.ht/~ehmry/hottext";
--    maintainers = with maintainers; [ ehmry ];
+-    homepage = "https://www.raise3d.com/ideamaker/";
+-    description = "Raise3D's 3D slicer software";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ lovesegfault ];
+-    broken = true;  # Segfaults on startup.
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 38bf4e54063e..2f89fdc520c6 100644
+index 2f89fdc520c6..dfd52a337d2f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -5558,8 +5558,6 @@ with pkgs;
+@@ -32620,8 +32620,6 @@ with pkgs;
  
-   hostsblock = callPackage ../tools/misc/hostsblock { };
+   id3v2 = callPackage ../applications/audio/id3v2 { };
  
--  hottext = callPackage ../tools/text/hottext { };
+-  ideamaker = libsForQt5.callPackage ../applications/misc/ideamaker { };
 -
-   hopper = qt5.callPackage ../development/tools/analysis/hopper { };
+   identity = callPackage ../applications/graphics/identity { };
  
-   hr = callPackage ../applications/misc/hr { };
+   ifenslave = callPackage ../os-specific/linux/ifenslave { };
