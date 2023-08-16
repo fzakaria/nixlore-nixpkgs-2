@@ -1,41 +1,78 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.cartopy: 0.21.1 -> 0.22.0
-Date: Wed, 16 Aug 2023 03:47:02 +0000
-Message-ID: <249453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.cartopy: 0.21.1 -> 0.22.0
+Date: Wed, 16 Aug 2023 03:47:03 +0000
+Message-ID: <249453.patch.4427c55aeb16@nixpkgs.nixlore.dev>
+In-Reply-To: <249453@nixpkgs.nixlore.dev>
+References: <249453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249453/commits/4427c55aeb16da468dab04f205ff78161516e722
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-requires https://github.com/NixOS/nixpkgs/pull/243427
-https://github.com/SciTools/cartopy/releases/tag/v0.22.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249453
-base-commit: 6ee965697c720e68a487ec35b0fd98f5916c8f9c
+ .../python-modules/cartopy/default.nix        | 26 ++++++-------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+index 4bb8eeb2c492..f1f52eb9c987 100644
+--- a/pkgs/development/python-modules/cartopy/default.nix
++++ b/pkgs/development/python-modules/cartopy/default.nix
+@@ -23,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "cartopy";
+-  version = "0.21.1";
++  version = "0.22.0";
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -32,22 +32,9 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "Cartopy";
+-    hash = "sha256-idVklxLIWCIxxuEYJaBMhfbwzulNu4nk2yPqvKHMJQo=";
++    hash = "sha256-swD5ASCTHUPxHvh8Bk6h2s7BtZpJQKp26/gs8JVIu0k=";
+   };
+ 
+-  patches = [
+-    # https://github.com/SciTools/cartopy/pull/2163
+-    (fetchpatch {
+-      url = "https://github.com/SciTools/cartopy/commit/7fb57e294914dbda0ebe8caaeac4deffe5e71639.patch";
+-      hash = "sha256-qc14q+v2IMC+1NQ+OqLjUfJA3Sr5txniqS7CTQ6c7LI=";
+-    })
+-    # https://github.com/SciTools/cartopy/pull/2130
+-    (fetchpatch {
+-      url = "https://github.com/SciTools/cartopy/commit/6b4572ba1a8a877f28e25dfe9559c14b7a565958.patch";
+-      hash = "sha256-0u6VJMrvoD9bRLHiQV4HQCKDyWEb9dDS2A3rjm6uqYw=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cython
+     geos # for geos-config
+@@ -56,7 +43,8 @@ buildPythonPackage rec {
+   ];
+ 
+   buildInputs = [
+-    geos proj
++    geos
++    proj
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -83,8 +71,10 @@ buildPythonPackage rec {
+   '';
+ 
+   pytestFlagsArray = [
+-    "--pyargs" "cartopy"
+-    "-m" "'not network and not natural_earth'"
++    "--pyargs"
++    "cartopy"
++    "-m"
++    "'not network and not natural_earth'"
+   ];
+ 
+   disabledTests = [
