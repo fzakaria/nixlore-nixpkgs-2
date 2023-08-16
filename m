@@ -1,27 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix some recent issues with the iso image
-Date: Wed, 16 Aug 2023 00:15:08 +0000
-Message-ID: <249218.rc1295256593@nixpkgs.nixlore.dev>
-In-Reply-To: <249218.patch.2de1bd778ccc@nixpkgs.nixlore.dev>
-References: <249218@nixpkgs.nixlore.dev> <249218.patch.2de1bd778ccc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparency: init at 1.5.1
+Date: Wed, 16 Aug 2023 00:19:06 +0000
+Message-ID: <249290.r1579628302@nixpkgs.nixlore.dev>
+In-Reply-To: <249290@nixpkgs.nixlore.dev>
+References: <249290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249218#discussion_r1295256593
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249290#pullrequestreview-1579628302
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -185,33 +188,25 @@ let
-> [...]
-> +      "800x1280"
->        "800x600"
->        "auto"
->      ]}
->  
-> -    # Fonts can be loaded?
-> -    # (This font is assumed to always be provided as a fallback by NixOS)
-> -    if loadfont (\$root)/EFI/boot/unicode.pf2; then
+Approved.
 
-is font loading getting removed because loading fonts breaks something, or because its useless, or because `with_fonts` check is somehow broken?
+Reviewed-by: drupol <drupol@users.noreply.github.com>
