@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gpu-burn: unstable-2021-04-29 -> unstable-2023-04-13
-Date: Wed, 16 Aug 2023 17:34:28 +0000
-Message-ID: <249554.rc1296233497@nixpkgs.nixlore.dev>
-In-Reply-To: <249554.patch.6a9e12d552a5@nixpkgs.nixlore.dev>
-References: <249554@nixpkgs.nixlore.dev> <249554.patch.6a9e12d552a5@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 17:35:46 +0000
+Message-ID: <249554.rc1296234776@nixpkgs.nixlore.dev>
+In-Reply-To: <249554.rc1296233497@nixpkgs.nixlore.dev>
+References: <249554@nixpkgs.nixlore.dev> <249554.rc1296233497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249554#discussion_r1296233497
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249554#discussion_r1296234776
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ];
 > +  };
 
-Looking at the readme, we could drop `symlinkJoin` and pass `makeFlags = [ "LDFLAGS=-L..." "CFLAGS=-I... NVCCFLAGS=-ccbin..." ]` instead. This way we probably would eliminate e.g. nvcc from the runtime closure
-
-I don't mind the current way though
+I'll try it. It effectively rewrites half of the (admittedly small) Makefile, but it is better.
