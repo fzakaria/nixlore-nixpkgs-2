@@ -1,108 +1,39 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xapian: 1.4.22 -> 1.4.24
-Date: Wed, 16 Aug 2023 18:38:40 +0000
-Message-ID: <249589.patch.4e4e5e167d4e@nixpkgs.nixlore.dev>
-In-Reply-To: <249589@nixpkgs.nixlore.dev>
-References: <249589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boinc: 7.22.2 -> 7.24.1
+Date: Wed, 16 Aug 2023 18:40:58 +0000
+Message-ID: <249590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249589/commits/4e4e5e167d4e48bae85b220560fc30012a537600
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249590
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/libraries/xapian/default.nix |  4 +--
- .../xapian/skip-flaky-darwin-test.patch       | 33 -------------------
- .../libraries/xapian/tools/omega/default.nix  |  2 +-
- .../python-modules/xapian/default.nix         |  2 +-
- 4 files changed, 3 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/libraries/xapian/skip-flaky-darwin-test.patch
+## Description of changes
+https://github.com/BOINC/boinc/releases/tag/client_release%2F7.24%2F7.24.0 https://github.com/BOINC/boinc/releases/tag/client_release%2F7.24%2F7.24.1
 
-diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
-index 2c1dceb79d1b..73c3b1b57173 100644
---- a/pkgs/development/libraries/xapian/default.nix
-+++ b/pkgs/development/libraries/xapian/default.nix
-@@ -28,8 +28,6 @@ let
-     doCheck = true;
-     env.AUTOMATED_TESTING = true; # https://trac.xapian.org/changeset/8be35f5e1/git
- 
--    patches = lib.optionals stdenv.isDarwin [ ./skip-flaky-darwin-test.patch ];
--
-     # the configure script thinks that Darwin has ___exp10
-     # but it’s not available on my systems (or hydra apparently)
-     postConfigure = lib.optionalString stdenv.isDarwin ''
-@@ -54,5 +52,5 @@ in {
-   # Don't forget to change the hashes in xapian-omega and
-   # python3Packages.xapian. They inherit the version from this package, and
-   # should always be built with the equivalent xapian version.
--  xapian_1_4 = generic "1.4.22" "sha256-BYhK8AsGcCzkhgV9YqO/vmYGz5Za2g9epXCzKKL6Hqg=";
-+  xapian_1_4 = generic "1.4.24" "sha256-7aWubc9rBVOoZ2r2Sx/TBOmYzSD3eQMcyq96uaNzUxo=";
- }
-diff --git a/pkgs/development/libraries/xapian/skip-flaky-darwin-test.patch b/pkgs/development/libraries/xapian/skip-flaky-darwin-test.patch
-deleted file mode 100644
-index d763a2a2b434..000000000000
---- a/pkgs/development/libraries/xapian/skip-flaky-darwin-test.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--diff -Naur xapian-core.old/tests/api_db.cc xapian-core.new/tests/api_db.cc
----- xapian-core.old/tests/api_db.cc
--+++ xapian-core.new/tests/api_db.cc
--@@ -1020,6 +1020,7 @@
-- 
-- // test for keepalives
-- DEFINE_TESTCASE(keepalive1, remote) {
--+    SKIP_TEST("Fails in darwin nix build environment");
--     Xapian::Database db(get_remote_database("apitest_simpledata", 5000));
-- 
--     /* Test that keep-alives work */
--diff -Naur xapian-core.old/tests/api_scalability.cc xapian-core.new/tests/api_scalability.cc
----- xapian-core.old/tests/api_scalability.cc
--+++ xapian-core.new/tests/api_scalability.cc
--@@ -53,6 +53,7 @@
-- }
-- 
-- DEFINE_TESTCASE(bigoaddvalue1, writable) {
--+    SKIP_TEST("Fails in darwin nix build environment");
--     // O(n*n) is bad, but O(n*log(n)) is acceptable.
--     test_scalability(bigoaddvalue1_helper, 5000, O_N_LOG_N);
--     return true;
--diff -Naur xapian-core.old/tests/api_serialise.cc xapian-core.new/tests/api_serialise.cc
----- xapian-core.old/tests/api_serialise.cc
--+++ xapian-core.new/tests/api_serialise.cc
--@@ -110,6 +110,7 @@
-- 
-- // Test for serialising a document obtained from a database.
-- DEFINE_TESTCASE(serialise_document2, writable) {
--+    SKIP_TEST("Fails in darwin nix build environment");
--     Xapian::Document origdoc;
--     origdoc.add_term("foo", 2);
--     origdoc.add_posting("foo", 10);
-diff --git a/pkgs/development/libraries/xapian/tools/omega/default.nix b/pkgs/development/libraries/xapian/tools/omega/default.nix
-index f5ae2ecfaa5a..cba74b977de7 100644
---- a/pkgs/development/libraries/xapian/tools/omega/default.nix
-+++ b/pkgs/development/libraries/xapian/tools/omega/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://oligarchy.co.uk/xapian/${version}/xapian-omega-${version}.tar.xz";
--    hash = "sha256-Z0yXn7kPH0mQ64qQntq4jKSgCUF9/Vqwy6GeAsepVSg=";
-+    hash = "sha256-0IdW5PM7GJFsyKJJPTEfHL647UNXvUD6XBdErcCA6/8=";
-   };
- 
-   buildInputs = [ xapian perl pcre2 zlib libmagic ];
-diff --git a/pkgs/development/python-modules/xapian/default.nix b/pkgs/development/python-modules/xapian/default.nix
-index cafc66dab9e3..2daf40454974 100644
---- a/pkgs/development/python-modules/xapian/default.nix
-+++ b/pkgs/development/python-modules/xapian/default.nix
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
- 
-   src = fetchurl {
-     url = "https://oligarchy.co.uk/xapian/${version}/xapian-bindings-${version}.tar.xz";
--    hash = "sha256-a1RUgzrFKj4ywLs6cpClorUEiNiRjypFJpVX5N6aMeU=";
-+    hash = "sha256-UT1XhIgnkZis4TrUl1ENKyIgTV15S2QUPQW3vpdOts8=";
-   };
- 
-   configureFlags = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249590
+base-commit: e3465f467b7727fea9178f8d49ec930d2616d668
