@@ -1,42 +1,147 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gpt4all: init at 2.6.1
-Date: Wed, 16 Aug 2023 14:43:27 +0000
-Message-ID: <249553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gpt4all: init at 2.6.1
+Date: Wed, 16 Aug 2023 14:43:28 +0000
+Message-ID: <249553.patch.d0a164bb944b@nixpkgs.nixlore.dev>
+In-Reply-To: <249553@nixpkgs.nixlore.dev>
+References: <249553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249553/commits/d0a164bb944b3190120136a7e302269884a3c45b
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Needed to update khoj.
-
-Someone on darwin can try adding it (gpt4all-1.0.8-py3-none-macosx_10_9_universal2.whl)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Doron Behar <doron.behar@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249553
-base-commit: 0d9f8df9f4a57b0f2b60b1bfdad5f152fe9a5826
+ .../python-modules/gpt4all/default.nix        | 85 +++++++++++++++++++
+ .../python-modules/gpt4all/disable-copy.patch | 14 +++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 101 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gpt4all/default.nix
+ create mode 100644 pkgs/development/python-modules/gpt4all/disable-copy.patch
+
+diff --git a/pkgs/development/python-modules/gpt4all/default.nix b/pkgs/development/python-modules/gpt4all/default.nix
+new file mode 100644
+index 000000000000..d8839e2a6712
+--- /dev/null
++++ b/pkgs/development/python-modules/gpt4all/default.nix
+@@ -0,0 +1,85 @@
++{ lib
++, buildPythonPackage
++, cmake
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, requests
++, shaderc
++, stdenv
++, tqdm
++, vulkan-headers
++, vulkan-loader
++, vulkan-tools
++}:
++
++let
++  version = "2.6.1";
++  src = fetchFromGitHub {
++    owner = "nomic-ai";
++    repo = "gpt4all";
++    rev = "v${version}";
++    hash = "sha256-eU2WgyPn0ZajzA2RYCD1ihUn4yXzE1wi46Z4M3KEQyM=";
++    fetchSubmodules = true;
++  };
++
++  deps = stdenv.mkDerivation rec {
++    inherit src;
++    name = "gpt4all-backend";
++    sourceRoot = "source/gpt4all-backend";
++
++    nativeBuildInputs = [
++      cmake
++    ];
++
++    buildInputs = [
++      shaderc
++      vulkan-headers
++      vulkan-loader
++      vulkan-tools
++    ];
++
++    cmakeFlags = [
++      "-DKOMPUTE_OPT_USE_BUILT_IN_VULKAN_HEADER=off"
++    ];
++
++    installPhase = ''
++      mkdir -p $out
++      install -m 0644 *.so $out
++    '';
++  };
++in
++buildPythonPackage rec {
++  inherit src version;
++
++  pname = "gpt4all";
++  sourceRoot = "source/gpt4all-bindings/python";
++  disabled = pythonOlder "3.8";
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  propagatedBuildInputs = [
++    requests
++    tqdm
++  ];
++
++  # It'd be nice if upstream was aware of this discomfort..
++  patches = [ ./disable-copy.patch ];
++
++  postPatch = ''
++    mkdir -p gpt4all/llmodel_DO_NOT_MODIFY
++    ln -s ${deps} gpt4all/llmodel_DO_NOT_MODIFY/build
++  '';
++
++  # the tests download huge model files
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Python bindings for GPT4All";
++    homepage = "https://gpt4all.io";
++    license = licenses.zpl21;
++    maintainers = with maintainers; [ bbigras ];
++  };
++}
+diff --git a/pkgs/development/python-modules/gpt4all/disable-copy.patch b/pkgs/development/python-modules/gpt4all/disable-copy.patch
+new file mode 100644
+index 000000000000..4b9f1dae40c8
+--- /dev/null
++++ b/pkgs/development/python-modules/gpt4all/disable-copy.patch
+@@ -0,0 +1,14 @@
++diff --git a/setup.py b/setup.py
++index 85d22c2..775e0c3 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -55,9 +55,6 @@ def copy_prebuilt_C_lib(src_dir, dest_dir, dest_build_dir):
++ 
++ # NOTE: You must provide correct path to the prebuilt llmodel C library. 
++ # Specifically, the llmodel.h and C shared library are needed.
++-copy_prebuilt_C_lib(SRC_CLIB_DIRECtORY,
++-                    DEST_CLIB_DIRECTORY,
++-                    DEST_CLIB_BUILD_DIRECTORY)
++ 
++ setup(
++     name=package_name,
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 662af2cff032..fbfc87c8191f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4837,6 +4837,8 @@ self: super: with self; {
+ 
+   gpustat = callPackage ../development/python-modules/gpustat { };
+ 
++  gpt4all = callPackage ../development/python-modules/gpt4all { };
++
+   gpxpy = callPackage ../development/python-modules/gpxpy { };
+ 
+   gpy = callPackage ../development/python-modules/gpy { };
