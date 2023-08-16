@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox automated install functionality doesn't work
-Date: Wed, 16 Aug 2023 13:21:02 +0000
-Message-ID: <247807.closed.1692192062@nixpkgs.nixlore.dev>
-In-Reply-To: <247807@nixpkgs.nixlore.dev>
-References: <247807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtwebengine: link to pulseaudio
+Date: Wed, 16 Aug 2023 15:13:14 +0000
+Message-ID: <247726.c1680802597@nixpkgs.nixlore.dev>
+In-Reply-To: <247726@nixpkgs.nixlore.dev>
+References: <247726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247807
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247726#issuecomment-1680802597
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry, missed it. LGTM, let's send it.
