@@ -1,31 +1,17 @@
-From: "manuel-plavsic" <manuel-plavsic@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `flutter build apk` fails
-Date: Tue, 15 Aug 2023 10:20:07 +0000
-Message-ID: <231247.c1678717351@nixpkgs.nixlore.dev>
-In-Reply-To: <231247@nixpkgs.nixlore.dev>
-References: <231247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaka-packager: init at 2.6.1
+Date: Wed, 16 Aug 2023 15:52:26 +0000
+Message-ID: <231366.c1680867461@nixpkgs.nixlore.dev>
+In-Reply-To: <231366@nixpkgs.nixlore.dev>
+References: <231366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231247#issuecomment-1678717351
-X-GitHub-Login: manuel-plavsic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231366#issuecomment-1680867461
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed it. In my nix file I forgot to include `-Dorg.gradle.project.android.aapt2FromMavenOverride`, i.e., I was using
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-    {
-      name = "GRADLE_OPTS";
-      value = "${android-sdk}/share/android-sdk/build-tools/33.0.2/aapt2";
-    }
-```
-
-instead of:
-
-```
-    {
-      name = "GRADLE_OPTS";
-      value = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${android-sdk}/share/android-sdk/build-tools/33.0.2/aapt2";
-    }
-```
+https://discourse.nixos.org/t/prs-in-distress/3604/64
