@@ -1,30 +1,34 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] proot: add meta.mainProgram
-Date: Wed, 16 Aug 2023 18:06:01 +0000
-Message-ID: <249584.patch.1f8285990b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] gradle: 8.2.1 -> 8.3
+Date: Wed, 16 Aug 2023 18:06:02 +0000
+Message-ID: <249584.patch.2987c1b26423@nixpkgs.nixlore.dev>
 In-Reply-To: <249584@nixpkgs.nixlore.dev>
 References: <249584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249584/commits/1f8285990b8865a92837867dc7e906ab9f9fd8a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249584/commits/2987c1b26423c93c067a0d1152e674a0f5580109
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For lib.getExe.
 ---
- pkgs/tools/system/proot/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/proot/default.nix b/pkgs/tools/system/proot/default.nix
-index 665be5cbabfe..a43b2ff7f202 100644
---- a/pkgs/tools/system/proot/default.nix
-+++ b/pkgs/tools/system/proot/default.nix
-@@ -48,5 +48,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ ianwookim makefu veprbl dtzWill ];
-+    mainProgram = "proot";
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 24fb2460069f..b0b5e10729bf 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -128,9 +128,9 @@ rec {
+   # https://docs.gradle.org/current/userguide/compatibility.html
+ 
+   gradle_8 = gen {
+-    version = "8.2.1";
++    version = "8.3";
+     nativeVersion = "0.22-milestone-24";
+-    sha256 = "1lasx96qgh1pjmjjk8a5a772ppgqmp33mp6axyfsjalg71nigv03";
++    sha256 = "09cjyss4bcnig1wzhxpwyn4kznkawzaha7fy0jg5nqzw2ysma62r";
+     defaultJava = jdk17;
    };
- }
+ 
