@@ -1,42 +1,94 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "Leandro Reina" <leandro.reina@ororatech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pkg-about: init at 1.0.8
-Date: Wed, 16 Aug 2023 12:07:23 +0000
-Message-ID: <249527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pkg-about: init at 1.0.8
+Date: Wed, 16 Aug 2023 12:07:24 +0000
+Message-ID: <249527.patch.b0e96863dc12@nixpkgs.nixlore.dev>
+In-Reply-To: <249527@nixpkgs.nixlore.dev>
+References: <249527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249527/commits/b0e96863dc12c3598f9c270200379153c609b860
 X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the pkg-about python package.
-
-~Depends on #249520~
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross compiled from x86_64-linux)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249527
-base-commit: 59355d1252198f35d9395d75b26260b81c95a8ed
+ .../python-modules/pkg-about/default.nix      | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pkg-about/default.nix
+
+diff --git a/pkgs/development/python-modules/pkg-about/default.nix b/pkgs/development/python-modules/pkg-about/default.nix
+new file mode 100644
+index 000000000000..b82712dc443f
+--- /dev/null
++++ b/pkgs/development/python-modules/pkg-about/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, importlib-metadata
++, importlib-resources
++, setuptools
++, packaging
++, tomli
++, tox
++}:
++
++buildPythonPackage rec {
++  pname = "pkg-about";
++  version = "1.0.8";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    pname = "pkg_about";
++    inherit version;
++    extension = "zip";
++    hash = "sha256-mb43XbKypgilagXLW33kP8wXxioNsfLtl6AEnOI1WlA=";
++  };
++
++  nativeBuildInputs = [
++    packaging
++    setuptools
++    tox
++  ];
++
++  propagatedBuildInputs = [
++    importlib-metadata
++    importlib-resources
++    packaging
++    setuptools
++    tomli
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pkg_about"
++  ];
++
++  meta = with lib; {
++    description = "Python metadata sharing at runtime";
++    homepage = "https://github.com/karpierz/pkg_about/";
++    changelog = "https://github.com/karpierz/pkg_about/blob/${version}/CHANGES.rst";
++    license = licenses.zlib;
++    maintainers = [ teams.ororatech ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 446eccfa1955..68ac6364adb2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7970,6 +7970,8 @@ self: super: with self; {
+ 
+   pkgutil-resolve-name = callPackage ../development/python-modules/pkgutil-resolve-name { };
+ 
++  pkg-about = callPackage ../development/python-modules/pkg-about { };
++
+   micloud = callPackage ../development/python-modules/micloud { };
+ 
+   mqtt2influxdb = callPackage ../development/python-modules/mqtt2influxdb { };
