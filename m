@@ -2,14 +2,14 @@ From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Paddlepaddle init
 Date: Wed, 16 Aug 2023 07:07:40 +0000
-Message-ID: <243583.c1680077418@nixpkgs.nixlore.dev>
+Message-ID: <243583.closed.1692169660@nixpkgs.nixlore.dev>
 In-Reply-To: <243583@nixpkgs.nixlore.dev>
 References: <243583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243583#issuecomment-1680077418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243583
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing this in favor of the new PR.
+Closed without merging.
