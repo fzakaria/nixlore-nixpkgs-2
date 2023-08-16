@@ -1,42 +1,62 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <ludovicopiero@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwg-panel: 0.7.17 -> 0.9.11
-Date: Wed, 16 Aug 2023 06:06:14 +0000
-Message-ID: <249470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwg-panel: 0.7.17 -> 0.9.11
+Date: Wed, 16 Aug 2023 06:06:15 +0000
+Message-ID: <249470.patch.467c723b66ea@nixpkgs.nixlore.dev>
+In-Reply-To: <249470@nixpkgs.nixlore.dev>
+References: <249470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249470/commits/467c723b66eaabcf657fc0109350b150181e9082
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #249315
-Changelog: https://github.com/nwg-piotr/nwg-panel/compare/v0.7.17...v0.9.11
-Also added myself to the maintainers.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249470
-base-commit: 0fd3aa4ede51dbc71ed02173d60a0e47d4120ae0
+ pkgs/applications/misc/nwg-panel/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
+index a7d35325c39f..167e9a83d976 100644
+--- a/pkgs/applications/misc/nwg-panel/default.nix
++++ b/pkgs/applications/misc/nwg-panel/default.nix
+@@ -10,17 +10,18 @@
+ , pamixer          # pamixer
+ , pulseaudio       # pactl
+ , libdbusmenu-gtk3 # tray
++, playerctl
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "nwg-panel";
+-  version = "0.7.17";
++  version = "0.9.11";
+ 
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";
+     repo = "nwg-panel";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "sha256-HGbPBHf5PIjbuMSd/2fFSCLQ/7s1Xbys+KoGXctQOvM=";
++    rev = "v${version}";
++    hash = "sha256-4/R/x3iQ6nsG5OLy/FMA24uxS3xKD/2901gBNe6lkk4=";
+   };
+ 
+   # No tests
+@@ -30,7 +31,7 @@ python3Packages.buildPythonApplication rec {
+   strictDeps = false;
+   dontWrapGApps = true;
+ 
+-  buildInputs = [ atk gdk-pixbuf gtk-layer-shell pango ];
++  buildInputs = [ atk gdk-pixbuf gtk-layer-shell pango playerctl ];
+   nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
+   propagatedBuildInputs = (with python3Packages;
+     [ i3ipc netifaces psutil pybluez pygobject3 requests dasbus setuptools ])
+@@ -56,6 +57,7 @@ python3Packages.buildPythonApplication rec {
+     description = "GTK3-based panel for Sway window manager";
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ ludovicopiero ];
++    mainProgram = "nwg-panel";
+   };
+ }
