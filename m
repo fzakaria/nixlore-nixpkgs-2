@@ -1,27 +1,26 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Wed, 16 Aug 2023 14:16:09 +0000
-Message-ID: <249297.rc1295986989@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.rc1294787376@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.rc1294787376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: add support for svg icons
+Date: Wed, 16 Aug 2023 14:17:17 +0000
+Message-ID: <249515.rc1295988585@nixpkgs.nixlore.dev>
+In-Reply-To: <249515.rc1295900981@nixpkgs.nixlore.dev>
+References: <249515@nixpkgs.nixlore.dev> <249515.rc1295900981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295986989
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249515#discussion_r1295988585
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +buildPythonPackage rec {
-> +  pname = "pdf2docx";
-> +  version = "0.5.6";
-> +  src = fetchFromGitHub {
-> +    owner = "dothinking";
-> +    repo = "pdf2docx";
-> +    rev = "d792b312c18870bad8c16f7cbac3e48dd4683abc";
+> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
+> @@ -22,9 +24,9 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoHash = "sha256-dC7yVJdR7mO0n+sxWwigM1Q4tbDv5ZuOINHHlUIPdA0=";
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+>  
+> -  buildInputs = [ gtk3 gdk-pixbuf ] ++ lib.optional withWayland gtk-layer-shell;
+> +  buildInputs = [ gtk3 gdk-pixbuf librsvg ] ++ lib.optional withWayland gtk-layer-shell;
 
-I just saw [your other comment](https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295578967) about the `version.py` that we need to create. I think that'll fix this thing too.
+yes please, thanks for testing!
