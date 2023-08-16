@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase-cli: 1.83.5 -> 1.86.1
-Date: Wed, 16 Aug 2023 03:11:37 +0000
-Message-ID: <249445.patch.60c86fec0b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <249445@nixpkgs.nixlore.dev>
-References: <249445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"docutils:_0.19_=E2=86=92_0.20.1"?=
+Date: Wed, 16 Aug 2023 03:14:06 +0000
+Message-ID: <249446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249445/commits/60c86fec0b9b3c26930f1689721742e599d24a55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249446
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/supabase-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Reverts NixOS/nixpkgs#243078
 
-diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
-index 5342c2ff938f..8f5f8e24add1 100644
---- a/pkgs/development/tools/supabase-cli/default.nix
-+++ b/pkgs/development/tools/supabase-cli/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "supabase-cli";
--  version = "1.83.5";
-+  version = "1.86.1";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-rTM8DRFMDBG+bLMlKwQimacYD2is5SxAg52ff37sz5Q=";
-+    sha256 = "sha256-JAs0PScCWsE82cxhUWKjl3fB1EqwR9nh/ESbPd63mc0=";
-   };
- 
--  vendorSha256 = "sha256-/jYZp0bZUIHUn2Tmbgrpvz3mTQt3rF14wbcvWhEUAzw=";
-+  vendorSha256 = "sha256-efcgpxvhHe6KtNfNYYc5fYv93fJPf63V39d+5AcCvPQ=";
- 
-   ldflags = [
-     "-s"
+Unfortunately
+- Sphinx 5.3.0 does not support docutils >= 0.20;
+- Sphinx 7.1.2 (the most recent) needs some heavy patching;
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249446
+base-commit: e7ced4364bf861caaf1296bbdfd5fc46b49503e0
