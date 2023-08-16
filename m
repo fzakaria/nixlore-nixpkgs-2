@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "buffet" <buffet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gst_all_1.gst-plugins-good: fix building rpicamsrc
-Date: Thu, 27 Jul 2023 19:31:22 +0000
-Message-ID: <217085.merged.1690486282@nixpkgs.nixlore.dev>
-In-Reply-To: <217085@nixpkgs.nixlore.dev>
-References: <217085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add apl386 font
+Date: Wed, 16 Aug 2023 10:09:17 +0000
+Message-ID: <217195.c1680329000@nixpkgs.nixlore.dev>
+In-Reply-To: <217195@nixpkgs.nixlore.dev>
+References: <217195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217085
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/217195#issuecomment-1680329000
+X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78faafa6e6684acd1ec9770161a85d3b83caf7c5.
+Closing, as it's already been added in "Updates" #225087.
