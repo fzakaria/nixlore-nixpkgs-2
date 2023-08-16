@@ -1,15 +1,25 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.ddtrace: fix `pname`
-Date: Wed, 16 Aug 2023 16:56:41 +0000
-Message-ID: <249563.merged.1692205001@nixpkgs.nixlore.dev>
-In-Reply-To: <249563@nixpkgs.nixlore.dev>
-References: <249563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker-*: 1.0.1 -> 1.0.2
+Date: Wed, 16 Aug 2023 17:00:27 +0000
+Message-ID: <249559.rc1296195613@nixpkgs.nixlore.dev>
+In-Reply-To: <249559.rc1296184568@nixpkgs.nixlore.dev>
+References: <249559@nixpkgs.nixlore.dev> <249559.rc1296184568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249563
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249559#discussion_r1296195613
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 040c064d8b9169bab8ef11b210275f4dc3ea9d9a.
+> diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
+> @@ -1,7 +1,7 @@
+>  { lib, fetchFromGitHub }:
+>  let
+> -  version = "1.0.1";
+> -  srcHash = "sha256-uwKLD3fW/em6UMkkyrWxAo7T//Hkzj6WjIp5qJVtBuc=";
+> +  version = "1.0.2";
+> +  srcHash = "sha256-OeOKR9lTGXU2qumyXq3s/CI56IX4XiI/ZTRHNoY6MEI=";
+>    vendorHash = "sha256-NYWJorVeRxbQTiirHK8gqpDddn2RsKsNWwDNdcONVQA=";
+
+Not sure how that was missed, as I used the update script 🤔.
