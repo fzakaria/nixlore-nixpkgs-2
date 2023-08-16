@@ -1,27 +1,15 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Wed, 16 Aug 2023 08:46:28 +0000
-Message-ID: <249297.rc1295579693@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.rc1294788860@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.rc1294788860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"docutils:_0.19_=E2=86=92_0.20.1"?=
+Date: Wed, 16 Aug 2023 08:46:42 +0000
+Message-ID: <249446.c1680208726@nixpkgs.nixlore.dev>
+In-Reply-To: <249446@nixpkgs.nixlore.dev>
+References: <249446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295579693
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249446#issuecomment-1680208726
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    rev = "d792b312c18870bad8c16f7cbac3e48dd4683abc";
-> +    sha256 = "mJo7++JF/NEPI4/g/+8+UpXAR/pPgmr2Mlaaj79kRNQ=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace requirements.txt \
-> +      --replace 'opencv-python>=4.5' ""
-> +  '';
-
-For now I just did `{ version = "0.5.6a1"; src.rev = "v0.5.6"; }`
+How does OCaml handle the situation when two versions of the same library are asked for in OCAMLPATH?
