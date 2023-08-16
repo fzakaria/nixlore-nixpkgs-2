@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepassxc: 2.7.5 -> 2.7.6
-Date: Wed, 16 Aug 2023 20:38:13 +0000
-Message-ID: <249505.r1581380084@nixpkgs.nixlore.dev>
-In-Reply-To: <249505@nixpkgs.nixlore.dev>
-References: <249505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cursor: init at 2.0.0
+Date: Wed, 16 Aug 2023 20:39:32 +0000
+Message-ID: <249423.rc1296404605@nixpkgs.nixlore.dev>
+In-Reply-To: <249423.rc1296195816@nixpkgs.nixlore.dev>
+References: <249423@nixpkgs.nixlore.dev> <249423.rc1296195816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249505#pullrequestreview-1581380084
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249423#discussion_r1296404605
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split in two commits: refactor + bump.
+> diff --git a/pkgs/data/icons/google-cursor/default.nix b/pkgs/data/icons/google-cursor/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/icons
+> +    cp -r GoogleDot-* $out/share/icons
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An opensource cursor theme inspired by Google.";
+
+This should now be fixed.
