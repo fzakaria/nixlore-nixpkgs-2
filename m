@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php82: 8.2.8 -> 8.2.9
-Date: Wed, 16 Aug 2023 20:24:59 +0000
-Message-ID: <248383.c1681224182@nixpkgs.nixlore.dev>
-In-Reply-To: <248383@nixpkgs.nixlore.dev>
-References: <248383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-08-11
+Date: Wed, 16 Aug 2023 20:51:23 +0000
+Message-ID: <248496.c1681254896@nixpkgs.nixlore.dev>
+In-Reply-To: <248496@nixpkgs.nixlore.dev>
+References: <248496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248383#issuecomment-1681224182
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496#issuecomment-1681254896
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok... **why** do we not backport PHP releases anymore? Especially if they're security relevant?
+Uh, on a "random" sample there are still lots of individual build regressions that look like due to protobuf/abseil
+https://hydra.nixos.org/eval/1798576?compare=1798563#tabs-now-fail
