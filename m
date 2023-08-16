@@ -1,32 +1,33 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.certbot-dns-*: ignore warning in setuptools 67.5.0+
-Date: Wed, 16 Aug 2023 07:01:33 +0000
-Message-ID: <248840.rc1295461700@nixpkgs.nixlore.dev>
-In-Reply-To: <248840.patch.ddc9ca910cb9@nixpkgs.nixlore.dev>
-References: <248840@nixpkgs.nixlore.dev> <248840.patch.ddc9ca910cb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psmisc: 23.5 -> 23.6
+Date: Wed, 16 Aug 2023 07:13:03 +0000
+Message-ID: <248592.c1680083816@nixpkgs.nixlore.dev>
+In-Reply-To: <248592@nixpkgs.nixlore.dev>
+References: <248592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248840#discussion_r1295461700
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248592#issuecomment-1680083816
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/certbot-dns-google/default.nix b/pkgs/development/python-modules/certbot-dns-google/default.nix
-> @@ -24,9 +26,9 @@ buildPythonPackage rec {
->      pytestCheckHook
->    ];
->  
-> -  pytestFlagsArray = [ "-o cache_dir=$(mktemp -d)" ];
-> -
-> -  sourceRoot = "${src.name}/certbot-dns-google";
-> +  pytestFlagsArray = [
-> +    "-o cache_dir=$(mktemp -d)"
+Good question. I would focus on the following question:
 
-```suggestion
-    "-o cache_dir=$(mktemp -d)"
-    
-    # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
-    "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
+rule out `psmisc` and get more confidence it's the problem of the build environment
+
+For that I suggest running 10 rebuilds at `psmisc` patch and before `psmisc` patch:
+
+At:
+
 ```
-Don't we need this change?
+$ nix build --no-link github:NixOS/nixpkgs/pull/248592/merge#rng-tools; for i in `seq 1 10`; do nix build --no-link github:NixOS/nixpkgs/pull/248592/merge#rng-tools --rebuild; done
+```
+
+Before:
+
+```
+$ nix build --no-link github:NixOS/nixpkgs/e6e55010858023a048cf36b4dd422a483878a581#rng-tools; for i in `seq 1 10`; do  nix build --no-link github:NixOS/nixpkgs/e6e55010858023a048cf36b4dd422a483878a581#rng-tools --rebuild; done
+```
+
+In both cases can you cont and report how many times the build failed?
