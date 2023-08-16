@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gpu-burn: unstable-2021-04-29 -> unstable-2023-04-13
-Date: Wed, 16 Aug 2023 17:37:57 +0000
-Message-ID: <249554.rc1296236787@nixpkgs.nixlore.dev>
-In-Reply-To: <249554.patch.6a9e12d552a5@nixpkgs.nixlore.dev>
-References: <249554@nixpkgs.nixlore.dev> <249554.patch.6a9e12d552a5@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 17:39:15 +0000
+Message-ID: <249554.rc1296238135@nixpkgs.nixlore.dev>
+In-Reply-To: <249554.rc1296236787@nixpkgs.nixlore.dev>
+References: <249554@nixpkgs.nixlore.dev> <249554.rc1296236787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249554#discussion_r1296236787
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249554#discussion_r1296238135
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    cudaPackages = cudaPackages_11_8; # requires cuda 11.8
 > +    stdenv = gcc11Stdenv; # cuda 11.8 requires gcc 11
 
-Using `gcc11Stdenv` directly may cause libstdc++ mismatch errors (although unlikely here, gpu-burn being just an executable). For this reason there exists `cudaPackages_11_8.backendStdenv`, which is the same thing but uses libstdc++ compatible with the rest of nixpkgs. The name and details are subject to change, but generally we want to override the stdenv to use a compatible libstdc++
+Thank you. I actually wondered if something like this existed but didn't actually check. I'll change.
