@@ -1,37 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.httptools: 0.5.0 -> 0.6.0
-Date: Wed, 16 Aug 2023 22:36:23 +0000
-Message-ID: <249638.patch.5a5301a2b934@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.httptools: add changelog to meta
+Date: Wed, 16 Aug 2023 22:36:24 +0000
+Message-ID: <249638.patch.4015ea192a32@nixpkgs.nixlore.dev>
 In-Reply-To: <249638@nixpkgs.nixlore.dev>
 References: <249638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249638/commits/5a5301a2b934dfc066b14b1e15189b47b60541fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249638/commits/4015ea192a3261e76a07b6a2d46e734eadbdef02
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/httptools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/httptools/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/httptools/default.nix b/pkgs/development/python-modules/httptools/default.nix
-index 308a2dd08ff6..623be1ccee18 100644
+index 623be1ccee18..c49e7bb5159b 100644
 --- a/pkgs/development/python-modules/httptools/default.nix
 +++ b/pkgs/development/python-modules/httptools/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "httptools";
--  version = "0.5.0";
-+  version = "0.6.0";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KVh0hhwXP5EBlgu6MyQpu3ftTc2M31zumSLrAOT2vAk=";
-+    hash = "sha256-n8bkCa04y9aLF3zVFY/EBCx5a4LKiNmex48HvtbGt5Y=";
+@@ -14,15 +14,18 @@ buildPythonPackage rec {
+     hash = "sha256-n8bkCa04y9aLF3zVFY/EBCx5a4LKiNmex48HvtbGt5Y=";
    };
  
-   # tests are not included in pypi tarball
+-  # tests are not included in pypi tarball
++  # Tests are not included in pypi tarball
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "httptools" ];
++  pythonImportsCheck = [
++    "httptools"
++  ];
+ 
+   meta = with lib; {
+     description = "A collection of framework independent HTTP protocol utils";
+     homepage = "https://github.com/MagicStack/httptools";
++    changelog = "https://github.com/MagicStack/httptools/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ];
+   };
+ }
