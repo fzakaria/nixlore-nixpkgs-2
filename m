@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sphinx: 5.3.0 -> 7.1.2
-Date: Wed, 16 Aug 2023 05:47:53 +0000
-Message-ID: <249230.c1679999700@nixpkgs.nixlore.dev>
-In-Reply-To: <249230@nixpkgs.nixlore.dev>
-References: <249230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: Allow CUDA 8.7
+Date: Wed, 16 Aug 2023 05:49:21 +0000
+Message-ID: <249250.c1680000727@nixpkgs.nixlore.dev>
+In-Reply-To: <249250@nixpkgs.nixlore.dev>
+References: <249250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249230#issuecomment-1679999700
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249250#issuecomment-1680000727
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been busy with another project, so I hope some WIP I had can help you get this across the finish line. There is one pretty non-obvious challenge with it. (Or, I'd love to collaborate to figure out the best way forward): https://github.com/NixOS/nixpkgs/pull/244625
+@SomeoneSerge with your okay I'll merge this. Very tiny change, just want another person's eyes on it.
