@@ -1,28 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/influxdb2: automatic initial setup and nixos tests
-Date: Wed, 16 Aug 2023 11:44:14 +0000
-Message-ID: <249211.rc1295770883@nixpkgs.nixlore.dev>
-In-Reply-To: <249211.rc1295760098@nixpkgs.nixlore.dev>
-References: <249211@nixpkgs.nixlore.dev> <249211.rc1295760098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Wed, 16 Aug 2023 11:45:01 +0000
+Message-ID: <249297.rc1295771700@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1294787376@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1294787376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#discussion_r1295770883
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295771700
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
-> @@ -53,6 +110,57 @@ in
+> diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +              echo "Tried for 30 seconds, giving up..."
-> +              exit 1
-> +            fi
 > +
-> +            if ! kill -0 "$MAINPID"; then
-> +              echo "Main server died, giving up..."
-> +              exit 1
-> +            fi
+> +buildPythonPackage rec {
+> +  pname = "pdf2docx";
+> +  version = "0.5.6";
+> +  src = fetchFromGitHub {
+> +    owner = "dothinking";
+> +    repo = "pdf2docx";
+> +    rev = "d792b312c18870bad8c16f7cbac3e48dd4683abc";
 
-No, from [systemd.service](https://www.freedesktop.org/software/systemd/man/systemd.service.html):
-> Note that if any of the commands specified in ExecStartPre=, ExecStart=, or ExecStartPost= fail (and are not prefixed with "-", see above) or time out before the service is fully up, execution continues with commands specified in ExecStopPost=, the commands in ExecStop= are skipped.
+OOhhh! Now I remember. The hash I used (https://github.com/dothinking/pdf2docx/commit/d792b312c18870bad8c16f7cbac3e48dd4683abc) fixes an issue with their setup.py, a fix they never seem to have released under a version number.
