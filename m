@@ -1,33 +1,33 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ddccontrol: cleanup
-Date: Wed, 16 Aug 2023 12:24:36 +0000
-Message-ID: <249529.patch.e047467f44ce@nixpkgs.nixlore.dev>
-In-Reply-To: <249529@nixpkgs.nixlore.dev>
-References: <249529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-runner: 2.307.1 -> 2.308.0
+Date: Wed, 16 Aug 2023 12:25:22 +0000
+Message-ID: <249103.c1680509259@nixpkgs.nixlore.dev>
+In-Reply-To: <249103@nixpkgs.nixlore.dev>
+References: <249103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249529/commits/e047467f44ce5e1d70044ef84435e845bb115bac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249103#issuecomment-1680509259
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ddccontrol/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+Tested the runner with a bunch of GitHub actions. Seem to work fine.
 
-diff --git a/pkgs/tools/misc/ddccontrol/default.nix b/pkgs/tools/misc/ddccontrol/default.nix
-index 51dea8523bb0..f920e3afc696 100644
---- a/pkgs/tools/misc/ddccontrol/default.nix
-+++ b/pkgs/tools/misc/ddccontrol/default.nix
-@@ -46,10 +46,6 @@ stdenv.mkDerivation rec {
- 
-     substituteInPlace src/ddcpci/Makefile.am    \
-        --replace "chmod 4711" "chmod 0711"
--  '' + lib.optionalString (lib.versionAtLeast "0.6.2" version) ''
--    # Upstream PR: https://github.com/ddccontrol/ddccontrol/pull/115
--    substituteInPlace src/lib/Makefile.am       \
--      --replace "/etc/" "\$""{sysconfdir}/"
-   '';
- 
-   preConfigure = ''
+Note that the usefulness of `withNode16 = false` (the default) is severely limited at the moment. [Not even checking out a repository will work](https://github.com/actions/checkout/blob/96f53100ba2a5449eb71d2e6604bbcd94b9449b5/action.yml#L87).
+
+If you still want to move ahead without Node 16 and feel adventurous:
+
+```nix
+{ pkgs, ... }:
+{
+  services.github-runners."my-runner" = {
+    package = pkgs.github-runner.override {
+      withNode16 = true;
+      nodejs_16 = pkgs.nodejs_20;
+    };
+  };
+}
+```
+
+This will link `$out/lib/externals/node16` to `$out/lib/externals/node20` which means that even actions with `runs.using: 'node16'` will use Node 20 as a runtime.
