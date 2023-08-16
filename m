@@ -1,40 +1,31 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/oauth2_proxy: service after network.target -> network-online.target
-Date: Wed, 16 Aug 2023 11:42:58 +0000
-Message-ID: <249521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/oauth2_proxy: service after network.target -> network-online.target
+Date: Wed, 16 Aug 2023 11:42:59 +0000
+Message-ID: <249521.patch.0a732d2adf67@nixpkgs.nixlore.dev>
+In-Reply-To: <249521@nixpkgs.nixlore.dev>
+References: <249521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249521/commits/0a732d2adf679b654775013252bb8c91ff608d1a
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Without these changes I found the service to consistently fail on boot because it wasn't manage to look-up the identity provider's domain.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249521
-base-commit: 31c3909ef9012e97a895578e479aa546b8a3cc7a
+ nixos/modules/services/security/oauth2_proxy.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/oauth2_proxy.nix b/nixos/modules/services/security/oauth2_proxy.nix
+index 12547acabfe0..718c3d2498ea 100644
+--- a/nixos/modules/services/security/oauth2_proxy.nix
++++ b/nixos/modules/services/security/oauth2_proxy.nix
+@@ -579,7 +579,7 @@ in
+       description = "OAuth2 Proxy";
+       path = [ cfg.package ];
+       wantedBy = [ "multi-user.target" ];
+-      after = [ "network.target" ];
++      after = [ "network-online.target" ];
+ 
+       serviceConfig = {
+         User = "oauth2_proxy";
