@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] linuxPackages.nvidia_x11.settings: fix runpath
-Date: Wed, 16 Aug 2023 02:00:07 +0000
-Message-ID: <249225.merged.1692151207@nixpkgs.nixlore.dev>
-In-Reply-To: <249225@nixpkgs.nixlore.dev>
-References: <249225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cursor: init at 2.0.0
+Date: Wed, 16 Aug 2023 02:04:49 +0000
+Message-ID: <249423.c1679858969@nixpkgs.nixlore.dev>
+In-Reply-To: <249423@nixpkgs.nixlore.dev>
+References: <249423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249225
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249423#issuecomment-1679858969
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 7d2c9b86c2a4e18084fad2a5c26bf51a287140dd.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2549
