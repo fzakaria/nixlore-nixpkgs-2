@@ -1,35 +1,38 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Wed, 16 Aug 2023 08:39:55 +0000
-Message-ID: <249297.rc1295571702@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.rc1294788860@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.rc1294788860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pantheon.elementary-files: Fix log spam with new GLib
+Date: Wed, 16 Aug 2023 08:42:56 +0000
+Message-ID: <249491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295571702
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249491
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    rev = "d792b312c18870bad8c16f7cbac3e48dd4683abc";
-> +    sha256 = "mJo7++JF/NEPI4/g/+8+UpXAR/pPgmr2Mlaaj79kRNQ=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace requirements.txt \
-> +      --replace 'opencv-python>=4.5' ""
-> +  '';
+## Description of changes
 
-There's some inconsistencies with the versioning in pdf2docx. The tag on GitHub is `v0.5.6`, but the unpacked archive is placed at `0.5.6a1`:
+## Things done
 
-```txt
-> /build/source/dist /build/source
-> Unpacking to: unpacked/pdf2docx-0.5.6a1...OK
-> sed: can't read unpacked/pdf2docx-0.5.6/pdf2docx-0.5.6.dist-info/METADATA: No such file or directory
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-If I change `version` to `0.5.6a1`, then `src.rev = "v${version}"` no longer works.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249491
+base-commit: caac0eb6bdcad0b32cb2522e03e4002c8975c62e
