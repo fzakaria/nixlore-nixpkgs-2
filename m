@@ -1,44 +1,94 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webcord: 4.3.0 -> 4.4.0
-Date: Wed, 16 Aug 2023 03:59:26 +0000
-Message-ID: <249454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webcord: 4.3.0 -> 4.4.0
+Date: Wed, 16 Aug 2023 03:59:27 +0000
+Message-ID: <249454.patch.c7a2d51cb45d@nixpkgs.nixlore.dev>
+In-Reply-To: <249454@nixpkgs.nixlore.dev>
+References: <249454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249454/commits/c7a2d51cb45d6aa56702a0a2db9ab859fdee5830
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/SpacingBat3/WebCord/compare/v4.3.0...v4.4.0
-Mostly minor changes and dependency bumps.
-
-Opened as WIP as upstream has updated to electron 26; however, that version is not yet in Nixpkgs, so waiting for that before updating.
-
-@FlafyDev for vencord testing, might be worth waiting for electron 26 before testing tho
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249454
-base-commit: 6a2fd5e262c552ad8c6b00b86af0a2d58cb7af0a
+ .../instant-messengers/webcord/default.nix           | 12 ++++++------
+ .../webcord/webcord-vencord/default.nix              |  9 ++-------
+ 2 files changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+index 6a52d7107339..6018a6f7e533 100644
+--- a/pkgs/applications/networking/instant-messengers/webcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+@@ -6,23 +6,23 @@
+ , pipewire
+ , libpulseaudio
+ , xdg-utils
+-, electron_25
++, electron_26
+ , makeDesktopItem
+ , nix-update-script
+ }:
+ 
+ buildNpmPackage rec {
+   pname = "webcord";
+-  version = "4.3.0";
++  version = "4.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "SpacingBat3";
+     repo = "WebCord";
+     rev = "v${version}";
+-    hash = "sha256-E/WXAVSCNTDEDaz71LXOHUf/APFO2uSpkTRhlZfQp0E=";
++    hash = "sha256-Kiw3pebjH9Pz5oi6Gbjxrjd/kvozapLNqfWLVuTXF/I=";
+   };
+ 
+-  npmDepsHash = "sha256-vGaYjM13seVmRbVPyDIM+qhGTCj6rw/el6Dq3KMzDks=";
++  npmDepsHash = "sha256-CPGfhV8VXbpX9UB5oQhI+IwFWPgYq2dGnSuyByMNGg4=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
+@@ -56,7 +56,7 @@ buildNpmPackage rec {
+     install -Dm644 sources/assets/icons/app.png $out/share/icons/hicolor/256x256/apps/webcord.png
+ 
+     # Add xdg-utils to path via suffix, per PR #181171
+-    makeWrapper '${electron_25}/bin/electron' $out/bin/webcord \
++    makeWrapper '${electron_26}/bin/electron' $out/bin/webcord \
+       --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/webcord \
+       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}" \
+@@ -86,6 +86,6 @@ buildNpmPackage rec {
+     license = licenses.mit;
+     mainProgram = "webcord";
+     maintainers = with maintainers; [ huantian ];
+-    platforms = electron_25.meta.platforms;
++    platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
+index d55af49f1154..0f4a9b4f31e7 100644
+--- a/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/webcord/webcord-vencord/default.nix
+@@ -2,10 +2,9 @@
+ , substituteAll
+ , lib
+ , vencord-web-extension
+-, electron_24
+ }:
+ 
+-(webcord.overrideAttrs (old: {
++webcord.overrideAttrs (old: {
+   patches = (old.patches or [ ]) ++ [
+     (substituteAll {
+       src = ./add-extension.patch;
+@@ -17,8 +16,4 @@
+     description = "Webcord with Vencord web extension";
+     maintainers = with maintainers; [ FlafyDev NotAShelf ];
+   };
+-})).override {
+-  # Webcord has updated to electron 25, but that causes a segfault
+-  # when launching webcord-vencord on wayland, so downgrade it for now.
+-  electron_25 = electron_24;
+-}
++})
