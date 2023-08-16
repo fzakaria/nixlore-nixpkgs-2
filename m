@@ -1,29 +1,44 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "hulr" <hulr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] seatd: add meta.mainProgram
+Subject: [PATCH 0/1] cava: 0.9.0 -> 0.9.1
 Date: Wed, 16 Aug 2023 19:01:33 +0000
-Message-ID: <249597.patch.6a0d58d43769@nixpkgs.nixlore.dev>
-In-Reply-To: <249597@nixpkgs.nixlore.dev>
-References: <249597@nixpkgs.nixlore.dev>
+Message-ID: <249598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249597/commits/6a0d58d4376916721aed81656230f50169b283c9
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249598
+X-GitHub-Login: hulr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/seatd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://github.com/karlstav/cava/releases/tag/0.9.1
 
-diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
-index faf4dfb8b01e..7cc2c967fe01 100644
---- a/pkgs/applications/misc/seatd/default.nix
-+++ b/pkgs/applications/misc/seatd/default.nix
-@@ -47,5 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ emantor ];
-     platforms = with lib.platforms; freebsd ++ linux ++ netbsd;
-+    mainProgram = "seatd";
-   };
- })
+Resolves #249565
+
+## Description of changes
+
+https://github.com/karlstav/cava/compare/0.9.0...0.9.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249598
+base-commit: bfa55aa7f95d58df8d319f7d5c3b4aa8fe5f868f
