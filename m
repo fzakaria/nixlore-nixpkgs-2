@@ -1,19 +1,23 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"docutils:_0.19_=E2=86=92_0.20.1"?=
-Date: Wed, 16 Aug 2023 06:23:40 +0000
-Message-ID: <249446.r1579877429@nixpkgs.nixlore.dev>
-In-Reply-To: <249446@nixpkgs.nixlore.dev>
-References: <249446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.7.17 -> 0.9.11
+Date: Wed, 16 Aug 2023 06:25:30 +0000
+Message-ID: <249470.rc1295430741@nixpkgs.nixlore.dev>
+In-Reply-To: <249470.patch.467c723b66ea@nixpkgs.nixlore.dev>
+References: <249470@nixpkgs.nixlore.dev> <249470.patch.467c723b66ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249446#pullrequestreview-1579877429
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249470#discussion_r1295430741
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
+> @@ -56,6 +57,6 @@ python3Packages.buildPythonApplication rec {
+>      description = "GTK3-based panel for Sway window manager";
+>      license = licenses.mit;
+>      platforms = platforms.linux;
+> -    maintainers = with maintainers; [ ];
+> +    maintainers = with maintainers; [ ludovicopiero ];
 
-We will get this done again soon (I hope)!
-
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+can we set `mainProgram` as well? (to `nwg-panel`)
