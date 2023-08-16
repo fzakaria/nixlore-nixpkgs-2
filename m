@@ -1,26 +1,17 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-burn: unstable-2021-04-29 -> unstable-2023-04-13
-Date: Wed, 16 Aug 2023 17:39:15 +0000
-Message-ID: <249554.rc1296238135@nixpkgs.nixlore.dev>
-In-Reply-To: <249554.rc1296236787@nixpkgs.nixlore.dev>
-References: <249554@nixpkgs.nixlore.dev> <249554.rc1296236787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmarc-metrics-exporter: 0.9.1 -> 0.9.4
+Date: Wed, 16 Aug 2023 17:40:21 +0000
+Message-ID: <249135.r1581128503@nixpkgs.nixlore.dev>
+In-Reply-To: <249135@nixpkgs.nixlore.dev>
+References: <249135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249554#discussion_r1296238135
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249135#pullrequestreview-1581128503
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5484,9 +5484,8 @@ with pkgs;
->    };
->  
->    gpu-burn = callPackage ../applications/misc/gpu-burn {
-> -    # gpu-burn doesn't build on gcc11. CUDA 11.3 is the last version to use
-> -    # pre-gcc11, in particular gcc9.
-> -    stdenv = gcc9Stdenv;
-> +    cudaPackages = cudaPackages_11_8; # requires cuda 11.8
-> +    stdenv = gcc11Stdenv; # cuda 11.8 requires gcc 11
+Approved.
 
-Thank you. I actually wondered if something like this existed but didn't actually check. I'll change.
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
