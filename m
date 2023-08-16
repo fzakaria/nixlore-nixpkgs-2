@@ -1,39 +1,36 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/35] postgresql_11: 11.20 -> 11.21
-Date: Wed, 16 Aug 2023 18:00:58 +0000
-Message-ID: <249583.patch.b17e349bed28@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/35] postgresql_12: 12.15 -> 12.16
+Date: Wed, 16 Aug 2023 18:00:59 +0000
+Message-ID: <249583.patch.02c2f4c25e4b@nixpkgs.nixlore.dev>
 In-Reply-To: <249583@nixpkgs.nixlore.dev>
 References: <249583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249583/commits/b17e349bed28d73ff6f9fd71349df1a4fe48b18d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249583/commits/02c2f4c25e4b014f0a09f12b3088db5318120866
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/release/11.21/
-(cherry picked from commit 1ee0ac674f22d44fe2c4010a852a17ca8dc39d06)
+https://www.postgresql.org/docs/release/12.16/
+(cherry picked from commit c46d6bff67140418db4f5b6d4a596ed42591531f)
 ---
- pkgs/servers/sql/postgresql/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 0df5b97cf3cf..c37b831303a7 100644
+index c37b831303a7..69877f142a04 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -289,10 +289,12 @@ let
-   };
+@@ -301,9 +301,9 @@ let
+     };
  
-   mkPackages = self: {
-+    # TODO: remove ahead of 23.11 branchoff
-+    # "PostgreSQL 11 will stop receiving fixes on November 9, 2023"
-     postgresql_11 = self.callPackage generic {
--      version = "11.20";
-+      version = "11.21";
-       psqlSchema = "11.1"; # should be 11, but changing it is invasive
--      hash = "sha256-PXyIgvZKfphTSgRCV9/uerrXelt9oSUI2F1yK5i1rM4=";
-+      hash = "sha256-B7CDdHHV3XeyUWazRxjzuhCBa2rWHmkeb8VHzz/P+FA=";
-       this = self.postgresql_11;
-       thisAttr = "postgresql_11";
+     postgresql_12 = self.callPackage generic {
+-      version = "12.15";
++      version = "12.16";
+       psqlSchema = "12";
+-      hash = "sha256-u1IG4oZMHEV5k4uW6mCW0VXyKr8tLMKqV1cePEyxKzY=";
++      hash = "sha256-xfH/96D5Ph7DdGQXsFlCkOzmF7SZXtlbjVJ68LoOOPM=";
+       this = self.postgresql_12;
+       thisAttr = "postgresql_12";
        inherit self;
