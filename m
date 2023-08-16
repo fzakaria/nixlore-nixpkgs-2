@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyterlab_server: 2.19.0 -> 2.24.0
-Date: Sun, 13 Aug 2023 14:42:19 +0000
-Message-ID: <211188.closed.1691937739@nixpkgs.nixlore.dev>
-In-Reply-To: <211188@nixpkgs.nixlore.dev>
-References: <211188@nixpkgs.nixlore.dev>
+Subject: Re: Package sets within derivations (i.e. `python3.pkgs`) are not spliced
+Date: Wed, 16 Aug 2023 08:15:29 +0000
+Message-ID: <211340.c1680164925@nixpkgs.nixlore.dev>
+In-Reply-To: <211340@nixpkgs.nixlore.dev>
+References: <211340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/211188
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/211340#issuecomment-1680164925
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> @FRidh what are the costs of reverting it?
+
+- moving all the helpers (then we can also start using `.overrideScope`)
+- adjusting to `python3Packages` throughout 
+- keeping the old way of working in place for a release or 2
+
+Basically people willing to put in that effort.
