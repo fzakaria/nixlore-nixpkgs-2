@@ -1,40 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.torch: minor cleaning
-Date: Wed, 16 Aug 2023 06:20:19 +0000
-Message-ID: <249474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.torch: minor cleaning
+Date: Wed, 16 Aug 2023 06:20:20 +0000
+Message-ID: <249474.patch.7fb04de11faf@nixpkgs.nixlore.dev>
+In-Reply-To: <249474@nixpkgs.nixlore.dev>
+References: <249474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249474/commits/7fb04de11faf568205df81eed32e90657722e35f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This makes the `check` phase future-proof (by making deprecation warnings non-fatal).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249474
-base-commit: 0e22f9be54ee54d90a9d98a1f6fcc87723c57564
+ pkgs/development/ocaml-modules/torch/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/torch/default.nix b/pkgs/development/ocaml-modules/torch/default.nix
+index 9ba356fa9399..a22a9ea68ddc 100644
+--- a/pkgs/development/ocaml-modules/torch/default.nix
++++ b/pkgs/development/ocaml-modules/torch/default.nix
+@@ -20,7 +20,6 @@ buildDunePackage rec {
+   pname = "torch";
+   version = "0.17";
+ 
+-  duneVersion = "3";
+   minimalOCamlVersion = "4.08";
+ 
+   src = fetchFromGitHub {
+@@ -57,7 +56,6 @@ buildDunePackage rec {
+   preBuild = "export LIBTORCH=${torch.dev}/";
+ 
+   doCheck = !stdenv.isAarch64;
+-  checkPhase = "dune runtest";
+ 
+   meta = with lib; {
+     inherit (src.meta) homepage;
