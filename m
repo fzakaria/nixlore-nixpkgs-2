@@ -1,15 +1,21 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "pietdevries94" <pietdevries94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ravenna-alsa-lkm-bondagit: init at unstable-2023-07-16
-Date: Wed, 16 Aug 2023 02:33:25 +0000
-Message-ID: <246268.c1679875564@nixpkgs.nixlore.dev>
-In-Reply-To: <246268@nixpkgs.nixlore.dev>
-References: <246268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: 1.34.3 > 1.37.0
+Date: Wed, 16 Aug 2023 07:05:14 +0000
+Message-ID: <246551.c1680074683@nixpkgs.nixlore.dev>
+In-Reply-To: <246551@nixpkgs.nixlore.dev>
+References: <246551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246268#issuecomment-1679875564
-X-GitHub-Login: mrobbetts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246551#issuecomment-1680074683
+X-GitHub-Login: pietdevries94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(gentle bump)
+> Thanks for your contribution! The change looks good to me.
+> 
+> To prevent future inconsistencies, would you please add `passthru.updateScript = . /update.sh;` to the python module?
+
+I have added the line to the the other passthru stuff
+Also, version 1.37.0 is out, so I updated it that step further.
+The update script missed a jq import, which the script used, so I also added that
