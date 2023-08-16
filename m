@@ -1,27 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix some recent issues with the iso image
-Date: Wed, 16 Aug 2023 00:12:31 +0000
-Message-ID: <249218.rc1295255540@nixpkgs.nixlore.dev>
-In-Reply-To: <249218.patch.2de1bd778ccc@nixpkgs.nixlore.dev>
-References: <249218@nixpkgs.nixlore.dev> <249218.patch.2de1bd778ccc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/influxdb2: automatic initial setup and nixos tests
+Date: Wed, 16 Aug 2023 00:13:21 +0000
+Message-ID: <249211.c1679787257@nixpkgs.nixlore.dev>
+In-Reply-To: <249211@nixpkgs.nixlore.dev>
+References: <249211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249218#discussion_r1295255540
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#issuecomment-1679787257
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -658,13 +691,17 @@ in
-> [...]
->        default = false;
->        type = types.bool;
->        example = true;
->        description = lib.mdDoc ''
-> -        Whether to use textmode or graphical grub.
-> -        false means we use textmode grub.
-> +        Whether to use text mode or graphical grub.
-> +        A value of `false` means graphical mode is not tried to be used.
-
-shouldn't it be the opposite, forceTextMode set to *true* disables graphical mode?
+@ofborg test influxdb2
