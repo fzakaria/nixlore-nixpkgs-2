@@ -1,44 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uivonim: unstable-2021-05-24 -> 0.29.0
-Date: Wed, 16 Aug 2023 03:44:22 +0000
-Message-ID: <249452.patch.c1d1f57509c6@nixpkgs.nixlore.dev>
-In-Reply-To: <249452@nixpkgs.nixlore.dev>
-References: <249452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cartopy: 0.21.1 -> 0.22.0
+Date: Wed, 16 Aug 2023 03:47:02 +0000
+Message-ID: <249453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249452/commits/c1d1f57509c6d67f2a0bb9e110403a4fca4d3e7f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249453
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/smolck/uivonim/compare/ac027b4575b7e1adbedde1e27e44240289eebe39...v0.29.0
----
- pkgs/applications/editors/uivonim/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/uivonim/default.nix b/pkgs/applications/editors/uivonim/default.nix
-index b1e323a43a6f..36d3ee4afddc 100644
---- a/pkgs/applications/editors/uivonim/default.nix
-+++ b/pkgs/applications/editors/uivonim/default.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "uivonim";
--  version = "unstable-2021-05-24";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "smolck";
-     repo = pname;
--    rev = "ac027b4575b7e1adbedde1e27e44240289eebe39";
--    sha256 = "1b6k834qan8vhcdqmrs68pbvh4b59g9bx5126k5hjha6v3asd8pj";
-+    rev = "v${version}";
-+    hash = "sha256-TcsKjRwiCTRQLxolRuJ7nRTGxFC0V2Q8LQC5p9iXaaY=";
-   };
- 
--  npmDepsHash = "sha256-9oyw09DdjyAjv1IW30715kp0urf/1v754teEtDY1TaI=";
-+  npmDepsHash = "sha256-jWLvsN6BCxTWn/Lc0fSz0VJIUiFNN8ptSYMeWlWsHXc=";
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+requires https://github.com/NixOS/nixpkgs/pull/243427
+https://github.com/SciTools/cartopy/releases/tag/v0.22.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249453
+base-commit: 6ee965697c720e68a487ec35b0fd98f5916c8f9c
