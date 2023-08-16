@@ -1,40 +1,69 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Remove long (18+ months) broken packages
-Date: Wed, 16 Aug 2023 17:52:14 +0000
-Message-ID: <249582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] aqemu: remove after being marked broken for over 18 months
+Date: Wed, 16 Aug 2023 17:52:15 +0000
+Message-ID: <249582.patch.38ed49224315@nixpkgs.nixlore.dev>
+In-Reply-To: <249582@nixpkgs.nixlore.dev>
+References: <249582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249582/commits/38ed492243151ebb11ceec2140947fa62bf231e1
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+It was marked in commit 0f78e1772fbc2a97f6620381b222541ab97ed0d0 by Sandro Jäckel on 2021-03-02 (commited on 2021-03-03)
 
-Removes a few long (over 18 months) broken packages.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249582
-base-commit: a54fc2c8e60ded5ffd2b040cf6ce2e2435624818
+ .../virtualization/aqemu/default.nix          | 27 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/aqemu/default.nix
+
+diff --git a/pkgs/applications/virtualization/aqemu/default.nix b/pkgs/applications/virtualization/aqemu/default.nix
+deleted file mode 100644
+index 13b27c7d6cc1..000000000000
+--- a/pkgs/applications/virtualization/aqemu/default.nix
++++ /dev/null
+@@ -1,27 +0,0 @@
+-{ mkDerivation, cmake, fetchFromGitHub, libvncserver, qemu, qtbase, lib
+-}:
+-
+-mkDerivation rec {
+-  pname = "aqemu";
+-  version = "0.9.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "tobimensch";
+-    repo = "aqemu";
+-    rev = "v${version}";
+-    sha256 = "1h1mcw8x0jir5p39bs8ka0lcisiyi4jq61fsccgb9hsvl1i8fvk5";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [ libvncserver qtbase qemu ];
+-
+-  meta = with lib; {
+-    description = "A virtual machine manager GUI for qemu";
+-    homepage = "https://github.com/tobimensch/aqemu";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ hrdinka ];
+-    platforms = with platforms; linux;
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6b5a8bf8e3f..d61b745c27ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30281,8 +30281,6 @@ with pkgs;
+     texlive = texlive.combined.scheme-medium;
+   };
+ 
+-  aqemu = libsForQt5.callPackage ../applications/virtualization/aqemu { };
+-
+   ardour_6 = callPackage ../applications/audio/ardour/6.nix { };
+   ardour = callPackage ../applications/audio/ardour { };
+ 
