@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.starlette: 0.26.1 -> 0.27.0
-Date: Wed, 16 Aug 2023 22:43:06 +0000
-Message-ID: <249639.patch.18b2685ebd4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.fastapi: 0.95.1 -> 0.95.2
+Date: Wed, 16 Aug 2023 22:43:07 +0000
+Message-ID: <249639.patch.902814d9a14b@nixpkgs.nixlore.dev>
 In-Reply-To: <249639@nixpkgs.nixlore.dev>
 References: <249639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249639/commits/18b2685ebd4dea134291658a97879d638da03a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249639/commits/902814d9a14b1c6bbea57b7aae8f98517bc50b70
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/encode/starlette/compare/refs/tags/0.26.1...0.27.0
-
-Changelog: https://github.com/encode/starlette/releases/tag/0.27.0
 ---
- pkgs/development/python-modules/starlette/default.nix | 4 ++--
+ pkgs/development/python-modules/fastapi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index 20a9a0d81f78..1c08e61f6660 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 48a4c483c9c3..c0c4b36d3439 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "starlette";
--  version = "0.26.1";
-+  version = "0.27.0";
+   pname = "fastapi";
+-  version = "0.95.1";
++  version = "0.95.2";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "encode";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "tiangolo";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-/zYqYmmCcOLU8Di9b4BzDLFtB5wYEEF1bYN6u2rb8Lg=";
-+    hash = "sha256-qT3ZJQY5l1K88llJdKoSkwHvfcWwjH6JysMnHYGknqw=";
+-    hash = "sha256-y6mP2w2d2oabM9bLtWRO/AdRA46LNhVrMB/0qxGxH7I=";
++    hash = "sha256-wD39CqUZOgwpG/NEGz/pXgQsadzUoM/elxfEXthOlHo=";
    };
  
    nativeBuildInputs = [
