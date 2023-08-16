@@ -1,48 +1,55 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bcachefs: support unlocking in systemd-based stage1
-Date: Wed, 16 Aug 2023 15:11:45 +0000
-Message-ID: <249556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bcachefs: support unlocking in systemd-based stage1
+Date: Wed, 16 Aug 2023 15:11:46 +0000
+Message-ID: <249556.patch.67470dea6985@nixpkgs.nixlore.dev>
+In-Reply-To: <249556@nixpkgs.nixlore.dev>
+References: <249556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249556/commits/67470dea6985927433383f38e9a8ba9db19c5605
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Draft, because there's no test and there are probably plenty of bugs.
-
-What I want to cover in a test:
-- Encrypted root
-- Encrypted non-root neededForBoot filesystem
-
-I also don't know what the state of unlocking encrypted bcachefs in stage2 is -- my guess is that it doesn't work and should probably use the same code, so that's another reason this is still a draft.
-
-@JulienMalka @gabriel-doriath-dohler @RaitoBezarius
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249556
-base-commit: e56615b569938b00617055837019c346548c53b5
+ nixos/modules/tasks/filesystems/bcachefs.nix | 26 ++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index 19ef188ce783..6a45a53e9b1c 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -70,6 +70,32 @@ in
+         "mount.bcachefs" = "${mountCommand}/bin/mount.bcachefs";
+       };
+ 
++      boot.initrd.systemd.services = lib.mapAttrs' (mountpoint: fileSystem: let
++        mountUnitName =
++          if mountpoint == "/"
++          then "sysroot.mount"
++          else "sysroot-" + (utils.escapeSystemdPath mountpoint) + ".mount";
++        deviceUnit = (utils.escapeSystemdPath fileSystem.device) + ".device";
++      in {
++        name = "unlock-bcachefs-${utils.escapeSystemdPath mountpoint}";
++        value = {
++          requiredBy = [mountUnitName];
++          before = [mountUnitName];
++          after = [deviceUnit];
++          requires = [deviceUnit];
++          serviceConfig.Type = "oneshot";
++          script = ''
++            if ! bcachefs unlock -c ${fileSystem.device}; then
++              exit 0
++            fi
++            passphrase=
++            until bcachefs unlock ${fileSystem.device} <<<"$passphrase"; do
++              passphrase=$(systemd-ask-password "bcachefs passphrase for ${fileSystem.device}")
++            done
++          '';
++        };
++      }) bootFs;
++
+       boot.initrd.extraUtilsCommands = lib.mkIf (!config.boot.initrd.systemd.enable) ''
+         copy_bin_and_libs ${pkgs.bcachefs-tools}/bin/bcachefs
+         copy_bin_and_libs ${mountCommand}/bin/mount.bcachefs
