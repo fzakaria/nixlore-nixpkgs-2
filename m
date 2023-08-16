@@ -1,24 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix some recent issues with the iso image
-Date: Wed, 16 Aug 2023 17:04:14 +0000
-Message-ID: <249218.rc1296199643@nixpkgs.nixlore.dev>
-In-Reply-To: <249218.rc1295412025@nixpkgs.nixlore.dev>
-References: <249218@nixpkgs.nixlore.dev> <249218.rc1295412025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-cursor: init at 2.0.0
+Date: Wed, 16 Aug 2023 17:04:27 +0000
+Message-ID: <249423.rc1296199914@nixpkgs.nixlore.dev>
+In-Reply-To: <249423.rc1296195816@nixpkgs.nixlore.dev>
+References: <249423@nixpkgs.nixlore.dev> <249423.rc1296195816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249218#discussion_r1296199643
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249423#discussion_r1296199914
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -658,13 +691,17 @@ in
->        '';
->      };
->  
-> -    isoImage.graphicalGrub = mkOption {
+> diff --git a/pkgs/data/icons/google-cursor/default.nix b/pkgs/data/icons/google-cursor/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/icons
+> +    cp -r GoogleDot-* $out/share/icons
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An opensource cursor theme inspired by Google.";
 
-It's not really part of the public interface (it requires importing the module) and it was never in a stable release. So changing that option outright without an `mkRemovedOptionModule` should be fine.
-
-Though I'm not against doing it, if deemed necessary.
+I'll amend my commit with that later today, thanks.
