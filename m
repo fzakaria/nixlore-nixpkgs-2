@@ -1,27 +1,25 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad.libraries.packages3d: reduce size to allow caching
-Date: Wed, 16 Aug 2023 12:31:20 +0000
-Message-ID: <248517.rc1295824188@nixpkgs.nixlore.dev>
-In-Reply-To: <248517.rc1295175483@nixpkgs.nixlore.dev>
-References: <248517@nixpkgs.nixlore.dev> <248517.rc1295175483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pantheon, nixos/cinnamon: Drop qgnomeplatform
+Date: Wed, 16 Aug 2023 13:29:51 +0000
+Message-ID: <248544.rc1295901892@nixpkgs.nixlore.dev>
+In-Reply-To: <248544.rc1291419208@nixpkgs.nixlore.dev>
+References: <248544@nixpkgs.nixlore.dev> <248544.rc1291419208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248517#discussion_r1295824188
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248544#discussion_r1295901892
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-> @@ -229,18 +229,9 @@ stdenv.mkDerivation rec {
-> [...]
-> -    maintainers = with lib.maintainers; [ evils kiwi ];
-> -    # kicad is cross platform
-> +    maintainers = with lib.maintainers; [ evils ];
->      platforms = lib.platforms.all;
->      broken = stdenv.isDarwin;
-> -
-> -    hydraPlatforms = if (with3d) then [ ] else platforms;
-> -    # We can't download the 3d models on Hydra,
+> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+> @@ -212,11 +212,6 @@ in
+>        programs.bash.vteIntegration = mkDefault true;
+>        programs.zsh.vteIntegration = mkDefault true;
+>  
+> -      # Harmonize Qt applications under Cinnamon
+> -      qt.enable = true;
+> -      qt.platformTheme = "gnome";
+> -      qt.style = "adwaita";
 
-derivation output size (total of all outputs) is limited to 3G, this change should work
+I don't feel qualified enough to give a last word, but the matching theme feature sounds nice.
