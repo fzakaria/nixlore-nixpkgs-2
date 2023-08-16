@@ -1,15 +1,19 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "jmillerpdt" <jmillerpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipewire: No sound after connecting to Bluetooth device
-Date: Mon, 14 Aug 2023 22:25:52 +0000
-Message-ID: <239890.c1678164869@nixpkgs.nixlore.dev>
-In-Reply-To: <239890@nixpkgs.nixlore.dev>
-References: <239890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nccl-tests: init at 2.13.6
+Date: Wed, 16 Aug 2023 20:51:15 +0000
+Message-ID: <240015.c1681254767@nixpkgs.nixlore.dev>
+In-Reply-To: <240015@nixpkgs.nixlore.dev>
+References: <240015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239890#issuecomment-1678164869
-X-GitHub-Login: ameertaweel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240015#issuecomment-1681254767
+X-GitHub-Login: jmillerpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Pipewire Bluetooth fixes didn't work for me. Also, people in #pipewire:matrix.org were not able to help as well. I'm waiting for #247108 to be merged. Hopefully it will fix the issue.
+> Thank you for submitting this! And sorry about the delay in reviewing.
+> 
+> Overall, looks good, and the result runs as expected. I included a few things I'd like to see addressed before I merge.
+
+Thank you @ConnorBaker for the review and the suggestions.  I believe these have all been addressed.
