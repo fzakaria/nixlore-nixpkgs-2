@@ -1,45 +1,69 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fastfetch: 1.12.2 -> 2.0.0, yyjson: init at 0.7.0
-Date: Wed, 16 Aug 2023 01:05:50 +0000
-Message-ID: <249428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yyjson: init at 0.7.0
+Date: Wed, 16 Aug 2023 01:05:51 +0000
+Message-ID: <249428.patch.3409b70b8f97@nixpkgs.nixlore.dev>
+In-Reply-To: <249428@nixpkgs.nixlore.dev>
+References: <249428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249428/commits/3409b70b8f9736646d9f22ba313ee10e724e6d28
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `fastfetch` to 2.0.0 and package its new `yyjson` dependency.
-
-https://github.com/fastfetch-cli/fastfetch/blob/2.0.0/CHANGELOG.md
-https://github.com/ibireme/yyjson
-
-![](https://github.com/NixOS/nixpkgs/assets/62166915/423b08dc-00d3-4489-bf44-50121c7faba6)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249428
-base-commit: 1133438e97e8de9435a82ad6bb88e999e53c8a9a
+ pkgs/development/libraries/yyjson/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/yyjson/default.nix
+
+diff --git a/pkgs/development/libraries/yyjson/default.nix b/pkgs/development/libraries/yyjson/default.nix
+new file mode 100644
+index 000000000000..48b10368aee5
+--- /dev/null
++++ b/pkgs/development/libraries/yyjson/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "yyjson";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "ibireme";
++    repo = "yyjson";
++    rev = finalAttrs.version;
++    hash = "sha256-Cz8K+cWuDpoMY6d+ecuOvXIMc4wtx15LLvxpFibkNyw=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = with lib; {
++    description = "The fastest JSON library in C";
++    homepage = "https://github.com/ibireme/yyjson";
++    changelog = "https://github.com/ibireme/yyjson/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ federicoschonborn ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 90db43fe89bf..a1de4b92eb8b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25559,6 +25559,8 @@ with pkgs;
+ 
+   yubioath-flutter = callPackage ../applications/misc/yubioath-flutter { };
+ 
++  yyjson = callPackage ../development/libraries/yyjson { };
++
+   zchunk = callPackage ../development/libraries/zchunk { };
+ 
+   zeitgeist = callPackage ../development/libraries/zeitgeist { };
