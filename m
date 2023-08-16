@@ -1,38 +1,30 @@
 From: "AsciiMoth" <ascii@moth.contact>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add asciimoth
-Date: Wed, 16 Aug 2023 13:15:26 +0000
-Message-ID: <249537.patch.ec21684b051d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aaa: update maintaner
+Date: Wed, 16 Aug 2023 13:15:27 +0000
+Message-ID: <249537.patch.1618070d0520@nixpkgs.nixlore.dev>
 In-Reply-To: <249537@nixpkgs.nixlore.dev>
 References: <249537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249537/commits/ec21684b051d5f770eefce469cf1754f673a498c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249537/commits/1618070d05208a83fb990f63bdab35f11236248a
 X-GitHub-Login: asciimoth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/misc/aaa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index dbb6b7f71535..3cd13604aa40 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1466,6 +1466,15 @@
-     githubId = 1482768;
-     name = "Benjamin Asbach";
+diff --git a/pkgs/tools/misc/aaa/default.nix b/pkgs/tools/misc/aaa/default.nix
+index 01b01c7a7f7f..2f5751bd8558 100644
+--- a/pkgs/tools/misc/aaa/default.nix
++++ b/pkgs/tools/misc/aaa/default.nix
+@@ -19,6 +19,6 @@ rustPlatform.buildRustPackage rec {
+     description = "Terminal viewer for 3a format";
+     homepage = "https://github.com/DomesticMoth/aaa";
+     license = with licenses; [ gpl3Only ];
+-    maintainers = with maintainers; [ DomesticMoth ];
++    maintainers = with maintainers; [ asciimoth ];
    };
-+  asciimoth = {
-+    name = "Andrew";
-+    email = "ascii@moth.contact";
-+    github = "asciimoth";
-+    githubId = 91414737;
-+    keys = [{
-+      fingerprint = "C5C8 4658 CCFD 7E8E 71DE  E933 AF3A E54F C3A3 5C9F";
-+    }];
-+  };
-   ashalkhakov = {
-     email = "artyom.shalkhakov@gmail.com";
-     github = "ashalkhakov";
+ }
