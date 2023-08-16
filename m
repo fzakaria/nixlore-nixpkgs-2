@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkSSLCert: 2.70.0 -> 2.72.0
-Date: Wed, 16 Aug 2023 19:37:08 +0000
-Message-ID: <249503.merged.1692214628@nixpkgs.nixlore.dev>
-In-Reply-To: <249503@nixpkgs.nixlore.dev>
-References: <249503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.graphql-relay: patch out setuptools dependency
+Date: Wed, 16 Aug 2023 19:39:32 +0000
+Message-ID: <249519.c1681172389@nixpkgs.nixlore.dev>
+In-Reply-To: <249519@nixpkgs.nixlore.dev>
+References: <249519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249519#issuecomment-1681172389
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 695882636d4c570bdc215de0aa5b6c81ec65952c.
+@ofborg build python311Packages.graphql-relay python310Packages.graphql-relay
