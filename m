@@ -1,150 +1,74 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] python310Packages.attrs: 22.2.0 -> 23.1.0
-Date: Wed, 16 Aug 2023 02:07:00 +0000
-Message-ID: <249438.patch.f73e66bfdf74@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] python310Packages.flask-cors: 3.0.10 -> 4.0.0
+Date: Wed, 16 Aug 2023 02:07:01 +0000
+Message-ID: <249438.patch.d65f72cc4c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <249438@nixpkgs.nixlore.dev>
 References: <249438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249438/commits/f73e66bfdf745f721c5bb4e4a09068d2998a147e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249438/commits/d65f72cc4c7c49d41d22cbd62e58977f642e3d97
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-attrs/attrs/releases/tag/23.1.0
+Diff: https://github.com/corydolphin/flask-cors/compare/3.0.10...v4.0.0
 ---
- .../python-modules/attrs/default.nix          | 20 +++--
- .../attrs/remove-hatch-plugins.patch          | 74 +++++++++++++++++++
- 2 files changed, 89 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/python-modules/attrs/remove-hatch-plugins.patch
+ .../python-modules/flask-cors/default.nix     | 36 ++++++++++++-------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/attrs/default.nix b/pkgs/development/python-modules/attrs/default.nix
-index 855b4bf86982..a298dc36f507 100644
---- a/pkgs/development/python-modules/attrs/default.nix
-+++ b/pkgs/development/python-modules/attrs/default.nix
-@@ -3,22 +3,31 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
--, setuptools
-+, hatchling
- }:
+diff --git a/pkgs/development/python-modules/flask-cors/default.nix b/pkgs/development/python-modules/flask-cors/default.nix
+index 4ea6857cbd33..4bfbb494f640 100644
+--- a/pkgs/development/python-modules/flask-cors/default.nix
++++ b/pkgs/development/python-modules/flask-cors/default.nix
+@@ -1,27 +1,37 @@
+-{ lib, fetchPypi, buildPythonPackage
+-, nose, flask, six, packaging }:
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, flask
++, packaging
++, pytestCheckHook
++}:
  
  buildPythonPackage rec {
-   pname = "attrs";
--  version = "22.2.0";
--  disabled = pythonOlder "3.6";
-+  version = "23.1.0";
-+  disabled = pythonOlder "3.7";
-   format = "pyproject";
+   pname = "Flask-Cors";
+-  version = "3.0.10";
++  version = "4.0.0";
++  format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ySJ7/C8BmTwD9o2zfR0VyWkBiDI8BnxkHxo1ylgYX5k=";
-+    hash = "sha256-YnmDbVgVE6JvG/I1+azTM7yRFWg/FPfo+uRsmPxQ4BU=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "b60839393f3b84a0f3746f6cdca56c1ad7426aa738b70d6c61375857823181de";
++  src = fetchFromGitHub {
++    owner = "corydolphin";
++    repo = "flask-cors";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-dRrgSJ5CADM0/VNSMYPPk3CALmyMH18OofrONVEKNMU=";
    };
  
-+  patches = [
-+    # hatch-vcs and hatch-fancy-pypi-readme depend on pytest, which depends on attrs
-+    ./remove-hatch-plugins.patch
+-  nativeCheckInputs = [ nose packaging ];
+-  propagatedBuildInputs = [ flask six ];
++  propagatedBuildInputs = [
++    flask
 +  ];
-+
-+  postPatch = ''
-+    substituteAllInPlace pyproject.toml
-+  '';
-+
-   nativeBuildInputs = [
--    setuptools
-+    hatchling
-   ];
  
-   outputs = [
-@@ -47,6 +56,7 @@ buildPythonPackage rec {
+-  # Exclude test_acl_uncaught_exception_500 test case because is not compatible
+-  # with Flask>=1.1.0. See: https://github.com/corydolphin/flask-cors/issues/253
+-  checkPhase = ''
+-    nosetests --exclude test_acl_uncaught_exception_500
+-  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++    packaging
++  ];
+ 
    meta = with lib; {
-     description = "Python attributes without boilerplate";
-     homepage = "https://github.com/python-attrs/attrs";
-+    changelog = "https://github.com/python-attrs/attrs/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
+     description = "A Flask extension adding a decorator for CORS support";
+     homepage = "https://github.com/corydolphin/flask-cors";
++    changelog = "https://github.com/corydolphin/flask-cors/releases/tag/v${version}";
+     license = with licenses; [ mit ];
++    maintainers = with maintainers; [ nickcao ];
    };
-diff --git a/pkgs/development/python-modules/attrs/remove-hatch-plugins.patch b/pkgs/development/python-modules/attrs/remove-hatch-plugins.patch
-new file mode 100644
-index 000000000000..7d7b83a366e0
---- /dev/null
-+++ b/pkgs/development/python-modules/attrs/remove-hatch-plugins.patch
-@@ -0,0 +1,74 @@
-+diff --git a/pyproject.toml b/pyproject.toml
-+index fb8fae3..998211f 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -1,7 +1,7 @@
-+ # SPDX-License-Identifier: MIT
-+ 
-+ [build-system]
-+-requires = ["hatchling", "hatch-vcs", "hatch-fancy-pypi-readme"]
-++requires = ["hatchling"]
-+ build-backend = "hatchling.build"
-+ 
-+ 
-+@@ -26,7 +26,8 @@ classifiers = [
-+     "Typing :: Typed",
-+ ]
-+ dependencies = ["importlib_metadata;python_version<'3.8'"]
-+-dynamic = ["version", "readme"]
-++dynamic = ["readme"]
-++version = "@version@"
-+ 
-+ [project.optional-dependencies]
-+ tests-no-zope = [
-+@@ -67,50 +68,9 @@ Changelog = "https://www.attrs.org/en/stable/changelog.html"
-+ Funding = "https://github.com/sponsors/hynek"
-+ Tidelift = "https://tidelift.com/subscription/pkg/pypi-attrs?utm_source=pypi-attrs&utm_medium=pypi"
-+ 
-+-
-+-[tool.hatch.version]
-+-source = "vcs"
-+-raw-options = { local_scheme = "no-local-version" }
-+-
-+ [tool.hatch.build.targets.wheel]
-+ packages = ["src/attr", "src/attrs"]
-+ 
-+-[tool.hatch.metadata.hooks.fancy-pypi-readme]
-+-content-type = "text/markdown"
-+-
-+-# PyPI doesn't support the <picture> tag.
-+-[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
-+-text = """<p align="center">
-+-  <a href="https://www.attrs.org/">
-+-    <img src="https://raw.githubusercontent.com/python-attrs/attrs/main/docs/_static/attrs_logo.svg" width="35%" alt="attrs" />
-+-  </a>
-+-</p>
-+-"""
-+-
-+-[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
-+-path = "README.md"
-+-start-after = "<!-- teaser-begin -->"
-+-
-+-[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
-+-text = """
-+-
-+-## Release Information
-+-
-+-"""
-+-
-+-[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
-+-path = "CHANGELOG.md"
-+-pattern = "\n(###.+?\n)## "
-+-
-+-[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
-+-text = """
-+-
-+----
-+-
-+-[Full changelog](https://www.attrs.org/en/stable/changelog.html)
-+-"""
-+-
-+-
-+ # Make coverage play nicely with pytest-xdist.
-+ [tool.hatch.build.targets.wheel.hooks.autorun]
-+ dependencies = ["hatch-autorun"]
+ }
