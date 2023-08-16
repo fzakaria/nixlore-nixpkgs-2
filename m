@@ -1,40 +1,53 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waf: 2.0.25 -> 2.0.26
-Date: Wed, 16 Aug 2023 01:00:19 +0000
-Message-ID: <249426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waf: 2.0.25 -> 2.0.26
+Date: Wed, 16 Aug 2023 01:00:20 +0000
+Message-ID: <249426.patch.520f86860979@nixpkgs.nixlore.dev>
+In-Reply-To: <249426@nixpkgs.nixlore.dev>
+References: <249426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249426/commits/520f8686097947ceb1e09adcabfca1fb61ec7c09
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-First things first.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: R. RyanTM <ryantm-bot@ryantm.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249426
-base-commit: e7ced4364bf861caaf1296bbdfd5fc46b49503e0
+ pkgs/development/tools/build-managers/waf/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/waf/default.nix b/pkgs/development/tools/build-managers/waf/default.nix
+index a177920d231e..58d3a7d86f42 100644
+--- a/pkgs/development/tools/build-managers/waf/default.nix
++++ b/pkgs/development/tools/build-managers/waf/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waf";
+-  version = "2.0.25";
++  version = "2.0.26";
+ 
+   src = fetchFromGitLab {
+     owner = "ita1024";
+     repo = "waf";
+     rev = "waf-${finalAttrs.version}";
+-    hash = "sha256-wqZEAfGRHhcd7Xm2pQ0FTjZGfuPafRrZAUdpc7ACoEA=";
++    hash = "sha256-AXDMWlwivJ0Xot6iwuIIlbV2Anz6ieghyOI9jA4yrko=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -61,11 +61,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://waf.io";
+-    changelog  = "https://gitlab.com/ita1024/waf/blob/${finalAttrs.version}/ChangeLog";
+     description = "The meta build system";
++    changelog  = "https://gitlab.com/ita1024/waf/blob/${finalAttrs.version}/ChangeLog";
+     license = lib.licenses.bsd3;
+     mainProgram = "waf";
+     maintainers = with lib.maintainers; [ AndersonTorres vrthra ];
+     inherit (python3.meta) platforms;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
+   };
+ })
