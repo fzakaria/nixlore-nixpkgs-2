@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/influxdb2: automatic initial setup and nixos tests
-Date: Wed, 16 Aug 2023 11:52:06 +0000
-Message-ID: <249211.rc1295778592@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 11:52:52 +0000
+Message-ID: <249211.rc1295779458@nixpkgs.nixlore.dev>
 In-Reply-To: <249211.rc1295762280@nixpkgs.nixlore.dev>
 References: <249211@nixpkgs.nixlore.dev> <249211.rc1295762280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#discussion_r1295778592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#discussion_r1295779458
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              --password "$(< ${escapeShellArg initCfg.passwordFile})" \
 > +              --token "$(< ${escapeShellArg initCfg.tokenFile})" \
 
-We can default it to `$STATE_DIRECTORY/token` and generate it if non-exist. But for the sake of simplicity and the declarative spirit of nixos, let's just make it mandatory until someone complains.
+Also we can (and should IMO) make use of `LoadCredential`.
