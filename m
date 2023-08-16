@@ -1,46 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.jupyterhub: 1.5.0 -> 4.0.0
-Date: Mon, 14 Aug 2023 05:59:42 +0000
-Message-ID: <235828.c1676726420@nixpkgs.nixlore.dev>
-In-Reply-To: <235828@nixpkgs.nixlore.dev>
-References: <235828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.fugashi: init at 1.2.1
+Date: Wed, 16 Aug 2023 06:08:46 +0000
+Message-ID: <235798.c1680016452@nixpkgs.nixlore.dev>
+In-Reply-To: <235798@nixpkgs.nixlore.dev>
+References: <235798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235828#issuecomment-1676726420
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235798#issuecomment-1680016452
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 235828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  28 packages built:
-
-- python310Packages.batchspawner
-- python310Packages.batchspawner.dist
-- python310Packages.dockerspawner
-- python310Packages.dockerspawner.dist
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-ldapauthenticator.dist
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-systemdspawner.dist
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterhub-tmpauthenticator.dist
-- python310Packages.jupyterhub.dist
-- python310Packages.oauthenticator
-- python310Packages.oauthenticator.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.dockerspawner
-- python311Packages.dockerspawner.dist
-- python311Packages.jupyterhub
-- python311Packages.jupyterhub-ldapauthenticator
-- python311Packages.jupyterhub-ldapauthenticator.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterhub-tmpauthenticator
-- python311Packages.jupyterhub-tmpauthenticator.dist
-- python311Packages.jupyterhub.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
+@ofborg build python310Packages.fugashi
