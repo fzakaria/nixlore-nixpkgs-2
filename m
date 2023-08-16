@@ -1,15 +1,17 @@
-From: "luiswirth" <luiswirth@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
-Date: Fri, 11 Aug 2023 10:53:32 +0000
-Message-ID: <179713.c1674561032@nixpkgs.nixlore.dev>
-In-Reply-To: <179713@nixpkgs.nixlore.dev>
-References: <179713@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4: No HDMI console output after upgrade from 21.11 ceaca998029
+Date: Wed, 16 Aug 2023 01:38:09 +0000
+Message-ID: <179701.c1679841489@nixpkgs.nixlore.dev>
+In-Reply-To: <179701@nixpkgs.nixlore.dev>
+References: <179701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#issuecomment-1674561032
-X-GitHub-Login: luiswirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179701#issuecomment-1679841489
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've set `platforms = platforms.linux`, because I don't have a Mac and can't say anything about it's support.
+One other alternative is using GitHub Actions to build the image. This is example is for a Pi 3 but builds an image and uploads it as a release artifact: https://github.com/n8henrie/nixos-btrfs-pi
+
+Similar idea but builds an x86_64 NixOS rescue image that I can download from anywhere and throw on a USB: https://github.com/n8henrie/nixos-rescue
