@@ -1,85 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.xsdata: 22.12 -> 23.7
-Date: Wed, 16 Aug 2023 16:51:31 +0000
-Message-ID: <249571.patch.feafb53929e8@nixpkgs.nixlore.dev>
-In-Reply-To: <249571@nixpkgs.nixlore.dev>
-References: <249571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] libvirt updates (up to 9.6.0)
+Date: Wed, 16 Aug 2023 16:51:50 +0000
+Message-ID: <249572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249571/commits/feafb53929e883cee2d193e76cd0f20377e1ce27
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249572
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3487a5f6980345b08ef23c8e0bbf201389680fe4)
----
- .../python-modules/xsdata/default.nix         | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/xsdata/default.nix b/pkgs/development/python-modules/xsdata/default.nix
-index d3d06d407493..01ce788e2399 100644
---- a/pkgs/development/python-modules/xsdata/default.nix
-+++ b/pkgs/development/python-modules/xsdata/default.nix
-@@ -2,45 +2,45 @@
- , buildPythonPackage
- , pythonOlder
- , fetchPypi
--, fetchpatch
- , click
- , click-default-group
- , docformatter
- , jinja2
- , toposort
-+, typing-extensions
- , lxml
- , requests
- , pytestCheckHook
-+, setuptools
-+, wheel
- }:
- 
- buildPythonPackage rec {
-   pname = "xsdata";
--  version = "22.12";
-+  version = "23.7";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
--  format = "setuptools";
--
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-o9Xxt7b/+MkW94Jcg26ihaTn0/OpTcu+0OY7oV3JRGY=";
-+    hash = "sha256-jXnpB42P9PjEgw7NoSCGE6S14oOkHkzTBFYb9vypaqw=";
-   };
- 
--  patches = [
--    # https://github.com/tefra/xsdata/pull/741
--    (fetchpatch {
--      name = "use-docformatter-1.5.1.patch";
--      url = "https://github.com/tefra/xsdata/commit/040692db47e6e51028fd959c793e757858c392d7.patch";
--      excludes = [ "setup.cfg" ];
--      hash = "sha256-ncecMJLJUiUb4lB8ys+nyiGU/UmayK++o89h3sAwREQ=";
--    })
--  ];
--
-   postPatch = ''
--    substituteInPlace setup.cfg \
-+    substituteInPlace pyproject.toml \
-       --replace "--benchmark-skip" ""
-   '';
- 
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [
-+    typing-extensions
-+  ];
-+
-   passthru.optional-dependencies = {
-     cli = [
-       click
+Fixes [CVE-2023-3750](https://github.com/advisories/GHSA-35p2-9fg3-f2p2)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249572
+base-commit: b0c9d793fcab2f749ab3d543ba42facf90bb1bd9
