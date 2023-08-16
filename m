@@ -1,44 +1,34 @@
 From: "Freakmiko" <Freakmiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix Lemmy Caddy config static path handling
-Date: Wed, 16 Aug 2023 20:17:29 +0000
-Message-ID: <249612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix Lemmy Caddy config static path handling
+Date: Wed, 16 Aug 2023 20:17:30 +0000
+Message-ID: <249612.patch.14d79b92d57d@nixpkgs.nixlore.dev>
+In-Reply-To: <249612@nixpkgs.nixlore.dev>
+References: <249612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249612/commits/14d79b92d57d564650491876329e31e2a1a43e61
 X-GitHub-Login: Freakmiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to lemmy-ui using a sub-path for the static files, the original static path handling was not sufficient. This fixes  #247978 @happysalada 
-
-## Description of changes
-
-Added a new route in the caddy config for `/static/undefined/*` which is used by lemmy-ui.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I tested the change locally and Lemmy's UI now correctly shows up as it can find the static files.
-
+Due to lemmy-ui using a sub-path for the static files, the original static path handling was not sufficient
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249612
-base-commit: 2739707f974eace4dd317b78026430d96248c66b
+ nixos/modules/services/web-apps/lemmy.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
+index 6dfba907fb5d..895f3a9f1b4b 100644
+--- a/nixos/modules/services/web-apps/lemmy.nix
++++ b/nixos/modules/services/web-apps/lemmy.nix
+@@ -160,6 +160,10 @@ in
+               root * ${cfg.ui.package}/dist
+               file_server
+             }
++            handle_path /static/undefined/* {
++              root * ${cfg.ui.package}/dist
++              file_server
++            }
+             @for_backend {
+               path /api/* /pictrs/* /feeds/* /nodeinfo/*
+             }
