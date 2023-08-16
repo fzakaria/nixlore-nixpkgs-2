@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twspace-crawler: 1.12.7 -> 1.12.8
-Date: Wed, 16 Aug 2023 12:53:58 +0000
-Message-ID: <249458.merged.1692190438@nixpkgs.nixlore.dev>
-In-Reply-To: <249458@nixpkgs.nixlore.dev>
-References: <249458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Wed, 16 Aug 2023 12:54:03 +0000
+Message-ID: <249297.rc1295850987@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1294774235@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1294774235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249458
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295850987
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b2aa98db6b10503666a50f4eb93b2fc0d57bde5.
+> diff --git a/pkgs/development/python-modules/paddleocr/default.nix b/pkgs/development/python-modules/paddleocr/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +in buildPythonPackage rec {
+> +  pname = "paddleocr";
+> +  version = "2.7.0.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "PaddlePaddle";
+> +    repo = "PaddleOCR";
+> +    rev = "df54a7b4223c64a8480380f618fe95de3b8cf73b";
+
+Didn't you change the rev with `version = "2.6.1.0"`?
