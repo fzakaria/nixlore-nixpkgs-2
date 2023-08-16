@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dimitrijer" <dimitrijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] librsvg: 2.55.1 -> 2.55.3
-Date: Wed, 16 Aug 2023 17:26:56 +0000
-Message-ID: <246860.merged.1692206816@nixpkgs.nixlore.dev>
-In-Reply-To: <246860@nixpkgs.nixlore.dev>
-References: <246860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.janestreet: 0.15 -> 0.16
+Date: Wed, 16 Aug 2023 17:34:58 +0000
+Message-ID: <247022.rc1296233992@nixpkgs.nixlore.dev>
+In-Reply-To: <247022.rc1295427869@nixpkgs.nixlore.dev>
+References: <247022@nixpkgs.nixlore.dev> <247022.rc1295427869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246860
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247022#discussion_r1296233992
+X-GitHub-Login: dimitrijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.05 as 185ba30bc9f86514f721df33282c357c0c44919d.
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -747,6 +752,40 @@ let
+> [...]
+> +          piqi-ocaml = self.piqi-ocaml.override { inherit piqi; };
+> +        };
+> +
+> +      ppx_bap = callPackage ../development/ocaml-modules/ppx_bap { };
+> +
+> +      torch = callPackage ../development/ocaml-modules/torch {
+> +        inherit (pkgs.python3Packages) torch;
+> +      };
+
+Ack, reverted changes to torch.
