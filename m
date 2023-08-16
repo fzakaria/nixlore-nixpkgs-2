@@ -1,25 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] psmisc: 23.5 -> 23.6
-Date: Wed, 16 Aug 2023 10:07:05 +0000
-Message-ID: <248592.c1680326006@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 10:09:07 +0000
+Message-ID: <248592.c1680328782@nixpkgs.nixlore.dev>
 In-Reply-To: <248592@nixpkgs.nixlore.dev>
 References: <248592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248592#issuecomment-1680326006
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248592#issuecomment-1680328782
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ nix build --no-link github:NixOS/nixpkgs/pull/248592/merge#rng-tools; for i in `seq 1 10`; do nix build --no-link github:NixOS/nixpkgs/pull/248592/merge#rng-tools --rebuild; done
-> ```
-
-No output and `echo $?` printing `0` (zero).
- 
-> ```
-> $ nix build --no-link github:NixOS/nixpkgs/e6e55010858023a048cf36b4dd422a483878a581#rng-tools; for i in `seq 1 10`; do  nix build --no-link github:NixOS/nixpkgs/e6e55010858023a048cf36b4dd422a483878a581#rng-tools --rebuild; done
-> ```
-
-Same.
+If you run `nixpkgs-review` against this PR again, does it fail?
