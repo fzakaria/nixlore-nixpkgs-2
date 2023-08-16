@@ -1,34 +1,46 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] gradle: 8.2.1 -> 8.3
-Date: Wed, 16 Aug 2023 18:06:02 +0000
-Message-ID: <249584.patch.2987c1b26423@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] virtualbox: include Guest Additions ISO
+Date: Wed, 16 Aug 2023 18:06:03 +0000
+Message-ID: <249584.patch.f696376fa755@nixpkgs.nixlore.dev>
 In-Reply-To: <249584@nixpkgs.nixlore.dev>
 References: <249584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249584/commits/2987c1b26423c93c067a0d1152e674a0f5580109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249584/commits/f696376fa75526ccfe39b13d88f2663c3a531be0
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/gradle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Although virtualbox has code to download it at runtime, I'd like to have
+it included at build time because:
 
-diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index 24fb2460069f..b0b5e10729bf 100644
---- a/pkgs/development/tools/build-managers/gradle/default.nix
-+++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -128,9 +128,9 @@ rec {
-   # https://docs.gradle.org/current/userguide/compatibility.html
+* I like programs that are fully functional even when offline.
+* Runtime downloading doesn't work, it results in error message
+  "During certificate downloading: Unknown reason".
+
+This change increases the closure size 5 % (969 -> 1020 MiB).
+---
+ pkgs/applications/virtualization/virtualbox/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index b81438606722..b425ccedb28f 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -4,6 +4,7 @@
+ , qttools, qtsvg, qtwayland, pkg-config, which, docbook_xsl, docbook_xml_dtd_43
+ , alsa-lib, curl, libvpx, nettools, dbus, substituteAll, gsoap, zlib
+ , yasm, glslang
++, linuxPackages
+ # If open-watcom-bin is not passed, VirtualBox will fall back to use
+ # the shipped alternative sources (assembly).
+ , open-watcom-bin
+@@ -215,6 +216,7 @@ in stdenv.mkDerivation {
  
-   gradle_8 = gen {
--    version = "8.2.1";
-+    version = "8.3";
-     nativeVersion = "0.22-milestone-24";
--    sha256 = "1lasx96qgh1pjmjjk8a5a772ppgqmp33mp6axyfsjalg71nigv03";
-+    sha256 = "09cjyss4bcnig1wzhxpwyn4kznkawzaha7fy0jg5nqzw2ysma62r";
-     defaultJava = jdk17;
-   };
+     mkdir -p "$out/share/virtualbox"
+     cp -rv src/VBox/Main/UnattendedTemplates "$out/share/virtualbox"
++    ln -s "${linuxPackages.virtualboxGuestAdditions.src}" "$out/share/virtualbox/VBoxGuestAdditions.iso"
+   '';
  
+   preFixup = optionalString (!headless) ''
