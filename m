@@ -1,24 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire 0.3.77 (upstream) pavucontrol and plasma-pa device duplication
-Date: Wed, 16 Aug 2023 07:51:50 +0000
-Message-ID: <249179.c1680132405@nixpkgs.nixlore.dev>
-In-Reply-To: <249179@nixpkgs.nixlore.dev>
-References: <249179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.qbittorrent-api: init at 2023.7.52
+Date: Wed, 16 Aug 2023 07:52:04 +0000
+Message-ID: <249164.rc1295513530@nixpkgs.nixlore.dev>
+In-Reply-To: <249164.rc1295408892@nixpkgs.nixlore.dev>
+References: <249164@nixpkgs.nixlore.dev> <249164.rc1295408892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249179#issuecomment-1680132405
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249164#discussion_r1295513530
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can do something like 
+> diff --git a/pkgs/development/python-modules/qbittorrent-api/default.nix b/pkgs/development/python-modules/qbittorrent-api/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  propagatedBuildInputs = [
+> +    requests
+> +    six
+> +    urllib3
+> +    packaging
+> +  ];
+> +
+> +  buildInputs = [
 
-```nix
-services.pipewire.package = pkgs.pipewire.overrideAttrs(old: {
-    patches = old.patches ++ [ pkgs.fetchpatch({
-        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/820ca90705ae78124958f1b96de3bdc7889c2d1e.diff";
-        hash = "";  # fill this in with the hash you get when it fails
-    }) ];
-});
-```
+Made the change. Sorry, that was an oversight.
