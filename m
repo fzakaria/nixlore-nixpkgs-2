@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/influxdb2: automatic initial setup and nixos tests
-Date: Wed, 16 Aug 2023 11:37:53 +0000
-Message-ID: <249211.rc1295764491@nixpkgs.nixlore.dev>
-In-Reply-To: <249211.patch.b4d718f14a00@nixpkgs.nixlore.dev>
-References: <249211@nixpkgs.nixlore.dev> <249211.patch.b4d718f14a00@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 11:38:57 +0000
+Message-ID: <249211.rc1295765577@nixpkgs.nixlore.dev>
+In-Reply-To: <249211.rc1295764491@nixpkgs.nixlore.dev>
+References: <249211@nixpkgs.nixlore.dev> <249211.rc1295764491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#discussion_r1295764491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#discussion_r1295765577
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      assert "default" in out
 > +    '';
 
-Should also test whether the password works.
+(Or if the password is only useful with the webui? We can skip this if that's the case)
