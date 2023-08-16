@@ -1,30 +1,25 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] talloc: Add myself as maintainer
-Date: Wed, 16 Aug 2023 18:58:16 +0000
-Message-ID: <249595.patch.93692e3f5f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <249595@nixpkgs.nixlore.dev>
-References: <249595@nixpkgs.nixlore.dev>
+Subject: Package request: Intel OneVPL-intel-gpu
+Date: Wed, 16 Aug 2023 18:58:37 +0000
+Message-ID: <249596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249595/commits/93692e3f5f0b3a85a9e2113a60744b7b9b3f9384
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249596
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/development/libraries/talloc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
 
-diff --git a/pkgs/development/libraries/talloc/default.nix b/pkgs/development/libraries/talloc/default.nix
-index 8f75f25aa02b..bfe38fd4719a 100644
---- a/pkgs/development/libraries/talloc/default.nix
-+++ b/pkgs/development/libraries/talloc/default.nix
-@@ -71,5 +71,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://tdb.samba.org/";
-     license = licenses.gpl3;
-     platforms = platforms.all;
-+    maintainers = [ maintainers.matthiasbeyer ];
-   };
- }
+The `OneVPL-intel-gpu` library is needed as a dependency of `intel-media-sdk` to support QSV hardware acceleration on intel alderlake and newer GPUs. Currently `libmfx` in `intel-media-sdk` tries to dispatch to the OneVPL backend and fails.
+
+**Metadata**
+
+* homepage URL: https://www.intel.com/content/www/us/en/developer/tools/oneapi/onevpl.html
+* source URL: https://github.com/oneapi-src/oneVPL-intel-gpu
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249596
