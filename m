@@ -1,31 +1,27 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Wed, 16 Aug 2023 14:58:32 +0000
-Message-ID: <249297.rc1296047617@nixpkgs.nixlore.dev>
-In-Reply-To: <249297.rc1296042668@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev> <249297.rc1296042668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] lib.systems.parse: remove now-unnecessary windows hackery
+Date: Wed, 16 Aug 2023 14:59:25 +0000
+Message-ID: <249090.rc1296048841@nixpkgs.nixlore.dev>
+In-Reply-To: <249090.rc1293393464@nixpkgs.nixlore.dev>
+References: <249090@nixpkgs.nixlore.dev> <249090.rc1293393464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1296047617
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090#discussion_r1296048841
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix b/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -496,7 +496,15 @@ rec {
 > [...]
-> +    };
-> +    aarch64-darwin = {
-> +      platform = "macosx_11_0_arm64";
-> +      hashes = {
-> +        cp39 = "sha256-JhYNTOx1UkuNf/63lHXBDry6FQjPnbIB8jU5jKcyX2k=";
-> +        cp310 = "sha256-4ltYEYm2OzPBc6D2bQt2dEh6Sz+5m1mMKGGYgQGLSAY=";
-> +      };
-> +    };
+> +    # gnu-config considers "mingw32" and "cygwin" to be kernels.
+> +    # This is obviously bogus, which is why nixpkgs has historically
+> +    # parsed them differently.  However for regression testing
+> +    # reasons (see lib/tests/triples.nix) we need to replicate this
+> +    # quirk when unparsing in order to round-trip correctly.
+> +    if      abi == abis.cygnus        then "${cpu.name}-${vendor.name}-cygwin"
+> +    else if kernel == kernels.windows then "${cpu.name}-${vendor.name}-mingw32"
+> +    else "${cpu.name}-${vendor.name}-${kernelName kernel}${optExecFormat}${optAbi}";
 
-But isn't it already disabled via the following statement we have in default.nix?
-
-```nix
-{platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];}
-```
+I submitted a match to get `cygnus` too. It should appear in the mailing list archive too.
