@@ -1,45 +1,44 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/installer: test bcachefs root with systemd stage1
-Date: Wed, 16 Aug 2023 15:11:47 +0000
-Message-ID: <249556.patch.3891a886fd66@nixpkgs.nixlore.dev>
-In-Reply-To: <249556@nixpkgs.nixlore.dev>
-References: <249556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.numba: fix __version__
+Date: Wed, 16 Aug 2023 15:13:27 +0000
+Message-ID: <249557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249556/commits/3891a886fd66ef64edc50a2254657dda9f83d35f
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249557
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installer-systemd-stage-1.nix | 2 ++
- nixos/tests/installer.nix                 | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/tests/installer-systemd-stage-1.nix b/nixos/tests/installer-systemd-stage-1.nix
-index 85155a6c682b..8f10a461d1c6 100644
---- a/nixos/tests/installer-systemd-stage-1.nix
-+++ b/nixos/tests/installer-systemd-stage-1.nix
-@@ -8,6 +8,8 @@
-   # them when fixed.
-   inherit (import ./installer.nix { inherit system config pkgs; systemdStage1 = true; })
-     # bcache
-+    bcachefsSimple
-+    bcachefsEncrypted
-     btrfsSimple
-     btrfsSubvolDefault
-     btrfsSubvolEscape
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 3268a16967d7..4e9e5d0ee447 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -918,7 +918,7 @@ in {
-     enableOCR = true;
-     preBootCommands = ''
-       machine.start()
--      machine.wait_for_text("enter passphrase for ")
-+      machine.wait_for_text("passphrase for ")
-       machine.send_chars("password\n")
-     '';
- 
+This is a follow up PR for #248316.
+This PR will fix `numba.__version__` and make the `awkward` test pass.
+See this comment https://github.com/NixOS/nixpkgs/pull/248316#issuecomment-1673102976
+
+cc @Mic92 @veprbl and @GaetanLepage
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249557
+base-commit: c85be71df497312de66b65df8d7ad7b5c0c81d04
