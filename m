@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-lsp: 1.14.2 -> 1.16.2
-Date: Wed, 16 Aug 2023 06:11:10 +0000
-Message-ID: <248825.merged.1692166270@nixpkgs.nixlore.dev>
-In-Reply-To: <248825@nixpkgs.nixlore.dev>
-References: <248825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musescore: re-add USE_SYSTEM_FREETYPE functionality
+Date: Wed, 16 Aug 2023 06:18:23 +0000
+Message-ID: <248753.merged.1692166703@nixpkgs.nixlore.dev>
+In-Reply-To: <248753@nixpkgs.nixlore.dev>
+References: <248753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248825
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248753
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9306ad337f65cc0771b600446153651c5eafe65e.
+Merged into master as 0e22f9be54ee54d90a9d98a1f6fcc87723c57564.
