@@ -1,40 +1,69 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.vld: init at 0.18.0
-Date: Wed, 16 Aug 2023 10:40:03 +0000
-Message-ID: <249510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.vld: init at 0.18.0
+Date: Wed, 16 Aug 2023 10:40:04 +0000
+Message-ID: <249510.patch.f17751d00d0d@nixpkgs.nixlore.dev>
+In-Reply-To: <249510@nixpkgs.nixlore.dev>
+References: <249510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249510/commits/f17751d00d0d5ef35c957c4a83822a57dae87910
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This package adds "Vulcan Logic Dumper" as a PHP extension: https://github.com/derickr/vld
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249510
-base-commit: 2ca5cfd738d8ec732978a0a76beb26b10dae3188
+ pkgs/development/php-packages/vld/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/php-packages/vld/default.nix
+
+diff --git a/pkgs/development/php-packages/vld/default.nix b/pkgs/development/php-packages/vld/default.nix
+new file mode 100644
+index 000000000000..8e5f7dec4039
+--- /dev/null
++++ b/pkgs/development/php-packages/vld/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPecl
++, fetchFromGitHub
++}:
++
++let
++  version = "0.18.0";
++in buildPecl {
++  inherit version;
++
++  pname = "vld";
++
++  src = fetchFromGitHub {
++    owner = "derickr";
++    repo = "vld";
++    rev = version;
++    hash = "sha256-1xMStPM3Z5qIkrRGfCKcYT6UdF1j150nt7IleirjdBM=";
++  };
++
++  # Tests relies on PHP 7.0
++  doCheck = false;
++
++  meta =  {
++    changelog = "https://github.com/derickr/vld/releases/tag/${version}";
++    description = "The Vulcan Logic Dumper hooks into the Zend Engine and dumps all the opcodes (execution units) of a script.";
++    homepage = "https://github.com/derickr/vld";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ gaelreyrol ];
++  };
++}
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index ec47a9c5e65b..42df62fb1fa5 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -304,6 +304,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+     uv = callPackage ../development/php-packages/uv { };
+ 
++    vld = callPackage ../development/php-packages/vld { };
++
+     xdebug = callPackage ../development/php-packages/xdebug { };
+ 
+     yaml = callPackage ../development/php-packages/yaml { };
