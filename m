@@ -1,25 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker-*: 1.0.1 -> 1.0.2
-Date: Wed, 16 Aug 2023 18:42:09 +0000
-Message-ID: <249559.rc1296298249@nixpkgs.nixlore.dev>
-In-Reply-To: <249559.rc1296184568@nixpkgs.nixlore.dev>
-References: <249559@nixpkgs.nixlore.dev> <249559.rc1296184568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] opensc: add patch for CVE-2023-2977
+Date: Wed, 16 Aug 2023 18:53:07 +0000
+Message-ID: <249592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249559#discussion_r1296298249
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249592
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-> @@ -1,7 +1,7 @@
->  { lib, fetchFromGitHub }:
->  let
-> -  version = "1.0.1";
-> -  srcHash = "sha256-uwKLD3fW/em6UMkkyrWxAo7T//Hkzj6WjIp5qJVtBuc=";
-> +  version = "1.0.2";
-> +  srcHash = "sha256-OeOKR9lTGXU2qumyXq3s/CI56IX4XiI/ZTRHNoY6MEI=";
->    vendorHash = "sha256-NYWJorVeRxbQTiirHK8gqpDddn2RsKsNWwDNdcONVQA=";
+Bot-based backport to `release-23.05`, triggered by a label in #249403.
 
-Oops, I grep'd the wrong location. 🙈
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249592
+base-commit: b30c68669df77d981ce4aefd6b9d378563f6fc4e
