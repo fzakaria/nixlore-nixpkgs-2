@@ -1,86 +1,40 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.emoji: 2.7.0 -> 2.8.0
-Date: Wed, 16 Aug 2023 21:43:27 +0000
-Message-ID: <249625.c1681308701@nixpkgs.nixlore.dev>
-In-Reply-To: <249625@nixpkgs.nixlore.dev>
-References: <249625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.nbxmpp: 4.3.1 -> 4.3.2
+Date: Wed, 16 Aug 2023 21:44:35 +0000
+Message-ID: <249628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249625#issuecomment-1681308701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249628
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://dev.gajim.org/gajim/python-nbxmpp/-/compare/4.3.1...4.3.2
 
-  10 packages marked as broken and skipped:
+## Description of changes
 
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.libretranslate
-- python311Packages.libretranslate.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
+## Things done
 
-  2 packages failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-
-  50 packages built:
-
-- deltachat-cursed
-- deltachat-cursed.dist
-- dinghy (python310Packages.dinghy)
-- dinghy.dist (python310Packages.dinghy.dist)
-- home-assistant-component-tests.google
-- home-assistant-component-tests.local_calendar
-- home-assistant-component-tests.rainbird
-- komikku
-- libretranslate (python310Packages.libretranslate)
-- libretranslate.dist (python310Packages.libretranslate.dist)
-- ntfy
-- ntfy.dist
-- octoprint
-- octoprint.dist
-- opsdroid
-- opsdroid.dist
-- python310Packages.argos-translate-files
-- python310Packages.argos-translate-files.dist
-- python310Packages.argostranslate
-- python310Packages.argostranslate.dist
-- python310Packages.emoji
-- python310Packages.emoji.dist
-- python310Packages.gcal-sync
-- python310Packages.gcal-sync.dist
-- python310Packages.ical
-- python310Packages.ical.dist
-- python310Packages.locationsharinglib
-- python310Packages.locationsharinglib.dist
-- python310Packages.pyrainbird
-- python310Packages.pyrainbird.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python310Packages.translatehtml
-- python310Packages.translatehtml.dist
-- python311Packages.dinghy
-- python311Packages.dinghy.dist
-- python311Packages.emoji
-- python311Packages.emoji.dist
-- python311Packages.gcal-sync
-- python311Packages.gcal-sync.dist
-- python311Packages.ical
-- python311Packages.ical.dist
-- python311Packages.locationsharinglib
-- python311Packages.locationsharinglib.dist
-- python311Packages.pyrainbird
-- python311Packages.pyrainbird.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- terraform-compliance
-- terraform-compliance.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249628
+base-commit: 214c9de8159b25f3cdc8374a80794d4d5787b4cf
