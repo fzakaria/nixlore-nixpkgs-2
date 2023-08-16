@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages:mdformat-frontmatter: init at 0.4.1
-Date: Wed, 09 Aug 2023 23:31:13 +0000
-Message-ID: <198098.closed.1691623873@nixpkgs.nixlore.dev>
-In-Reply-To: <198098@nixpkgs.nixlore.dev>
-References: <198098@nixpkgs.nixlore.dev>
+Subject: Re: `perlPackages.Testutf8` fails when cross-compiling
+Date: Wed, 16 Aug 2023 22:20:42 +0000
+Message-ID: <198548.c1681342302@nixpkgs.nixlore.dev>
+In-Reply-To: <198548@nixpkgs.nixlore.dev>
+References: <198548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198098
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198548#issuecomment-1681342302
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cross-compiling-and-maybe-even-remote-deploying-a-nixos-system/31755/6
