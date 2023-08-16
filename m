@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "BeneSim" <BeneSim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode-remote.remote-containers: init at 0.305.0
-Date: Wed, 16 Aug 2023 07:56:52 +0000
-Message-ID: <249465.c1680138992@nixpkgs.nixlore.dev>
-In-Reply-To: <249465@nixpkgs.nixlore.dev>
-References: <249465@nixpkgs.nixlore.dev>
+Subject: Re: chromium: 115.0.5790.170 rendering issues
+Date: Wed, 16 Aug 2023 07:57:20 +0000
+Message-ID: <249325.c1680139601@nixpkgs.nixlore.dev>
+In-Reply-To: <249325@nixpkgs.nixlore.dev>
+References: <249325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249465#issuecomment-1680138992
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249325#issuecomment-1680139601
+X-GitHub-Login: BeneSim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2552
+Thank you so much, struggled with this for days :+1:
