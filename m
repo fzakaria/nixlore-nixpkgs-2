@@ -1,27 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qbittorrent-api: init at 2023.7.52
-Date: Wed, 16 Aug 2023 07:52:04 +0000
-Message-ID: <249164.rc1295513530@nixpkgs.nixlore.dev>
-In-Reply-To: <249164.rc1295408892@nixpkgs.nixlore.dev>
-References: <249164@nixpkgs.nixlore.dev> <249164.rc1295408892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nncp: 8.8.3 -> 8.9.0
+Date: Wed, 16 Aug 2023 07:52:24 +0000
+Message-ID: <249064.c1680133202@nixpkgs.nixlore.dev>
+In-Reply-To: <249064@nixpkgs.nixlore.dev>
+References: <249064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249164#discussion_r1295513530
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249064#issuecomment-1680133202
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qbittorrent-api/default.nix b/pkgs/development/python-modules/qbittorrent-api/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    requests
-> +    six
-> +    urllib3
-> +    packaging
-> +  ];
-> +
-> +  buildInputs = [
-
-Made the change. Sorry, that was an oversight.
+NixOS is a Linux distribution, we don't get blocked by Apple problems. If it doesn't build on Darwin then mark it broken and go away.
