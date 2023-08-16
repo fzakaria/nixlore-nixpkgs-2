@@ -1,68 +1,27 @@
-From: "Colin" <colin@uninsane.org>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] playerctl: support cross compilation
-Date: Wed, 16 Aug 2023 10:52:27 +0000
-Message-ID: <249512.patch.67df31a8984a@nixpkgs.nixlore.dev>
-In-Reply-To: <249512@nixpkgs.nixlore.dev>
-References: <249512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.vld: init at 0.18.0
+Date: Wed, 16 Aug 2023 10:54:20 +0000
+Message-ID: <249510.rc1295722255@nixpkgs.nixlore.dev>
+In-Reply-To: <249510.patch.f17751d00d0d@nixpkgs.nixlore.dev>
+References: <249510@nixpkgs.nixlore.dev> <249510.patch.f17751d00d0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249512/commits/67df31a8984ab3067af5b65446d2808b0aedadc6
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249510#discussion_r1295722255
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-documentation build requires an emulator when cross compiling;
-pass `withDocs = false` to disable.
----
- pkgs/tools/audio/playerctl/default.nix | 31 +++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/php-packages/vld/default.nix b/pkgs/development/php-packages/vld/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = version;
+> +    hash = "sha256-1xMStPM3Z5qIkrRGfCKcYT6UdF1j150nt7IleirjdBM=";
+> +  };
+> +
+> +  # Tests relies on PHP 7.0
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/tools/audio/playerctl/default.nix b/pkgs/tools/audio/playerctl/default.nix
-index b28ab390e01c..8740c273eef3 100644
---- a/pkgs/tools/audio/playerctl/default.nix
-+++ b/pkgs/tools/audio/playerctl/default.nix
-@@ -1,4 +1,17 @@
--{ lib, stdenv, meson, ninja, fetchFromGitHub, glib, pkg-config, gtk-doc, docbook_xsl, gobject-introspection }:
-+{ lib
-+, stdenv
-+, buildPackages
-+, docbook_xsl
-+, fetchFromGitHub
-+, glib
-+, gobject-introspection
-+, gtk-doc
-+, meson
-+, mesonEmulatorHook
-+, ninja
-+, pkg-config
-+, withDocs ? stdenv.hostPlatform.emulatorAvailable buildPackages
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "playerctl";
-@@ -11,10 +24,22 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-OiGKUnsKX0ihDRceZoNkcZcEAnz17h2j2QUOSVcxQEY=";
-   };
- 
--  nativeBuildInputs = [ meson ninja pkg-config gtk-doc docbook_xsl gobject-introspection ];
-+  nativeBuildInputs = [
-+    docbook_xsl
-+    gobject-introspection
-+    gtk-doc
-+    meson
-+    ninja
-+    pkg-config
-+  ] ++ lib.optionals (withDocs && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
-+  ];
-   buildInputs = [ glib ];
- 
--  mesonFlags = [ "-Dbash-completions=true" ];
-+  mesonFlags = [
-+    "-Dbash-completions=true"
-+    (lib.mesonBool "gtk-doc" withDocs)
-+  ];
- 
-   meta = with lib; {
-     description = "Command-line utility and library for controlling media players that implement MPRIS";
+I think we can remove the `with lib;` and sort alphabetically the `meta` attributes.
