@@ -1,24 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmarc-metrics-exporter: 0.9.1 -> 0.9.4
-Date: Wed, 16 Aug 2023 17:04:01 +0000
-Message-ID: <249135.c1680967920@nixpkgs.nixlore.dev>
-In-Reply-To: <249135@nixpkgs.nixlore.dev>
-References: <249135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Fix some recent issues with the iso image
+Date: Wed, 16 Aug 2023 17:04:14 +0000
+Message-ID: <249218.rc1296199643@nixpkgs.nixlore.dev>
+In-Reply-To: <249218.rc1295412025@nixpkgs.nixlore.dev>
+References: <249218@nixpkgs.nixlore.dev> <249218.rc1295412025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249135#issuecomment-1680967920
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249218#discussion_r1296199643
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+> @@ -658,13 +691,17 @@ in
+>        '';
+>      };
+>  
+> -    isoImage.graphicalGrub = mkOption {
 
-  6 packages built:
+It's not really part of the public interface (it requires importing the module) and it was never in a stable release. So changing that option outright without an `mkRemovedOptionModule` should be fine.
 
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- python310Packages.xsdata
-- python310Packages.xsdata.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
+Though I'm not against doing it, if deemed necessary.
