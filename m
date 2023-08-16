@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komga: 1.3.0 -> 1.3.1
-Date: Wed, 16 Aug 2023 14:10:19 +0000
-Message-ID: <249546.patch.228a8d907a82@nixpkgs.nixlore.dev>
-In-Reply-To: <249546@nixpkgs.nixlore.dev>
-References: <249546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] lib.systems.parse: remove now-unnecessary windows hackery
+Date: Wed, 16 Aug 2023 14:11:54 +0000
+Message-ID: <249090.rc1295981097@nixpkgs.nixlore.dev>
+In-Reply-To: <249090.rc1293393464@nixpkgs.nixlore.dev>
+References: <249090@nixpkgs.nixlore.dev> <249090.rc1293393464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249546/commits/228a8d907a82edc008a9c587ee76e14f1c7735a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090#discussion_r1295981097
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/komga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -496,7 +496,15 @@ rec {
+> [...]
+> +    # gnu-config considers "mingw32" and "cygwin" to be kernels.
+> +    # This is obviously bogus, which is why nixpkgs has historically
+> +    # parsed them differently.  However for regression testing
+> +    # reasons (see lib/tests/triples.nix) we need to replicate this
+> +    # quirk when unparsing in order to round-trip correctly.
+> +    if      abi == abis.cygnus        then "${cpu.name}-${vendor.name}-cygwin"
+> +    else if kernel == kernels.windows then "${cpu.name}-${vendor.name}-mingw32"
+> +    else "${cpu.name}-${vendor.name}-${kernelName kernel}${optExecFormat}${optAbi}";
 
-diff --git a/pkgs/servers/komga/default.nix b/pkgs/servers/komga/default.nix
-index e85fbbdef359..14e53cbd166c 100644
---- a/pkgs/servers/komga/default.nix
-+++ b/pkgs/servers/komga/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "komga";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchurl {
-     url = "https://github.com/gotson/${pname}/releases/download/v${version}/${pname}-${version}.jar";
--    sha256 = "sha256-7/Q4POz2MyS8he3E5F/Delmwc4/EHCoXXz5EAnzVwFk=";
-+    sha256 = "sha256-R1weJRQ8DkBbUndGyO8wvFpsI+6OTZ59C8P6EzsMV+E=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/llvm/llvm-project/commit/edbdd2e5df8b59dac8ae5f45059407f8a79850d6 Ah I see, yes I only did 2 of these.
