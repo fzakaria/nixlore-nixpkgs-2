@@ -1,98 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jacobfoard" <jacobfoard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: firewalld pkg support inside networking option (only iptables and nftables are supported) or please create services.firewalld with options
-Date: Wed, 16 Aug 2023 20:23:37 +0000
-Message-ID: <249609.c1681222640@nixpkgs.nixlore.dev>
-In-Reply-To: <249609@nixpkgs.nixlore.dev>
-References: <249609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bazel_6: 6.2.0 -> 6.3.2
+Date: Wed, 16 Aug 2023 20:25:48 +0000
+Message-ID: <249613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249609#issuecomment-1681222640
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249613
+X-GitHub-Login: jacobfoard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also there is a bug with firewalld
-```
-  # Exclude packages
-  environment.gnome.excludePackages = with pkgs; [
-    gnome-tour 
-    iptables-legacy
-    nftables
-  ];
+## Description of changes
+Version bump
 
-  # Packages to install
-  environment.systemPackages = with pkgs; [
-    # Gnome
-    gnome.nautilus
-    gnome.gnome-tweaks
-    tilix
-    gnome.gnome-calculator
-    gnome.gnome-maps
-    gnome.eog
-    gnome.evince
-    gnome.gnome-disk-utility
-    gnomeExtensions.hide-activities-button
-    gnomeExtensions.no-overview
-    gnomeExtensions.ip-finder
-    gnomeExtensions.light-shell
-    gnomeExtensions.appindicator 
-    # Network tools
-    wget
-    curl
-    nmap
-    dig
-    traceroute
-    mtr
-    netcat
-    gns3-gui
-    gns3-server
-    # Privacy
-    protonvpn-gui
-    keepassxc
-    # Backup setup guide: https://inv.pistasjis.net/watch?v=asZX2YbTaNE
-    vorta
-    # Office
-    yt-dlp
-    vim
-    hunspell
-    hunspellDicts.pl_PL
-    obsidian
-    calibre
-    freeoffice
-    vscodium
-    vlc
-    krita
-    inkscape
-    # System
-    pstree
-    logrotate
-    rsyslog
-    strace
-    sysstat
-    lsof
-    tree
-    virt-manager
-    virt-viewer
-    ntfs3g
-    qemu
-    libvirt
-    xdg-desktop-portal
-    # Programing
-    git
-    # Automation tools
-    ansible
-    # Security
-    firewalld <-----------------------------
-    aide
-    chkrootkit
-    lynis
-    usbguard-notifier
-  ];
+## Things done
 
- 2. `sudo nixos-rebuild switch`
- 3. 
- ``
-[xol@f32219db85cad7598ad495297a3e1b08:~] sudo systemctl status firewalld
-Unit firewalld.service could not be found.
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249613
+base-commit: 66469836beed072969f0e9f77036260020ee85d3
