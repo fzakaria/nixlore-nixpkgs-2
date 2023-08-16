@@ -1,29 +1,17 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] cliphist: add meta.mainProgram
-Date: Wed, 16 Aug 2023 19:01:38 +0000
-Message-ID: <249597.patch.a4cc379392d2@nixpkgs.nixlore.dev>
-In-Reply-To: <249597@nixpkgs.nixlore.dev>
-References: <249597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: include Guest Additions ISO
+Date: Wed, 16 Aug 2023 19:02:50 +0000
+Message-ID: <249588.c1681129991@nixpkgs.nixlore.dev>
+In-Reply-To: <249588@nixpkgs.nixlore.dev>
+References: <249588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249597/commits/a4cc379392d22b75975ff5a3b2419489ce2f6862
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249588#issuecomment-1681129991
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/cliphist/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> This change increases the closure size 5 % (969 -> 1020 MiB).
 
-diff --git a/pkgs/tools/wayland/cliphist/default.nix b/pkgs/tools/wayland/cliphist/default.nix
-index 9ca747ca46ba..163a15d2adc1 100644
---- a/pkgs/tools/wayland/cliphist/default.nix
-+++ b/pkgs/tools/wayland/cliphist/default.nix
-@@ -19,5 +19,6 @@ buildGoModule rec {
-     license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ dit7ya ];
-+    mainProgram = "cliphist";
-   };
- }
+For comparison, 38bca18244c229a19cec3c0e2239f1247f2af184 ("virtualbox: 7.0.6 -> 7.0.8") was a 34 % increase (722 -> 969 MiB).
