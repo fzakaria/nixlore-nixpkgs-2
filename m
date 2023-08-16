@@ -1,27 +1,26 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
-Date: Wed, 16 Aug 2023 07:54:03 +0000
-Message-ID: <248972.rc1295515542@nixpkgs.nixlore.dev>
-In-Reply-To: <248972.rc1295143478@nixpkgs.nixlore.dev>
-References: <248972@nixpkgs.nixlore.dev> <248972.rc1295143478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.certbot-dns-*: ignore warning in setuptools 67.5.0+
+Date: Wed, 16 Aug 2023 07:56:23 +0000
+Message-ID: <248840.rc1295518295@nixpkgs.nixlore.dev>
+In-Reply-To: <248840.rc1295461700@nixpkgs.nixlore.dev>
+References: <248840@nixpkgs.nixlore.dev> <248840.rc1295461700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#discussion_r1295515542
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248840#discussion_r1295518295
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix b/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  postInstall = ''
-> +    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.desktop" -t "$out/share/applications/"
-> +    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.metainfo.xml" -t "$out/share/metainfo/"
-> +    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.png" -t "$out/share/icons/hicolor/256x256/apps/"
-> +    install -Dm644 "${src}/packaging/metadata/org.coolercontrol.CoolerControl.svg" -t "$out/share/icons/hicolor/scalable/apps/"
-> +  '';
-> +
-> +  dontWrapQtApps = true;
+> diff --git a/pkgs/development/python-modules/certbot-dns-google/default.nix b/pkgs/development/python-modules/certbot-dns-google/default.nix
+> @@ -24,9 +26,9 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> -  pytestFlagsArray = [ "-o cache_dir=$(mktemp -d)" ];
+> -
+> -  sourceRoot = "${src.name}/certbot-dns-google";
+> +  pytestFlagsArray = [
+> +    "-o cache_dir=$(mktemp -d)"
 
-aha thanks!
+You're right! I don't know how I dropped it by accident. Great catch.
