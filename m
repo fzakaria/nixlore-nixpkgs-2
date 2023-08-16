@@ -1,19 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] lib/tests/triples.nix: add test suite and fix our parser so it passes
-Date: Wed, 16 Aug 2023 15:12:52 +0000
-Message-ID: <235230.c1680802042@nixpkgs.nixlore.dev>
-In-Reply-To: <235230@nixpkgs.nixlore.dev>
-References: <235230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/systems/parse.nix: replicate cygwin/msvc parsing hack when unparsing
+Date: Wed, 16 Aug 2023 15:19:46 +0000
+Message-ID: <235229.r1580878063@nixpkgs.nixlore.dev>
+In-Reply-To: <235229@nixpkgs.nixlore.dev>
+References: <235229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235230#issuecomment-1680802042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235229#pullrequestreview-1580878063
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, I very much appreciate you doing this work, @amjoseph-nixpkgs. What I don't like is just what feels to me like excessive "Postel's Law"-ing where the parser is IMO made more complex because of some idiosyncrasy of history that we can just fix. This includes (again to me) oddities both in GNU config and our `examples.nix`.
+Changes requested.
 
-I think a good compromise then is simply exclude from the generated test cases anything where we disagree, and get the rest merged, and then we can come back to that stuff later.
+As I wrote in the main PR (I missed this one before, whoops) I don't think we should do this.
 
-CC @sternenseemann
+`windows-gnu` I already fixed in GNU config, and with https://lists.gnu.org/archive/html/config-patches/2023-08/msg00011.html `window-cygnus` will be accepted too.
+
+I would rather we keep on normalizing things in the way we do, and instead add these cases as tests where we explicitly choose to normalize in a different way (like `x86_64-linux-gnu`).
+
+After a deprecation cycle, and fixing any downstream bugs in GCC etc., we can stop accepting `...-cygwin` and `...-mingw32` if you like, so our deviation from GNU config is reduced.
