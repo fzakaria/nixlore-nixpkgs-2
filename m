@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyenv: 2.3.23 -> 2.3.24
-Date: Wed, 16 Aug 2023 19:02:29 +0000
-Message-ID: <249495.merged.1692212549@nixpkgs.nixlore.dev>
-In-Reply-To: <249495@nixpkgs.nixlore.dev>
-References: <249495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fnm: 1.35.0 -> 1.35.1
+Date: Wed, 16 Aug 2023 19:04:37 +0000
+Message-ID: <249477.r1581252095@nixpkgs.nixlore.dev>
+In-Reply-To: <249477@nixpkgs.nixlore.dev>
+References: <249477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249477#pullrequestreview-1581252095
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7284ac1a3d81be514cc7d5682301f4440875855.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
