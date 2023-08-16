@@ -1,16 +1,20 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "considerate" <considerate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vmware-horizon-client
-Date: Wed, 16 Aug 2023 13:48:19 +0000
-Message-ID: <249051.c1680646290@nixpkgs.nixlore.dev>
-In-Reply-To: <249051@nixpkgs.nixlore.dev>
-References: <249051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: replace --no-clobber with --update=none
+Date: Wed, 16 Aug 2023 14:25:01 +0000
+Message-ID: <248735.c1680718547@nixpkgs.nixlore.dev>
+In-Reply-To: <248735@nixpkgs.nixlore.dev>
+References: <248735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249051#issuecomment-1680646290
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248735#issuecomment-1680718547
+X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is your root filesystem or /tmp mounted with noexec?
-https://github.com/NixOS/nixpkgs/issues/115018
+Is this the regression you refer to above @roberth?
+```console
+$ nix log /nix/store/0k4iji2nfkz3jhsilp0h7pf1rrwsiz5l-image-via-fake-chroot-customisation-layer.drv
+*** buffer overflow detected ***: terminated
+bash: line 9:    49 Aborted                 (core dumped) tar --sort name --numeric-owner --mtime "@$SOURCE_DATE_EPOCH" --hard-dereference -cf $out/layer.tar .
+```
