@@ -1,84 +1,119 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.stransi: init at 0.3.0
-Date: Wed, 16 Aug 2023 21:10:06 +0000
-Message-ID: <249623.patch.4acb1154a555@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] textual-paint: init at 0.1.0
+Date: Wed, 16 Aug 2023 21:10:07 +0000
+Message-ID: <249623.patch.7cd096dbc5a5@nixpkgs.nixlore.dev>
 In-Reply-To: <249623@nixpkgs.nixlore.dev>
 References: <249623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249623/commits/4acb1154a55540555d3212bfccd8dc4a5c0e5ef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249623/commits/7cd096dbc5a582543fc6f7a4c25f5d527153dc14
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getcuia/stransi
+https://github.com/1j01/textual-paint
 ---
- .../python-modules/stransi/default.nix        | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/stransi/default.nix
+ .../graphics/textual-paint/default.nix        | 79 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/applications/graphics/textual-paint/default.nix
 
-diff --git a/pkgs/development/python-modules/stransi/default.nix b/pkgs/development/python-modules/stransi/default.nix
+diff --git a/pkgs/applications/graphics/textual-paint/default.nix b/pkgs/applications/graphics/textual-paint/default.nix
 new file mode 100644
-index 000000000000..5b2802ea1afe
+index 000000000000..89d94d6f4c7e
 --- /dev/null
-+++ b/pkgs/development/python-modules/stransi/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/applications/graphics/textual-paint/default.nix
+@@ -0,0 +1,79 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, poetry-core
-+, hypothesis
-+, pytestCheckHook
-+, ochre
++, fetchPypi
++, fetchpatch
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "stransi";
-+  version = "0.3.0";
++let
++  python = python3.override {
++    packageOverrides = _: super: {
++      pillow = super.pillow.overridePythonAttrs rec {
++        version = "9.5.0";
++        format = "pyproject";
++
++        src = fetchPypi {
++          pname = "Pillow";
++          inherit version;
++          hash = "sha256-v1SEedM2cm16Ds6252fhefveN4M65CeUYCYxoHDWMPE=";
++        };
++
++        patches = [
++          # fix type handling for include and lib directories
++          (fetchpatch {
++            url = "https://github.com/python-pillow/Pillow/commit/0ec0a89ead648793812e11739e2a5d70738c6be5.patch";
++            hash = "sha256-m5R5fLflnbJXbRxFlTjT2X3nKdC05tippMoJUDsJmy0=";
++          })
++        ];
++      };
++
++      textual = super.textual.overridePythonAttrs rec {
++        version = "0.27.0";
++
++        src = fetchFromGitHub {
++          owner = "Textualize";
++          repo = "textual";
++          rev = "v${version}";
++          hash = "sha256-ag+sJFprYW3IpH+BiMR5eSRUFMBeVuOnF6GTTuXGBHw=";
++        };
++      };
++    };
++  };
++in
++
++python.pkgs.buildPythonApplication rec {
++  pname = "textual-paint";
++  version = "0.1.0";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "getcuia";
-+    repo = "stransi";
++    owner = "1j01";
++    repo = "textual-paint";
 +    rev = "v${version}";
-+    hash = "sha256-PDMel6emra5bzX+FwHvUVpFu2YkRKy31UwkCL4sGJ14=";
++    hash = "sha256-ubBWK4aoa9+wyUED7CmWwjknWsWauR/mkurDgkKDiY8=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    python.pkgs.setuptools
++    python.pkgs.wheel
 +  ];
 +
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
++  propagatedBuildInputs = with python.pkgs; [
++    pillow
++    pyfiglet
++    pyperclip
++    rich
++    stransi
++    textual
 +  ];
 +
-+  propagatedBuildInputs = [
-+    ochre
-+  ];
-+
-+  pythonImportsCheck = [ "stransi" ];
++  pythonImportsCheck = [ "textual_paint" ];
 +
 +  meta = with lib; {
-+    description = "A lightweight Python parser library for ANSI escape code sequences";
-+    homepage = "https://github.com/getcuia/stransi";
-+    changelog = "https://github.com/getcuia/stransi/releases/tag/${src.rev}";
++    description = "A TUI image editor inspired by MS Paint";
++    homepage = "https://github.com/1j01/textual-paint";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "textual-paint";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d09027eca21d..0b98b22fb523 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12208,6 +12208,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6b5a8bf8e3f..394bf9a5bf58 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35599,6 +35599,8 @@ with pkgs;
  
-   stopit = callPackage ../development/python-modules/stopit { };
+   tev = callPackage ../applications/graphics/tev { };
  
-+  stransi = callPackage ../development/python-modules/stransi { };
++  textual-paint = callPackage ../applications/graphics/textual-paint { };
 +
-   strategies = callPackage ../development/python-modules/strategies { };
+   themechanger = callPackage ../applications/misc/themechanger { };
  
-   stravalib = callPackage ../development/python-modules/stravalib { };
+   thinkingRock = callPackage ../applications/misc/thinking-rock { };
