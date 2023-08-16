@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyterhub: 4.0.1 -> 4.0.2
-Date: Wed, 16 Aug 2023 13:26:17 +0000
-Message-ID: <249509.merged.1692192377@nixpkgs.nixlore.dev>
-In-Reply-To: <249509@nixpkgs.nixlore.dev>
-References: <249509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eww: add support for svg icons
+Date: Wed, 16 Aug 2023 13:29:11 +0000
+Message-ID: <249515.rc1295900981@nixpkgs.nixlore.dev>
+In-Reply-To: <249515.patch.34812e87d132@nixpkgs.nixlore.dev>
+References: <249515@nixpkgs.nixlore.dev> <249515.patch.34812e87d132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249509
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249515#discussion_r1295900981
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fea0315e49eda00dfed040ee4a4ab51994c791a7.
+> diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
+> @@ -22,9 +24,9 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoHash = "sha256-dC7yVJdR7mO0n+sxWwigM1Q4tbDv5ZuOINHHlUIPdA0=";
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> +  nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+>  
+> -  buildInputs = [ gtk3 gdk-pixbuf ] ++ lib.optional withWayland gtk-layer-shell;
+> +  buildInputs = [ gtk3 gdk-pixbuf librsvg ] ++ lib.optional withWayland gtk-layer-shell;
+
+does that mean we can remove gdk-pixbuf here?
