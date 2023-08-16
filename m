@@ -1,42 +1,36 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xwayland: 23.1.2 -> 23.2.0
-Date: Wed, 16 Aug 2023 10:56:07 +0000
-Message-ID: <249514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwayland: 23.1.2 -> 23.2.0
+Date: Wed, 16 Aug 2023 10:56:08 +0000
+Message-ID: <249514.patch.a1cf8786991f@nixpkgs.nixlore.dev>
+In-Reply-To: <249514@nixpkgs.nixlore.dev>
+References: <249514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249514/commits/a1cf8786991f239d65b7eb5cb7454587e0b3ee81
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Lots of small changes all over: https://gitlab.freedesktop.org/xorg/xserver/-/compare/xwayland-23.1.2...xwayland-23.2?from_project_id=371&straight=false
-
-But mostly [tearing-control-v1 support](https://gitlab.freedesktop.org/xorg/xserver/-/commit/1ce2025822244c85826ab36febfa5945186b4a2a)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249514
-base-commit: 33d44f01508ebece5e5dfce3d1584ecc3964702f
+ pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
+index f8f7769fcbfb..28ebf020e1cd 100644
+--- a/pkgs/servers/x11/xorg/xwayland.nix
++++ b/pkgs/servers/x11/xorg/xwayland.nix
+@@ -43,11 +43,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xwayland";
+-  version = "23.1.2";
++  version = "23.2.0";
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-vSXYSY7k13h0/aElEn4ts3/DMlMf68lmIx6gb66M938=";
++    sha256 = "sha256-fzPsKjTebmauG35Ehyw6IUYZKHLHGbms8ZKBTtur1MU=";
+   };
+ 
+   depsBuildBuild = [
