@@ -1,37 +1,38 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] bluez: 5.66 -> 5.68
-Date: Wed, 16 Aug 2023 18:06:08 +0000
-Message-ID: <249584.patch.cc70b57023f0@nixpkgs.nixlore.dev>
-In-Reply-To: <249584@nixpkgs.nixlore.dev>
-References: <249584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shopware-cli: 0.2.1 -> 0.2.6
+Date: Wed, 16 Aug 2023 18:06:19 +0000
+Message-ID: <249585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249584/commits/cc70b57023f04e6c48f881d58c59e59077995967
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249585
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/os-specific/linux/bluez/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index acb484ba6b6a..946d85f57593 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -23,11 +23,11 @@
-   ];
- in stdenv.mkDerivation rec {
-   pname = "bluez";
--  version = "5.66";
-+  version = "5.68";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Of6mS1kMlJKYSgwnqJ/CA+HNx0hmCG77j0aYZ3qytXQ=";
-+    hash = "sha256-/FBeZEXLV5pVys7mgh/nDWM5IVIgQ9MitpbeChdf+TM=";
-   };
- 
-   patches = [
+Update of package
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249585
+base-commit: 13cb0c1af220467a25fd5e09ba823dc279f105cc
