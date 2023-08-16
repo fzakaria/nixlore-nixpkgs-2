@@ -1,19 +1,17 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] WIP add maintainer hansfbaier and fasm python package
-Date: Wed, 09 Aug 2023 00:25:43 +0000
-Message-ID: <224448.r1568528552@nixpkgs.nixlore.dev>
-In-Reply-To: <224448@nixpkgs.nixlore.dev>
-References: <224448@nixpkgs.nixlore.dev>
+Subject: Re: `zig` cross-compilation fails: zig0: command not found
+Date: Wed, 16 Aug 2023 22:20:43 +0000
+Message-ID: <224266.c1681342310@nixpkgs.nixlore.dev>
+In-Reply-To: <224266@nixpkgs.nixlore.dev>
+References: <224266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224448#pullrequestreview-1568528552
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224266#issuecomment-1681342310
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-We're looking at the upstream OpenXC7 tooling, this PR LGTM!
-
-Reviewed-by: jleightcap <jleightcap@users.noreply.github.com>
+https://discourse.nixos.org/t/cross-compiling-and-maybe-even-remote-deploying-a-nixos-system/31755/6
