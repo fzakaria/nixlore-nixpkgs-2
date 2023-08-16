@@ -1,21 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocaml-protoc-plugin: init at 4.3.1
-Date: Wed, 16 Aug 2023 17:41:56 +0000
-Message-ID: <248155.c1681029226@nixpkgs.nixlore.dev>
-In-Reply-To: <248155@nixpkgs.nixlore.dev>
-References: <248155@nixpkgs.nixlore.dev>
+Date: Wed, 16 Aug 2023 18:20:37 +0000
+Message-ID: <248155.rc1296278866@nixpkgs.nixlore.dev>
+In-Reply-To: <248155.rc1291129152@nixpkgs.nixlore.dev>
+References: <248155@nixpkgs.nixlore.dev> <248155.rc1291129152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248155#issuecomment-1681029226
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248155#discussion_r1296278866
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries for the force-pushed, it's mandatory here, and it's not considered as a bad practice as long as you stay in your branch, hopefully.
+> diff --git a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +buildDunePackage rec {
+> +  pname = "ocaml-protoc-plugin";
+> +  version = "4.3.1";
+> +
+> +  duneVersion = "3";
+> +
+> +  minimalOcamlVersion = "4.13";
+> +
 
-At the moment, the [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) file is being rewritten, but you can already find some leads in there.
+I don’t see how this relate to reproducibility. It’s a matter of maintenance: when the default version of dune is updated, there will be specific work to do for this derivation. This extra work seems unnecessary and can be avoided right now.
 
-For the rest, the commiters/maintainers are here to review and provide feedback.
-
-Feel free to ask anything, we'll be there to help.
+About `minimalOCamlVersion`, the manual spells it correctly.
