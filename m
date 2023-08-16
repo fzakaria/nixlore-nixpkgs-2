@@ -1,36 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/35] qt5.qtscript: fix version
-Date: Wed, 16 Aug 2023 18:01:20 +0000
-Message-ID: <249583.patch.8735f248ea95@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/35] Merge release-23.05 into staging-next-23.05
+Date: Wed, 16 Aug 2023 18:01:21 +0000
+Message-ID: <249583.patch.0811c0b9b795@nixpkgs.nixlore.dev>
 In-Reply-To: <249583@nixpkgs.nixlore.dev>
 References: <249583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249583/commits/8735f248ea9561cc6e8c3b0121a48003c9edaa03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249583/commits/0811c0b9b795215cede4b07a4d5c7c1c5a9d0b36
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No upstream changes so the version number stayed at 5.15.9 I guess?
-
-(cherry picked from commit 13bd5d4dbd23db80eb16c7af2dab362a92f42fbe)
----
- pkgs/development/libraries/qt-5/5.15/srcs.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/qt-5/5.15/srcs.nix b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-index d889891519d1..c7bda8a8e8da 100644
---- a/pkgs/development/libraries/qt-5/5.15/srcs.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-@@ -2,7 +2,9 @@
- 
- let
-   version = "5.15.10";
--  overrides = {};
-+  overrides = {
-+    qtscript.version = "5.15.9";
-+  };
- 
-   mk = name: args:
-     let
+[nixlore: commit 0811c0b9b795215cede4b07a4d5c7c1c5a9d0b36 is a merge and has no patch of its own.]
