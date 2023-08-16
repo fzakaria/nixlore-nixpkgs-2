@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atlauncher: 3.4.28.1 -> 3.4.30.0
-Date: Wed, 16 Aug 2023 12:20:29 +0000
-Message-ID: <244855.c1680502682@nixpkgs.nixlore.dev>
-In-Reply-To: <244855@nixpkgs.nixlore.dev>
-References: <244855@nixpkgs.nixlore.dev>
+Subject: Re: lldb 16.0.6 broken
+Date: Wed, 16 Aug 2023 20:03:23 +0000
+Message-ID: <244609.c1681200053@nixpkgs.nixlore.dev>
+In-Reply-To: <244609@nixpkgs.nixlore.dev>
+References: <244609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244855#issuecomment-1680502682
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244609#issuecomment-1681200053
+X-GitHub-Login: GiulioCocconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to fix the issue myself, but I don't have the permission to push on your branch.
+I also have this problem. The file is indeed located at `/nix/store/6qs42zasbdzykpw77cr0lxvhj36gv6v8-clang-16.0.6-lib/lib/libclang-cpp.so.16`
