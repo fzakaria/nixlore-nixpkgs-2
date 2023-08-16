@@ -1,15 +1,22 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"docutils:_0.19_=E2=86=92_0.20.1"?=
-Date: Wed, 16 Aug 2023 08:48:24 +0000
-Message-ID: <249446.c1680211040@nixpkgs.nixlore.dev>
-In-Reply-To: <249446@nixpkgs.nixlore.dev>
-References: <249446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Fix some recent issues with the iso image
+Date: Wed, 16 Aug 2023 08:51:56 +0000
+Message-ID: <249218.rc1295586178@nixpkgs.nixlore.dev>
+In-Reply-To: <249218.rc1295412025@nixpkgs.nixlore.dev>
+References: <249218@nixpkgs.nixlore.dev> <249218.rc1295412025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249446#issuecomment-1680211040
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249218#discussion_r1295586178
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not entirely sure how that scoping or version picking is done.
+> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+> @@ -658,13 +691,17 @@ in
+>        '';
+>      };
+>  
+> -    isoImage.graphicalGrub = mkOption {
+
+is isoImage part of the public interface? If so, also change the default to `lib.versionOlder config.stateVersion "23.11" `.
