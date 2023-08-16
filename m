@@ -1,65 +1,40 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] libvirt updates (up to 9.6.0)
-Date: Wed, 16 Aug 2023 18:02:09 +0000
-Message-ID: <249572.c1681056011@nixpkgs.nixlore.dev>
-In-Reply-To: <249572@nixpkgs.nixlore.dev>
-References: <249572@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/21] bluez: 5.66 -> 5.68
+Date: Wed, 16 Aug 2023 18:05:47 +0000
+Message-ID: <249584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249572#issuecomment-1681056011
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249584
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+Based this on staging because quite a lot depends on it and it seems to cause a lot of rebuilds.
 
-- perl534Packages.SysVirt
+## Things done
 
-  36 packages failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- appvm
-- collectd
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- docker-machine-kvm
-- docker-machine-kvm2
-- gnome.gnome-boxes
-- guestfs-tools
-- libguestfs
-- libguestfs-with-appliance
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- mgmt
-- minikube
-- minishift
-- multipass
-- nixops_unstable
-- ocamlPackages.ocaml_libvirt
-- perl536Packages.SysVirt
-- perl536Packages.SysVirt.devdoc
-- python310Packages.guestfs
-- python310Packages.guestfs.dist
-- python310Packages.libvirt.dist
-- python311Packages.guestfs
-- python311Packages.guestfs.dist
-- python311Packages.libvirt
-- python311Packages.libvirt.dist
-- rubyPackages.ruby-libvirt
-- rubyPackages_3_0.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- vagrant
-- virt-manager-qt
-- virt-manager.dist
-- virt-top
-- virt-viewer
-
-  4 packages built:
-
-- libvirt
-- libvirt-glib
-- python310Packages.libvirt
-- virt-manager
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249584
+base-commit: 2aa7c01f0ab76eb6d40a384f649b75d7a4cc098d
