@@ -1,17 +1,25 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 10.2.4 -> 10.3.0
-Date: Wed, 16 Aug 2023 18:24:24 +0000
-Message-ID: <249577.r1581194180@nixpkgs.nixlore.dev>
-In-Reply-To: <249577@nixpkgs.nixlore.dev>
-References: <249577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] woodpecker-*: 1.0.1 -> 1.0.2
+Date: Wed, 16 Aug 2023 18:30:27 +0000
+Message-ID: <249559.rc1296287520@nixpkgs.nixlore.dev>
+In-Reply-To: <249559.rc1296184568@nixpkgs.nixlore.dev>
+References: <249559@nixpkgs.nixlore.dev> <249559.rc1296184568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249577#pullrequestreview-1581194180
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249559#discussion_r1296287520
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
+> @@ -1,7 +1,7 @@
+>  { lib, fetchFromGitHub }:
+>  let
+> -  version = "1.0.1";
+> -  srcHash = "sha256-uwKLD3fW/em6UMkkyrWxAo7T//Hkzj6WjIp5qJVtBuc=";
+> +  version = "1.0.2";
+> +  srcHash = "sha256-OeOKR9lTGXU2qumyXq3s/CI56IX4XiI/ZTRHNoY6MEI=";
+>    vendorHash = "sha256-NYWJorVeRxbQTiirHK8gqpDddn2RsKsNWwDNdcONVQA=";
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+That's already the case ;-)
