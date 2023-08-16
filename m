@@ -1,47 +1,64 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/influxdb2: add provisioning and nixos tests
-Date: Wed, 16 Aug 2023 09:56:40 +0000
-Message-ID: <249502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] influxdb2-token-manipulator: init at 1.0.0
+Date: Wed, 16 Aug 2023 09:56:41 +0000
+Message-ID: <249502.patch.d035a550f2f7@nixpkgs.nixlore.dev>
+In-Reply-To: <249502@nixpkgs.nixlore.dev>
+References: <249502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502/commits/d035a550f2f711827badfc60827999d149d6d5b5
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds provisioning options and nixos tests to influxdb2. This allows skipping the initial setup page and automatically creates/deletes the following entities:
-- organizations
-- buckets
-- users
-- api tokens (auths)
-
-Originally initial setup and entity provisioning was a single PR which has been split into two to reduce scope and discuss details of the implementation. This is the second part, which needs to be rebased the first part once merged:
-- #249211
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249502
-base-commit: 9edb077ace8bf9c281a0dfc85351ed2d5c3d2a31
+ .../nosql/influxdb2/token-manipulator.nix     | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/servers/nosql/influxdb2/token-manipulator.nix
+
+diff --git a/pkgs/servers/nosql/influxdb2/token-manipulator.nix b/pkgs/servers/nosql/influxdb2/token-manipulator.nix
+new file mode 100644
+index 000000000000..88713941b465
+--- /dev/null
++++ b/pkgs/servers/nosql/influxdb2/token-manipulator.nix
+@@ -0,0 +1,26 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++}:
++
++buildGoModule rec {
++  pname = "influxdb2-token-manipulator";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "oddlama";
++    repo = "influxdb2-token-manipulator";
++    rev = "v${version}";
++    hash = "sha256-9glz+TdqvGJgSsbLm4J/fn7kzMC75z74/jxZrEZiooc=";
++  };
++
++  vendorHash = "sha256-zBZk7JbNILX18g9+2ukiESnFtnIVWhdN/J/MBhIITh8=";
++
++  meta = with lib; {
++    description = "Utility program to manipulate influxdb api tokens for declarative setups";
++    homepage = "https://github.com/oddlama/influxdb2-token-manipulator";
++    license = licenses.mit;
++    maintainers = with maintainers; [oddlama];
++    mainProgram = "influxdb2-token-manipulator";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1a5dde7985f2..22a04d8f110e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26863,6 +26863,7 @@ with pkgs;
+   influxdb = callPackage ../servers/nosql/influxdb { };
+   influxdb2-server = callPackage ../servers/nosql/influxdb2 { };
+   influxdb2-cli = callPackage ../servers/nosql/influxdb2/cli.nix { };
++  influxdb2-token-manipulator = callPackage ../servers/nosql/influxdb2/token-manipulator.nix { };
+   # For backwards compatibility with older versions of influxdb2,
+   # which bundled the server and CLI into the same derivation. Will be
+   # removed in a few releases.
