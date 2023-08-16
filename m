@@ -1,27 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/influxdb2: automatic initial setup and nixos tests
-Date: Wed, 16 Aug 2023 11:38:57 +0000
-Message-ID: <249211.rc1295765577@nixpkgs.nixlore.dev>
-In-Reply-To: <249211.rc1295764491@nixpkgs.nixlore.dev>
-References: <249211@nixpkgs.nixlore.dev> <249211.rc1295764491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Wed, 16 Aug 2023 11:39:30 +0000
+Message-ID: <249297.rc1295766286@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1294787376@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1294787376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#discussion_r1295765577
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1295766286
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/influxdb2.nix b/nixos/tests/influxdb2.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/development/python-modules/pdf2docx/default.nix b/pkgs/development/python-modules/pdf2docx/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +      machine.wait_for_unit("influxdb2.service")
 > +
-> +      out = machine.succeed("influx org list ${tokenArg}")
-> +      assert "default" in out
-> +
-> +      out = machine.succeed("influx bucket list ${tokenArg} --org default")
-> +      assert "default" in out
-> +    '';
+> +buildPythonPackage rec {
+> +  pname = "pdf2docx";
+> +  version = "0.5.6";
+> +  src = fetchFromGitHub {
+> +    owner = "dothinking";
+> +    repo = "pdf2docx";
+> +    rev = "d792b312c18870bad8c16f7cbac3e48dd4683abc";
 
-(Or if the password is only useful with the webui? We can skip this if that's the case)
+This ends up changing the hash, so doesn't seem to point to the same commit. Is that intentional?
