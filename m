@@ -1,46 +1,43 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.starlette: 0.26.1 -> 0.27.0
-Date: Wed, 16 Aug 2023 22:43:05 +0000
-Message-ID: <249639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.starlette: 0.26.1 -> 0.27.0
+Date: Wed, 16 Aug 2023 22:43:06 +0000
+Message-ID: <249639.patch.18b2685ebd4d@nixpkgs.nixlore.dev>
+In-Reply-To: <249639@nixpkgs.nixlore.dev>
+References: <249639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249639/commits/18b2685ebd4dea134291658a97879d638da03a6b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/encode/starlette/compare/refs/tags/0.26.1...0.27.0
 
-A conservative subset of #232674 that will resolve https://nvd.nist.gov/vuln/detail/CVE-2023-29159
-
-While the latest version of `starlette` is 0.31.0, `fastapi` isn't ready for anything >= 0.28.0 https://github.com/tiangolo/fastapi/pull/9939.
-
-Rather than bumping everything as far as possible, I'd prefer to choose a selection of bumps that is most likely to make it into unstable without delays.
-
-23.05 can be patched.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/encode/starlette/releases/tag/0.27.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249639
-base-commit: 561dcc4866357f58e4cb95a3e556233d744f276e
+ pkgs/development/python-modules/starlette/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
+index 20a9a0d81f78..1c08e61f6660 100644
+--- a/pkgs/development/python-modules/starlette/default.nix
++++ b/pkgs/development/python-modules/starlette/default.nix
+@@ -22,7 +22,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "starlette";
+-  version = "0.26.1";
++  version = "0.27.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "encode";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-/zYqYmmCcOLU8Di9b4BzDLFtB5wYEEF1bYN6u2rb8Lg=";
++    hash = "sha256-qT3ZJQY5l1K88llJdKoSkwHvfcWwjH6JysMnHYGknqw=";
+   };
+ 
+   nativeBuildInputs = [
