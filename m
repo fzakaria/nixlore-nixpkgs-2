@@ -1,38 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python310Packages.dvc: 3.15.2 -> 3.15.3
-Date: Wed, 16 Aug 2023 06:51:57 +0000
-Message-ID: <249481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.dvc-objects: 0.25.0 -> 1.0.0
+Date: Wed, 16 Aug 2023 06:51:58 +0000
+Message-ID: <249481.patch.f73c56c39282@nixpkgs.nixlore.dev>
+In-Reply-To: <249481@nixpkgs.nixlore.dev>
+References: <249481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249481/commits/f73c56c392829ca4405648e83ba058b5554959ba
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/iterative/dvc-objects/compare/refs/tags/0.25.0...1.0.0
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/iterative/dvc-objects/releases/tag/1.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249481
-base-commit: 0fd3aa4ede51dbc71ed02173d60a0e47d4120ae0
+ pkgs/development/python-modules/dvc-objects/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dvc-objects/default.nix b/pkgs/development/python-modules/dvc-objects/default.nix
+index 70f843f883a4..6854f827491d 100644
+--- a/pkgs/development/python-modules/dvc-objects/default.nix
++++ b/pkgs/development/python-modules/dvc-objects/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dvc-objects";
+-  version = "0.25.0";
++  version = "1.0.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "iterative";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-RzVvF9fv2VtSWzhD3+TJ3I2WKSu016+MlfnFEFj3YxQ=";
++    hash = "sha256-9R1fhRwGYkwykiTnddjIJHmJxMcpwS+a9hgqBzFyJeM=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
