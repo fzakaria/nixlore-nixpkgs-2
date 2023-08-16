@@ -1,40 +1,125 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] path-of-building: 2.31.1 -> 2.31.2, clean up
-Date: Wed, 16 Aug 2023 08:20:35 +0000
-Message-ID: <249488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] path-of-building: slight refactor to make automated updates work + cleanups
+Date: Wed, 16 Aug 2023 08:20:36 +0000
+Message-ID: <249488.patch.6dca7c9e88aa@nixpkgs.nixlore.dev>
+In-Reply-To: <249488@nixpkgs.nixlore.dev>
+References: <249488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249488/commits/6dca7c9e88aa560faa0e9220fe12f6941dcf7ed1
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-There will probably be a bunch more small updates for the new league so make it easier to do those.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249488
-base-commit: fc1b9b54bed8e39b877ec79bba5e5187e129c95b
+ pkgs/games/path-of-building/default.nix | 75 +++++++++++++------------
+ 1 file changed, 39 insertions(+), 36 deletions(-)
+
+diff --git a/pkgs/games/path-of-building/default.nix b/pkgs/games/path-of-building/default.nix
+index ab48a12c8b35..06a5f8e2a114 100644
+--- a/pkgs/games/path-of-building/default.nix
++++ b/pkgs/games/path-of-building/default.nix
+@@ -1,49 +1,49 @@
+-{ stdenv, lib, fetchFromGitHub, runCommand, unzip, meson, ninja, pkg-config, qtbase, qttools, wrapQtAppsHook, luajit }:
++{ stdenv, lib, fetchFromGitHub, unzip, meson, ninja, pkg-config, qtbase, qttools, wrapQtAppsHook, luajit }:
+ let
+-  dataVersion = "2.31.1";
+-  frontendVersion = "unstable-2023-04-09";
+-in
+-stdenv.mkDerivation {
+-  pname = "path-of-building";
+-  version = "${dataVersion}-${frontendVersion}";
+-
+-  src = fetchFromGitHub {
+-    owner = "ernstp";
+-    repo = "pobfrontend";
+-    rev = "9faa19aa362f975737169824c1578d5011487c18";
+-    hash = "sha256-zhw2PZ6ZNMgZ2hG+a6AcYBkeg7kbBHNc2eSt4if17Wk=";
+-  };
++  data = stdenv.mkDerivation(finalAttrs: {
++    pname = "path-of-building-data";
++    version = "2.31.1";
+ 
+-  data = runCommand "path-of-building-data" {
+     src = fetchFromGitHub {
+       owner = "PathOfBuildingCommunity";
+       repo = "PathOfBuilding";
+-      rev = "v${dataVersion}";
++      rev = "v${finalAttrs.version}";
+       hash = "sha256-K/u8NYUv4U/XgGP/LkYMRzwmw1LFn25OW6bmvqqRpVQ=";
+     };
+ 
+     nativeBuildInputs = [ unzip ];
+-  }
+-  ''
+-    # I have absolutely no idea how this file is generated
+-    # and I don't think I want to know. The Flatpak also does this.
+-    unzip -j -d $out $src/runtime-win32.zip lua/sha1.lua
+ 
+-    # Install the actual data
+-    cp -r $src/src $src/runtime/lua/*.lua $src/manifest.xml $out
++    buildCommand = ''
++      # I have absolutely no idea how this file is generated
++      # and I don't think I want to know. The Flatpak also does this.
++      unzip -j -d $out $src/runtime-win32.zip lua/sha1.lua
+ 
+-    # Pretend this is an official build so we don't get the ugly "dev mode" warning
+-    substituteInPlace $out/manifest.xml --replace '<Version' '<Version platform="nixos"'
+-    touch $out/installed.cfg
++      # Install the actual data
++      cp -r $src/src $src/runtime/lua/*.lua $src/manifest.xml $out
+ 
+-    # Completely stub out the update check
+-    chmod +w $out/src/UpdateCheck.lua
+-    echo 'return "none"' > $out/src/UpdateCheck.lua
+-  '';
++      # Pretend this is an official build so we don't get the ugly "dev mode" warning
++      substituteInPlace $out/manifest.xml --replace '<Version' '<Version platform="nixos"'
++      touch $out/installed.cfg
++
++      # Completely stub out the update check
++      chmod +w $out/src/UpdateCheck.lua
++      echo 'return "none"' > $out/src/UpdateCheck.lua
++    '';
++  });
++in
++stdenv.mkDerivation {
++  pname = "path-of-building";
++  version = "${data.version}-unstable-2023-04-09";
++
++  src = fetchFromGitHub {
++    owner = "ernstp";
++    repo = "pobfrontend";
++    rev = "9faa19aa362f975737169824c1578d5011487c18";
++    hash = "sha256-zhw2PZ6ZNMgZ2hG+a6AcYBkeg7kbBHNc2eSt4if17Wk=";
++  };
+ 
+   nativeBuildInputs = [ meson ninja pkg-config qttools wrapQtAppsHook ];
+   buildInputs = [ qtbase luajit luajit.pkgs.lua-curl ];
+-  dontWrapQtApps = true;
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -51,13 +51,16 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  postFixup = ''
+-    wrapQtApp $out/bin/pobfrontend \
+-      --set LUA_PATH "$LUA_PATH" \
+-      --set LUA_CPATH "$LUA_CPATH" \
+-      --chdir "$data"
++  preFixup = ''
++    qtWrapperArgs+=(
++      --set LUA_PATH "$LUA_PATH"
++      --set LUA_CPATH "$LUA_CPATH"
++      --chdir "${data}"
++    )
+   '';
+ 
++  passthru.data = data;
++
+   meta = {
+     description = "Offline build planner for Path of Exile";
+     homepage = "https://pathofbuilding.community/";
