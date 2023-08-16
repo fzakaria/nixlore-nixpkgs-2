@@ -1,21 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jezcope" <jezcope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.35.0 -> 1.37.0
-Date: Wed, 16 Aug 2023 13:40:04 +0000
-Message-ID: <249516.c1680628525@nixpkgs.nixlore.dev>
-In-Reply-To: <249516@nixpkgs.nixlore.dev>
-References: <249516@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gitless_0.8.8_=E2=86=92_0.9.17?=
+Date: Wed, 16 Aug 2023 13:42:04 +0000
+Message-ID: <249543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249516#issuecomment-1680628525
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249543
+X-GitHub-Login: jezcope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249516` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The original author of gitless has not committed any code to it since 2021, and the version currently in nixpkgs errors out when trying to do anything useful with it. @goldstar611 has forked and continued to develop it though: https://github.com/goldstar611/gitless
+- Package name: gitless
+- Latest released version: 0.9.17
+- Current version on the unstable channel: 0.8.8
+- Current version on the stable/release channel: 0.8.8
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  3 packages built:
+**Notify maintainers:** @cransom
 
-- semgrep
-- semgrep-core
-- semgrep.dist
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249543
