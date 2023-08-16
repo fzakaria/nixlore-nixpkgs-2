@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musescore: re-add USE_SYSTEM_FREETYPE functionality
-Date: Wed, 16 Aug 2023 06:18:23 +0000
-Message-ID: <248753.merged.1692166703@nixpkgs.nixlore.dev>
-In-Reply-To: <248753@nixpkgs.nixlore.dev>
-References: <248753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/install-tools: Add manpages to packages instead of seperating them
+Date: Wed, 16 Aug 2023 06:25:28 +0000
+Message-ID: <248701.c1680032090@nixpkgs.nixlore.dev>
+In-Reply-To: <248701@nixpkgs.nixlore.dev>
+References: <248701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248701#issuecomment-1680032090
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e22f9be54ee54d90a9d98a1f6fcc87723c57564.
+Thanks @roberth for the thorough review! Will give this a few hours today, and will merge afterwards.
