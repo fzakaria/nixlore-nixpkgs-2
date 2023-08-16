@@ -1,22 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ipympl: unbreak by adding missing dependency
-Date: Wed, 16 Aug 2023 06:26:25 +0000
-Message-ID: <249356.c1680033056@nixpkgs.nixlore.dev>
-In-Reply-To: <249356@nixpkgs.nixlore.dev>
-References: <249356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensc: add patch for CVE-2023-2977
+Date: Wed, 16 Aug 2023 06:26:36 +0000
+Message-ID: <249403.c1680033247@nixpkgs.nixlore.dev>
+In-Reply-To: <249403@nixpkgs.nixlore.dev>
+References: <249403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249356#issuecomment-1680033056
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249403#issuecomment-1680033247
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.ipympl
-- python310Packages.ipympl.dist
-- python311Packages.ipympl
-- python311Packages.ipympl.dist
+@risicle Thanks! I've tested the patch and my smartcard still works, so I'd say mark this pull request as ready and we should get this merged.
