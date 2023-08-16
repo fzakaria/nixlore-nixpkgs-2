@@ -1,18 +1,17 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `dockerTools.mergeImages` fails during `cp -R --no-clobber inputs/*/* image/`
-Date: Wed, 16 Aug 2023 13:16:30 +0000
-Message-ID: <248616.c1680587692@nixpkgs.nixlore.dev>
-In-Reply-To: <248616@nixpkgs.nixlore.dev>
-References: <248616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: replace --no-clobber with --update=none
+Date: Wed, 16 Aug 2023 13:25:06 +0000
+Message-ID: <248735.c1680602292@nixpkgs.nixlore.dev>
+In-Reply-To: <248735@nixpkgs.nixlore.dev>
+References: <248735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248616#issuecomment-1680587692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248735#issuecomment-1680602292
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might happen that someone is overlaying old coreutils
+Change lgtm. Could you add a regression test for it in `nixos/tests/docker-tools.nix`?
 
-True, but then apparently they have a legacy software problem, in which case they should use overrides only where it is necessary, instead of a blanket override in an overlay. It is not realistic to expect all of Nixpkgs to work with arbitrary changes.
-The cost of such compat logic isn't worth it; certainly not in this case, until proven otherwise. If they contribute a full time maintainer it is worth it, and if they have a legacy software problem they probably can.
+It seems that we currently already have a regression relating to fakeroot / fakechroot. Could use some help with that. Otherwise we might have to disable that.
