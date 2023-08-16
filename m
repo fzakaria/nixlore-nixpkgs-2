@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyotp: 2.8.0 -> 2.9.0, python311Packages.opower: 0.0.20 -> 0.0.26
-Date: Wed, 16 Aug 2023 19:42:07 +0000
-Message-ID: <248591.r1581304082@nixpkgs.nixlore.dev>
-In-Reply-To: <248591@nixpkgs.nixlore.dev>
-References: <248591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sn: init at 0.3.8
+Date: Wed, 16 Aug 2023 19:52:06 +0000
+Message-ID: <248971.rc1296361732@nixpkgs.nixlore.dev>
+In-Reply-To: <248971.patch.ad44a20b0014@nixpkgs.nixlore.dev>
+References: <248971@nixpkgs.nixlore.dev> <248971.patch.ad44a20b0014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248591#pullrequestreview-1581304082
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248971#discussion_r1296361732
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase.
+> diff --git a/pkgs/servers/news/sn/default.nix b/pkgs/servers/news/sn/default.nix
+> @@ -0,0 +1,34 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, ucspi-tcp
+> +, zlib
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+
+```suggestion
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+```
