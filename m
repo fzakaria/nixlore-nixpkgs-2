@@ -1,45 +1,21 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_cvc5:_1.0.5_=E2=86=92_1.0.6?=
-Date: Wed, 16 Aug 2023 19:41:50 +0000
-Message-ID: <249603.patch.ae68d70536da@nixpkgs.nixlore.dev>
-In-Reply-To: <249603@nixpkgs.nixlore.dev>
-References: <249603@nixpkgs.nixlore.dev>
+Subject: Re: Naming of `datadog_trace` instead of `ddtrace` in PHP Extensions
+Date: Wed, 16 Aug 2023 19:43:43 +0000
+Message-ID: <249599.c1681177770@nixpkgs.nixlore.dev>
+In-Reply-To: <249599@nixpkgs.nixlore.dev>
+References: <249599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249603/commits/ae68d70536dad1a96d6ce94092f50354694b453b
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249599#issuecomment-1681177770
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/cvc5/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+You can monitor the progress of this PR by using the following tool: [nixpkgs PR Tracker](https://nixpk.gs/pr-tracker.html?pr=249563).
 
-diff --git a/pkgs/applications/science/logic/cvc5/default.nix b/pkgs/applications/science/logic/cvc5/default.nix
-index 23310163f279..5357e1df5454 100644
---- a/pkgs/applications/science/logic/cvc5/default.nix
-+++ b/pkgs/applications/science/logic/cvc5/default.nix
-@@ -2,19 +2,19 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cvc5";
--  version = "1.0.5";
-+  version = "1.0.6";
- 
-   src = fetchFromGitHub {
-     owner  = "cvc5";
-     repo   = "cvc5";
-     rev    = "cvc5-${version}";
--    hash  = "sha256-l+L59QLLrAEVkAZjhxICJpa+j+jr1k/7B61JlapXGRI=";
-+    hash  = "sha256-pZiXAO92cwnYtaVMDFBEmk+NzDf4eKdc0eY0RltofPA=";
-   };
- 
-   nativeBuildInputs = [ pkg-config cmake flex ];
-   buildInputs = [
-     cadical.dev symfpu gmp gtest libantlr3c antlr3_4 boost jdk
--    (python3.withPackages (ps: with ps; [ pyparsing toml ]))
-+    (python3.withPackages (ps: with ps; [ pyparsing tomli ]))
-   ];
- 
-   preConfigure = ''
+If you are using Nix tools from the `master` branch, they should already be available to you, but they will need to be compiled on your machine. This means that you'll have to wait for the compilation process to finish before you can use them.
+
+However, if you can wait for one or two days until this PR reaches `nixpkgs-unstable`, the binaries will be hosted on `cache.nixos.org`. At that point, they will become immediately available, and you won't have to deal with the hassle of recompilation.
+
+Greetings from Belgium.
