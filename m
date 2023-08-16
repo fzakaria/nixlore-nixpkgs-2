@@ -1,15 +1,20 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woodpecker-*: 1.0.1 -> 1.0.2
-Date: Wed, 16 Aug 2023 16:49:50 +0000
-Message-ID: <249559.r1581046250@nixpkgs.nixlore.dev>
-In-Reply-To: <249559@nixpkgs.nixlore.dev>
-References: <249559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] python3.pkgs.xsdata: 22.12 -> 23.7
+Date: Wed, 16 Aug 2023 16:51:30 +0000
+Message-ID: <249571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249559#pullrequestreview-1581046250
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249571
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-23.05`, triggered by a label in #247983.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249571
+base-commit: b0c9d793fcab2f749ab3d543ba42facf90bb1bd9
