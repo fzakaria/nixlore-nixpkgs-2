@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Package_=E2=80=98r-SASxport-1.7.0=E2=80=99_marked_as_broken?=
-Date: Sat, 29 Jul 2023 22:04:03 +0000
-Message-ID: <193198.closed.1690668243@nixpkgs.nixlore.dev>
-In-Reply-To: <193198@nixpkgs.nixlore.dev>
-References: <193198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang-wrapper and gcc-wrapper: add `stdenv.cc.libcxx` to detect the standard C++ library
+Date: Wed, 16 Aug 2023 04:49:07 +0000
+Message-ID: <193086.r1579792811@nixpkgs.nixlore.dev>
+In-Reply-To: <193086@nixpkgs.nixlore.dev>
+References: <193086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193198
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193086#pullrequestreview-1579792811
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
