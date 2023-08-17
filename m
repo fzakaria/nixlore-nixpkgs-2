@@ -1,25 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/picom: add `package` option
-Date: Thu, 17 Aug 2023 01:11:30 +0000
-Message-ID: <248390.rc1296574421@nixpkgs.nixlore.dev>
-In-Reply-To: <248390.rc1293733670@nixpkgs.nixlore.dev>
-References: <248390@nixpkgs.nixlore.dev> <248390.rc1293733670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Added security to hardened.nix profile
+Date: Thu, 17 Aug 2023 01:16:24 +0000
+Message-ID: <248060.rc1296576732@nixpkgs.nixlore.dev>
+In-Reply-To: <248060.patch.e90c4ba53d5b@nixpkgs.nixlore.dev>
+References: <248060@nixpkgs.nixlore.dev> <248060.patch.e90c4ba53d5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248390#discussion_r1296574421
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248060#discussion_r1296576732
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
-> @@ -301,13 +303,13 @@ in {
->        };
->  
->        serviceConfig = {
-> -        ExecStart = "${pkgs.picom}/bin/picom --config ${configFile}";
-> +        ExecStart = "${getExe cfg.package} --config ${configFile}";
+> diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
+> @@ -115,4 +114,8 @@ with lib;
+> [...]
+>    boot.kernel.sysctl."net.ipv4.conf.all.send_redirects" = mkDefault false;
+>    boot.kernel.sysctl."net.ipv4.conf.default.send_redirects" = mkDefault false;
+> -}
+> +  # Disabling this so  an attacker cannot gain root access by passing init=/bin/sh as a kernel parameter.
+> +  boot.loader.systemd-boot.editor = false;
+> +  # Coredump gives infomation (sometimes sensitive) during crash, it also slows down the system.
+> +  systemd.coredump.enable = false; 
+> +}
 
-> This will need meta.mainProgram to be set in picom-next in order for the option to be useful. I can do that as part of this PR or separately.
-
-FYI, I have made https://github.com/NixOS/nixpkgs/pull/249658 to fix the way picom-next adds meta.maintainers.
+trailing spaces after the closing bracket
