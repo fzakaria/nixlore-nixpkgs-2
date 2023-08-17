@@ -1,50 +1,117 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: for cross compilers, don't build libgcc twice
-Date: Thu, 17 Aug 2023 05:40:30 +0000
-Message-ID: <249682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: for cross compilers, don't build libgcc twice
+Date: Thu, 17 Aug 2023 05:40:31 +0000
+Message-ID: <249682.patch.aafab3b5b601@nixpkgs.nixlore.dev>
+In-Reply-To: <249682@nixpkgs.nixlore.dev>
+References: <249682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249682/commits/aafab3b5b60146c1976fe630c980ce5b26d9ec5d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Cross-compiled binaries currently end up with two different libgcc outpaths in their closure.  This is harmless, but confusing.
+Cross-compiled binaries currently end up with two different libgcc
+outpaths in their closure.  This is harmless, but confusing.
 
 The two libgccs are:
 
-- One of them is the "first" targetPlatform libgcc, which is built   by the "first" cross-compiler.  This "first libgcc" and "first   compiler" are used to build the targetPlatform glibc.
+- One of them is the "first" targetPlatform libgcc, which is built
+  by the "first" cross-compiler.  This "first libgcc" and "first
+  compiler" are used to build the targetPlatform glibc.
 
-- Once glibc is built, we *rebuild* the cross-compiler, since gcc   can't enable most of its features unless you give it an   already-compiled targetPlatform glibc.  When this "second"   compiler is built, it also builds an extra copy of libgcc.
+- Once glibc is built, we *rebuild* the cross-compiler, since gcc
+  can't enable most of its features unless you give it an
+  already-compiled targetPlatform glibc.  When this "second"
+  compiler is built, it also builds an extra copy of libgcc.
 
-This commit discards the second, extra libgcc, and instead puts a reference to the first (correct) libgcc into the "second compiler" `.passthru.libgcc`, so that anybody expecting `stdenv.cc.cc.libgcc` to exist will still find it there.
+This commit discards the second, extra libgcc, and instead puts a
+reference to the first (correct) libgcc into the "second compiler"
+`.passthru.libgcc`, so that anybody expecting `stdenv.cc.cc.libgcc`
+to exist will still find it there.
 
 Closes #249680
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249682
-base-commit: 5058dcfbfb6ce6a0b11e8e70b25c1ad50597c02c
+ .../compilers/gcc/common/libgcc.nix           | 25 ++++++++++++++++---
+ pkgs/development/compilers/gcc/default.nix    |  2 +-
+ 2 files changed, 22 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
+index 4ab6eb2b3b44..fd461d209ac4 100644
+--- a/pkgs/development/compilers/gcc/common/libgcc.nix
++++ b/pkgs/development/compilers/gcc/common/libgcc.nix
+@@ -8,6 +8,7 @@
+ , targetPlatform
+ , hostPlatform
+ , withoutTargetLibc
++, libcCross
+ }:
+ 
+ assert !stdenv.targetPlatform.hasSharedLibraries -> !enableShared;
+@@ -31,7 +32,7 @@ drv: lib.pipe drv
+ # nixpkgs did not add the "libgcc" output until gcc11.  In theory
+ # the following condition can be changed to `true`, but that has not
+ # been tested.
+-lib.optional (lib.versionAtLeast version "11.0")
++lib.optionals (lib.versionAtLeast version "11.0")
+ 
+ (let
+   targetPlatformSlash =
+@@ -39,11 +40,20 @@ lib.optional (lib.versionAtLeast version "11.0")
+     then ""
+     else "${targetPlatform.config}/";
+ 
++  # If we are building a cross-compiler and the target libc provided
++  # to us at build time has a libgcc, use that instead of building a
++  # new one.  This avoids having two separate (but identical) libgcc
++  # outpaths in the closure of most packages, which can be confusing.
++  useLibgccFromTargetLibc =
++    libcCross != null &&
++    libcCross?passthru.libgcc;
++
+   enableLibGccOutput =
+     (!stdenv.targetPlatform.isWindows || (with stdenv; targetPlatform == hostPlatform)) &&
+     !langJit &&
+     !stdenv.hostPlatform.isDarwin &&
+-    enableShared
++    enableShared &&
++    !useLibgccFromTargetLibc
+   ;
+ 
+   # For some reason libgcc_s.so has major-version "2" on m68k but
+@@ -54,6 +64,14 @@ lib.optional (lib.versionAtLeast version "11.0")
+     else "1";
+ 
+ in
++[
++
++(pkg: pkg.overrideAttrs (previousAttrs: lib.optionalAttrs useLibgccFromTargetLibc {
++  passthru = (previousAttrs.passthru or {}) // {
++    inherit (libcCross) libgcc;
++  };
++}))
++
+ (pkg: pkg.overrideAttrs (previousAttrs: lib.optionalAttrs ((!langC) || langJit || enableLibGccOutput) {
+   outputs = previousAttrs.outputs ++ lib.optionals enableLibGccOutput [ "libgcc" ];
+   # This is a separate phase because gcc assembles its phase scripts
+@@ -143,5 +161,4 @@ in
+     + ''
+       patchelf --set-rpath "" $libgcc/lib/libgcc_s.so.${libgcc_s-version-major}
+     '');
+-}))))
+-
++}))]))
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index f467aa32f7d1..3cc614965f0c 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -450,7 +450,7 @@ ${""}          done
+ }
+ ))
+ ([
+-  (callPackage ./common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc enableShared; })
++  (callPackage ./common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc enableShared libcCross; })
+ ] ++ optionals atLeast11 [
+   (callPackage ./common/checksum.nix { inherit langC langCC; })
+ ])
