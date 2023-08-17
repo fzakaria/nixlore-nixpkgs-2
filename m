@@ -1,15 +1,15 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.shapely: add missing build dependencies
-Date: Thu, 17 Aug 2023 05:47:13 +0000
-Message-ID: <248773.c1681651558@nixpkgs.nixlore.dev>
-In-Reply-To: <248773@nixpkgs.nixlore.dev>
-References: <248773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrazer-daemon: do not install twice
+Date: Thu, 17 Aug 2023 05:54:59 +0000
+Message-ID: <248800.merged.1692251699@nixpkgs.nixlore.dev>
+In-Reply-To: <248800@nixpkgs.nixlore.dev>
+References: <248800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248773#issuecomment-1681651558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248800
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3.pkgs.shapely
+Merged into master as 4107024ef4d9f637b568296f40a2ba0f62b13437.
