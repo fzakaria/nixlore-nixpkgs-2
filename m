@@ -1,40 +1,52 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3: 3.10 -> 3.11
-Date: Thu, 17 Aug 2023 12:11:36 +0000
-Message-ID: <249731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3: 3.10 -> 3.11
+Date: Thu, 17 Aug 2023 12:11:37 +0000
+Message-ID: <249731.patch.8b48e2b8227a@nixpkgs.nixlore.dev>
+In-Reply-To: <249731@nixpkgs.nixlore.dev>
+References: <249731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249731/commits/8b48e2b8227a0ee433e89b7d3caf41f2f3be1dfe
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the default python version to 3.11, while keeping 3.10 around until after the NixOS 23.11 release.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Updates the default python version to 3.11, while keeping 3.10 around
+until after the NixOS 23.11 release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249731
-base-commit: 8398c6fff661a2adc237ee0816fbbb11978f9e05
+ pkgs/development/interpreters/python/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 8ea1c14c7111..e8db6a037a72 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -127,7 +127,7 @@ in {
+     enableOptimizations = false;
+     enableLTO = false;
+     mimetypesSupport = false;
+-  } // sources.python310)).overrideAttrs(old: {
++  } // sources.python311)).overrideAttrs(old: {
+     # TODO(@Artturin): Add this to the main cpython expr
+     strictDeps = true;
+     pname = "python3-minimal";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4bf3c3997b65..324950a227c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17808,11 +17808,11 @@ with pkgs;
+   # available as `pythonPackages.tkinter` and can be used as any other Python package.
+   # When switching these sets, please update docs at ../../doc/languages-frameworks/python.md
+   python2 = python27;
+-  python3 = python310;
++  python3 = python311;
+ 
+   # pythonPackages further below, but assigned here because they need to be in sync
+   python2Packages = dontRecurseIntoAttrs python27Packages;
+-  python3Packages = dontRecurseIntoAttrs python310Packages;
++  python3Packages = dontRecurseIntoAttrs python311Packages;
+ 
+   pypy = pypy2;
+   pypy2 = pypy27;
