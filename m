@@ -1,15 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _7zz: 22.01 -> 23.01
-Date: Thu, 17 Aug 2023 07:08:28 +0000
-Message-ID: <249665.c1681746653@nixpkgs.nixlore.dev>
-In-Reply-To: <249665@nixpkgs.nixlore.dev>
-References: <249665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciinema: 2.2.0 -> 2.3.0; add meta.mainProgram and other cleanup
+Date: Thu, 17 Aug 2023 07:10:25 +0000
+Message-ID: <249667.c1681748840@nixpkgs.nixlore.dev>
+In-Reply-To: <249667@nixpkgs.nixlore.dev>
+References: <249667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249665#issuecomment-1681746653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249667#issuecomment-1681748840
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wouldn't know, I don't own a mac. Listed platforms doesn't indicate darwin support either.
+Thanks for catching, apparently I forgot how FODs work. Also updated the check phase.
