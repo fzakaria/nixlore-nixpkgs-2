@@ -1,13 +1,13 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nvd: use `finalAttrs` pattern, add `meta.mainProgram`, reformat
-Date: Thu, 17 Aug 2023 11:34:15 +0000
-Message-ID: <249725.rc1297093467@nixpkgs.nixlore.dev>
-In-Reply-To: <249725.patch.fbedb8d6e013@nixpkgs.nixlore.dev>
-References: <249725@nixpkgs.nixlore.dev> <249725.patch.fbedb8d6e013@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 11:38:13 +0000
+Message-ID: <249725.rc1297097142@nixpkgs.nixlore.dev>
+In-Reply-To: <249725.rc1297093467@nixpkgs.nixlore.dev>
+References: <249725@nixpkgs.nixlore.dev> <249725.rc1297093467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249725#discussion_r1297093467
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249725#discussion_r1297097142
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      owner = "khumba";
 >      repo = pname;
 
-```suggestion
-    repo = finalAttrs.pname;
-```
-
-I guess it should be like that
+Nice catch, :) I missed that obvious one!
