@@ -1,31 +1,41 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Long boot with devices with ":" in path
-Date: Thu, 17 Aug 2023 23:27:49 +0000
-Message-ID: <249836.c1683107835@nixpkgs.nixlore.dev>
-In-Reply-To: <249836@nixpkgs.nixlore.dev>
-References: <249836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] btc-rpc-explorer: use buildNpmPackage
+Date: Thu, 17 Aug 2023 23:28:31 +0000
+Message-ID: <249844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249836#issuecomment-1683107835
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249844
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a recent phenomenon I've experienced a few times, on bcachefs.
-I'm not entirely sure why this happens, but since Linux 6.4.8 I believe, I haven't had this issue.
-There are two reasons why this could happen AFAIK:
-1. Something is messed up between the linux kernel and stage-1.
-2. udev needs to have all the devices loaded before trying to mount multiple.
+## Description of changes
+See #229475
 
-That's the best I have ATM.
+## Things done
 
-Current nix-info for reference:
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.10, NixOS, 23.05 (Stoat), 23.05.20230815.6bd56dd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(mado): `"nixos-23.05, nixos-unstable"`
- - channels(root): `"nixos-23.05, nixos-unstable"`
- - nixpkgs: `/etc/nix/path/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @d-xo who originally packaged it in #104073
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249844
+base-commit: 4ca23fe72e65df4826f9bf00f92333d812f54b3a
