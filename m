@@ -1,17 +1,20 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] opensc: add patch for CVE-2023-2977
-Date: Thu, 17 Aug 2023 07:13:29 +0000
-Message-ID: <249592.r1581931130@nixpkgs.nixlore.dev>
-In-Reply-To: <249592@nixpkgs.nixlore.dev>
-References: <249592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commix: 3.7 -> 3.8
+Date: Thu, 17 Aug 2023 07:16:50 +0000
+Message-ID: <249691.c1681760110@nixpkgs.nixlore.dev>
+In-Reply-To: <249691@nixpkgs.nixlore.dev>
+References: <249691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249592#pullrequestreview-1581931130
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249691#issuecomment-1681760110
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 249691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: michaeladler <michaeladler@users.noreply.github.com>
+  2 packages built:
+
+- commix
+- commix.dist
