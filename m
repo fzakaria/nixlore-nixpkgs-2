@@ -1,56 +1,45 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nvd: use `finalAttrs` pattern, add `meta.mainProgram`, reformat
-Date: Thu, 17 Aug 2023 11:04:51 +0000
-Message-ID: <249725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nvd: use `finalAttrs` pattern
+Date: Thu, 17 Aug 2023 11:04:52 +0000
+Message-ID: <249725.patch.5e29c709a071@nixpkgs.nixlore.dev>
+In-Reply-To: <249725@nixpkgs.nixlore.dev>
+References: <249725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249725/commits/5e29c709a07120cab1d928de1f8aaf2ba1f555da
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This morning, while updating my home-manager profile on the corporate laptop, I got this message:
-```
-❯ home-manager switch --flake git+https://code.europa.eu/ecphp/devs-profile#default --impure
-trace: warning: optionsDocBook is deprecated since 23.11 and will be removed in 24.05
-trace: warning: optionsDocBook is deprecated since 23.11 and will be removed in 24.05
-trace: warning: optionsDocBook is deprecated since 23.11 and will be removed in 24.05
-trace: warning: getExe: Package "nvd-0.2.3" does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' to specify the name to the program, such as lib.getExe' foo "bar".
-Starting Home Manager activation
-Activating checkFilesChanged
-Activating checkLinkTargets
-Activating writeBoundary
-Activating installPackages
-```
-So, I fixed it within this PR and also:
-
-- Replaced `rec` with the `finalAttrs` pattern
-- Updated the format of the file
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249725
-base-commit: 959d8a84bff0f9bff8525b9b074085269ddf5d79
+ pkgs/tools/package-management/nvd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nvd/default.nix b/pkgs/tools/package-management/nvd/default.nix
+index 066b23cbd8d8..cd2f10dd98c8 100644
+--- a/pkgs/tools/package-management/nvd/default.nix
++++ b/pkgs/tools/package-management/nvd/default.nix
+@@ -1,13 +1,13 @@
+ { fetchFromGitLab, installShellFiles, lib, python3, stdenv }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "nvd";
+   version = "0.2.3";
+ 
+   src = fetchFromGitLab {
+     owner = "khumba";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
++    repo = finalAttrs.pname;
++    rev = "refs/tags/v${finalAttrs.version}";
+     sha256 = "sha256:005nh24j01s0hd5j0g0qp67wpivpjwryxyyh6y44jijb4arrfrjf";
+   };
+ 
+@@ -29,4 +29,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ khumba ];
+     platforms = platforms.all;
+   };
+-}
++})
