@@ -1,45 +1,38 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] shellhub-agent: replace gitUpdater with nix-update-script
-Date: Thu, 17 Aug 2023 19:17:30 +0000
-Message-ID: <249797.patch.27a64fb35e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] brave: 1.56.9 -> 1.56.20
+Date: Thu, 17 Aug 2023 19:17:31 +0000
+Message-ID: <249797.patch.e8745b1604ea@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/27a64fb35e304f0ca4b260258c9c9984f9113303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/e8745b1604eae750cb9e9e5744205c6ce5fd6b53
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit 600ea898ecd6c28751dd3f2d65f174123af51398)
+https://community.brave.com/t/release-channel-1-56-20/499712/1
+(cherry picked from commit 4d87592bf55afcbcd74d15616950013b2291ad9f)
 ---
- pkgs/applications/networking/shellhub-agent/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index d15d2d4b71be..7e0ea7e81562 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
--, gitUpdater
-+, nix-update-script
- , makeWrapper
- , openssh
- , libxcrypt
-@@ -27,10 +27,7 @@ buildGoModule rec {
-   ldflags = [ "-s" "-w" "-X main.AgentVersion=v${version}" ];
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index 7ce7d3655160..84b5a54cc3f3 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -90,11 +90,11 @@ in
  
-   passthru = {
--    updateScript = gitUpdater {
--      rev-prefix = "v";
--      ignoredVersions = ".(rc|beta).*";
--    };
-+    updateScript = nix-update-script { };
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.56.9";
++  version = "1.56.20";
  
-     tests.version = testers.testVersion {
-       package = shellhub-agent;
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    sha256 = "sha256-cw41xUewYB/M6xHZhhL9nX1J9vnNGA9TFJWI/Qwdu/k=";
++    sha256 = "sha256-ub44AI0Fu3V8SRhiBrQueJZaSdl4/cI6DQ3QYJfGseo=";
+   };
+ 
+   dontConfigure = true;
