@@ -1,31 +1,40 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 93/93] spago: mark broken
-Date: Thu, 17 Aug 2023 09:02:55 +0000
-Message-ID: <249708.patch.453c5c259378@nixpkgs.nixlore.dev>
-In-Reply-To: <249708@nixpkgs.nixlore.dev>
-References: <249708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxc: increase test timeout
+Date: Thu, 17 Aug 2023 09:04:07 +0000
+Message-ID: <249709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249708/commits/453c5c2593780f5188c1313a97541fa496e3a1f7
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249709
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/purescript/spago/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/purescript/spago/default.nix b/pkgs/development/tools/purescript/spago/default.nix
-index bc4587816ff1..ada0eb350efa 100644
---- a/pkgs/development/tools/purescript/spago/default.nix
-+++ b/pkgs/development/tools/purescript/spago/default.nix
-@@ -17,8 +17,6 @@ let
-         (haskell.lib.compose.overrideCabal (oldAttrs: {
-           changelog = "https://github.com/purescript/spago/releases/tag/${oldAttrs.version}";
-         }))
--        haskell.lib.compose.unmarkBroken
--        haskell.lib.compose.doDistribute
-       ];
- in
- 
+Increases the test timeout for libxc tests. On some machines with very many CPU cores a handful of tests otherwise fail with slightly too large runtimes. The timeout has also been increased upstream some time ago: https://gitlab.com/libxc/libxc/-/blame/master/testsuite/CMakeLists.txt#L49
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249709
+base-commit: 18e6e425b05252496623e5828449a54b1d991372
