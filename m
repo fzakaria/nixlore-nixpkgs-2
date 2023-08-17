@@ -1,43 +1,52 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/93] haskellPackages.gi-gtk-layer-shell: not supported on darwin
-Date: Thu, 17 Aug 2023 09:02:37 +0000
-Message-ID: <249708.patch.df41622d86ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/93] haskellPackages.hb3sum: only supported on x86
+Date: Thu, 17 Aug 2023 09:02:38 +0000
+Message-ID: <249708.patch.3a5a22091e4c@nixpkgs.nixlore.dev>
 In-Reply-To: <249708@nixpkgs.nixlore.dev>
 References: <249708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249708/commits/df41622d86ff444250f6baacadc50b00413b568e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249708/commits/3a5a22091e4c3ef127e212ab165dcbcdb9e3cbbc
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 +-
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 407cb2699ae8..ab795c6e2c45 100644
+index ab795c6e2c45..a633ce262d6a 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -595,6 +595,7 @@ unsupported-platforms:
-   gi-dbusmenugtk3:                              [ platforms.darwin ]
-   gi-dbusmenu:                                  [ platforms.darwin ]
-   gi-ggit:                                      [ platforms.darwin ]
-+  gi-gtk-layer-shell:                           [ platforms.darwin ] # depends on gtk-layer-shell which is not supported on darwin
-   gi-ibus:                                      [ platforms.darwin ]
-   gi-javascriptcore:                            [ platforms.darwin ] # webkitgtk marked broken on darwin
-   gi-ostree:                                    [ platforms.darwin ]
+@@ -610,7 +610,6 @@ unsupported-platforms:
+   gtk-sni-tray:                                 [ platforms.darwin ]
+   h-raylib:                                     [ platforms.darwin ] # depends on mesa
+   haskell-snake:                                [ platforms.darwin ]
+-  hb3sum:                                       [ aarch64-linux ] # depends on blake3, which is not supported on aarch64-linux
+   hcwiid:                                       [ platforms.darwin ]
+   HDRUtils:                                     [ platforms.darwin ]
+   hidapi:                                       [ platforms.darwin ]
+@@ -711,6 +710,7 @@ supported-platforms:
+   gtk3-mac-integration:                         [ platforms.darwin ]
+   halide-haskell:                               [ platforms.linux ]
+   halide-JuicyPixels:                           [ platforms.linux ]
++  hb3sum:                                       [ platforms.x86 ] # due to blake3
+   hommage-ds:                                   [ platforms.windows ]
+   hpapi:                                        [ platforms.linux ] # limited by pkgs.papi
+   hsignal:                                      [ platforms.x86 ] # -msse2
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 4f13f30a65a2..341b072b950e 100644
+index 341b072b950e..49e94ec201eb 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -118530,6 +118530,7 @@ self: {
-        libraryPkgconfigDepends = [ gtk-layer-shell ];
-        description = "gtk-layer-shell bindings";
-        license = lib.licenses.lgpl21Only;
-+       badPlatforms = lib.platforms.darwin;
-      }) {inherit (pkgs) gtk-layer-shell;};
+@@ -139832,7 +139832,7 @@ self: {
+        executableHaskellDepends = [ base blake3 bytestring mmap ];
+        description = "A command line tool to compute BLAKE3 hashes";
+        license = lib.licenses.agpl3Only;
+-       badPlatforms = [ "aarch64-linux" ];
++       platforms = lib.platforms.x86;
+        mainProgram = "hb3sum";
+      }) {};
  
-   "gi-gtkosxapplication" = callPackage
