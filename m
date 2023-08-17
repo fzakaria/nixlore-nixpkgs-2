@@ -1,53 +1,43 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] cloud-hypervisor: 32.0 -> 32.1
-Date: Thu, 17 Aug 2023 19:18:46 +0000
-Message-ID: <249797.patch.a464ef6bdb3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] unpoller: 2.7.13 -> 2.7.14
+Date: Thu, 17 Aug 2023 19:18:47 +0000
+Message-ID: <249797.patch.5953216e9cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/a464ef6bdb3f518b25ed329701b15b597736cc43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/5953216e9cc4b582fcae7ec0f6e4a6883b75dc76
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked that there are no changes to git deps.
+(cherry picked from commit dfc33d3e6b23d68e4332c0c724235044e3741c00)
 ---
- pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock  | 2 +-
- pkgs/applications/virtualization/cloud-hypervisor/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/monitoring/unpoller/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock b/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
-index c93ebc0740ef..bb02da011d7a 100644
---- a/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
-+++ b/pkgs/applications/virtualization/cloud-hypervisor/Cargo.lock
-@@ -179,7 +179,7 @@ checksum = "baf1de4339761588bc0619e3cbc0120ee582ebb74b53b4efbf79117bd2da40fd"
+diff --git a/pkgs/servers/monitoring/unpoller/default.nix b/pkgs/servers/monitoring/unpoller/default.nix
+index fc47453832ba..65d8b960781b 100644
+--- a/pkgs/servers/monitoring/unpoller/default.nix
++++ b/pkgs/servers/monitoring/unpoller/default.nix
+@@ -6,16 +6,16 @@
  
- [[package]]
- name = "cloud-hypervisor"
--version = "32.0.0"
-+version = "32.1.0"
- dependencies = [
-  "anyhow",
-  "api_client",
-diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-index 7cd3e00f3d33..1727b8a6827b 100644
---- a/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-+++ b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-@@ -2,13 +2,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cloud-hypervisor";
--  version = "32.0";
-+  version = "32.1";
+ buildGoModule rec {
+   pname = "unpoller";
+-  version = "2.7.13";
++  version = "2.7.14";
  
    src = fetchFromGitHub {
-     owner = "cloud-hypervisor";
-     repo = pname;
+     owner = "unpoller";
+     repo = "unpoller";
      rev = "v${version}";
--    sha256 = "aSBzbxL9TOYVQUZBgHI8GHELfx9avRDHh/MWmN+/nY0=";
-+    sha256 = "JwsPZrCZZyp9gz/V1KEvLGbRHYMGaQS6zFH8GMLjceI=";
+-    hash = "sha256-X7ZolDmYXexmERiCUvzKqADpwT1W/pQcaIEwMzfSTR4=";
++    hash = "sha256-rIAqR13TKHv4i7n8s7QehFlU4C3z/Cgw8lQaKFZcCt0=";
    };
  
-   cargoLock = {
+-  vendorHash = "sha256-VkVU+1zX8ENmq7qY7NAEQtLyqc8UNwRQF2wU65B9vpE=";
++  vendorHash = "sha256-fPUwMQQK8D0FA/X4E0yFEIP2ZO0iwyVapYctGCKyMjk=";
+ 
+   ldflags = [
+     "-w" "-s"
