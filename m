@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "aCeTotal" <aCeTotal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] home-assistant: pin pyasn1 at 0.4.8
-Date: Thu, 17 Aug 2023 19:17:25 +0000
-Message-ID: <249797.patch.dc570e118c93@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] Merge release-23.05 into staging-next-23.05
+Date: Thu, 17 Aug 2023 19:17:26 +0000
+Message-ID: <249797.patch.b91a5cb52c89@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/dc570e118c937bcf16085cfb2af4ec8d1160e0b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/b91a5cb52c8979152ce83c65cb6ec0a5572e1cc8
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the brother integration test.
-
-(cherry picked from commit 55134f4c5268bf95157a8af9dd381576dd8509e1)
----
- pkgs/servers/home-assistant/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 7feb28e739ed..2c08a9e5f52a 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -167,6 +167,15 @@ let
-         };
-       });
- 
-+      pyasn1 = super.pyasn1.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.4.8";
-+        src = fetchPypi {
-+          inherit (oldAttrs) pname;
-+          inherit version;
-+          hash = "sha256-rvd8n7lKOsWI6HhBIIvexGRHHZhxvVBQoofMmkdc0Lo=";
-+        };
-+      });
-+
-       # Pinned due to API changes >0.3.5.3
-       pyatag = super.pyatag.overridePythonAttrs (oldAttrs: rec {
-         version = "0.3.5.3";
+[nixlore: commit b91a5cb52c8979152ce83c65cb6ec0a5572e1cc8 is a merge and has no patch of its own.]
