@@ -1,25 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 115.0.5790.170 -> 116.0.5845.96
-Date: Thu, 17 Aug 2023 18:01:59 +0000
-Message-ID: <249702.c1682731556@nixpkgs.nixlore.dev>
-In-Reply-To: <249702@nixpkgs.nixlore.dev>
-References: <249702@nixpkgs.nixlore.dev>
+Subject: Package request: luarocks and vim nixpkgs updaters
+Date: Thu, 17 Aug 2023 18:07:20 +0000
+Message-ID: <249783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249702#issuecomment-1682731556
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249783
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+**Project description**
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-249702-to-release-23.05 origin/release-23.05
-cd .worktree/backport-249702-to-release-23.05
-git checkout -b backport-249702-to-release-23.05
-ancref=$(git merge-base 3e3d385b299b284ba511eb1862395b4d40cd924e 57c54aff55b9e382689dd2e4e8006e8d5949ee5e)
-git cherry-pick -x $ancref..57c54aff55b9e382689dd2e4e8006e8d5949ee5e
-```
+In the official doc we mention how to maintain out of tree vim overlay (similar for luarocks):
+https://nixos.org/manual/nixpkgs/unstable/#vim-out-of-tree-overlays
+
+I always have a nixpkgs checkout so that was a not problem for my projects but I am now trying to use these updater for public projects such as https://github.com/luarocks/luarocks-site and the nixpkgs git checkout requirement is annoying for third party users.
+
+cc @figsoda since you might be interested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249783
