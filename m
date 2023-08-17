@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bowtie2: fix build on aarch64
-Date: Thu, 17 Aug 2023 10:36:25 +0000
-Message-ID: <227090.rc1297036460@nixpkgs.nixlore.dev>
-In-Reply-To: <227090.patch.056f9e21c08d@nixpkgs.nixlore.dev>
-References: <227090@nixpkgs.nixlore.dev> <227090.patch.056f9e21c08d@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 10:41:55 +0000
+Message-ID: <227090.rc1297041861@nixpkgs.nixlore.dev>
+In-Reply-To: <227090.rc1297036460@nixpkgs.nixlore.dev>
+References: <227090@nixpkgs.nixlore.dev> <227090.rc1297036460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227090#discussion_r1297036460
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227090#discussion_r1297041861
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 >      platforms = platforms.all;
 > -    broken = stdenv.isAarch64; # only x86 is supported
 
-doesn't build on aarch64-linux, maybe mark as broken on `stdenv.isAarch64 && stdenv.isLinux` ?
+Thanks for your review!
+I don't remember much about this PR. I'll check it later.
