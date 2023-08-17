@@ -1,23 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.56.20 -> 1.57.47
-Date: Thu, 17 Aug 2023 20:56:14 +0000
-Message-ID: <249437.r1583481955@nixpkgs.nixlore.dev>
-In-Reply-To: <249437@nixpkgs.nixlore.dev>
-References: <249437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulid: init at 2.1.0
+Date: Thu, 17 Aug 2023 20:57:14 +0000
+Message-ID: <249153.merged.1692305834@nixpkgs.nixlore.dev>
+In-Reply-To: <249153@nixpkgs.nixlore.dev>
+References: <249153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249437#pullrequestreview-1583481955
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249153
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 249437` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- brave
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Merged into master as d66cb850a3b112bfe181f65cda6db464ea60f9db.
