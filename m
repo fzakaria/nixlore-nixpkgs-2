@@ -1,40 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "aCeTotal" <aCeTotal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] linux: 6.4.7 -> 6.4.8
-Date: Thu, 17 Aug 2023 19:17:56 +0000
-Message-ID: <249797.patch.bc915478862d@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Merge pull request #247283 from NixOS/backport-247159-to-release-23.05
+Date: Thu, 17 Aug 2023 19:17:57 +0000
+Message-ID: <249797.patch.ed7e7122ecff@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/bc915478862d4b5225e0c37ec6d4a17a3e360ea2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/ed7e7122ecffad01022c9ce010557ad8b4fd6978
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a86b6060162c47457b055ecaddee9c9c3f510f19)
----
- pkgs/os-specific/linux/kernel/linux-6.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.4.nix b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-index ae38cdfa6607..f7b043939d20 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.4.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.4.7";
-+  version = "6.4.8";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = versions.pad 3 version;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "1n57qijg0m27wcrqll8rb1hi1n0n8ca3bzsnbz05d9ya3nv3q56y";
-+    sha256 = "1djqqhw542jphqsicpbn1259sgw9pwd08wwkdch31nw4kvhk97y5";
-   };
- } // (args.argsOverride or { }))
+[nixlore: commit ed7e7122ecffad01022c9ce010557ad8b4fd6978 is a merge and has no patch of its own.]
