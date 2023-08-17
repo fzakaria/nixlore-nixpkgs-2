@@ -1,22 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _7zz: 22.01 -> 23.01
-Date: Thu, 17 Aug 2023 16:23:14 +0000
-Message-ID: <249665.rc1297458022@nixpkgs.nixlore.dev>
-In-Reply-To: <249665.rc1296946661@nixpkgs.nixlore.dev>
-References: <249665@nixpkgs.nixlore.dev> <249665.rc1296946661@nixpkgs.nixlore.dev>
+Subject: Re: paperless: hardcoding ADMIN_{USER,PASSWORD} doesn't seem to work
+Date: Thu, 17 Aug 2023 16:23:29 +0000
+Message-ID: <249767.c1682593378@nixpkgs.nixlore.dev>
+In-Reply-To: <249767@nixpkgs.nixlore.dev>
+References: <249767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249665#discussion_r1297458022
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249767#issuecomment-1682593378
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-> @@ -110,18 +108,18 @@ stdenv.mkDerivation rec {
->      };
->    };
->  
-> -  meta = with lib; {
-
-Also, I just cited the exact same link and reverted the change already, as mentioned above.
+And note, I've `sudo rm -rf /var/lib/paperless` several times to make sure there's not already a super user. And it looks like it's using sqlite with the db inside that dir, so blowing it away should be a valid "reset".
