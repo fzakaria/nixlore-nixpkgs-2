@@ -1,27 +1,25 @@
-From: "jesopo" <jesopo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.irctokens: 2.0.1 -> 2.0.2, python3Packages.ircstates: 0.11.8 -> 0.12.1, python3Packages.ircrobots: 0.4.6 -> 0.6.6
-Date: Thu, 17 Aug 2023 20:43:00 +0000
-Message-ID: <249740.rc1297719760@nixpkgs.nixlore.dev>
-In-Reply-To: <249740.rc1297349508@nixpkgs.nixlore.dev>
-References: <249740@nixpkgs.nixlore.dev> <249740.rc1297349508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 115.0.5790.170 -> 116.0.5845.96
+Date: Thu, 17 Aug 2023 20:43:58 +0000
+Message-ID: <249703.c1682951073@nixpkgs.nixlore.dev>
+In-Reply-To: <249703@nixpkgs.nixlore.dev>
+References: <249703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249740#discussion_r1297719760
-X-GitHub-Login: jesopo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249703#issuecomment-1682951073
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ircstates/default.nix b/pkgs/development/python-modules/ircstates/default.nix
-> @@ -4,24 +4,33 @@
-> [...]
-> +    sed -iE 's/freezegun.*/freezegun/' requirements.txt
-> +    sed -iE 's/cachetools.*/cachetools/' requirements.txt
-> +  '';
-> +
->    propagatedBuildInputs = [
->      irctokens
->      pendulum
-> +    freezegun
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-I'll fix after cccamp
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-249703-to-release-23.05 origin/release-23.05
+cd .worktree/backport-249703-to-release-23.05
+git checkout -b backport-249703-to-release-23.05
+ancref=$(git merge-base 3e3d385b299b284ba511eb1862395b4d40cd924e aea1ac02dbf8c1325364ae6ca8107e76af20cebb)
+git cherry-pick -x $ancref..aea1ac02dbf8c1325364ae6ca8107e76af20cebb
+```
