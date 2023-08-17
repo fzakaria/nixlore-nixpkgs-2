@@ -1,41 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.boschshcpy: 0.2.65 -> 0.2.66
-Date: Thu, 17 Aug 2023 21:29:38 +0000
-Message-ID: <249819.patch.7b593fbfd4db@nixpkgs.nixlore.dev>
-In-Reply-To: <249819@nixpkgs.nixlore.dev>
-References: <249819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.opower: 0.0.26 -> 0.0.29
+Date: Thu, 17 Aug 2023 21:29:50 +0000
+Message-ID: <249818.c1683005715@nixpkgs.nixlore.dev>
+In-Reply-To: <249818@nixpkgs.nixlore.dev>
+References: <249818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249819/commits/7b593fbfd4db7b02475a93fef10611fbdd80b175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249818#issuecomment-1683005715
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tschamm/boschshcpy/compare/0.2.65...0.2.66
----
- pkgs/development/python-modules/boschshcpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 249818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/boschshcpy/default.nix b/pkgs/development/python-modules/boschshcpy/default.nix
-index 9bf45e92f47c..df6c9a14dc3e 100644
---- a/pkgs/development/python-modules/boschshcpy/default.nix
-+++ b/pkgs/development/python-modules/boschshcpy/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "boschshcpy";
--  version = "0.2.65";
-+  version = "0.2.66";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tschamm";
-     repo = pname;
-     rev = version;
--    hash = "sha256-6KqfEPwTrW9VzR73LYFZeQOpG57vS9Xa/Dl4vLMD8U8=";
-+    hash = "sha256-0mj1+sbNOE7PBFj99qfqgeYipaRxkQTUIPTPpXueczo=";
-   };
- 
-   propagatedBuildInputs = [
+  5 packages built:
+
+- home-assistant-component-tests.opower
+- python310Packages.opower
+- python310Packages.opower.dist
+- python311Packages.opower
+- python311Packages.opower.dist
