@@ -1,51 +1,41 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/cinnamon: Override Qt apps style again
-Date: Thu, 17 Aug 2023 09:05:51 +0000
-Message-ID: <249712.patch.26adac4d2706@nixpkgs.nixlore.dev>
-In-Reply-To: <249712@nixpkgs.nixlore.dev>
-References: <249712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.humanize: 4.7.0 -> 4.8.0
+Date: Thu, 17 Aug 2023 09:06:56 +0000
+Message-ID: <249713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249712/commits/26adac4d270626a7b884e3bfa429da5e33cfb7af
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249713
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use gtk2 to follow Mint's decision for now.
----
- nixos/doc/manual/release-notes/rl-2311.section.md        | 2 +-
- nixos/modules/services/x11/desktop-managers/cinnamon.nix | 7 +++++++
- 2 files changed, 8 insertions(+), 1 deletion(-)
+## Description of changes
+https://github.com/python-humanize/humanize/releases/tag/4.8.0
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 31e90c30cf17..3afe94540e56 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -153,7 +153,7 @@
- 
- - The Cinnamon module now enables XDG desktop integration by default. If you are experiencing collisions related to xdg-desktop-portal-gtk you can safely remove `xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];` from your NixOS configuration.
- 
--- GNOME, Pantheon, Cinnamon module no longer forces Qt applications to use Adwaita style since it was buggy and is no longer maintained upstream. If you still want it, you can add the following options to your configuration but it will probably be eventually removed:
-+- GNOME, Pantheon, Cinnamon module no longer forces Qt applications to use Adwaita style since it was buggy and is no longer maintained upstream (specifically, Cinnamon now defaults to the gtk2 style instead, following the default in Linux Mint). If you still want it, you can add the following options to your configuration but it will probably be eventually removed:
- 
-   ```nix
-   qt = {
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index d2e16da93456..bb42c52b69ca 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -212,6 +212,13 @@ in
-       programs.bash.vteIntegration = mkDefault true;
-       programs.zsh.vteIntegration = mkDefault true;
- 
-+      # Qt application style
-+      qt = {
-+        enable = mkDefault true;
-+        style = mkDefault "gtk2";
-+        platformTheme = mkDefault "gtk2";
-+      };
-+
-       # Default Fonts
-       fonts.packages = with pkgs; [
-         source-code-pro # Default monospace font in 3.32
+`matrix-synapse-plugins.matrix-synapse-s3-storage-provider` fails to build but that also happens without this PR.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249713
+base-commit: 8fc24972c51a2ab5fb55fcdebc6c5fa8d06c8888
