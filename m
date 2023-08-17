@@ -1,40 +1,111 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P. R. d. O" <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signumone-ks: remove
-Date: Thu, 17 Aug 2023 13:00:13 +0000
-Message-ID: <249734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signumone-ks: remove
+Date: Thu, 17 Aug 2023 13:00:14 +0000
+Message-ID: <249734.patch.56cef849fe19@nixpkgs.nixlore.dev>
+In-Reply-To: <249734@nixpkgs.nixlore.dev>
+References: <249734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249734/commits/56cef849fe1940dda430dd2fabec0d0f95d6cc39
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Based on #249710
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249734
-base-commit: b22003dcc4fd4e6227e3e784a07944456bb6aca4
+ .../misc/signumone-ks/default.nix             | 59 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 1 insertion(+), 61 deletions(-)
+ delete mode 100644 pkgs/applications/misc/signumone-ks/default.nix
+
+diff --git a/pkgs/applications/misc/signumone-ks/default.nix b/pkgs/applications/misc/signumone-ks/default.nix
+deleted file mode 100644
+index f183fbed3d2e..000000000000
+--- a/pkgs/applications/misc/signumone-ks/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper,
+-  atk, ffmpeg, gdk-pixbuf, gtk3, libXtst }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "signumone-ks";
+-  version = "3.1.3";
+-
+-  src = fetchurl {
+-    url = "https://cdn-dist.signum.one/${version}/${pname}-${version}.deb";
+-    sha256 = "00wlya3kb6qac2crflm86km9r48r29bvngjq1wgzj9w2xv0q32b9";
+-  };
+-
+-  # Necessary to avoid using multiple ffmpeg and gtk libs
+-  autoPatchelfIgnoreMissingDeps = true;
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    dpkg
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [
+-    atk gdk-pixbuf ffmpeg
+-    gtk3 libXtst
+-  ];
+-
+-  libPath = lib.makeLibraryPath buildInputs;
+-
+-  unpackPhase = ''
+-    dpkg-deb -x ${src} ./
+-  '';
+-
+-  installPhase = ''
+-    DESKTOP_PATH=$out/share/applications/signumone-ks.desktop
+-
+-    mkdir -p $out/bin $out/share/applications
+-    mv opt/SignumOne-KS/SignumOne-KS.desktop $DESKTOP_PATH
+-    mv opt $out
+-
+-    substituteInPlace $DESKTOP_PATH --replace 'Exec=/opt/SignumOne-KS' Exec=$out/bin
+-    substituteInPlace $DESKTOP_PATH --replace 'Icon=' Icon=$out
+-
+-    makeWrapper $out/opt/SignumOne-KS/SignumOne-KS \
+-      $out/bin/SignumOne-KS \
+-      --prefix LD_LIBRARY_PATH : ${libPath}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Digital signature tool for Costa Rican electronic invoicing";
+-    homepage = "https://signum.one/download.html";
+-    sourceProvenance = with sourceTypes; [
+-      binaryBytecode
+-      binaryNativeCode
+-    ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ wolfangaukang ];
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index c6c74168ac27..3916c5bfa547 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1575,6 +1575,7 @@ mapAliases ({
+   shipyard = jumppad; # Added 2023-06-06
+   sickbeard = throw "sickbeard has been removed from nixpkgs, as it was unmaintained"; # Added 2022-01-01
+   sickrage = throw "sickbeard has been removed from nixpkgs, as it was unmaintained"; # Added 2022-01-01
++  signumone-ks = throw "signumone-ks has been removed from nixpkgs because the developers stopped offering the binaries"; # Added 2023-08-17
+   sigurlx = throw "sigurlx has been removed (upstream is gone)"; # Added 2022-01-24
+   skrooge2 = throw "'skrooge2' has been renamed to/replaced by 'skrooge'"; # Converted to throw 2022-02-22
+   skype = throw "'skype' has been renamed to/replaced by 'skypeforlinux'"; # Converted to throw 2022-02-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8aed8f81e818..de7643b73a19 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12970,8 +12970,6 @@ with pkgs;
+   # aka., pgp-tools
+   signing-party = callPackage ../tools/security/signing-party { };
+ 
+-  signumone-ks = callPackage ../applications/misc/signumone-ks { };
+-
+   sigtop = callPackage ../tools/backup/sigtop { };
+ 
+   silc_client = callPackage ../applications/networking/instant-messengers/silc-client { };
