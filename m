@@ -1,58 +1,45 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] asymptote: enable lsp
-Date: Thu, 17 Aug 2023 19:18:28 +0000
-Message-ID: <249797.patch.8b9a3c5248ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] chromium: 115.0.5790.110 -> 115.0.5790.170
+Date: Thu, 17 Aug 2023 19:18:29 +0000
+Message-ID: <249797.patch.12011776e62f@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/8b9a3c5248ec7112f81a9ab6effe2ecd83a70ae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/12011776e62f19b75cf99f6c5bce07790cf5edce
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3493e8525854bc2f87bc4c7f7dc5a22f3d931fad)
----
- pkgs/tools/graphics/asymptote/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+https://chromereleases.googleblog.com/2023/08/stable-channel-update-for-desktop.html
 
-diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
-index c3dfe639f95c..795378d370c2 100644
---- a/pkgs/tools/graphics/asymptote/default.nix
-+++ b/pkgs/tools/graphics/asymptote/default.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchFromGitHub, fetchurl, fetchpatch
--, autoreconfHook, bison, glm, flex, wrapQtAppsHook
-+, autoreconfHook, bison, glm, flex, wrapQtAppsHook, cmake
- , freeglut, ghostscriptX, imagemagick, fftw
- , boehmgc, libGLU, libGL, mesa, ncurses, readline, gsl, libsigsegv
--, python3, qtbase, qtsvg
-+, python3, qtbase, qtsvg, boost
- , zlib, perl, curl
- , texLive, texinfo
- , darwin
-@@ -26,12 +26,13 @@ stdenv.mkDerivation rec {
-     bison
-     texinfo
-     wrapQtAppsHook
-+    cmake
-   ];
- 
-   buildInputs = [
-     ghostscriptX imagemagick fftw
-     boehmgc ncurses readline gsl libsigsegv
--    zlib perl curl qtbase qtsvg
-+    zlib perl curl qtbase qtsvg boost
-     texLive
-     (python3.withPackages (ps: with ps; [ cson numpy pyqt5 ]))
-   ];
-@@ -70,6 +71,8 @@ stdenv.mkDerivation rec {
-     install -Dt $out/share/emacs/site-lisp/${pname} $out/share/asymptote/*.el
-   '';
- 
-+  dontUseCmakeConfigure = true;
-+
-   enableParallelBuilding = true;
-   # Missing install depends:
-   #   ...-coreutils-9.1/bin/install: cannot stat 'asy-keywords.el': No such file or directory
+This update includes 17 security fixes.
+
+CVEs:
+CVE-2023-4068 CVE-2023-4069 CVE-2023-4070 CVE-2023-4071 CVE-2023-4072
+CVE-2023-4073 CVE-2023-4074 CVE-2023-4075 CVE-2023-4076 CVE-2023-4077
+CVE-2023-4078
+
+(cherry picked from commit 063ed83c09d3a7c84155f963559a13dde8f8e9a9)
+---
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index de6a2c965a81..d850dd5df57d 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -41,9 +41,9 @@
+         version = "2023-05-19";
+       };
+     };
+-    sha256 = "0wgp44qnvmdqf2kk870ndm51rcvar36li2qq632ay4n8gfpbrm79";
+-    sha256bin64 = "1w2jl92x78s4vxv4p1imkz7qaq51yvs0wiz2bclbjz0hjlw9akr3";
+-    version = "115.0.5790.110";
++    sha256 = "1h3j24ihn76qkvckzg703pm1jsh6nbkc48n2zx06kia8wz96567z";
++    sha256bin64 = "04jklk2zwkyy8i70v9nk7nw35w2g9pyxdw9w3sn9mddgbjjph5z9";
++    version = "115.0.5790.170";
+   };
+   ungoogled-chromium = {
+     deps = {
