@@ -1,15 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ip2unix: 2.1.4 -> 2.2.0
-Date: Thu, 17 Aug 2023 17:55:05 +0000
-Message-ID: <249558.merged.1692294905@nixpkgs.nixlore.dev>
-In-Reply-To: <249558@nixpkgs.nixlore.dev>
-References: <249558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 115.0.5790.170 -> 116.0.5845.96
+Date: Thu, 17 Aug 2023 17:55:35 +0000
+Message-ID: <249702.r1583180617@nixpkgs.nixlore.dev>
+In-Reply-To: <249702@nixpkgs.nixlore.dev>
+References: <249702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249558
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249702#pullrequestreview-1583180617
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fd74d2f9ad8fe26dcaa0a2e0210f6320787390a.
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
