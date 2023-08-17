@@ -1,28 +1,27 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_tailspin_0.1.1_=E2=86=92_1.4.0?=
-Date: Thu, 17 Aug 2023 15:01:53 +0000
-Message-ID: <249751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch2: repair build
+Date: Thu, 17 Aug 2023 15:06:42 +0000
+Message-ID: <249747.rc1297362018@nixpkgs.nixlore.dev>
+In-Reply-To: <249747.patch.d4a11870d92e@nixpkgs.nixlore.dev>
+References: <249747@nixpkgs.nixlore.dev> <249747.patch.d4a11870d92e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249751
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249747#discussion_r1297362018
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: tailspin
-- Latest released version: 1.4.0
+> diff --git a/pkgs/development/python-modules/notmuch2/default.nix b/pkgs/development/python-modules/notmuch2/default.nix
+> @@ -20,17 +20,20 @@ buildPythonPackage {
+> [...]
+>    '';
+> 
+>    # no tests
+>    doCheck = false;
+>    pythonImportsCheck = [ "notmuch2" ];
+> 
+>    meta = with lib; {
+> -    broken = stdenv.isDarwin;
 
-- Current version on the unstable channel: 0.1.1
-- Current version on the stable/release channel: 0.1.1
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: @dit7ya
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/249751
+Is this unrelated, or was it only broken on darwin?
