@@ -1,24 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] twingate: 1.0.83 -> 2023.227.93198
-Date: Thu, 17 Aug 2023 10:36:01 +0000
-Message-ID: <249324.rc1297036114@nixpkgs.nixlore.dev>
-In-Reply-To: <249324.patch.db49b5ca9488@nixpkgs.nixlore.dev>
-References: <249324@nixpkgs.nixlore.dev> <249324.patch.db49b5ca9488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextcloud: 27.0.1 -> 27.0.2, 26.0.4 -> 26.0.5, 25.0.9 -> 25.0.10; update apps
+Date: Thu, 17 Aug 2023 10:39:49 +0000
+Message-ID: <249123.c1682050906@nixpkgs.nixlore.dev>
+In-Reply-To: <249123@nixpkgs.nixlore.dev>
+References: <249123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249324#discussion_r1297036114
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249123#issuecomment-1682050906
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/twingate/default.nix b/pkgs/applications/networking/twingate/default.nix
-> @@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
->      autoPatchelfHook
->    ];
->  
-> +    unpackCmd = "mkdir root ; dpkg-deb -x $curSrc root";
-> +
-
-```suggestion
-```
+-> #249723
