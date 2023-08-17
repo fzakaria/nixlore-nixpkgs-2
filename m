@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Qt 5.15.10
-Date: Thu, 17 Aug 2023 06:20:22 +0000
-Message-ID: <248362.c1681679588@nixpkgs.nixlore.dev>
-In-Reply-To: <248362@nixpkgs.nixlore.dev>
-References: <248362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyditz: use python3Packages
+Date: Thu, 17 Aug 2023 06:58:56 +0000
+Message-ID: <248065.c1681733190@nixpkgs.nixlore.dev>
+In-Reply-To: <248065@nixpkgs.nixlore.dev>
+References: <248065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248362#issuecomment-1681679588
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248065#issuecomment-1681733190
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported, builds again: https://hydra.nixos.org/build/231756093
+Result of `nixpkgs-review pr 248065` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- pyditz
+- pyditz.dist
