@@ -1,17 +1,16 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "erinstaugaard" <erinstaugaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Intel OneVPL-intel-gpu
-Date: Thu, 17 Aug 2023 18:08:46 +0000
-Message-ID: <249596.c1682740386@nixpkgs.nixlore.dev>
-In-Reply-To: <249596@nixpkgs.nixlore.dev>
-References: <249596@nixpkgs.nixlore.dev>
+Subject: Copy the active channels from iso enviorment during nixos-install
+Date: Thu, 17 Aug 2023 18:09:53 +0000
+Message-ID: <249785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249596#issuecomment-1682740386
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249785
+X-GitHub-Login: erinstaugaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I would still like to make progress on my PR, but last time I tried to verify my package, I couldn't get ffmpeg rebuilt with the necessary flags. So while I think my onevpl package is correct, I couldn't verify with a consuming application like ffmpeg
+If any additional channels (in this case, home-manager) are added during installation (before running nixos-install) nixos-install doesn't subscribe to those channels in the installation. Sorry if an issue for this already exists... I couldn't find one after a brief search. Anyways it might be helpful to do this to make automatically subscribing to channels during installation easier.
 
-I also am concerned about the lack of upgrade path for older CPUs because I think the configure flags for ffmpeg are in conflict. That could mean supporting two builds of ffmpeg
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249785
