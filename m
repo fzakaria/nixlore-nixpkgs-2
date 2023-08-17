@@ -1,40 +1,46 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.scramp: remove versioningit reference
-Date: Thu, 17 Aug 2023 16:33:12 +0000
-Message-ID: <249768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.scramp: remove versioningit reference
+Date: Thu, 17 Aug 2023 16:33:13 +0000
+Message-ID: <249768.patch.621606d14f09@nixpkgs.nixlore.dev>
+In-Reply-To: <249768@nixpkgs.nixlore.dev>
+References: <249768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249768/commits/621606d14f09412f1b13ab258f81d9f7a00e175e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-And add `wheel` to the nativeBuildInputs. This will eventually be checked by [`build`](https://pypa-build.readthedocs.io/en/latest/) when we switch to it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249768
-base-commit: 8398c6fff661a2adc237ee0816fbbb11978f9e05
+ pkgs/development/python-modules/scramp/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/scramp/default.nix b/pkgs/development/python-modules/scramp/default.nix
+index 954a95c94cd8..aa6013589cd3 100644
+--- a/pkgs/development/python-modules/scramp/default.nix
++++ b/pkgs/development/python-modules/scramp/default.nix
+@@ -7,6 +7,7 @@
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,6 +26,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     setuptools
++    wheel
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -40,6 +42,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     # Upstream uses versioningit to set the version
++    sed -i "/versioningit >=/d" pyproject.toml
+     sed -i '/^name =.*/a version = "${version}"' pyproject.toml
+     sed -i "/dynamic =/d" pyproject.toml
+   '';
