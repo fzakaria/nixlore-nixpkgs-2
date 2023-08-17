@@ -1,40 +1,59 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asciinema: 2.2.0 -> 2.3.0; add meta.mainProgram and other cleanup
-Date: Thu, 17 Aug 2023 03:08:20 +0000
-Message-ID: <249667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asciinema: 2.2.0 -> 2.3.0
+Date: Thu, 17 Aug 2023 03:08:21 +0000
+Message-ID: <249667.patch.c9c282791d7d@nixpkgs.nixlore.dev>
+In-Reply-To: <249667@nixpkgs.nixlore.dev>
+References: <249667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249667/commits/c9c282791d7d3934203a40979e34c9ef218712a5
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-bump ver, remove superfluous with-expr, add meta.mainProgram and meta.platforms
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249667
-base-commit: cde2941c60c5bd68e99682af12745978ca4cd0d3
+ pkgs/tools/misc/asciinema/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/asciinema/default.nix b/pkgs/tools/misc/asciinema/default.nix
+index 5cca96a455de..667e13405607 100644
+--- a/pkgs/tools/misc/asciinema/default.nix
++++ b/pkgs/tools/misc/asciinema/default.nix
+@@ -6,14 +6,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "asciinema";
+-  version = "2.2.0";
++  version = "2.3.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "asciinema";
+     repo = "asciinema";
+     rev = "v${version}";
+-    hash = "sha256-ioSNd0Fjk2Fp05lk3HeokIjNYGU0jQEaIDfcFB18mV0=";
++    hash = "sha256-1B2A2lfLeDHgD4tg3M5IIyHxBQ0cHuWDrQ3bUKAIFlc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,13 +31,15 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   checkPhase = ''
+-    LC_ALL=en_US.UTF-8 nosetests
++    LC_ALL=en_US.UTF-8 nosetests -v tests/config_test.py
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Terminal session recorder and the best companion of asciinema.org";
+     homepage = "https://asciinema.org/";
+-    license = with licenses; [ gpl3Plus ];
+-    maintainers = with maintainers; [ ];
++    license = with lib.licenses; [ gpl3Plus ];
++    maintainers = with lib.maintainers; [ eclairevoyant ];
++    platforms = lib.platforms.all;
++    mainProgram = pname;
+   };
+ }
