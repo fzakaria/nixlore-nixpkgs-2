@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oauth2_proxy: service after network.target -> network-online.target
-Date: Thu, 17 Aug 2023 00:16:10 +0000
-Message-ID: <249521.merged.1692231370@nixpkgs.nixlore.dev>
-In-Reply-To: <249521@nixpkgs.nixlore.dev>
-References: <249521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/environment: stop setting ASPELL_CONF
+Date: Thu, 17 Aug 2023 00:20:52 +0000
+Message-ID: <249432.merged.1692231652@nixpkgs.nixlore.dev>
+In-Reply-To: <249432@nixpkgs.nixlore.dev>
+References: <249432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249521
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249432
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb1f530bc629cfc6216b60ec94ebbaf78c7665fc.
+Merged into master as acd40c3925f839bb6bce6ac3451804a3e9b297c7.
