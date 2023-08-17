@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailspin: 0.1.1 -> 1.4.0
-Date: Thu, 17 Aug 2023 20:18:11 +0000
-Message-ID: <249805.c1682918321@nixpkgs.nixlore.dev>
-In-Reply-To: <249805@nixpkgs.nixlore.dev>
-References: <249805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pv: 1.6.20 -> 1.7.24
+Date: Thu, 17 Aug 2023 20:18:18 +0000
+Message-ID: <249594.rc1297698827@nixpkgs.nixlore.dev>
+In-Reply-To: <249594.patch.6e94d9399285@nixpkgs.nixlore.dev>
+References: <249594@nixpkgs.nixlore.dev> <249594.patch.6e94d9399285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249805#issuecomment-1682918321
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249594#discussion_r1297698827
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249805` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/pv/default.nix b/pkgs/tools/misc/pv/default.nix
+> @@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+>      homepage = "http://www.ivarch.com/programs/pv";
 
-  1 package built:
+```suggestion
+    homepage = "https://www.ivarch.com/programs/pv.shtml";
+```
 
-- tailspin
+Could you also fix the link to the homepage, please? :)
