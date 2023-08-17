@@ -1,13 +1,13 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nuclear: 0.6.27 -> 0.6.30
-Date: Thu, 17 Aug 2023 19:05:42 +0000
-Message-ID: <249097.rc1297628723@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 19:14:46 +0000
+Message-ID: <249097.rc1297636074@nixpkgs.nixlore.dev>
 In-Reply-To: <249097.rc1297621191@nixpkgs.nixlore.dev>
 References: <249097@nixpkgs.nixlore.dev> <249097.rc1297621191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249097#discussion_r1297628723
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249097#discussion_r1297636074
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = [ "x86_64-linux" ];
 > +    mainProgram = "${pname}-${version}";
 
-would that go in the fixup phase?
-
-something like
-
-```nix
-fixupPhase = ''
-  ln -s $out/${pname}-${version} ${pname}
-'';
-```
+It would go in postInstall, but there are no phases in wrapType*. so use extraInstallCommands
