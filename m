@@ -1,32 +1,45 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.ppx=5Finline=5Ftest:_0.15.0_=E2=86=92?= =?utf-8?q?_0.15.1?=
-Date: Thu, 17 Aug 2023 19:09:18 +0000
-Message-ID: <249795.patch.6e81ef545b19@nixpkgs.nixlore.dev>
-In-Reply-To: <249795@nixpkgs.nixlore.dev>
-References: <249795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.pylint: unpin setuptools
+Date: Thu, 17 Aug 2023 19:12:17 +0000
+Message-ID: <249796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249795/commits/6e81ef545b19868a10bca8a32c98e9728c2e8e2c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249796
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/0.15.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-index 969dadb9f55a..846d04315bb4 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-@@ -663,7 +663,8 @@ with self;
- 
-   ppx_inline_test = janePackage {
-     pname = "ppx_inline_test";
--    hash = "1a0gaj9p6gbn5j7c258mnzr7yjlq0hqi3aqqgyj1g2dbk1sxdbjz";
-+    version = "0.15.1";
-+    hash = "sha256-9Up4/VK4gayuwbPc3r6gVRj78ILO2G3opL5UDOTKOgk=";
-     minimalOCamlVersion = "4.04.2";
-     meta.description = "Syntax extension for writing in-line tests in ocaml code";
-     propagatedBuildInputs = [ ppxlib time_now ];
+The pinned setuptools version in pyproject.toml will be checked once we migrate to building Python packages with [build](https://pypa-build.readthedocs.io/en/latest/).
+
+This also:
+
+1. Adds an explicit build-time dependency on wheel, which will be required soon.
+2. Fixes a few URLs that now redirect to different ones (GitHub owner, homepage).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249796
+base-commit: 52be2cdfea968e75b6ce2fb2e4a65c3fbb41d332
