@@ -1,105 +1,62 @@
-From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
+From: "osmano807" <osmano807@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.tabcmd: init at 2.0.12
-Date: Thu, 17 Aug 2023 22:18:50 +0000
-Message-ID: <249835.patch.470705e777e1@nixpkgs.nixlore.dev>
-In-Reply-To: <249835@nixpkgs.nixlore.dev>
-References: <249835@nixpkgs.nixlore.dev>
+Subject: Long boot with devices with ":" in path
+Date: Thu, 17 Aug 2023 22:23:40 +0000
+Message-ID: <249836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249835/commits/470705e777e10c7f7743cad8f537e6c1efd41914
-X-GitHub-Login: MrMebelMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249836
+X-GitHub-Login: osmano807
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tabcmd/default.nix         | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/tabcmd/default.nix
+### Describe the bug
+NixOS on boot loops waiting for devices with wrong names.
 
-diff --git a/pkgs/development/python-modules/tabcmd/default.nix b/pkgs/development/python-modules/tabcmd/default.nix
-new file mode 100644
-index 000000000000..0569b2e661c3
---- /dev/null
-+++ b/pkgs/development/python-modules/tabcmd/default.nix
-@@ -0,0 +1,66 @@
-+{ lib
-+, buildPythonPackage
-+, python3
-+, pythonOlder
-+, fetchPypi
-+, ftfy
-+, appdirs
-+, requests
-+, setuptools-scm
-+, types-mock
-+, types-appdirs
-+, types-requests
-+, types-setuptools
-+, argparse
-+, doit
-+, pyinstaller-versionfile
-+, tableauserverclient
-+, pytestCheckHook
-+, mock
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tabcmd";
-+  version = "2.0.12";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-nsQJWDzSzSc1WRk5TBl/E7Mpfk8wGD1CsETAWILKxCM=";
-+  };
-+
-+  propagatedBuildInputs = [ ftfy appdirs requests setuptools-scm types-mock types-appdirs argparse doit pyinstaller-versionfile types-requests types-setuptools tableauserverclient ];
-+
-+  nativeCheckInputs = [ pytestCheckHook mock ];
-+
-+  # Remove an unneeded dependency that can't be resolved
-+  prePatch = ''
-+    sed -i "/'argparse',/d" pyproject.toml
-+  '';
-+
-+  # Create a "tabcmd" executable
-+  postInstall = ''
-+    # Create a directory for our wrapped binary.
-+    mkdir -p $out/bin
-+
-+    cp -r build/lib/tabcmd/__main__.py $out/bin/
-+
-+    # Create a 'tabcmd' script with python3 shebang
-+    echo "#!${python3}/bin/python3" > $out/bin/tabcmd
-+
-+    # Append __main__.py contents
-+    cat $out/bin/__main__.py >> $out/bin/tabcmd
-+
-+    # Make it executable.
-+    chmod +x $out/bin/tabcmd
-+  '';
-+
-+
-+  meta = {
-+    description = "A command line client for working with Tableau Server.";
-+    homepage = "https://pypi.org/project/tabcmd/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57565aef4e9f..0f8b12447118 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12353,6 +12353,8 @@ self: super: with self; {
- 
-   syrupy = callPackage ../development/python-modules/syrupy { };
- 
-+  tabcmd = callPackage ../development/python-modules/tabcmd { };
-+
-   tableaudocumentapi = callPackage ../development/python-modules/tableaudocumentapi { };
- 
-   tableauserverclient = callPackage ../development/python-modules/tableauserverclient { };
+According to https://github.com/NixOS/nixpkgs/blob/30733fceb445ed9ac1aa2528ceb2ea6238d88d4a/nixos/modules/system/boot/stage-1-init.sh#L91C4-L91C4 device paths are split by ":", but for some persistent block device names we have ":" in valid paths.
+
+```
+❯ ls /dev/disk/by-path
+pci-0000:00:07.1-ata-2    pci-0000:00:10.0-scsi-0:0:0:0        pci-0000:00:10.0-scsi-0:0:0:0-part2
+pci-0000:00:07.1-ata-2.0  pci-0000:00:10.0-scsi-0:0:0:0-part1  pci-0000:00:10.0-scsi-0:0:0:0-part3
+```
+
+The boot is stuck trying to load:
+```
+waiting for device /dev/disk/by-path/pci-0000 to appear....
+waiting for device 00 to appear....
+waiting for device 10.0-scsi-0 to appear....
+waiting for device 0 to appear....
+waiting for device 0 to appear....
+waiting for device 0-part3 to appear....
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install NixOS using /dev/disk/by-path devices
+2. Get boot waiting loop
+
+### Expected behavior
+Boot without waiting for nonexistant devices
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/321379/eb457655-8154-48ec-a556-4043a346e3a0)
+
+### Notify maintainers
+@Madouura 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+╰─❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.39, NixOS, 23.05 (Stoat), 23.05.20230817.8fe0514`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/store/rwg22rlfgk967c9grlpba44m3ydrk8iy-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249836
