@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_cvc5:_1.0.5_=E2=86=92_1.0.6?=
-Date: Thu, 17 Aug 2023 23:04:48 +0000
-Message-ID: <249603.merged.1692313488@nixpkgs.nixlore.dev>
-In-Reply-To: <249603@nixpkgs.nixlore.dev>
-References: <249603@nixpkgs.nixlore.dev>
+Subject: Re: Woodpecker CI does not work correctly out of the box
+Date: Thu, 17 Aug 2023 23:29:28 +0000
+Message-ID: <249602.c1683109227@nixpkgs.nixlore.dev>
+In-Reply-To: <249602@nixpkgs.nixlore.dev>
+References: <249602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249603
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249602#issuecomment-1683109227
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52042e1e9b1fb43a80d261e157cd6894aa1f88f2.
+> daemon needs a configuration file
+
+you revere to the agent ... it only has to be writable on first agent run, as it saves the ID the server assign to an agent,
+you can change the location with `WOODPECKER_AGENT_CONFIG_FILE` env var or `--agent-config` command argument
