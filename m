@@ -1,60 +1,74 @@
 From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.types-appdirs: init at 1.4.3.5
-Date: Thu, 17 Aug 2023 22:18:47 +0000
-Message-ID: <249835.patch.18ff19137036@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.tableauserverclient: init at 0.25
+Date: Thu, 17 Aug 2023 22:18:48 +0000
+Message-ID: <249835.patch.a520ba04c482@nixpkgs.nixlore.dev>
 In-Reply-To: <249835@nixpkgs.nixlore.dev>
 References: <249835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249835/commits/18ff1913703624e7024d3dffe1c4cc31c9e79a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249835/commits/a520ba04c48259c3337f24817199e3009b78d068
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-appdirs/default.nix  | 21 +++++++++++++++++++
+ .../tableauserverclient/default.nix           | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-appdirs/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tableauserverclient/default.nix
 
-diff --git a/pkgs/development/python-modules/types-appdirs/default.nix b/pkgs/development/python-modules/types-appdirs/default.nix
+diff --git a/pkgs/development/python-modules/tableauserverclient/default.nix b/pkgs/development/python-modules/tableauserverclient/default.nix
 new file mode 100644
-index 000000000000..7d316400a041
+index 000000000000..601fdee70310
 --- /dev/null
-+++ b/pkgs/development/python-modules/types-appdirs/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/tableauserverclient/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
++, python
 +, fetchPypi
++, defusedxml
++, requests
++, packaging
++, requests-mock
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "types-appdirs";
-+  version = "1.4.3.5";
++  pname = "tableauserverclient";
++  version = "0.25";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-gyaNpkWFNhv6KR+PUGogknYhKgSXvTfwUSqTmz1p/xQ=";
++    sha256 = "sha256-01TRYkXEWagFrSB7zvP6Bj4YvIFoaVkgrIm/gSWkILY=";
 +  };
 +
++  propagatedBuildInputs = [ defusedxml requests packaging ];
++
++  checkInputs = [ requests-mock ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  doCheck = false; # it attempts to create some file artifacts and fails
++
 +  meta = {
-+    description = "This is a PEP 561 type stub package for the appdirs package. It can be used by type-checking tools like mypy, pyright, pytype, PyCharm, etc. to check code that uses appdirs. ";
-+    homepage = "https://pypi.org/project/types-appdirss";
-+    license = lib.licenses.asl20;
++    description = "A Python module for working with the Tableau Server REST API.";
++    homepage = "https://pypi.org/project/tableauserverclient/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d2c9bc970e2b..99bf2d538d5b 100644
+index 99bf2d538d5b..dc965b2a587b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13021,6 +13021,8 @@ self: super: with self; {
+@@ -12353,6 +12353,8 @@ self: super: with self; {
  
-   typer = callPackage ../development/python-modules/typer { };
+   tableaudocumentapi = callPackage ../development/python-modules/tableaudocumentapi { };
  
-+  types-appdirs = callPackage ../development/python-modules/types-appdirs { };
++  tableauserverclient = callPackage ../development/python-modules/tableauserverclient { };
 +
-   types-colorama = callPackage ../development/python-modules/types-colorama { };
+   tabledata = callPackage ../development/python-modules/tabledata { };
  
-   types-dateutil = callPackage ../development/python-modules/types-dateutil { };
+   tables = callPackage ../development/python-modules/tables { };
