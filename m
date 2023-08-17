@@ -1,52 +1,46 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] libfilezilla: fix darwin intel build
-Date: Thu, 17 Aug 2023 19:18:01 +0000
-Message-ID: <249797.patch.f208cee6e172@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] domination: 1.2.7 -> 1.2.8
+Date: Thu, 17 Aug 2023 19:18:02 +0000
+Message-ID: <249797.patch.c3e63e563479@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/f208cee6e1724889dccbbddcd66be23a71c15a51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/c3e63e5634799c0d6cb9d9b610a984a496db49b2
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New SDK is required to support utimens
+Source for rev 2433 corresponding to 1.2.8 is
+https://discord.com/channels/809801422987067404/809801423482650627/1136445014671626360
 
-(cherry picked from commit ab391719c222c4b60ce5671faabd1bd9da436e6e)
+(cherry picked from commit 4d6f81debf60909696de5798955db0dd3478087f)
 ---
- pkgs/development/libraries/libfilezilla/default.nix | 4 ++++
- pkgs/top-level/all-packages.nix                     | 4 ++--
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/games/domination/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index 67b49b55c7d7..3eb9fad6336f 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -24,6 +24,10 @@ stdenv.mkDerivation rec {
-   buildInputs = [ gettext gnutls nettle libxcrypt ]
-     ++ lib.optionals stdenv.isDarwin [ libiconv ApplicationServices ];
+diff --git a/pkgs/games/domination/default.nix b/pkgs/games/domination/default.nix
+index 30fc870b25db..6d1186f5977d 100644
+--- a/pkgs/games/domination/default.nix
++++ b/pkgs/games/domination/default.nix
+@@ -26,7 +26,7 @@ let
  
-+  preBuild = lib.optionalString (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "11") ''
-+    export MACOSX_DEPLOYMENT_TARGET=10.13  # for futimens()
-+  '';
-+
-   enableParallelBuilding = true;
+ in stdenv.mkDerivation {
+   pname = "domination";
+-  version = "1.2.7";
++  version = "1.2.8";
  
-   meta = with lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bab174d30ca1..5d522409a82b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21762,8 +21762,8 @@ with pkgs;
-     udev = systemdMinimal;
+   # The .zip releases do not contain the build.xml file
+   src = fetchsvn {
+@@ -34,8 +34,8 @@ in stdenv.mkDerivation {
+     # There are no tags in the repository.
+     # Look for commits like "new version x.y.z info on website"
+     # or "website update for x.y.z".
+-    rev = "2261";
+-    sha256 = "sha256-xvlPC7M6DaF3g2O3vQDmcdp7914qOaiikY02RTgAVkM=";
++    rev = "2433";
++    hash = "sha256-QvDNsYpEXQnAuXNVi+73HoNFGUc5cyzyEwT0m91y1rk=";
    };
  
--  libfilezilla = callPackage ../development/libraries/libfilezilla {
--    inherit (darwin.apple_sdk.frameworks) ApplicationServices;
-+  libfilezilla = darwin.apple_sdk_11_0.callPackage ../development/libraries/libfilezilla {
-+    inherit (darwin.apple_sdk_11_0.frameworks) ApplicationServices;
-   };
- 
-   libfishsound = callPackage ../development/libraries/libfishsound { };
+   nativeBuildInputs = [
