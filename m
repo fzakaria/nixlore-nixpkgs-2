@@ -1,42 +1,50 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corrscope: remove setuptools dependency
-Date: Thu, 17 Aug 2023 22:23:52 +0000
-Message-ID: <249837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corrscope: remove setuptools dependency
+Date: Thu, 17 Aug 2023 22:23:53 +0000
+Message-ID: <249837.patch.12cdfb86b69b@nixpkgs.nixlore.dev>
+In-Reply-To: <249837@nixpkgs.nixlore.dev>
+References: <249837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249837/commits/12cdfb86b69b358814a7ccc616f4572ae3902060
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream specifies a dependency on `setuptools` in its pyproject.toml that is going to be caught by stronger dependency validation when we switch to [`build`](https://pypa-build.readthedocs.io/en/latest/) for building Python packages. It is only there because of a bug in old versions of poetry, so I'm pulling in a patch I submitted upstream to remove it again, hopeful that it will be accepted.
-
-Opportunistically also changing the `sha256` attribute in `fetchFromGitHub` to `hash`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249837
-base-commit: 95adce84aa59db2300ce3250cab00ece8394f30f
+ pkgs/applications/video/corrscope/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/corrscope/default.nix b/pkgs/applications/video/corrscope/default.nix
+index 36878980b048..c1bab7d2949b 100644
+--- a/pkgs/applications/video/corrscope/default.nix
++++ b/pkgs/applications/video/corrscope/default.nix
+@@ -2,6 +2,7 @@
+ , mkDerivationWith
+ , python3Packages
+ , fetchFromGitHub
++, fetchpatch
+ , wrapQtAppsHook
+ , ffmpeg
+ , qtbase
+@@ -18,9 +19,18 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     owner = "corrscope";
+     repo = "corrscope";
+     rev = version;
+-    sha256 = "sha256-pS7upOYZAjgR3lWxny8TNZEj3Rrbg+L90ANZWFO9UPQ=";
++    hash = "sha256-pS7upOYZAjgR3lWxny8TNZEj3Rrbg+L90ANZWFO9UPQ=";
+   };
+ 
++  patches = [
++    # https://github.com/corrscope/corrscope/pull/446
++    (fetchpatch {
++      name = "remove-setuptools-dependency.patch";
++      url = "https://github.com/corrscope/corrscope/commit/70b123173a7a012d9f29d6d3a8960b85caf6cc79.patch";
++      hash = "sha256-YCtb7v8cGP0pdceAKeoempnRzw+LRKQqDb3AfN0z/9s=";
++    })
++  ];
++
+   pythonRelaxDeps = [ "attrs" ];
+ 
+   nativeBuildInputs = [
