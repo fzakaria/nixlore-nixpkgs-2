@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aCeTotal" <aCeTotal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] netbird: 0.21.11 -> 0.22.2
-Date: Thu, 17 Aug 2023 19:18:36 +0000
-Message-ID: <249797.patch.a2f977ec7843@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] Merge pull request #247557 from NixOS/backport-240004-to-release-23.05
+Date: Thu, 17 Aug 2023 19:18:37 +0000
+Message-ID: <249797.patch.675b2be7f487@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/a2f977ec784324a6953fcd17dc5758e1f39811f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/675b2be7f487c6ba63cc8cbcc332f3f7a516e06e
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eae5b84a7a67ca2df2038f1c1d9650d9dd259da8)
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 83b0c0b39ace..c2a0fe1bc4da 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.21.11";
-+  version = "0.22.2";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-WC2KZ9geskQtwtWitQTR1GPBHXs/7KWSuZNw7u+gkZA=";
-+    sha256 = "sha256-NLi6FJoSYwe1tr3z2F9m3INTfQiltvyq/VfoMwAhxZQ=";
-   };
- 
--  vendorHash = "sha256-RgvFbhhvfo4GyimAbUGjdU5DsuqS0pslD/oCmvFrtdg=";
-+  vendorHash = "sha256-Fj80sYoNXt/rHUC8IEevbNbSIvWHPaKd90UQQTkd/7w=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+[nixlore: commit 675b2be7f487c6ba63cc8cbcc332f3f7a516e06e is a merge and has no patch of its own.]
