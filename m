@@ -1,32 +1,17 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.apache-beam: mark as broken
-Date: Thu, 17 Aug 2023 05:32:51 +0000
-Message-ID: <249681.patch.728dff52cf31@nixpkgs.nixlore.dev>
-In-Reply-To: <249681@nixpkgs.nixlore.dev>
-References: <249681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel_6: 6.2.0 -> 6.3.2
+Date: Thu, 17 Aug 2023 05:37:29 +0000
+Message-ID: <249613.r1581813189@nixpkgs.nixlore.dev>
+In-Reply-To: <249613@nixpkgs.nixlore.dev>
+References: <249613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249681/commits/728dff52cf312910cbdfa8aca41ee78aea5446da
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249613#pullrequestreview-1581813189
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apache-beam has no compatibility with pandas>=2
-see https://github.com/apache/beam/issues/27221
----
- pkgs/development/python-modules/apache-beam/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
-index c8bd56469702..92a9203a93f6 100644
---- a/pkgs/development/python-modules/apache-beam/default.nix
-+++ b/pkgs/development/python-modules/apache-beam/default.nix
-@@ -209,5 +209,7 @@ buildPythonPackage rec {
-     homepage = "https://beam.apache.org/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ndl ];
-+    # https://github.com/apache/beam/issues/27221
-+    broken = lib.versionAtLeast pandas.version "2";
-   };
- }
+Very nice! Thanks! But you need to update the `fetchAttrs.sha256` of the derivations that use `buildBazelPackage` with `bazel_6`. See the failures of the ofborg builds for example, and you can also find them by searching for `bazel_6` in the repo, or by running https://github.com/Mic92/nixpkgs-review.
