@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxc: increase test timeout
-Date: Thu, 17 Aug 2023 13:11:04 +0000
-Message-ID: <249709.merged.1692277864@nixpkgs.nixlore.dev>
-In-Reply-To: <249709@nixpkgs.nixlore.dev>
-References: <249709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timg: 1.5.1 -> 1.5.2
+Date: Thu, 17 Aug 2023 13:11:09 +0000
+Message-ID: <249730.rc1297201477@nixpkgs.nixlore.dev>
+In-Reply-To: <249730.rc1297184209@nixpkgs.nixlore.dev>
+References: <249730@nixpkgs.nixlore.dev> <249730.rc1297184209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249709
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249730#discussion_r1297201477
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e95ab3b7161b86cd6a011b815db7b346d31c232.
+> diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
+> @@ -44,10 +48,10 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    meta = with lib; {
+
+do you have an example somehwere of what you mean ?
