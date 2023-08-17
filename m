@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-08-11
-Date: Thu, 17 Aug 2023 08:36:01 +0000
-Message-ID: <248496.c1681868529@nixpkgs.nixlore.dev>
-In-Reply-To: <248496@nixpkgs.nixlore.dev>
-References: <248496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pantheon, nixos/cinnamon: Drop qgnomeplatform
+Date: Thu, 17 Aug 2023 09:06:34 +0000
+Message-ID: <248544.rc1296908000@nixpkgs.nixlore.dev>
+In-Reply-To: <248544.rc1291419208@nixpkgs.nixlore.dev>
+References: <248544@nixpkgs.nixlore.dev> <248544.rc1291419208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248496#issuecomment-1681868529
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248544#discussion_r1296908000
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything up to pandoc can be built on i686-linux now, but pandoc's test suite fails for still unknown reasons specifically on i686.
+> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+> @@ -212,11 +212,6 @@ in
+>        programs.bash.vteIntegration = mkDefault true;
+>        programs.zsh.vteIntegration = mkDefault true;
+>  
+> -      # Harmonize Qt applications under Cinnamon
+> -      qt.enable = true;
+> -      qt.platformTheme = "gnome";
+> -      qt.style = "adwaita";
+
+> by default sounds fine
+
+Okay I filed #249712
