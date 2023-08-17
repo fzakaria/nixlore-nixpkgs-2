@@ -1,27 +1,25 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Niki4tap" <Niki4tap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] win-pvdrivers: unstable-2015-07-01 -> unstable-2023-08-17, win-signed-gplpv-drivers: remove
-Date: Thu, 17 Aug 2023 10:51:01 +0000
-Message-ID: <249701.rc1297050679@nixpkgs.nixlore.dev>
-In-Reply-To: <249701.rc1297046966@nixpkgs.nixlore.dev>
-References: <249701@nixpkgs.nixlore.dev> <249701.rc1297046966@nixpkgs.nixlore.dev>
+Subject: Re: It is too easy to feed wrong hash into `fetchpatch`
+Date: Thu, 17 Aug 2023 10:54:36 +0000
+Message-ID: <249641.c1682068717@nixpkgs.nixlore.dev>
+In-Reply-To: <249641@nixpkgs.nixlore.dev>
+References: <249641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249701#discussion_r1297050679
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249641#issuecomment-1682068717
+X-GitHub-Login: Niki4tap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix b/pkgs/applications/virtualization/driver/win-pvdrivers/default.nix
-> @@ -1,31 +1,75 @@
-> [...]
-> +    }
-> +    {
-> +      name = "xenvif";
-> +      url = "https://web.archive.org/web/20230817071225if_/https://xenbits.xenproject.org/pvdrivers/win/xenvif.tar";
-> +      hash = "sha256-R8G5vG6Q4g0/UkA2oxcc9/jaHZQYb+u64NShCNt7s7U=";
-> +    }
-> +    {
-> +      name = "xenxkbd";
+> Note that evaluating is not enough, since fixed-output derivations have their hash derived from the contents of the built derivation. You'd have to fetch the thing again to know what hash it actually has.
 
-Fixed, thanks for the review
+Sorry, that's what I meant
+
+> I'm not aware of a Nix option to rebuild every FOD, but you probably don't want that either.
+
+Maybe not every, but at least one-offs just to test things like this in `nix repl`
+
+> Some documentation: https://nixos.org/manual/nix/unstable/language/advanced-attributes#adv-attr-outputHash
+
+I guess, though I kinda expected something in big red text, mentioning `fetchpatch` and the words "...never ever ever..."
