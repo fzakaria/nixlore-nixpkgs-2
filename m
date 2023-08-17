@@ -1,38 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build-support/fetchgit: fails with repository containing submodules when enabling `leaveGitDir` and `fetchSubmodules`
-Date: Thu, 17 Aug 2023 03:19:42 +0000
-Message-ID: <240797.c1681550155@nixpkgs.nixlore.dev>
-In-Reply-To: <240797@nixpkgs.nixlore.dev>
-References: <240797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openfpgaloader: Remove udev dependency if not available (e.g. on Darwin)
+Date: Thu, 17 Aug 2023 03:48:09 +0000
+Message-ID: <240830.c1681568213@nixpkgs.nixlore.dev>
+In-Reply-To: <240830@nixpkgs.nixlore.dev>
+References: <240830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240797#issuecomment-1681550155
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240830#issuecomment-1681568213
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce this issue in the following case:
+Welcome to nixpkgs!
 
-```nix
-pname = "appimagelauncher";
-  version = "3.0.0-alpha-1";
-
-  src = fetchFromGitHub {
-    owner = "TheAssassin";
-    repo = pname;
-    rev = "v${version}";
-    fetchSubmodules = true;
-    leaveDotGit = true;
-    hash = "";
-  };
-```
-```
-=> nix shell pkgs#nix-info -c nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.7-zen1, NixOS, 23.11 (Tapir), 23.11.20230810.ce5e4a6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/store/63s5a8i5vsrf5wkmfzvk5hyiim24p2jr-source`
-```
+To give this a better chance at being merged, you should squash your commits and format them according to [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
