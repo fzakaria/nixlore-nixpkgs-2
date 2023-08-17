@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] [Backport release-23.05] Linux kernel updates 2023-08-16
-Date: Thu, 17 Aug 2023 09:21:42 +0000
-Message-ID: <249714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Linux kernel updates 2023-08-16
+Date: Thu, 17 Aug 2023 09:21:43 +0000
+Message-ID: <249636.c1681934605@nixpkgs.nixlore.dev>
+In-Reply-To: <249636@nixpkgs.nixlore.dev>
+References: <249636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249636#issuecomment-1681934605
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #249636.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/249714
-base-commit: c97ac0b811c480c20b3e9dcebabd923058f11868
+Successfully created backport PR for `release-23.05`:
+- #249714
