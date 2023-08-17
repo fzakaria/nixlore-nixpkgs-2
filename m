@@ -1,29 +1,22 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mumble: 1.4.287 -> 1.5.517
-Date: Thu, 17 Aug 2023 17:27:30 +0000
-Message-ID: <249762.c1682684639@nixpkgs.nixlore.dev>
-In-Reply-To: <249762@nixpkgs.nixlore.dev>
-References: <249762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maizzle: use buildNpmPackage
+Date: Thu, 17 Aug 2023 17:35:29 +0000
+Message-ID: <249778.rc1297539557@nixpkgs.nixlore.dev>
+In-Reply-To: <249778.rc1297523749@nixpkgs.nixlore.dev>
+References: <249778@nixpkgs.nixlore.dev> <249778.rc1297523749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249762#issuecomment-1682684639
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249778#discussion_r1297539557
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19532,6 +19532,8 @@ with pkgs;
+>  
+>    lurk = callPackage ../development/tools/lurk { };
+>  
+> +  maizzle-cli = callPackage ../development/tools/maizzle-cli { };
 
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  4 packages built:
-
-- ioquake3
-- mumble
-- murmur
-- quake3demo
-
-Tested basic functionality, joining servers, discovering servers etc.
+The npm package is called @maizzle/cli but the binary is called maizzle. I dont think there will be misunderstanding, calling it maizzle is fine IMO.
