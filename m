@@ -1,21 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "crutonjohn" <crutonjohn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] kns: init @ 86502949c31432bd95895cfb26d1c5893c533d5c
-Date: Thu, 17 Aug 2023 20:29:37 +0000
-Message-ID: <193995.rc1297707748@nixpkgs.nixlore.dev>
-In-Reply-To: <193995.rc1277789111@nixpkgs.nixlore.dev>
-References: <193995@nixpkgs.nixlore.dev> <193995.rc1277789111@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 20:38:14 +0000
+Message-ID: <193995.c1682943873@nixpkgs.nixlore.dev>
+In-Reply-To: <193995@nixpkgs.nixlore.dev>
+References: <193995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995#discussion_r1297707748
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995#issuecomment-1682943873
+X-GitHub-Login: crutonjohn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kns/default.nix b/pkgs/applications/networking/cluster/kns/default.nix
-> @@ -0,0 +1,35 @@
-> +{ stdenvNoCC, lib, fetchFromGitHub, fzf, kubectl }:
-> +
-> +stdenvNoCC.mkDerivation rec {
+> > @crutonjohn do you have the bw to apply @drupol's suggestions? If not let me know and I'll take over (alas in a separate PR).
+> 
+> yeah ive been back and forth traveling for work so im tapped out. would be incredibly grateful if you could just knock it out. 🙏
 
-Bingo ! :)
+@mmlb will you tag me in the new PR plz
