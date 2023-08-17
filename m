@@ -1,85 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.irc: enable tests
-Date: Thu, 17 Aug 2023 16:52:07 +0000
-Message-ID: <249773.patch.5208e8e4997e@nixpkgs.nixlore.dev>
-In-Reply-To: <249773@nixpkgs.nixlore.dev>
-References: <249773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] aws-sam-cli: 1.90.0 -> 1.103.0
+Date: Thu, 17 Aug 2023 17:00:35 +0000
+Message-ID: <249774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249773/commits/5208e8e4997e3e4424628ef2b4977af18ba0a567
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249774
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/irc/default.nix            | 27 +++++++++----------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/irc/default.nix b/pkgs/development/python-modules/irc/default.nix
-index 1dd5eeab379d..a068d26695e5 100644
---- a/pkgs/development/python-modules/irc/default.nix
-+++ b/pkgs/development/python-modules/irc/default.nix
-@@ -1,16 +1,15 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPy3k
--, six
-+, jaraco-collections
-+, jaraco-itertools
- , jaraco-logging
--, jaraco-text
- , jaraco-stream
-+, jaraco-text
-+, pytestCheckHook
-+, pythonOlder
- , pytz
--, jaraco-itertools
- , setuptools-scm
--, jaraco-collections
--, importlib-metadata
- }:
- 
- buildPythonPackage rec {
-@@ -18,7 +17,7 @@ buildPythonPackage rec {
-   version = "20.3.0";
-   format = "pyproject";
- 
--  disabled = !isPy3k;
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -30,17 +29,17 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    six
--    importlib-metadata
-+    jaraco-collections
-+    jaraco-itertools
-     jaraco-logging
--    jaraco-text
-     jaraco-stream
-+    jaraco-text
-     pytz
--    jaraco-itertools
--    jaraco-collections
-   ];
- 
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "irc"
-@@ -51,6 +50,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/jaraco/irc";
-     changelog = "https://github.com/jaraco/irc/blob/v${version}/NEWS.rst";
-     license = licenses.mit;
--    maintainers = with maintainers; [];
-+    maintainers = with maintainers; [ ];
-   };
- }
+https://github.com/aws/aws-sam-cli/releases/tag/v1.103.0
+https://github.com/aws/aws-sam-cli/compare/v1.90.0...v1.103.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249774
+base-commit: 40c60f6e13fe3b7fdb38395a889989a53dd21495
