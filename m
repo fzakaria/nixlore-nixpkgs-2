@@ -1,40 +1,55 @@
-From: "sgillespie" <sgillespie@users.noreply.github.com>
+From: "Sean D Gillespie" <sean@mistersg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: fix musl patches
-Date: Thu, 17 Aug 2023 19:48:37 +0000
-Message-ID: <249802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: fix musl patches
+Date: Thu, 17 Aug 2023 19:48:38 +0000
+Message-ID: <249802.patch.b70670ccce58@nixpkgs.nixlore.dev>
+In-Reply-To: <249802@nixpkgs.nixlore.dev>
+References: <249802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249802/commits/b70670ccce582a62cb9c4b3d6f9b1e23c8661495
 X-GitHub-Login: sgillespie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #249614. Update musl patches so they work with Postgres 11, 12, and 13.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249802
-base-commit: ab0c7af2dbaab35301e34e57ac54025018805ee4
+ pkgs/servers/sql/postgresql/default.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 307c9f5f4e32..2cef090aaa9f 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -109,19 +109,23 @@ let
+         locale = "${if stdenv.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
+       })
+ 
+-    ] ++ lib.optionals stdenv'.hostPlatform.isMusl [
+-      # Fixes for musl libc
+-      # These patches are not properly guarded and should NOT be enabled everywhere
+-      (fetchpatch {
+-        url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/disable-test-collate.icu.utf8.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
+-        hash = "sha256-pnl+wM3/IUyq5iJzk+h278MDA9R0GQXQX8d4wJcB2z4=";
+-      })
++    ] ++ lib.optionals (stdenv'.hostPlatform.isMusl && atLeast "12") [
+       (fetchpatch {
+         url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/icu-collations-hack.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
+         hash = "sha256-Yb6lMBDqeVP/BLMyIr5rmR6OkaVzo68cV/+cL2LOe/M=";
+       })
+-
+-    ] ++ lib.optionals stdenv'.isLinux [
++    ] ++ lib.optionals (stdenv'.hostPlatform.isMusl && atLeast "13") [
++      (if olderThan "14" then
++        fetchpatch {
++           url = "https://git.alpinelinux.org/aports/plain/main/postgresql13/disable-test-collate.icu.utf8.patch?id=69faa146ec9fff3b981511068f17f9e629d4688b";
++           hash = "sha256-IOOx7/laDYhTz1Q1r6H1FSZBsHCgD4lHvia+/os7CCo=";
++         }
++       else
++         fetchpatch {
++           url = "https://git.alpinelinux.org/aports/plain/main/postgresql14/disable-test-collate.icu.utf8.patch?id=56999e6d0265ceff5c5239f85fdd33e146f06cb7";
++           hash = "sha256-pnl+wM3/IUyq5iJzk+h278MDA9R0GQXQX8d4wJcB2z4=";
++         })
++    ] ++ lib.optionals stdenv'.isLinux  [
+       (if atLeast "13" then ./patches/socketdir-in-run-13.patch else ./patches/socketdir-in-run.patch)
+     ];
+ 
