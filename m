@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exempi: 2.6.3 -> 2.6.4
-Date: Thu, 17 Aug 2023 06:19:27 +0000
-Message-ID: <249685.patch.8fd949b78ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <249685@nixpkgs.nixlore.dev>
-References: <249685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: 3.0.1 -> 3.0.2
+Date: Thu, 17 Aug 2023 06:19:41 +0000
+Message-ID: <249600.c1681678946@nixpkgs.nixlore.dev>
+In-Reply-To: <249600@nixpkgs.nixlore.dev>
+References: <249600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249685/commits/8fd949b78ea141663ea4aacb3bdb52d129f4d818
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249600#issuecomment-1681678946
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/exempi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/exempi/default.nix b/pkgs/development/libraries/exempi/default.nix
-index 54bab95992c0..ac45084a74f9 100644
---- a/pkgs/development/libraries/exempi/default.nix
-+++ b/pkgs/development/libraries/exempi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exempi";
--  version = "2.6.3";
-+  version = "2.6.4";
- 
-   src = fetchurl {
-     url = "https://libopenraw.freedesktop.org/download/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-sHSdsYqeeM93FzeVSoOM3NsdVBWIi6wbqcr4y6d8ZWw=";
-+    sha256 = "sha256-p1FJyWth45zcsEb9XlbYjP7qtuCPiU4V6//ZlECSv9A=";
-   };
- 
-   configureFlags = [
+@ofborg build nvtop-amd nvtop-intel nvtop-msm
