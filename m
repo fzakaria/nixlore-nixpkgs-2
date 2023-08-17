@@ -1,29 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [WIP] texlive: change TeX Live packages into attribute sets instead of lists
-Date: Thu, 17 Aug 2023 20:42:21 +0000
-Message-ID: <249803.rc1297718752@nixpkgs.nixlore.dev>
-In-Reply-To: <249803.patch.9dc5bdc17cbf@nixpkgs.nixlore.dev>
-References: <249803@nixpkgs.nixlore.dev> <249803.patch.9dc5bdc17cbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] chromium: 115.0.5790.170 -> 116.0.5845.96
+Date: Thu, 17 Aug 2023 20:42:43 +0000
+Message-ID: <249789.merged.1692304963@nixpkgs.nixlore.dev>
+In-Reply-To: <249789@nixpkgs.nixlore.dev>
+References: <249789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249803#discussion_r1297718752
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249789
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +  meta = {
-> +    license = map (x: lib.licenses.${x}) license;
-> +    # TeX Live packages should not be installed directly into the user profile
-> +    outputsToInstall = [ ];
-> +  };
-> +
-> +  # emulate the outputSpecified attribute
-> +  metaSpecified = meta // { outputSpecified = true; };
-
-![image](https://github.com/NixOS/nixpkgs/assets/1962985/2f319cb6-fb8d-4159-87db-f01530046e61)
-
-This doesn't pass CI! Interesting quirk of `meta`. So I have to smuggle `meta.outputSpecified` *outside* of the derivation (or in `passthru`, if that works).
+Merged into release-23.05 as 7cecae301f669df2eafa3cfefa819f3418c8eac7.
