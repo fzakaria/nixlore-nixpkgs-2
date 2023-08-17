@@ -1,22 +1,42 @@
-From: "peacememories" <peacememories@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trying to cross-compile with buildRustPackage from macOS fails.
-Date: Thu, 17 Aug 2023 15:37:57 +0000
-Message-ID: <249679.c1682501556@nixpkgs.nixlore.dev>
-In-Reply-To: <249679@nixpkgs.nixlore.dev>
-References: <249679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.jedi: 0.18.2 -> 0.19.0
+Date: Thu, 17 Aug 2023 15:43:58 +0000
+Message-ID: <249759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249679#issuecomment-1682501556
-X-GitHub-Login: peacememories
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249759
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would honestly prefer being able to just use `buildRustPackage` with `pkgsCross`, it just doesn't seem to work for me right now, as noted above.
-Since creating the issue I've also tried `cargo2nix` and `crane` and have run into similar but different problems.
+## Description of changes
 
-Cargo2nix works on a project without dependencies, but when trying to build the project I was originally trying to build, it fails on building `memchr` because it can't find `iconv`
+https://github.com/davidhalter/jedi/blob/master/CHANGELOG.rst#0190-2023-07-29
 
-crane fails with `ld: unknown option: --as-needed`
+This version has fixes for Python 3.11 and also is now compatible with `attrs` 23.1.0.
 
-[here](https://gist.github.com/peacememories/b9f3efd586b4bfdb2ae22fd9aab4fa58) are my current notes on this. They're a bit sparse, I know 😅
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249759
+base-commit: fbed5e9cf9e0a2ed167c86d88aa263a5111bfca2
