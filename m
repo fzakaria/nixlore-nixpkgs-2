@@ -1,52 +1,43 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/93] haskellPackages.chalkboard: add darwin as bad platform
-Date: Thu, 17 Aug 2023 09:02:36 +0000
-Message-ID: <249708.patch.e85e70166420@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/93] haskellPackages.gi-gtk-layer-shell: not supported on darwin
+Date: Thu, 17 Aug 2023 09:02:37 +0000
+Message-ID: <249708.patch.df41622d86ff@nixpkgs.nixlore.dev>
 In-Reply-To: <249708@nixpkgs.nixlore.dev>
 References: <249708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249708/commits/e85e701664208f353c65568b694a4e91d25c6553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249708/commits/df41622d86ff444250f6baacadc50b00413b568e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 ++
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 ++
- 2 files changed, 4 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
+ 2 files changed, 2 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index f14958b4f090..407cb2699ae8 100644
+index 407cb2699ae8..ab795c6e2c45 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -577,6 +577,8 @@ unsupported-platforms:
-   bustle:                                       [ platforms.darwin ] # uses glibc-specific ptsname_r
-   bytelog:                                      [ platforms.darwin ] # due to posix-api
-   camfort:                                      [ aarch64-linux ]
-+  chalkboard:                                   [ platforms.darwin ] # depends on Codec-Image-DevIL
-+  chalkboard-viewer:                            [ platforms.darwin ] # depends on chalkboard
-   charsetdetect:                                [ aarch64-linux ] # not supported by vendored lib / not configured properly https://github.com/batterseapower/libcharsetdetect/issues/3
-   Codec-Image-DevIL:                            [ platforms.darwin ] # depends on mesa
-   coinor-clp:                                   [ aarch64-linux ] # aarch64-linux is not supported by required system dependency clp
+@@ -595,6 +595,7 @@ unsupported-platforms:
+   gi-dbusmenugtk3:                              [ platforms.darwin ]
+   gi-dbusmenu:                                  [ platforms.darwin ]
+   gi-ggit:                                      [ platforms.darwin ]
++  gi-gtk-layer-shell:                           [ platforms.darwin ] # depends on gtk-layer-shell which is not supported on darwin
+   gi-ibus:                                      [ platforms.darwin ]
+   gi-javascriptcore:                            [ platforms.darwin ] # webkitgtk marked broken on darwin
+   gi-ostree:                                    [ platforms.darwin ]
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 06a15a3a0c03..4f13f30a65a2 100644
+index 4f13f30a65a2..341b072b950e 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -61406,6 +61406,7 @@ self: {
-        ];
-        description = "Combinators for building and processing 2D images";
-        license = lib.licenses.bsd3;
+@@ -118530,6 +118530,7 @@ self: {
+        libraryPkgconfigDepends = [ gtk-layer-shell ];
+        description = "gtk-layer-shell bindings";
+        license = lib.licenses.lgpl21Only;
 +       badPlatforms = lib.platforms.darwin;
-        mainProgram = "chalkboard-server-1_9_0_16";
-      }) {};
+      }) {inherit (pkgs) gtk-layer-shell;};
  
-@@ -61418,6 +61419,7 @@ self: {
-        libraryHaskellDepends = [ array base chalkboard GLUT OpenGL time ];
-        description = "OpenGL based viewer for chalkboard rendered images";
-        license = lib.licenses.bsd3;
-+       badPlatforms = lib.platforms.darwin;
-      }) {};
- 
-   "chalmers-lava2000" = callPackage
+   "gi-gtkosxapplication" = callPackage
