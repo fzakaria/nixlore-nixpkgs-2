@@ -1,15 +1,34 @@
-From: "aCeTotal" <aCeTotal@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] Merge pull request #247492 from Ma27/nix2.17-23.05
-Date: Thu, 17 Aug 2023 19:18:56 +0000
-Message-ID: <249797.patch.011567f35433@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] linux_xanmod: 6.1.42 -> 6.1.43
+Date: Thu, 17 Aug 2023 19:18:57 +0000
+Message-ID: <249797.patch.4dc38354e67e@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/011567f35433879aae5024fc6ec53f2a0568a6c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/4dc38354e67ed302abb206e35fc6fc9ce8db11ab
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 011567f35433879aae5024fc6ec53f2a0568a6c4 is a merge and has no patch of its own.]
+(cherry picked from commit aedfec7eef5a3f026ccbce61034f7691647e0e68)
+---
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 4412bd56fadd..15cc6ce9fa70 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -3,8 +3,8 @@
+ let
+   # These names are how they are designated in https://xanmod.org.
+   ltsVariant = {
+-    version = "6.1.42";
+-    hash = "sha256-mOydloX5bff9wrFh40wf12GW+sION9SoGK2mAC1yNOw=";
++    version = "6.1.43";
++    hash = "sha256-IdNW0gzYl6L3OjN2meWnGbMZsTcLfSMbKFDx12Z9Ll4=";
+     variant = "lts";
+   };
+ 
