@@ -1,43 +1,19 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.rdkit: 2023.03.2 -> 2023.03.3
-Date: Thu, 17 Aug 2023 09:32:12 +0000
-Message-ID: <249717.patch.2021b571fbb8@nixpkgs.nixlore.dev>
-In-Reply-To: <249717@nixpkgs.nixlore.dev>
-References: <249717@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gpu-screen-recorder_1.0.0_(2022-03-23)_?= =?utf-8?q?=E2=86=92_2023-08-15?=
+Date: Thu, 17 Aug 2023 09:37:08 +0000
+Message-ID: <249654.c1681956927@nixpkgs.nixlore.dev>
+In-Reply-To: <249654@nixpkgs.nixlore.dev>
+References: <249654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249717/commits/2021b571fbb8b91170a025501041e82878792b5f
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249654#issuecomment-1681956927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rdkit/rdkit/compare/Release_2023_03_2...Release_2023_03_3
+> Latest released version: 2023-08-15
 
-Changelog: https://github.com/rdkit/rdkit/releases/tag/Release_2023_03_3
----
- pkgs/development/python-modules/rdkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Is the repo still located at https://git.dec05eba.com/gpu-screen-recorder/? If so, it looks like that the latest release is [3.0.0](https://git.dec05eba.com/gpu-screen-recorder/tree/project.conf#n4) but I can't find the tag for this.
 
-diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-index ddb79cf36a02..783051540cc9 100644
---- a/pkgs/development/python-modules/rdkit/default.nix
-+++ b/pkgs/development/python-modules/rdkit/default.nix
-@@ -42,7 +42,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "rdkit";
--  version = "2023.03.2";
-+  version = "2023.03.3";
-   format = "other";
- 
-   src =
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-       owner = pname;
-       repo = pname;
-       rev = "Release_${versionTag}";
--      hash = "sha256-p1zJLMtIlO+0qKMO7ghDLrONNZFPTuc2QtOtB1LJPtc=";
-+      hash = "sha256-5M7nDUWORbepDGaf2G6Cd79Hu0au3DNRc9KuONoCWK0=";
-     };
- 
-   unpackPhase = ''
+It up to @babbaj to decide what to do.
