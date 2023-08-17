@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "penalty1083" <penalty1083@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_pandoc_2.19.2_=E2=86=92_3.1.1?=
-Date: Thu, 17 Aug 2023 08:25:45 +0000
-Message-ID: <221165.closed.1692260745@nixpkgs.nixlore.dev>
-In-Reply-To: <221165@nixpkgs.nixlore.dev>
-References: <221165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geph.{cli,gui}: 4.7.8 -> 4.10.1
+Date: Thu, 17 Aug 2023 10:14:46 +0000
+Message-ID: <221156.c1682019379@nixpkgs.nixlore.dev>
+In-Reply-To: <221156@nixpkgs.nixlore.dev>
+References: <221156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/221165
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221156#issuecomment-1682019379
+X-GitHub-Login: penalty1083
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@lilyinstarlight Sorry for the late reply. Suggestions are applied.
