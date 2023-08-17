@@ -1,41 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailspin: 0.1.1 -> 1.4.0
-Date: Thu, 17 Aug 2023 20:12:13 +0000
-Message-ID: <249805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailspin: 0.1.1 -> 1.4.0
+Date: Thu, 17 Aug 2023 20:12:14 +0000
+Message-ID: <249805.patch.3bbc6e4da354@nixpkgs.nixlore.dev>
+In-Reply-To: <249805@nixpkgs.nixlore.dev>
+References: <249805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249805/commits/3bbc6e4da35476bc2c780981c9099f676f357c8a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/bensadeh/tailspin/releases/tag/1.4.0
-
-## Description of changes
-Fixes #249751
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249805
-base-commit: 561dcc4866357f58e4cb95a3e556233d744f276e
+ pkgs/tools/misc/tailspin/default.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/misc/tailspin/default.nix b/pkgs/tools/misc/tailspin/default.nix
+index 6e43219cf28a..c197c76eece7 100644
+--- a/pkgs/tools/misc/tailspin/default.nix
++++ b/pkgs/tools/misc/tailspin/default.nix
+@@ -1,28 +1,25 @@
+ { lib
+-, buildGoModule
++, rustPlatform
+ , fetchFromGitHub
+ }:
+ 
+-buildGoModule rec {
++rustPlatform.buildRustPackage rec {
+   pname = "tailspin";
+-  version = "0.1.1";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bensadeh";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-f9VfOcLOWJ4yr/CS0lqaqiaTfzOgdoI9CaS70AMNdsc=";
++    repo = "tailspin";
++    rev = "refs/tags/${version}";
++    hash = "sha256-mtMUHiuGuzLEJk4S+AnpyYGPn0naIP45R9itzXLhG8g=";
+   };
+ 
+-  vendorHash = "sha256-gn7/pFw7JEhkkd/PBP4jLUKb5NBaRE/rb049Ic/Bu7A=";
+-
+-  CGO_ENABLED = 0;
+-
+-  subPackages = [ "." ];
++  cargoHash = "sha256-M+TUdKtR8/vpkyJiO17LBPDgXq207pC2cUKE7krarfY=";
+ 
+   meta = with lib; {
+-    description = "A log file highlighter and a drop-in replacement for `tail -f`";
++    description = "A log file highlighter";
+     homepage = "https://github.com/bensadeh/tailspin";
++    changelog = "https://github.com/bensadeh/tailspin/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dit7ya ];
+     mainProgram = "spin";
