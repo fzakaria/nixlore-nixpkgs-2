@@ -1,66 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crosvm: 114.1 -> 115.2
-Date: Thu, 17 Aug 2023 00:10:08 +0000
-Message-ID: <249650.patch.94eeece291fd@nixpkgs.nixlore.dev>
-In-Reply-To: <249650@nixpkgs.nixlore.dev>
-References: <249650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloud-hypervisor: 33.0 -> 34.0
+Date: Thu, 17 Aug 2023 00:23:26 +0000
+Message-ID: <249651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249650/commits/94eeece291fd1ae2c4cd3d783b581171df07ead6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249651
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/crosvm/default.nix            | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
-index 42fcd0743888..f9c15b35e43b 100644
---- a/pkgs/applications/virtualization/crosvm/default.nix
-+++ b/pkgs/applications/virtualization/crosvm/default.nix
-@@ -5,27 +5,27 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "crosvm";
--  version = "114.1";
-+  version = "115.2";
- 
-   src = fetchgit {
-     url = "https://chromium.googlesource.com/chromiumos/platform/crosvm";
--    rev = "a8b48953a7d209b32d34fe64e2324cb1113b4336";
--    sha256 = "PdP+Jx2oIAy+gxHjJDU5YlAlSYFtoX7ey3r5ELD9QPM=";
-+    rev = "d14053a211eb6753c53ced71fad2d3b402b997e6";
-+    sha256 = "8p6M9Q9E07zqtHYdIIi6io9LLatd+9fH4Inod2Xjy5M=";
-     fetchSubmodules = true;
-   };
- 
-   patches = [
--    # Backport fix for non-Glibc.
-+    # Backport option to not vendor virglrenderer.
-     (fetchpatch {
--      url = "https://chromium.googlesource.com/chromiumos/platform/crosvm/+/8afa6096aa0417ccc5de0213a241dd7ebd25ac0a%5E%21/?format=TEXT";
-+      url = "https://chromium.googlesource.com/crosvm/crosvm/+/dde9aa0e6d89a090f5d5f000822f7911eba98445%5E%21/?format=TEXT";
-       decode = "base64 -d";
--      hash = "sha256-oRwGprs/P2ZG8BM9CMzyEyM8fjuyFINQw4rjTq9rKXA=";
-+      hash = "sha256-W/s1i2reBXsbr0AOEtL9go3TNNYMwDVEu6pz3Q9wBSU=";
-     })
-   ];
- 
-   separateDebugInfo = true;
- 
--  cargoSha256 = "EhxrtCGrwCcODCjPUONjY1glPGEXbjvk6No/g2kJzI8=";
-+  cargoSha256 = "ZXyMeu2forItGcsGrNBWhV1V9HzVQK6LM4TxBrxAZnU=";
- 
-   nativeBuildInputs = [
-     pkg-config protobuf python3 rustPlatform.bindgenHook wayland-scanner
-@@ -39,6 +39,8 @@ rustPlatform.buildRustPackage rec {
-     patchShebangs third_party/minijail/tools/*.py
-   '';
- 
-+  CROSVM_USE_SYSTEM_VIRGLRENDERER = true;
-+
-   buildFeatures = [ "default" "virgl_renderer" "virgl_renderer_next" ];
- 
-   passthru.updateScript = ./update.py;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249651
+base-commit: acd40c3925f839bb6bce6ac3451804a3e9b297c7
