@@ -1,149 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.0.284 -> 0.0.285
-Date: Thu, 17 Aug 2023 21:55:56 +0000
-Message-ID: <249826.patch.3cd4b3b7d08f@nixpkgs.nixlore.dev>
-In-Reply-To: <249826@nixpkgs.nixlore.dev>
-References: <249826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pontos: 23.7.7 -> 23.8.2
+Date: Thu, 17 Aug 2023 21:58:04 +0000
+Message-ID: <249827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249826/commits/3cd4b3b7d08f97c0bb88abbdf4f80d46386c8f8d
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249827
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/v0.0.284...v0.0.285
+Diff: https://github.com/greenbone/pontos/compare/refs/tags/v23.7.7...v23.8.2
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.0.285
+Changelog: https://github.com/greenbone/pontos/releases/tag/v23.8.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/ruff/Cargo.lock  | 33 ++++++++++++++++++++++---
- pkgs/development/tools/ruff/default.nix |  4 +--
- 2 files changed, 31 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/tools/ruff/Cargo.lock b/pkgs/development/tools/ruff/Cargo.lock
-index d83d108da5ee..67c2d0db0b84 100644
---- a/pkgs/development/tools/ruff/Cargo.lock
-+++ b/pkgs/development/tools/ruff/Cargo.lock
-@@ -14,6 +14,18 @@ version = "1.0.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f26201604c87b1e01bd3d98f8d5d9a8fcbb815e8cedb41ffccbeb4bf593a35fe"
- 
-+[[package]]
-+name = "ahash"
-+version = "0.8.3"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "2c99f64d1e06488f620f932677e24bc6e2897582980441ae90a671415bd7ec2f"
-+dependencies = [
-+ "cfg-if",
-+ "getrandom",
-+ "once_cell",
-+ "version_check",
-+]
-+
- [[package]]
- name = "aho-corasick"
- version = "0.7.20"
-@@ -800,7 +812,7 @@ checksum = "0ce7134b9999ecaf8bcd65542e436736ef32ddca1b3e06094cb6ec5755203b80"
- 
- [[package]]
- name = "flake8-to-ruff"
--version = "0.0.284"
-+version = "0.0.285"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -991,6 +1003,16 @@ dependencies = [
-  "winapi-util",
- ]
- 
-+[[package]]
-+name = "imara-diff"
-+version = "0.1.5"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "e98c1d0ad70fc91b8b9654b1f33db55e59579d3b3de2bffdced0fdb810570cb8"
-+dependencies = [
-+ "ahash",
-+ "hashbrown 0.12.3",
-+]
-+
- [[package]]
- name = "imperative"
- version = "1.0.4"
-@@ -2042,7 +2064,7 @@ dependencies = [
- 
- [[package]]
- name = "ruff"
--version = "0.0.284"
-+version = "0.0.285"
- dependencies = [
-  "annotate-snippets 0.9.1",
-  "anyhow",
-@@ -2119,6 +2141,7 @@ dependencies = [
-  "ruff",
-  "ruff_python_ast",
-  "ruff_python_formatter",
-+ "ruff_python_index",
-  "ruff_python_parser",
-  "serde",
-  "serde_json",
-@@ -2141,7 +2164,7 @@ dependencies = [
- 
- [[package]]
- name = "ruff_cli"
--version = "0.0.284"
-+version = "0.0.285"
- dependencies = [
-  "annotate-snippets 0.9.1",
-  "anyhow",
-@@ -2197,6 +2220,7 @@ dependencies = [
-  "anyhow",
-  "clap",
-  "ignore",
-+ "imara-diff",
-  "indicatif",
-  "indoc",
-  "itertools",
-@@ -2330,6 +2354,7 @@ dependencies = [
-  "similar",
-  "smallvec",
-  "thiserror",
-+ "unicode-width",
- ]
- 
- [[package]]
-@@ -2353,7 +2378,6 @@ dependencies = [
-  "is-macro",
-  "itertools",
-  "lexical-parse-float",
-- "num-bigint",
-  "num-traits",
-  "rand",
-  "unic-ucd-category",
-@@ -2400,6 +2424,7 @@ dependencies = [
-  "num-traits",
-  "ruff_index",
-  "ruff_python_ast",
-+ "ruff_python_parser",
-  "ruff_python_stdlib",
-  "ruff_source_file",
-  "ruff_text_size",
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 0a72e21481cc..e1e39f1bfbdb 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.284";
-+  version = "0.0.285";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-MAlIepodGQL2tHRIPXsHLg4rDYgjfq1opaXIkjNNW1I=";
-+    hash = "sha256-n5FjzngdVSHHnBpVGFXzPlUAEMx96JqjYqgKwymTMzA=";
-   };
- 
-   cargoLock = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/249827
+base-commit: 95adce84aa59db2300ce3250cab00ece8394f30f
