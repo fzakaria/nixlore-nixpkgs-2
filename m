@@ -1,27 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocaml-protoc-plugin: init at 4.3.1
-Date: Thu, 17 Aug 2023 05:47:51 +0000
-Message-ID: <248155.rc1296704440@nixpkgs.nixlore.dev>
-In-Reply-To: <248155.rc1296342523@nixpkgs.nixlore.dev>
-References: <248155@nixpkgs.nixlore.dev> <248155.rc1296342523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php82: 8.2.8 -> 8.2.9
+Date: Thu, 17 Aug 2023 06:11:55 +0000
+Message-ID: <248383.c1681671594@nixpkgs.nixlore.dev>
+In-Reply-To: <248383@nixpkgs.nixlore.dev>
+References: <248383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248155#discussion_r1296704440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248383#issuecomment-1681671594
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix b/pkgs/development/ocaml-modules/ocaml-protoc-plugin/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  ];
-> +  doCheck = true;
-> +  nativeCheckInputs = [ protobuf ];
-> +
-> +  meta = {
-> +    description = "Maps google protobuf compiler to Ocaml types.";
-> +    homepage =
-> +      "https://github.com/issuu/ocaml-protoc-plugin";
-
-👍
+Here we go: #249684
