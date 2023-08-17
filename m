@@ -1,62 +1,44 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] flips: unstable-2021-10-28 -> unstable-2023-03-15
-Date: Thu, 17 Aug 2023 19:17:40 +0000
-Message-ID: <249797.patch.a86667f7adce@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python310Packages.mat2: 0.13.3 -> 0.13.4
+Date: Thu, 17 Aug 2023 19:17:41 +0000
+Message-ID: <249797.patch.6977033689ed@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/a86667f7adce93a8fa867ab1485c1f6c466eae71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/6977033689ed383a9ed5f30bfc4671457ca863e1
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3debecb54690ff26e6c53ee1edf7af1598f03885)
----
- pkgs/tools/compression/flips/default.nix                  | 6 +++---
- .../compression/flips/use-system-libdivsufsort.patch      | 8 ++++----
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Diff: https://0xacab.org/jvoisin/mat2/-/compare/0.13.3...0.13.4
 
-diff --git a/pkgs/tools/compression/flips/default.nix b/pkgs/tools/compression/flips/default.nix
-index 024ff5fbe9f1..4ba618556a70 100644
---- a/pkgs/tools/compression/flips/default.nix
-+++ b/pkgs/tools/compression/flips/default.nix
-@@ -2,13 +2,13 @@
+Changelog: https://0xacab.org/jvoisin/mat2/-/blob/0.13.4/CHANGELOG.md
+(cherry picked from commit b8038b47eb8ff1977525ff52c770462c7a8a841a)
+---
+ pkgs/development/python-modules/mat2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mat2/default.nix b/pkgs/development/python-modules/mat2/default.nix
+index 3737bea08243..0346ba1074b2 100644
+--- a/pkgs/development/python-modules/mat2/default.nix
++++ b/pkgs/development/python-modules/mat2/default.nix
+@@ -23,7 +23,7 @@
  
- stdenv.mkDerivation {
-   pname = "flips";
--  version = "unstable-2021-10-28";
-+  version = "unstable-2023-03-15";
+ buildPythonPackage rec {
+   pname = "mat2";
+-  version = "0.13.3";
++  version = "0.13.4";
  
-   src = fetchFromGitHub {
-     owner = "Alcaro";
-     repo = "Flips";
--    rev = "3a8733e74c9bdbb6b89da2b45913a0be3d0e1866";
--    sha256 = "1jik580mz2spik5mgh60h93ryaj5x8dffncnr1lwija0v803xld7";
-+    rev = "fdd5c6e34285beef5b9be759c9b91390df486c66";
-+    hash = "sha256-uuHgpt7aWqiMTUILm5tAEGGeZrls3g/DdylYQgsfpTw=";
+   disabled = pythonOlder "3.5";
+ 
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     owner = "jvoisin";
+     repo = "mat2";
+     rev = version;
+-    hash = "sha256-x3vGltGuFjI435lEXZU3p4eQcgRm0Oodqd6pTWO7ZX8=";
++    hash = "sha256-SuN62JjSb5O8gInvBH+elqv/Oe7j+xjCo+dmPBU7jEY=";
    };
  
-   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
-diff --git a/pkgs/tools/compression/flips/use-system-libdivsufsort.patch b/pkgs/tools/compression/flips/use-system-libdivsufsort.patch
-index aa741decb019..d621fe3a9f40 100644
---- a/pkgs/tools/compression/flips/use-system-libdivsufsort.patch
-+++ b/pkgs/tools/compression/flips/use-system-libdivsufsort.patch
-@@ -1,12 +1,12 @@
- diff --git a/Makefile b/Makefile
--index c9d8b6d..9d66b0b 100644
-+index b3d5aeb..a5acc08 100644
- --- a/Makefile
- +++ b/Makefile
--@@ -79,9 +79,7 @@ endif
-- MOREFLAGS := $(CFLAGS_$(TARGET))
-+@@ -83,9 +83,7 @@ endif
-  
-+ MOREFLAGS := $(CFLAGS_$(TARGET))
-  
---DIVSUF := libdivsufsort-2.0.1
-+-DIVSUF := $(SRCDIR)/libdivsufsort-2.0.1
- -SOURCES += $(DIVSUF)/lib/divsufsort.c $(DIVSUF)/lib/sssort.c $(DIVSUF)/lib/trsort.c
- -MOREFLAGS += -I$(DIVSUF)/include -DHAVE_CONFIG_H -D__STDC_FORMAT_MACROS
- +MOREFLAGS += -ldivsufsort
+   patches = [
