@@ -1,40 +1,73 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beekeeper-studio: 3.6.2 -> 3.9.20; add meta.mainProgram and other cleanup
-Date: Thu, 17 Aug 2023 03:29:29 +0000
-Message-ID: <249671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beekeeper-studio: 3.6.2 -> 3.9.20
+Date: Thu, 17 Aug 2023 03:29:30 +0000
+Message-ID: <249671.patch.10a6da65eddb@nixpkgs.nixlore.dev>
+In-Reply-To: <249671@nixpkgs.nixlore.dev>
+References: <249671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249671/commits/10a6da65eddbce035afe5d4b7e0a59f57e26fb25
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-bump version, add meta.mainProgram, and other cleanup
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249671
-base-commit: 698e5d9ceab1c673efc2b7eee06e3a375dce8477
+ .../database/beekeeper-studio/default.nix     | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/database/beekeeper-studio/default.nix b/pkgs/development/tools/database/beekeeper-studio/default.nix
+index be53f57cac61..1bf453f4dbcd 100644
+--- a/pkgs/development/tools/database/beekeeper-studio/default.nix
++++ b/pkgs/development/tools/database/beekeeper-studio/default.nix
+@@ -2,27 +2,26 @@
+ 
+ let
+   pname = "beekeeper-studio";
+-  version = "3.6.2";
+-  name = "${pname}-${version}";
++  version = "3.9.20";
+ 
+   src = fetchurl {
+     url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${version}/Beekeeper-Studio-${version}.AppImage";
+     name = "${pname}-${version}.AppImage";
+-    sha512 = "sha512-an4Gqx2mx/rnkLe/LUAz3qRdrqWBcrWcdCiNi8Hz1OKBp1SWN3acU8RppIM0uwlrcBkjnigbbM5DZ2o+svA23A==";
++    hash = "sha512-nUDRWoxN/jH4yRbV89borr6aohldHWjczfQFbsQz5peB8xx/j1x9JuO5IAOK/kYrHX7zRf1bJ0qPlwgLoi+wGg==";
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+-    inherit name src;
++    inherit pname version src;
+   };
+ in
+ appimageTools.wrapType2 {
+-  inherit name src;
++  inherit pname version src;
+ 
+   multiArch = false; # no 32bit needed
+   extraPkgs = pkgs: appimageTools.defaultFhsEnvArgs.multiPkgs pkgs ++ [ pkgs.bash ];
+ 
+   extraInstallCommands = ''
+-    ln -s $out/bin/${name} $out/bin/${pname}
++    ln -s $out/bin/${pname}-${version} $out/bin/${pname}
+     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+     install -m 444 -D ${appimageContents}/${pname}.png \
+       $out/share/icons/hicolor/512x512/apps/${pname}.png
+@@ -30,12 +29,13 @@ appimageTools.wrapType2 {
+       --replace 'Exec=AppRun' 'Exec=${pname}'
+   '';
+ 
+-  meta = with lib; {
+-    description = "Modern and easy to use SQL client for MySQL, Postgres, SQLite, SQL Server, and more. Linux, MacOS, and Windows";
++  meta = {
++    description = "Modern and easy to use SQL client for MySQL, Postgres, SQLite, SQL Server, and more";
+     homepage = "https://www.beekeeperstudio.io";
+     changelog = "https://github.com/beekeeper-studio/beekeeper-studio/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ milogert alexnortung ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ alexnortung eclairevoyant milogert ];
+     platforms = [ "x86_64-linux" ];
++    mainProgram = pname;
+   };
+ }
