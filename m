@@ -1,59 +1,144 @@
-From: "aleksana" <me@aleksana.moe>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch-git: fix make_deterministic_repo in submodules
-Date: Thu, 17 Aug 2023 12:54:54 +0000
-Message-ID: <249733.patch.981754aba87c@nixpkgs.nixlore.dev>
-In-Reply-To: <249733@nixpkgs.nixlore.dev>
-References: <249733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.humanize: 4.7.0 -> 4.8.0
+Date: Thu, 17 Aug 2023 12:55:09 +0000
+Message-ID: <249713.c1682237263@nixpkgs.nixlore.dev>
+In-Reply-To: <249713@nixpkgs.nixlore.dev>
+References: <249713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249733/commits/981754aba87cb66ed37485632e39235e7f6fe381
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249713#issuecomment-1682237263
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchgit/nix-prefetch-git | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 249713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
-index 79ab699bcc25..3027e1532dff 100755
---- a/pkgs/build-support/fetchgit/nix-prefetch-git
-+++ b/pkgs/build-support/fetchgit/nix-prefetch-git
-@@ -256,9 +256,15 @@ make_deterministic_repo(){
-     cd "$repo"
-     # Remove files that contain timestamps or otherwise have non-deterministic
-     # properties.
--    rm -rf .git/logs/ .git/hooks/ .git/index .git/FETCH_HEAD .git/ORIG_HEAD \
--        .git/refs/remotes/origin/HEAD .git/config
--
-+    if [ -f .git ]; then
-+	local dotgit_content=$(<.git)
-+	local dotgit_dir="${dotgit_content#gitdir: }"
-+    else
-+	local dotgit_dir=".git"
-+    fi
-+    pushd "$dotgit_dir"
-+        rm -rf logs/ hooks/ index FETCH_HEAD ORIG_HEAD refs/remotes/origin/HEAD config
-+    popd
-     # Remove all remote branches.
-     git branch -r | while read -r branch; do
-         clean_git branch -rD "$branch"
-@@ -276,7 +282,7 @@ make_deterministic_repo(){
-     # Do a full repack. Must run single-threaded, or else we lose determinism.
-     clean_git config pack.threads 1
-     clean_git repack -A -d -f
--    rm -f .git/config
-+    rm -f "$dotgit_dir/config"
- 
-     # Garbage collect unreferenced objects.
-     # Note: --keep-largest-pack prevents non-deterministic ordering of packs
-@@ -325,7 +331,7 @@ clone_user_rev() {
-         find "$dir" -name .git -print0 | xargs -0 rm -rf
-     else
-         find "$dir" -name .git | while read -r gitdir; do
--            make_deterministic_repo "$(readlink -f "$gitdir/..")"
-+            make_deterministic_repo "$(readlink -f "$(dirname "$gitdir")")"
-         done
-     fi
- }
+  2 packages failed to build:
+
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+
+  121 packages built:
+
+- agda-pkg
+- agda-pkg.dist
+- datalad
+- datalad.dist
+- gnome-keysign
+- gnome-keysign.dist
+- klaus (python310Packages.klaus)
+- klaus.dist (python310Packages.klaus.dist)
+- magic-wormhole (python310Packages.magic-wormhole)
+- magic-wormhole.dist (python310Packages.magic-wormhole.dist)
+- opsdroid
+- opsdroid.dist
+- paperless-ngx
+- pg_activity
+- pg_activity.dist
+- python310Packages.awswrangler
+- python310Packages.awswrangler.dist
+- python310Packages.cassandra-driver
+- python310Packages.cassandra-driver.dist
+- python310Packages.delorean
+- python310Packages.delorean.dist
+- python310Packages.flask-common
+- python310Packages.flask-common.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python310Packages.gehomesdk
+- python310Packages.gehomesdk.dist
+- python310Packages.gekitchen
+- python310Packages.gekitchen.dist
+- python310Packages.gremlinpython
+- python310Packages.gremlinpython.dist
+- python310Packages.heudiconv
+- python310Packages.heudiconv.dist
+- python310Packages.humanize
+- python310Packages.humanize.dist
+- python310Packages.karton-mwdb-reporter
+- python310Packages.karton-mwdb-reporter.dist
+- python310Packages.maya
+- python310Packages.maya.dist
+- python310Packages.mqtt2influxdb
+- python310Packages.mqtt2influxdb.dist
+- python310Packages.mwdblib
+- python310Packages.mwdblib.dist
+- python310Packages.pycron
+- python310Packages.pycron.dist
+- python310Packages.radish-bdd
+- python310Packages.radish-bdd.dist
+- python310Packages.secure
+- python310Packages.secure.dist
+- python310Packages.torchio
+- python310Packages.torchio.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
+- python311Packages.cassandra-driver
+- python311Packages.cassandra-driver.dist
+- python311Packages.delorean
+- python311Packages.delorean.dist
+- python311Packages.flask-common
+- python311Packages.flask-common.dist
+- python311Packages.gehomesdk
+- python311Packages.gehomesdk.dist
+- python311Packages.gekitchen
+- python311Packages.gekitchen.dist
+- python311Packages.gremlinpython
+- python311Packages.gremlinpython.dist
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist
+- python311Packages.humanize
+- python311Packages.humanize.dist
+- python311Packages.karton-mwdb-reporter
+- python311Packages.karton-mwdb-reporter.dist
+- python311Packages.klaus
+- python311Packages.klaus.dist
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole.dist
+- python311Packages.maya
+- python311Packages.maya.dist
+- python311Packages.mqtt2influxdb
+- python311Packages.mqtt2influxdb.dist
+- python311Packages.mwdblib
+- python311Packages.mwdblib.dist
+- python311Packages.pycron
+- python311Packages.pycron.dist
+- python311Packages.radish-bdd
+- python311Packages.radish-bdd.dist
+- python311Packages.secure
+- python311Packages.secure.dist
+- python311Packages.torchio
+- python311Packages.torchio.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
+- terraform-compliance
+- terraform-compliance.dist
+- todoman
+- todoman.dist
+- twtxt
+- twtxt.dist
+- wapiti
+- wapiti.dist
