@@ -1,21 +1,33 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitless: 0.8.8 -> 0.9.17
-Date: Thu, 17 Aug 2023 19:32:01 +0000
-Message-ID: <249787.rc1297651168@nixpkgs.nixlore.dev>
-In-Reply-To: <249787.rc1297650734@nixpkgs.nixlore.dev>
-References: <249787@nixpkgs.nixlore.dev> <249787.rc1297650734@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 19:34:16 +0000
+Message-ID: <249787.rc1297652834@nixpkgs.nixlore.dev>
+In-Reply-To: <249787.patch.51f2cfd303c4@nixpkgs.nixlore.dev>
+References: <249787@nixpkgs.nixlore.dev> <249787.patch.51f2cfd303c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249787#discussion_r1297651168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249787#discussion_r1297652834
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/version-management/gitless/default.nix b/pkgs/applications/version-management/gitless/default.nix
-> @@ -21,6 +21,7 @@ python3.pkgs.buildPythonApplication rec {
->      sh
->      pygit2
->      clint
+> @@ -5,14 +5,14 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+> -    owner = "gitless-vcs";
+> +    owner = "goldstar611";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    hash = "sha256-xo5EWtP2aN8YzP8ro3bnxZwUGUp0PHD0g8hk+Y+gExE=";
+> +    rev = "${version}";
 
-Same for sh: https://github.com/goldstar611/gitless/commit/b4755d742084ab553292a51a19f922665e645c5a#diff-4d7c51b1efe9043e44439a949dfd92e5827321b34082903477fd04876edb7552
+```suggestion
+    rev = version;
+```
+
+> Unnecessary string conversions should be avoided.
+
+See https://ryantm.github.io/nixpkgs/contributing/coding-conventions/
