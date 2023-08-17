@@ -1,48 +1,42 @@
-From: "toastal" <toastal@posteo.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.domain-local-await:_0.2.1_=E2=86=92_1?= =?utf-8?q?.0.0?=
-Date: Thu, 17 Aug 2023 07:04:04 +0000
-Message-ID: <249690.patch.0c99c06748b3@nixpkgs.nixlore.dev>
-In-Reply-To: <249690@nixpkgs.nixlore.dev>
-References: <249690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] commix: 3.7 -> 3.8
+Date: Thu, 17 Aug 2023 07:05:33 +0000
+Message-ID: <249691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249690/commits/0c99c06748b31c64b3b159ac7e330cdac8b934ca
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249691
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/domain-local-await/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/commixproject/commix/compare/refs/tags/v3.7...v3.8
 
-diff --git a/pkgs/development/ocaml-modules/domain-local-await/default.nix b/pkgs/development/ocaml-modules/domain-local-await/default.nix
-index 7d8345ce80fe..e1f11a316766 100644
---- a/pkgs/development/ocaml-modules/domain-local-await/default.nix
-+++ b/pkgs/development/ocaml-modules/domain-local-await/default.nix
-@@ -8,14 +8,14 @@
- 
- buildDunePackage rec {
-   pname = "domain-local-await";
--  version = "0.2.1";
-+  version = "1.0.0";
- 
-   minimalOCamlVersion = "5.0";
-   duneVersion = "3";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-multicore/${pname}/releases/download/${version}/${pname}-${version}.tbz";
--    sha256 = "LQxshVpk9EnO2adGXBamF8Hw8CVTAzJ7W4yKIkSmLm4=";
-+    sha256 = "KijWg0iTSdqbwkXd5Kr3/94urDm8QFSY2lMmGjUuxGo=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -37,7 +37,7 @@ buildDunePackage rec {
-     homepage = "https://github.com/ocaml-multicore/ocaml-${pname}";
-     changelog = "https://github.com/ocaml-multicore/ocaml-${pname}/raw/v${version}/CHANGES.md";
-     description = "A scheduler independent blocking mechanism";
--    license = with lib.licenses; [ bsd0 ];
-+    license = with lib.licenses; [ isc ];
-     maintainers = with lib.maintainers; [ toastal ];
-   };
- }
+Changelog: https://github.com/commixproject/commix/releases/tag/v3.8
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249691
+base-commit: cde2941c60c5bd68e99682af12745978ca4cd0d3
