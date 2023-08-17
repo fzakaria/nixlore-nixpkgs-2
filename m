@@ -1,21 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _7zz: 22.01 -> 23.01
-Date: Thu, 17 Aug 2023 09:42:15 +0000
-Message-ID: <249665.r1582197514@nixpkgs.nixlore.dev>
-In-Reply-To: <249665@nixpkgs.nixlore.dev>
-References: <249665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcifpp: 5.1.0.1 -> 5.1.2
+Date: Thu, 17 Aug 2023 09:43:03 +0000
+Message-ID: <249716.c1681967939@nixpkgs.nixlore.dev>
+In-Reply-To: <249716@nixpkgs.nixlore.dev>
+References: <249716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249665#pullrequestreview-1582197514
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249716#issuecomment-1681967939
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 249716` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks
+  2 packages built:
 
-has cross compile for mingw also been confirmed to still work?
-
-cc: @AtnNn
+- dssp
+- libcifpp
