@@ -1,19 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] win-pvdrivers: unstable-2015-07-01 -> unstable-2023-08-17, win-signed-gplpv-drivers: remove
-Date: Thu, 17 Aug 2023 12:53:59 +0000
-Message-ID: <249701.c1682235666@nixpkgs.nixlore.dev>
-In-Reply-To: <249701@nixpkgs.nixlore.dev>
-References: <249701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timg: 1.5.1 -> 1.5.2
+Date: Thu, 17 Aug 2023 12:54:36 +0000
+Message-ID: <249730.rc1297181822@nixpkgs.nixlore.dev>
+In-Reply-To: <249730.rc1297176721@nixpkgs.nixlore.dev>
+References: <249730@nixpkgs.nixlore.dev> <249730.rc1297176721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249701#issuecomment-1682235666
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249730#discussion_r1297181822
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Huh, what is ofborg up to? "Connection reset by peer"? Why would _that_ happen.
+> diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
+> @@ -1,26 +1,28 @@
+> [...]
+> +, pkg-config
+> +, stb
+> +, qoi
+> +, stdenv
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
 
-Looks like [web.archive.org throttles the HTTP calls and may arbitrary closes the connection](https://github.com/brave/brave-browser/issues/3437#issuecomment-584234756) when an HTTP client makes too many requests to the web.archive.org server.
-
-EDIT: Added curlOpts option to fetchUrl to add retry and backoff delay.
+Yes, it was you pointing me to it in my [last PR](https://github.com/NixOS/nixpkgs/pull/245990) :)
