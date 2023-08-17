@@ -1,26 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 15.2.0 -> 15.4.0
-Date: Thu, 17 Aug 2023 19:56:00 +0000
-Message-ID: <249732.r1583368503@nixpkgs.nixlore.dev>
-In-Reply-To: <249732@nixpkgs.nixlore.dev>
-References: <249732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [WIP] texlive: change TeX Live packages into attribute sets instead of lists
+Date: Thu, 17 Aug 2023 19:59:46 +0000
+Message-ID: <249803.rc1297680335@nixpkgs.nixlore.dev>
+In-Reply-To: <249803.patch.4e99de955c67@nixpkgs.nixlore.dev>
+References: <249803@nixpkgs.nixlore.dev> <249803.patch.4e99de955c67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249732#pullrequestreview-1583368503
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249803#discussion_r1297680335
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/sagetex/default.nix b/pkgs/misc/sagetex/default.nix
+> @@ -29,10 +29,8 @@ stdenv.mkDerivation (finalAttrs: rec {
+> [...]
+>    '';
+>  
+> -  passthru = {
+> -    tlType = "run";
+> -    pkgs = [ finalAttrs.finalPackage ];
+> -  };
+> +  # for texlive.combine, insist that this is a "tex" output, even if it is "out"
+> +  passthru.tlOutputName = "tex";
 
-Result of nixpkgs-review pr 249732 run on x86_64-linux 1
-
-4 packages built:
-
-- python310Packages.plaid-python
-- python310Packages.plaid-python.dist
-- python311Packages.plaid-python
-- python311Packages.plaid-python.dist
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Uff, this is not enough yet – `texlive.combine` really wants to see the `.tex` attribute. Very annoying that `mkDerivation` errors out `outputs` does not contain `"out"` or `"dev"`, otherwise `outputs = [ "tex" ]"` would solve the problem.
