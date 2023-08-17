@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roadrunner: init at 2023.2.2
-Date: Wed, 16 Aug 2023 09:12:21 +0000
-Message-ID: <227144.merged.1692177141@nixpkgs.nixlore.dev>
-In-Reply-To: <227144@nixpkgs.nixlore.dev>
-References: <227144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bowtie2: fix build on aarch64
+Date: Thu, 17 Aug 2023 10:36:25 +0000
+Message-ID: <227090.rc1297036460@nixpkgs.nixlore.dev>
+In-Reply-To: <227090.patch.056f9e21c08d@nixpkgs.nixlore.dev>
+References: <227090@nixpkgs.nixlore.dev> <227090.patch.056f9e21c08d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227144
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227090#discussion_r1297036460
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15200d6689859274341c60b41c48fa4af73b3051.
+> diff --git a/pkgs/applications/science/biology/bowtie2/default.nix b/pkgs/applications/science/biology/bowtie2/default.nix
+> @@ -8,19 +8,37 @@ stdenv.mkDerivation rec {
+> [...]
+>      description = "An ultrafast and memory-efficient tool for aligning sequencing reads to long reference sequences";
+> -    license = licenses.gpl3;
+> +    license = licenses.gpl3Plus;
+>      homepage = "http://bowtie-bio.sf.net/bowtie2";
+> +    changelog = "https://github.com/BenLangmead/bowtie2/releases/tag/v${version}";
+>      maintainers = with maintainers; [ rybern ];
+>      platforms = platforms.all;
+> -    broken = stdenv.isAarch64; # only x86 is supported
+
+doesn't build on aarch64-linux, maybe mark as broken on `stdenv.isAarch64 && stdenv.isLinux` ?
