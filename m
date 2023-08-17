@@ -1,27 +1,27 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemacrawler: init at 16.20.4
-Date: Thu, 17 Aug 2023 12:06:57 +0000
-Message-ID: <247912.rc1297125551@nixpkgs.nixlore.dev>
-In-Reply-To: <247912.rc1297078626@nixpkgs.nixlore.dev>
-References: <247912@nixpkgs.nixlore.dev> <247912.rc1297078626@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
+Date: Thu, 17 Aug 2023 13:22:21 +0000
+Message-ID: <247766.c1682279291@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247912#discussion_r1297125551
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1682279291
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/schemacrawler/default.nix b/pkgs/development/tools/schemacrawler/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -r {config,lib} $out/
-> +
-> +    makeWrapper ${jre}/bin/java $out/bin/schemacrawler \
-> +      --add-flags "-cp $out/lib/*:$out/config" \
-> +      --add-flags schemacrawler.Main
-> +  '';
+gnome-contacts will need Vala 0.56.11 (that contains [this commit](https://gitlab.gnome.org/GNOME/vala/-/commit/bac7c570dccb056e917aef93b4343382be2aef34)) to build, I think I might squash & rebase this branch and add new mass-rebuilds **no earlier than** next week.
 
-Thanks, fixed!
+```
+../src/contacts-store.vala:176.5-176.34: error: The name `section_sorter' does not exist in the context of `Gtk.SortListModel' (gtk4)
+  176 |     this.sort_model.section_sorter = new IndividualSectionSorter ();
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                                  
+../src/contacts-store.vala:52.3-52.38: note: `sort_model' was declared here
+   52 |   private Gtk.SortListModel sort_model;
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+Compilation failed: 1 error(s), 0 warning(s)
+```
+
+Edit: We should have latest Vala now.
