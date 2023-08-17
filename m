@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: 0.6.27 -> 0.6.30
-Date: Thu, 17 Aug 2023 01:29:02 +0000
-Message-ID: <249097.r1581632961@nixpkgs.nixlore.dev>
-In-Reply-To: <249097@nixpkgs.nixlore.dev>
-References: <249097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docutils: 0.19 -> 0.20.1
+Date: Thu, 17 Aug 2023 01:40:13 +0000
+Message-ID: <249518.merged.1692236413@nixpkgs.nixlore.dev>
+In-Reply-To: <249518@nixpkgs.nixlore.dev>
+References: <249518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249097#pullrequestreview-1581632961
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249518
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into staging as 7a66021a60ebc14b62085e06464adc994f453215.
