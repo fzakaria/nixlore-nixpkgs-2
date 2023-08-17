@@ -1,31 +1,43 @@
-From: "Hugh O'Brien" <github@hughobrien.ie>
+From: "coxde" <coxde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/restic: wait for network-online for timed backups
-Date: Thu, 17 Aug 2023 11:05:33 +0000
-Message-ID: <249726.patch.a08d69ba6322@nixpkgs.nixlore.dev>
-In-Reply-To: <249726@nixpkgs.nixlore.dev>
-References: <249726@nixpkgs.nixlore.dev>
+Subject: `apx` is not working on NixOS
+Date: Thu, 17 Aug 2023 11:07:04 +0000
+Message-ID: <249727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249726/commits/a08d69ba6322ebb2a2cd3dec4b5b6919f335bc29
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249727
+X-GitHub-Login: coxde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/restic.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Describe the bug
+When I run `apx` on NixOS, the output shows `Unsupported setup detected, set a default distro and package manager in the config file`.
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index 1620770e5b56..6f4cbab81726 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -333,6 +333,8 @@ in
-               backup.rcloneConfig);
-             path = [ pkgs.openssh ];
-             restartIfChanged = false;
-+            wants = [ "network-online.target" ];
-+            after = [ "network-online.target" ];
-             serviceConfig = {
-               Type = "oneshot";
-               ExecStart = (optionals (backupPaths != "") [ "${resticCmd} backup ${concatStringsSep " " (backup.extraBackupArgs ++ excludeFlags)} ${backupPaths}" ])
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run `apx` in terminal.
+2. output shows `Unsupported setup detected, set a default distro and package manager in the config file`.
+
+### Expected behavior
+It should find the config.json file in $out/etc/apx/config.json and run as expected.
+
+### Additional context
+I'm not very familiar with NixOS, but it seems that apx will look for config.json in /usr/share/apx/. But NixOS won't follow FHS, the config.json is located in $out/etc/apx/config.json. Related issue: https://github.com/Vanilla-OS/apx/issues/238
+
+### Notify maintainers
+Thank you! @dit7ya @fabaff
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.10, NixOS, 23.11 (Tapir), 23.11.20230816.caac0eb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249727
