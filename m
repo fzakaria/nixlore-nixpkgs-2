@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "jesopo" <jesopo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] chromium: 115.0.5790.170 -> 116.0.5845.96
-Date: Thu, 17 Aug 2023 20:42:43 +0000
-Message-ID: <249789.merged.1692304963@nixpkgs.nixlore.dev>
-In-Reply-To: <249789@nixpkgs.nixlore.dev>
-References: <249789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.irctokens: 2.0.1 -> 2.0.2, python3Packages.ircstates: 0.11.8 -> 0.12.1, python3Packages.ircrobots: 0.4.6 -> 0.6.6
+Date: Thu, 17 Aug 2023 20:43:00 +0000
+Message-ID: <249740.rc1297719760@nixpkgs.nixlore.dev>
+In-Reply-To: <249740.rc1297349508@nixpkgs.nixlore.dev>
+References: <249740@nixpkgs.nixlore.dev> <249740.rc1297349508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249789
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249740#discussion_r1297719760
+X-GitHub-Login: jesopo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 7cecae301f669df2eafa3cfefa819f3418c8eac7.
+> diff --git a/pkgs/development/python-modules/ircstates/default.nix b/pkgs/development/python-modules/ircstates/default.nix
+> @@ -4,24 +4,33 @@
+> [...]
+> +    sed -iE 's/freezegun.*/freezegun/' requirements.txt
+> +    sed -iE 's/cachetools.*/cachetools/' requirements.txt
+> +  '';
+> +
+>    propagatedBuildInputs = [
+>      irctokens
+>      pendulum
+> +    freezegun
+
+I'll fix after cccamp
