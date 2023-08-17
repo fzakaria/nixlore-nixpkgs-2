@@ -1,87 +1,27 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buzz: init at 1.6.0
-Date: Thu, 17 Aug 2023 03:07:26 +0000
-Message-ID: <249666.patch.ad5972eab182@nixpkgs.nixlore.dev>
-In-Reply-To: <249666@nixpkgs.nixlore.dev>
-References: <249666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] textual-paint: init at 0.1.0
+Date: Thu, 17 Aug 2023 03:08:19 +0000
+Message-ID: <249623.rc1296624564@nixpkgs.nixlore.dev>
+In-Reply-To: <249623.patch.7cd096dbc5a5@nixpkgs.nixlore.dev>
+References: <249623@nixpkgs.nixlore.dev> <249623.patch.7cd096dbc5a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249666/commits/ad5972eab182a7d261a3e546543b9c4001fd49bb
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249623#discussion_r1296624564
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/buzz/default.nix   | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/applications/networking/mailreaders/buzz/default.nix
+> diff --git a/pkgs/applications/graphics/textual-paint/default.nix b/pkgs/applications/graphics/textual-paint/default.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +, fetchpatch
+> +}:
+> +
+> +let
+> +  python = python3.override {
+> +    packageOverrides = _: super: {
+> +      pillow = super.pillow.overridePythonAttrs rec {
+> +        version = "9.5.0";
 
-diff --git a/pkgs/applications/networking/mailreaders/buzz/default.nix b/pkgs/applications/networking/mailreaders/buzz/default.nix
-new file mode 100644
-index 000000000000..25ce35e5a79f
---- /dev/null
-+++ b/pkgs/applications/networking/mailreaders/buzz/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, pkg-config
-+, cairo
-+, glib
-+, gtk3
-+, openssl
-+, pango
-+, testers
-+, buzz
-+}:
-+
-+rustPlatform.buildRustPackage rec{
-+  pname = "buzz";
-+  version = "1.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jonhoo";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-k3tAZ88ppG9eas2LPLN/RiTCAoQ1FxoVtZFiAbaj8+o=";
-+  };
-+
-+  cargoHash = "sha256-zGRS4XuDGDsuvc/JIzVqROkvuEtIoJn3XPdWZwNUM9s=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    cairo
-+    glib
-+    gtk3
-+    openssl
-+    pango
-+  ];
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = buzz;
-+  };
-+
-+  meta = with lib; {
-+    description = "A simple system tray application for notifying about unseen e-mail";
-+    homepage = "https://github.com/jonhoo/buzz";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = with maintainers; [ aaronjheng ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 259afb8a52cd..3f04c3d79f83 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20599,6 +20599,8 @@ with pkgs;
- 
-   bulletml = callPackage ../development/libraries/bulletml { };
- 
-+  buzz = callPackage ../applications/networking/mailreaders/buzz { };
-+
-   bwidget = callPackage ../development/libraries/bwidget { };
- 
-   bzrtp = callPackage ../development/libraries/bzrtp { };
+There are other applications that call for older `pillow` versions. For example, I [proposed adding a patch](https://github.com/NixOS/nixpkgs/pull/247618/files#diff-abf89f4398bd57d38105975edb6f1aaf6671b588eadedb84f6dd7b4f59a4bfb2) to another application to point it at `10.0.0`. Would it be better to add a `pillow_950` to `python3Packages`?
