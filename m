@@ -1,144 +1,91 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.humanize: 4.7.0 -> 4.8.0
-Date: Thu, 17 Aug 2023 12:55:09 +0000
-Message-ID: <249713.c1682237263@nixpkgs.nixlore.dev>
-In-Reply-To: <249713@nixpkgs.nixlore.dev>
-References: <249713@nixpkgs.nixlore.dev>
+Subject: Re: Caddyfile gets created differently in unstable compared to 23.05
+Date: Thu, 17 Aug 2023 12:55:18 +0000
+Message-ID: <249698.c1682237467@nixpkgs.nixlore.dev>
+In-Reply-To: <249698@nixpkgs.nixlore.dev>
+References: <249698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249713#issuecomment-1682237263
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249698#issuecomment-1682237467
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+What I've got (with the extra stuff snipped out) is:
 
-  2 packages failed to build:
+`flake.nix`:
+```nix
+{
+  description = "A nix expression to build System";
 
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.05-small";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable-small";
+    composer2nix-src = {
+      url = "github:svanderburg/composer2nix/v0.0.6";
+      flake = false;
+    };
+  };
 
-  121 packages built:
+  outputs = { self, nixpkgs, nixpkgs-unstable, composer2nix-src }@inputs:
+  let
+    system = "x86_64-linux";
+    composer-overlay = final: prev: {
+      composer2nix = with final; callPackage
+        (composer2nix-src.outPath + "/default.nix") { };
+    };
+    unstable-overlay = final: prev: {
+      unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = true;
+      };
+    };
+    overlays = [
+      (import ./overlays)
+      composer-overlay
+      unstable-overlay
+    ];
+    pkgs = import nixpkgs {
+      inherit system overlays;
+      config.allowUnfree = true;
+    };
+  in {
+    nixosConfigurations.vulcan = nixpkgs.lib.nixosSystem {
+      inherit system;
+      inherit pkgs;
+      specialArgs = inputs;
+      modules = [
+        ./caddy.nix
+      ];
+    };
+  };
+}
+```
+`caddy.nix`:
+```nix
+{ lib, config, pkgs, nixpkgs-unstable, ... }:
+let
+  kodi-template = pkgs.writeTextFile {
+    name = "kodi-template.html";
+    text = builtins.readFile ./kodi-template.html;
+  };
+in
+{
+  disabledModules = [ "services/web-servers/caddy/default.nix" ];
+  imports = [ "${nixpkgs-unstable}/nixos/modules/services/web-servers/caddy/default.nix" ];
+  services.caddy = {
+    enable = true;
+    package = pkgs.unstable.caddy;
+    globalConfig = builtins.readFile ./global-caddy.conf;
+    extraConfig = builtins.readFile ./extra-caddy.conf;
 
-- agda-pkg
-- agda-pkg.dist
-- datalad
-- datalad.dist
-- gnome-keysign
-- gnome-keysign.dist
-- klaus (python310Packages.klaus)
-- klaus.dist (python310Packages.klaus.dist)
-- magic-wormhole (python310Packages.magic-wormhole)
-- magic-wormhole.dist (python310Packages.magic-wormhole.dist)
-- opsdroid
-- opsdroid.dist
-- paperless-ngx
-- pg_activity
-- pg_activity.dist
-- python310Packages.awswrangler
-- python310Packages.awswrangler.dist
-- python310Packages.cassandra-driver
-- python310Packages.cassandra-driver.dist
-- python310Packages.delorean
-- python310Packages.delorean.dist
-- python310Packages.flask-common
-- python310Packages.flask-common.dist
-- python310Packages.flower
-- python310Packages.flower.dist
-- python310Packages.gehomesdk
-- python310Packages.gehomesdk.dist
-- python310Packages.gekitchen
-- python310Packages.gekitchen.dist
-- python310Packages.gremlinpython
-- python310Packages.gremlinpython.dist
-- python310Packages.heudiconv
-- python310Packages.heudiconv.dist
-- python310Packages.humanize
-- python310Packages.humanize.dist
-- python310Packages.karton-mwdb-reporter
-- python310Packages.karton-mwdb-reporter.dist
-- python310Packages.maya
-- python310Packages.maya.dist
-- python310Packages.mqtt2influxdb
-- python310Packages.mqtt2influxdb.dist
-- python310Packages.mwdblib
-- python310Packages.mwdblib.dist
-- python310Packages.pycron
-- python310Packages.pycron.dist
-- python310Packages.radish-bdd
-- python310Packages.radish-bdd.dist
-- python310Packages.secure
-- python310Packages.secure.dist
-- python310Packages.torchio
-- python310Packages.torchio.dist
-- python311Packages.awswrangler
-- python311Packages.awswrangler.dist
-- python311Packages.cassandra-driver
-- python311Packages.cassandra-driver.dist
-- python311Packages.delorean
-- python311Packages.delorean.dist
-- python311Packages.flask-common
-- python311Packages.flask-common.dist
-- python311Packages.gehomesdk
-- python311Packages.gehomesdk.dist
-- python311Packages.gekitchen
-- python311Packages.gekitchen.dist
-- python311Packages.gremlinpython
-- python311Packages.gremlinpython.dist
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python311Packages.humanize
-- python311Packages.humanize.dist
-- python311Packages.karton-mwdb-reporter
-- python311Packages.karton-mwdb-reporter.dist
-- python311Packages.klaus
-- python311Packages.klaus.dist
-- python311Packages.magic-wormhole
-- python311Packages.magic-wormhole.dist
-- python311Packages.maya
-- python311Packages.maya.dist
-- python311Packages.mqtt2influxdb
-- python311Packages.mqtt2influxdb.dist
-- python311Packages.mwdblib
-- python311Packages.mwdblib.dist
-- python311Packages.pycron
-- python311Packages.pycron.dist
-- python311Packages.radish-bdd
-- python311Packages.radish-bdd.dist
-- python311Packages.secure
-- python311Packages.secure.dist
-- python311Packages.torchio
-- python311Packages.torchio.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- tahoe-lafs
-- tahoe-lafs.dist
-- tahoe-lafs.doc
-- tahoe-lafs.info
-- terraform-compliance
-- terraform-compliance.dist
-- todoman
-- todoman.dist
-- twtxt
-- twtxt.dist
-- wapiti
-- wapiti.dist
+    virtualHosts."<host1>".extraConfig = builtins.replaceStrings
+    [ "@kodi-template@" ] [ "${kodi-template}" ] (builtins.readFile
+    ./xyz-caddy.conf);
+
+    virtualHosts."<host2>".extraConfig = builtins.readFile ./abc-caddy.conf;
+  };
+}
+```
+The custom overlay does not change caddy in any way.
