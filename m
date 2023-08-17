@@ -1,44 +1,71 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] input-remapper: 1.5.0 -> 2.0.1
-Date: Thu, 17 Aug 2023 17:18:37 +0000
-Message-ID: <249777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] input-remapper: 1.5.0 -> 2.0.1
+Date: Thu, 17 Aug 2023 17:18:38 +0000
+Message-ID: <249777.patch.135690307d28@nixpkgs.nixlore.dev>
+In-Reply-To: <249777@nixpkgs.nixlore.dev>
+References: <249777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249777/commits/135690307d28b6fecf7d756f98afbf1db770150a
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Corrected data path replacement ~~and moved to python 3.10 as pydbus
-doesn't support 3.11~~
+Corrected data path replacement
+
+Updated test for new UI
 
 https://github.com/sezanzeb/input-remapper/releases/tag/2.0.0
 https://github.com/sezanzeb/input-remapper/releases/tag/2.0.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249777
-base-commit: fccf09d1720ff8871353d0b4f93f8e301089a68e
+ nixos/tests/input-remapper.nix                     |  5 +++--
+ pkgs/tools/inputmethods/input-remapper/default.nix | 10 +++++-----
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/input-remapper.nix b/nixos/tests/input-remapper.nix
+index 1b0350063f7f..2ef55a01b290 100644
+--- a/nixos/tests/input-remapper.nix
++++ b/nixos/tests/input-remapper.nix
+@@ -46,7 +46,8 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       machine.execute("su - sybil -c input-remapper-gtk >&2 &")
+ 
+       machine.wait_for_text("Input Remapper")
+-      machine.wait_for_text("Preset")
+-      machine.wait_for_text("Change Key")
++      machine.wait_for_text("Device")
++      machine.wait_for_text("Presets")
++      machine.wait_for_text("Editor")
+     '';
+   })
+diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+index ff2a7363d90e..04f8c7f74c15 100644
+--- a/pkgs/tools/inputmethods/input-remapper/default.nix
++++ b/pkgs/tools/inputmethods/input-remapper/default.nix
+@@ -33,21 +33,21 @@
+ let
+   maybeXmodmap = lib.optional withXmodmap xmodmap;
+ in
+-(buildPythonApplication {
++(buildPythonApplication rec {
+   pname = "input-remapper";
+-  version = "1.5.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+-    rev = "e31a1b2bc5d23fe13130afcc242063196335399f";
+     owner = "sezanzeb";
+     repo = "input-remapper";
+-    hash = "sha256-KPQLgXSonuOgphagYN2JN+CMIpmjTIPUTCqOPDk0UYU=";
++    rev = version;
++    hash = "sha256-rwlVGF/cWSv6Bsvhrs6nMDQ8avYT80aasrhWyQv55/A=";
+   };
+ 
+   postPatch = ''
+     # fix FHS paths
+     substituteInPlace inputremapper/configs/data.py \
+-      --replace "/usr/share/input-remapper"  "$out/usr/share/input-remapper"
++      --replace "/usr/share"  "$out/usr/share"
+   '' + lib.optionalString withDebugLogLevel ''
+     # if debugging
+     substituteInPlace inputremapper/logger.py --replace "logger.setLevel(logging.INFO)"  "logger.setLevel(logging.DEBUG)"
