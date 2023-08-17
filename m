@@ -1,31 +1,46 @@
-From: "Niki4tap" <rombiklol2@gmail.com>
+From: "peacememories" <peacememories@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwm: use correct hash in example
-Date: Thu, 17 Aug 2023 18:19:49 +0000
-Message-ID: <249788.patch.bd0b732befcc@nixpkgs.nixlore.dev>
-In-Reply-To: <249788@nixpkgs.nixlore.dev>
-References: <249788@nixpkgs.nixlore.dev>
+Subject: Re: Trying to cross-compile with buildRustPackage from macOS fails.
+Date: Thu, 17 Aug 2023 18:21:25 +0000
+Message-ID: <249679.c1682757652@nixpkgs.nixlore.dev>
+In-Reply-To: <249679@nixpkgs.nixlore.dev>
+References: <249679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249788/commits/bd0b732befccb5dc1ecccef1df1f29bb5902479f
-X-GitHub-Login: Niki4tap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249679#issuecomment-1682757652
+X-GitHub-Login: peacememories
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/window-managers/dwm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Update - I tried `fenix` and `naersk` for cross compiling and I've gotten further, but now I'm stuck again. The project I am building depends on libsqlite3, and therefore fails with `/nix/store/l358blr4dfgb3arympc0a88n531f6pj4-x86_64-unknown-linux-musl-binutils-2.40/bin/x86_64-unknown-linux-musl-ld: cannot find -lsqlite3: No such file or directory`.
+I tried adding `buildInputs = [pkgs.pkgsCross.musl64.sqlite];` to the naersk definition, but this does not seem to help.
 
-diff --git a/nixos/modules/services/x11/window-managers/dwm.nix b/nixos/modules/services/x11/window-managers/dwm.nix
-index 1881826944aa..e114f2e26b17 100644
---- a/nixos/modules/services/x11/window-managers/dwm.nix
-+++ b/nixos/modules/services/x11/window-managers/dwm.nix
-@@ -24,7 +24,7 @@ in
-             patches = [
-               (super.fetchpatch {
-                 url = "https://dwm.suckless.org/patches/steam/dwm-steam-6.2.diff";
--                sha256 = "1ld1z3fh6p5f8gr62zknx3axsinraayzxw3rz1qwg73mx2zk5y1f";
-+                sha256 = "sha256-f3lffBjz7+0Khyn9c9orzReoLTqBb/9gVGshYARGdVc=";
-               })
-             ];
-           })
+Full default.nix
+```nix
+{pkgs ? import <nixpkgs> {}}: let
+  fenix = builtins.getFlake "github:nix-community/fenix/monthly";
+  naersk = builtins.getFlake "github:nix-community/naersk";
+  target = "x86_64-unknown-linux-musl";
+  toolchain = with fenix.packages.${builtins.currentSystem};
+    combine [
+      minimal.cargo
+      minimal.rustc
+      targets.${target}.latest.rust-std
+    ];
+in
+  (naersk.lib.${builtins.currentSystem}.override {
+    cargo = toolchain;
+    rustc = toolchain;
+  })
+  .buildPackage {
+    src = ./.;
+    buildInputs = [
+      pkgs.pkgsCross.musl64.sqlite
+    ];
+    CARGO_BUILD_TARGET = target;
+    CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_LINKER = let
+      inherit (pkgs.pkgsCross.musl64.stdenv) cc;
+    in "${cc}/bin/${cc.targetPrefix}cc";
+  }
+```
+Of course I'd love to get `buildRustPackage` working fully, but in the meantime getting the naersk workflow running would be very helpful.
