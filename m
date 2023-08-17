@@ -1,17 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-workspaces: 0.2.43 -> 0.2.44
-Date: Thu, 17 Aug 2023 07:08:04 +0000
-Message-ID: <249657.r1581923281@nixpkgs.nixlore.dev>
-In-Reply-To: <249657@nixpkgs.nixlore.dev>
-References: <249657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.3.366 -> 2.4.1
+Date: Thu, 17 Aug 2023 07:08:22 +0000
+Message-ID: <249689.c1681746555@nixpkgs.nixlore.dev>
+In-Reply-To: <249689@nixpkgs.nixlore.dev>
+References: <249689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249657#pullrequestreview-1581923281
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249689#issuecomment-1681746555
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 249689` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+  2 packages built:
+
+- checkov
+- checkov.dist
