@@ -1,40 +1,80 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bamtools: init at 2.5.2
-Date: Thu, 17 Aug 2023 15:30:27 +0000
-Message-ID: <249755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bamtools: init at 2.5.2
+Date: Thu, 17 Aug 2023 15:30:28 +0000
+Message-ID: <249755.patch.5462f67cc8d1@nixpkgs.nixlore.dev>
+In-Reply-To: <249755@nixpkgs.nixlore.dev>
+References: <249755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249755/commits/5462f67cc8d1d9efa9ddc75c34e22a6e9405d9ee
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-C++ API & command-line toolkit for working with BAM data
-homepage: https://github.com/pezmaster31/bamtools
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249755
-base-commit: bfa55aa7f95d58df8d319f7d5c3b4aa8fe5f868f
+ .../science/biology/bamtools/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/bamtools/default.nix
+
+diff --git a/pkgs/applications/science/biology/bamtools/default.nix b/pkgs/applications/science/biology/bamtools/default.nix
+new file mode 100644
+index 000000000000..05373dafd381
+--- /dev/null
++++ b/pkgs/applications/science/biology/bamtools/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, jsoncpp
++, pkg-config
++, zlib
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bamtools";
++  version = "2.5.2";
++
++  src = fetchFromGitHub {
++    owner = "pezmaster31";
++    repo = "bamtools";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-l2DmA4P1kPneTCL9YVACE6LcQHT0F+mufPyM69VkksE=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    jsoncpp
++    zlib
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "C++ API & command-line toolkit for working with BAM data";
++    homepage = "https://github.com/pezmaster31/bamtools";
++    changelog = "https://github.com/pezmaster31/bamtools/releases/tag/${finalAttrs.src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ natsukium ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e84c8e7d19d2..d94b06b4515f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38663,6 +38663,8 @@ with pkgs;
+ 
+   archimedes = callPackage ../applications/science/electronics/archimedes { };
+ 
++  bamtools = callPackage ../applications/science/biology/bamtools { };
++
+   bayescan = callPackage ../applications/science/biology/bayescan { };
+ 
+   bedops = callPackage ../applications/science/biology/bedops { };
