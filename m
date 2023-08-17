@@ -1,15 +1,17 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: failed to create symbolic link '/nix/store/2qywk18bv432ca2znk21964hbm1xkl41-user-units/xdg-desktop-portal-hyprland.service': File exists
-Date: Thu, 17 Aug 2023 14:54:47 +0000
-Message-ID: <249645.c1682431602@nixpkgs.nixlore.dev>
-In-Reply-To: <249645@nixpkgs.nixlore.dev>
-References: <249645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: pie for darwin builds
+Date: Thu, 17 Aug 2023 14:54:54 +0000
+Message-ID: <249722.r1582818241@nixpkgs.nixlore.dev>
+In-Reply-To: <249722@nixpkgs.nixlore.dev>
+References: <249722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249645#issuecomment-1682431602
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249722#pullrequestreview-1582818241
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe your browser doesn't have pipewire and ozone enabled.
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
