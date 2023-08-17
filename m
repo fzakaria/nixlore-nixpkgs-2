@@ -1,40 +1,35 @@
-From: "jacbart" <jacbart@users.noreply.github.com>
+From: "Jack Bartlett" <jacbart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: add jacbart
-Date: Thu, 17 Aug 2023 15:15:00 +0000
-Message-ID: <249754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: add jacbart
+Date: Thu, 17 Aug 2023 15:15:01 +0000
+Message-ID: <249754.patch.c280139e3600@nixpkgs.nixlore.dev>
+In-Reply-To: <249754@nixpkgs.nixlore.dev>
+References: <249754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249754/commits/c280139e3600244d09c880b36abb6e511057a4e1
 X-GitHub-Login: jacbart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-added in new maintainer jacbart
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249754
-base-commit: bfa55aa7f95d58df8d319f7d5c3b4aa8fe5f868f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9140acf8572e..f86a1ff5cc1a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7525,6 +7525,12 @@
+     github = "j4m3s-s";
+     githubId = 9413812;
+   };
++  jacbart = {
++    name = "Jack Bartlett";
++    email = "jacbart@gmail.com";
++    github = "jacbart";
++    githubId = 7909687;
++  };
+   jacfal = {
+     name = "Jakub Pravda";
+     email = "me@jakubpravda.net";
