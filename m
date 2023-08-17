@@ -1,13 +1,13 @@
-From: "Avaq" <Avaq@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Thu, 17 Aug 2023 15:58:36 +0000
-Message-ID: <249297.rc1297431265@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 16:22:13 +0000
+Message-ID: <249297.rc1297456948@nixpkgs.nixlore.dev>
 In-Reply-To: <249297.rc1297128398@nixpkgs.nixlore.dev>
 References: <249297@nixpkgs.nixlore.dev> <249297.rc1297128398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1297431265
-X-GitHub-Login: Avaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1297456948
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  platform = selected.platform;
 > +}
 
-Maybe ofborg is evaluating our `src` property for all systems, even though it has no intention of actually instantiating the derivation on the systems that aren't supported?
+that shouldn't happen though, nix evaluation is lazy and so nothing that isn't used is evaluated. ofborg is evaluating because it wants to use it.
+We are missing something.
+I'm going to run a few tests this weekend.
