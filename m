@@ -1,17 +1,20 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Added the latest version of Exodus and hash.
-Date: Thu, 17 Aug 2023 19:19:27 +0000
-Message-ID: <249797.c1682831853@nixpkgs.nixlore.dev>
-In-Reply-To: <249797@nixpkgs.nixlore.dev>
-References: <249797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] get_iplayer: bugfix for darwin
+Date: Thu, 17 Aug 2023 20:02:48 +0000
+Message-ID: <249804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797#issuecomment-1682831853
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249804
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, you seemed to have based this PR on the wrong branch and did ping *a lot* of people. Therefore I've closed the PR.
+Bot-based backport to `release-23.05`, triggered by a label in #249617.
 
-Check the contribution guidelines on how to create pull requests: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249804
+base-commit: 975abfd94bda599abc9a9bb4903a542c778a3ef9
