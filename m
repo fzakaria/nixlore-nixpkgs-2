@@ -1,15 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] win-qemu: remove
-Date: Thu, 17 Aug 2023 00:29:15 +0000
-Message-ID: <249608.c1681434101@nixpkgs.nixlore.dev>
-In-Reply-To: <249608@nixpkgs.nixlore.dev>
-References: <249608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] libxisf: 0.2.8 -> 0.2.9
+Date: Thu, 17 Aug 2023 00:30:39 +0000
+Message-ID: <249652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249608#issuecomment-1681434101
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249652
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can we maybe get rid of even more in `pkgs/applications/virtualization/driver`? `win-spice`?
+Bot-based backport to `release-23.05`, triggered by a label in #249531.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249652
+base-commit: edf586f399ddb6aef26edc2df3aa843e97a2ddc1
