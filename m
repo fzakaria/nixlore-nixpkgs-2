@@ -1,16 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alexprivalov" <alexprivalov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
-Date: Thu, 17 Aug 2023 08:40:56 +0000
-Message-ID: <249297.c1681875393@nixpkgs.nixlore.dev>
-In-Reply-To: <249297@nixpkgs.nixlore.dev>
-References: <249297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] twingate: 1.0.83 -> 2023.227.93198
+Date: Thu, 17 Aug 2023 08:44:01 +0000
+Message-ID: <249324.c1681879577@nixpkgs.nixlore.dev>
+In-Reply-To: <249324@nixpkgs.nixlore.dev>
+References: <249324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#issuecomment-1681875393
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249324#issuecomment-1681879577
+X-GitHub-Login: alexprivalov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never worked with cuda in binary, but what about setting rpath like in tensorflow-bin?
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/tensorflow/bin.nix
+@Kranzes Hi! Could you please merge PR? Now it is ready.
+I returned back `unpackCmd = "mkdir root ; dpkg-deb -x $curSrc root";`, 'cause otherwise I wan't able to install program.
+The same build number in versions(in nix file and output of `twingate version`) will be in next PR - it is implemented, but wasn't included in this release.
+
+Thank you in advance.
