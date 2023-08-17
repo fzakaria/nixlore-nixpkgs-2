@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jleightcap" <jleightcap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] {lcrq,librecast,lcsync}: init at {0.1.0, 0.7-RC3, 0.2.1}
-Date: Thu, 17 Aug 2023 20:31:31 +0000
-Message-ID: <248437.rc1297709328@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 23:25:14 +0000
+Message-ID: <248437.rc1297842281@nixpkgs.nixlore.dev>
 In-Reply-To: <248437.rc1295303401@nixpkgs.nixlore.dev>
 References: <248437@nixpkgs.nixlore.dev> <248437.rc1295303401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248437#discussion_r1297709328
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248437#discussion_r1297842281
+X-GitHub-Login: jleightcap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,24 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ albertchae aynish DMills27 jasonodoom jleightcap ];
 > +    platforms = lib.platforms.gnu;
 
-This should definitely go upstream, but maybe try
+With this patch, the error moves later in the linker:
 
-```nix
-postPatch = lib.optionalString stdenv.isDarwin ''
-  substituteInPlace src/Makefile.in \
-    --replace .so .dylib \
-    --replace -soname -install_name
-'';
 ```
+error: builder for '/nix/store/dkqhsk2nr00n7dkxz18d7djz6lnlqlff-lcrq.drv' failed with exit code 2;
+       last 10 log lines:
+       >       _rq_oti_T in lcrq.o
+       >   "_htobe32", referenced from:
+       >       _rq_oti in lcrq.o
+       >   "_htobe64", referenced from:
+       >       _rq_oti in lcrq.o
+       > ld: symbol(s) not found for architecture arm64
+       > clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+       > make[1]: *** [Makefile:29: liblcrq.so] Error 1
+       > make[1]: Leaving directory '/private/tmp/nix-build-lcrq.drv-0/source/src'
+       > make: *** [Makefile:41: src] Error 2
+       For full logs, run 'nix log /nix/store/dkqhsk2nr00n7dkxz18d7djz6lnlqlff-lcrq.drv'.
+```
+
+We're punting on Darwin support for the moment, contacted upstream (we're not even sure if support is even intended!): https://todo.sr.ht/~librecast/lcrq/8
+
+Thanks for the suggestion 🙂
