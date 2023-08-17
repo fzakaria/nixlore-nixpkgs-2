@@ -1,412 +1,40 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] gcc: if atLeast 6, use deduplicated version
-Date: Thu, 17 Aug 2023 08:56:04 +0000
-Message-ID: <249707.patch.920df10ab7fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] gcc: if atLeast 4.9, use deduplicated version
+Date: Thu, 17 Aug 2023 08:56:05 +0000
+Message-ID: <249707.patch.beeb48d17a18@nixpkgs.nixlore.dev>
 In-Reply-To: <249707@nixpkgs.nixlore.dev>
 References: <249707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249707/commits/920df10ab7fced6d1f5a0f3a32870fe0d3761e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249707/commits/beeb48d17a18f34f95ef8bec2f8cc31c956b5cd9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gcc/6/0001-Fix-build-for-glibc-2.31.patch |  62 ---
- ...thread-model-support-from-mcfgthread.patch | 285 --------------
- pkgs/development/compilers/gcc/6/default.nix  | 370 ------------------
- .../compilers/gcc/6/fix-objdump-check.patch   |  43 --
- .../compilers/gcc/6/gnat-glibc234.patch       |  30 --
- .../gcc/6/gogcc-workaround-glibc-2.36.patch   |  14 -
- pkgs/development/compilers/gcc/default.nix    | 153 ++++++--
- .../6/0001-Fix-build-for-glibc-2.31.patch     |  62 +++
- ...thread-model-support-from-mcfgthread.patch | 285 ++++++++++++++
- .../gcc/patches/6/fix-objdump-check.patch     |  43 ++
- .../gcc/patches/6/gnat-glibc234.patch         |  30 ++
- .../6/gogcc-workaround-glibc-2.36.patch       |  14 +
- pkgs/top-level/all-packages.nix               |   1 +
- 13 files changed, 566 insertions(+), 826 deletions(-)
- delete mode 100644 pkgs/development/compilers/gcc/6/0001-Fix-build-for-glibc-2.31.patch
- delete mode 100644 pkgs/development/compilers/gcc/6/Added-mcf-thread-model-support-from-mcfgthread.patch
- delete mode 100644 pkgs/development/compilers/gcc/6/default.nix
- delete mode 100644 pkgs/development/compilers/gcc/6/fix-objdump-check.patch
- delete mode 100644 pkgs/development/compilers/gcc/6/gnat-glibc234.patch
- delete mode 100644 pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/6/0001-Fix-build-for-glibc-2.31.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/6/Added-mcf-thread-model-support-from-mcfgthread.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/6/fix-objdump-check.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/6/gnat-glibc234.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/6/gogcc-workaround-glibc-2.36.patch
+ .../development/compilers/gcc/4.9/default.nix | 352 ------------------
+ .../compilers/gcc/4.9/libsanitizer.patch      |  24 --
+ .../gcc/4.9/parallel-strsignal.patch          |  61 ---
+ pkgs/development/compilers/gcc/default.nix    | 105 ++++--
+ .../gcc/patches/4.9/libsanitizer.patch        |  24 ++
+ .../gcc/patches/4.9/parallel-strsignal.patch  |  61 +++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 7 files changed, 162 insertions(+), 467 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/4.9/default.nix
+ delete mode 100644 pkgs/development/compilers/gcc/4.9/libsanitizer.patch
+ delete mode 100644 pkgs/development/compilers/gcc/4.9/parallel-strsignal.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/4.9/libsanitizer.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/4.9/parallel-strsignal.patch
 
-diff --git a/pkgs/development/compilers/gcc/6/0001-Fix-build-for-glibc-2.31.patch b/pkgs/development/compilers/gcc/6/0001-Fix-build-for-glibc-2.31.patch
+diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
 deleted file mode 100644
-index 0cd04e218caf..000000000000
---- a/pkgs/development/compilers/gcc/6/0001-Fix-build-for-glibc-2.31.patch
+index fadc9b72c45f..000000000000
+--- a/pkgs/development/compilers/gcc/4.9/default.nix
 +++ /dev/null
-@@ -1,62 +0,0 @@
--From 8b55f1047cf3491429c1af607e5dac08a81db6e1 Mon Sep 17 00:00:00 2001
--From: Maximilian Bosch <maximilian@mbosch.me>
--Date: Thu, 20 Feb 2020 15:08:36 +0100
--Subject: [PATCH] Fix build for glibc 2.31
--
-----
-- .../sanitizer_platform_limits_posix.cc            |  5 +++--
-- .../sanitizer_platform_limits_posix.h             | 15 +--------------
-- 2 files changed, 4 insertions(+), 16 deletions(-)
--
--diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
--index 069d8d557..c49c28c6e 100644
----- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
--+++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
--@@ -1130,8 +1130,9 @@ CHECK_SIZE_AND_OFFSET(ipc_perm, cgid);
-- #ifndef __GLIBC_PREREQ
-- #define __GLIBC_PREREQ(x, y) 0
-- #endif
---#if !defined(__aarch64__) || !SANITIZER_LINUX || __GLIBC_PREREQ (2, 21)
---/* On aarch64 glibc 2.20 and earlier provided incorrect mode field.  */
--+#if !SANITIZER_LINUX || __GLIBC_PREREQ (2, 31)
--+/* glibc 2.30 and earlier provided 16-bit mode field instead of 32-bit
--+   on many architectures.  */
-- CHECK_SIZE_AND_OFFSET(ipc_perm, mode);
-- #endif
-- 
--diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
--index 304d04e39..568081a79 100644
----- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
--+++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
--@@ -200,27 +200,14 @@ namespace __sanitizer {
--     unsigned __seq;
--     u64 __unused1;
--     u64 __unused2;
---#elif defined(__mips__) || defined(__aarch64__)
---    unsigned int mode;
---    unsigned short __seq;
---    unsigned short __pad1;
---    unsigned long __unused1;
---    unsigned long __unused2;
-- #elif defined(__sparc__)
---# if defined(__arch64__)
--     unsigned mode;
---    unsigned short __pad1;
---# else
---    unsigned short __pad1;
---    unsigned short mode;
--     unsigned short __pad2;
---# endif
--     unsigned short __seq;
--     unsigned long long __unused1;
--     unsigned long long __unused2;
-- #else
---    unsigned short mode;
---    unsigned short __pad1;
--+    unsigned int mode;
--     unsigned short __seq;
--     unsigned short __pad2;
-- #if defined(__x86_64__) && !defined(_LP64)
---- 
--2.25.0
--
-diff --git a/pkgs/development/compilers/gcc/6/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/6/Added-mcf-thread-model-support-from-mcfgthread.patch
-deleted file mode 100644
-index 25e3a902cbf2..000000000000
---- a/pkgs/development/compilers/gcc/6/Added-mcf-thread-model-support-from-mcfgthread.patch
-+++ /dev/null
-@@ -1,285 +0,0 @@
--From 30534f48c6ede142dad0008d1641392d82b8a137 Mon Sep 17 00:00:00 2001
--From: Liu Hao <lh_mouse@126.com>
--Date: Mon, 18 Apr 2016 11:50:55 +0800
--Subject: [PATCH] Added 'mcf' thread model support from mcfgthread.
--
--Signed-off-by: Liu Hao <lh_mouse@126.com>
-----
-- config/gthr.m4                          |  1 +
-- gcc/config.gcc                          |  3 +++
-- gcc/config/i386/mingw-mcfgthread.h      |  1 +
-- gcc/config/i386/mingw-w64.h             |  2 +-
-- gcc/config/i386/mingw32.h               | 11 ++++++++++-
-- gcc/configure                           |  2 +-
-- gcc/configure.ac                        |  2 +-
-- libatomic/configure.tgt                 |  2 +-
-- libgcc/config.host                      |  6 ++++++
-- libgcc/config/i386/gthr-mcf.h           |  1 +
-- libgcc/config/i386/t-mingw-mcfgthread   |  2 ++
-- libgcc/configure                        |  1 +
-- libstdc++-v3/configure                  |  1 +
-- libstdc++-v3/libsupc++/atexit_thread.cc | 18 ++++++++++++++++++
-- libstdc++-v3/libsupc++/guard.cc         | 23 +++++++++++++++++++++++
-- 15 files changed, 71 insertions(+), 5 deletions(-)
-- create mode 100644 gcc/config/i386/mingw-mcfgthread.h
-- create mode 100644 libgcc/config/i386/gthr-mcf.h
-- create mode 100644 libgcc/config/i386/t-mingw-mcfgthread
--
--diff --git a/config/gthr.m4 b/config/gthr.m4
--index 7b29f1f3327..82e21fe1709 100644
----- a/config/gthr.m4
--+++ b/config/gthr.m4
--@@ -21,6 +21,7 @@ case $1 in
--     tpf)	thread_header=config/s390/gthr-tpf.h ;;
--     vxworks)	thread_header=config/gthr-vxworks.h ;;
--     win32)	thread_header=config/i386/gthr-win32.h ;;
--+    mcf)	thread_header=config/i386/gthr-mcf.h ;;
-- esac
-- AC_SUBST(thread_header)
-- ])
--diff --git a/gcc/config.gcc b/gcc/config.gcc
--index 858b878d4b3..6f745790d64 100644
----- a/gcc/config.gcc
--+++ b/gcc/config.gcc
--@@ -1722,6 +1722,9 @@ i[34567]86-*-mingw* | x86_64-*-mingw*)
-- 	if test x$enable_threads = xposix ; then
-- 		tm_file="${tm_file} i386/mingw-pthread.h"
-- 	fi
--+	if test x$enable_threads = xmcf ; then
--+		tm_file="${tm_file} i386/mingw-mcfgthread.h"
--+	fi
-- 	tm_file="${tm_file} i386/mingw32.h"
-- 	# This makes the logic if mingw's or the w64 feature set has to be used
-- 	case ${target} in
--diff --git a/gcc/config/i386/mingw-mcfgthread.h b/gcc/config/i386/mingw-mcfgthread.h
--new file mode 100644
--index 00000000000..ec381a7798f
----- /dev/null
--+++ b/gcc/config/i386/mingw-mcfgthread.h
--@@ -0,0 +1 @@
--+#define TARGET_USE_MCFGTHREAD 1
--diff --git a/gcc/config/i386/mingw-w64.h b/gcc/config/i386/mingw-w64.h
--index fe11333a2d1..cac85802f38 100644
----- a/gcc/config/i386/mingw-w64.h
--+++ b/gcc/config/i386/mingw-w64.h
--@@ -48,7 +48,7 @@ along with GCC; see the file COPYING3.  If not see
-- 		 "%{mwindows:-lgdi32 -lcomdlg32} " \
--      "%{fvtable-verify=preinit:-lvtv -lpsapi; \
--         fvtable-verify=std:-lvtv -lpsapi} " \
---		 "-ladvapi32 -lshell32 -luser32 -lkernel32"
--+		 LIB_MCFGTHREAD "-ladvapi32 -lshell32 -luser32 -lkernel32"
-- 
-- #undef SPEC_32
-- #undef SPEC_64
--diff --git a/gcc/config/i386/mingw32.h b/gcc/config/i386/mingw32.h
--index e04818966fa..7b75a372506 100644
----- a/gcc/config/i386/mingw32.h
--+++ b/gcc/config/i386/mingw32.h
--@@ -32,6 +32,14 @@ along with GCC; see the file COPYING3.  If not see
-- 	 | MASK_STACK_PROBE | MASK_ALIGN_DOUBLE \
-- 	 | MASK_MS_BITFIELD_LAYOUT)
-- 
--+#ifndef TARGET_USE_MCFGTHREAD
--+#define CPP_MCFGTHREAD()  ((void)0)
--+#define LIB_MCFGTHREAD     ""
--+#else
--+#define CPP_MCFGTHREAD()  (builtin_define("__USING_MCFGTHREAD__"))
--+#define LIB_MCFGTHREAD     " -lmcfgthread "
--+#endif
--+
-- /* See i386/crtdll.h for an alternative definition. _INTEGRAL_MAX_BITS
--    is for compatibility with native compiler.  */
-- #define EXTRA_OS_CPP_BUILTINS()					\
--@@ -50,6 +58,7 @@ along with GCC; see the file COPYING3.  If not see
-- 	  builtin_define_std ("WIN64");				\
-- 	  builtin_define ("_WIN64");				\
-- 	}							\
--+	CPP_MCFGTHREAD();	\
--     }								\
--   while (0)
-- 
--@@ -93,7 +102,7 @@ along with GCC; see the file COPYING3.  If not see
-- 		 "%{mwindows:-lgdi32 -lcomdlg32} " \
--      "%{fvtable-verify=preinit:-lvtv -lpsapi; \
--         fvtable-verify=std:-lvtv -lpsapi} " \
---                 "-ladvapi32 -lshell32 -luser32 -lkernel32"
--+                 LIB_MCFGTHREAD "-ladvapi32 -lshell32 -luser32 -lkernel32"
-- 
-- /* Weak symbols do not get resolved if using a Windows dll import lib.
--    Make the unwind registration references strong undefs.  */
--diff --git a/gcc/configure b/gcc/configure
--index 954673c1c43..6b5667f1c70 100755
----- a/gcc/configure
--+++ b/gcc/configure
--@@ -11702,7 +11702,7 @@ case ${enable_threads} in
--     target_thread_file='single'
--     ;;
--   aix | dce | lynx | mipssde | posix | rtems | \
---  single | tpf | vxworks | win32)
--+  single | tpf | vxworks | win32 | mcf)
--     target_thread_file=${enable_threads}
--     ;;
--   *)
--diff --git a/gcc/configure.ac b/gcc/configure.ac
--index 4c65d441e72..e6fa04ada4f 100644
----- a/gcc/configure.ac
--+++ b/gcc/configure.ac
--@@ -1593,7 +1593,7 @@ case ${enable_threads} in
--     target_thread_file='single'
--     ;;
--   aix | dce | lynx | mipssde | posix | rtems | \
---  single | tpf | vxworks | win32)
--+  single | tpf | vxworks | win32 | mcf)
--     target_thread_file=${enable_threads}
--     ;;
--   *)
--diff --git a/libatomic/configure.tgt b/libatomic/configure.tgt
--index eab2765d7fd..f4058b6f4a2 100644
----- a/libatomic/configure.tgt
--+++ b/libatomic/configure.tgt
--@@ -124,7 +124,7 @@ case "${target}" in
--   *-*-mingw*)
-- 	# OS support for atomic primitives.
--         case ${target_thread_file} in
---          win32)
--+          win32 | mcf)
--             config_path="${config_path} mingw"
--             ;;
--           posix)
--diff --git a/libgcc/config.host b/libgcc/config.host
--index 2b139b8befc..fb18d2a042e 100644
----- a/libgcc/config.host
--+++ b/libgcc/config.host
--@@ -712,6 +712,9 @@ i[34567]86-*-mingw*)
-- 	  posix)
-- 	    tmake_file="i386/t-mingw-pthread $tmake_file"
-- 	    ;;
--+	  mcf)
--+	    tmake_file="i386/t-mingw-mcfgthread $tmake_file"
--+	    ;;
-- 	esac
-- 	# This has to match the logic for DWARF2_UNWIND_INFO in gcc/config/i386/cygming.h
-- 	if test x$ac_cv_sjlj_exceptions = xyes; then
--@@ -736,6 +739,9 @@ x86_64-*-mingw*)
-- 	  posix)
-- 	    tmake_file="i386/t-mingw-pthread $tmake_file"
-- 	    ;;
--+	  mcf)
--+	    tmake_file="i386/t-mingw-mcfgthread $tmake_file"
--+	    ;;
-- 	esac
-- 	# This has to match the logic for DWARF2_UNWIND_INFO in gcc/config/i386/cygming.h
-- 	if test x$ac_cv_sjlj_exceptions = xyes; then
--diff --git a/libgcc/config/i386/gthr-mcf.h b/libgcc/config/i386/gthr-mcf.h
--new file mode 100644
--index 00000000000..5ea2908361f
----- /dev/null
--+++ b/libgcc/config/i386/gthr-mcf.h
--@@ -0,0 +1 @@
--+#include <mcfgthread/gthread.h>
--diff --git a/libgcc/config/i386/t-mingw-mcfgthread b/libgcc/config/i386/t-mingw-mcfgthread
--new file mode 100644
--index 00000000000..4b9b10e32d6
----- /dev/null
--+++ b/libgcc/config/i386/t-mingw-mcfgthread
--@@ -0,0 +1,2 @@
--+SHLIB_PTHREAD_CFLAG =
--+SHLIB_PTHREAD_LDFLAG = -lmcfgthread
--diff --git a/libgcc/configure b/libgcc/configure
--index e7d6c75a6f7..664d0f852c4 100644
----- a/libgcc/configure
--+++ b/libgcc/configure
--@@ -5077,6 +5077,7 @@ case $target_thread_file in
--     tpf)	thread_header=config/s390/gthr-tpf.h ;;
--     vxworks)	thread_header=config/gthr-vxworks.h ;;
--     win32)	thread_header=config/i386/gthr-win32.h ;;
--+    mcf)	thread_header=config/i386/gthr-mcf.h ;;
-- esac
-- 
-- 
--diff --git a/libstdc++-v3/configure b/libstdc++-v3/configure
--index b5ae4213f94..c484d3aee5f 100755
----- a/libstdc++-v3/configure
--+++ b/libstdc++-v3/configure
--@@ -15177,6 +15177,7 @@ case $target_thread_file in
--     tpf)	thread_header=config/s390/gthr-tpf.h ;;
--     vxworks)	thread_header=config/gthr-vxworks.h ;;
--     win32)	thread_header=config/i386/gthr-win32.h ;;
--+    mcf)	thread_header=config/i386/gthr-mcf.h ;;
-- esac
-- 
-- 
--diff --git a/libstdc++-v3/libsupc++/atexit_thread.cc b/libstdc++-v3/libsupc++/atexit_thread.cc
--index e6520c1094f..3d6907796dd 100644
----- a/libstdc++-v3/libsupc++/atexit_thread.cc
--+++ b/libstdc++-v3/libsupc++/atexit_thread.cc
--@@ -25,6 +25,22 @@
-- #include <cstdlib>
-- #include <new>
-- #include "bits/gthr.h"
--+
--+#ifdef __USING_MCFGTHREAD__
--+
--+#include <mcfgthread/gthread.h>
--+
--+extern "C" int
--+__cxxabiv1::__cxa_thread_atexit (void (*dtor)(void *),
--+				 void *obj, void *dso_handle)
--+  _GLIBCXX_NOTHROW
--+{
--+  return ::_MCFCRT_AtThreadExit((void (*)(_MCFCRT_STD intptr_t))dtor, (_MCFCRT_STD intptr_t)obj) ? 0 : -1;
--+  (void)dso_handle;
--+}
--+
--+#else // __USING_MCFGTHREAD__
--+
-- #ifdef _GLIBCXX_THREAD_ATEXIT_WIN32
-- #define WIN32_LEAN_AND_MEAN
-- #include <windows.h>
--@@ -163,3 +179,5 @@ __cxxabiv1::__cxa_thread_atexit (void (*dtor)(void *), void *obj, void */*dso_ha
-- }
-- 
-- #endif /* _GLIBCXX_HAVE___CXA_THREAD_ATEXIT_IMPL */
--+
--+#endif // __USING_MCFGTHREAD__
--diff --git a/libstdc++-v3/libsupc++/guard.cc b/libstdc++-v3/libsupc++/guard.cc
--index 9b617998ffe..a441fdbb616 100644
----- a/libstdc++-v3/libsupc++/guard.cc
--+++ b/libstdc++-v3/libsupc++/guard.cc
--@@ -28,6 +28,27 @@
-- #include <cxxabi.h>
-- #include <exception>
-- #include <new>
--+
--+#ifdef __USING_MCFGTHREAD__
--+
--+#include <mcfgthread/gthread.h>
--+
--+namespace __cxxabiv1 {
--+
--+extern "C" int __cxa_guard_acquire(__guard *g){
--+	return ::_MCFCRT_WaitForOnceFlagForever((::_MCFCRT_OnceFlag *)g) == ::_MCFCRT_kOnceResultInitial;
--+}
--+extern "C" void __cxa_guard_abort(__guard *g) throw() {
--+	::_MCFCRT_SignalOnceFlagAsAborted((::_MCFCRT_OnceFlag *)g);
--+}
--+extern "C" void __cxa_guard_release(__guard *g) throw() {
--+	::_MCFCRT_SignalOnceFlagAsFinished((::_MCFCRT_OnceFlag *)g);
--+}
--+
--+}
--+
--+#else // __USING_MCFGTHREAD__
--+
-- #include <ext/atomicity.h>
-- #include <ext/concurrence.h>
-- #if defined(__GTHREADS) && defined(__GTHREAD_HAS_COND) \
--@@ -424,3 +445,5 @@ namespace __cxxabiv1
-- #endif
--   }
-- }
--+
--+#endif
---- 
--2.12.1
--
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-deleted file mode 100644
-index f19c2b4f46c8..000000000000
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ /dev/null
-@@ -1,370 +0,0 @@
--{ lib, stdenv, targetPackages, fetchurl, fetchpatch, fetchFromGitHub, noSysDirs
+@@ -1,352 +0,0 @@
+-{ lib, stdenv, targetPackages, fetchurl, fetchpatch, noSysDirs
 -, langC ? true, langCC ? true, langFortran ? false
--, langAda ? false
 -, langObjC ? stdenv.targetPlatform.isDarwin
 -, langObjCpp ? stdenv.targetPlatform.isDarwin
 -, langJava ? false
@@ -418,12 +46,10 @@ index f19c2b4f46c8..000000000000
 -, enableShared ? stdenv.targetPlatform.hasSharedLibraries
 -, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
 -, texinfo ? null
--, flex
 -, perl ? null # optional, for texi2pod (then pod2man); required for Java
 -, gmp, mpfr, libmpc, gettext, which, patchelf, binutils
--, isl ? null # optional, for the Graphite optimization framework.
+-, cloog ? null, isl ? null # optional, for the Graphite optimization framework.
 -, zlib ? null, boehmgc ? null
--, gnat-bootstrap ? null
 -, zip ? null, unzip ? null, pkg-config ? null
 -, gtk2 ? null, libart_lgpl ? null
 -, libX11 ? null, libXt ? null, libSM ? null, libICE ? null, libXtst ? null
@@ -437,7 +63,6 @@ index f19c2b4f46c8..000000000000
 -, threadsCross ? null # for MinGW
 -, withoutTargetLibc ? false
 -, gnused ? null
--, cloog ? null # unused; just for compat with gcc4, as we override the parameter on some places
 -, buildPackages
 -, callPackage
 -}:
@@ -446,13 +71,14 @@ index f19c2b4f46c8..000000000000
 -                       && zlib != null && boehmgc != null
 -                       && perl != null;  # for `--enable-java-home'
 -
+-# We enable the isl cloog backend.
+-assert cloog != null -> isl != null;
+-
 -# Make sure we get GNU sed.
 -assert stdenv.buildPlatform.isDarwin -> gnused != null;
 -
 -# The go frontend is written in c++
 -assert langGo -> langCC;
--
--assert langAda -> gnat-bootstrap != null;
 -
 -# threadsCross is just for MinGW
 -assert threadsCross != {} -> stdenv.targetPlatform.isWindows;
@@ -464,33 +90,51 @@ index f19c2b4f46c8..000000000000
 -with lib;
 -with builtins;
 -
--let majorVersion = "6";
--    version = "${majorVersion}.5.0";
+-let majorVersion = "4";
+-    version = "${majorVersion}.9.4";
 -
 -    inherit (stdenv) buildPlatform hostPlatform targetPlatform;
 -
--    patches = [ ../9/fix-struct-redefinition-on-glibc-2.36.patch ]
--    ++ optionals (!stdenv.targetPlatform.isRedox) [
--      ../use-source-date-epoch.patch ./0001-Fix-build-for-glibc-2.31.patch
--
--      # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
--      ../fix-bug-80431.patch
--    ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+-    patches =
+-      [ ../9/fix-struct-redefinition-on-glibc-2.36.patch ../use-source-date-epoch.patch
+-        ../parallel-bconfig.patch ./parallel-strsignal.patch
+-        ./libsanitizer.patch
+-        (fetchpatch {
+-          name = "avoid-ustat-glibc-2.28.patch";
+-          url = "https://gitweb.gentoo.org/proj/gcc-patches.git/plain/4.9.4/gentoo/100_all_avoid-ustat-glibc-2.28.patch?id=55fcb515620a8f7d3bb77eba938aa0fcf0d67c96";
+-          sha256 = "0b32sb4psv5lq0ij9fwhi1b4pjbwdjnv24nqprsk14dsc6xmi1g0";
+-        })
+-      ]
+-      ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
 -      ++ optional noSysDirs ../no-sys-dirs.patch
--      ++ optional langAda ../gnat-cflags.patch
--      ++ optional langAda ./gnat-glibc234.patch
 -      ++ optional langFortran ../gfortran-driving.patch
--      ++ optional (targetPlatform.libc == "musl") ../libgomp-dont-force-initial-exec.patch
--      ++ optional langGo ./gogcc-workaround-glibc-2.36.patch
+-      ++ [ ../struct-ucontext.patch ../struct-sigaltstack-4.9.patch ] # glibc-2.26
+-      # Retpoline patches pulled from the branch hjl/indirect/gcc-4_9-branch (by H.J. Lu, the author of GCC upstream retpoline commits)
+-      ++ builtins.map ({commit, sha256}: fetchpatch {url = "https://github.com/hjl-tools/gcc/commit/${commit}.patch"; inherit sha256;})
+-         [{ commit = "e623d21608e96ecd6b65f0d06312117d20488a38"; sha256 = "1ix8i4d2r3ygbv7npmsdj790rhxqrnfwcqzv48b090r9c3ij8ay3"; }
+-          { commit = "2015a09e332309f12de1dadfe179afa6a29368b8"; sha256 = "0xcfs0cbb63llj2gbcdrvxim79ax4k4aswn0a3yjavxsj71s1n91"; }
+-          { commit = "6b11591f4494f705e8746e7d58b7f423191f4e92"; sha256 = "0aydyhsm2ig0khgbp27am7vq7liyqrq6kfhfi2ki0ij0ab1hfbga"; }
+-          { commit = "203c7d9c3e9cb0f88816b481ef8e7e87b3ecc373"; sha256 = "0wqn16y7wy5kg8ngfcni5qdwfphl01axczibbk49bxclwnzvldqa"; }
+-          { commit = "f039c6f284b2c9ce97c8353d6034978795c4872e"; sha256 = "13fkgdb17lpyxfksz1zanxhgpsm0jrss9w61nbl7an4im22hz7ci"; }
+-          { commit = "ed42606bdab1c5d9e5ad828cd6fe1a0557f193b7"; sha256 = "0gdnn8v3p03imj3qga2mzdhpgbmjcklkxdl97jvz5xia2ikzknxm"; }
+-          { commit = "5278e062ef292fd2fbf987d25389785f4c5c0f99"; sha256 = "0j81x758wf8v7j4rx5wc1cy7yhkvhlhv3wmnarwakxiwsspq0vrs"; }
+-          { commit = "76f1ffbbb6cd9f6ecde6c82cd16e20a27242e890"; sha256 = "1py56y6gp7fjf4f8bbsfwh5bs1gnmlqda1ycsmnwlzfm0cshdp0c"; }
+-          { commit = "4ca48b2b688b135c0390f54ea9077ef10aedd52c"; sha256 = "15r019pzr3k0lpgyvdc92c8fayw8b5lrzncna4bqmamcsdz7vsaw"; }
+-          { commit = "98c7bf9ddc80db965d69d61521b1c7a1cec32d9a"; sha256 = "1d7pfdv1q23nf0wadw7jbp6d6r7pnzjpbyxgbdfv7j1vr9l1bp60"; }
+-          { commit = "3dc76b53ad896494ca62550a7a752fecbca3f7a2"; sha256 = "0jvdzfpvfdmklfcjwqblwq1i22iqis7ljpvm7adra5d7zf2xk7xz"; }
+-          { commit = "1e961ed49b18e176c7457f53df2433421387c23b"; sha256 = "04dnqqs4qsvz4g8cq6db5id41kzys7hzhcaycwmc9rpqygs2ajwz"; }
+-          { commit = "e137c72d099f9b3b47f4cc718aa11eab14df1a9c"; sha256 = "1ms0dmz74yf6kwgjfs4d2fhj8y6mcp2n184r3jk44wx2xc24vgb2"; }]
 -
--      # Obtain latest patch with ../update-mcfgthread-patches.sh
--      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
--      ++ optional (targetPlatform.libc == "musl" && targetPlatform.isx86_32) (fetchpatch {
--        url = "https://git.alpinelinux.org/aports/plain/main/gcc/gcc-6.1-musl-libssp.patch?id=5e4b96e23871ee28ef593b439f8c07ca7c7eb5bb";
--        sha256 = "1jf1ciz4gr49lwyh8knfhw6l5gvfkwzjy90m7qiwkcbsf4a3fqn2";
--      })
--
--      ++ [ ../libsanitizer-no-cyclades-9.patch ];
+-      ++ [
+-        ../libsanitizer-no-cyclades-9.patch
+-        # gcc-11 compatibility
+-        (fetchpatch {
+-          name = "gcc4-char-reload.patch";
+-          url = "https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d57c99458933a21fdf94f508191f145ad8d5ec58";
+-          includes = [ "gcc/reload.h" ];
+-          sha256 = "sha256-66AMP7/ajunGKAN5WJz/yPn42URZ2KN51yPrFdsxEuM=";
+-        })
+-      ];
 -
 -    javaEcj = fetchurl {
 -      # The `$(top_srcdir)/ecj.jar' file is automatically picked up at
@@ -537,7 +181,7 @@ index f19c2b4f46c8..000000000000
 -        stageNameAddon
 -        crossNameAddon
 -      ;
--      # inherit generated with 'nix eval --json --impure --expr "with import ./. {}; lib.attrNames (lib.functionArgs gcc6.cc.override)" | jq '.[]' --raw-output'
+-      # inherit generated with 'nix eval --json --impure --expr "with import ./. {}; lib.attrNames (lib.functionArgs gcc49.cc.override)" | jq '.[]' --raw-output'
 -      inherit
 -        binutils
 -        boehmgc
@@ -548,17 +192,13 @@ index f19c2b4f46c8..000000000000
 -        enableMultilib
 -        enablePlugin
 -        enableShared
--        fetchFromGitHub
 -        fetchpatch
 -        fetchurl
--        flex
 -        gettext
 -        gmp
--        gnat-bootstrap
 -        gnused
 -        gtk2
 -        isl
--        langAda
 -        langC
 -        langCC
 -        langFortran
@@ -577,7 +217,7 @@ index f19c2b4f46c8..000000000000
 -        libXt
 -        libXtst
 -        libart_lgpl
--        libcCross
+-        libcCross threadsCross
 -        libmpc
 -        mpfr
 -        name
@@ -591,7 +231,6 @@ index f19c2b4f46c8..000000000000
 -        stdenv
 -        targetPackages
 -        texinfo
--        threadsCross
 -        unzip
 -        which
 -        x11Support
@@ -600,6 +239,7 @@ index f19c2b4f46c8..000000000000
 -        zlib
 -      ;
 -    };
+-
 -in
 -
 -# We need all these X libraries when building AWT with GTK.
@@ -609,77 +249,48 @@ index f19c2b4f46c8..000000000000
 -  pname = "${crossNameAddon}${name}";
 -  inherit version;
 -
--  src = if stdenv.targetPlatform.isVc4 then fetchFromGitHub {
--    owner = "itszor";
--    repo = "gcc-vc4";
--    rev = "e90ff43f9671c760cf0d1dd62f569a0fb9bf8918";
--    sha256 = "0gxf66hwqk26h8f853sybphqa5ca0cva2kmrw5jsiv6139g0qnp8";
--  } else if stdenv.targetPlatform.isRedox then fetchFromGitHub {
--    owner = "redox-os";
--    repo = "gcc";
--    rev = "f360ac095028d286fc6dde4d02daed48f59813fa"; # `redox` branch
--    sha256 = "1an96h8l58pppyh3qqv90g8hgcfd9hj7igvh2gigmkxbrx94khfl";
--  } else fetchurl {
--    url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
--    sha256 = "0i89fksfp6wr1xg9l8296aslcymv2idn60ip31wr9s4pwin7kwby";
+-  src = fetchurl {
+-    url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.bz2";
+-    sha256 = "14l06m7nvcvb0igkbip58x59w3nq6315k6jcz3wr9ch1rn9d44bc";
 -  };
 -
 -  inherit patches;
 -
--  outputs = if langJava || langGo || langJit then ["out" "man" "info"]
+-  hardeningDisable = [ "format" "pie" ];
+-
+-  # When targeting darwin, libgcc_ext.10.{4,5}.dylib are created as
+-  # MH_DYLIB_STUB files, which install_name_tool can't change, so we
+-  # get a cycle between $out and $lib.
+-  outputs = if langJava || langGo || targetPlatform.isDarwin then ["out" "man" "info"]
 -    else [ "out" "lib" "man" "info" ];
 -  setOutputFlags = false;
 -  NIX_NO_SELF_RPATH = true;
 -
 -  libc_dev = stdenv.cc.libc_dev;
 -
--  hardeningDisable = [ "format" "pie" ];
--
 -  postPatch =
--    # This should kill all the stdinc frameworks that gcc and friends like to
--    # insert into default search paths.
--    lib.optionalString hostPlatform.isDarwin ''
--      substituteInPlace gcc/config/darwin-c.c \
--        --replace 'if (stdinc)' 'if (0)'
--
--      substituteInPlace libgcc/config/t-slibgcc-darwin \
--        --replace "-install_name @shlib_slibdir@/\$(SHLIB_INSTALL_NAME)" "-install_name ''${!outputLib}/lib/\$(SHLIB_INSTALL_NAME)"
--
--      substituteInPlace libgfortran/configure \
--        --replace "-install_name \\\$rpath/\\\$soname" "-install_name ''${!outputLib}/lib/\\\$soname"
--    ''
--  + (
--    lib.optionalString (targetPlatform != hostPlatform || stdenv.cc.libc != null)
+-    if targetPlatform != hostPlatform || stdenv.cc.libc != null then
 -      # On NixOS, use the right path to the dynamic linker instead of
 -      # `/lib/ld*.so'.
--      (let
+-      let
 -        libc = if libcCross != null then libcCross else stdenv.cc.libc;
 -      in
--        (
--        '' echo "fixing the \`GLIBC_DYNAMIC_LINKER', \`UCLIBC_DYNAMIC_LINKER', and \`MUSL_DYNAMIC_LINKER' macros..."
+-        '' echo "fixing the \`GLIBC_DYNAMIC_LINKER' and \`UCLIBC_DYNAMIC_LINKER' macros..."
 -           for header in "gcc/config/"*-gnu.h "gcc/config/"*"/"*.h
 -           do
--             grep -q _DYNAMIC_LINKER "$header" || continue
+-             grep -q LIBC_DYNAMIC_LINKER "$header" || continue
 -             echo "  fixing \`$header'..."
 -             sed -i "$header" \
--                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g' \
--                 -e 's|define[[:blank:]]*MUSL_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define MUSL_DYNAMIC_LINKER\1 "${libc.out}\2"|g'
+-                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g'
 -           done
 -        ''
--        + lib.optionalString (targetPlatform.libc == "musl")
--        ''
--            sed -i gcc/config/linux.h -e '1i#undef LOCAL_INCLUDE_DIR'
--        ''
--        ))
--    );
+-    else null;
 -
 -  inherit noSysDirs staticCompiler langJava withoutTargetLibc
 -    libcCross crossMingw;
 -
 -  inherit (callFile ../common/dependencies.nix { })
 -    depsBuildBuild nativeBuildInputs depsBuildTarget buildInputs depsTargetTarget;
--
--  NIX_LDFLAGS = lib.optionalString  hostPlatform.isSunOS "-lm";
 -
 -  preConfigure = callFile ../common/pre-configure.nix { };
 -
@@ -742,7 +353,7 @@ index f19c2b4f46c8..000000000000
 -    ;
 -
 -  passthru = {
--    inherit langC langCC langObjC langObjCpp langFortran langAda langGo version;
+-    inherit langC langCC langObjC langObjCpp langFortran langGo version;
 -    isGNU = true;
 -    hardeningUnsupportedFlags = [ "fortify3" ];
 -  };
@@ -765,7 +376,7 @@ index f19c2b4f46c8..000000000000
 -
 -// optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
 -
--// optionalAttrs (langJava && !stdenv.hostPlatform.isDarwin) {
+-// optionalAttrs (langJava) {
 -     postFixup = ''
 -       target="$(echo "$out/libexec/gcc"/*/*/ecj*)"
 -       patchelf --set-rpath "$(patchelf --print-rpath "$target"):$out/lib" "$target"
@@ -774,467 +385,359 @@ index f19c2b4f46c8..000000000000
 -[
 -  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc enableShared; })
 -]
-diff --git a/pkgs/development/compilers/gcc/6/fix-objdump-check.patch b/pkgs/development/compilers/gcc/6/fix-objdump-check.patch
+diff --git a/pkgs/development/compilers/gcc/4.9/libsanitizer.patch b/pkgs/development/compilers/gcc/4.9/libsanitizer.patch
 deleted file mode 100644
-index f9adbe9eb1ca..000000000000
---- a/pkgs/development/compilers/gcc/6/fix-objdump-check.patch
+index f1a438a4e5f0..000000000000
+--- a/pkgs/development/compilers/gcc/4.9/libsanitizer.patch
 +++ /dev/null
-@@ -1,43 +0,0 @@
--commit 4c38abe0967bad78dd6baa61c86923e4d4b346d3
--Author: Ben Gamari <ben@smart-cactus.org>
--Date:   Sun Nov 5 13:14:19 2017 -0500
+@@ -1,24 +0,0 @@
+-diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
+-index aec950454..5bda9b3a3 100644
+---- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
+-+++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
+-@@ -156,18 +156,13 @@ namespace __sanitizer {
+- #elif defined(__sparc__)
+- # if defined(__arch64__)
+-     unsigned mode;
+--    unsigned short __pad1;
+--# else
+--    unsigned short __pad1;
+--    unsigned short mode;
+-     unsigned short __pad2;
+- # endif
+-     unsigned short __seq;
+-     unsigned long long __unused1;
+-     unsigned long long __unused2;
+- #else
+--    unsigned short mode;
+--    unsigned short __pad1;
+-+    unsigned int mode;
+-     unsigned short __seq;
+-     unsigned short __pad2;
+- #if defined(__x86_64__) && !defined(_LP64)
+diff --git a/pkgs/development/compilers/gcc/4.9/parallel-strsignal.patch b/pkgs/development/compilers/gcc/4.9/parallel-strsignal.patch
+deleted file mode 100644
+index 4c98ca273a54..000000000000
+--- a/pkgs/development/compilers/gcc/4.9/parallel-strsignal.patch
++++ /dev/null
+@@ -1,61 +0,0 @@
+-gcc/Makefile.in: fix parallel building failure
 -
--    Fix it
+-The gcc-ar.o, gcc-nm.o, gcc-ranlib.o and errors.o included
+-config.h which was a generated file. But no explicity rule
+-to clarify the dependency. There was potential building
+-failure while parallel make.
 -
--diff --git a/config/gcc-plugin.m4 b/config/gcc-plugin.m4
--index dd06a58..f4435b8 100644
----- a/config/gcc-plugin.m4
--+++ b/config/gcc-plugin.m4
--@@ -13,6 +13,32 @@ dnl the same distribution terms as the rest of that program.
-- # Sets the shell variables enable_plugin and pluginlibs.
-- AC_DEFUN([GCC_ENABLE_PLUGINS],
--   [# Check for plugin support
+-For gcc-ar.o, gcc-nm.o and gcc-ranlib.o, they were compiled from one C
+-source file gcc-ar.c, we add them to ALL_HOST_BACKEND_OBJS, so the
+-'$(ALL_HOST_OBJS) : | $(generated_files)' rule could work for these
+-objects.
+-
+-For errors.o, it is part of gengtype, and the gengtype generator program
+-is special: Two versions are built. One is for the build machine, and one
+-is for the host. We refered what gengtype-parse.o did (which also is part
+-of gengtype).
+-
+-[GCC #61899]
+-https://gcc.gnu.org/bugzilla/show_bug.cgi?id=61899
+-
+-Upstream-Status: Send to gcc-patches@gcc.gnu.org mailing list
+-
+-Signed-off-by: Hongxu Jia <hongxu.jia@windriver.com>
+----
+- gcc/Makefile.in | 7 ++++++-
+- 1 file changed, 6 insertions(+), 1 deletion(-)
+-
+-diff --git a/gcc/Makefile.in b/gcc/Makefile.in
+-index 6475cba..56e50bb 100644
+---- a/gcc/Makefile.in
+-+++ b/gcc/Makefile.in
+-@@ -1481,13 +1481,16 @@ OBJS-libcommon-target = $(common_out_object_file) prefix.o params.o \
+- 	opts.o opts-common.o options.o vec.o hooks.o common/common-targhooks.o \
+- 	hash-table.o file-find.o
+- 
+-+# Objects compiled from one C source file gcc-ar.c
+-+OBJS-gcc-ar = gcc-ar.o gcc-nm.o gcc-ranlib.o
 -+
--+   # Figure out what objdump we will be using.
--+   AS_VAR_SET_IF(gcc_cv_objdump,, [
--+   if test -f $gcc_cv_binutils_srcdir/configure.ac \
--+        && test -f ../binutils/Makefile \
--+        && test x$build = x$host; then
--+   	# Single tree build which includes binutils.
--+   	gcc_cv_objdump=../binutils/objdump$build_exeext
--+   elif test -x objdump$build_exeext; then
--+   	gcc_cv_objdump=./objdump$build_exeext
--+   elif ( set dummy $OBJDUMP_FOR_TARGET; test -x $[2] ); then
--+           gcc_cv_objdump="$OBJDUMP_FOR_TARGET"
--+   else
--+           AC_PATH_PROG(gcc_cv_objdump, $OBJDUMP_FOR_TARGET)
--+   fi])
--+   
--+   AC_MSG_CHECKING(what objdump to use)
--+   if test "$gcc_cv_objdump" = ../binutils/objdump$build_exeext; then
--+   	# Single tree build which includes binutils.
--+   	AC_MSG_RESULT(newly built objdump)
--+   elif test x$gcc_cv_objdump = x; then
--+   	AC_MSG_RESULT(not found)
--+   else
--+   	AC_MSG_RESULT($gcc_cv_objdump)
--+   fi
+- # This lists all host objects for the front ends.
+- ALL_HOST_FRONTEND_OBJS = $(foreach v,$(CONFIG_LANGUAGES),$($(v)_OBJS))
+- 
+- ALL_HOST_BACKEND_OBJS = $(GCC_OBJS) $(OBJS) $(OBJS-libcommon) \
+-   $(OBJS-libcommon-target) @TREEBROWSER@ main.o c-family/cppspec.o \
+-   $(COLLECT2_OBJS) $(EXTRA_GCC_OBJS) $(GCOV_OBJS) $(GCOV_DUMP_OBJS) \
+--  lto-wrapper.o
+-+  lto-wrapper.o $(OBJS-gcc-ar)
+- 
+- # This lists all host object files, whether they are included in this
+- # compilation or not.
+-@@ -2437,6 +2440,8 @@ gengtype-parse.o: $(CONFIG_H)
+- CFLAGS-build/gengtype-parse.o += -DGENERATOR_FILE
+- build/gengtype-parse.o: $(BCONFIG_H)
+- 
+-+errors.o : $(CONFIG_H)
 -+
--    AC_ARG_ENABLE(plugin,
--    [AS_HELP_STRING([--enable-plugin], [enable plugin support])],
--    enable_plugin=$enableval,
-diff --git a/pkgs/development/compilers/gcc/6/gnat-glibc234.patch b/pkgs/development/compilers/gcc/6/gnat-glibc234.patch
-deleted file mode 100644
-index 2d29cd7fa77f..000000000000
---- a/pkgs/development/compilers/gcc/6/gnat-glibc234.patch
-+++ /dev/null
-@@ -1,30 +0,0 @@
--Fix build with glibc 2.34.  Adapted from:
--https://github.com/gcc-mirror/gcc/commit/331763de7d4850702a0f67298f36017c73cdb103
----- a/gcc/ada/init.c
--+++ b/gcc/ada/init.c
--@@ -579,12 +579,8 @@
-- 
-- #ifndef __ia64__
-- #define HAVE_GNAT_ALTERNATE_STACK 1
---/* This must be in keeping with System.OS_Interface.Alternate_Stack_Size.
---   It must be larger than MINSIGSTKSZ and hopefully near 2 * SIGSTKSZ.  */
---# if 16 * 1024 < MINSIGSTKSZ
---#  error "__gnat_alternate_stack too small"
---# endif
---char __gnat_alternate_stack[16 * 1024];
--+/* This must be in keeping with System.OS_Interface.Alternate_Stack_Size.  */
--+char __gnat_alternate_stack[32 * 1024];
-- #endif
-- 
-- #ifdef __XENO__
----- a/gcc/ada/s-osinte-linux.ads
--+++ b/gcc/ada/s-osinte-linux.ads
--@@ -328,7 +328,7 @@
--       oss : access stack_t) return int;
--    pragma Import (C, sigaltstack, "sigaltstack");
-- 
---   Alternate_Stack_Size : constant := 16 * 1024;
--+   Alternate_Stack_Size : constant := 32 * 1024;
--    --  This must be in keeping with init.c:__gnat_alternate_stack
-- 
--    Alternate_Stack : aliased char_array (1 .. Alternate_Stack_Size);
-diff --git a/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch b/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
-deleted file mode 100644
-index bc11f990e5e9..000000000000
---- a/pkgs/development/compilers/gcc/6/gogcc-workaround-glibc-2.36.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/libgo/mksysinfo.sh b/libgo/mksysinfo.sh
--index dd456e907..24e607c7b 100755
----- a/libgo/mksysinfo.sh
--+++ b/libgo/mksysinfo.sh
--@@ -148,9 +148,6 @@ cat > sysinfo.c <<EOF
-- #if defined(HAVE_LINUX_ETHER_H)
-- #include <linux/ether.h>
-- #endif
---#if defined(HAVE_LINUX_FS_H)
---#include <linux/fs.h>
---#endif
-- #if defined(HAVE_LINUX_REBOOT_H)
-- #include <linux/reboot.h>
-- #endif
+- gengtype-state.o build/gengtype-state.o: gengtype-state.c $(SYSTEM_H) \
+-   gengtype.h errors.h double-int.h version.h $(HASHTAB_H) $(OBSTACK_H) \
+-   $(XREGEX_H)
+--- 
+-1.8.1.2
+-
 diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 5a9b54123e5b..5d26da4801fe 100644
+index 5d26da4801fe..00ddbdb62de7 100644
 --- a/pkgs/development/compilers/gcc/default.nix
 +++ b/pkgs/development/compilers/gcc/default.nix
-@@ -32,6 +32,17 @@
- , nukeReferences
- , callPackage
- , version
-+
-+# only for gcc<=6.x
-+, langJava ? false
-+, flex
-+, boehmgc ? null
-+, zip ? null, unzip ? null, pkg-config ? null
-+, gtk2 ? null, libart_lgpl ? null
-+, libX11 ? null, libXt ? null, libSM ? null, libICE ? null, libXtst ? null
-+, libXrender ? null, xorgproto ? null
-+, libXrandr ? null, libXi ? null
-+, x11Support ? langJava
- }:
- 
- let
-@@ -42,17 +53,20 @@ let
-   atLeast9  = lib.versionAtLeast version  "9";
-   atLeast8  = lib.versionAtLeast version  "8";
-   atLeast7  = lib.versionAtLeast version  "7";
-+  atLeast6  = lib.versionAtLeast version  "6";
+@@ -56,17 +56,20 @@ let
+   atLeast6  = lib.versionAtLeast version  "6";
  in
  
--# only gcc>=7 is currently supported
--assert atLeast7;
-+assert langJava -> !atLeast7 && zip != null && unzip != null && zlib != null && boehmgc != null && perl != null;  # for `--enable-java-home'
++# We enable the isl cloog backend.
++assert !atLeast6 -> (cloog != null -> isl != null);
 +
-+# only gcc>=6 is currently supported
-+assert atLeast6;
+ assert langJava -> !atLeast7 && zip != null && unzip != null && zlib != null && boehmgc != null && perl != null;  # for `--enable-java-home'
+ 
+-# only gcc>=6 is currently supported
+-assert atLeast6;
++# only gcc>=4.9 is currently supported
++assert lib.versionAtLeast version "4.9";
  
  # Make sure we get GNU sed.
  assert stdenv.buildPlatform.isDarwin -> gnused != null;
  
  # The go frontend is written in c++
  assert langGo -> langCC;
--assert atLeast9 -> (langAda -> gnat-bootstrap != null);
-+assert (!atLeast7 || atLeast9) -> (langAda -> gnat-bootstrap != null);
+-assert (!atLeast7 || atLeast9) -> (langAda -> gnat-bootstrap != null);
++assert (atLeast6 && (!atLeast7 || atLeast9)) -> (langAda -> gnat-bootstrap != null);
  
  # TODO: fixup D bootstapping, probably by using gdc11 (and maybe other changes).
  #   error: GDC is required to build d
-@@ -75,7 +89,12 @@ let majorVersion = lib.versions.major version;
-     inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
+@@ -91,9 +94,19 @@ let majorVersion = lib.versions.major version;
      patches =
--      optionals (!atLeast8) [
-+      optionals (!atLeast7) [
-+        ./9/fix-struct-redefinition-on-glibc-2.36.patch
-+      ] ++ optionals (!atLeast7 && !stdenv.targetPlatform.isRedox) [
-+        ./use-source-date-epoch.patch
-+        ./6/0001-Fix-build-for-glibc-2.31.patch
-+      ] ++ optionals (atLeast7 && !atLeast8) [
+       optionals (!atLeast7) [
+         ./9/fix-struct-redefinition-on-glibc-2.36.patch
+-      ] ++ optionals (!atLeast7 && !stdenv.targetPlatform.isRedox) [
++      ] ++ optionals ((!atLeast7 && !stdenv.targetPlatform.isRedox) || !atLeast6) [
+         ./use-source-date-epoch.patch
++      ] ++ optionals (atLeast6 && !atLeast7 && !stdenv.targetPlatform.isRedox) [
+         ./6/0001-Fix-build-for-glibc-2.31.patch
++      ] ++ optionals (!atLeast6) [
++        ./parallel-bconfig.patch
++        (./. + "/${lib.versions.major version}.${lib.versions.minor version}/parallel-strsignal.patch")
++        (./. + "/${lib.versions.major version}.${lib.versions.minor version}/libsanitizer.patch")
++        (fetchpatch {
++          name = "avoid-ustat-glibc-2.28.patch";
++          url = "https://gitweb.gentoo.org/proj/gcc-patches.git/plain/4.9.4/gentoo/100_all_avoid-ustat-glibc-2.28.patch?id=55fcb515620a8f7d3bb77eba938aa0fcf0d67c96";
++          sha256 = "0b32sb4psv5lq0ij9fwhi1b4pjbwdjnv24nqprsk14dsc6xmi1g0";
++        })
+       ] ++ optionals (atLeast7 && !atLeast8) [
          # https://gcc.gnu.org/ml/gcc-patches/2018-02/msg00633.html
          (./. + "/${majorVersion}/riscv-pthread-reentrant.patch")
-         # https://gcc.gnu.org/ml/gcc-patches/2018-03/msg00297.html
-@@ -83,15 +102,18 @@ let majorVersion = lib.versions.major version;
-         # Fix for asan w/glibc-2.34. Although there's no upstream backport to v7,
-         # the patch from gcc 8 seems to work perfectly fine.
-         (./. + "/${majorVersion}/gcc8-asan-glibc-2.34.patch")
-+      ] ++ optionals (atLeast7 && !atLeast8) [
+@@ -105,15 +118,15 @@ let majorVersion = lib.versions.major version;
+       ] ++ optionals (atLeast7 && !atLeast8) [
          (./. + "/${majorVersion}/0001-Fix-build-for-glibc-2.31.patch")
        ] ++ optional (majorVersion == "9") ./9/fix-struct-redefinition-on-glibc-2.36.patch
-       ++ optional (!atLeast12) ./fix-bug-80431.patch
--      ++ optional (!atLeast9) ./9/fix-struct-redefinition-on-glibc-2.36.patch
-+      ++ optional (atLeast7 && !atLeast9) ./9/fix-struct-redefinition-on-glibc-2.36.patch
+-      ++ optional (!atLeast12) ./fix-bug-80431.patch
++      ++ optional (atLeast6 && !atLeast12) ./fix-bug-80431.patch
+       ++ optional (atLeast7 && !atLeast9) ./9/fix-struct-redefinition-on-glibc-2.36.patch
        ++ optional (atLeast10 && !atLeast11) ./11/fix-struct-redefinition-on-glibc-2.36.patch
        ++ optional (targetPlatform != hostPlatform) ./libstdc++-target.patch
--      ++ optional (!atLeast10 && targetPlatform.isNetBSD) ./libstdc++-netbsd-ctypes.patch
-+      ++ optional (atLeast7 && !atLeast10 && targetPlatform.isNetBSD) ./libstdc++-netbsd-ctypes.patch
+       ++ optional (atLeast7 && !atLeast10 && targetPlatform.isNetBSD) ./libstdc++-netbsd-ctypes.patch
        ++ optional (noSysDirs &&  atLeast12) ./gcc-12-no-sys-dirs.patch
        ++ optional (noSysDirs && !atLeast12) ./no-sys-dirs.patch
-+      ++ optional (!atLeast7 && langAda) ./gnat-cflags.patch
-+      ++ optional (!atLeast7 && langAda) ./6/gnat-glibc234.patch
+-      ++ optional (!atLeast7 && langAda) ./gnat-cflags.patch
+-      ++ optional (!atLeast7 && langAda) ./6/gnat-glibc234.patch
++      ++ optional (atLeast6 && !atLeast7 && langAda) ./gnat-cflags.patch
++      ++ optional (atLeast6 && !atLeast7 && langAda) ./6/gnat-glibc234.patch
        ++ optional (noSysDirs && atLeast10 && (is10 || !atLeast12 -> hostPlatform.isRiscV)) ./no-sys-dirs-riscv.patch
        ++ optional (noSysDirs && atLeast9 && !atLeast10 && hostPlatform.isRiscV) ./no-sys-dirs-riscv-gcc9.patch
        ++ optionals (langAda || atLeast12) [
-@@ -120,19 +142,20 @@ let majorVersion = lib.versions.major version;
-         }) ];
-       }."${majorVersion}" or [])
-       ++ optional (atLeast9 && langD) ./libphobos.patch
--      ++ optional (!atLeast8 && hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
-+      ++ optional (atLeast7 && !atLeast8 && hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
-         url = "https://git.busybox.net/buildroot/plain/package/gcc/7.1.0/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
+@@ -147,15 +160,19 @@ let majorVersion = lib.versions.major version;
          sha256 = "0mrvxsdwip2p3l17dscpc1x8vhdsciqw1z5q9i6p5g9yg1cqnmgs";
        })
        ++ optional langFortran ../gfortran-driving.patch
- 
+-
++      ++ optionals (!atLeast6) [
++        # glibc-2.26
++        ./struct-ucontext.patch
++        ./struct-sigaltstack-4.9.patch
++      ]
        # TODO: deduplicate this with copy above -- leaving duplicated for now in order to avoid changing eval results by reordering
--      ++ optional (!atLeast12 && targetPlatform.libc == "musl" && targetPlatform.isPower) ./ppc-musl.patch
-+      ++ optional (atLeast7 && !atLeast12 && targetPlatform.libc == "musl" && targetPlatform.isPower) ./ppc-musl.patch
-       ++ optional (!atLeast8 && targetPlatform.libc == "musl" && targetPlatform.isx86_32) (fetchpatch {
+       ++ optional (atLeast7 && !atLeast12 && targetPlatform.libc == "musl" && targetPlatform.isPower) ./ppc-musl.patch
+-      ++ optional (!atLeast8 && targetPlatform.libc == "musl" && targetPlatform.isx86_32) (fetchpatch {
++      ++ optional (atLeast6 && !atLeast8 && targetPlatform.libc == "musl" && targetPlatform.isx86_32) (fetchpatch {
          url = "https://git.alpinelinux.org/aports/plain/main/gcc/gcc-6.1-musl-libssp.patch?id=5e4b96e23871ee28ef593b439f8c07ca7c7eb5bb";
          sha256 = "1jf1ciz4gr49lwyh8knfhw6l5gvfkwzjy90m7qiwkcbsf4a3fqn2";
        })
--      ++ optional (!atLeast9 && targetPlatform.libc == "musl") ./libgomp-dont-force-initial-exec.patch
-+      ++ optional (atLeast7 && !atLeast9 && targetPlatform.libc == "musl") ./libgomp-dont-force-initial-exec.patch
-+      ++ optional (!atLeast7 && langGo) ./gogcc-workaround-glibc-2.36.patch
+-      ++ optional (atLeast7 && !atLeast9 && targetPlatform.libc == "musl") ./libgomp-dont-force-initial-exec.patch
+-      ++ optional (!atLeast7 && langGo) ./gogcc-workaround-glibc-2.36.patch
++      ++ optional (atLeast6 && atLeast7 && !atLeast9 && targetPlatform.libc == "musl") ./libgomp-dont-force-initial-exec.patch
++      ++ optional (atLeast6 && !atLeast7 && langGo) ./gogcc-workaround-glibc-2.36.patch
        # TODO: deduplicate this with copy above -- leaving duplicated for now in order to avoid changing eval results by reordering
        ++ optionals (atLeast11 && !atLeast12 && stdenv.isDarwin) [
          (fetchpatch {
-@@ -208,7 +231,12 @@ let majorVersion = lib.versions.major version;
-     stageNameAddon = if withoutTargetLibc then "stage-static" else "stage-final";
-     crossNameAddon = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-${stageNameAddon}-";
+@@ -213,10 +230,35 @@ let majorVersion = lib.versions.major version;
+       ++ optional (atLeast12 && stdenv.isDarwin && langAda) ./gnat-darwin-dylib-install-name.patch
  
--    callFile = lib.callPackageWith {
-+    javaAwtGtk = langJava && x11Support;
-+    xlibs = [
-+      libX11 libXt libSM libICE libXtst libXrender libXrandr libXi
-+      xorgproto
-+    ];
-+    callFile = lib.callPackageWith ({
-       # lets
-       inherit
-         majorVersion
-@@ -271,16 +299,70 @@ let majorVersion = lib.versions.major version;
-         zip
-         zlib
-       ;
--    };
-+    } // lib.optionalAttrs (!atLeast7) {
-+      inherit
-+        boehmgc
-+        flex
-+        gnat-bootstrap
-+        gtk2
-+        langAda
-+        langJava
-+        libICE
-+        libSM
-+        libX11
-+        libXi
-+        libXrandr
-+        libXrender
-+        libXt
-+        libXtst
-+        libart_lgpl
-+        pkg-config
-+        unzip
-+        x11Support
-+        xorgproto
-+        javaAwtGtk
-+        xlibs
-+      ;
-+      javaEcj = fetchurl {
-+        # The `$(top_srcdir)/ecj.jar' file is automatically picked up at
-+        # `configure' time.
-+
-+        # XXX: Eventually we might want to take it from upstream.
-+        url = "ftp://sourceware.org/pub/java/ecj-4.3.jar";
-+        sha256 = "0jz7hvc0s6iydmhgh5h2m15yza7p2rlss2vkif30vm9y77m97qcx";
-+      };
-+
-+      # Antlr (optional) allows the Java `gjdoc' tool to be built.  We want a
-+      # binary distribution here to allow the whole chain to be bootstrapped.
-+      javaAntlr = fetchurl {
-+        url = "https://www.antlr.org/download/antlr-4.4-complete.jar";
-+        sha256 = "02lda2imivsvsis8rnzmbrbp8rh1kb8vmq4i67pqhkwz7lf8y6dz";
-+      };
-+    });
+       # Obtain latest patch with ../update-mcfgthread-patches.sh
+-      ++ optional (!atLeast13 && !withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf")
++      ++ optional (atLeast6 && !atLeast13 && !withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf")
+         ./Added-mcf-thread-model-support-from-mcfgthread.patch
  
- in
- 
-+# We need all these X libraries when building AWT with GTK.
-+assert !atLeast7 -> (x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == []);
++      # Retpoline patches pulled from the branch hjl/indirect/gcc-4_9-branch (by H.J. Lu, the author of GCC upstream retpoline commits)
++      ++ optionals (!atLeast6) (builtins.map ({commit, sha256}: fetchpatch {url = "https://github.com/hjl-tools/gcc/commit/${commit}.patch"; inherit sha256;})
++         [{ commit = "e623d21608e96ecd6b65f0d06312117d20488a38"; sha256 = "1ix8i4d2r3ygbv7npmsdj790rhxqrnfwcqzv48b090r9c3ij8ay3"; }
++          { commit = "2015a09e332309f12de1dadfe179afa6a29368b8"; sha256 = "0xcfs0cbb63llj2gbcdrvxim79ax4k4aswn0a3yjavxsj71s1n91"; }
++          { commit = "6b11591f4494f705e8746e7d58b7f423191f4e92"; sha256 = "0aydyhsm2ig0khgbp27am7vq7liyqrq6kfhfi2ki0ij0ab1hfbga"; }
++          { commit = "203c7d9c3e9cb0f88816b481ef8e7e87b3ecc373"; sha256 = "0wqn16y7wy5kg8ngfcni5qdwfphl01axczibbk49bxclwnzvldqa"; }
++          { commit = "f039c6f284b2c9ce97c8353d6034978795c4872e"; sha256 = "13fkgdb17lpyxfksz1zanxhgpsm0jrss9w61nbl7an4im22hz7ci"; }
++          { commit = "ed42606bdab1c5d9e5ad828cd6fe1a0557f193b7"; sha256 = "0gdnn8v3p03imj3qga2mzdhpgbmjcklkxdl97jvz5xia2ikzknxm"; }
++          { commit = "5278e062ef292fd2fbf987d25389785f4c5c0f99"; sha256 = "0j81x758wf8v7j4rx5wc1cy7yhkvhlhv3wmnarwakxiwsspq0vrs"; }
++          { commit = "76f1ffbbb6cd9f6ecde6c82cd16e20a27242e890"; sha256 = "1py56y6gp7fjf4f8bbsfwh5bs1gnmlqda1ycsmnwlzfm0cshdp0c"; }
++          { commit = "4ca48b2b688b135c0390f54ea9077ef10aedd52c"; sha256 = "15r019pzr3k0lpgyvdc92c8fayw8b5lrzncna4bqmamcsdz7vsaw"; }
++          { commit = "98c7bf9ddc80db965d69d61521b1c7a1cec32d9a"; sha256 = "1d7pfdv1q23nf0wadw7jbp6d6r7pnzjpbyxgbdfv7j1vr9l1bp60"; }
++          { commit = "3dc76b53ad896494ca62550a7a752fecbca3f7a2"; sha256 = "0jvdzfpvfdmklfcjwqblwq1i22iqis7ljpvm7adra5d7zf2xk7xz"; }
++          { commit = "1e961ed49b18e176c7457f53df2433421387c23b"; sha256 = "04dnqqs4qsvz4g8cq6db5id41kzys7hzhcaycwmc9rpqygs2ajwz"; }
++          { commit = "e137c72d099f9b3b47f4cc718aa11eab14df1a9c"; sha256 = "1ms0dmz74yf6kwgjfs4d2fhj8y6mcp2n184r3jk44wx2xc24vgb2"; }])
 +
- lib.pipe ((callFile ./common/builder.nix {}) ({
+       ++ optional (!atLeast9) ./libsanitizer-no-cyclades-9.patch
++      ++ optional (!atLeast6) [
++        # gcc-11 compatibility
++        (fetchpatch {
++          name = "gcc4-char-reload.patch";
++          url = "https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d57c99458933a21fdf94f508191f145ad8d5ec58";
++          includes = [ "gcc/reload.h" ];
++          sha256 = "sha256-66AMP7/ajunGKAN5WJz/yPn42URZ2KN51yPrFdsxEuM=";
++        })
++      ]
+ 
+       # openjdk build fails without this on -march=opteron; is upstream in gcc12
+       ++ optionals (majorVersion == "11") [ ./11/gcc-issue-103910.patch ]
+@@ -349,12 +391,12 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
    pname = "${crossNameAddon}${name}";
    inherit version;
  
--  src = fetchurl {
--    url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
-+  src = if !atLeast7 && stdenv.targetPlatform.isVc4 then fetchFromGitHub {
-+    owner = "itszor";
-+    repo = "gcc-vc4";
-+    rev = "e90ff43f9671c760cf0d1dd62f569a0fb9bf8918";
-+    sha256 = "0gxf66hwqk26h8f853sybphqa5ca0cva2kmrw5jsiv6139g0qnp8";
-+  } else if !atLeast7 && stdenv.targetPlatform.isRedox then fetchFromGitHub {
-+    owner = "redox-os";
-+    repo = "gcc";
-+    rev = "f360ac095028d286fc6dde4d02daed48f59813fa"; # `redox` branch
-+    sha256 = "1an96h8l58pppyh3qqv90g8hgcfd9hj7igvh2gigmkxbrx94khfl";
-+  } else (fetchurl {
-+    url = if atLeast7
-+          then "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz"
-+          else "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
+-  src = if !atLeast7 && stdenv.targetPlatform.isVc4 then fetchFromGitHub {
++  src = if majorVersion == "6" && stdenv.targetPlatform.isVc4 then fetchFromGitHub {
+     owner = "itszor";
+     repo = "gcc-vc4";
+     rev = "e90ff43f9671c760cf0d1dd62f569a0fb9bf8918";
+     sha256 = "0gxf66hwqk26h8f853sybphqa5ca0cva2kmrw5jsiv6139g0qnp8";
+-  } else if !atLeast7 && stdenv.targetPlatform.isRedox then fetchFromGitHub {
++  } else if majorVersion == "6" && stdenv.targetPlatform.isRedox then fetchFromGitHub {
+     owner = "redox-os";
+     repo = "gcc";
+     rev = "f360ac095028d286fc6dde4d02daed48f59813fa"; # `redox` branch
+@@ -362,7 +404,9 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+   } else (fetchurl {
+     url = if atLeast7
+           then "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz"
+-          else "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
++          else if atLeast6
++          then "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz"
++          else "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.bz2";
      ${if majorVersion == "11" then "hash" else "sha256"} = {
        "13.1.0" = "sha256-YdaE8Kpedqxlha2ImKJCeq3ol57V5/hUkihsTfwT7oY=";
        "12.3.0" = "sha256-lJpdT5nnhkIak7Uysi/6tVeN5zITaZdbka7Jet/ajDs=";
-@@ -289,12 +371,18 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-       "9.5.0"  = "13ygjmd938m0wmy946pxdhz9i1wq7z4w10l6pvidak0xxxj9yxi7";
+@@ -372,6 +416,8 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
        "8.5.0"  = "0l7d4m9jx124xsk6xardchgy2k5j5l2b15q322k31f0va4d8826k";
        "7.5.0"  = "0qg6kqc5l72hpnj4vr6l0p69qav0rh4anlkk3y55540zy3klc6dq";
-+      "6.5.0"  = "0i89fksfp6wr1xg9l8296aslcymv2idn60ip31wr9s4pwin7kwby";
+       "6.5.0"  = "0i89fksfp6wr1xg9l8296aslcymv2idn60ip31wr9s4pwin7kwby";
++      "4.9.4"  = "14l06m7nvcvb0igkbip58x59w3nq6315k6jcz3wr9ch1rn9d44bc";
++      "4.8.5"  = "08yggr18v373a1ihj0rg2vd6psnic42b518xcgp3r9k81xz1xyr2";
      }."${version}";
--  };
-+  });
+   });
  
-   inherit patches;
+@@ -380,7 +426,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+   outputs =
+     if atLeast7
+     then [ "out" "man" "info" ] ++ lib.optional (!langJit) "lib"
+-    else if langJava || langGo || langJit then ["out" "man" "info"]
++    else if langJava || langGo || (if atLeast6 then langJit else targetPlatform.isDarwin) then ["out" "man" "info"]
+     else [ "out" "lib" "man" "info" ];
  
--  outputs = [ "out" "man" "info" ] ++ lib.optional (!langJit) "lib";
-+  outputs =
-+    if atLeast7
-+    then [ "out" "man" "info" ] ++ lib.optional (!langJit) "lib"
-+    else if langJava || langGo || langJit then ["out" "man" "info"]
-+    else [ "out" "lib" "man" "info" ];
-+
    setOutputFlags = false;
-   NIX_NO_SELF_RPATH = true;
- 
-@@ -303,12 +391,12 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-   hardeningDisable = [ "format" "pie" ]
-   ++ lib.optionals (atLeast11 && !atLeast12 && langAda) [ "fortify3" ];
- 
--  postPatch = ''
-+  postPatch = (lib.optionalString atLeast7 ''
-     configureScripts=$(find . -name configure)
-     for configureScript in $configureScripts; do
-       patchShebangs $configureScript
-     done
--  ''
-+  '')
+@@ -399,7 +445,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+   '')
    # This should kill all the stdinc frameworks that gcc and friends like to
    # insert into default search paths.
-   + lib.optionalString hostPlatform.isDarwin ''
-@@ -345,7 +433,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+-  + lib.optionalString hostPlatform.isDarwin ''
++  + lib.optionalString (atLeast6 && hostPlatform.isDarwin) ''
+     substituteInPlace gcc/config/darwin-c.c${lib.optionalString atLeast12 "c"} \
+       --replace 'if (stdinc)' 'if (0)'
+ 
+@@ -417,19 +463,19 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+         libc = if libcCross != null then libcCross else stdenv.cc.libc;
+       in
+         (
+-        '' echo "fixing the \`GLIBC_DYNAMIC_LINKER', \`UCLIBC_DYNAMIC_LINKER', and \`MUSL_DYNAMIC_LINKER' macros..."
++        '' echo "fixing the \`GLIBC_DYNAMIC_LINKER'${lib.optionalString atLeast6 ", \\`UCLIBC_DYNAMIC_LINKER',"} and \`${if atLeast6 then "MUSL" else "UCLIBC"}_DYNAMIC_LINKER' macros..."
+            for header in "gcc/config/"*-gnu.h "gcc/config/"*"/"*.h
+            do
+-             grep -q _DYNAMIC_LINKER "$header" || continue
++             grep -q ${lib.optionalString (!atLeast6) "LIBC"}_DYNAMIC_LINKER "$header" || continue
+              echo "  fixing \`$header'..."
+              sed -i "$header" \
+-                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g' \
+-                 -e 's|define[[:blank:]]*MUSL_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define MUSL_DYNAMIC_LINKER\1 "${libc.out}\2"|g'
+-           done
+-        ''
+-        + lib.optionalString (targetPlatform.libc == "musl")
+-        ''
+-            sed -i gcc/config/linux.h -e '1i#undef LOCAL_INCLUDE_DIR'
++                 -e 's|define[[:blank:]]*\([UCG]\+\)LIBC_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define \1LIBC_DYNAMIC_LINKER\2 "${libc.out}\3"|g'${lib.optionalString atLeast6 " \\"}
++        '' + lib.optionalString atLeast6 ''
++${""}                -e 's|define[[:blank:]]*MUSL_DYNAMIC_LINKER\([0-9]*\)[[:blank:]]"\([^\"]\+\)"$|define MUSL_DYNAMIC_LINKER\1 "${libc.out}\2"|g'
++        '' + ''
++${""}          done
++        '' + lib.optionalString (atLeast6 && targetPlatform.libc == "musl") ''
++           sed -i gcc/config/linux.h -e '1i#undef LOCAL_INCLUDE_DIR'
          ''
          )
      ))
--      + lib.optionalString targetPlatform.isAvr (''
-+      + lib.optionalString (atLeast7 && targetPlatform.isAvr) (''
-             makeFlagsArray+=(
-           '' + (lib.optionalString atLeast10 ''
-                '-s' # workaround for hitting hydra log limit
-@@ -371,8 +459,8 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-   configurePlatforms = [ "build" "host" "target" ];
+@@ -447,9 +493,6 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
  
-   configureFlags = (callFile ./common/configure-flags.nix { })
--    ++ optional (!atLeast8 && targetPlatform.isAarch64) "--enable-fix-cortex-a53-843419"
--    ++ optional (!atLeast8 && targetPlatform.isNetBSD) "--disable-libcilkrts";
-+    ++ optional (atLeast7 && !atLeast8 && targetPlatform.isAarch64) "--enable-fix-cortex-a53-843419"
-+    ++ optional (atLeast7 && !atLeast8 && targetPlatform.isNetBSD) "--disable-libcilkrts";
+   inherit (callFile ./common/dependencies.nix { }) depsBuildBuild nativeBuildInputs depsBuildTarget buildInputs depsTargetTarget;
  
-   targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
- 
-@@ -403,6 +491,11 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
-   # library headers and binaries, regarless of the language being compiled.
-   #
-+  # Note: When building the Java AWT GTK peer, the build system doesn't honor
-+  # `--with-gmp' et al., e.g., when building
-+  # `libjava/classpath/native/jni/java-math/gnu_java_math_GMP.c', so we just add
-+  # them to $CPATH and $LIBRARY_PATH in this case.
-+  #
-   # Likewise, the LTO code doesn't find zlib.
-   #
-   # Cross-compiling, we need gcc not to read ./specs in order to build the g++
-@@ -411,9 +504,17 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
- 
-   CPATH = optionals (targetPlatform == hostPlatform) (makeSearchPathOutput "dev" "include" ([]
-     ++ optional (zlib != null) zlib
-+    ++ optional langJava boehmgc
-+    ++ optionals javaAwtGtk xlibs
-+    ++ optionals javaAwtGtk [ gmp mpfr ]
-   ));
- 
--  LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath (optional (zlib != null) zlib));
-+  LIBRARY_PATH = optionals (targetPlatform == hostPlatform) (makeLibraryPath (
-+    optional (zlib != null) zlib
-+    ++ optional langJava boehmgc
-+    ++ optionals javaAwtGtk xlibs
-+    ++ optionals javaAwtGtk [ gmp mpfr ]
-+  ));
- 
-   inherit (callFile ./common/extra-target-flags.nix { })
-     EXTRA_FLAGS_FOR_TARGET
-@@ -442,11 +543,19 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-   } // lib.optionalAttrs (!atLeast11) {
-     badPlatforms = [ "aarch64-darwin" ];
-   };
--} // optionalAttrs (!atLeast8) {
-+} // optionalAttrs (atLeast7 && !atLeast8) {
+-  NIX_LDFLAGS = lib.optionalString  hostPlatform.isSunOS "-lm";
+-
+-
+   preConfigure = (callFile ./common/pre-configure.nix { }) + lib.optionalString atLeast10 ''
+     ln -sf ${libxcrypt}/include/crypt.h libsanitizer/sanitizer_common/crypt.h
+   '';
+@@ -547,11 +590,13 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
    env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isClang && langFortran) "-Wno-unused-command-line-argument";
-+} // optionalAttrs (!atLeast7) {
-+  env.langJava = langJava;
-+} // optionalAttrs (!atLeast8) {
+ } // optionalAttrs (!atLeast7) {
+   env.langJava = langJava;
++} // optionalAttrs (atLeast6) {
++  NIX_LDFLAGS = lib.optionalString  hostPlatform.isSunOS "-lm";
+ } // optionalAttrs (!atLeast8) {
    doCheck = false; # requires a lot of tools, causes a dependency cycle for stdenv
  } // optionalAttrs (enableMultilib) {
    dontMoveLib64 = true;
-+} // optionalAttrs (!atLeast7 && langJava && !stdenv.hostPlatform.isDarwin) {
-+     postFixup = ''
-+       target="$(echo "$out/libexec/gcc"/*/*/ecj*)"
-+       patchelf --set-rpath "$(patchelf --print-rpath "$target"):$out/lib" "$target"
-+     '';
- }
- ))
- ([
-diff --git a/pkgs/development/compilers/gcc/patches/6/0001-Fix-build-for-glibc-2.31.patch b/pkgs/development/compilers/gcc/patches/6/0001-Fix-build-for-glibc-2.31.patch
+-} // optionalAttrs (!atLeast7 && langJava && !stdenv.hostPlatform.isDarwin) {
++} // optionalAttrs (!atLeast7 && langJava && (!atLeast6 || !stdenv.hostPlatform.isDarwin)) {
+      postFixup = ''
+        target="$(echo "$out/libexec/gcc"/*/*/ecj*)"
+        patchelf --set-rpath "$(patchelf --print-rpath "$target"):$out/lib" "$target"
+diff --git a/pkgs/development/compilers/gcc/patches/4.9/libsanitizer.patch b/pkgs/development/compilers/gcc/patches/4.9/libsanitizer.patch
 new file mode 100644
-index 000000000000..0cd04e218caf
+index 000000000000..f1a438a4e5f0
 --- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/6/0001-Fix-build-for-glibc-2.31.patch
-@@ -0,0 +1,62 @@
-+From 8b55f1047cf3491429c1af607e5dac08a81db6e1 Mon Sep 17 00:00:00 2001
-+From: Maximilian Bosch <maximilian@mbosch.me>
-+Date: Thu, 20 Feb 2020 15:08:36 +0100
-+Subject: [PATCH] Fix build for glibc 2.31
-+
-+---
-+ .../sanitizer_platform_limits_posix.cc            |  5 +++--
-+ .../sanitizer_platform_limits_posix.h             | 15 +--------------
-+ 2 files changed, 4 insertions(+), 16 deletions(-)
-+
-+diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
-+index 069d8d557..c49c28c6e 100644
-+--- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
-++++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
-+@@ -1130,8 +1130,9 @@ CHECK_SIZE_AND_OFFSET(ipc_perm, cgid);
-+ #ifndef __GLIBC_PREREQ
-+ #define __GLIBC_PREREQ(x, y) 0
-+ #endif
-+-#if !defined(__aarch64__) || !SANITIZER_LINUX || __GLIBC_PREREQ (2, 21)
-+-/* On aarch64 glibc 2.20 and earlier provided incorrect mode field.  */
-++#if !SANITIZER_LINUX || __GLIBC_PREREQ (2, 31)
-++/* glibc 2.30 and earlier provided 16-bit mode field instead of 32-bit
-++   on many architectures.  */
-+ CHECK_SIZE_AND_OFFSET(ipc_perm, mode);
-+ #endif
-+ 
++++ b/pkgs/development/compilers/gcc/patches/4.9/libsanitizer.patch
+@@ -0,0 +1,24 @@
 +diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
-+index 304d04e39..568081a79 100644
++index aec950454..5bda9b3a3 100644
 +--- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
 ++++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
-+@@ -200,27 +200,14 @@ namespace __sanitizer {
-+     unsigned __seq;
-+     u64 __unused1;
-+     u64 __unused2;
-+-#elif defined(__mips__) || defined(__aarch64__)
-+-    unsigned int mode;
-+-    unsigned short __seq;
-+-    unsigned short __pad1;
-+-    unsigned long __unused1;
-+-    unsigned long __unused2;
++@@ -156,18 +156,13 @@ namespace __sanitizer {
 + #elif defined(__sparc__)
-+-# if defined(__arch64__)
++ # if defined(__arch64__)
 +     unsigned mode;
 +-    unsigned short __pad1;
 +-# else
 +-    unsigned short __pad1;
 +-    unsigned short mode;
 +     unsigned short __pad2;
-+-# endif
++ # endif
 +     unsigned short __seq;
 +     unsigned long long __unused1;
 +     unsigned long long __unused2;
@@ -1245,414 +748,83 @@ index 000000000000..0cd04e218caf
 +     unsigned short __seq;
 +     unsigned short __pad2;
 + #if defined(__x86_64__) && !defined(_LP64)
-+-- 
-+2.25.0
-+
-diff --git a/pkgs/development/compilers/gcc/patches/6/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/patches/6/Added-mcf-thread-model-support-from-mcfgthread.patch
+diff --git a/pkgs/development/compilers/gcc/patches/4.9/parallel-strsignal.patch b/pkgs/development/compilers/gcc/patches/4.9/parallel-strsignal.patch
 new file mode 100644
-index 000000000000..25e3a902cbf2
+index 000000000000..4c98ca273a54
 --- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/6/Added-mcf-thread-model-support-from-mcfgthread.patch
-@@ -0,0 +1,285 @@
-+From 30534f48c6ede142dad0008d1641392d82b8a137 Mon Sep 17 00:00:00 2001
-+From: Liu Hao <lh_mouse@126.com>
-+Date: Mon, 18 Apr 2016 11:50:55 +0800
-+Subject: [PATCH] Added 'mcf' thread model support from mcfgthread.
++++ b/pkgs/development/compilers/gcc/patches/4.9/parallel-strsignal.patch
+@@ -0,0 +1,61 @@
++gcc/Makefile.in: fix parallel building failure
 +
-+Signed-off-by: Liu Hao <lh_mouse@126.com>
++The gcc-ar.o, gcc-nm.o, gcc-ranlib.o and errors.o included
++config.h which was a generated file. But no explicity rule
++to clarify the dependency. There was potential building
++failure while parallel make.
++
++For gcc-ar.o, gcc-nm.o and gcc-ranlib.o, they were compiled from one C
++source file gcc-ar.c, we add them to ALL_HOST_BACKEND_OBJS, so the
++'$(ALL_HOST_OBJS) : | $(generated_files)' rule could work for these
++objects.
++
++For errors.o, it is part of gengtype, and the gengtype generator program
++is special: Two versions are built. One is for the build machine, and one
++is for the host. We refered what gengtype-parse.o did (which also is part
++of gengtype).
++
++[GCC #61899]
++https://gcc.gnu.org/bugzilla/show_bug.cgi?id=61899
++
++Upstream-Status: Send to gcc-patches@gcc.gnu.org mailing list
++
++Signed-off-by: Hongxu Jia <hongxu.jia@windriver.com>
 +---
-+ config/gthr.m4                          |  1 +
-+ gcc/config.gcc                          |  3 +++
-+ gcc/config/i386/mingw-mcfgthread.h      |  1 +
-+ gcc/config/i386/mingw-w64.h             |  2 +-
-+ gcc/config/i386/mingw32.h               | 11 ++++++++++-
-+ gcc/configure                           |  2 +-
-+ gcc/configure.ac                        |  2 +-
-+ libatomic/configure.tgt                 |  2 +-
-+ libgcc/config.host                      |  6 ++++++
-+ libgcc/config/i386/gthr-mcf.h           |  1 +
-+ libgcc/config/i386/t-mingw-mcfgthread   |  2 ++
-+ libgcc/configure                        |  1 +
-+ libstdc++-v3/configure                  |  1 +
-+ libstdc++-v3/libsupc++/atexit_thread.cc | 18 ++++++++++++++++++
-+ libstdc++-v3/libsupc++/guard.cc         | 23 +++++++++++++++++++++++
-+ 15 files changed, 71 insertions(+), 5 deletions(-)
-+ create mode 100644 gcc/config/i386/mingw-mcfgthread.h
-+ create mode 100644 libgcc/config/i386/gthr-mcf.h
-+ create mode 100644 libgcc/config/i386/t-mingw-mcfgthread
++ gcc/Makefile.in | 7 ++++++-
++ 1 file changed, 6 insertions(+), 1 deletion(-)
 +
-+diff --git a/config/gthr.m4 b/config/gthr.m4
-+index 7b29f1f3327..82e21fe1709 100644
-+--- a/config/gthr.m4
-++++ b/config/gthr.m4
-+@@ -21,6 +21,7 @@ case $1 in
-+     tpf)	thread_header=config/s390/gthr-tpf.h ;;
-+     vxworks)	thread_header=config/gthr-vxworks.h ;;
-+     win32)	thread_header=config/i386/gthr-win32.h ;;
-++    mcf)	thread_header=config/i386/gthr-mcf.h ;;
-+ esac
-+ AC_SUBST(thread_header)
-+ ])
-+diff --git a/gcc/config.gcc b/gcc/config.gcc
-+index 858b878d4b3..6f745790d64 100644
-+--- a/gcc/config.gcc
-++++ b/gcc/config.gcc
-+@@ -1722,6 +1722,9 @@ i[34567]86-*-mingw* | x86_64-*-mingw*)
-+ 	if test x$enable_threads = xposix ; then
-+ 		tm_file="${tm_file} i386/mingw-pthread.h"
-+ 	fi
-++	if test x$enable_threads = xmcf ; then
-++		tm_file="${tm_file} i386/mingw-mcfgthread.h"
-++	fi
-+ 	tm_file="${tm_file} i386/mingw32.h"
-+ 	# This makes the logic if mingw's or the w64 feature set has to be used
-+ 	case ${target} in
-+diff --git a/gcc/config/i386/mingw-mcfgthread.h b/gcc/config/i386/mingw-mcfgthread.h
-+new file mode 100644
-+index 00000000000..ec381a7798f
-+--- /dev/null
-++++ b/gcc/config/i386/mingw-mcfgthread.h
-+@@ -0,0 +1 @@
-++#define TARGET_USE_MCFGTHREAD 1
-+diff --git a/gcc/config/i386/mingw-w64.h b/gcc/config/i386/mingw-w64.h
-+index fe11333a2d1..cac85802f38 100644
-+--- a/gcc/config/i386/mingw-w64.h
-++++ b/gcc/config/i386/mingw-w64.h
-+@@ -48,7 +48,7 @@ along with GCC; see the file COPYING3.  If not see
-+ 		 "%{mwindows:-lgdi32 -lcomdlg32} " \
-+      "%{fvtable-verify=preinit:-lvtv -lpsapi; \
-+         fvtable-verify=std:-lvtv -lpsapi} " \
-+-		 "-ladvapi32 -lshell32 -luser32 -lkernel32"
-++		 LIB_MCFGTHREAD "-ladvapi32 -lshell32 -luser32 -lkernel32"
++diff --git a/gcc/Makefile.in b/gcc/Makefile.in
++index 6475cba..56e50bb 100644
++--- a/gcc/Makefile.in
+++++ b/gcc/Makefile.in
++@@ -1481,13 +1481,16 @@ OBJS-libcommon-target = $(common_out_object_file) prefix.o params.o \
++ 	opts.o opts-common.o options.o vec.o hooks.o common/common-targhooks.o \
++ 	hash-table.o file-find.o
 + 
-+ #undef SPEC_32
-+ #undef SPEC_64
-+diff --git a/gcc/config/i386/mingw32.h b/gcc/config/i386/mingw32.h
-+index e04818966fa..7b75a372506 100644
-+--- a/gcc/config/i386/mingw32.h
-++++ b/gcc/config/i386/mingw32.h
-+@@ -32,6 +32,14 @@ along with GCC; see the file COPYING3.  If not see
-+ 	 | MASK_STACK_PROBE | MASK_ALIGN_DOUBLE \
-+ 	 | MASK_MS_BITFIELD_LAYOUT)
+++# Objects compiled from one C source file gcc-ar.c
+++OBJS-gcc-ar = gcc-ar.o gcc-nm.o gcc-ranlib.o
+++
++ # This lists all host objects for the front ends.
++ ALL_HOST_FRONTEND_OBJS = $(foreach v,$(CONFIG_LANGUAGES),$($(v)_OBJS))
 + 
-++#ifndef TARGET_USE_MCFGTHREAD
-++#define CPP_MCFGTHREAD()  ((void)0)
-++#define LIB_MCFGTHREAD     ""
-++#else
-++#define CPP_MCFGTHREAD()  (builtin_define("__USING_MCFGTHREAD__"))
-++#define LIB_MCFGTHREAD     " -lmcfgthread "
-++#endif
-++
-+ /* See i386/crtdll.h for an alternative definition. _INTEGRAL_MAX_BITS
-+    is for compatibility with native compiler.  */
-+ #define EXTRA_OS_CPP_BUILTINS()					\
-+@@ -50,6 +58,7 @@ along with GCC; see the file COPYING3.  If not see
-+ 	  builtin_define_std ("WIN64");				\
-+ 	  builtin_define ("_WIN64");				\
-+ 	}							\
-++	CPP_MCFGTHREAD();	\
-+     }								\
-+   while (0)
++ ALL_HOST_BACKEND_OBJS = $(GCC_OBJS) $(OBJS) $(OBJS-libcommon) \
++   $(OBJS-libcommon-target) @TREEBROWSER@ main.o c-family/cppspec.o \
++   $(COLLECT2_OBJS) $(EXTRA_GCC_OBJS) $(GCOV_OBJS) $(GCOV_DUMP_OBJS) \
++-  lto-wrapper.o
+++  lto-wrapper.o $(OBJS-gcc-ar)
 + 
-+@@ -93,7 +102,7 @@ along with GCC; see the file COPYING3.  If not see
-+ 		 "%{mwindows:-lgdi32 -lcomdlg32} " \
-+      "%{fvtable-verify=preinit:-lvtv -lpsapi; \
-+         fvtable-verify=std:-lvtv -lpsapi} " \
-+-                 "-ladvapi32 -lshell32 -luser32 -lkernel32"
-++                 LIB_MCFGTHREAD "-ladvapi32 -lshell32 -luser32 -lkernel32"
++ # This lists all host object files, whether they are included in this
++ # compilation or not.
++@@ -2437,6 +2440,8 @@ gengtype-parse.o: $(CONFIG_H)
++ CFLAGS-build/gengtype-parse.o += -DGENERATOR_FILE
++ build/gengtype-parse.o: $(BCONFIG_H)
 + 
-+ /* Weak symbols do not get resolved if using a Windows dll import lib.
-+    Make the unwind registration references strong undefs.  */
-+diff --git a/gcc/configure b/gcc/configure
-+index 954673c1c43..6b5667f1c70 100755
-+--- a/gcc/configure
-++++ b/gcc/configure
-+@@ -11702,7 +11702,7 @@ case ${enable_threads} in
-+     target_thread_file='single'
-+     ;;
-+   aix | dce | lynx | mipssde | posix | rtems | \
-+-  single | tpf | vxworks | win32)
-++  single | tpf | vxworks | win32 | mcf)
-+     target_thread_file=${enable_threads}
-+     ;;
-+   *)
-+diff --git a/gcc/configure.ac b/gcc/configure.ac
-+index 4c65d441e72..e6fa04ada4f 100644
-+--- a/gcc/configure.ac
-++++ b/gcc/configure.ac
-+@@ -1593,7 +1593,7 @@ case ${enable_threads} in
-+     target_thread_file='single'
-+     ;;
-+   aix | dce | lynx | mipssde | posix | rtems | \
-+-  single | tpf | vxworks | win32)
-++  single | tpf | vxworks | win32 | mcf)
-+     target_thread_file=${enable_threads}
-+     ;;
-+   *)
-+diff --git a/libatomic/configure.tgt b/libatomic/configure.tgt
-+index eab2765d7fd..f4058b6f4a2 100644
-+--- a/libatomic/configure.tgt
-++++ b/libatomic/configure.tgt
-+@@ -124,7 +124,7 @@ case "${target}" in
-+   *-*-mingw*)
-+ 	# OS support for atomic primitives.
-+         case ${target_thread_file} in
-+-          win32)
-++          win32 | mcf)
-+             config_path="${config_path} mingw"
-+             ;;
-+           posix)
-+diff --git a/libgcc/config.host b/libgcc/config.host
-+index 2b139b8befc..fb18d2a042e 100644
-+--- a/libgcc/config.host
-++++ b/libgcc/config.host
-+@@ -712,6 +712,9 @@ i[34567]86-*-mingw*)
-+ 	  posix)
-+ 	    tmake_file="i386/t-mingw-pthread $tmake_file"
-+ 	    ;;
-++	  mcf)
-++	    tmake_file="i386/t-mingw-mcfgthread $tmake_file"
-++	    ;;
-+ 	esac
-+ 	# This has to match the logic for DWARF2_UNWIND_INFO in gcc/config/i386/cygming.h
-+ 	if test x$ac_cv_sjlj_exceptions = xyes; then
-+@@ -736,6 +739,9 @@ x86_64-*-mingw*)
-+ 	  posix)
-+ 	    tmake_file="i386/t-mingw-pthread $tmake_file"
-+ 	    ;;
-++	  mcf)
-++	    tmake_file="i386/t-mingw-mcfgthread $tmake_file"
-++	    ;;
-+ 	esac
-+ 	# This has to match the logic for DWARF2_UNWIND_INFO in gcc/config/i386/cygming.h
-+ 	if test x$ac_cv_sjlj_exceptions = xyes; then
-+diff --git a/libgcc/config/i386/gthr-mcf.h b/libgcc/config/i386/gthr-mcf.h
-+new file mode 100644
-+index 00000000000..5ea2908361f
-+--- /dev/null
-++++ b/libgcc/config/i386/gthr-mcf.h
-+@@ -0,0 +1 @@
-++#include <mcfgthread/gthread.h>
-+diff --git a/libgcc/config/i386/t-mingw-mcfgthread b/libgcc/config/i386/t-mingw-mcfgthread
-+new file mode 100644
-+index 00000000000..4b9b10e32d6
-+--- /dev/null
-++++ b/libgcc/config/i386/t-mingw-mcfgthread
-+@@ -0,0 +1,2 @@
-++SHLIB_PTHREAD_CFLAG =
-++SHLIB_PTHREAD_LDFLAG = -lmcfgthread
-+diff --git a/libgcc/configure b/libgcc/configure
-+index e7d6c75a6f7..664d0f852c4 100644
-+--- a/libgcc/configure
-++++ b/libgcc/configure
-+@@ -5077,6 +5077,7 @@ case $target_thread_file in
-+     tpf)	thread_header=config/s390/gthr-tpf.h ;;
-+     vxworks)	thread_header=config/gthr-vxworks.h ;;
-+     win32)	thread_header=config/i386/gthr-win32.h ;;
-++    mcf)	thread_header=config/i386/gthr-mcf.h ;;
-+ esac
-+ 
-+ 
-+diff --git a/libstdc++-v3/configure b/libstdc++-v3/configure
-+index b5ae4213f94..c484d3aee5f 100755
-+--- a/libstdc++-v3/configure
-++++ b/libstdc++-v3/configure
-+@@ -15177,6 +15177,7 @@ case $target_thread_file in
-+     tpf)	thread_header=config/s390/gthr-tpf.h ;;
-+     vxworks)	thread_header=config/gthr-vxworks.h ;;
-+     win32)	thread_header=config/i386/gthr-win32.h ;;
-++    mcf)	thread_header=config/i386/gthr-mcf.h ;;
-+ esac
-+ 
-+ 
-+diff --git a/libstdc++-v3/libsupc++/atexit_thread.cc b/libstdc++-v3/libsupc++/atexit_thread.cc
-+index e6520c1094f..3d6907796dd 100644
-+--- a/libstdc++-v3/libsupc++/atexit_thread.cc
-++++ b/libstdc++-v3/libsupc++/atexit_thread.cc
-+@@ -25,6 +25,22 @@
-+ #include <cstdlib>
-+ #include <new>
-+ #include "bits/gthr.h"
+++errors.o : $(CONFIG_H)
 ++
-++#ifdef __USING_MCFGTHREAD__
-++
-++#include <mcfgthread/gthread.h>
-++
-++extern "C" int
-++__cxxabiv1::__cxa_thread_atexit (void (*dtor)(void *),
-++				 void *obj, void *dso_handle)
-++  _GLIBCXX_NOTHROW
-++{
-++  return ::_MCFCRT_AtThreadExit((void (*)(_MCFCRT_STD intptr_t))dtor, (_MCFCRT_STD intptr_t)obj) ? 0 : -1;
-++  (void)dso_handle;
-++}
-++
-++#else // __USING_MCFGTHREAD__
-++
-+ #ifdef _GLIBCXX_THREAD_ATEXIT_WIN32
-+ #define WIN32_LEAN_AND_MEAN
-+ #include <windows.h>
-+@@ -163,3 +179,5 @@ __cxxabiv1::__cxa_thread_atexit (void (*dtor)(void *), void *obj, void */*dso_ha
-+ }
-+ 
-+ #endif /* _GLIBCXX_HAVE___CXA_THREAD_ATEXIT_IMPL */
-++
-++#endif // __USING_MCFGTHREAD__
-+diff --git a/libstdc++-v3/libsupc++/guard.cc b/libstdc++-v3/libsupc++/guard.cc
-+index 9b617998ffe..a441fdbb616 100644
-+--- a/libstdc++-v3/libsupc++/guard.cc
-++++ b/libstdc++-v3/libsupc++/guard.cc
-+@@ -28,6 +28,27 @@
-+ #include <cxxabi.h>
-+ #include <exception>
-+ #include <new>
-++
-++#ifdef __USING_MCFGTHREAD__
-++
-++#include <mcfgthread/gthread.h>
-++
-++namespace __cxxabiv1 {
-++
-++extern "C" int __cxa_guard_acquire(__guard *g){
-++	return ::_MCFCRT_WaitForOnceFlagForever((::_MCFCRT_OnceFlag *)g) == ::_MCFCRT_kOnceResultInitial;
-++}
-++extern "C" void __cxa_guard_abort(__guard *g) throw() {
-++	::_MCFCRT_SignalOnceFlagAsAborted((::_MCFCRT_OnceFlag *)g);
-++}
-++extern "C" void __cxa_guard_release(__guard *g) throw() {
-++	::_MCFCRT_SignalOnceFlagAsFinished((::_MCFCRT_OnceFlag *)g);
-++}
-++
-++}
-++
-++#else // __USING_MCFGTHREAD__
-++
-+ #include <ext/atomicity.h>
-+ #include <ext/concurrence.h>
-+ #if defined(__GTHREADS) && defined(__GTHREAD_HAS_COND) \
-+@@ -424,3 +445,5 @@ namespace __cxxabiv1
-+ #endif
-+   }
-+ }
-++
-++#endif
++ gengtype-state.o build/gengtype-state.o: gengtype-state.c $(SYSTEM_H) \
++   gengtype.h errors.h double-int.h version.h $(HASHTAB_H) $(OBSTACK_H) \
++   $(XREGEX_H)
 +-- 
-+2.12.1
++1.8.1.2
 +
-diff --git a/pkgs/development/compilers/gcc/patches/6/fix-objdump-check.patch b/pkgs/development/compilers/gcc/patches/6/fix-objdump-check.patch
-new file mode 100644
-index 000000000000..f9adbe9eb1ca
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/6/fix-objdump-check.patch
-@@ -0,0 +1,43 @@
-+commit 4c38abe0967bad78dd6baa61c86923e4d4b346d3
-+Author: Ben Gamari <ben@smart-cactus.org>
-+Date:   Sun Nov 5 13:14:19 2017 -0500
-+
-+    Fix it
-+
-+diff --git a/config/gcc-plugin.m4 b/config/gcc-plugin.m4
-+index dd06a58..f4435b8 100644
-+--- a/config/gcc-plugin.m4
-++++ b/config/gcc-plugin.m4
-+@@ -13,6 +13,32 @@ dnl the same distribution terms as the rest of that program.
-+ # Sets the shell variables enable_plugin and pluginlibs.
-+ AC_DEFUN([GCC_ENABLE_PLUGINS],
-+   [# Check for plugin support
-++
-++   # Figure out what objdump we will be using.
-++   AS_VAR_SET_IF(gcc_cv_objdump,, [
-++   if test -f $gcc_cv_binutils_srcdir/configure.ac \
-++        && test -f ../binutils/Makefile \
-++        && test x$build = x$host; then
-++   	# Single tree build which includes binutils.
-++   	gcc_cv_objdump=../binutils/objdump$build_exeext
-++   elif test -x objdump$build_exeext; then
-++   	gcc_cv_objdump=./objdump$build_exeext
-++   elif ( set dummy $OBJDUMP_FOR_TARGET; test -x $[2] ); then
-++           gcc_cv_objdump="$OBJDUMP_FOR_TARGET"
-++   else
-++           AC_PATH_PROG(gcc_cv_objdump, $OBJDUMP_FOR_TARGET)
-++   fi])
-++   
-++   AC_MSG_CHECKING(what objdump to use)
-++   if test "$gcc_cv_objdump" = ../binutils/objdump$build_exeext; then
-++   	# Single tree build which includes binutils.
-++   	AC_MSG_RESULT(newly built objdump)
-++   elif test x$gcc_cv_objdump = x; then
-++   	AC_MSG_RESULT(not found)
-++   else
-++   	AC_MSG_RESULT($gcc_cv_objdump)
-++   fi
-++
-+    AC_ARG_ENABLE(plugin,
-+    [AS_HELP_STRING([--enable-plugin], [enable plugin support])],
-+    enable_plugin=$enableval,
-diff --git a/pkgs/development/compilers/gcc/patches/6/gnat-glibc234.patch b/pkgs/development/compilers/gcc/patches/6/gnat-glibc234.patch
-new file mode 100644
-index 000000000000..2d29cd7fa77f
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/6/gnat-glibc234.patch
-@@ -0,0 +1,30 @@
-+Fix build with glibc 2.34.  Adapted from:
-+https://github.com/gcc-mirror/gcc/commit/331763de7d4850702a0f67298f36017c73cdb103
-+--- a/gcc/ada/init.c
-++++ b/gcc/ada/init.c
-+@@ -579,12 +579,8 @@
-+ 
-+ #ifndef __ia64__
-+ #define HAVE_GNAT_ALTERNATE_STACK 1
-+-/* This must be in keeping with System.OS_Interface.Alternate_Stack_Size.
-+-   It must be larger than MINSIGSTKSZ and hopefully near 2 * SIGSTKSZ.  */
-+-# if 16 * 1024 < MINSIGSTKSZ
-+-#  error "__gnat_alternate_stack too small"
-+-# endif
-+-char __gnat_alternate_stack[16 * 1024];
-++/* This must be in keeping with System.OS_Interface.Alternate_Stack_Size.  */
-++char __gnat_alternate_stack[32 * 1024];
-+ #endif
-+ 
-+ #ifdef __XENO__
-+--- a/gcc/ada/s-osinte-linux.ads
-++++ b/gcc/ada/s-osinte-linux.ads
-+@@ -328,7 +328,7 @@
-+       oss : access stack_t) return int;
-+    pragma Import (C, sigaltstack, "sigaltstack");
-+ 
-+-   Alternate_Stack_Size : constant := 16 * 1024;
-++   Alternate_Stack_Size : constant := 32 * 1024;
-+    --  This must be in keeping with init.c:__gnat_alternate_stack
-+ 
-+    Alternate_Stack : aliased char_array (1 .. Alternate_Stack_Size);
-diff --git a/pkgs/development/compilers/gcc/patches/6/gogcc-workaround-glibc-2.36.patch b/pkgs/development/compilers/gcc/patches/6/gogcc-workaround-glibc-2.36.patch
-new file mode 100644
-index 000000000000..bc11f990e5e9
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/6/gogcc-workaround-glibc-2.36.patch
-@@ -0,0 +1,14 @@
-+diff --git a/libgo/mksysinfo.sh b/libgo/mksysinfo.sh
-+index dd456e907..24e607c7b 100755
-+--- a/libgo/mksysinfo.sh
-++++ b/libgo/mksysinfo.sh
-+@@ -148,9 +148,6 @@ cat > sysinfo.c <<EOF
-+ #if defined(HAVE_LINUX_ETHER_H)
-+ #include <linux/ether.h>
-+ #endif
-+-#if defined(HAVE_LINUX_FS_H)
-+-#include <linux/fs.h>
-+-#endif
-+ #if defined(HAVE_LINUX_REBOOT_H)
-+ #include <linux/reboot.h>
-+ #endif
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc02efaea9e8..afb505558a09 100644
+index afb505558a09..bc3eb995d1b0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15808,6 +15808,7 @@ with pkgs;
-             "9"  =  "9.5.0";
+@@ -15809,6 +15809,8 @@ with pkgs;
              "8"  =  "8.5.0";
              "7"  =  "7.5.0";
-+            "6"  =  "6.5.0";
+             "6"  =  "6.5.0";
++            "4.9"=  "4.9.4";
++            #"4.8"=  "4.8.5";
            };
            deduplicated = deduplicatedVersions ? "${version}";
            path = if deduplicated
