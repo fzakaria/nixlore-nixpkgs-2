@@ -1,95 +1,40 @@
-From: "huantian" <davidtianli@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-screenaudio: init at 1.9.2
-Date: Thu, 17 Aug 2023 03:19:04 +0000
-Message-ID: <249670.patch.a09acf2903ea@nixpkgs.nixlore.dev>
-In-Reply-To: <249670@nixpkgs.nixlore.dev>
-References: <249670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beekeeper-studio: 3.6.2 -> 3.9.20; add meta.mainProgram and other cleanup
+Date: Thu, 17 Aug 2023 03:29:29 +0000
+Message-ID: <249671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249670/commits/a09acf2903eae8922fcef5e43612303273914e8b
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249671
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../discord-screenaudio/default.nix           | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/discord-screenaudio/default.nix
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord-screenaudio/default.nix b/pkgs/applications/networking/instant-messengers/discord-screenaudio/default.nix
-new file mode 100644
-index 000000000000..44ef7cae84c7
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/discord-screenaudio/default.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, wrapQtAppsHook
-+, cmake
-+, pkg-config
-+, qtbase
-+, qtwebengine
-+, qtwayland
-+, pipewire
-+, nix-update-script
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "discord-screenaudio";
-+  version = "1.9.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "maltejur";
-+    repo = "discord-screenaudio";
-+    rev = "v${version}";
-+    hash = "sha256-it7JSmiDz3k1j+qEZrrNhyAuoixiQuiEbXac7lbJmko=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    wrapQtAppsHook
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    qtbase
-+    qtwebengine
-+    qtwayland
-+    pipewire
-+  ];
-+
-+  preConfigure = ''
-+    # version.cmake either uses git tags or a version.txt file to get app version.
-+    # Since cmake can't access git tags, write the version to a version.txt ourselves.
-+    echo "${version}" > version.txt
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A custom discord client that supports streaming with audio on Linux";
-+    homepage = "https://github.com/maltejur/discord-screenaudio";
-+    downloadPage = "https://github.com/maltejur/discord-screenaudio/releases";
-+    changelog = "https://github.com/maltejur/discord-screenaudio/releases/tag/v${version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ huantian ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f6b5a8bf8e3f..156a157595d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41406,6 +41406,8 @@ with pkgs;
-   };
- 
- 
-+  discord-screenaudio = qt6.callPackage ../applications/networking/instant-messengers/discord-screenaudio { };
-+
-   discordo = callPackage ../applications/networking/discordo/default.nix { };
- 
-   golden-cheetah = libsForQt5.callPackage ../applications/misc/golden-cheetah { };
+bump version, add meta.mainProgram, and other cleanup
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249671
+base-commit: 698e5d9ceab1c673efc2b7eee06e3a375dce8477
