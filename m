@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python310Packages.irc: 20.1.0 -> 20.3.0
-Date: Thu, 17 Aug 2023 21:00:22 +0000
-Message-ID: <249773.r1583487078@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 21:04:10 +0000
+Message-ID: <249773.merged.1692306250@nixpkgs.nixlore.dev>
 In-Reply-To: <249773@nixpkgs.nixlore.dev>
 References: <249773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249773#pullrequestreview-1583487078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249773
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 8b8fbfc64a42b81b753935557d3729a6acc4ad08.
