@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyscf: 2.2.0 -> 2.3.0
-Date: Thu, 17 Aug 2023 10:53:41 +0000
-Message-ID: <249541.merged.1692269621@nixpkgs.nixlore.dev>
-In-Reply-To: <249541@nixpkgs.nixlore.dev>
-References: <249541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Thu, 17 Aug 2023 10:53:44 +0000
+Message-ID: <249297.c1682067644@nixpkgs.nixlore.dev>
+In-Reply-To: <249297@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249541
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#issuecomment-1682067644
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18e6e425b05252496623e5828449a54b1d991372.
+Not sure what's going on with ofborg. Maybe the empty hashes we added is throwing them off?
