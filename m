@@ -1,40 +1,66 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libhwy: 1.0.5 -> 1.0.7
-Date: Thu, 17 Aug 2023 08:10:42 +0000
-Message-ID: <249700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libhwy: 1.0.5 -> 1.0.7
+Date: Thu, 17 Aug 2023 08:10:43 +0000
+Message-ID: <249700.patch.ab1957d1daf2@nixpkgs.nixlore.dev>
+In-Reply-To: <249700@nixpkgs.nixlore.dev>
+References: <249700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249700/commits/ab1957d1daf248b29de1db21ea3349bda56c8c92
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/google/highway/releases/tag/1.0.6
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changes: https://github.com/google/highway/releases/tag/1.0.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249700
-base-commit: 9df0a1c6a2c29de722aff6c395d7c1cfb886d8cb
+ pkgs/development/libraries/libhwy/default.nix | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/libraries/libhwy/default.nix b/pkgs/development/libraries/libhwy/default.nix
+index 4373f7474339..b2f32cbe7252 100644
+--- a/pkgs/development/libraries/libhwy/default.nix
++++ b/pkgs/development/libraries/libhwy/default.nix
+@@ -1,23 +1,21 @@
+-{ lib, stdenv, cmake, ninja, gtest, fetchFromGitHub, fetchpatch }:
++{ lib
++, stdenv
++, cmake
++, ninja
++, gtest
++, fetchFromGitHub
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libhwy";
+-  version = "1.0.5";
++  version = "1.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "highway";
+     rev = version;
+-    hash = "sha256-Gym2iHq5ws9kuG4HWSQndD8hVugV4USZt6dUFnEkLwY=";
++    hash = "sha256-Z+mAR9nSAbCskUvo6oK79Yd85bu0HtI2aR5THS1EozM=";
+   };
+-  patches = [
+-    # backport for compilation issue on aarch64
+-    # https://github.com/google/highway/issues/1613
+-    (fetchpatch {
+-      url = "https://github.com/google/highway/commit/7ad89efa911cb906ccf3f78fe510db415e921801.diff";
+-      hash = "sha256-hTSkeCh2QLMqeIKG/CAqJXaPqD/66Z02gjGXk591f+U=";
+-    })
+-  ];
+ 
+   nativeBuildInputs = [ cmake ninja ];
+ 
+@@ -53,7 +51,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Performance-portable, length-agnostic SIMD with runtime dispatch";
+     homepage = "https://github.com/google/highway";
+-    license = licenses.asl20;
++    license = with licenses; [ asl20 bsd3 ];
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ zhaofengli ];
+   };
