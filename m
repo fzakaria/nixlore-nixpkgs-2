@@ -1,32 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trying to cross-compile with buildRustPackage from macOS fails.
-Date: Thu, 17 Aug 2023 13:47:26 +0000
-Message-ID: <249679.c1682319469@nixpkgs.nixlore.dev>
-In-Reply-To: <249679@nixpkgs.nixlore.dev>
-References: <249679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/builders/trivial-builders: improvements
+Date: Thu, 17 Aug 2023 13:49:45 +0000
+Message-ID: <249721.rc1297252734@nixpkgs.nixlore.dev>
+In-Reply-To: <249721.patch.32839cca31dc@nixpkgs.nixlore.dev>
+References: <249721@nixpkgs.nixlore.dev> <249721.patch.32839cca31dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249679#issuecomment-1682319469
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249721#discussion_r1297252734
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since [this section](https://github.com/NixOS/nixpkgs/blob/4fc53b59aecbc25c0e173163d60155f8fca14bfd/doc/languages-frameworks/rust.section.md#cross-compilation) mentions that the rust compiler does not actually have to be built for cross compiling, I tried a different approach:
->
-> ```nix
-> {pkgs ? import <nixpkgs> {}}: let
->   buildRustPackage = pkgs.rustPlatform.buildRustPackage;
-> in
->   buildRustPackage {
->     pname = "test";
->     name = "test";
->     src = ./.;
->     cargoLock = {lockFile = ./Cargo.lock;};
->     target = "x86_64-unknown-linux-gnu";
->   }
-> ```
->
-> Using this method the build _is_ successful, but it results in a macOS binary rather than a cross compiled binary. This is because cargo is still run with `--target aarch64-apple-darwin`
+> diff --git a/doc/builders/trivial-builders.chapter.md b/doc/builders/trivial-builders.chapter.md
+> @@ -67,99 +101,178 @@ writeTextFile {
+> [...]
+> +This function can be used to merge the directory structure of several derivations into one.
+> +It works by creating a new derivation and adding symbolic links to each of the paths provided.
+> +
+> +It accepts one argument as an attribute set containing the following names:
+> +
+> +* `name` is the name that Nix will append to the store path in the same way that `stdenv.mkDerivation` uses its `name` attribute.
+> +* `paths` is a list of paths to merge.
+> +  They can be paths to Nix store derivations or any other subdirectory contained within.
 
-This doesn't work because `buildRustPackage` doesn't look at the `target` option, but instead always uses the target based on its `stdenv`. If you prefer to not use nixpkgs's cross compilation, using [fenix](https://github.com/nix-community/fenix) with [naersk](https://github.com/nix-community/naersk) or [crane](https://github.com/ipetkov/crane) could be helpful (fenix's readme has an example of cross compilation with naersk).
+All values that can be coerced to strings (`isString...`) pointing to paths. Maybe https://nixos.org/manual/nixpkgs/stable/#function-library-lib.strings.isStringLike, needs a bit of work.
