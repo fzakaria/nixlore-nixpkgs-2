@@ -1,43 +1,89 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bioawk: init at unstable-2017-09-11
-Date: Thu, 17 Aug 2023 14:53:41 +0000
-Message-ID: <249750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bioawk: init at unstable-2017-09-11
+Date: Thu, 17 Aug 2023 14:53:42 +0000
+Message-ID: <249750.patch.86f362ce5b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <249750@nixpkgs.nixlore.dev>
+References: <249750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249750/commits/86f362ce5b9d6606c6b6b832d864a47c45a05aaa
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-BWK awk modified for biological data
-homepage: https://github.com/lh3/bioawk
-
-[![Packaging status](https://repology.org/badge/vertical-allrepos/bioawk.svg)](https://repology.org/project/bioawk/versions)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249750
-base-commit: bfa55aa7f95d58df8d319f7d5c3b4aa8fe5f868f
+ .../science/biology/bioawk/default.nix        | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/bioawk/default.nix
+
+diff --git a/pkgs/applications/science/biology/bioawk/default.nix b/pkgs/applications/science/biology/bioawk/default.nix
+new file mode 100644
+index 000000000000..cfbb1a551fac
+--- /dev/null
++++ b/pkgs/applications/science/biology/bioawk/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, installShellFiles
++, bison
++, zlib
++}:
++
++stdenv.mkDerivation {
++  pname = "bioawk";
++  version = "unstable-2017-09-11";
++
++  src = fetchFromGitHub {
++    owner = "lh3";
++    repo = "bioawk";
++    rev = "fd40150b7c557da45e781a999d372abbc634cc21";
++    hash = "sha256-WWgz96DPP83J45isWkMbgEvOlibq6WefK//ImV6+AU0=";
++  };
++
++  nativeBuildInputs = [
++    bison
++    installShellFiles
++  ];
++
++  buildInputs = [
++    zlib
++  ];
++
++  buildFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 bioawk -t $out/bin
++    mv awk.1 bioawk.1
++    installManPage bioawk.1
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "BWK awk modified for biological data";
++    homepage = "https://github.com/lh3/bioawk";
++    license = licenses.hpnd;
++    maintainers = with maintainers; [ natsukium ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8aed8f81e818..d2f791224a83 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38671,6 +38671,8 @@ with pkgs;
+ 
+   bftools = callPackage ../applications/science/biology/bftools { };
+ 
++  bioawk = callPackage ../applications/science/biology/bioawk { };
++
+   blast = callPackage ../applications/science/biology/blast {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+   };
