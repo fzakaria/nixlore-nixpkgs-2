@@ -1,38 +1,37 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] crosvm: 114.1 -> 115.2
-Date: Thu, 17 Aug 2023 00:10:06 +0000
-Message-ID: <249650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] crosvm: remove obsolete pkg-config hack
+Date: Thu, 17 Aug 2023 00:10:07 +0000
+Message-ID: <249650.patch.ac07adab25e1@nixpkgs.nixlore.dev>
+In-Reply-To: <249650@nixpkgs.nixlore.dev>
+References: <249650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249650/commits/ac07adab25e15c06bbe1b7c186ee1892aa34b315
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is fixed now, I think by
+e2f7c0c24 ("crosvm: Fix cross-compile in dev container").
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249650
-base-commit: b267e5e03d0ffeea421060eb785f077a86b0094c
+ pkgs/applications/virtualization/crosvm/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/crosvm/default.nix b/pkgs/applications/virtualization/crosvm/default.nix
+index 7be72b35dd22..42fcd0743888 100644
+--- a/pkgs/applications/virtualization/crosvm/default.nix
++++ b/pkgs/applications/virtualization/crosvm/default.nix
+@@ -39,12 +39,6 @@ rustPlatform.buildRustPackage rec {
+     patchShebangs third_party/minijail/tools/*.py
+   '';
+ 
+-  # crosvm mistakenly expects the stable protocols to be in the root
+-  # of the pkgdatadir path, rather than under the "stable"
+-  # subdirectory.
+-  PKG_CONFIG_WAYLAND_PROTOCOLS_PKGDATADIR =
+-    "${wayland-protocols}/share/wayland-protocols/stable";
+-
+   buildFeatures = [ "default" "virgl_renderer" "virgl_renderer_next" ];
+ 
+   passthru.updateScript = ./update.py;
