@@ -1,31 +1,21 @@
-From: "hacker1024" <hacker1024@users.sourceforge.net>
+From: "lugeha" <lugeha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3.pkgs.gobject-stubs: Disable the check phase
-Date: Thu, 17 Aug 2023 02:34:46 +0000
-Message-ID: <249663.patch.8b84d90d84c6@nixpkgs.nixlore.dev>
-In-Reply-To: <249663@nixpkgs.nixlore.dev>
-References: <249663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update default.nix
+Date: Thu, 17 Aug 2023 02:37:52 +0000
+Message-ID: <249664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249663/commits/8b84d90d84c6369dc6625ff620af2fd28b2edcfe
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249664
+X-GitHub-Login: lugeha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygobject-stubs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Fix default for options.services.vaultwarden.config
 
-diff --git a/pkgs/development/python-modules/pygobject-stubs/default.nix b/pkgs/development/python-modules/pygobject-stubs/default.nix
-index ab34b576e96f..77ec68ea2884 100644
---- a/pkgs/development/python-modules/pygobject-stubs/default.nix
-+++ b/pkgs/development/python-modules/pygobject-stubs/default.nix
-@@ -26,6 +26,8 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
-+  # This package does not include any tests.
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "PEP 561 Typing Stubs for PyGObject";
+## Description of changes
+
+Default for vaultwarden.config was wrong. It had an extra nested config attrset.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249664
+base-commit: 698e5d9ceab1c673efc2b7eee06e3a375dce8477
