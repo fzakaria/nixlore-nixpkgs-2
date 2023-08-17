@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.meraki: 1.34.0 -> 1.36.0
-Date: Thu, 17 Aug 2023 06:22:57 +0000
-Message-ID: <249632.merged.1692253377@nixpkgs.nixlore.dev>
-In-Reply-To: <249632@nixpkgs.nixlore.dev>
-References: <249632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hetzner-kube: use sri hash
+Date: Thu, 17 Aug 2023 06:23:06 +0000
+Message-ID: <249661.merged.1692253386@nixpkgs.nixlore.dev>
+In-Reply-To: <249661@nixpkgs.nixlore.dev>
+References: <249661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249632
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249661
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ab9f95d9e6626b4e83fd87b56cc37425e5d93a2.
+Merged into master as 70d2ec80bce44661ab4ed6bf6c0aadab3543a102.
