@@ -1,26 +1,38 @@
-From: "m-bdf" <m-bdf@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{sway,river,hyprland}: improve common wayland-session module
-Date: Mon, 14 Aug 2023 16:12:57 +0000
-Message-ID: <240989.rc1293685870@nixpkgs.nixlore.dev>
-In-Reply-To: <240989.rc1289990087@nixpkgs.nixlore.dev>
-References: <240989@nixpkgs.nixlore.dev> <240989.rc1289990087@nixpkgs.nixlore.dev>
+Subject: Re: build-support/fetchgit: fails with repository containing submodules when enabling `leaveGitDir` and `fetchSubmodules`
+Date: Thu, 17 Aug 2023 03:19:42 +0000
+Message-ID: <240797.c1681550155@nixpkgs.nixlore.dev>
+In-Reply-To: <240797@nixpkgs.nixlore.dev>
+References: <240797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240989#discussion_r1293685870
-X-GitHub-Login: m-bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/240797#issuecomment-1681550155
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-> @@ -29,14 +28,14 @@ in
->  
->      finalPackage = mkOption {
->        type = types.package;
-> -      readOnly = true;
+I can reproduce this issue in the following case:
 
-Not anymore, the `hidpiXWayland` flag was just removed and `nvidiaPatches` renamed to `enableNvidiaPatches`.
+```nix
+pname = "appimagelauncher";
+  version = "3.0.0-alpha-1";
 
-In the current state, the Hyprland module is only guaranteed to be usable with the Hyprland package from the same branch. For example, because of the recent flag updates, we can't use the 23.05 module with the package from the unstable channel anymore.
-
-This would however be possible if we allowed users to set directly the `finalPackage` option.
+  src = fetchFromGitHub {
+    owner = "TheAssassin";
+    repo = pname;
+    rev = "v${version}";
+    fetchSubmodules = true;
+    leaveDotGit = true;
+    hash = "";
+  };
+```
+```
+=> nix shell pkgs#nix-info -c nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.7-zen1, NixOS, 23.11 (Tapir), 23.11.20230810.ce5e4a6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - nixpkgs: `/nix/store/63s5a8i5vsrf5wkmfzvk5hyiim24p2jr-source`
+```
