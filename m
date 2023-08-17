@@ -1,20 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] _7zz: 22.01 -> 23.01
-Date: Thu, 17 Aug 2023 02:49:18 +0000
-Message-ID: <249665.c1681530703@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 02:54:09 +0000
+Message-ID: <249665.r1581682461@nixpkgs.nixlore.dev>
 In-Reply-To: <249665@nixpkgs.nixlore.dev>
 References: <249665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249665#issuecomment-1681530703
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249665#pullrequestreview-1581682461
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM
 
-- _7zz
-- peazip
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
