@@ -1,16 +1,27 @@
-From: "Halfarne" <Halfarne@users.noreply.github.com>
+From: "Avaq" <Avaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron app (Obsidian) launches black screen
-Date: Thu, 17 Aug 2023 14:59:57 +0000
-Message-ID: <249287.c1682439990@nixpkgs.nixlore.dev>
-In-Reply-To: <249287@nixpkgs.nixlore.dev>
-References: <249287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Thu, 17 Aug 2023 15:58:36 +0000
+Message-ID: <249297.rc1297431265@nixpkgs.nixlore.dev>
+In-Reply-To: <249297.rc1297128398@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev> <249297.rc1297128398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249287#issuecomment-1682439990
-X-GitHub-Login: Halfarne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#discussion_r1297431265
+X-GitHub-Login: Avaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After removing the `~/.config/obsidian/GPUCache/` it still didn't work
-I tried to run obsidian with `--disable-gpu` mentioned as a workaround in #244742 in https://discussion.fedoraproject.org/t/chromium-based-browsers-display-garbled-web-pages-after-mesa-is-updated/83438 and it worked.
+> diff --git a/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix b/pkgs/development/python-modules/paddlepaddle/binary-hashes.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    aarch64-linux = {platform = ""; hashes = {cp39 = ""; cp310 = "";};};
+> +  };
+> +  selected = all."${system}";
+> +in
+> +{
+> +  hash = selected.hashes."${pythonVersion}";
+> +  platform = selected.platform;
+> +}
+
+Maybe ofborg is evaluating our `src` property for all systems, even though it has no intention of actually instantiating the derivation on the systems that aren't supported?
