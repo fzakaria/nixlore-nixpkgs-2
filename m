@@ -1,62 +1,42 @@
-From: "osmano807" <osmano807@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Long boot with devices with ":" in path
-Date: Thu, 17 Aug 2023 22:23:40 +0000
-Message-ID: <249836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corrscope: remove setuptools dependency
+Date: Thu, 17 Aug 2023 22:23:52 +0000
+Message-ID: <249837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249836
-X-GitHub-Login: osmano807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249837
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-NixOS on boot loops waiting for devices with wrong names.
+## Description of changes
 
-According to https://github.com/NixOS/nixpkgs/blob/30733fceb445ed9ac1aa2528ceb2ea6238d88d4a/nixos/modules/system/boot/stage-1-init.sh#L91C4-L91C4 device paths are split by ":", but for some persistent block device names we have ":" in valid paths.
+Upstream specifies a dependency on `setuptools` in its pyproject.toml that is going to be caught by stronger dependency validation when we switch to [`build`](https://pypa-build.readthedocs.io/en/latest/) for building Python packages. It is only there because of a bug in old versions of poetry, so I'm pulling in a patch I submitted upstream to remove it again, hopeful that it will be accepted.
 
-```
-❯ ls /dev/disk/by-path
-pci-0000:00:07.1-ata-2    pci-0000:00:10.0-scsi-0:0:0:0        pci-0000:00:10.0-scsi-0:0:0:0-part2
-pci-0000:00:07.1-ata-2.0  pci-0000:00:10.0-scsi-0:0:0:0-part1  pci-0000:00:10.0-scsi-0:0:0:0-part3
-```
+Opportunistically also changing the `sha256` attribute in `fetchFromGitHub` to `hash`.
 
-The boot is stuck trying to load:
-```
-waiting for device /dev/disk/by-path/pci-0000 to appear....
-waiting for device 00 to appear....
-waiting for device 10.0-scsi-0 to appear....
-waiting for device 0 to appear....
-waiting for device 0 to appear....
-waiting for device 0-part3 to appear....
-```
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install NixOS using /dev/disk/by-path devices
-2. Get boot waiting loop
-
-### Expected behavior
-Boot without waiting for nonexistant devices
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/321379/eb457655-8154-48ec-a556-4043a346e3a0)
-
-### Notify maintainers
-@Madouura 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-╰─❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.39, NixOS, 23.05 (Stoat), 23.05.20230817.8fe0514`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/store/rwg22rlfgk967c9grlpba44m3ydrk8iy-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249836
+GitHub: https://github.com/NixOS/nixpkgs/pull/249837
+base-commit: 95adce84aa59db2300ce3250cab00ece8394f30f
