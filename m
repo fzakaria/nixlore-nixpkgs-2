@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-burn: unstable-2021-04-29 -> unstable-2023-04-13
-Date: Thu, 17 Aug 2023 07:22:44 +0000
-Message-ID: <249554.rc1296781580@nixpkgs.nixlore.dev>
-In-Reply-To: <249554.rc1296233497@nixpkgs.nixlore.dev>
-References: <249554@nixpkgs.nixlore.dev> <249554.rc1296233497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 23.1.2 -> 23.2.0
+Date: Thu, 17 Aug 2023 07:28:35 +0000
+Message-ID: <249514.c1681778213@nixpkgs.nixlore.dev>
+In-Reply-To: <249514@nixpkgs.nixlore.dev>
+References: <249514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249554#discussion_r1296781580
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249514#issuecomment-1681778213
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gpu-burn/default.nix b/pkgs/applications/misc/gpu-burn/default.nix
-> @@ -1,45 +1,64 @@
-> [...]
-> +  cudapath = symlinkJoin {
-> +    name = "cuda-deps";
-> +    paths = with cudaPackages; [
-> +      cuda_cudart
-> +      cuda_nvcc
-> +      libcublas
-> +    ];
-> +  };
-
-ux 😍
+Been running this on my machines for the past day, seems fine.
