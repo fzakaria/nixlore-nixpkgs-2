@@ -1,40 +1,47 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hetzner-kube: use sri hash
-Date: Thu, 17 Aug 2023 02:14:11 +0000
-Message-ID: <249661.patch.dfde1120b363@nixpkgs.nixlore.dev>
-In-Reply-To: <249661@nixpkgs.nixlore.dev>
-References: <249661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixi: init at 0.1.0
+Date: Thu, 17 Aug 2023 02:22:14 +0000
+Message-ID: <249662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249661/commits/dfde1120b3633de70194898976734fdcd15d4177
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249662
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/hetzner-kube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/hetzner-kube/default.nix b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-index 828194c8e9b2..a1fceb10ea7b 100644
---- a/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-+++ b/pkgs/applications/networking/cluster/hetzner-kube/default.nix
-@@ -8,7 +8,7 @@ buildGoModule rec {
-     owner = "xetys";
-     repo = "hetzner-kube";
-     rev = version;
--    sha256 = "1iqgpmljqx6rhmvsir2675waj78amcfiw08knwvlmavjgpxx2ysw";
-+    hash = "sha256-XHvR+31yq0o3txMBHh2rCh2peDlG5Kh3hdl0LGm9D8c=";
-   };
- 
-   patches = [
-@@ -18,7 +18,7 @@ buildGoModule rec {
-     ./fix-home.patch
-   ];
- 
--  vendorSha256 = "1jh2f66ys6rmrrwrf5zqfprgcvziyq6l4z8bfqwxgf1ysnxx525h";
-+  vendorHash = "sha256-sIjSu9U+uNc5dgt9Qg328W/28nX4F5d5zjUb7Y1xAso=";
- 
-   doCheck = false;
- 
+Adding [pixi](https://prefix.dev/docs/pixi/overview) which is a conda comparable package manager. Similar to conda in order for this package to properly work it needs to run within a `buildFHSUserEnv`. I've followed the pattern used in conda.
+
+Pixi is a rust build conda implementation and shows a lot of promise for making working with conda packages/environments easier. 
+
+closes #249998
+
+## Things done
+
+ - init pixi at 0.1.0 `pixi`
+ - created an additional derivation `pixi-shell` which is required for pixi to work properly. This follows the same pattern that conda uses in nixpkgs.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249662
+base-commit: e2a47abbc395c3f26416900ce7f23f84d5d43775
