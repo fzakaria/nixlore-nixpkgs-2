@@ -1,17 +1,15 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-agent: 3.0.755.0 -> 3.2.1297.0
-Date: Thu, 17 Aug 2023 11:33:22 +0000
-Message-ID: <248716.r1582416306@nixpkgs.nixlore.dev>
-In-Reply-To: <248716@nixpkgs.nixlore.dev>
-References: <248716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Python: change bootstrapping.
+Date: Thu, 17 Aug 2023 12:14:59 +0000
+Message-ID: <248866.c1682180018@nixpkgs.nixlore.dev>
+In-Reply-To: <248866@nixpkgs.nixlore.dev>
+References: <248866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248716#pullrequestreview-1582416306
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248866#issuecomment-1682180018
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dylanmtaylor <dylanmtaylor@users.noreply.github.com>
+jedi has one failing test on all platforms which has to be resolved
