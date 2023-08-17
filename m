@@ -1,39 +1,29 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 115.1.0 -> 115.1.1
-Date: Thu, 17 Aug 2023 13:15:52 +0000
-Message-ID: <249736.patch.067cf7559876@nixpkgs.nixlore.dev>
-In-Reply-To: <249736@nixpkgs.nixlore.dev>
-References: <249736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/builders/trivial-builders: improvements
+Date: Thu, 17 Aug 2023 13:16:55 +0000
+Message-ID: <249721.rc1297208412@nixpkgs.nixlore.dev>
+In-Reply-To: <249721.patch.32839cca31dc@nixpkgs.nixlore.dev>
+References: <249721@nixpkgs.nixlore.dev> <249721.patch.32839cca31dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249736/commits/067cf755987629a10ff823b0f0b5de5ea8bfd46c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249721#discussion_r1297208412
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/115.1.1/releasenotes/
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/builders/trivial-builders.chapter.md b/doc/builders/trivial-builders.chapter.md
+> @@ -1,14 +1,29 @@
+> [...]
+>  
+> -An example of using `runCommand` is provided below.
+> +* `name` is just the name that Nix will append to the store path in the same way that `stdenv.mkDerivation` uses its
+> +  `name` attribute.
+> +* `env` is an attribute set, specifying environment variables that will be available in the build script for this derivation.
+> +  These attributes are passed through in the underlying call to `stdenv.mkDerivation`.
+> +* `buildCommand` is a `bash` script that will be run to build this derivation.
+> +  Note that you will need to create `$out` as part of the build script for Nix to consider the command as having executed successfully.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 656034857387..eef91d60d873 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -42,13 +42,13 @@ rec {
- 
-   thunderbird-115 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "115.1.0";
-+    version = "115.1.1";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "da03935d9f7f9a531877b91e93815481aaa49afdd6d2a68308c59235202a2743afdcbad5604d5d889580936b08382a0773123477778049a47ac6202b2b84b80d";
-+      sha512 = "26f69dded43bd24ffce9acb0de204bef8c10c8df3cb82b33594d035e41179cb7450cb7c10470bfc92a933c1d801fb968049ea8a17d838d16de9973f5dddff9fc";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+Point out `$out` will be an environment variable available in the build script pointing to the resulting nix store path.
+
+Maybe link to `stdenv.mkDerivation` multiple outputs, default output is `out`, etc.
