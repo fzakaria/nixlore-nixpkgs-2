@@ -1,69 +1,105 @@
 From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.pyinstaller-versionfile: init at 2.1.1
-Date: Thu, 17 Aug 2023 22:18:49 +0000
-Message-ID: <249835.patch.02c688f182be@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.tabcmd: init at 2.0.12
+Date: Thu, 17 Aug 2023 22:18:50 +0000
+Message-ID: <249835.patch.470705e777e1@nixpkgs.nixlore.dev>
 In-Reply-To: <249835@nixpkgs.nixlore.dev>
 References: <249835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249835/commits/02c688f182be4767678949062c6f9de3d3ad1f9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249835/commits/470705e777e10c7f7743cad8f537e6c1efd41914
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyinstaller-versionfile/default.nix       | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyinstaller-versionfile/default.nix
+ .../python-modules/tabcmd/default.nix         | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tabcmd/default.nix
 
-diff --git a/pkgs/development/python-modules/pyinstaller-versionfile/default.nix b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
+diff --git a/pkgs/development/python-modules/tabcmd/default.nix b/pkgs/development/python-modules/tabcmd/default.nix
 new file mode 100644
-index 000000000000..85ab4112e5ea
+index 000000000000..0569b2e661c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/tabcmd/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
-+, fetchFromGitHub
 +, buildPythonPackage
-+, packaging
-+, jinja2
-+, pyyaml
++, python3
++, pythonOlder
++, fetchPypi
++, ftfy
++, appdirs
++, requests
++, setuptools-scm
++, types-mock
++, types-appdirs
++, types-requests
++, types-setuptools
++, argparse
++, doit
++, pyinstaller-versionfile
++, tableauserverclient
++, pytestCheckHook
++, mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyinstaller-versionfile";
-+  version = "2.1.1";
++  pname = "tabcmd";
++  version = "2.0.12";
 +
-+  format = "setuptools";
++  disabled = pythonOlder "3.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "DudeNr33";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-lz1GuiXU+r8sMld5SsG3qS+FOsWfbvkQmO2bxAR3XcY=";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-nsQJWDzSzSc1WRk5TBl/E7Mpfk8wGD1CsETAWILKxCM=";
 +  };
 +
-+  propagatedBuildInputs = [ packaging jinja2 pyyaml ];
++  propagatedBuildInputs = [ ftfy appdirs requests setuptools-scm types-mock types-appdirs argparse doit pyinstaller-versionfile types-requests types-setuptools tableauserverclient ];
++
++  nativeCheckInputs = [ pytestCheckHook mock ];
++
++  # Remove an unneeded dependency that can't be resolved
++  prePatch = ''
++    sed -i "/'argparse',/d" pyproject.toml
++  '';
++
++  # Create a "tabcmd" executable
++  postInstall = ''
++    # Create a directory for our wrapped binary.
++    mkdir -p $out/bin
++
++    cp -r build/lib/tabcmd/__main__.py $out/bin/
++
++    # Create a 'tabcmd' script with python3 shebang
++    echo "#!${python3}/bin/python3" > $out/bin/tabcmd
++
++    # Append __main__.py contents
++    cat $out/bin/__main__.py >> $out/bin/tabcmd
++
++    # Make it executable.
++    chmod +x $out/bin/tabcmd
++  '';
++
 +
 +  meta = {
-+    description = "Create a windows version-file from a simple YAML file that can be used by PyInstaller.";
-+    homepage = "https://pypi.org/project/pyinstaller-versionfile/";
++    description = "A command line client for working with Tableau Server.";
++    homepage = "https://pypi.org/project/tabcmd/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dc965b2a587b..57565aef4e9f 100644
+index 57565aef4e9f..0f8b12447118 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8095,6 +8095,8 @@ self: super: with self; {
+@@ -12353,6 +12353,8 @@ self: super: with self; {
  
-   pyhumps = callPackage ../development/python-modules/pyhumps { };
+   syrupy = callPackage ../development/python-modules/syrupy { };
  
-+  pyinstaller-versionfile = callPackage ../development/python-modules/pyinstaller-versionfile { };
++  tabcmd = callPackage ../development/python-modules/tabcmd { };
 +
-   pyisy = callPackage ../development/python-modules/pyisy { };
+   tableaudocumentapi = callPackage ../development/python-modules/tableaudocumentapi { };
  
-   pykrakenapi = callPackage ../development/python-modules/pykrakenapi { };
+   tableauserverclient = callPackage ../development/python-modules/tableauserverclient { };
