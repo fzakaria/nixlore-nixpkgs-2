@@ -1,41 +1,45 @@
-From: "mukilan" <mukilan@users.noreply.github.com>
+From: "Mukilan Thiyagarajan" <mukilan@igalia.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustup: also patch binaries in bin/gcc-ld/
-Date: Thu, 17 Aug 2023 07:28:26 +0000
-Message-ID: <249695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustup: also patch binaries in bin/gcc-ld/
+Date: Thu, 17 Aug 2023 07:28:27 +0000
+Message-ID: <249695.patch.dae2d2d037db@nixpkgs.nixlore.dev>
+In-Reply-To: <249695@nixpkgs.nixlore.dev>
+References: <249695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249695/commits/dae2d2d037db778aab6bb11dabecfe2317975457
 X-GitHub-Login: mukilan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-These binaries are used when we compile with -Zgcc-ld=lld
+These binaries are used when we compile with -Zgcc-ld=ldd
 
 Fixes #220717
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Mukilan Thiyagarajan <mukilan@igalia.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249695
-base-commit: 3a4013b30f92fe571bdc89bc04fe8331020da833
+ .../rust/rustup/0001-dynamically-patchelf-binaries.patch    | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
+index 2b191031da60..c0d30ab8e2ff 100644
+--- a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
++++ b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
+@@ -10,13 +10,15 @@ index 73a533b5..408ab815 100644
+                  }
+                  "dir" => {
+                      if self.copy {
+-@@ -135,6 +136,29 @@ fn components(&self) -> Vec<String> {
++@@ -135,6 +136,31 @@ fn components(&self) -> Vec<String> {
+      }
+  }
+  
+ +fn nix_patchelf_if_needed(dest_path: &Path, src_path: &Path) {
+ +    let (is_bin, is_lib) = if let Some(p) = src_path.parent() {
+-+        (p.ends_with("bin") || p.ends_with("libexec"), p.ends_with("lib"))
+++        let bin_dirs = ["bin", "libexec", "gcc-ld"];
+++        let is_bin = bin_dirs.iter().any(|dir| p.ends_with(dir));
+++        (is_bin, p.ends_with("lib"))
+ +    } else {
+ +        (false, false)
+ +    };
