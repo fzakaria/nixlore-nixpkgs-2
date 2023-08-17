@@ -1,38 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "aCeTotal" <aCeTotal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] qemu: 8.0.2 -> 8.0.3
-Date: Thu, 17 Aug 2023 19:18:59 +0000
-Message-ID: <249797.patch.fccdf81d9c36@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_098/100]_Merge_pull_request_#246276_from_lilyinstarlight?= =?utf-8?q?/backport/upd/gst-plug=E2=80=A6?=
+Date: Thu, 17 Aug 2023 19:19:00 +0000
+Message-ID: <249797.patch.6ad79c14478d@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/fccdf81d9c3604bdd64c062af2e578069e3524f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/6ad79c14478de74f4514feac7329b1cade07bd4b
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.mail-archive.com/qemu-devel@nongnu.org/msg975665.html
-(cherry picked from commit 81e0627e5f8210a132f89a2202e5089ef0d017f4)
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 46bbb4314cb7..fef89eb10023 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -48,11 +48,11 @@ stdenv.mkDerivation rec {
-     + lib.optionalString xenSupport "-xen"
-     + lib.optionalString hostCpuOnly "-host-cpu-only"
-     + lib.optionalString nixosTestRunner "-for-vm-tests";
--  version = "8.0.2";
-+  version = "8.0.3";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${version}.tar.xz";
--    sha256 = "8GCr1DX75nlBJeLDmFaP/Dz6VABCWWkHqLGO3KNM9qU=";
-+    hash = "sha256-7PTTLL7505e/yMxQ5NHpKhswJTvzLo7nPHqNz5ojKwk=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ]
+[nixlore: commit 6ad79c14478de74f4514feac7329b1cade07bd4b is a merge and has no patch of its own.]
