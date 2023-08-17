@@ -1,12 +1,12 @@
 From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] elpa-packages: build xeft dynamic module
-Date: Thu, 17 Aug 2023 15:10:17 +0000
-Message-ID: <249753.patch.5fe3bf0befb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] elpa-devel-packages: build xeft dynamic module
+Date: Thu, 17 Aug 2023 15:10:18 +0000
+Message-ID: <249753.patch.f2a6d6891ed3@nixpkgs.nixlore.dev>
 In-Reply-To: <249753@nixpkgs.nixlore.dev>
 References: <249753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249753/commits/5fe3bf0befb6d737f815f353fa95c033aa9bcccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249753/commits/f2a6d6891ed3df33a47e117c830d2ba65a535171
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,17 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Build the native dynamic module required by the xeft package for Emacs.
 ---
- .../emacs/elisp-packages/elpa-packages.nix      | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ .../emacs/elisp-packages/elpa-devel-packages.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-index e792a758373b..2808ec7fcc0f 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-@@ -158,6 +158,23 @@ self: let
-         }
-       );
- 
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+index 18e685cc8467..82f1c6bfaaae 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+@@ -63,6 +63,22 @@ self: let
+           popd
+         '';
+       });
++
 +      xeft = super.xeft.overrideAttrs (old: let
 +        libExt = pkgs.stdenv.targetPlatform.extensions.sharedLibrary;
 +      in {
@@ -40,8 +41,6 @@ index e792a758373b..2808ec7fcc0f 100644
 +          rm $outd/xapian-lite.cc $outd/emacs-module.h $outd/emacs-module-prelude.h $outd/demo.gif $outd/Makefile
 +        '';
 +      });
-+
-+
      };
  
-     elpaPackages = super // overrides;
+     elpaDevelPackages = super // overrides;
