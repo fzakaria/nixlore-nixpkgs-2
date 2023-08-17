@@ -1,15 +1,39 @@
-From: "aCeTotal" <aCeTotal@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Merge pull request #247497 from Ma27/backport-nextcloud-doc-improvements
-Date: Thu, 17 Aug 2023 19:18:21 +0000
-Message-ID: <249797.patch.61676e4dcfee@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] ft2-clone: 1.68 -> 1.69
+Date: Thu, 17 Aug 2023 19:18:22 +0000
+Message-ID: <249797.patch.15a23001381d@nixpkgs.nixlore.dev>
 In-Reply-To: <249797@nixpkgs.nixlore.dev>
 References: <249797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/61676e4dcfeeb058f255294bcb08ea7f3bc3ce56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249797/commits/15a23001381d8636d57f994dee0ccb9f3c7a43eb
 X-GitHub-Login: aCeTotal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 61676e4dcfeeb058f255294bcb08ea7f3bc3ce56 is a merge and has no patch of its own.]
+(cherry picked from commit 5514a1578b40d4674c1adb2604fa8b64176ceea4)
+---
+ pkgs/applications/audio/ft2-clone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
+index 5dd1d5c376d2..6c63a584fc8d 100644
+--- a/pkgs/applications/audio/ft2-clone/default.nix
++++ b/pkgs/applications/audio/ft2-clone/default.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ft2-clone";
+-  version = "1.68";
++  version = "1.69";
+ 
+   src = fetchFromGitHub {
+     owner = "8bitbubsy";
+     repo = "ft2-clone";
+     rev = "v${version}";
+-    sha256 = "sha256-mO8GrLyO7Zr9+lRy2WQ4OeRWDGmo22mPnZbajL78hJ8=";
++    sha256 = "sha256-tm0yTh46UKnsjH9hv3cMW0YL2x3OTRL+14x4c7w124U=";
+   };
+ 
+   # Adapt the linux-only CMakeLists to darwin (more reliable than make-macos.sh)
