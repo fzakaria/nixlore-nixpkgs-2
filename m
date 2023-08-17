@@ -1,17 +1,20 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-make: 0.36.12 -> 0.36.13
-Date: Thu, 17 Aug 2023 05:14:33 +0000
-Message-ID: <249653.r1581791804@nixpkgs.nixlore.dev>
-In-Reply-To: <249653@nixpkgs.nixlore.dev>
-References: <249653@nixpkgs.nixlore.dev>
+Subject: cross-compiled binaries have two different libgccs in their closure
+Date: Thu, 17 Aug 2023 05:28:48 +0000
+Message-ID: <249680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249653#pullrequestreview-1581791804
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249680
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reported here by @jonathan-conder here:
 
-Reviewed-by: tjni <tjni@users.noreply.github.com>
+- https://github.com/NixOS/nixpkgs/issues/243642#issuecomment-1639692739
+
+Fix incoming.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249680
