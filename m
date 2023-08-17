@@ -1,33 +1,29 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitless: 0.8.8 -> 0.9.17
-Date: Thu, 17 Aug 2023 19:34:16 +0000
-Message-ID: <249787.rc1297652834@nixpkgs.nixlore.dev>
-In-Reply-To: <249787.patch.51f2cfd303c4@nixpkgs.nixlore.dev>
-References: <249787@nixpkgs.nixlore.dev> <249787.patch.51f2cfd303c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bamtools: init at 2.5.2
+Date: Thu, 17 Aug 2023 19:40:33 +0000
+Message-ID: <249755.rc1297662207@nixpkgs.nixlore.dev>
+In-Reply-To: <249755.patch.5462f67cc8d1@nixpkgs.nixlore.dev>
+References: <249755@nixpkgs.nixlore.dev> <249755.patch.5462f67cc8d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249787#discussion_r1297652834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249755#discussion_r1297662207
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitless/default.nix b/pkgs/applications/version-management/gitless/default.nix
-> @@ -5,14 +5,14 @@
+> diff --git a/pkgs/applications/science/biology/bamtools/default.nix b/pkgs/applications/science/biology/bamtools/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
->  
->    src = fetchFromGitHub {
-> -    owner = "gitless-vcs";
-> +    owner = "goldstar611";
->      repo = pname;
-> -    rev = "v${version}";
-> -    hash = "sha256-xo5EWtP2aN8YzP8ro3bnxZwUGUp0PHD0g8hk+Y+gExE=";
-> +    rev = "${version}";
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "C++ API & command-line toolkit for working with BAM data";
+> +    homepage = "https://github.com/pezmaster31/bamtools";
+> +    changelog = "https://github.com/pezmaster31/bamtools/releases/tag/${finalAttrs.src.rev}";
 
 ```suggestion
-    rev = version;
+    changelog = "https://github.com/pezmaster31/bamtools/releases/tag/v${finalAttrs.version}";
 ```
-
-> Unnecessary string conversions should be avoided.
-
-See https://ryantm.github.io/nixpkgs/contributing/coding-conventions/
