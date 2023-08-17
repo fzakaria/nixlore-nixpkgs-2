@@ -1,52 +1,25 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _7zz: replace rec with finalAttrs idiom
-Date: Thu, 17 Aug 2023 02:45:22 +0000
-Message-ID: <249665.patch.f0cd6223f7bb@nixpkgs.nixlore.dev>
-In-Reply-To: <249665@nixpkgs.nixlore.dev>
-References: <249665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update default.nix
+Date: Thu, 17 Aug 2023 02:47:17 +0000
+Message-ID: <249664.rc1296615543@nixpkgs.nixlore.dev>
+In-Reply-To: <249664.patch.9eb5757ee301@nixpkgs.nixlore.dev>
+References: <249664@nixpkgs.nixlore.dev> <249664.patch.9eb5757ee301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249665/commits/f0cd6223f7bbfd714cac8194e982d85b54a4d7a0
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249664#discussion_r1296615543
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/7zz/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+> @@ -60,7 +60,6 @@ in {
+>      config = mkOption {
+>        type = attrsOf (nullOr (oneOf [ bool int str ]));
+>        default = {
+> -        config = {
+>            ROCKET_ADDRESS = "::1"; # default to localhost
+>            ROCKET_PORT = 8222;
+>          };
 
-diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-index 76605861c34e..6df03f1d83d2 100644
---- a/pkgs/tools/archivers/7zz/default.nix
-+++ b/pkgs/tools/archivers/7zz/default.nix
-@@ -24,12 +24,12 @@ let
-     x86_64-linux = "../../cmpl_gcc_x64.mak";
-   }.${stdenv.hostPlatform.system} or "../../cmpl_gcc.mak"; # generic build
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "7zz";
-   version = "23.01";
- 
-   src = fetchurl {
--    url = "https://7-zip.org/a/7z${lib.replaceStrings [ "." ] [ "" ] version}-src.tar.xz";
-+    url = "https://7-zip.org/a/7z${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}-src.tar.xz";
-     hash = {
-       free = "sha256-F1ybQsyReF2NBR/3eMZySvxVEntpwq2VUlRCHp/5nZs=";
-       unfree = "sha256-NWBxAHNg5aGCTZkEmT6LJIC1G1cOjJ+vfA9Y6+S/n3Q=";
-@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     install -Dm555 -t $out/bin b/*/7zz${stdenv.hostPlatform.extensions.executable}
--    install -Dm444 -t $out/share/doc/${pname} ../../../../DOC/*.txt
-+    install -Dm444 -t $out/share/doc/${finalAttrs.pname} ../../../../DOC/*.txt
- 
-     runHook postInstall
-   '';
-@@ -124,4 +124,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix ++ platforms.windows;
-     mainProgram = "7zz";
-   };
--}
-+})
+You missed the closing brace. Make sure you test your changes.
