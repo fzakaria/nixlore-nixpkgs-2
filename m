@@ -1,70 +1,48 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] auto-multiple-choice: split tex output and fix wrapper
-Date: Thu, 17 Aug 2023 19:55:12 +0000
-Message-ID: <249803.patch.bdd3ddf4c79d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] iwona: use texlive.iwona metadata
+Date: Thu, 17 Aug 2023 19:55:13 +0000
+Message-ID: <249803.patch.cf5f144794a4@nixpkgs.nixlore.dev>
 In-Reply-To: <249803@nixpkgs.nixlore.dev>
 References: <249803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249803/commits/bdd3ddf4c79dbc4600845e587121a7a114b598a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249803/commits/cf5f144794a4054aadc3b391661320a23f53d1ab
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/auto-multiple-choice/default.nix           | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/data/fonts/iwona/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/auto-multiple-choice/default.nix b/pkgs/applications/misc/auto-multiple-choice/default.nix
-index d811540e5894..24141d3f37aa 100644
---- a/pkgs/applications/misc/auto-multiple-choice/default.nix
-+++ b/pkgs/applications/misc/auto-multiple-choice/default.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: rec {
-     sha256 = "sha256-AjonJOooSe53Fww3QU6Dft95ojNqWrTuPul3nkIbctM=";
-   };
+diff --git a/pkgs/data/fonts/iwona/default.nix b/pkgs/data/fonts/iwona/default.nix
+index 0d3944b2da10..dac2db7b4fcc 100644
+--- a/pkgs/data/fonts/iwona/default.nix
++++ b/pkgs/data/fonts/iwona/default.nix
+@@ -1,10 +1,9 @@
+ { lib, stdenvNoCC, texlive }:
  
-+  outputs = [ "out" "man" "tex" ];
-+
-   # There's only the Makefile
-   dontConfigure = true;
++let src = lib.head (builtins.filter (p: p.tlType == "run") texlive.iwona.pkgs); in
+ stdenvNoCC.mkDerivation {
+-  pname = "iwona";
+-  version = "0.995b";
+-
+-  src = lib.head (builtins.filter (p: p.tlType == "run") texlive.iwona.pkgs);
++  inherit (src) pname version;
++  inherit src;
  
-@@ -49,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: rec {
-     # runtime, AND the path where the actual modules will be stored at
-     # build-time.  This has been reported upstream as
-     # https://project.auto-multiple-choice.net/issues/872
--    "TEXDIR=/tex/latex/" # what texlive.combine expects
-+    "TEXDIR=$(tex)/tex/latex/auto-multiple-choice/" # what texlive.combine expects
-     "TEXDOCDIR=/share/doc/texmf/" # TODO where to put this?
-     "MAN1DIR=/share/man/man1"
-     "DESKTOPDIR=/share/applications"
-@@ -67,6 +69,11 @@ stdenv.mkDerivation (finalAttrs: rec {
-     "GCC_PP=${stdenv.cc.targetPrefix}c++"
-   ];
- 
-+  # do not prepend TEXDIR with DESTDIR since it is outside of $out
-+  preBuild = ''
-+    substituteInPlace Makefile --replace '$(DESTDIR)/$(TEXDIR)' '$(TEXDIR)'
-+  '';
-+
-   preFixup = ''
-     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
-@@ -92,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: rec {
-       XMLWriter
-     ]}:"$out/share/perl5 \
-     --prefix XDG_DATA_DIRS : "$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH" \
--    --set TEXINPUTS ":.:$out/tex/latex"
-+    --suffix TEXINPUTS : "$tex//:"
-   '';
- 
-   nativeBuildInputs = [
-@@ -138,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: rec {
- 
-   passthru = {
-     tlType = "run";
--    pkgs = [ finalAttrs.finalPackage ];
-+    pkgs = [ finalAttrs.finalPackage.tex ];
-   };
- 
+   installPhase = ''
+     runHook preInstall
+@@ -17,10 +16,7 @@ stdenvNoCC.mkDerivation {
    meta = with lib; {
+     description = "A two-element sans-serif typeface, created by Małgorzata Budyta";
+     homepage = "https://jmn.pl/en/kurier-i-iwona/";
+-    # "[...] GUST Font License (GFL), which is a free license, legally
+-    # equivalent to the LaTeX Project Public # License (LPPL), version 1.3c or
+-    # later." - GUST website
+-    license = licenses.lppl13c;
++    inherit (src.meta) license;
+     maintainers = with maintainers; [ siddharthist ];
+     platforms = platforms.all;
+   };
