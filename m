@@ -1,40 +1,74 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dig: add IDN support
-Date: Thu, 17 Aug 2023 15:54:29 +0000
-Message-ID: <249761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dig: add IDN support
+Date: Thu, 17 Aug 2023 15:54:30 +0000
+Message-ID: <249761.patch.a7c6b0747832@nixpkgs.nixlore.dev>
+In-Reply-To: <249761@nixpkgs.nixlore.dev>
+References: <249761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249761/commits/a7c6b0747832890be1b0aac6fac45261bbdbd07a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/249760
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249761
-base-commit: 1a97f1f94f7069ec74a1e39be6b24f6dbc5395b4
+ pkgs/servers/dns/bind/default.nix | 33 ++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
+index a162bd1558fb..53f23f6b558d 100644
+--- a/pkgs/servers/dns/bind/default.nix
++++ b/pkgs/servers/dns/bind/default.nix
+@@ -1,10 +1,24 @@
+-{ config, stdenv, lib, fetchurl, fetchpatch
+-, perl, pkg-config
+-, libcap, libtool, libxml2, openssl, libuv, nghttp2, jemalloc
+-, enablePython ? false, python3
+-, enableGSSAPI ? true, libkrb5
+-, buildPackages, nixosTests
+-, cmocka, tzdata
++{ stdenv
++, lib
++, fetchurl
++, perl
++, pkg-config
++, libcap
++, libidn2
++, libtool
++, libxml2
++, openssl
++, libuv
++, nghttp2
++, jemalloc
++, enablePython ? false
++, python3
++, enableGSSAPI ? true
++, libkrb5
++, buildPackages
++, nixosTests
++, cmocka
++, tzdata
+ , gitUpdater
+ }:
+ 
+@@ -24,7 +38,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ perl pkg-config ];
+-  buildInputs = [ libtool libxml2 openssl libuv nghttp2 jemalloc ]
++  buildInputs = [ libidn2 libtool libxml2 openssl libuv nghttp2 jemalloc ]
+     ++ lib.optional stdenv.isLinux libcap
+     ++ lib.optional enableGSSAPI libkrb5
+     ++ lib.optional enablePython (python3.withPackages (ps: with ps; [ ply ]));
+@@ -34,8 +48,9 @@ stdenv.mkDerivation rec {
+   configureFlags = [
+     "--localstatedir=/var"
+     "--without-lmdb"
++    "--with-libidn2"
+   ] ++ lib.optional enableGSSAPI "--with-gssapi=${libkrb5.dev}/bin/krb5-config"
+-    ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "BUILD_CC=$(CC_FOR_BUILD)";
++  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "BUILD_CC=$(CC_FOR_BUILD)";
+ 
+   postInstall = ''
+     moveToOutput bin/bind9-config $dev
