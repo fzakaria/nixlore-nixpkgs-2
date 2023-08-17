@@ -1,74 +1,69 @@
 From: "Vladyslav Burzakovskyy" <vladislav.burzakovskij@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.tableauserverclient: init at 0.25
-Date: Thu, 17 Aug 2023 22:18:48 +0000
-Message-ID: <249835.patch.a520ba04c482@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.pyinstaller-versionfile: init at 2.1.1
+Date: Thu, 17 Aug 2023 22:18:49 +0000
+Message-ID: <249835.patch.02c688f182be@nixpkgs.nixlore.dev>
 In-Reply-To: <249835@nixpkgs.nixlore.dev>
 References: <249835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249835/commits/a520ba04c48259c3337f24817199e3009b78d068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249835/commits/02c688f182be4767678949062c6f9de3d3ad1f9a
 X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tableauserverclient/default.nix           | 35 +++++++++++++++++++
+ .../pyinstaller-versionfile/default.nix       | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/tableauserverclient/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyinstaller-versionfile/default.nix
 
-diff --git a/pkgs/development/python-modules/tableauserverclient/default.nix b/pkgs/development/python-modules/tableauserverclient/default.nix
+diff --git a/pkgs/development/python-modules/pyinstaller-versionfile/default.nix b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
 new file mode 100644
-index 000000000000..601fdee70310
+index 000000000000..85ab4112e5ea
 --- /dev/null
-+++ b/pkgs/development/python-modules/tableauserverclient/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/pyinstaller-versionfile/default.nix
+@@ -0,0 +1,30 @@
 +{ lib
++, fetchFromGitHub
 +, buildPythonPackage
-+, python
-+, fetchPypi
-+, defusedxml
-+, requests
 +, packaging
-+, requests-mock
-+, pytestCheckHook
++, jinja2
++, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tableauserverclient";
-+  version = "0.25";
++  pname = "pyinstaller-versionfile";
++  version = "2.1.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-01TRYkXEWagFrSB7zvP6Bj4YvIFoaVkgrIm/gSWkILY=";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "DudeNr33";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-lz1GuiXU+r8sMld5SsG3qS+FOsWfbvkQmO2bxAR3XcY=";
 +  };
 +
-+  propagatedBuildInputs = [ defusedxml requests packaging ];
-+
-+  checkInputs = [ requests-mock ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  doCheck = false; # it attempts to create some file artifacts and fails
++  propagatedBuildInputs = [ packaging jinja2 pyyaml ];
 +
 +  meta = {
-+    description = "A Python module for working with the Tableau Server REST API.";
-+    homepage = "https://pypi.org/project/tableauserverclient/";
++    description = "Create a windows version-file from a simple YAML file that can be used by PyInstaller.";
++    homepage = "https://pypi.org/project/pyinstaller-versionfile/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99bf2d538d5b..dc965b2a587b 100644
+index dc965b2a587b..57565aef4e9f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12353,6 +12353,8 @@ self: super: with self; {
+@@ -8095,6 +8095,8 @@ self: super: with self; {
  
-   tableaudocumentapi = callPackage ../development/python-modules/tableaudocumentapi { };
+   pyhumps = callPackage ../development/python-modules/pyhumps { };
  
-+  tableauserverclient = callPackage ../development/python-modules/tableauserverclient { };
++  pyinstaller-versionfile = callPackage ../development/python-modules/pyinstaller-versionfile { };
 +
-   tabledata = callPackage ../development/python-modules/tabledata { };
+   pyisy = callPackage ../development/python-modules/pyisy { };
  
-   tables = callPackage ../development/python-modules/tables { };
+   pykrakenapi = callPackage ../development/python-modules/pykrakenapi { };
