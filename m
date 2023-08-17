@@ -1,49 +1,32 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.ocamlformat:_disable_old_versions_for?= =?utf-8?q?_OCaml_=E2=89=A5_5.0?=
-Date: Thu, 17 Aug 2023 19:09:17 +0000
-Message-ID: <249795.patch.778e5e880251@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.ppx=5Finline=5Ftest:_0.15.0_=E2=86=92?= =?utf-8?q?_0.15.1?=
+Date: Thu, 17 Aug 2023 19:09:18 +0000
+Message-ID: <249795.patch.6e81ef545b19@nixpkgs.nixlore.dev>
 In-Reply-To: <249795@nixpkgs.nixlore.dev>
 References: <249795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249795/commits/778e5e88025101ab1f9835555d927de3960abe44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249795/commits/6e81ef545b19868a10bca8a32c98e9728c2e8e2c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/ocamlformat/ocamlformat.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/janestreet/0.15.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocamlformat/ocamlformat.nix b/pkgs/development/ocaml-modules/ocamlformat/ocamlformat.nix
-index 3ebc179f8601..a2456dbef3b9 100644
---- a/pkgs/development/ocaml-modules/ocamlformat/ocamlformat.nix
-+++ b/pkgs/development/ocaml-modules/ocamlformat/ocamlformat.nix
-@@ -1,6 +1,7 @@
- { lib
- , callPackage
- , buildDunePackage
-+, ocaml
- , re
- , ocamlformat-lib
- , menhir
-@@ -8,13 +9,16 @@
- }:
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+index 969dadb9f55a..846d04315bb4 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+@@ -663,7 +663,8 @@ with self;
  
- let inherit (callPackage ./generic.nix { inherit version; }) src library_deps;
-+in
- 
--in buildDunePackage {
-+lib.throwIf (lib.versionAtLeast ocaml.version "5.0" && !lib.versionAtLeast version "0.23")
-+  "ocamlformat ${version} is not available for OCaml ${ocaml.version}"
-+
-+buildDunePackage {
-   pname = "ocamlformat";
-   inherit src version;
- 
-   minimalOCamlVersion = "4.08";
--  duneVersion = "3";
- 
-   nativeBuildInputs =
-     if lib.versionAtLeast version "0.25.1" then [ ] else [ menhir ];
+   ppx_inline_test = janePackage {
+     pname = "ppx_inline_test";
+-    hash = "1a0gaj9p6gbn5j7c258mnzr7yjlq0hqi3aqqgyj1g2dbk1sxdbjz";
++    version = "0.15.1";
++    hash = "sha256-9Up4/VK4gayuwbPc3r6gVRj78ILO2G3opL5UDOTKOgk=";
+     minimalOCamlVersion = "4.04.2";
+     meta.description = "Syntax extension for writing in-line tests in ocaml code";
+     propagatedBuildInputs = [ ppxlib time_now ];
