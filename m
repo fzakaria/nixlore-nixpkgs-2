@@ -1,27 +1,42 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cava: 0.9.0 -> 0.9.1
-Date: Thu, 17 Aug 2023 00:36:48 +0000
-Message-ID: <249598.rc1296560622@nixpkgs.nixlore.dev>
-In-Reply-To: <249598.patch.677f85296c2e@nixpkgs.nixlore.dev>
-References: <249598@nixpkgs.nixlore.dev> <249598.patch.677f85296c2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-make: 0.36.12 -> 0.36.13
+Date: Thu, 17 Aug 2023 00:38:23 +0000
+Message-ID: <249653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249598#discussion_r1296560622
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249653
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/cava/default.nix b/pkgs/applications/audio/cava/default.nix
-> @@ -1,27 +1,41 @@
-> [...]
->  
->    buildInputs = [
->      alsa-lib
->      fftw
->      libpulseaudio
->      ncurses
->      iniparser
-> +    pkgconf
+Diff: https://diff.rs/cargo-make/0.36.12/0.36.13
 
-Should be in `nativeBuildInputs`.
+Changelog: https://github.com/sagiegurari/cargo-make/blob/0.36.13/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249653
+base-commit: f2b530294f34dfb52a0fdc1fb5a01ea908abb388
