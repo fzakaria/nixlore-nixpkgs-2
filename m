@@ -1,25 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 115.0.5790.170 -> 116.0.5845.96
-Date: Thu, 17 Aug 2023 20:43:58 +0000
-Message-ID: <249703.c1682951073@nixpkgs.nixlore.dev>
-In-Reply-To: <249703@nixpkgs.nixlore.dev>
-References: <249703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/honk: init
+Date: Thu, 17 Aug 2023 20:48:07 +0000
+Message-ID: <249765.rc1297733669@nixpkgs.nixlore.dev>
+In-Reply-To: <249765.patch.48de649336a5@nixpkgs.nixlore.dev>
+References: <249765@nixpkgs.nixlore.dev> <249765.patch.48de649336a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249703#issuecomment-1682951073
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249765#discussion_r1297733669
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -344,6 +344,7 @@ in {
+>    hedgedoc = handleTest ./hedgedoc.nix {};
+>    herbstluftwm = handleTest ./herbstluftwm.nix {};
+>    homepage-dashboard = handleTest ./homepage-dashboard.nix {};
+> +  honk = handleTest ./honk.nix {};
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-249703-to-release-23.05 origin/release-23.05
-cd .worktree/backport-249703-to-release-23.05
-git checkout -b backport-249703-to-release-23.05
-ancref=$(git merge-base 3e3d385b299b284ba511eb1862395b4d40cd924e aea1ac02dbf8c1325364ae6ca8107e76af20cebb)
-git cherry-pick -x $ancref..aea1ac02dbf8c1325364ae6ca8107e76af20cebb
-```
+The manual recommends using `runTest` here and dropping the call to the `make-test-python` function in the test file. You just define the test module in the test file, without wrapping it in any function call, and then call `runTest` on it.
+
+Reference to the manual: https://nixos.org/manual/nixos/stable/#sec-calling-nixos-tests
