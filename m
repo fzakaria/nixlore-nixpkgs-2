@@ -1,29 +1,28 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Niki4tap" <Niki4tap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvd: use `finalAttrs` pattern, add `meta.mainProgram`, reformat
-Date: Thu, 17 Aug 2023 11:58:43 +0000
-Message-ID: <249725.rc1297117016@nixpkgs.nixlore.dev>
-In-Reply-To: <249725.patch.fbedb8d6e013@nixpkgs.nixlore.dev>
-References: <249725@nixpkgs.nixlore.dev> <249725.patch.fbedb8d6e013@nixpkgs.nixlore.dev>
+Subject: Re: It is too easy to feed wrong hash into `fetchpatch`
+Date: Thu, 17 Aug 2023 12:01:32 +0000
+Message-ID: <249641.c1682162406@nixpkgs.nixlore.dev>
+In-Reply-To: <249641@nixpkgs.nixlore.dev>
+References: <249641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249725#discussion_r1297117016
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249641#issuecomment-1682162406
+X-GitHub-Login: Niki4tap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nvd/default.nix b/pkgs/tools/package-management/nvd/default.nix
-> @@ -1,19 +1,28 @@
-> [...]
->    src = fetchFromGitLab {
->      owner = "khumba";
-> -    repo = pname;
-> -    rev = "refs/tags/v${version}";
-> -    sha256 = "sha256:005nh24j01s0hd5j0g0qp67wpivpjwryxyyh6y44jijb4arrfrjf";
-> +    repo = "nvd";
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-005nh24j01s0hd5j0g0qp67wpivpjwryxyyh6y44jijb4arrfrjf";
+> maybe it even works, cannot try right now
 
-```suggestion
-    hash = "sha256-TmaXsyJLRkmIN9D77jOXd8fLj7kYPCBLg0AHIImAtgA=";
+Following derivation builds (`nix-build ./file.nix`), if `nix-prefetch-url --type sha256 https://dwm.suckless.org/patches/steam/dwm-steam-6.2.diff` was executed before running it, otherwise it will fail with hash mismatch.
+```nix
+{pkgs? import <nixpkgs> {}}:
+pkgs.dwm.overrideAttrs (oldAttrs: rec {
+  patches = [
+    (pkgs.fetchpatch {
+      url = "https://dwm.suckless.org/patches/steam/dwm-steam-6.2.diff";
+      sha256 = "1ld1z3fh6p5f8gr62zknx3axsinraayzxw3rz1qwg73mx2zk5y1f";
+    })
+  ];
+})
 ```
