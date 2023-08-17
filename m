@@ -1,17 +1,20 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Build arbitrary Julia package environments in Nixpkgs
-Date: Tue, 15 Aug 2023 13:23:55 +0000
-Message-ID: <225513.c1678929416@nixpkgs.nixlore.dev>
+Date: Thu, 17 Aug 2023 15:25:00 +0000
+Message-ID: <225513.c1682480882@nixpkgs.nixlore.dev>
 In-Reply-To: <225513@nixpkgs.nixlore.dev>
 References: <225513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1678929416
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225513#issuecomment-1682480882
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've squashed this into a single commit and rebased. I think it's functional enough to finish any remaining review and merge.
+[aarch64-linux], but on nix-on-droid, which might be corner-case, so it's more for reference (just thought I'd try with this PR as well as my problem persists for a longer time already):
 
-I'd be happy to tackle the `Project.toml`/`Manifest.toml` stuff in a subsequent PR once that feature request is properly specified.
+```consoleSession
+nix run github:NixOS/nixpkgs/pull/225513/merge#julia_19-bin
+```
+In the repl I can do nothing it seems to run some unwanted endless loop and can only be left via CTRL-C.
