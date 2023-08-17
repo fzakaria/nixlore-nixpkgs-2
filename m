@@ -1,15 +1,18 @@
-From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
+From: "madsmtm" <madsmtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lldb 16.0.6 broken
-Date: Wed, 16 Aug 2023 20:03:23 +0000
-Message-ID: <244609.c1681200053@nixpkgs.nixlore.dev>
-In-Reply-To: <244609@nixpkgs.nixlore.dev>
-References: <244609@nixpkgs.nixlore.dev>
+Subject: Re: Can't start VMs using UTM on aarch64-darwin
+Date: Thu, 17 Aug 2023 11:47:06 +0000
+Message-ID: <244663.c1682144344@nixpkgs.nixlore.dev>
+In-Reply-To: <244663@nixpkgs.nixlore.dev>
+References: <244663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244609#issuecomment-1681200053
-X-GitHub-Login: GiulioCocconi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244663#issuecomment-1682144344
+X-GitHub-Login: madsmtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this problem. The file is indeed located at `/nix/store/6qs42zasbdzykpw77cr0lxvhj36gv6v8-clang-16.0.6-lib/lib/libclang-cpp.so.16`
+I fixed it by adding write permissions for the current user to `efi_vars.fd`. Something like:
+```console
+chmod +uw ~/Library/Containers/com.utmapp.UTM/Data/Documents/[VM NAME].utm/Data/efi_vars.fd
+```
