@@ -1,27 +1,28 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pagefind: init at 1.0.3
-Date: Fri, 18 Aug 2023 17:25:59 +0000
-Message-ID: <247773.rc1298690620@nixpkgs.nixlore.dev>
-In-Reply-To: <247773.rc1286309195@nixpkgs.nixlore.dev>
-References: <247773@nixpkgs.nixlore.dev> <247773.rc1286309195@nixpkgs.nixlore.dev>
+Date: Fri, 18 Aug 2023 17:27:38 +0000
+Message-ID: <247773.rc1298692026@nixpkgs.nixlore.dev>
+In-Reply-To: <247773.patch.35b738907488@nixpkgs.nixlore.dev>
+References: <247773@nixpkgs.nixlore.dev> <247773.patch.35b738907488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773#discussion_r1298690620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773#discussion_r1298692026
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ldap/lldap/rustc-wasm.nix b/pkgs/servers/ldap/lldap/rustc-wasm.nix
-> @@ -0,0 +1,17 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16864,6 +16866,22 @@ with pkgs;
 > [...]
-> +        kernel.name = "unknown";
-> +        abi.name = "unknown";
+> +          abi.name = "unknown";
+> +        };
 > +      };
 > +    };
-> +  };
-> +}).overrideAttrs (attrs: {
-> +  configureFlags = attrs.configureFlags ++ ["--set=build.docs=false"];
-> +})
+> +  }).overrideAttrs (old: {
+> +    configureFlags = old.configureFlags ++ ["--set=build.docs=false"];
+> +  });
+> +
 
-consider me convinced (the cross matrix did not respond). The most recent force push moves it to `rustc-wasm32`
+@nixos/rust: Any one of you opposed to this?  It's already in cache thanks to `lldap`.
+Context: https://github.com/NixOS/nixpkgs/issues/89426
