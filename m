@@ -1,10 +1,12 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/modules: Report a better error when option tree has bare type
-Date: Fri, 18 Aug 2023 09:40:30 +0000
-Message-ID: <249923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/modules: Report a better error when option tree has bare type
+Date: Fri, 18 Aug 2023 09:40:31 +0000
+Message-ID: <249923.patch.5ad01f1b6f1c@nixpkgs.nixlore.dev>
+In-Reply-To: <249923@nixpkgs.nixlore.dev>
+References: <249923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249923/commits/5ad01f1b6f1c3a9b0ebe0d81b51761cc80291f82
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,33 +17,58 @@ Improves on 0d472a62012364d064f0b75f1da491242c6ae9c6
 
 We actually do have the file name.
 
-Thanks @Shawn8901 for the [feedback]!
+Thanks Shawn8901 for the [feedback]!
 
-[feedback]: https://github.com/NixOS/nixpkgs/pull/242339#issuecomment-1683107055
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+feedback: https://github.com/NixOS/nixpkgs/pull/242339#issuecomment-1683107055
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249923
-base-commit: 5b45dbced31c49010dce09e71e13854bacdf0ef7
+ lib/modules.nix      | 6 +++---
+ lib/tests/modules.sh | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 9371ba4b27a4..5c2fb48868c1 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -633,7 +633,7 @@ let
+           optionDecls = filter
+             (m: m.options?_type
+                 && (m.options._type == "option"
+-                    || throwDeclarationTypeError loc m.options._type
++                    || throwDeclarationTypeError loc m.options._type m._file
+                 )
+             )
+             decls;
+@@ -698,14 +698,14 @@ let
+           ) unmatchedDefnsByName);
+     };
+ 
+-  throwDeclarationTypeError = loc: actualTag:
++  throwDeclarationTypeError = loc: actualTag: file:
+     let
+       name = lib.strings.escapeNixIdentifier (lib.lists.last loc);
+       path = showOption loc;
+       depth = length loc;
+ 
+       paragraphs = [
+-        "Expected an option declaration at option path `${path}` but got an attribute set with type ${actualTag}"
++        "In module ${file}: expected an option declaration at option path `${path}` but got an attribute set with type ${actualTag}"
+       ] ++ optional (actualTag == "option-type") ''
+           When declaring an option, you must wrap the type in a `mkOption` call. It should look somewhat like:
+               ${comment}
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 5f2e3f2a3114..2c5e4cdbcec1 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -394,9 +394,9 @@ checkConfigError \
+   ./declare-set.nix ./declare-enable-nested.nix
+ 
+ # Options: accidental use of an option-type instead of option (or other tagged type; unlikely)
+-checkConfigError 'Expected an option declaration at option path .result. but got an attribute set with type option-type' config.result ./options-type-error-typical.nix
+-checkConfigError 'Expected an option declaration at option path .result.here. but got an attribute set with type option-type' config.result.here ./options-type-error-typical-nested.nix
+-checkConfigError 'Expected an option declaration at option path .result. but got an attribute set with type configuration' config.result ./options-type-error-configuration.nix
++checkConfigError 'In module .*/options-type-error-typical.nix: expected an option declaration at option path .result. but got an attribute set with type option-type' config.result ./options-type-error-typical.nix
++checkConfigError 'In module .*/options-type-error-typical-nested.nix: expected an option declaration at option path .result.here. but got an attribute set with type option-type' config.result.here ./options-type-error-typical-nested.nix
++checkConfigError 'In module .*/options-type-error-configuration.nix: expected an option declaration at option path .result. but got an attribute set with type configuration' config.result ./options-type-error-configuration.nix
+ 
+ # Check that that merging of option collisions doesn't depend on type being set
+ checkConfigError 'The option .group..*would be a parent of the following options, but its type .<no description>. does not support nested options.\n\s*- option.s. with prefix .group.enable..*' config.group.enable ./merge-typeless-option.nix
