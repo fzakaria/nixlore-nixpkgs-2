@@ -1,19 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] numba: fix cuda path patch
-Date: Fri, 18 Aug 2023 13:38:24 +0000
-Message-ID: <249957.r1584592413@nixpkgs.nixlore.dev>
-In-Reply-To: <249957@nixpkgs.nixlore.dev>
-References: <249957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.tabcmd: init at 2.0.12, python3Packages.pyinstaller-versionfile: init at 2.1.1, python3Packages.tableauserverclient: init at 0.25, python3Packages.types-appdirs: init at 1.4.3.5, python3Packages.types-mock: init at 5.1.0.1
+Date: Fri, 18 Aug 2023 13:39:43 +0000
+Message-ID: <249835.c1683937613@nixpkgs.nixlore.dev>
+In-Reply-To: <249835@nixpkgs.nixlore.dev>
+References: <249835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249957#pullrequestreview-1584592413
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249835#issuecomment-1683937613
+X-GitHub-Login: MrMebelMan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution!
-The change looks good to me.
-
-Would you please rewrite your commit message and PR title to `python310Packages.numba: fix cuda path patch`?
-Thanks!
+@onny done
