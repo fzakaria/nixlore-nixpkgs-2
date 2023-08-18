@@ -1,38 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolibarr: 16.0.4 -> 16.0.5
-Date: Fri, 18 Aug 2023 21:56:28 +0000
-Message-ID: <250042.patch.5f01945f7c26@nixpkgs.nixlore.dev>
-In-Reply-To: <250042@nixpkgs.nixlore.dev>
-References: <250042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selenium webdriver at spi
+Date: Fri, 18 Aug 2023 21:57:45 +0000
+Message-ID: <250039.c1684473693@nixpkgs.nixlore.dev>
+In-Reply-To: <250039@nixpkgs.nixlore.dev>
+References: <250039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250042/commits/5f01945f7c26497f358ae2c8cb2fd994c05c7902
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250039#issuecomment-1684473693
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/dolibarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/dolibarr/default.nix b/pkgs/servers/web-apps/dolibarr/default.nix
-index c2e0bfd238e7..9c94ad3bd545 100644
---- a/pkgs/servers/web-apps/dolibarr/default.nix
-+++ b/pkgs/servers/web-apps/dolibarr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dolibarr";
--  version = "16.0.4";
-+  version = "16.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
-     rev = version;
--    sha256 = "sha256-H0f12pEsRxq6cYrcCjjQF1b5PFQEPBfYhZ5YnBfIbHk=";
-+    sha256 = "sha256-+OAkUMwLXZGFPQocJARIG//+0V1Dv5MdZvythbp4KPw=";
-   };
- 
-   dontBuild = true;
+i will open pr for packaging https://invent.kde.org/sdk/selenium-webdriver-at-spi after this i didn't done it in this pr because i might need to force push and i am not sure to force push to older commit
