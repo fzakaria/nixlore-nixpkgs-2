@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.jupyterlab_server: run tests
-Date: Fri, 18 Aug 2023 17:10:43 +0000
-Message-ID: <247814.merged.1692378643@nixpkgs.nixlore.dev>
-In-Reply-To: <247814@nixpkgs.nixlore.dev>
-References: <247814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pagefind: init at 1.0.3
+Date: Fri, 18 Aug 2023 17:25:59 +0000
+Message-ID: <247773.rc1298690620@nixpkgs.nixlore.dev>
+In-Reply-To: <247773.rc1286309195@nixpkgs.nixlore.dev>
+References: <247773@nixpkgs.nixlore.dev> <247773.rc1286309195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247814
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247773#discussion_r1298690620
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f4e3f6fa553264d3b8bcf4d3561c0134b625afa.
+> diff --git a/pkgs/servers/ldap/lldap/rustc-wasm.nix b/pkgs/servers/ldap/lldap/rustc-wasm.nix
+> @@ -0,0 +1,17 @@
+> [...]
+> +        kernel.name = "unknown";
+> +        abi.name = "unknown";
+> +      };
+> +    };
+> +  };
+> +}).overrideAttrs (attrs: {
+> +  configureFlags = attrs.configureFlags ++ ["--set=build.docs=false"];
+> +})
+
+consider me convinced (the cross matrix did not respond). The most recent force push moves it to `rustc-wasm32`
