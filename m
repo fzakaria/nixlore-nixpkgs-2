@@ -1,43 +1,68 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluej: 5.1.0 -> 5.2.0
-Date: Fri, 18 Aug 2023 09:55:24 +0000
-Message-ID: <249926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluej: 5.1.0 -> 5.2.0
+Date: Fri, 18 Aug 2023 09:55:25 +0000
+Message-ID: <249926.patch.b2386a036a49@nixpkgs.nixlore.dev>
+In-Reply-To: <249926@nixpkgs.nixlore.dev>
+References: <249926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249926/commits/b2386a036a49d6c13e2a153897059e7ce02fbae8
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 https://bluej.org/versions.html
-
-Fixes #249811.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249926
-base-commit: 0b1525114a2a9bc8eeee774fec9e7b0f1b1e543c
+ pkgs/applications/editors/bluej/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/editors/bluej/default.nix b/pkgs/applications/editors/bluej/default.nix
+index 511928d14353..7980cf386e2b 100644
+--- a/pkgs/applications/editors/bluej/default.nix
++++ b/pkgs/applications/editors/bluej/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, stdenv, fetchurl, openjdk, glib, wrapGAppsHook }:
++{ lib, stdenv, fetchurl, openjdk, glib, wrapGAppsHook, zstd }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bluej";
+-  version = "5.1.0";
++  version = "5.2.0";
+ 
+   src = fetchurl {
+     # We use the deb here. First instinct might be to go for the "generic" JAR
+     # download, but that is actually a graphical installer that is much harder
+     # to unpack than the deb.
+     url = "https://www.bluej.org/download/files/BlueJ-linux-${builtins.replaceStrings ["."] [""] version}.deb";
+-    sha256 = "sha256-tOb15wU9OjUt0D8l/JkaGYj84L7HV4FUnQQB5cRAxG0=";
++    sha256 = "sha256-sOT86opMa9ytxJlfURIsD06HiP+j+oz3lQ0DqmLV1wE=";
+   };
+ 
+-  nativeBuildInputs = [ wrapGAppsHook ];
++  nativeBuildInputs = [ zstd wrapGAppsHook ];
+   buildInputs = [ glib ];
+ 
+   sourceRoot = ".";
+@@ -21,9 +21,9 @@ stdenv.mkDerivation rec {
+     unpackCmdHooks+=(_tryDebData)
+     _tryDebData() {
+       if ! [[ "$1" =~ \.deb$ ]]; then return 1; fi
+-      ar xf "$1"
+-      if ! [[ -e data.tar.xz ]]; then return 1; fi
+-      unpackFile data.tar.xz
++      ar xf $src
++      if ! [[ -e data.tar.zst ]]; then return 1; fi
++      unpackFile data.tar.zst
+     }
+   '';
+ 
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+       "''${gappsWrapperArgs[@]}" \
+       --add-flags "-Dawt.useSystemAAFontSettings=on -Xmx512M \
+                    --add-opens javafx.graphics/com.sun.glass.ui=ALL-UNNAMED \
+-                   -jar $out/share/bluej/bluej.jar"
++                   -cp $out/share/bluej/boot.jar bluej.Boot"
+ 
+     runHook postInstall
+   '';
