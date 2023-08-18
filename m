@@ -1,15 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: symlink manpages to the correct output directory
-Date: Fri, 18 Aug 2023 14:25:33 +0000
-Message-ID: <249932.c1683999307@nixpkgs.nixlore.dev>
-In-Reply-To: <249932@nixpkgs.nixlore.dev>
-References: <249932@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_raycast_1.55.2_=E2=86=92_1.57.1?=
+Date: Fri, 18 Aug 2023 14:26:25 +0000
+Message-ID: <249875.c1684000499@nixpkgs.nixlore.dev>
+In-Reply-To: <249875@nixpkgs.nixlore.dev>
+References: <249875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249932#issuecomment-1683999307
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249875#issuecomment-1684000499
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda do you have build failure logs for e.g. `github-copilot-cli`, `forgejo`, `mongosh` or `ntfy-sh`? I just spot checked all 4 of them locally and all 4 built successfully.
+Closing as the PR has merged
