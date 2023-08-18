@@ -1,38 +1,100 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_osm2pgsql:_1.8.1_=E2=86=92_1.9.0?=
-Date: Fri, 18 Aug 2023 22:01:07 +0000
-Message-ID: <250044@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_osm2pgsql:_1.8.1_=E2=86=92_1.9.0?=
+Date: Fri, 18 Aug 2023 22:01:08 +0000
+Message-ID: <250044.patch.5fc085988400@nixpkgs.nixlore.dev>
+In-Reply-To: <250044@nixpkgs.nixlore.dev>
+References: <250044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250044/commits/5fc085988400e9723b81b5d13423bb8ed030334d
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[Changelog](https://github.com/openstreetmap/osm2pgsql/releases)
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250044
-base-commit: 6bdf417578919d9d1ce7592b6cf5afa0a8237500
+ pkgs/tools/misc/osm2pgsql/default.nix | 34 +++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/misc/osm2pgsql/default.nix b/pkgs/tools/misc/osm2pgsql/default.nix
+index 1fa26d1f6d0c..5f4ff20e5d9b 100644
+--- a/pkgs/tools/misc/osm2pgsql/default.nix
++++ b/pkgs/tools/misc/osm2pgsql/default.nix
+@@ -2,40 +2,34 @@
+ , fetchFromGitHub
+ , cmake
+ , expat
+-, fetchpatch
+ , fmt
+ , proj
+ , bzip2
+ , zlib
+ , boost
++, cimg
+ , postgresql
+ , withLuaJIT ? false
+ , lua
+ , luajit
+ , libosmium
++, nlohmann_json
++, potrace
+ , protozero
+ , testers
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "osm2pgsql";
+-  version = "1.8.1";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openstreetmap";
+     repo = "osm2pgsql";
+     rev = finalAttrs.version;
+-    hash = "sha256-8Jefd8dfoh/an7wd+8iTM0uOKA4UiUo8t2WzZs4r/Ck=";
++    hash = "sha256-ZIjT4uKJas5RgxcMSoR8hWCM9pdu3hSzWwfIn1ZvU8Y=";
+   };
+ 
+-  patches = [
+-    # Fix compatiblity with fmt 10.0. Remove with the next release
+-    (fetchpatch {
+-      url = "https://github.com/openstreetmap/osm2pgsql/commit/37aae6c874b58cd5cd27e70b2b433d6624fd7498.patch";
+-      hash = "sha256-Fv2zPqhRDoJXlqB1Q9q5iskn28iqq3TYPcdqfu/pvD4=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Remove bundled libraries
+     rm -r contrib
+@@ -43,8 +37,20 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ expat fmt proj bzip2 zlib boost postgresql libosmium protozero ]
+-    ++ lib.optional withLuaJIT luajit
++  buildInputs = [
++    boost
++    bzip2
++    cimg
++    expat
++    fmt
++    libosmium
++    nlohmann_json
++    postgresql
++    potrace
++    proj
++    protozero
++    zlib
++  ] ++ lib.optional withLuaJIT luajit
+     ++ lib.optional (!withLuaJIT) lua;
+ 
+   cmakeFlags = [
+@@ -53,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DEXTERNAL_FMT=ON"
+   ] ++ lib.optional withLuaJIT "-DWITH_LUAJIT:BOOL=ON";
+ 
++  installFlags = [ "install-gen" ];
++
+   passthru.tests.version = testers.testVersion {
+     package = finalAttrs.finalPackage;
+   };
