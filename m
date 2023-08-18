@@ -1,15 +1,28 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cve-bin-tool: add wheel dependency to pinned packaging
-Date: Fri, 18 Aug 2023 01:56:03 +0000
-Message-ID: <249842.merged.1692323763@nixpkgs.nixlore.dev>
-In-Reply-To: <249842@nixpkgs.nixlore.dev>
-References: <249842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] commitmsgfmt: init at 1.6.0
+Date: Fri, 18 Aug 2023 01:56:18 +0000
+Message-ID: <249865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249842
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249865
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bc8db9eda4ef8f4b68999d432662eb163d7a38f.
+## Description of changes
+
+Adds new package [commitmsgfmt](https://gitlab.com/mkjeldsen/commitmsgfmt)
+
+## Things done
+
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - [x] [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249865
+base-commit: 5d4dec80e5dbe0c745343748f8c8572cc974fbd9
