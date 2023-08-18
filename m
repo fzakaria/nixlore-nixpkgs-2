@@ -1,42 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python311Packages.langsmith: 0.0.14 -> 0.0.24
-Date: Fri, 18 Aug 2023 15:22:02 +0000
-Message-ID: <249977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.langsmith: add changelog to meta
+Date: Fri, 18 Aug 2023 15:22:03 +0000
+Message-ID: <249977.patch.f3a2c3fce868@nixpkgs.nixlore.dev>
+In-Reply-To: <249977@nixpkgs.nixlore.dev>
+References: <249977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249977/commits/f3a2c3fce8685ea4a4c62ea969aa2ee192d3f9a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langsmith-sdk/compare/refs/tags/v0.0.14...v0.0.24
-
-Changelog: https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.0.24
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249977
-base-commit: ab0c7af2dbaab35301e34e57ac54025018805ee4
+ pkgs/development/python-modules/langsmith/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index 910ba98e8815..b2bd4b68ab2e 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -48,6 +48,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Client library to connect to the LangSmith LLM Tracing and Evaluation Platform";
+     homepage = "https://github.com/langchain-ai/langchainplus-sdk";
++    changelog = "https://github.com/langchain-ai/langsmith-sdk/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ natsukium ];
+   };
