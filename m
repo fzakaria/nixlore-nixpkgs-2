@@ -1,15 +1,17 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "chrisguida" <chrisguida@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs.fetchgit not deterministic when fetching submodules
-Date: Wed, 26 Apr 2023 12:52:05 +0000
-Message-ID: <100498.c1523368677@nixpkgs.nixlore.dev>
-In-Reply-To: <100498@nixpkgs.nixlore.dev>
-References: <100498@nixpkgs.nixlore.dev>
+Subject: Re: Disabling gdm.autoSuspend still auto suspends
+Date: Fri, 18 Aug 2023 03:25:27 +0000
+Message-ID: <100390.c1683290689@nixpkgs.nixlore.dev>
+In-Reply-To: <100390@nixpkgs.nixlore.dev>
+References: <100390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100498#issuecomment-1523368677
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100390#issuecomment-1683290689
+X-GitHub-Login: chrisguida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any news on it? It would be great to have reproducible submodule fetch. If backward compatibility is an issue, we could add an option "enforceReproducibility", or "removeDotGit" to force it to be reproducible.
+Wow, it's 2023, and this still appears to be the solution https://github.com/NixOS/nixpkgs/issues/100390#issuecomment-867830400
+
+To clarify I actually did the suggestion in here, which has an additional line https://discourse.nixos.org/t/why-is-my-new-nixos-install-suspending/19500
