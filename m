@@ -1,15 +1,23 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] linux_xanmod, linux_xanmod_latest: 2023-08-13
-Date: Fri, 18 Aug 2023 13:32:38 +0000
-Message-ID: <249857.merged.1692365558@nixpkgs.nixlore.dev>
-In-Reply-To: <249857@nixpkgs.nixlore.dev>
-References: <249857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.55.2 -> 1.57.1
+Date: Fri, 18 Aug 2023 13:32:42 +0000
+Message-ID: <249963.c1683928456@nixpkgs.nixlore.dev>
+In-Reply-To: <249963@nixpkgs.nixlore.dev>
+References: <249963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249857
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249963#issuecomment-1683928456
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c8eb2fc11206bb14b1c66f0f1542f9ae3eafc255.
+On aarch64-darwin:
+
+```shell
+$ nix run nixpkgs#nixpkgs-review -- pr 249963
+1 package updated:
+raycast (1.55.2 → 1.57.1)
+1 package built:
+raycast
+```
