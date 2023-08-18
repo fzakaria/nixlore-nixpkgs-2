@@ -1,63 +1,49 @@
 From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] libime: 1.0.17 -> 1.1.0
-Date: Fri, 18 Aug 2023 09:33:13 +0000
-Message-ID: <249922.patch.f0deb16f8e8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] fcitx5: 5.0.23 -> 5.1.0
+Date: Fri, 18 Aug 2023 09:33:14 +0000
+Message-ID: <249922.patch.b5e9eb26c26c@nixpkgs.nixlore.dev>
 In-Reply-To: <249922@nixpkgs.nixlore.dev>
 References: <249922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249922/commits/f0deb16f8e8bb4b61b7d204713ec3d3f18b284a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249922/commits/b5e9eb26c26c3314d53dd2b6d2c35508b0c81638
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/libime/compare/1.0.17...1.1.0
+Diff: https://github.com/fcitx/fcitx5/compare/5.0.23...5.1.0
 ---
- pkgs/development/libraries/libime/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
-index a128975652ac..6a7b3f489af4 100644
---- a/pkgs/development/libraries/libime/default.nix
-+++ b/pkgs/development/libraries/libime/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , fetchurl
- , fetchFromGitHub
- , cmake
-@@ -13,26 +14,26 @@ let
-     url = "https://download.fcitx-im.org/data/table.tar.gz";
-     sha256 = "1dw7mgbaidv3vqy0sh8dbfv8631d2zwv5mlb7npf69a1f8y0b5k1";
-   };
--  arpaVer = "20220810";
-+  arpaVer = "20230712";
-   arpa = fetchurl {
-     url = "https://download.fcitx-im.org/data/lm_sc.arpa-${arpaVer}.tar.xz";
--    sha256 = "sha256-oRvJfSda2vGV+brIVDaK4GzbSg/h7s9Z21rlgGFdtPo=";
-+    hash = "sha256-ut1iwWxjc3h6D9qPCc1FLRL2DVhohW9lHO7PGge6ujI=";
-   };
--  dictVer = "20220810";
-+  dictVer = "20230412";
-   dict = fetchurl {
-     url = "https://download.fcitx-im.org/data/dict-${dictVer}.tar.xz";
--    sha256 = "sha256-lxdS9BMYgAfo0ZFYwRuFyVXiXXsyHsInXEs69tioXSY=";
-+    hash = "sha256-8F/Mr/loeQCqw9mtWoGyCIi1cyAUA/vNm7x5B9npdQc=";
-   };
+diff --git a/pkgs/tools/inputmethods/fcitx5/default.nix b/pkgs/tools/inputmethods/fcitx5/default.nix
+index 01167b4d007a..9ce0eda43cce 100644
+--- a/pkgs/tools/inputmethods/fcitx5/default.nix
++++ b/pkgs/tools/inputmethods/fcitx5/default.nix
+@@ -43,23 +43,15 @@ let
  in
  stdenv.mkDerivation rec {
-   pname = "libime";
--  version = "1.0.17";
-+  version = "1.1.0";
+   pname = "fcitx5";
+-  version = "5.0.23";
++  version = "5.1.0";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = "libime";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-mc0Mknqki0pY4oKf8B6H67N+1eMu7wbqF7wES22Kw1A=";
-+    sha256 = "sha256-r1Px93Ly7FzcRaPUNTHNcedzHPHocnUj8t8VMZqXkFM=";
-     fetchSubmodules = true;
+-    hash = "sha256-zS25XeNtBN7QIi+Re/p1uLoH/Q4xKAsFrEmgk2LYRu8=";
++    hash = "sha256-tnYyHhldPmMZcygpcOcbaYFQbRQjPr/FlvyYfRylTmQ=";
    };
  
+-  patches = [
+-    # Fix compatiblity with fmt 10.0. Remove with the next release
+-    (fetchpatch {
+-      url = "https://github.com/fcitx/fcitx5/commit/7fb3a5500270877d93b61b11b2a17b9b8f6a506b.patch";
+-      hash = "sha256-Z4Sqdyp/doJPTB+hEUrG9vncUP29L/b0yJ/u5ldpnds=";
+-    })
+-  ];
+-
+   prePatch = ''
+     ln -s ${enDict} src/modules/spell/$(stripHash ${enDict})
+   '';
