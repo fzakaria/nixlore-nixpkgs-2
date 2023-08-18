@@ -1,104 +1,86 @@
 From: "Erno Hopearuoho" <erno.hopearuoho@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] goxlr-utility: init at 0.12.6
-Date: Fri, 18 Aug 2023 01:38:14 +0000
-Message-ID: <249860.patch.a9365b9c098a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] goxlr-utility: init module
+Date: Fri, 18 Aug 2023 01:38:15 +0000
+Message-ID: <249860.patch.3748c8b483f6@nixpkgs.nixlore.dev>
 In-Reply-To: <249860@nixpkgs.nixlore.dev>
 References: <249860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249860/commits/a9365b9c098abf299942893f2d756b1c812ba890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249860/commits/3748c8b483f6922566df37d2f87620d2e6ee7fb7
 X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/audio/goxlr-utility/default.nix | 65 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/tools/audio/goxlr-utility/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/audio/goxlr-utility.nix  | 48 +++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 nixos/modules/services/audio/goxlr-utility.nix
 
-diff --git a/pkgs/tools/audio/goxlr-utility/default.nix b/pkgs/tools/audio/goxlr-utility/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5852843b8021..1144fe520419 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -319,6 +319,7 @@
+   ./services/audio/botamusique.nix
+   ./services/audio/gmediarender.nix
+   ./services/audio/gonic.nix
++  ./services/audio/goxlr-utility.nix
+   ./services/audio/hqplayerd.nix
+   ./services/audio/icecast.nix
+   ./services/audio/jack.nix
+diff --git a/nixos/modules/services/audio/goxlr-utility.nix b/nixos/modules/services/audio/goxlr-utility.nix
 new file mode 100644
-index 000000000000..58814cb4423e
+index 000000000000..b719de875c7f
 --- /dev/null
-+++ b/pkgs/tools/audio/goxlr-utility/default.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, installShellFiles
-+, pkg-config
-+, libpulseaudio
-+, dbus
-+, speechd
-+}:
++++ b/nixos/modules/services/audio/goxlr-utility.nix
+@@ -0,0 +1,48 @@
++{ config, lib, pkgs, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "goxlr-utility";
-+  version = "0.12.6";
++let
++  cfg = config.services.goxlr-utility;
++in
 +
-+  src = fetchFromGitHub {
-+    owner = "GoXLR-on-Linux";
-+    repo = "goxlr-utility";
-+    rev = "v${version}";
-+    hash = "sha256-vvaKCsqncRhag8IrS0AIfNqNHGU2WIvFaYISEVfUB2Y=";
++with lib;
++{
++
++  options = {
++    services.goxlr-utility = {
++      enable = mkOption {
++        default = false;
++        type = types.bool;
++        description = lib.mdDoc ''
++          Whether to enable goxlr-utility for controlling your TC-Helicon GoXLR or GoXLR Mini
++        '';
++      };
++      package = mkPackageOptionMD pkgs "goxlr-utility" { };
++      autoStart.xdg = mkOption {
++        default = true;
++        type = with types; bool;
++        description = lib.mdDoc ''
++          Start the daemon automatically using XDG autostart.
++          Sets `xdg.autostart.enable = true` if not already enabled.
++        '';
++      };
++    };
 +  };
 +
-+  cargoHash = "sha256-Z57H5YeVYqlOaLRLaizVw8xTLstdjyXutnN7OgaUYOE=";
++  config = mkIf config.services.goxlr-utility.enable
++    {
++      services.udev.packages = [ cfg.package ];
 +
-+  buildInputs = [
-+    libpulseaudio
-+    dbus
-+    speechd
-+  ];
++      xdg.autostart.enable = mkIf cfg.autoStart.xdg true;
++      environment.systemPackages = mkIf cfg.autoStart.xdg
++        [
++          cfg.package
++          (pkgs.makeAutostartItem
++            {
++              name = "goxlr-utility";
++              package = cfg.package;
++            })
++        ];
++    };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildFeatures = [ "tts" ];
-+
-+  postInstall = ''
-+    install -Dm644 "50-goxlr.rules" "$out/etc/udev/rules.d/50-goxlr.rules"
-+
-+    install -Dm644 "daemon/resources/goxlr-utility.png" "$out/share/icons/hicolor/48x48/apps/goxlr-utility.png"
-+    install -Dm644 "daemon/resources/goxlr-utility.svg" "$out/share/icons/hicolor/scalable/apps/goxlr-utility.svg"
-+    install -Dm644 "daemon/resources/goxlr-utility-large.png" "$out/share/pixmaps/goxlr-utility.png"
-+    install -Dm644 "daemon/resources/goxlr-utility.desktop" "$out/share/applications/goxlr-utility.desktop"
-+    substituteInPlace $out/share/applications/goxlr-utility.desktop \
-+      --replace /usr/bin $out/bin \
-+      --replace goxlr-launcher goxlr-daemon
-+
-+    completions_dir=$(dirname $(find target -name 'goxlr-client.bash' | head -n 1))
-+    installShellCompletion --bash $completions_dir/goxlr-client.bash
-+    installShellCompletion --fish $completions_dir/goxlr-client.fish
-+    installShellCompletion --zsh  $completions_dir/_goxlr-client
-+    completions_dir=$(dirname $(find target -name 'goxlr-daemon.bash' | head -n 1))
-+    installShellCompletion --bash $completions_dir/goxlr-daemon.bash
-+    installShellCompletion --fish $completions_dir/goxlr-daemon.fish
-+    installShellCompletion --zsh  $completions_dir/_goxlr-daemon
-+  '';
-+
-+  meta = with lib; {
-+    description = "An unofficial GoXLR App replacement for Linux, Windows and MacOS";
-+    homepage = "https://github.com/GoXLR-on-Linux/goxlr-utility";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ errnoh ];
-+  };
++  meta.maintainers = with maintainers; [ errnoh ];
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3fa2eaa7fb32..5226d3ded5fd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16171,6 +16171,8 @@ with pkgs;
- 
-   gox = callPackage ../development/tools/gox { };
- 
-+  goxlr-utility = callPackage ../tools/audio/goxlr-utility {};
-+
-   gprolog = callPackage ../development/compilers/gprolog { };
- 
-   gwe = callPackage ../tools/misc/gwe {
