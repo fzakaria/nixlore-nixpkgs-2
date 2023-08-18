@@ -1,17 +1,17 @@
-From: "sebastianblunt" <sebastianblunt@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: pie for darwin builds
-Date: Fri, 18 Aug 2023 09:18:18 +0000
-Message-ID: <249722.r1584182797@nixpkgs.nixlore.dev>
-In-Reply-To: <249722@nixpkgs.nixlore.dev>
-References: <249722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pv: 1.6.20 -> 1.7.24
+Date: Fri, 18 Aug 2023 09:19:47 +0000
+Message-ID: <249594.r1584185137@nixpkgs.nixlore.dev>
+In-Reply-To: <249594@nixpkgs.nixlore.dev>
+References: <249594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249722#pullrequestreview-1584182797
-X-GitHub-Login: sebastianblunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249594#pullrequestreview-1584185137
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: sebastianblunt <sebastianblunt@users.noreply.github.com>
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
