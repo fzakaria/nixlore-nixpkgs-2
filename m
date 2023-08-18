@@ -1,15 +1,29 @@
-From: "carlthome" <carlthome@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] puredata: upgrade to 0.54-0 and enable darwin
-Date: Sun, 13 Aug 2023 21:03:14 +0000
-Message-ID: <230569.c1676461736@nixpkgs.nixlore.dev>
-In-Reply-To: <230569@nixpkgs.nixlore.dev>
-References: <230569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sourmash: init at 4.8.3
+Date: Fri, 18 Aug 2023 02:46:30 +0000
+Message-ID: <230596.rc1297929310@nixpkgs.nixlore.dev>
+In-Reply-To: <230596.patch.e17a9b76d749@nixpkgs.nixlore.dev>
+References: <230596@nixpkgs.nixlore.dev> <230596.patch.e17a9b76d749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230569#issuecomment-1676461736
-X-GitHub-Login: carlthome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230596#discussion_r1297929310
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until https://github.com/porres/pd-cyclone/issues/627 is resolved and a patch release exists, I think it's best to mark cyclone as broken since it doesn't compile. Regardless, it would be nice to get out an updated Pure Data version to have it work on Macs. Thoughts?
+> diff --git a/pkgs/development/python-modules/sourmash/default.nix b/pkgs/development/python-modules/sourmash/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  pname = "sourmash";
+> +  version = "4.8.3";
+> +  format = "pyproject";
+> +  disabled = pythonOlder "3.8";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-LIMpL9cLafytRFyPam/FBNi757j1v6o1FG/K2JknDQY=";
+
+```suggestion
+    hash = "sha256-LIMpL9cLafytRFyPam/FBNi757j1v6o1FG/K2JknDQY=";
+```
