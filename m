@@ -1,15 +1,17 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "yavko" <yavko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
-Date: Fri, 18 Aug 2023 07:00:06 +0000
-Message-ID: <241313.c1683445632@nixpkgs.nixlore.dev>
-In-Reply-To: <241313@nixpkgs.nixlore.dev>
-References: <241313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironbar: init at 0.13.0
+Date: Fri, 18 Aug 2023 15:25:25 +0000
+Message-ID: <241277.r1584781110@nixpkgs.nixlore.dev>
+In-Reply-To: <241277@nixpkgs.nixlore.dev>
+References: <241277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#issuecomment-1683445632
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241277#pullrequestreview-1584781110
+X-GitHub-Login: yavko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done + rebased.
+Approved.
+
+Reviewed-by: yavko <yavko@users.noreply.github.com>
