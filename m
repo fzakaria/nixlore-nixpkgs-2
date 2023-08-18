@@ -1,31 +1,17 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "tarc" <tarc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.irctokens: 2.0.1 -> 2.0.2, python3Packages.ircstates: 0.11.8 -> 0.12.1, python3Packages.ircrobots: 0.4.6 -> 0.6.6
-Date: Fri, 18 Aug 2023 18:29:22 +0000
-Message-ID: <249740.rc1298741190@nixpkgs.nixlore.dev>
-In-Reply-To: <249740.rc1297349508@nixpkgs.nixlore.dev>
-References: <249740@nixpkgs.nixlore.dev> <249740.rc1297349508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: pie for darwin builds
+Date: Fri, 18 Aug 2023 18:40:06 +0000
+Message-ID: <249722.c1684297455@nixpkgs.nixlore.dev>
+In-Reply-To: <249722@nixpkgs.nixlore.dev>
+References: <249722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249740#discussion_r1298741190
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249722#issuecomment-1684297455
+X-GitHub-Login: tarc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ircstates/default.nix b/pkgs/development/python-modules/ircstates/default.nix
-> @@ -4,24 +4,33 @@
-> [...]
-> +    sed -iE 's/freezegun.*/freezegun/' requirements.txt
-> +    sed -iE 's/cachetools.*/cachetools/' requirements.txt
-> +  '';
-> +
->    propagatedBuildInputs = [
->      irctokens
->      pendulum
-> +    freezegun
+Hello, @pSub  and @rodrgz. You guys were added as required reviewers to this PR of mine, fixing ncdu compilation for Darwin targets.
 
-> I'll fix after cccamp
-
-(a little nerdsniping later...)
-
-Thanks @jesopo!
+I'm new to the Nixpkgs reviewing process (and to Nix/NixOs), so I wonder if you were supposed to be here as required reviewers...
