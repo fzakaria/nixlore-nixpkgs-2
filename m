@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Switch to PyPA build, installer, and flit-core to build Python packages
-Date: Fri, 18 Aug 2023 09:33:04 +0000
-Message-ID: <245509.c1683636949@nixpkgs.nixlore.dev>
-In-Reply-To: <245509@nixpkgs.nixlore.dev>
-References: <245509@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gexiv2:_0.14.1_=E2=86=92_0.14.2?=
+Date: Fri, 18 Aug 2023 13:48:33 +0000
+Message-ID: <245347.c1683948953@nixpkgs.nixlore.dev>
+In-Reply-To: <245347@nixpkgs.nixlore.dev>
+References: <245347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245509#issuecomment-1683636949
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245347#issuecomment-1683948953
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be closed right?
+Successfully created backport PR for `release-23.05`:
+- #249965
