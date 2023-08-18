@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Old NixOS QEMU VM disk images no longer work
-Date: Fri, 18 Aug 2023 18:55:00 +0000
-Message-ID: <249300.c1684317546@nixpkgs.nixlore.dev>
-In-Reply-To: <249300@nixpkgs.nixlore.dev>
-References: <249300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastfetch: 1.12.2 -> 2.0.0, yyjson: init at 0.7.0
+Date: Fri, 18 Aug 2023 23:19:40 +0000
+Message-ID: <249428.r1585305581@nixpkgs.nixlore.dev>
+In-Reply-To: <249428@nixpkgs.nixlore.dev>
+References: <249428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249300#issuecomment-1684317546
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249428#pullrequestreview-1585305581
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qcow2 files can also be viewed as block devices with nbd: https://unix.stackexchange.com/questions/268460/how-to-mount-qcow2-image/598265#598265.
+Approved.
+
+Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
