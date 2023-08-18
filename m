@@ -1,40 +1,43 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Woodpecker improvements
-Date: Fri, 18 Aug 2023 13:40:46 +0000
-Message-ID: <249964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/woodpecker-agents: fix 'podman' example
+Date: Fri, 18 Aug 2023 13:40:47 +0000
+Message-ID: <249964.patch.f7151209c413@nixpkgs.nixlore.dev>
+In-Reply-To: <249964@nixpkgs.nixlore.dev>
+References: <249964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249964/commits/f7151209c413d0ba51d2986e9e942eb37610b06c
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The name should match the fact that we're using `podman` instead of
+`docker`.
 
-Related to #249602.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+And the group was wrong.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249964
-base-commit: 2df938f215b7c67fd67366adfc9dd696cbe5226e
+ .../services/continuous-integration/woodpecker/agents.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/woodpecker/agents.nix b/nixos/modules/services/continuous-integration/woodpecker/agents.nix
+index cc5b903afd59..fb86e854d294 100644
+--- a/nixos/modules/services/continuous-integration/woodpecker/agents.nix
++++ b/nixos/modules/services/continuous-integration/woodpecker/agents.nix
+@@ -107,14 +107,14 @@ in
+         default = { };
+         type = lib.types.attrsOf agentModule;
+         example = {
+-          docker = {
++          podman = {
+             environment = {
+               WOODPECKER_SERVER = "localhost:9000";
+               WOODPECKER_BACKEND = "docker";
+               DOCKER_HOST = "unix:///run/podman/podman.sock";
+             };
+ 
+-            extraGroups = [ "docker" ];
++            extraGroups = [ "podman" ];
+ 
+             environmentFile = "/run/secrets/woodpecker/agent-secret.txt";
+           };
