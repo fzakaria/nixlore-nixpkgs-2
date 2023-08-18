@@ -1,42 +1,63 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.snowflake-connector-python: 3.0.0 -> 3.1.0
-Date: Fri, 18 Aug 2023 19:22:43 +0000
-Message-ID: <250015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.snowflake-connector-python: 3.0.0 -> 3.0.2
+Date: Fri, 18 Aug 2023 19:22:44 +0000
+Message-ID: <250015.patch.fd4c28c894fa@nixpkgs.nixlore.dev>
+In-Reply-To: <250015@nixpkgs.nixlore.dev>
+References: <250015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250015/commits/fd4c28c894fa99855cf2404103e6eb370e70334c
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-34233
-
-Done as two commits to make it easy to cherry-pick the 3.0.2 bump alone for 23.05.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+still appears to need setuptools present despite switching
+to `packaging`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250015
-base-commit: 65d41fb588abfe78c5f0e29c711484e07ada0046
+ .../python-modules/snowflake-connector-python/default.nix  | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index f5c929581a1c..f250907999dd 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -10,6 +10,7 @@
+ , idna
+ , keyring
+ , oscrypto
++, packaging
+ , pycryptodomex
+ , pyjwt
+ , pyopenssl
+@@ -23,14 +24,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "snowflake-connector-python";
+-  version = "3.0.0";
++  version = "3.0.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-F0EbgRSS/kYKUDPhf6euM0eLqIqVjQsHC6C9ZZSRCIE=";
++    hash = "sha256-wMLn7PMcnmaRzn/VbcLVw60dOzJAWTpkEw5HFrCncLY=";
+   };
+ 
+   # snowflake-connector-python requires arrow 10.0.1, which we don't have in
+@@ -67,12 +68,12 @@ buildPythonPackage rec {
+     filelock
+     idna
+     oscrypto
++    packaging
+     pycryptodomex
+     pyjwt
+     pyopenssl
+     pytz
+     requests
+-    setuptools
+     typing-extensions
+   ];
+ 
