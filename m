@@ -1,15 +1,15 @@
-From: "lisbonjoker" <lisbonjoker@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: NAPS2 - Not Another PDF Scanner
-Date: Fri, 18 Aug 2023 10:51:13 +0000
-Message-ID: <249522.c1683735435@nixpkgs.nixlore.dev>
-In-Reply-To: <249522@nixpkgs.nixlore.dev>
-References: <249522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/influxdb2: automatic initial setup and nixos tests
+Date: Fri, 18 Aug 2023 12:23:36 +0000
+Message-ID: <249211.c1683841559@nixpkgs.nixlore.dev>
+In-Reply-To: <249211@nixpkgs.nixlore.dev>
+References: <249211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249522#issuecomment-1683735435
-X-GitHub-Login: lisbonjoker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249211#issuecomment-1683841559
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very great package to add for those that digitalize documents!
+The `passwordFile` and `tokenFile` options are used even if provisioning is not enabled. Is this intentional?
