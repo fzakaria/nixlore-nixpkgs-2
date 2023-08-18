@@ -1,31 +1,32 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] narrowlink: init at 0.1.4
-Date: Fri, 18 Aug 2023 09:49:43 +0000
-Message-ID: <248723.rc1298255806@nixpkgs.nixlore.dev>
-In-Reply-To: <248723.rc1296498976@nixpkgs.nixlore.dev>
-References: <248723@nixpkgs.nixlore.dev> <248723.rc1296498976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] tidal-hifi: 5.5.0 -> 5.6.0
+Date: Fri, 18 Aug 2023 17:58:30 +0000
+Message-ID: <249018.c1684250548@nixpkgs.nixlore.dev>
+In-Reply-To: <249018@nixpkgs.nixlore.dev>
+References: <249018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248723#discussion_r1298255806
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249018#issuecomment-1684250548
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/narrowlink/default.nix b/pkgs/tools/networking/narrowlink/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
-> +
-> +  postPatch = ''
-> +    ln -s ${./Cargo.lock} Cargo.lock
+Sorry for the late reply. Been quite busy.
 
-Thanks! The build failure is solved! 
+> Are pull requests supposed to be made to nixpkgs/nixos-unstable, nixpkgs-unstable, or master? The CONTRIBUTING.md only mentions how to handle release branches for backporting.
 
-Using the `Nightly` tag will imply making the version `unstable-DDDD-MM-YY`. Do you think cutting a minor or patch release is possible?
+Changes made to the unstable channel go through `master`.
+See "Flow of merged pull requests" in the [`CONTRIBUTIONS.md`](https://github.com/NixOS/nixpkgs/blob/2f4e3f6fa553264d3b8bcf4d3561c0134b625afa/CONTRIBUTING.md#flow-of-merged-pull-requests) and https://nixos.org/manual/nixpkgs/stable/
 
-There are workarounds but not clean.
+Let me know if you have any thoughts on how to make it clearer :)
+
+> Why does the unstable channel seem to be at tidal-hifi 5.5.0? The master branch (I assumed where PRs are supposed to be made, and rebase from) is at 5.1.0, which is why I'm confused about the conflict.
+
+I double-checked this now.
+You just had an outdated master branch from mid-June (before you force-pushed and rebased).
+
+---
+
+Anyhow!
+Thank you very much and welcome to nixpkgs :)
