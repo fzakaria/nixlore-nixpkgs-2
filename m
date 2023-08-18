@@ -1,15 +1,15 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-shared: 8.0.3 -> 8.0.10
-Date: Wed, 16 Aug 2023 11:52:02 +0000
-Message-ID: <218222.closed.1692186722@nixpkgs.nixlore.dev>
-In-Reply-To: <218222@nixpkgs.nixlore.dev>
-References: <218222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spotify-player: make build options configurable
+Date: Fri, 18 Aug 2023 13:03:39 +0000
+Message-ID: <218394.c1683890167@nixpkgs.nixlore.dev>
+In-Reply-To: <218394@nixpkgs.nixlore.dev>
+References: <218394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218222
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218394#issuecomment-1683890167
+X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@dit7ya Just pinging you in case this slipped by you
