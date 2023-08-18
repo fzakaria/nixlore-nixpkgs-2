@@ -1,19 +1,19 @@
-From: "mdwn" <mdwn@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_21: 1.21rc4 -> 1.21.0
-Date: Thu, 17 Aug 2023 14:06:43 +0000
-Message-ID: <248027.r1582713226@nixpkgs.nixlore.dev>
-In-Reply-To: <248027@nixpkgs.nixlore.dev>
-References: <248027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemacrawler: init at 16.20.4
+Date: Fri, 18 Aug 2023 00:32:13 +0000
+Message-ID: <247912.r1583673501@nixpkgs.nixlore.dev>
+In-Reply-To: <247912@nixpkgs.nixlore.dev>
+References: <247912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248027#pullrequestreview-1582713226
-X-GitHub-Login: mdwn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247912#pullrequestreview-1583673501
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I realize this is still in draft, but this LGTM.
+LGTM, thanks!
 
-Reviewed-by: mdwn <mdwn@users.noreply.github.com>
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
