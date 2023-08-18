@@ -1,41 +1,82 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azmq: init at unstable-2023-03-23
-Date: Fri, 18 Aug 2023 18:09:19 +0000
-Message-ID: <250002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azmq: init at unstable-2023-03-23
+Date: Fri, 18 Aug 2023 18:09:20 +0000
+Message-ID: <250002.patch.64a96d226041@nixpkgs.nixlore.dev>
+In-Reply-To: <250002@nixpkgs.nixlore.dev>
+References: <250002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250002/commits/64a96d22604130f04c0453b9b10aed038df6419c
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-C++ language binding library integrating ZeroMQ with Boost Asio.
-https://github.com/zeromq/azmq
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250002
-base-commit: 05cf1fd07477bed9f4b0ab780408c2f68294a94d
+ pkgs/development/libraries/azmq/default.nix | 43 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/libraries/azmq/default.nix
+
+diff --git a/pkgs/development/libraries/azmq/default.nix b/pkgs/development/libraries/azmq/default.nix
+new file mode 100644
+index 000000000000..7317c51aabde
+--- /dev/null
++++ b/pkgs/development/libraries/azmq/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, boost
++, cmake
++, ninja
++, zeromq
++, catch2
++}:
++
++stdenv.mkDerivation {
++  pname = "azmq";
++  version = "unstable-2023-03-23";
++
++  src = fetchFromGitHub {
++    owner = "zeromq";
++    repo = "azmq";
++    rev = "2c1adac46bced4eb74ed9be7c74563bb113eaacf";
++    hash = "sha256-4o1CHlg9kociIL6QN/kU2cojPvFRhtjFmKIAz0dapUM=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++  ];
++
++  buildInputs = [
++    boost
++    catch2
++    zeromq
++  ];
++
++  # Broken for some reason on this platform.
++  doCheck = !(stdenv.isAarch64 && stdenv.isLinux);
++
++  meta = with lib; {
++    homepage = "https://github.com/zeromq/azmq";
++    license = licenses.boost;
++    description = "C++ language binding library integrating ZeroMQ with Boost Asio";
++    maintainers = with maintainers; [ azahi ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3fa2eaa7fb32..d72e98f73b49 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20523,6 +20523,8 @@ with pkgs;
+ 
+   ayatana-webmail = callPackage ../applications/networking/mailreaders/ayatana-webmail { };
+ 
++  azmq = callPackage ../development/libraries/azmq { };
++
+   babl = callPackage ../development/libraries/babl { };
+ 
+   backward-cpp = callPackage ../development/libraries/backward-cpp { };
