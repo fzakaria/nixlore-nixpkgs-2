@@ -1,149 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerfile-language-server-nodejs: use buildNpmPackage
-Date: Fri, 18 Aug 2023 23:38:50 +0000
-Message-ID: <250058.patch.feb00018a531@nixpkgs.nixlore.dev>
-In-Reply-To: <250058@nixpkgs.nixlore.dev>
-References: <250058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki: remove pip from anki-build-python
+Date: Fri, 18 Aug 2023 23:41:24 +0000
+Message-ID: <250059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250058/commits/feb00018a5314df1aca8e369e4e1de9276d1f394
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250059
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/aliases.nix    |  1 +
- .../node-packages/main-programs.nix           |  1 -
- .../node-packages/node-packages.json          |  1 -
- .../node-packages/node-packages.nix           | 32 -------------------
- .../default.nix                               | 27 ++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 6 files changed, 30 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/tools/language-servers/dockerfile-language-server-nodejs/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 707426d2c22c..839f642d4bdc 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -60,6 +60,7 @@ mapAliases {
-   inherit (pkgs) configurable-http-proxy; # added 2023-08-19
-   inherit (pkgs) cordova; # added 2023-08-18
-   dat = throw "dat was removed because it was broken"; # added 2023-08-21
-+  inherit (pkgs) dockerfile-language-server-nodejs; # added 2023-08-18
-   eask = pkgs.eask; # added 2023-08-17
-   inherit (pkgs.elmPackages) elm-test;
-   eslint_d = pkgs.eslint_d; # Added 2023-05-26
-diff --git a/pkgs/development/node-packages/main-programs.nix b/pkgs/development/node-packages/main-programs.nix
-index abb336280282..0811c5e9a6fc 100644
---- a/pkgs/development/node-packages/main-programs.nix
-+++ b/pkgs/development/node-packages/main-programs.nix
-@@ -35,7 +35,6 @@
-   conventional-changelog-cli = "conventional-changelog";
-   cpy-cli = "cpy";
-   diff2html-cli = "diff2html";
--  dockerfile-language-server-nodejs = "docker-langserver";
-   fast-cli = "fast";
-   fauna-shell = "fauna";
-   fkill-cli = "fkill";
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index be3b1826e120..78d574f83923 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -105,7 +105,6 @@
- , "dhcp"
- , "diagnostic-languageserver"
- , "diff2html-cli"
--, "dockerfile-language-server-nodejs"
- , "dotenv-cli"
- , "dotenv-vault"
- , "elasticdump"
-diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index f73e03a6be10..074a8f07be9a 100644
---- a/pkgs/development/node-packages/node-packages.nix
-+++ b/pkgs/development/node-packages/node-packages.nix
-@@ -81436,38 +81436,6 @@ in
-     bypassCache = true;
-     reconstructLock = true;
-   };
--  dockerfile-language-server-nodejs = nodeEnv.buildNodePackage {
--    name = "dockerfile-language-server-nodejs";
--    packageName = "dockerfile-language-server-nodejs";
--    version = "0.10.2";
--    src = fetchurl {
--      url = "https://registry.npmjs.org/dockerfile-language-server-nodejs/-/dockerfile-language-server-nodejs-0.10.2.tgz";
--      sha512 = "vLbaeYv4h3XEzrZ9JOhP6bD1eLzbzGzFFF03F3Ofd6kh9PU2aGBS/LVjd/w1omCyNV2LHviFX0ZGHINmWsZYyw==";
--    };
--    dependencies = [
--      sources."dockerfile-ast-0.5.0"
--      sources."dockerfile-language-service-0.10.2"
--      sources."dockerfile-utils-0.11.0"
--      sources."vscode-jsonrpc-8.1.0"
--      sources."vscode-languageserver-8.1.0"
--      (sources."vscode-languageserver-protocol-3.17.3" // {
--        dependencies = [
--          sources."vscode-languageserver-types-3.17.3"
--        ];
--      })
--      sources."vscode-languageserver-textdocument-1.0.10"
--      sources."vscode-languageserver-types-3.17.0-next.3"
--    ];
--    buildInputs = globalBuildInputs;
--    meta = {
--      description = "A language server for Dockerfiles powered by NodeJS, TypeScript, and VSCode technologies.";
--      homepage = "https://github.com/rcjsuen/dockerfile-language-server-nodejs#readme";
--      license = "MIT";
--    };
--    production = true;
--    bypassCache = true;
--    reconstructLock = true;
--  };
-   dotenv-cli = nodeEnv.buildNodePackage {
-     name = "dotenv-cli";
-     packageName = "dotenv-cli";
-diff --git a/pkgs/development/tools/language-servers/dockerfile-language-server-nodejs/default.nix b/pkgs/development/tools/language-servers/dockerfile-language-server-nodejs/default.nix
-new file mode 100644
-index 000000000000..899efd605e20
---- /dev/null
-+++ b/pkgs/development/tools/language-servers/dockerfile-language-server-nodejs/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "dockerfile-language-server-nodejs";
-+  version = "0.10.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "rcjsuen";
-+    repo = "dockerfile-language-server-nodejs";
-+    rev = "v${version}";
-+    hash = "sha256-uwwwF1eMoSA2C5h56BBllTZW8zRHueNeVwhwtycrNfA=";
-+  };
-+
-+  npmDepsHash = "sha256-lI+tkUBR0rmWcU57jU0y7XaMK3JADNU7fcbCxMmz/7s=";
-+
-+  meta = {
-+    changelog = "https://github.com/rcjsuen/dockerfile-language-server-nodejs/blob/${src.rev}/CHANGELOG.md";
-+    description = "A language server for Dockerfiles powered by Node.js, TypeScript, and VSCode technologies";
-+    homepage = "https://github.com/rcjsuen/dockerfile-language-server-nodejs";
-+    license = lib.licenses.mit;
-+    mainProgram = "docker-langserver";
-+    maintainers = with lib.maintainers; [ rvolosatovs ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8f9b93adf075..52f6fddd0305 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18507,6 +18507,8 @@ with pkgs;
- 
-   docker-compose-language-service = callPackage ../development/tools/language-servers/docker-compose-language-service { };
- 
-+  dockerfile-language-server-nodejs = callPackage ../development/tools/language-servers/dockerfile-language-server-nodejs { };
-+
-   dot-language-server = callPackage ../development/tools/language-servers/dot-language-server { };
- 
-   emmet-ls = callPackage ../development/tools/language-servers/emmet-ls { };
+I am trying to fix [this failure](https://hydra.nixos.org/build/231771134/nixlog/7) on the python-updates branch, which is testing some changes that includes updating `pip`:
+```
+error: collision between `/nix/store/n3kxpnlhnbcm46xnkf6zka704darazzz-python3-3.10.12-env/bin/pip3.10' and `/nix/store/n9jd7i76x2vcgp5l5imaa1141mi05s4p-python3.10-pip-23.2.1/bin/pip3.10'
+```
+I am not sure why it doesn't happen currently. I'm not able to test the behavior of the application, because I'm on macOS, but I have been able to verify it still builds on aarch64-linux. If anyone is able to better test this, please do!
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250059
+base-commit: d3430521cf54218f1037a167d7a62f86e29a88bf
