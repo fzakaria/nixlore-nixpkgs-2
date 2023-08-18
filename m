@@ -1,54 +1,40 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "star-szr" <star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rtabmap: add patches to fix build with g2o 20230806
-Date: Fri, 18 Aug 2023 19:32:32 +0000
-Message-ID: <250016.patch.78fd6b41368e@nixpkgs.nixlore.dev>
-In-Reply-To: <250016@nixpkgs.nixlore.dev>
-References: <250016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ddev: init at 1.22.1
+Date: Fri, 18 Aug 2023 19:35:16 +0000
+Message-ID: <250017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250016/commits/78fd6b41368e404f87b504f85e5c1f2c494bc9b5
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250017
+X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These patches are from upstream but are not part of a standard release yet.
-There are ROS specific release tags for 0.21.1 (0.21.1-iron, 0.21.1-humble,
-etc.), but no regular release, so I chose the more conservative route and
-backported the patches.
----
- pkgs/applications/video/rtabmap/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/video/rtabmap/default.nix b/pkgs/applications/video/rtabmap/default.nix
-index ecfd8a676bca..200fab274339 100644
---- a/pkgs/applications/video/rtabmap/default.nix
-+++ b/pkgs/applications/video/rtabmap/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , pkg-config
- , cmake
- , opencv
-@@ -35,6 +36,19 @@ stdenv.mkDerivation rec {
-     hash = "sha256-1xb8O3VrErldid2OgAUMG28mSUO7QBUsPuSz8p03tSI";
-   };
- 
-+  patches = [
-+    # Fix build with g2o 20230806
-+    (fetchpatch {
-+      url = "https://github.com/introlab/rtabmap/commit/85cc6fe3c742855ad16c8442895e12dbb10b6e8b.patch";
-+      hash = "sha256-P6GkYKCNwe9dgZdgF/oEhgjA3bJnwXFWJCPoyIknQCo=";
-+    })
-+    # Fix typo in previous patch
-+    (fetchpatch {
-+      url = "https://github.com/introlab/rtabmap/commit/c4e94bcdc31b859c1049724dbb7671e4597d86de.patch";
-+      hash = "sha256-1btkV4/y+bnF3xEVqlUy/9F6BoANeTOEJjZLmRzG3iA=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook wrapGAppsHook ];
-   buildInputs = [
-     ## Required
+Add [DDEV](https://ddev.com/).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250017
+base-commit: b978241b83a7702dc2678d97dd03789073ca715c
