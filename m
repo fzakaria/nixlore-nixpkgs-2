@@ -1,15 +1,17 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_slskd:_0.17.8_=E2=86=92_0.18.1?=
-Date: Fri, 18 Aug 2023 18:11:00 +0000
-Message-ID: <250001.c1684263475@nixpkgs.nixlore.dev>
-In-Reply-To: <250001@nixpkgs.nixlore.dev>
-References: <250001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.7.3 -> 2.7.4
+Date: Fri, 18 Aug 2023 18:13:23 +0000
+Message-ID: <249994.r1585008738@nixpkgs.nixlore.dev>
+In-Reply-To: <249994@nixpkgs.nixlore.dev>
+References: <249994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250001#issuecomment-1684263475
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249994#pullrequestreview-1585008738
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @turlando in case you want to continue participate in slskd on nixpkgs, you can be added as a maintainer too (last time I try to trick you into co-maintaining it :yum:)
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
