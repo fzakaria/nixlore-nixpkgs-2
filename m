@@ -1,40 +1,94 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "Derek Kulinski" <d@kulinski.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: invalid Host header issue
-Date: Fri, 18 Aug 2023 18:39:22 +0000
-Message-ID: <250006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: invalid Host header issue
+Date: Fri, 18 Aug 2023 18:39:23 +0000
+Message-ID: <250006.patch.ac1de1f804fe@nixpkgs.nixlore.dev>
+In-Reply-To: <250006@nixpkgs.nixlore.dev>
+References: <250006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250006/commits/ac1de1f804fe85730ee2293778371193d147b421
 X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes https://github.com/NixOS/nixpkgs/issues/245365
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html)) **unit tests fail on darwin-x86_64 with `sandbox = true` as gitlab-runner can't bind the port**
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)  **fails on linux-x86_64 and linux-aarch64 with: patch: **** Can't create temporary file /run/user/0/nix-build-gitlab-runner-16.2.0-go-modules.drv-0/pplH939d : Permission denied**
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250006
-base-commit: 6bdf417578919d9d1ce7592b6cf5afa0a8237500
+ .../gitlab-runner/default.nix                 |  5 ++-
+ .../fix-invalid-Host-header.patch             | 45 +++++++++++++++++++
+ 2 files changed, 49 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/continuous-integration/gitlab-runner/fix-invalid-Host-header.patch
+
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index df3fbbf4c626..19c030163ff0 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -17,7 +17,7 @@ buildGoModule rec {
+   # For patchShebangs
+   buildInputs = [ bash ];
+ 
+-  vendorHash = "sha256-sP9lboy1M4+AB1Z0VsX5eNxZ9ckuJBgEPxavAbOSk8g=";
++  vendorHash = "sha256-Rzy4R4QR+rPqzhjZlqcuiP3DDLOu9Z2fb42WPaSPR/4=";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+@@ -27,6 +27,9 @@ buildGoModule rec {
+   };
+ 
+   patches = [
++    # https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4249
++    # patch needed until a new version is released
++    ./fix-invalid-Host-header.patch
+     ./fix-shell-path.patch
+     ./remove-bash-test.patch
+   ];
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/fix-invalid-Host-header.patch b/pkgs/development/tools/continuous-integration/gitlab-runner/fix-invalid-Host-header.patch
+new file mode 100644
+index 000000000000..972621c1c6cc
+--- /dev/null
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/fix-invalid-Host-header.patch
+@@ -0,0 +1,45 @@
++diff --git a/go.mod b/go.mod
++index d93029df7..e4d89d2c9 100644
++--- a/go.mod
+++++ b/go.mod
++@@ -15,12 +15,9 @@ require (
++ 	github.com/bmatcuk/doublestar/v4 v4.4.0
++ 	github.com/creack/pty v1.1.17
++ 	github.com/denisbrodbeck/machineid v1.0.1
++-	github.com/docker/cli v23.0.1+incompatible
+++	github.com/docker/cli v24.0.5+incompatible
++ 	github.com/docker/distribution v2.8.2+incompatible
++-	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.2.0
++-	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.2.0
++-	github.com/Azure/azure-sdk-for-go/sdk/keyvault/azsecrets v0.11.0
++-	github.com/docker/docker v23.0.6+incompatible
+++	github.com/docker/docker v24.0.5+incompatible
++ 	github.com/docker/go-connections v0.4.0
++ 	github.com/docker/go-units v0.5.0
++ 	github.com/docker/machine v0.7.1-0.20170120224952-7b7a141da844
++diff --git a/go.sum b/go.sum
++index fba5228da..0a9d36bef 100644
++--- a/go.sum
+++++ b/go.sum
++@@ -497,8 +497,8 @@ github.com/dnaeon/go-vcr v1.1.0/go.mod h1:M7tiix8f0r6mKKJ3Yq/kqU1OYf3MnfmBWVbPx/
++ github.com/dnaeon/go-vcr v1.2.0 h1:zHCHvJYTMh1N7xnV7zf1m1GPBF9Ad0Jk/whtQ1663qI=
++ github.com/dnaeon/go-vcr v1.2.0/go.mod h1:R4UdLID7HZT3taECzJs4YgbbH6PIGXB6W/sc5OLb6RQ=
++ github.com/docker/cli v0.0.0-20191017083524-a8ff7f821017/go.mod h1:JLrzqnKDaYBop7H2jaqPtU4hHvMKP+vjCwu2uszcLI8=
++-github.com/docker/cli v23.0.1+incompatible h1:LRyWITpGzl2C9e9uGxzisptnxAn1zfZKXy13Ul2Q5oM=
++-github.com/docker/cli v23.0.1+incompatible/go.mod h1:JLrzqnKDaYBop7H2jaqPtU4hHvMKP+vjCwu2uszcLI8=
+++github.com/docker/cli v24.0.5+incompatible h1:WeBimjvS0eKdH4Ygx+ihVq1Q++xg36M/rMi4aXAvodc=
+++github.com/docker/cli v24.0.5+incompatible/go.mod h1:JLrzqnKDaYBop7H2jaqPtU4hHvMKP+vjCwu2uszcLI8=
++ github.com/docker/distribution v0.0.0-20190905152932-14b96e55d84c/go.mod h1:0+TTO4EOBfRPhZXAeF1Vu+W3hHZ8eLp8PgKVZlcvtFY=
++ github.com/docker/distribution v2.7.1-0.20190205005809-0d3efadf0154+incompatible/go.mod h1:J2gT2udsDAN96Uj4KfcMRqY0/ypR+oyYUYmja8H+y+w=
++ github.com/docker/distribution v2.7.1+incompatible/go.mod h1:J2gT2udsDAN96Uj4KfcMRqY0/ypR+oyYUYmja8H+y+w=
++@@ -507,8 +507,8 @@ github.com/docker/distribution v2.8.2+incompatible/go.mod h1:J2gT2udsDAN96Uj4Kfc
++ github.com/docker/docker v1.4.2-0.20190924003213-a8608b5b67c7/go.mod h1:eEKB0N0r5NX/I1kEveEz05bcu8tLC/8azJZsviup8Sk=
++ github.com/docker/docker v20.10.14+incompatible/go.mod h1:eEKB0N0r5NX/I1kEveEz05bcu8tLC/8azJZsviup8Sk=
++ github.com/docker/docker v20.10.17+incompatible/go.mod h1:eEKB0N0r5NX/I1kEveEz05bcu8tLC/8azJZsviup8Sk=
++-github.com/docker/docker v23.0.6+incompatible h1:aBD4np894vatVX99UTx/GyOUOK4uEcROwA3+bQhEcoU=
++-github.com/docker/docker v23.0.6+incompatible/go.mod h1:eEKB0N0r5NX/I1kEveEz05bcu8tLC/8azJZsviup8Sk=
+++github.com/docker/docker v24.0.5+incompatible h1:WmgcE4fxyI6EEXxBRxsHnZXrO1pQ3smi0k/jho4HLeY=
+++github.com/docker/docker v24.0.5+incompatible/go.mod h1:eEKB0N0r5NX/I1kEveEz05bcu8tLC/8azJZsviup8Sk=
++ github.com/docker/docker-credential-helpers v0.6.3 h1:zI2p9+1NQYdnG6sMU26EX4aVGlqbInSQxQXLvzJ4RPQ=
++ github.com/docker/docker-credential-helpers v0.6.3/go.mod h1:WRaJzqw3CTB9bk10avuGsjVBZsD05qeibJ1/TYlvc0Y=
++ github.com/docker/go-connections v0.4.0 h1:El9xVISelRB7BuFusrZozjnkIM5YnzCViNKohAFqRJQ=
