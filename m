@@ -1,25 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: sourcery-analytics
-Date: Fri, 18 Aug 2023 18:33:42 +0000
-Message-ID: <250005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtkwave: 3.3.115 -> 3.3.117
+Date: Fri, 18 Aug 2023 18:34:32 +0000
+Message-ID: <249880.c1684291794@nixpkgs.nixlore.dev>
+In-Reply-To: <249880@nixpkgs.nixlore.dev>
+References: <249880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250005
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249880#issuecomment-1684291794
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> Maybe you should split adding maintainer into a separate commit.
 
-Sourcery analytics is a small python cli app to retrieve information about a python codebase including cyclomatic complexity, cognitive complexy and working memory.
-
-**Metadata**
-
-* homepage URL: https://sourcery-analytics.sourcery.ai/
-* source URL: https://github.com/sourcery-ai/sourcery-analytics
-* license: mit, bsd, gpl2+ , ...: not sure
-* platforms: unix, linux, darwin, linux + windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/250005
+Yes please. When a commit is named `package: 1 -> 2` I expect it to do just that and not make other changes.
