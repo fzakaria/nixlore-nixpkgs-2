@@ -1,56 +1,42 @@
-From: "Tom Bereknyei" <tomberek@gmail.com>
+From: "ppom0" <ppom0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gawkextlib: unstable-2019-11-21 -> unstable-2022-10-20
-Date: Fri, 18 Aug 2023 18:07:57 +0000
-Message-ID: <250000.patch.1d5976fa3271@nixpkgs.nixlore.dev>
-In-Reply-To: <250000@nixpkgs.nixlore.dev>
-References: <250000@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_slskd:_0.17.8_=E2=86=92_0.18.1?=
+Date: Fri, 18 Aug 2023 18:08:13 +0000
+Message-ID: <250001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250000/commits/1d5976fa3271997a041895fcf41db5f8cd04c8e7
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250001
+X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/gawk/gawkextlib.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/text/gawk/gawkextlib.nix b/pkgs/tools/text/gawk/gawkextlib.nix
-index f8ff4adf5a4a..9a25407d7116 100644
---- a/pkgs/tools/text/gawk/gawkextlib.nix
-+++ b/pkgs/tools/text/gawk/gawkextlib.nix
-@@ -9,12 +9,12 @@ let
-       let is_extension = gawkextlib != null;
-       in stdenv.mkDerivation rec {
-         pname = "gawkextlib-${name}";
--        version = "unstable-2019-11-21";
-+        version = "unstable-2022-10-20";
- 
-         src = fetchgit {
-           url = "git://git.code.sf.net/p/gawkextlib/code";
--          rev = "f70f10da2804e4fd0a0bac57736e9c1cf21e345d";
--          sha256 = "0r8fz89n3l4dfszs1980yqj0ah95430lj0y1lb7blfkwxa6c2xik";
-+          rev = "f6c75b4ac1e0cd8d70c2f6c7a8d58b4d94cfde97";
-+          sha256 = "sha256-0p3CrQ3TBl7UcveZytK/9rkAzn69RRM2GwY2eCeqlkg=";
-         };
- 
-         postPatch = ''
-@@ -83,11 +83,12 @@ let
-       name = "gd";
-       extraBuildInputs = [ gd ];
-     };
--    haru = buildExtension {
--      inherit gawkextlib;
--      name = "haru";
--      extraBuildInputs = [ libharu ];
--    };
-+    # Build has been broken: https://github.com/NixOS/nixpkgs/issues/191072
-+    # haru = buildExtension {
-+    #   inherit gawkextlib;
-+    #   name = "haru";
-+    #   extraBuildInputs = [ libharu ];
-+    # };
-     json = buildExtension {
-       inherit gawkextlib;
-       name = "json";
+Upgrade slskd
+
+## Things done
+
+All standard functionnalities tested on my server
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250001
+base-commit: 4c254fe09db35027b619c0eb4e21f2164804f987
