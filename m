@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.dscheck:_0.1.0_=E2=86=92_0.2.0?=
-Date: Fri, 18 Aug 2023 07:29:36 +0000
-Message-ID: <249687.merged.1692343776@nixpkgs.nixlore.dev>
-In-Reply-To: <249687@nixpkgs.nixlore.dev>
-References: <249687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayland-proxy-virtwl: unstable-2022-09-22 -> unstable-2023-08-13
+Date: Fri, 18 Aug 2023 08:08:59 +0000
+Message-ID: <249615.merged.1692346139@nixpkgs.nixlore.dev>
+In-Reply-To: <249615@nixpkgs.nixlore.dev>
+References: <249615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249687
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249615
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4eab5e3be9cf557484d6872205d0a8225bbedb4.
+Merged into master as 5d5f03140644c578b816fa1f7aacc7633f1af4dd.
