@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 23.1.2 -> 23.2.0
-Date: Fri, 18 Aug 2023 05:45:20 +0000
-Message-ID: <249514.merged.1692337520@nixpkgs.nixlore.dev>
-In-Reply-To: <249514@nixpkgs.nixlore.dev>
-References: <249514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ligo: 0.71.1 -> 0.72.0
+Date: Fri, 18 Aug 2023 06:10:36 +0000
+Message-ID: <249555.c1683402501@nixpkgs.nixlore.dev>
+In-Reply-To: <249555@nixpkgs.nixlore.dev>
+References: <249555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249514
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249555#issuecomment-1683402501
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7f34cdde55ab137dd1cfb2307e62a0253157727.
+Result of `nixpkgs-review pr 249555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ligo
