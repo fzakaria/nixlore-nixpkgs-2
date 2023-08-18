@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fzf-make: init at 0.6.0
-Date: Fri, 18 Aug 2023 22:28:20 +0000
-Message-ID: <250014.rc1298902452@nixpkgs.nixlore.dev>
-In-Reply-To: <250014.rc1298825124@nixpkgs.nixlore.dev>
-References: <250014@nixpkgs.nixlore.dev> <250014.rc1298825124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mommy: init at 1.2.3
+Date: Fri, 18 Aug 2023 22:29:58 +0000
+Message-ID: <250034.rc1298902976@nixpkgs.nixlore.dev>
+In-Reply-To: <250034.rc1298892056@nixpkgs.nixlore.dev>
+References: <250034@nixpkgs.nixlore.dev> <250034.rc1298892056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250014#discussion_r1298902452
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250034#discussion_r1298902976
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/fzf-make/default.nix b/pkgs/development/tools/misc/fzf-make/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/tools/misc/mommy/default.nix b/pkgs/tools/misc/mommy/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +
-> +  meta = with lib; {
-> +    description = "Fuzzy finder for Makefile";
-> +    homepage = "https://github.com/kyu08/fzf-make";
-> +    changelog = "https://github.com/kyu08/fzf-make/releases/tag/${src.rev}";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ figsoda ];
-> +    mainProgram = "fzf-make";
+> +  # usage:
+> +  # pkgs.mommy.override {
+> +  #  mommySettings.sweetie = "catgirl";
+> +  # }
+> +  #
+> +  # $ mommy
+> +  # who's my good catgirl~
+> +, mommySettings ? null
 
-We need something like a "nixpkgs news dashboard" for these things.
+firefox comes with a similar wrapper ([`extraPerfs`](https://github.com/ckiee/nixpkgs/blob/8584d6f5f83db046413c9c3acfd83d1e47df84bf/pkgs/applications/networking/browsers/firefox/wrapper.nix#L41-L45)), and it's in `mommy`'s spirit to be `nix copy`-able.
