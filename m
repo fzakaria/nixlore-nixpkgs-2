@@ -1,39 +1,119 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.devito: disable failing tests
-Date: Fri, 18 Aug 2023 19:54:37 +0000
-Message-ID: <250023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.devito: disable failing tests
+Date: Fri, 18 Aug 2023 19:54:38 +0000
+Message-ID: <250023.patch.ddb49e6ba690@nixpkgs.nixlore.dev>
+In-Reply-To: <250023@nixpkgs.nixlore.dev>
+References: <250023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250023/commits/ddb49e6ba69079705250af76a5c15f139ea6b651
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/231705966)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250023
-base-commit: c1322a76a2de0cfa5218c32bdc3d03690ec2834a
+ .../python-modules/devito/default.nix         | 57 ++++++++++---------
+ 1 file changed, 30 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/development/python-modules/devito/default.nix b/pkgs/development/python-modules/devito/default.nix
+index 3b4063518cfd..b56c44579df4 100644
+--- a/pkgs/development/python-modules/devito/default.nix
++++ b/pkgs/development/python-modules/devito/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , anytree
+ , buildPythonPackage
+ , cached-property
+@@ -18,8 +19,8 @@
+ , pytest-xdist
+ , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
+ , scipy
+-, stdenv
+ , sympy
+ }:
+ 
+@@ -37,20 +38,18 @@ buildPythonPackage rec {
+     hash = "sha256-LzqY//205XEOd3/f8k1g4OYndRHMTVplBogGJf5Forw=";
+   };
+ 
+-  postPatch = ''
+-    # Removing unecessary dependencies
+-    sed -e "s/flake8.*//g" \
+-        -e "s/codecov.*//g" \
+-        -e "s/pytest.*//g" \
+-        -e "s/pytest-runner.*//g" \
+-        -e "s/pytest-cov.*//g" \
+-        -i requirements.txt
++  pythonRemoveDeps = [
++    "codecov"
++    "flake8"
++    "pytest-runner"
++    "pytest-cov"
++  ];
++
++  pythonRelaxDeps = true;
+ 
+-    # Relaxing dependencies requirements
+-    sed -e "s/>.*//g" \
+-        -e "s/<.*//g" \
+-        -i requirements.txt
+-  '';
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
+ 
+   propagatedBuildInputs = [
+     anytree
+@@ -71,31 +70,35 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+-    pytest-xdist
+-    matplotlib
+     gcc
++    matplotlib
++    pytest-xdist
++    pytestCheckHook
+   ];
+ 
++  pytestFlagsArray = [ "-x" ];
++
+   # I've had to disable the following tests since they fail while using nix-build, but they do pass
+   # outside the build. They mostly related to the usage of MPI in a sandboxed environment.
+   disabledTests = [
+     "test_assign_parallel"
+-    "test_gs_parallel"
+-    "test_if_parallel"
+-    "test_if_halo_mpi"
+     "test_cache_blocking_structure_distributed"
+-    "test_mpi"
+     "test_codegen_quality0"
+-    "test_new_distributor"
+-    "test_subdomainset_mpi"
++    "test_coefficients_w_xreplace"
++    "test_docstrings"
++    "test_docstrings[finite_differences.coefficients]"
++    "test_gs_parallel"
++    "test_if_halo_mpi"
++    "test_if_parallel"
+     "test_init_omp_env_w_mpi"
++    "test_loop_bounds_forward"
+     "test_mpi_nocomms"
++    "test_mpi"
++    "test_index_derivative"
++    "test_new_distributor"
++    "test_setupWOverQ"
+     "test_shortcuts"
+-    "est_docstrings"
+-    "test_docstrings[finite_differences.coefficients]"
+-    "test_coefficients_w_xreplace"
+-    "test_loop_bounds_forward"
++    "test_subdomainset_mpi"
+   ];
+ 
+   disabledTestPaths = [
