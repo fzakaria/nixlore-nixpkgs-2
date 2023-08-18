@@ -1,29 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jezcope" <jezcope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bamtools: init at 2.5.2
-Date: Fri, 18 Aug 2023 13:09:04 +0000
-Message-ID: <249755.rc1298433987@nixpkgs.nixlore.dev>
-In-Reply-To: <249755.rc1297662207@nixpkgs.nixlore.dev>
-References: <249755@nixpkgs.nixlore.dev> <249755.rc1297662207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitless: 0.8.8 -> 0.9.17
+Date: Fri, 18 Aug 2023 13:28:02 +0000
+Message-ID: <249787.rc1298453209@nixpkgs.nixlore.dev>
+In-Reply-To: <249787.rc1297650734@nixpkgs.nixlore.dev>
+References: <249787@nixpkgs.nixlore.dev> <249787.rc1297650734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249755#discussion_r1298433987
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249787#discussion_r1298453209
+X-GitHub-Login: jezcope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bamtools/default.nix b/pkgs/applications/science/biology/bamtools/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    description = "C++ API & command-line toolkit for working with BAM data";
-> +    homepage = "https://github.com/pezmaster31/bamtools";
-> +    changelog = "https://github.com/pezmaster31/bamtools/releases/tag/${finalAttrs.src.rev}";
+> diff --git a/pkgs/applications/version-management/gitless/default.nix b/pkgs/applications/version-management/gitless/default.nix
+> @@ -21,6 +21,7 @@ python3.pkgs.buildPythonApplication rec {
+>      sh
+>      pygit2
+>      clint
 
-Thanks for your review!
-
-I'm not sure if this package is the same, but I prefer `src.rev` to `prefix + version` because sometimes they tag a release with a prefix once but not in another release.
+Confirmed, still builds and runs with both of those removed, thanks!
