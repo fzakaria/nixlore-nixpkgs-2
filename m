@@ -1,42 +1,83 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "ppom" <ppom@ppom.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_slskd:_0.17.8_=E2=86=92_0.18.1?=
-Date: Fri, 18 Aug 2023 18:08:13 +0000
-Message-ID: <250001@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_slskd:_0.17.8_=E2=86=92_0.18.1?=
+Date: Fri, 18 Aug 2023 18:08:14 +0000
+Message-ID: <250001.patch.e728d92e8a72@nixpkgs.nixlore.dev>
+In-Reply-To: <250001@nixpkgs.nixlore.dev>
+References: <250001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250001/commits/e728d92e8a727279acb128ab798096e25fed9087
 X-GitHub-Login: ppom0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade slskd
-
-## Things done
-
-All standard functionnalities tested on my server
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250001
-base-commit: 4c254fe09db35027b619c0eb4e21f2164804f987
+ pkgs/servers/web-apps/slskd/default.nix        |  7 +++----
+ pkgs/servers/web-apps/slskd/deps.nix           |  1 +
+ pkgs/servers/web-apps/slskd/package-lock.patch | 13 -------------
+ 3 files changed, 4 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/servers/web-apps/slskd/package-lock.patch
+
+diff --git a/pkgs/servers/web-apps/slskd/default.nix b/pkgs/servers/web-apps/slskd/default.nix
+index a63c7eceb064..6ee91255e8a3 100644
+--- a/pkgs/servers/web-apps/slskd/default.nix
++++ b/pkgs/servers/web-apps/slskd/default.nix
+@@ -10,13 +10,13 @@
+ }:
+ let
+   pname = "slskd";
+-  version = "0.17.8";
++  version = "0.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "slskd";
+     repo = "slskd";
+     rev = version;
+-    sha256 = "sha256-kqkJZNxg044RbgHFsRfvRMyFRBjnIubdHRqUuMjj2D0=";
++    sha256 = "sha256-RfwkMNUUt/iecf8A+OV8kyvF4LKWkYcwQ/KErERNWV4=";
+   };
+ 
+   meta = with lib; {
+@@ -34,9 +34,8 @@ let
+ 
+     pname = "slskd-web";
+     src = "${src}/src/web";
+-    patches = [ ./package-lock.patch ];
+     npmFlags = [ "--legacy-peer-deps" ];
+-    npmDepsHash = "sha256-vURi36ebdJQofhBlElIH5m6T1b8tsVGAzXCiDYUcSww=";
++    npmDepsHash = "sha256-+2g3pCaGFbzQjKwhjmD6viuzVE5pRg+qSOXMrCtLQkI=";
+     installPhase = ''
+       cp -r build $out
+     '';
+diff --git a/pkgs/servers/web-apps/slskd/deps.nix b/pkgs/servers/web-apps/slskd/deps.nix
+index b911a2cd3d94..d40a61d3d2d6 100644
+--- a/pkgs/servers/web-apps/slskd/deps.nix
++++ b/pkgs/servers/web-apps/slskd/deps.nix
+@@ -102,6 +102,7 @@
+   (fetchNuGet { pname = "NETStandard.Library"; version = "1.6.1"; sha256 = "1z70wvsx2d847a2cjfii7b83pjfs34q05gb037fdjikv5kbagml8"; })
+   (fetchNuGet { pname = "Newtonsoft.Json"; version = "9.0.1"; sha256 = "0mcy0i7pnfpqm4pcaiyzzji4g0c8i3a5gjz28rrr28110np8304r"; })
+   (fetchNuGet { pname = "NuGet.Frameworks"; version = "5.0.0"; sha256 = "18ijvmj13cwjdrrm52c8fpq021531zaz4mj4b4zapxaqzzxf2qjr"; })
++  (fetchNuGet { pname = "OneOf"; version = "3.0.255"; sha256 = "17m7nqiwfvpbmy0c9l1i71hh1n2vnjm7hdmb6ppgwmbq6ypnxy4a"; })
+   (fetchNuGet { pname = "prometheus-net"; version = "7.0.0"; sha256 = "13h42444mx4nbafhn0aw7xg8gg5dxjszv3qxfz1dflayzmcwganf"; })
+   (fetchNuGet { pname = "prometheus-net.AspNetCore"; version = "7.0.0"; sha256 = "0cjdh47qimcg6bmflnwl5xv77vxn4h4hmd1znv8b5a7krg1hrf5k"; })
+   (fetchNuGet { pname = "prometheus-net.AspNetCore.HealthChecks"; version = "7.0.0"; sha256 = "0q9gal3hkd45d78s1p0f3dv0kxr0byq69k0aq6pmmh9h6rpx56dl"; })
+diff --git a/pkgs/servers/web-apps/slskd/package-lock.patch b/pkgs/servers/web-apps/slskd/package-lock.patch
+deleted file mode 100644
+index 59bc95c2aea0..000000000000
+--- a/pkgs/servers/web-apps/slskd/package-lock.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/package-lock.json b/package-lock.json
+-index 5a84fbe7..562051c7 100644
+---- a/package-lock.json
+-+++ b/package-lock.json
+-@@ -12425,7 +12425,7 @@
+-     "node_modules/pkg-up/node_modules/path-exists": {
+-       "version": "3.0.0",
+-       "resolved": "https://registry.npmjs.org/path-exists/-/path-exists-3.0.0.tgz",
+--      "integrity": "sha1-zg6+ql94yxiSXqfYENe1mwEP1RU=",
+-+      "integrity": "sha512-bpC7GYwiDYQ4wYLe+FA8lhRjhQCMcQGuSgGGqDkg/QerRWw9CmGRT0iSOVRSZJ29NMLZgIzqaljJ63oaL4NIJQ==",
+-       "dev": true,
+-       "engines": {
+-         "node": ">=4"
