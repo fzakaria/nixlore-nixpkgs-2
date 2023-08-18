@@ -1,55 +1,17 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lbreakout2: fix runtime issues
-Date: Fri, 18 Aug 2023 09:21:23 +0000
-Message-ID: <249918.patch.fe8acaa8327e@nixpkgs.nixlore.dev>
-In-Reply-To: <249918@nixpkgs.nixlore.dev>
-References: <249918@nixpkgs.nixlore.dev>
+Subject: Re: Broken Haskell package `arion-compose` on `haskell-updates` branch
+Date: Fri, 18 Aug 2023 09:23:08 +0000
+Message-ID: <249868.c1683623983@nixpkgs.nixlore.dev>
+In-Reply-To: <249868@nixpkgs.nixlore.dev>
+References: <249868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249918/commits/fe8acaa8327e07b9128c8f0af40735c58413bfe8
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249868#issuecomment-1683623983
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/lgames/lbreakout2/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Looks like my upstream fix has made its way to the update branch and the Haskell team has already taken care of the cleanup. They use this pattern to help keep the code clean.
 
-diff --git a/pkgs/games/lgames/lbreakout2/default.nix b/pkgs/games/lgames/lbreakout2/default.nix
-index 4645baf06244..f554a1683eee 100644
---- a/pkgs/games/lgames/lbreakout2/default.nix
-+++ b/pkgs/games/lgames/lbreakout2/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , SDL
- , SDL_mixer
- , libintl
-@@ -17,6 +18,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0vwdlyvh7c4y80q5vp7fyfpzbqk9lq3w8pvavi139njkalbxc14i";
-   };
- 
-+  # Can't exit from pause without this patch
-+  patches = [(fetchpatch {
-+    url = "https://sources.debian.org/data/main/l/lbreakout2/2.6.5-2/debian/patches/sdl_fix_pauses.patch";
-+    hash = "sha256-ycsuxfokpOblLky42MwtJowdEp7v5dZRMFIR4id4ZBI=";
-+  })];
-+
-   buildInputs = [
-     SDL
-     SDL_mixer
-@@ -25,6 +32,11 @@ stdenv.mkDerivation rec {
-     zlib
-   ];
- 
-+  # With fortify it crashes at runtime:
-+  #   *** buffer overflow detected ***: terminated
-+  #   Aborted (core dumped)
-+  hardeningDisable = [ "fortify" ];
-+
-   meta = with lib; {
-     homepage = "http://lgames.sourceforge.net/LBreakout2/";
-     description = "Breakout clone from the LGames series";
+Thanks for taking the time to help with the Haskell updates! That's much appreciated.
