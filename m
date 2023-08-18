@@ -1,17 +1,15 @@
-From: "takeda" <takeda@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab-runner docker executor broken since golang 1.20.6
-Date: Thu, 17 Aug 2023 22:49:01 +0000
-Message-ID: <245365.c1683076616@nixpkgs.nixlore.dev>
-In-Reply-To: <245365@nixpkgs.nixlore.dev>
-References: <245365@nixpkgs.nixlore.dev>
+Subject: Re: grub2: unreproducible localization resources
+Date: Fri, 18 Aug 2023 06:25:08 +0000
+Message-ID: <245356.c1683414050@nixpkgs.nixlore.dev>
+In-Reply-To: <245356@nixpkgs.nixlore.dev>
+References: <245356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245365#issuecomment-1683076616
-X-GitHub-Login: takeda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245356#issuecomment-1683414050
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be feasible to temporarily just apply this patch to our derivation until they release a new version, so the runner could be used?
-
-https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4249.patch
+I think we haven't hit this problem before (with 2.06) because the `po` files are usually distributed along with the source tarball. Now (with 2.12-rc1) that we've switched to a git checkout the derivation is building the `po` files itself, and I suspect we're either not doing it right, or we're missing part of the process.
