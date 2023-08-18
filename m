@@ -1,40 +1,34 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awsebcli: fixup, remove scripts from setup.py
-Date: Fri, 18 Aug 2023 00:28:38 +0000
-Message-ID: <249850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awsebcli: fixup, remove scripts from setup.py
+Date: Fri, 18 Aug 2023 00:28:39 +0000
+Message-ID: <249850.patch.11e45c61bbf0@nixpkgs.nixlore.dev>
+In-Reply-To: <249850@nixpkgs.nixlore.dev>
+References: <249850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249850/commits/11e45c61bbf029f00b2465a97212e8680e26adb4
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fix awsebcli build on python-update branch
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249850
-base-commit: f775d1de0e2976a170ccd8bddc8a2e06b7fba634
+ pkgs/tools/virtualization/awsebcli/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
+index 01b05b5481f5..73d3157c4cf2 100644
+--- a/pkgs/tools/virtualization/awsebcli/default.nix
++++ b/pkgs/tools/virtualization/awsebcli/default.nix
+@@ -33,6 +33,11 @@ with localPython.pkgs; buildPythonApplication rec {
+     hash = "sha256-DxjoEkFnY4aSfxVKPpnJLmnjLtZnlM74XXd0K8mcdoY=";
+   };
+ 
++  postPatch = ''
++    # https://github.com/aws/aws-elastic-beanstalk-cli/pull/469
++    substituteInPlace setup.py --replace "scripts=['bin/eb']," ""
++  '';
++
+   nativeBuildInputs = [
+     pythonRelaxDepsHook
+   ];
