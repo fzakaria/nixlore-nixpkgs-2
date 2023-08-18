@@ -1,30 +1,16 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "vasi" <vasi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki: remove pip from anki-build-python
-Date: Fri, 18 Aug 2023 23:41:25 +0000
-Message-ID: <250059.patch.6a89fda4def2@nixpkgs.nixlore.dev>
-In-Reply-To: <250059@nixpkgs.nixlore.dev>
-References: <250059@nixpkgs.nixlore.dev>
+Subject: kio should depend on switcheroo-control
+Date: Fri, 18 Aug 2023 23:46:48 +0000
+Message-ID: <250060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250059/commits/6a89fda4def23b7886c84c468403333043bdc9e0
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250060
+X-GitHub-Login: vasi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+As of kio 5.109, there's a [new optional dependency on switcheroo-control](https://mail.kde.org/pipermail/distributions/2023-August/001398.html). This should probably be Linux-only.
 
-diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index 299897afda49..fd8d29ee1b39 100644
---- a/pkgs/games/anki/default.nix
-+++ b/pkgs/games/anki/default.nix
-@@ -46,7 +46,6 @@ let
-   };
- 
-   anki-build-python = python3.withPackages (ps: with ps; [
--    pip
-     mypy-protobuf
-   ]);
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250060
