@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] textual-paint: init at 0.1.0
-Date: Fri, 18 Aug 2023 16:29:20 +0000
-Message-ID: <249623.c1684158091@nixpkgs.nixlore.dev>
-In-Reply-To: <249623@nixpkgs.nixlore.dev>
-References: <249623@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_vikunja-api_0.20.4_=E2=86=92_0.21.0,_vikunj?= =?utf-8?q?a-frontend_0.20.5_=E2=86=92_0.21.0?=
+Date: Fri, 18 Aug 2023 16:29:32 +0000
+Message-ID: <249649.c1684158336@nixpkgs.nixlore.dev>
+In-Reply-To: <249649@nixpkgs.nixlore.dev>
+References: <249649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249623#issuecomment-1684158091
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249649#issuecomment-1684158336
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Updating vikunja-api fails to realize the vendor FOD.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2561
+```
+code.vikunja.io/api/pkg/version imports
+        code.vikunja.io/api/pkg/swagger: no required module provides package code.vikunja.io/api/pkg/swagger; to add it:
+        go get code.vikunja.io/api/pkg/swagger
+```
+
+I [asked](https://matrix.to/#/!dCRiCiLaCCFVNlDnYs:matrix.org/$vduk78RZbUjfDF8w6U3vOG2JuK2KXW7X2HbxKi2Hw0g?via=matrix.org&via=projectsegfau.lt&via=tchncs.de) in the upstream chat and @kolaente mentioned we should use `mage do-the-swag` before building, or use `mage build`.
+
+I won't have time to dig into this in the foreseeable future.
