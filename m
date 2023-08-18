@@ -1,40 +1,82 @@
-From: "star-szr" <star-szr@users.noreply.github.com>
+From: "Scott Zhu Reeves" <327943+star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddev: init at 1.22.1
-Date: Fri, 18 Aug 2023 19:35:16 +0000
-Message-ID: <250017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddev: init at 1.22.1
+Date: Fri, 18 Aug 2023 19:35:17 +0000
+Message-ID: <250017.patch.7e759ca7ddf5@nixpkgs.nixlore.dev>
+In-Reply-To: <250017@nixpkgs.nixlore.dev>
+References: <250017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250017/commits/7e759ca7ddf52ac707a482c3e28e2d39a9914451
 X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [DDEV](https://ddev.com/).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250017
-base-commit: b978241b83a7702dc2678d97dd03789073ca715c
+ .../virtualization/ddev/default.nix           | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/ddev/default.nix
+
+diff --git a/pkgs/applications/virtualization/ddev/default.nix b/pkgs/applications/virtualization/ddev/default.nix
+new file mode 100644
+index 000000000000..aaaca9a47b95
+--- /dev/null
++++ b/pkgs/applications/virtualization/ddev/default.nix
+@@ -0,0 +1,43 @@
++{ lib, buildGoModule, fetchFromGitHub, testers, ddev }:
++
++buildGoModule rec {
++  pname = "ddev";
++  version = "1.22.1";
++
++  src = fetchFromGitHub {
++    owner = "ddev";
++    repo = "ddev";
++    rev = "v${version}";
++    hash = "sha256-3uDdp827noiY6P7VSBXM34MTe9+MCEkNtuRQ3eFoBnk=";
++  };
++
++  vendorHash = null;
++
++  ldflags = [
++    "-extldflags -static"
++    "-X github.com/ddev/ddev/pkg/versionconstants.DdevVersion=${version}"
++    "-X github.com/ddev/ddev/pkg/versionconstants.SegmentKey=${version}"
++  ];
++
++  # Tests need docker.
++  doCheck = false;
++
++  passthru.tests.version = testers.testVersion {
++    package = ddev;
++    command = ''
++      # DDEV will try to create $HOME/.ddev, so we set $HOME to a temporary
++      # directory.
++      export HOME=$(mktemp -d)
++      ddev --version
++    '';
++  };
++
++  meta = with lib; {
++    description = "Docker-based local PHP+Node.js web development environments";
++    homepage = "https://ddev.com/";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    mainProgram = "ddev";
++    maintainers = with maintainers; [ star-szr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c96f5270196..7f648b06d06d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7745,6 +7745,8 @@ with pkgs;
+ 
+   d2 = callPackage ../tools/text/d2 { };
+ 
++  ddev = callPackage ../applications/virtualization/ddev { };
++
+   easeprobe = callPackage ../tools/misc/easeprobe { };
+ 
+   emscripten = callPackage ../development/compilers/emscripten {
