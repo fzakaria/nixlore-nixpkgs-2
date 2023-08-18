@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wallust 2.5.1 -> 2.6.1
-Date: Fri, 18 Aug 2023 16:50:37 +0000
-Message-ID: <248459.merged.1692377437@nixpkgs.nixlore.dev>
-In-Reply-To: <248459@nixpkgs.nixlore.dev>
-References: <248459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.9.23 -> 0.9.26
+Date: Fri, 18 Aug 2023 17:59:20 +0000
+Message-ID: <248294.r1584990532@nixpkgs.nixlore.dev>
+In-Reply-To: <248294@nixpkgs.nixlore.dev>
+References: <248294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248459
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248294#pullrequestreview-1584990532
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e9c6b6e10ac78b72d1f719ba0623f60e63ef251.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
