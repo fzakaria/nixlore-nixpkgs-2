@@ -1,18 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
-Date: Fri, 18 Aug 2023 03:15:06 +0000
-Message-ID: <241313.r1583764796@nixpkgs.nixlore.dev>
-In-Reply-To: <241313@nixpkgs.nixlore.dev>
-References: <241313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironbar: init at 0.13.0
+Date: Fri, 18 Aug 2023 03:25:44 +0000
+Message-ID: <241277.rc1297947514@nixpkgs.nixlore.dev>
+In-Reply-To: <241277.rc1297806589@nixpkgs.nixlore.dev>
+References: <241277@nixpkgs.nixlore.dev> <241277.rc1297806589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#pullrequestreview-1583764796
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241277#discussion_r1297947514
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/ironbar/default.nix b/pkgs/applications/misc/ironbar/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/JakeStanger/ironbar";
+> +    description = "Customizable gtk-layer-shell wlroots/sway bar written in Rust";
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ yavko donovanglover ];
 
-Would you please split the commit according to the [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) and [SuperSandro2000's comment](https://github.com/NixOS/nixpkgs/pull/241313#pullrequestreview-1530885739)?
-Thanks.
+Done
