@@ -1,15 +1,19 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcl: fix #243831
-Date: Thu, 17 Aug 2023 22:16:18 +0000
-Message-ID: <243838.merged.1692310578@nixpkgs.nixlore.dev>
-In-Reply-To: <243838@nixpkgs.nixlore.dev>
-References: <243838@nixpkgs.nixlore.dev>
+Subject: Re: Package request: goxlr-utility
+Date: Fri, 18 Aug 2023 01:39:18 +0000
+Message-ID: <243701.c1683209048@nixpkgs.nixlore.dev>
+In-Reply-To: <243701@nixpkgs.nixlore.dev>
+References: <243701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243838
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243701#issuecomment-1683209048
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f2cdd1c318e5fef581c4785733415d3a0b77c04f.
+Moving conversation back here to avoid spamming goxlr-utility maintainers :sweat_smile: 
+
+@Sporesirius I made a draft PR that you can find from https://github.com/NixOS/nixpkgs/pull/249860
+
+It's closer to what the official .deb and .rpm packaging is doing, i.e. including some of the relevant resources, shell completion etc. I wouldn't mind adding you as a maintainer but to do that it probably requires adding you to the maintainer list as well. Should be easy to fix if you want to add PR to the branch.
