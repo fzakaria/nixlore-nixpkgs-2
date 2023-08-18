@@ -1,19 +1,20 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grype: 0.65.1 -> 0.65.2; added maintainer
-Date: Fri, 18 Aug 2023 00:08:38 +0000
-Message-ID: <249845.c1683138485@nixpkgs.nixlore.dev>
-In-Reply-To: <249845@nixpkgs.nixlore.dev>
-References: <249845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] asciinema: 2.2.0 -> 2.3.0; add meta.mainProgram and other cleanup
+Date: Fri, 18 Aug 2023 00:11:35 +0000
+Message-ID: <249848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249845#issuecomment-1683138485
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249848
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #249667.
 
-  1 package built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- grype
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249848
+base-commit: 53baed0863ff7df14b14444b779ddfaa80621f1a
