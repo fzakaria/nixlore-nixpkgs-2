@@ -1,31 +1,42 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 16.2.0 -> 16.2.1
-Date: Fri, 18 Aug 2023 19:55:12 +0000
-Message-ID: <249908.rc1298821170@nixpkgs.nixlore.dev>
-In-Reply-To: <249908.patch.49b3bb7d5e32@nixpkgs.nixlore.dev>
-References: <249908@nixpkgs.nixlore.dev> <249908.patch.49b3bb7d5e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python311Packages.hatasmota: 0.6.5 -> 0.7.0
+Date: Fri, 18 Aug 2023 19:55:53 +0000
+Message-ID: <250024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249908#discussion_r1298821170
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250024
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-> @@ -17,18 +17,19 @@ buildGoModule rec {
-> [...]
-> -    sha256 = "sha256-gTjGf/WuMoGNvsiWWj3Y7l2MvSzBM12RY/Odolm4fNw=";
-> +    sha256 = "sha256-GMvBZ3H29F4XyisAt3J4VWRwaEIF7ZQ/tI0gKbDTS/E=";
->    };
->  
->    patches = [
->      ./fix-shell-path.patch
->      ./remove-bash-test.patch
-> +    ./fix-invalid-host-header.patch # see https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4249
+Diff: https://github.com/emontnemery/hatasmota/compare/refs/tags/0.6.5...0.7.0
 
-It's preferred to use `fetchpatch` instead of commitint the patch to nixpkgs.
+Changelog: https://github.com/emontnemery/hatasmota/releases/tag/0.7.0
 
-I think you should be able to use https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4249.patch as the url.
+## Description of changes
 
-See https://github.com/NixOS/nixpkgs/blob/6039decbd1c40e31b25a71fefe23b007e9fc92d4/pkgs/development/libraries/librest/1.0.nix#L30 for an example.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250024
+base-commit: 90e612c8533967c5f8a03a83aa2bfb6dbc47d577
