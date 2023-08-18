@@ -1,20 +1,186 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreswan: 4.11 -> 4.12
-Date: Fri, 18 Aug 2023 14:18:23 +0000
-Message-ID: <249913.c1683989941@nixpkgs.nixlore.dev>
-In-Reply-To: <249913@nixpkgs.nixlore.dev>
-References: <249913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: symlink manpages to the correct output directory
+Date: Fri, 18 Aug 2023 14:18:30 +0000
+Message-ID: <249932.c1683990095@nixpkgs.nixlore.dev>
+In-Reply-To: <249932@nixpkgs.nixlore.dev>
+References: <249932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249913#issuecomment-1683989941
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249932#issuecomment-1683990095
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249913` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 249932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  1 package marked as broken and skipped:
 
-- hash-slinger
-- libreswan
+- magnetophonDSP.ConstantDetuneChorus
+
+  136 packages failed to build:
+
+- activitywatch
+- ariang
+- audiobookshelf
+- authelia
+- aw-server-rust
+- balanceofsatoshis
+- bitwarden-cli
+- cdxgen
+- cz-cli
+- deltachat-desktop
+- djot-js
+- emscripten
+- emscriptenPackages.json_c
+- emscriptenPackages.json_c.dev
+- emscriptenPackages.libxml2
+- emscriptenPackages.libxml2.bin
+- emscriptenPackages.libxml2.dev
+- emscriptenPackages.libxml2.doc
+- emscriptenPackages.xmlmirror
+- emscriptenPackages.xmlmirror.doc
+- emscriptenPackages.zlib
+- epgstation
+- eslint_d
+- faust
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- flood
+- forgejo
+- forgejo.data
+- fx-cast-bridge
+- geph.gui
+- github-copilot-cli
+- gnomeExtensions.pop-shell
+- google-clasp
+- guitarix
+- homepage-dashboard
+- hred
+- husky
+- imgbrd-grabber
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+- kapitonov-plugins-pack
+- kavita
+- lineselect
+- lv_img_conv
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- matrix-alertmanager
+- memos
+- mermaid-filter
+- mirakurun
+- mongosh
+- mooSpace
+- moonfire-nvr
+- mpvScripts.webtorrent-mpv-hook
+- mw
+- nest-cli
+- newman
+- npm-check
+- ntfy-sh
+- open-music-kontrollers.mephisto
+- open-stage-control
+- osmtogeojson
+- pairdrop
+- paperless-ngx
+- photofield
+- photoprism
+- pnpm-lock-export
+- polaris
+- pufferpanel
+- pyCA
+- pyCA.dist
+- readability-cli
+- resumed
+- semantic-release
+- sitespeed-io
+- slskd
+- sunshine
+- swagger-cli
+- tambura
+- terminal-stocks
+- thelounge
+- torq
+- triton
+- twspace-crawler
+- typescript
+- uivonim
+- uptime-kuma
+- vencord
+- vencord-web-extension
+- vieb
+- vimPlugins.YouCompleteMe
+- vsce
+- vscode-extensions.vadimcn.vscode-lldb
+- vscode-langservers-extracted
+- webcord
+- webcord-vencord
+- webtorrent_desktop
+- weylus
+- windmill
+- yarn-lock-converter
+- ycmd
+- zigbee2mqtt
+- zincsearch
+- zrythm
+
+  25 packages built:
+
+- ansible-language-server
+- antennas
+- antora
+- assemblyscript
+- bibtex-tidy
+- bitwarden
+- castnow
+- docker-compose-language-service
+- documenso
+- dot-language-server
+- eask
+- filebrowser
+- gtop
+- hueadm
+- karma-runner
+- kaufkauflist
+- maizzle
+- markdownlint-cli
+- node-manta
+- nodehun
+- polaris-web
+- psitransfer
+- reveal-md
+- sharing
+- zx
