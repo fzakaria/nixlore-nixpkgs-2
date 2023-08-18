@@ -1,70 +1,54 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: discourse
-Date: Fri, 18 Aug 2023 07:57:43 +0000
-Message-ID: <249901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openarena: cleanup
+Date: Fri, 18 Aug 2023 07:59:11 +0000
+Message-ID: <249902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249901
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249902
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+In this PR, the following changes have been made:
 
-Steps to reproduce the behavior:
-1. build discourse
-2. `NIXPKGS_ALLOW_INSECURE=1 nix build --impure nixpkgs#discourse`
+- Add missing hook phases
+- Add desktop item with a nice icon
+- Use `finalAttrs` pattern
+- Sort attributes and parameters naturally
+- Use `fetchzip` (:warning: _the source URL has changed!, basically the previous URL was a redirection to this one_)
+- Support Darwin arch
+- Use `autoPatchelfHook`
+- Reduce the size of the closure by copying only what's needed
+- Update the licence
+- Add `meta.mainProgram` attribute
+- Clean-up the nixos module, remove the hardcoded version, add `package` config option
 
-### Build log
-```
-error: builder for '/nix/store/wycsqf2smqq19q7gjdsbflk5bgii2rx1-ruby3.2.2-sass-embedded-1.62.0.drv' failed with exit code 1;                                                                     
-       last 10 log lines:                                                                                                                                                                        
-       > /nix/store/qdpj4g1cjc8chqdwkngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/gems/sass-embedded-1.62.0/ext/sass/Rakefile:21:in `fetch'                                
-       > /nix/store/qdpj4g1cjc8chqdwkngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/gems/sass-embedded-1.62.0/ext/sass/Rakefile:21:in `block in <top (required)>'            
-       > /nix/store/nr2cs0fw8vlfzchci2ms0hb6srx3hvi9-ruby3.2.2-rake-13.0.6/lib/ruby/gems/3.2.0/gems/rake-13.0.6/exe/rake:27:in `<main>'                                                          
-       > Tasks: TOP => default => install => embedded.rb => sass_embedded                                                                                                                        
-       > (See full trace by running task with --trace)                                                                                                                                           
-       >                                                                                                                                                                                         
-       > rake failed, exit code 1                                                                                                                                                                
-       >                                                                                                                                                                                         
-       > Gem files will remain installed in /nix/store/qdpj4g1cjc8chqdwkngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/gems/sass-embedded-1.62.0 for inspection.             
-       > Results logged to /nix/store/qdpj4g1cjc8chqdwkngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/extensions/x86_64-linux/3.2.0/sass-embedded-1.62.0/gem_make.out        
-       For full logs, run 'nix log /nix/store/wycsqf2smqq19q7gjdsbflk5bgii2rx1-ruby3.2.2-sass-embedded-1.62.0.drv'.                                                                              
-error: 1 dependencies of derivation '/nix/store/7blbl86337qacac9ll75hw7ddg2za2zv-discourse-ruby-env-3.1.0.beta4.drv' failed to build                                                             
-error: 1 dependencies of derivation '/nix/store/llsyin7v340acxi6hv2dqr2fgkkf7fms-discourse-3.1.0.beta4.drv' failed to build            
-```
-### Additional context
-gem_make.out
-```
-current directory: /nix/store/qdpj4g1cjc8chqdwkngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/gems/sass-embedded-1.62.0/ext/sass                                             
-/nix/store/cd6pq2f6hb40bv55yd9bzmz0b6gmmc6n-ruby-3.2.2/bin/ruby -rrubygems /nix/store/nr2cs0fw8vlfzchci2ms0hb6srx3hvi9-ruby3.2.2-rake-13.0.6/lib/ruby/gems/3.2.0/gems/rake-13.0.6/exe/rake RUBYAR
-CHDIR\=/nix/store/qdpj4g1cjc8chqdwkngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/extensions/x86_64-linux/3.2.0/sass-embedded-1.62.0 RUBYLIBDIR\=/nix/store/qdpj4g1cjc8chqdwk
-ngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/extensions/x86_64-linux/3.2.0/sass-embedded-1.62.0                                                                            
-rake aborted!                                                                                                                                                                                    
-KeyError: key not found: "SASS_EMBEDDED"                                                                                                                                                         
-/nix/store/qdpj4g1cjc8chqdwkngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/gems/sass-embedded-1.62.0/ext/sass/Rakefile:21:in `fetch'                                         
-/nix/store/qdpj4g1cjc8chqdwkngckfq6nhwmja4n-ruby3.2.2-sass-embedded-1.62.0/lib/ruby/gems/3.2.0/gems/sass-embedded-1.62.0/ext/sass/Rakefile:21:in `block in <top (required)>'                     
-/nix/store/nr2cs0fw8vlfzchci2ms0hb6srx3hvi9-ruby3.2.2-rake-13.0.6/lib/ruby/gems/3.2.0/gems/rake-13.0.6/exe/rake:27:in `<main>'                                                                   
-Tasks: TOP => default => install => embedded.rb => sass_embedded                                                                                                                                 
-(See full trace by running task with --trace)                                                                                                                                                    
-                                                                                                                                                                                                 
-rake failed, exit code 1                                                                                                                                                                         
-```
-### Notify maintainers
+CC: @alicerum
 
-@talyz
+## Description of changes
 
-### Metadata
+## Things done
 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.45-gnu, NixOS, 23.11 (Tapir), 23.11.20230813.100a155`
- - multi-user?: `yes`
-
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(null): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249901
+GitHub: https://github.com/NixOS/nixpkgs/pull/249902
+base-commit: 2f4e3f6fa553264d3b8bcf4d3561c0134b625afa
