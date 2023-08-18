@@ -1,40 +1,73 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] yaml-cpp: 0.7.0 -> 0.8.0
-Date: Fri, 18 Aug 2023 12:19:25 +0000
-Message-ID: <249947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] yaml-cpp: 0.7.0 -> 0.8.0
+Date: Fri, 18 Aug 2023 12:19:26 +0000
+Message-ID: <249947.patch.d9ee3bc94f19@nixpkgs.nixlore.dev>
+In-Reply-To: <249947@nixpkgs.nixlore.dev>
+References: <249947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249947/commits/d9ee3bc94f1987ab095d819a6ef64a9db496d8c8
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/jbeder/yaml-cpp/releases/tag/0.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249947
-base-commit: af016cfe8ff7e41638d1da6a3278a3e1020ac753
+ .../libraries/yaml-cpp/default.nix            | 27 +++----------------
+ 1 file changed, 4 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/libraries/yaml-cpp/default.nix b/pkgs/development/libraries/yaml-cpp/default.nix
+index c9468b10b99b..20d546e346b8 100644
+--- a/pkgs/development/libraries/yaml-cpp/default.nix
++++ b/pkgs/development/libraries/yaml-cpp/default.nix
+@@ -3,36 +3,19 @@
+ , fetchFromGitHub
+ , gitUpdater
+ , cmake
+-, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yaml-cpp";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jbeder";
+     repo = "yaml-cpp";
+-    rev = "yaml-cpp-${version}";
+-    hash = "sha256-2tFWccifn0c2lU/U1WNg2FHrBohjx8CXMllPJCevaNk=";
++    rev = version;
++    hash = "sha256-J87oS6Az1/vNdyXu3L7KmUGWzU0IAkGrGMUUha+xDXI=";
+   };
+ 
+-  patches = [
+-    # https://github.com/jbeder/yaml-cpp/issues/774
+-    # https://github.com/jbeder/yaml-cpp/pull/1037
+-    (fetchpatch {
+-      name = "yaml-cpp-Fix-generated-cmake-config.patch";
+-      url = "https://github.com/jbeder/yaml-cpp/commit/4f48727b365962e31451cd91027bd797bc7d2ee7.patch";
+-      hash = "sha256-jarZAh7NgwL3xXzxijDiAQmC/EC2WYfNMkYHEIQBPhM=";
+-    })
+-    # TODO: Remove with the next release, when https://github.com/jbeder/yaml-cpp/pull/1058 is available
+-    (fetchpatch {
+-      name = "yaml-cpp-Fix-pc-paths-for-absolute-GNUInstallDirs.patch";
+-      url = "https://github.com/jbeder/yaml-cpp/commit/328d2d85e833be7cb5a0ab246cc3f5d7e16fc67a.patch";
+-      hash = "sha256-1M2rxfbVOrRH9kiImcwcEolXOP8DeDW9Cbu03+mB5Yk=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -47,9 +30,7 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
+-  passthru.updateScript = gitUpdater {
+-    rev-prefix = "yaml-cpp-";
+-  };
++  passthru.updateScript = gitUpdater { };
+ 
+   meta = with lib; {
+     description = "A YAML parser and emitter for C++";
