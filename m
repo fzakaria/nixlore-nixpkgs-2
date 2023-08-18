@@ -1,15 +1,15 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Cargo packages
-Date: Fri, 18 Aug 2023 05:05:23 +0000
-Message-ID: <249306.c1683358353@nixpkgs.nixlore.dev>
-In-Reply-To: <249306@nixpkgs.nixlore.dev>
-References: <249306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 23.1.2 -> 23.2.0
+Date: Fri, 18 Aug 2023 05:45:20 +0000
+Message-ID: <249514.merged.1692337520@nixpkgs.nixlore.dev>
+In-Reply-To: <249514@nixpkgs.nixlore.dev>
+References: <249514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249306#issuecomment-1683358353
-X-GitHub-Login: Mikilio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249514
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that reverting the commit on master indeed solves the issue for me. However since it is a security patch I shouldn't just revert it. Any help would be appreciated as I have no idea how cargoDeps and openssl are connected.
+Merged into master as c7f34cdde55ab137dd1cfb2307e62a0253157727.
