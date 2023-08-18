@@ -1,44 +1,69 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_borgbackup:_use_python3Packages_instead_of_python3.?= =?utf-8?q?pkgs_to_fix_cross_=E2=80=A6?=
-Date: Fri, 18 Aug 2023 01:47:06 +0000
-Message-ID: <249862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] borgbackup: use python3Packages instead of python3.pkgs to fix cross compilation
+Date: Fri, 18 Aug 2023 01:47:07 +0000
+Message-ID: <249862.patch.48d358d31f05@nixpkgs.nixlore.dev>
+In-Reply-To: <249862@nixpkgs.nixlore.dev>
+References: <249862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249862/commits/48d358d31f052ffb5cd15c38f89201da9a17115f
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…compilation
-
 See also: Package sets within derivations (i.e. python3.pkgs) are not spliced
           https://github.com/NixOS/nixpkgs/issues/211340
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] riscv64-linux (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249862
-base-commit: 60e9a0343fd126949efd4d4be649871789aa7d7e
+ pkgs/tools/backup/borgbackup/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
+index 5104dfd37512..e35950bfdfa3 100644
+--- a/pkgs/tools/backup/borgbackup/default.nix
++++ b/pkgs/tools/backup/borgbackup/default.nix
+@@ -6,7 +6,7 @@
+ , lz4
+ , openssh
+ , openssl
+-, python3
++, python3Packages
+ , xxHash
+ , zstd
+ , installShellFiles
+@@ -14,7 +14,7 @@
+ , fetchPypi
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "borgbackup";
+   version = "1.2.4";
+   format = "pyproject";
+@@ -30,7 +30,7 @@ python3.pkgs.buildPythonApplication rec {
+       --replace "0o4755" "0o0755"
+   '';
+ 
+-  nativeBuildInputs = with python3.pkgs; [
++  nativeBuildInputs = with python3Packages; [
+     cython
+     setuptools-scm
+     pkgconfig
+@@ -55,7 +55,7 @@ python3.pkgs.buildPythonApplication rec {
+     acl
+   ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with python3Packages; [
+     msgpack
+     packaging
+     (if stdenv.isLinux then pyfuse3 else llfuse)
+@@ -72,7 +72,7 @@ python3.pkgs.buildPythonApplication rec {
+       --zsh scripts/shell_completions/zsh/_borg
+   '';
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     e2fsprogs
+     py
+     python-dateutil
