@@ -1,58 +1,38 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jaxtyping: 0.2.20 -> 0.2.21
-Date: Fri, 18 Aug 2023 07:26:51 +0000
-Message-ID: <249891.patch.df40e12f2dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <249891@nixpkgs.nixlore.dev>
-References: <249891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.model-bakery: init at 1.14.0
+Date: Fri, 18 Aug 2023 07:27:00 +0000
+Message-ID: <249892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249891/commits/df40e12f2dd0ff467e742e7f674d944821d95a98
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249892
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/jaxtyping/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
-index 42071885eb60..7f94da78ba31 100644
---- a/pkgs/development/python-modules/jaxtyping/default.nix
-+++ b/pkgs/development/python-modules/jaxtyping/default.nix
-@@ -14,16 +14,16 @@
- }:
- 
- let
--  jaxtyping = buildPythonPackage rec {
-+  self = buildPythonPackage rec {
-     pname = "jaxtyping";
--    version = "0.2.20";
-+    version = "0.2.21";
-     format = "pyproject";
- 
-     src = fetchFromGitHub {
-       owner = "google";
--      repo = pname;
-+      repo = "jaxtyping";
-       rev = "refs/tags/v${version}";
--      hash = "sha256-q/KQGV7I7w5p7VP8C9BDUHfPsuCMf2v304qiH+XCzyU=";
-+      hash = "sha256-BacfFcrzXeS6LemU7P6oCZJGB/Zzq09kEPuz2rTIyfI=";
-     };
- 
-     nativeBuildInputs = [
-@@ -49,7 +49,7 @@ let
- 
-     # Enable tests via passthru to avoid cyclic dependency with equinox.
-     passthru.tests = {
--      check = jaxtyping.overridePythonAttrs { doCheck = true; };
-+      check = self.overridePythonAttrs { doCheck = true; };
-     };
- 
-     pythonImportsCheck = [ "jaxtyping" ];
-@@ -61,4 +61,4 @@ let
-       maintainers = with maintainers; [ GaetanLepage ];
-     };
-   };
-- in jaxtyping
-+ in self
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249892
+base-commit: 466a8156831a39e86993c852d280c7b1a7242d29
