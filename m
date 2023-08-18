@@ -1,50 +1,39 @@
 From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] fcitx5-rime: 5.0.16 -> 5.1.1
-Date: Fri, 18 Aug 2023 09:33:23 +0000
-Message-ID: <249922.patch.22c0a2a73d8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] fcitx5-skk: 5.0.15 -> 5.1.0
+Date: Fri, 18 Aug 2023 09:33:24 +0000
+Message-ID: <249922.patch.34ba814550fc@nixpkgs.nixlore.dev>
 In-Reply-To: <249922@nixpkgs.nixlore.dev>
 References: <249922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249922/commits/22c0a2a73d8f19bf0bc41e169f097dbaf41d86f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249922/commits/34ba814550fc8f3ec9a8e6db937f8e1a9c7e3b89
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-rime/compare/5.0.16...5.1.0
+Diff: https://github.com/fcitx/fcitx5-skk/compare/5.0.15...5.1.0
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-index 4249567635cf..665c76561454 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-rime.nix
-@@ -1,5 +1,6 @@
--{ lib, stdenv
--, fetchFromGitHub
-+{ lib
-+, stdenv
-+, fetchurl
- , pkg-config
- , cmake
- , extra-cmake-modules
-@@ -13,13 +14,11 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+index 42ffa524a420..6a424c0ef86d 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-skk.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "fcitx5-rime";
--  version = "5.0.16";
-+  version = "5.1.1";
+   pname = "fcitx5-skk";
+-  version = "5.0.15";
++  version = "5.1.0";
  
--  src = fetchFromGitHub {
--    owner = "fcitx";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-YAunuxdMlv1KOj2/xXstb/Uhm97G9D9rxb35AbNgMaE=";
-+  src = fetchurl {
-+    url = "https://download.fcitx-im.org/fcitx5/${pname}/${pname}-${version}.tar.xz";
-+    hash = "sha256-qo0m/asTranm70PHPLwWCn/jX+FWNEGRKBRNNW+B28A=";
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-y5GciWJMEFQM8SsqYANXe/SdVq6GEqsfF1yrKKhw0KA=";
++    sha256 = "sha256-N69OyGzJGO27tsR1g06d0EILsX2mpbW/tIgeSLc06OU=";
    };
  
-   cmakeFlags = [
+   nativeBuildInputs = [
