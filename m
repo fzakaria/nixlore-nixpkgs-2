@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] treewide: pin packages that don't build with new protobuf to old protobuf
-Date: Fri, 18 Aug 2023 15:42:46 +0000
-Message-ID: <249752.merged.1692373366@nixpkgs.nixlore.dev>
-In-Reply-To: <249752@nixpkgs.nixlore.dev>
-References: <249752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] textual-paint: init at 0.1.0
+Date: Fri, 18 Aug 2023 16:29:20 +0000
+Message-ID: <249623.c1684158091@nixpkgs.nixlore.dev>
+In-Reply-To: <249623@nixpkgs.nixlore.dev>
+References: <249623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249752
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249623#issuecomment-1684158091
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as edeb36315b0641ee998adf8d4643a0136eff1b0c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2561
