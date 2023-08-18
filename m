@@ -1,40 +1,39 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] memento: 1.1.0 -> 1.2.1
-Date: Fri, 18 Aug 2023 14:53:11 +0000
-Message-ID: <249972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memento: 1.1.0 -> 1.2.1
+Date: Fri, 18 Aug 2023 14:53:12 +0000
+Message-ID: <249972.patch.0470111955fc@nixpkgs.nixlore.dev>
+In-Reply-To: <249972@nixpkgs.nixlore.dev>
+References: <249972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249972/commits/0470111955fc0d6f82d7d343db78338579d431e8
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-it was currentl broken
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249972
-base-commit: 755e833d752e81dd913d9f006a6e9bee88cdbfce
+ pkgs/applications/video/memento/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/memento/default.nix b/pkgs/applications/video/memento/default.nix
+index fabcc84fef3a..8fda60e3a0a0 100644
+--- a/pkgs/applications/video/memento/default.nix
++++ b/pkgs/applications/video/memento/default.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "memento";
+-  version = "v1.1.0";
++  version = "1.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ripose-jp";
+     repo = "Memento";
+-    rev = finalAttrs.version;
+-    hash = "sha256-29AzQ+Z2PNs65Tvmt2Z5Ra2G3Yhm4LVBpAqvnSsnE0Y=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-DUAr+twlIzyi+PnQYsTz9j9KcbzI0GhtC+f4nTekhs0=";
+   };
+ 
+   nativeBuildInputs = [
