@@ -1,38 +1,32 @@
-From: "Lampros Pitsillos" <hauahx@gmail.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nwg-displays: sorted dependencies alphabetically
-Date: Fri, 18 Aug 2023 08:26:47 +0000
-Message-ID: <249909.patch.aeb2939227a7@nixpkgs.nixlore.dev>
-In-Reply-To: <249909@nixpkgs.nixlore.dev>
-References: <249909@nixpkgs.nixlore.dev>
+Subject: blender: no path-guided lighting support
+Date: Fri, 18 Aug 2023 08:27:41 +0000
+Message-ID: <249910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249909/commits/aeb2939227a77aa3be4cd3fb457b954ee57a658c
-X-GitHub-Login: LamprosPitsillos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249910
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-displays/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/misc/nwg-displays/default.nix b/pkgs/applications/misc/nwg-displays/default.nix
-index d48bc676f06b..480bb932c5ad 100644
---- a/pkgs/applications/misc/nwg-displays/default.nix
-+++ b/pkgs/applications/misc/nwg-displays/default.nix
-@@ -32,7 +32,6 @@ python310Packages.buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = [
--    wlr-randr
-     atk
-     gdk-pixbuf
-     gtk-layer-shell
-@@ -40,6 +39,7 @@ python310Packages.buildPythonApplication rec {
-     python310Packages.gst-python
-     python310Packages.i3ipc
-     python310Packages.pygobject3
-+    wlr-randr
-   ];
- 
-   dontWrapGApps = true;
+blender supports [path guiding](https://wiki.blender.org/wiki/Reference/Release_Notes/3.4/Cycles#Path_Guiding) for better lighting results since 3.4. the nixos package does not support this, presumably due to missing dependencies (at least that's what the hydra logs make it look like)
+
+### Notify maintainers
+
+@veprbl @cillianderoiste 
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.41, NixOS, 23.11 (Tapir), 23.11.20230807.b367b9c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - nixpkgs: `/nix/store/ikmjxacwnd92gy39mrg8gm4fgn2di4kl-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/249910
