@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selenium webdriver at spi
-Date: Fri, 18 Aug 2023 21:58:31 +0000
-Message-ID: <250039.c1684474395@nixpkgs.nixlore.dev>
-In-Reply-To: <250039@nixpkgs.nixlore.dev>
-References: <250039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.awswrangler: 3.2.1 -> 3.3.0
+Date: Fri, 18 Aug 2023 21:58:51 +0000
+Message-ID: <250040.c1684474649@nixpkgs.nixlore.dev>
+In-Reply-To: <250040@nixpkgs.nixlore.dev>
+References: <250040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250039#issuecomment-1684474395
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250040#issuecomment-1684474649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 250040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2563
+  4 packages built:
+
+- python310Packages.awswrangler
+- python310Packages.awswrangler.dist
+- python311Packages.awswrangler
+- python311Packages.awswrangler.dist
