@@ -1,27 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlistsvg: init at 1.0.2
-Date: Fri, 18 Aug 2023 16:35:32 +0000
-Message-ID: <247433.rc1298649206@nixpkgs.nixlore.dev>
-In-Reply-To: <247433.rc1288444627@nixpkgs.nixlore.dev>
-References: <247433@nixpkgs.nixlore.dev> <247433.rc1288444627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cling: tidy/simplify + add experimental libc++ support
+Date: Fri, 18 Aug 2023 16:54:54 +0000
+Message-ID: <247253.c1684186268@nixpkgs.nixlore.dev>
+In-Reply-To: <247253@nixpkgs.nixlore.dev>
+References: <247253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247433#discussion_r1298649206
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247253#issuecomment-1684186268
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/netlistsvg/default.nix b/pkgs/applications/science/logic/netlistsvg/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +    # Integration test: Synthesize a circuit from hdl and generate a diagram
-> +    yosys -p "prep -top helloworld -flatten; aigmap; write_json circuit.json" ${./test.v}
-> +    $out/bin/netlistsvg circuit.json -o circuit.svg
-> +    test -s circuit.svg
-> +
-> +    runHook preInstallCheck
-> +  '';
+> The compiler used to compile Cling may affect the runtime include and lib directories it expects to be run with. Cling builds against (a fork of) Clang, so we prefer to use Clang as the compiler as well for consistency.
 
-switched it to runCommandLocal
+Is there a specific problem that you saw, or this is done "just in case"?
