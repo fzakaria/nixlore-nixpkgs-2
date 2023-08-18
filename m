@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.awswrangler: 3.2.1 -> 3.3.0
-Date: Fri, 18 Aug 2023 21:53:01 +0000
-Message-ID: <250040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.awswrangler: 3.2.1 -> 3.3.0
+Date: Fri, 18 Aug 2023 21:53:02 +0000
+Message-ID: <250040.patch.ce96c159c88e@nixpkgs.nixlore.dev>
+In-Reply-To: <250040@nixpkgs.nixlore.dev>
+References: <250040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250040/commits/ce96c159c88e97573162d0bdb345103bf5595aea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/aws/aws-sdk-pandas/compare/refs/tags/3.2.1...3.3.0
 
 Changelog: https://github.com/aws/aws-sdk-pandas/releases/tag/3.3.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250040
-base-commit: 6bdf417578919d9d1ce7592b6cf5afa0a8237500
+ pkgs/development/python-modules/awswrangler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/awswrangler/default.nix b/pkgs/development/python-modules/awswrangler/default.nix
+index 09bfabc9f4b7..a2e934d38003 100644
+--- a/pkgs/development/python-modules/awswrangler/default.nix
++++ b/pkgs/development/python-modules/awswrangler/default.nix
+@@ -24,7 +24,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "awswrangler";
+-  version = "3.2.1";
++  version = "3.3.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     owner = "aws";
+     repo = "aws-sdk-pandas";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-mpKvg3CM8kMK+RI9XdHHGfy6qlMye+T/B77M4XeTqw0=";
++    hash = "sha256-Sb5yqbEqGmwhPoG21+uMnl8Jdn3Gc455guceQhAflWY=";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];
