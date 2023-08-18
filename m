@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] mumble: disable grpc, pin old protobuf version
-Date: Fri, 18 Aug 2023 15:28:45 +0000
-Message-ID: <249883.merged.1692372525@nixpkgs.nixlore.dev>
-In-Reply-To: <249883@nixpkgs.nixlore.dev>
-References: <249883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] firefox-unwrapped: 116.0.2 -> 116.0.3
+Date: Fri, 18 Aug 2023 15:32:10 +0000
+Message-ID: <249980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249883
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249980
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e0c33d7b902225201b7b3e5b7a6c280390544bc6.
+Bot-based backport to `release-23.05`, triggered by a label in #249735.
+
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249980
+base-commit: c8eb2fc11206bb14b1c66f0f1542f9ae3eafc255
