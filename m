@@ -1,38 +1,78 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig-shell-completions: init at unstable-2023-08-17
-Date: Fri, 18 Aug 2023 08:01:04 +0000
-Message-ID: <249903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zig-shell-completions: init at unstable-2023-08-17
+Date: Fri, 18 Aug 2023 08:01:05 +0000
+Message-ID: <249903.patch.aac1ae78740a@nixpkgs.nixlore.dev>
+In-Reply-To: <249903@nixpkgs.nixlore.dev>
+References: <249903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249903/commits/aac1ae78740a7046fc0dad98dfe509369aca2789
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249903
-base-commit: 84ffd8cabe5c7e635dd04e9eda732d306697369a
+ .../compilers/zig/shell-completions.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/compilers/zig/shell-completions.nix
+
+diff --git a/pkgs/development/compilers/zig/shell-completions.nix b/pkgs/development/compilers/zig/shell-completions.nix
+new file mode 100644
+index 000000000000..74beb5f63d65
+--- /dev/null
++++ b/pkgs/development/compilers/zig/shell-completions.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, installShellFiles
++}:
++
++stdenv.mkDerivation rec {
++  pname = "zig-shell-completions";
++  version = "unstable-2023-08-17";
++
++  src = fetchFromGitHub {
++    owner = "ziglang";
++    repo = "shell-completions";
++    rev = "de9f83166d792cce6a0524e63d2755952dd9872c";
++    hash = "sha256-92n41/AWbHYkXiBtbWw+hXZKJCE7KW9igd8cLSBQfHo=";
++  };
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    installShellCompletion --bash --name zig.bash _zig.bash
++    installShellCompletion --zsh --name _zig _zig
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/ziglang/shell-completions";
++    description = "Shell completions for the Zig compiler";
++    license = licenses.mit;
++    maintainers = with maintainers; [ aaronjheng ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3a2e7ac1389..3e54c8b87a4b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25636,6 +25636,8 @@ with pkgs;
+   };
+   zig = zig_0_11;
+ 
++  zig-shell-completions = callPackage ../development/compilers/zig/shell-completions.nix { };
++
+   zimlib = callPackage ../development/libraries/zimlib { };
+ 
+   zita-convolver = callPackage ../development/libraries/audio/zita-convolver { };
