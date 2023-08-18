@@ -1,15 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs: update to 29.1
-Date: Fri, 18 Aug 2023 18:03:31 +0000
-Message-ID: <247357.c1684255582@nixpkgs.nixlore.dev>
-In-Reply-To: <247357@nixpkgs.nixlore.dev>
-References: <247357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.sel init at 0.4.0
+Date: Fri, 18 Aug 2023 19:19:19 +0000
+Message-ID: <247479.rc1298783592@nixpkgs.nixlore.dev>
+In-Reply-To: <247479.patch.84d3fc750284@nixpkgs.nixlore.dev>
+References: <247479@nixpkgs.nixlore.dev> <247479.patch.84d3fc750284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247357#issuecomment-1684255582
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247479#discussion_r1298783592
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remember myself to backport this, because of #249867
+> diff --git a/pkgs/development/ocaml-modules/sel/default.nix b/pkgs/development/ocaml-modules/sel/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, fetchurl, ppxlib, ppx_deriving, buildDunePackage }:
+> +
+> +buildDunePackage rec {
+> +  pname = "sel";
+> +  version = "0.4.0";
+> +
+
+```suggestion
+
+  minimalOCamlVersion = "4.07";
+
+```
