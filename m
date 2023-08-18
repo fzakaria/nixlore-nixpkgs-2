@@ -1,42 +1,15 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 0.155.1 -> 0.156.0
-Date: Fri, 18 Aug 2023 22:47:09 +0000
-Message-ID: <250049.patch.9ec8db7833eb@nixpkgs.nixlore.dev>
-In-Reply-To: <250049@nixpkgs.nixlore.dev>
-References: <250049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.k-diffusion: 0.0.14 -> 0.0.16
+Date: Fri, 18 Aug 2023 22:47:25 +0000
+Message-ID: <249927.merged.1692398845@nixpkgs.nixlore.dev>
+In-Reply-To: <249927@nixpkgs.nixlore.dev>
+References: <249927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250049/commits/9ec8db7833eb7bbe0929ab3a039b4bf93a86714b
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmfile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-index 7d9db57ddae1..e175c4915540 100644
---- a/pkgs/applications/networking/cluster/helmfile/default.nix
-+++ b/pkgs/applications/networking/cluster/helmfile/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "helmfile";
--  version = "0.155.1";
-+  version = "0.156.0";
- 
-   src = fetchFromGitHub {
-     owner = "helmfile";
-     repo = "helmfile";
-     rev = "v${version}";
--    sha256 = "sha256-6y+7Jrs/sIpxJjO9Zzv2ht1RprrqcBjwyOsCnqDHxUY=";
-+    sha256 = "sha256-MrDhOsjXo4aaeWSo/WNheUqom7kF2MzyaqeZXVAAzz4=";
-   };
- 
--  vendorHash = "sha256-MCx+6K3CqVfFEYgkxT1sFvy0vshpKwW07AUngEG2muk=";
-+  vendorHash = "sha256-hMoBwA9KmQSBJkEu3UAxM1wi6RRHZdUhYqri5JGwEmw=";
- 
-   doCheck = false;
- 
+Merged into master as a99b1cf08ec7de262372c021ad7ebad6fe05efb5.
