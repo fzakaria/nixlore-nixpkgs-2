@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gexiv2:_0.14.1_=E2=86=92_0.14.2?=
-Date: Fri, 18 Aug 2023 13:48:33 +0000
-Message-ID: <245347.c1683948953@nixpkgs.nixlore.dev>
-In-Reply-To: <245347@nixpkgs.nixlore.dev>
-References: <245347@nixpkgs.nixlore.dev>
+Subject: Re: gitlab-runner docker executor broken since golang 1.20.6
+Date: Fri, 18 Aug 2023 14:13:03 +0000
+Message-ID: <245365.c1683982953@nixpkgs.nixlore.dev>
+In-Reply-To: <245365@nixpkgs.nixlore.dev>
+References: <245365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245347#issuecomment-1683948953
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245365#issuecomment-1683982953
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #249965
+Agree with @takeda, specially considering that the next gitlab-runner release will happen in a little under a month (more if the patch isn't included for some reason).
