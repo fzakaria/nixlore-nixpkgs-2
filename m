@@ -1,27 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/influxdb2: add provisioning and nixos tests
-Date: Fri, 18 Aug 2023 09:32:50 +0000
-Message-ID: <249502.rc1298235325@nixpkgs.nixlore.dev>
-In-Reply-To: <249502.rc1297886342@nixpkgs.nixlore.dev>
-References: <249502@nixpkgs.nixlore.dev> <249502.rc1297886342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpkg: fix paths and disable start-stop-daemon
+Date: Fri, 18 Aug 2023 09:57:28 +0000
+Message-ID: <249311.r1584257773@nixpkgs.nixlore.dev>
+In-Reply-To: <249311@nixpkgs.nixlore.dev>
+References: <249311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502#discussion_r1298235325
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249311#pullrequestreview-1584257773
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
-> @@ -76,17 +191,783 @@ in
-> [...]
-> +                readOnly = true;
-> +                type = types.str;
-> +                default = ''
-> +                  if id=$(
-> +                    influx bucket list --json --org ${escapeShellArg config.org} --name ${escapeShellArg config.name} 2>/dev/null \
-> +                      | jq -r ".[0].id"
-> +                  ); then
-> +                    influx bucket delete --id "$id" >/dev/null
+Approved.
 
-Aligning with the usual schema is preferable if it does save us some duplicate code.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
