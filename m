@@ -1,44 +1,44 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-tools: 2023.1.3 -> 2023.1.5
-Date: Fri, 18 Aug 2023 15:40:35 +0000
-Message-ID: <249981.patch.b9fe20025178@nixpkgs.nixlore.dev>
-In-Reply-To: <249981@nixpkgs.nixlore.dev>
-References: <249981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chickenPackages: turn into scope, update
+Date: Fri, 18 Aug 2023 15:45:52 +0000
+Message-ID: <249982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249981/commits/b9fe20025178d8f1111591cd6c397e3038fe3065
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249982
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dominikh/go-tools/releases/tag/2023.1.5
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/development/tools/go-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/go-tools/default.nix b/pkgs/development/tools/go-tools/default.nix
-index c320bf943f64..f771ea876f86 100644
---- a/pkgs/development/tools/go-tools/default.nix
-+++ b/pkgs/development/tools/go-tools/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "go-tools";
--  version = "2023.1.3";
-+  version = "2023.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "dominikh";
-     repo = "go-tools";
-     rev = version;
--    sha256 = "sha256-ZgPRUkvokHwMHWQMjQJ3Uprt+lf2CAv1kmpUI93J0Cs=";
-+    sha256 = "sha256-SDVHkB5L8eARNhxiihZIE/GtBQp0QwRHweLKheSgsBE=";
-   };
- 
--  vendorHash = "sha256-o9UtS6AMgRYuAkOWdktG2Kr3QDBDQTOGSlya69K2br8=";
-+  vendorHash = "sha256-U0GaArt1R95VIItpfB782SYF7XVIm4BJVVlMZm/zo/g=";
- 
-   excludedPackages = [ "website" ];
- 
+The purpose of this change is to allow the overriding of one egg, which in turn affects all dependents of that eggs.
+
+Also update the eggs.
+
+cc @konst-aa  @wegank
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249982
+base-commit: cc24a6dbcff8e4f11b8972ae21f595b60a1e6db1
