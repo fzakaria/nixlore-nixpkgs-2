@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.yapf: 0.32.0 -> 0.33.0
-Date: Sun, 13 Aug 2023 15:13:46 +0000
-Message-ID: <233297.closed.1691939626@nixpkgs.nixlore.dev>
-In-Reply-To: <233297@nixpkgs.nixlore.dev>
-References: <233297@nixpkgs.nixlore.dev>
+Subject: Re: Package request: shell-mommy
+Date: Fri, 18 Aug 2023 23:05:46 +0000
+Message-ID: <233259.c1684526836@nixpkgs.nixlore.dev>
+In-Reply-To: <233259@nixpkgs.nixlore.dev>
+References: <233259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233297
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233259#issuecomment-1684526836
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Not `shell-mommy` but seems to have more features and a license: https://github.com/NixOS/nixpkgs/pull/250034
