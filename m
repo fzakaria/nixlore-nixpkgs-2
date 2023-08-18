@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: Update website URL
-Date: Fri, 18 Aug 2023 13:12:01 +0000
-Message-ID: <249885.c1683901465@nixpkgs.nixlore.dev>
-In-Reply-To: <249885@nixpkgs.nixlore.dev>
-References: <249885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.lightgbm: 3.3.5 -> 4.0.0; enable cuda support
+Date: Fri, 18 Aug 2023 13:14:03 +0000
+Message-ID: <249919.c1683904015@nixpkgs.nixlore.dev>
+In-Reply-To: <249919@nixpkgs.nixlore.dev>
+References: <249919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249885#issuecomment-1683901465
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249919#issuecomment-1683904015
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+python310Packages.shap will be fixed by #249957
