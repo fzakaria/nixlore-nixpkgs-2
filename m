@@ -1,17 +1,21 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddev: init at 1.22.1
-Date: Fri, 18 Aug 2023 22:23:02 +0000
-Message-ID: <250017.r1585275186@nixpkgs.nixlore.dev>
-In-Reply-To: <250017@nixpkgs.nixlore.dev>
-References: <250017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fzf-make: init at 0.6.0
+Date: Fri, 18 Aug 2023 22:24:22 +0000
+Message-ID: <250014.c1684492187@nixpkgs.nixlore.dev>
+In-Reply-To: <250014@nixpkgs.nixlore.dev>
+References: <250014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250017#pullrequestreview-1585275186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250014#issuecomment-1684492187
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > Duplicated:
+> > 
+> > #250019
+> 
+> Well, this one was opened first
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+The newest ones appeared first to me. Sorry for the hassle.
