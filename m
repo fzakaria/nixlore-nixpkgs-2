@@ -1,38 +1,42 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] werf: 1.2.249 -> 1.2.252
-Date: Fri, 18 Aug 2023 17:03:30 +0000
-Message-ID: <249991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] werf: 1.2.249 -> 1.2.252
+Date: Fri, 18 Aug 2023 17:03:31 +0000
+Message-ID: <249991.patch.06e5874fa471@nixpkgs.nixlore.dev>
+In-Reply-To: <249991@nixpkgs.nixlore.dev>
+References: <249991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249991/commits/06e5874fa471e72d3948bcfd4d56dc912cd58bc3
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/249991
-base-commit: 1e9c6b6e10ac78b72d1f719ba0623f60e63ef251
+ pkgs/applications/networking/cluster/werf/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
+index 66274d4dbc67..10ffe01467f8 100644
+--- a/pkgs/applications/networking/cluster/werf/default.nix
++++ b/pkgs/applications/networking/cluster/werf/default.nix
+@@ -10,16 +10,16 @@
+ 
+ buildGoModule rec {
+   pname = "werf";
+-  version = "1.2.249";
++  version = "1.2.252";
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "werf";
+     rev = "v${version}";
+-    hash = "sha256-zDQIdWB50Ehme4JwD1mr3T48SzIH9PTCFhBJAND9FeY=";
++    hash = "sha256-dKbdEkC0+HFRWsOIteNDlKc1FHB24ECWyOqrVW9MITY=";
+   };
+ 
+-  vendorHash = "sha256-V+/xwqNdX+Wa/bI/VZUUYpGPV0l17tAjEtkulZWk3cA=";
++  vendorHash = "sha256-0PQDMncERGrPI5sSx76jE7MAz49CYvSORMa/Gc19agA=";
+ 
+   proxyVendor = true;
+ 
