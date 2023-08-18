@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-workspaces: 0.2.43 -> 0.2.44
-Date: Fri, 18 Aug 2023 17:06:47 +0000
-Message-ID: <249657.merged.1692378407@nixpkgs.nixlore.dev>
-In-Reply-To: <249657@nixpkgs.nixlore.dev>
-References: <249657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: fix musl patches
+Date: Fri, 18 Aug 2023 18:16:09 +0000
+Message-ID: <249802.r1585011864@nixpkgs.nixlore.dev>
+In-Reply-To: <249802@nixpkgs.nixlore.dev>
+References: <249802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249657
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249802#pullrequestreview-1585011864
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee94e763b551aa022a67ed2d8962d1d0a93188e7.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
