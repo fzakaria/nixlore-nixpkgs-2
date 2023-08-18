@@ -1,63 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python311Packages.langsmith: 0.0.14 -> 0.0.24
-Date: Fri, 18 Aug 2023 15:22:05 +0000
-Message-ID: <249977.patch.2c5088a6d82c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python310Packages.langchain: 0.0.263 -> 0.0.268
+Date: Fri, 18 Aug 2023 15:22:06 +0000
+Message-ID: <249977.patch.b8ad165f38f0@nixpkgs.nixlore.dev>
 In-Reply-To: <249977@nixpkgs.nixlore.dev>
 References: <249977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249977/commits/2c5088a6d82c42a5426a2e462311c0ff4fa6994e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249977/commits/b8ad165f38f0d829fb5c365377c04973c91a4bb2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langchainplus-sdk/compare/refs/tags/v0.0.14...v0.0.24
+Diff: https://github.com/hwchase17/langchain/compare/refs/tags/v0.0.263...v0.0.268
 
-Changelog: https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.0.24
+Changelog: https://github.com/hwchase17/langchain/releases/tag/v0.0.268
 ---
- .../python-modules/langsmith/default.nix           | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/langchain/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index f54203f6ac09..7916c3e2cd3d 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index ead028dd94de..df04d5b4659c 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -85,7 +85,7 @@
  
  buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.0.14";
-+  version = "0.0.24";
+   pname = "langchain";
+-  version = "0.0.263";
++  version = "0.0.268";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -19,10 +19,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchainplus-sdk";
--    # there are no correct tags
--    # https://github.com/langchain-ai/langchainplus-sdk/issues/105
--    rev = "092f67222e4beabca0f51ba03f1ee028f916da63";
--    hash = "sha256-U8fs16Uq80EB7Ey5YuQhUKKI9DOXJWlabM5JdoDnWP0=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Uv6zzSWs+Fvb0ztwgkbkZcaNJOFpt8pWh88HZHsTris=";
+@@ -94,7 +94,7 @@ buildPythonPackage rec {
+     owner = "hwchase17";
+     repo = "langchain";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-/ReuUVSVO/JqfXFmGU/Yk5GAzmSuJvnr8zOTw3qLZvQ=";
++    hash = "sha256-x5cYtOY91JpW3vV7Q6JNNRoTFKGMu93TqBAhnhQ6pHE=";
    };
  
-   sourceRoot = "${src.name}/python";
-@@ -42,11 +40,13 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # these tests require network access
-+    # These tests require network access
-     "integration_tests"
-   ];
- 
--  pythonImportsCheck = [ "langsmith" ];
-+  pythonImportsCheck = [
-+    "langsmith"
-+  ];
- 
-   meta = with lib; {
-     description = "Client library to connect to the LangSmith LLM Tracing and Evaluation Platform";
+   sourceRoot = "${src.name}/libs/langchain";
