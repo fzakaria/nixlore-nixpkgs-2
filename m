@@ -1,31 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openarena: cleanup
-Date: Fri, 18 Aug 2023 13:00:56 +0000
-Message-ID: <249902.rc1298425356@nixpkgs.nixlore.dev>
-In-Reply-To: <249902.patch.b3e88d6573fe@nixpkgs.nixlore.dev>
-References: <249902@nixpkgs.nixlore.dev> <249902.patch.b3e88d6573fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 16.2.0 -> 16.2.1
+Date: Fri, 18 Aug 2023 13:02:45 +0000
+Message-ID: <249908.c1683888945@nixpkgs.nixlore.dev>
+In-Reply-To: <249908@nixpkgs.nixlore.dev>
+References: <249908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249902#discussion_r1298425356
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249908#issuecomment-1683888945
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
-> @@ -1,43 +1,96 @@
-> [...]
->      homepage = "http://openarena.ws/";
-> -    maintainers = [ lib.maintainers.wyvie ];
-> -    platforms = [ "i386-linux" "x86_64-linux" ];
-> -    license = lib.licenses.gpl2;
-> +    license = lib.licenses.gpl2Plus;
-> +    mainProgram = "openarena";
-> +    maintainers = with lib.maintainers; [ wyvie ];
-> +    platforms = [ "i386-linux" "x86_64-linux" ] ++ lib.platforms.darwin;
+> Wouldn't a cherry-pick of https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4249 instead also fix the issue?
 
-I’m not sure this will even actually work, but the upstream app bundles are for x86 and PPC (no 64-bit builds as far as I can tell).
-
-```suggestion
-    platforms = [ "i386-linux" "i686-darwin" "x86_64-linux" ];
-```
+Good find! Thanks. I couldn't find a patch which cleanly applied so I backported the patch. The patch is minimal and I expect it can be removed with the next release.
