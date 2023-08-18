@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.jsonpatch: update license
-Date: Fri, 18 Aug 2023 10:24:26 +0000
-Message-ID: <249929.patch.7a8f3be18e94@nixpkgs.nixlore.dev>
-In-Reply-To: <249929@nixpkgs.nixlore.dev>
-References: <249929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cava: add SDL2 library, Pipewire and OpenGL during build
+Date: Fri, 18 Aug 2023 10:26:13 +0000
+Message-ID: <249930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249929/commits/7a8f3be18e947a2cdcc90a3e6f6db0ffbc5070e0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249930
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/stefankoegl/python-json-patch/blob/master/LICENSE
----
- pkgs/development/python-modules/jsonpatch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/jsonpatch/default.nix b/pkgs/development/python-modules/jsonpatch/default.nix
-index 6be16c7cde64..bdae44eb2d42 100644
---- a/pkgs/development/python-modules/jsonpatch/default.nix
-+++ b/pkgs/development/python-modules/jsonpatch/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "stefankoegl";
-     repo = "python-json-patch";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-JHBB64LExzHQVoFF2xcsqGlNWX/YeEBa1M/TmfeQLWI=";
-   };
- 
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library to apply JSON Patches according to RFC 6902";
-     homepage = "https://github.com/stefankoegl/python-json-patch";
--    license = licenses.bsd2; # "Modified BSD license, says pypi"
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
-   };
- }
+Cava now supports sdl2 graphical context, as shown in config file here
+
+https://github.com/karlstav/cava/blob/81211e9e16302312ee4322a99840c110bce0e13d/example_files/config#L95-L96
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249930
+base-commit: 06a2910a1b100fed1118e2c429c2fa725947505e
