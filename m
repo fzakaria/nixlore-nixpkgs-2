@@ -1,51 +1,42 @@
-From: "Anil Anar" <anilanar@hotmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: fix GPU acceleration for X
-Date: Fri, 18 Aug 2023 00:59:12 +0000
-Message-ID: <249853.patch.1da5d6070c61@nixpkgs.nixlore.dev>
-In-Reply-To: <249853@nixpkgs.nixlore.dev>
-References: <249853@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.python-swiftclient: patch out duplicate script
+Date: Fri, 18 Aug 2023 01:02:29 +0000
+Message-ID: <249854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249853/commits/1da5d6070c612dc5e2ee1785676ec29057a27119
-X-GitHub-Login: anilanar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249854
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/generic.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index f747acf9e877..1742c1e0a0af 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -111,9 +111,6 @@ let
-       # The credentials should be stored in a secure keychain already, so the benefit of this is questionable
-       # in the first place.
-       rm -rf $out/lib/vscode/resources/app/node_modules/vscode-encrypt
--
--      # Unbundle libglvnd as VSCode doesn't include libGLESv2.so.2 which is necessary for GPU acceleration
--      rm -rf $out/lib/vscode/libGLESv2.so
-     '') + ''
-       runHook postInstall
-     '';
-@@ -122,7 +119,6 @@ let
-       gappsWrapperArgs+=(
-         # Add gio to PATH so that moving files to the trash works when not using a desktop environment
-         --prefix PATH : ${glib.bin}/bin
--        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd ]}
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-         --add-flags ${lib.escapeShellArg commandLineArgs}
-       )
-@@ -157,6 +153,10 @@ let
-       chmod +x ${vscodeRipgrep}
-     '');
- 
-+    postFixup = lib.optionalString stdenv.isLinux ''
-+      patchelf --add-needed ${libglvnd}/lib/libGLESv2.so.2 $out/lib/vscode/${executableName}
-+    '';
-+
-     inherit meta;
-   };
- 
+There is a name collision between the scripts that are created from the `scripts` section of setup.cfg and the `entry_points` section of setup.cfg. While `pip` is OK with this, [`installer`](https://installer.pypa.io/en/stable/) is not.
+
+It would be better to create a patch upstream and fetch it, but it's a lot of work I don't want to do right now to create an account on Gerrit and set up everything to contribute to an OpenStack project.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/249854
+base-commit: 01db322a92676e44a476eb4289dabf7adaab0f3c
