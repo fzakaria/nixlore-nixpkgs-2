@@ -1,19 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "lisbonjoker" <lisbonjoker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 6.27.1 -> 6.29.1, signal-desktop-beta: 6.24.0-beta.1 -> 6.30.0-beta.2
-Date: Fri, 18 Aug 2023 10:06:21 +0000
-Message-ID: <249089.r1584272464@nixpkgs.nixlore.dev>
-In-Reply-To: <249089@nixpkgs.nixlore.dev>
-References: <249089@nixpkgs.nixlore.dev>
+Subject: Re: Package request: NAPS2 - Not Another PDF Scanner
+Date: Fri, 18 Aug 2023 10:51:13 +0000
+Message-ID: <249522.c1683735435@nixpkgs.nixlore.dev>
+In-Reply-To: <249522@nixpkgs.nixlore.dev>
+References: <249522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249089#pullrequestreview-1584272464
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249522#issuecomment-1683735435
+X-GitHub-Login: lisbonjoker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Both changes are working correctly on my NixOS laptop `x86_64-linux`, thanks
-
-Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
+Very great package to add for those that digitalize documents!
