@@ -1,38 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nvfetcher
-Date: Fri, 18 Aug 2023 13:20:44 +0000
-Message-ID: <249962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-tui: 0.8.0 -> 0.8.2
+Date: Fri, 18 Aug 2023 13:21:19 +0000
+Message-ID: <249945.r1584562990@nixpkgs.nixlore.dev>
+In-Reply-To: <249945@nixpkgs.nixlore.dev>
+References: <249945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249962
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249945#pullrequestreview-1584562990
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Approved.
 
-Steps to reproduce the behavior:
-1. `NIXPKGS_ALLOW_BROKEN=1 nix-build -A nvfetcher`
-
-### Build log
-
-Relevant bits:
-```
-       > Error: Setup: Encountered missing or private dependencies:
-       > aeson >=1.5.6 && <2.1
-```
-### Additional context
-
-Marked broken in 72573db36b51713115046b1831873b9da583017c.
-
-### Notify maintainers
-
-@berberman
-
-### Metadata
-
-https://hydra.nixos.org/build/231635785
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/249962
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
