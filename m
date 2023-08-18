@@ -1,36 +1,36 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildNpmPackage: symlink manpages to the correct output directory
+Subject: [PATCH 1/1] python311Packages.jsonpickle: 3.0.1 -> 3.0.2
 Date: Fri, 18 Aug 2023 10:44:20 +0000
-Message-ID: <249932.patch.28693fb1c3f8@nixpkgs.nixlore.dev>
-In-Reply-To: <249932@nixpkgs.nixlore.dev>
-References: <249932@nixpkgs.nixlore.dev>
+Message-ID: <249933.patch.80a527ec1a55@nixpkgs.nixlore.dev>
+In-Reply-To: <249933@nixpkgs.nixlore.dev>
+References: <249933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249932/commits/28693fb1c3f8ace1b8fdcc23218d9b3d29955ad1
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249933/commits/80a527ec1a5534ca6234b4abb677809d9a1a4bde
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../node/build-npm-package/hooks/npm-install-hook.sh       | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/jsonpickle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-index b17fb552cc6b..efbe7fbffc19 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-@@ -24,6 +24,13 @@ npmInstallHook() {
-         elif $typ == "object" then .bin | to_entries | map(.key + " " + .value) | join("\n")
-         else "invalid type " + $typ | halt_error end' "${npmWorkspace-.}/package.json")
+diff --git a/pkgs/development/python-modules/jsonpickle/default.nix b/pkgs/development/python-modules/jsonpickle/default.nix
+index d60fd41d7045..4fc2f49119dc 100644
+--- a/pkgs/development/python-modules/jsonpickle/default.nix
++++ b/pkgs/development/python-modules/jsonpickle/default.nix
+@@ -9,11 +9,11 @@
  
-+    while IFS= read -r man; do
-+        mkdir -p "$out/share/man"
-+        ln -s "$packageOut/$man" "$out/share/man"
-+    done < <(@jq@ --raw-output '(.man | type) as $typ | if $typ == "string" then .man
-+        elif $typ == "list" then .man | join("\n")
-+        else "invalid type " + $typ | halt_error end' "${npmWorkspace-.}/package.json")
-+
-     local -r nodeModulesPath="$packageOut/node_modules"
+ buildPythonPackage rec {
+   pname = "jsonpickle";
+-  version = "3.0.1";
++  version = "3.0.2";
  
-     if [ ! -d "$nodeModulesPath" ]; then
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AyU4gEeV5zuU6tQQgArDh/223pj4iCrJV/zSR+OoUgA=";
++    hash = "sha256-43q7pL+zykpGR9KLufRwZDb3tGyKgzO0pxirr6jkazc=";
+   };
+ 
+   nativeCheckInputs = [ pytest ];
