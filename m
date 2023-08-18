@@ -1,49 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.moderngl-window: disable on unsupported Python releases
-Date: Fri, 18 Aug 2023 18:25:14 +0000
-Message-ID: <250004.patch.b140d4c30cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.moderngl-window: add optional-dependencies
+Date: Fri, 18 Aug 2023 18:25:15 +0000
+Message-ID: <250004.patch.28363237c515@nixpkgs.nixlore.dev>
 In-Reply-To: <250004@nixpkgs.nixlore.dev>
 References: <250004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250004/commits/b140d4c30cb77ef52caea03abfe283351d1c73bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250004/commits/28363237c515dad8834523315b4c0d9f181f482b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add format
 ---
- .../python-modules/moderngl_window/default.nix           | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../moderngl_window/default.nix               | 46 ++++++++++++++++---
+ 1 file changed, 40 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/moderngl_window/default.nix b/pkgs/development/python-modules/moderngl_window/default.nix
-index 2ff609058a9e..b83f91671a74 100644
+index b83f91671a74..a304e7027047 100644
 --- a/pkgs/development/python-modules/moderngl_window/default.nix
 +++ b/pkgs/development/python-modules/moderngl_window/default.nix
-@@ -14,6 +14,9 @@
+@@ -1,14 +1,20 @@
+ { lib
+-, stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy3k
+-, numpy
++, glfw
+ , moderngl
+-, pyglet
++, numpy
+ , pillow
++, pygame
++, pyglet
++, pyqt5
+ , pyrr
+-, glcontext
++, pysdl2
++, pyside2
++, pythonOlder
++, scipy
++, stdenv
++, trimesh
+ }:
+ 
  buildPythonPackage rec {
-   pname = "moderngl-window";
-   version = "2.4.4";
-+  format = "setuptools";
+@@ -25,7 +31,35 @@ buildPythonPackage rec {
+     hash = "sha256-mg3j5ZoMwdk39L5xjcoEJo9buqssM1VLJtndSFsuCB0=";
+   };
+ 
+-  propagatedBuildInputs = [ numpy moderngl pyglet pillow pyrr glcontext ];
++  propagatedBuildInputs = [
++    numpy
++    moderngl
++    pyglet
++    pillow
++    pyrr
++  ];
 +
-+  disabled = pythonOlder "3.7";
++  passthru.optional-dependencies = {
++    trimesh = [
++      trimesh
++      scipy
++    ];
++    glfw = [
++      glfw
++    ];
++    pygame = [
++      pygame
++    ];
++    PySDL2 = [
++      pysdl2
++    ];
++    PySide2 = [
++      pyside2
++    ];
++    pyqt5 = [
++      pyqt5
++    ];
++  };
  
-   src = fetchFromGitHub {
-     owner = "moderngl";
-@@ -24,12 +27,12 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ numpy moderngl pyglet pillow pyrr glcontext ];
- 
--  disabled = !isPy3k;
--
    # Tests need a display to run.
    doCheck = false;
- 
--  pythonImportsCheck = [ "moderngl_window" ];
-+  pythonImportsCheck = [
-+    "moderngl_window"
-+  ];
- 
-   meta = with lib; {
-     description = "Cross platform helper library for ModernGL making window creation and resource loading simple";
