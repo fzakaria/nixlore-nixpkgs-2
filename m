@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.correctionlib: clean up / fix up build dependencies
-Date: Fri, 18 Aug 2023 02:29:08 +0000
-Message-ID: <249856.c1683241143@nixpkgs.nixlore.dev>
-In-Reply-To: <249856@nixpkgs.nixlore.dev>
-References: <249856@nixpkgs.nixlore.dev>
+Subject: Re: Broken Haskell package `arion-compose` on `haskell-updates` branch
+Date: Fri, 18 Aug 2023 02:29:45 +0000
+Message-ID: <249868.c1683241597@nixpkgs.nixlore.dev>
+In-Reply-To: <249868@nixpkgs.nixlore.dev>
+References: <249868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249856#issuecomment-1683241143
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249868#issuecomment-1683241597
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.correctionlib
+Notifying maintainer @roberth , thank you
