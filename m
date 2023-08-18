@@ -1,17 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Woodpecker CI does not work correctly out of the box
-Date: Thu, 17 Aug 2023 23:30:41 +0000
-Message-ID: <249602.c1683110094@nixpkgs.nixlore.dev>
-In-Reply-To: <249602@nixpkgs.nixlore.dev>
-References: <249602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cava: 0.9.0 -> 0.9.1
+Date: Fri, 18 Aug 2023 00:09:23 +0000
+Message-ID: <249598.r1583660244@nixpkgs.nixlore.dev>
+In-Reply-To: <249598@nixpkgs.nixlore.dev>
+References: <249598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249602#issuecomment-1683110094
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249598#pullrequestreview-1583660244
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> local backend seems to need plugin-git
+Approved.
 
-yes and for nix, nix should take care of that on its own ... as the pre build binary's might not work here ?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
