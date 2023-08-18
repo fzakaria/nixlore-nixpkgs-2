@@ -1,29 +1,58 @@
-From: "tnxz" <tnxz@users.noreply.github.com>
+From: "colin-heffernan" <colin-heffernan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_raycast_1.55.2_=E2=86=92_1.57.1?=
-Date: Fri, 18 Aug 2023 03:59:06 +0000
-Message-ID: <249875@nixpkgs.nixlore.dev>
+Subject: CAVA built without Pipewire support
+Date: Fri, 18 Aug 2023 04:09:47 +0000
+Message-ID: <249876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249875
-X-GitHub-Login: tnxz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249876
+X-GitHub-Login: colin-heffernan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: raycast
-- Latest released version: 1.57.1
+### Describe the bug
+CAVA is built without support for Pipewire, meaning that it cannot use Pipewire as an input to visualize audio.
 
-- Current version on the unstable channel: 1.55.2
-- Current version on the stable/release channel: 1.51.1
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install CAVA.
+2. Set the input to Pipewire. A minimal config is as follows:
+```
+[input]
+method = pipewire
+source = alsa:pcm:1
+```
+3. Launch CAVA
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+### Expected behavior
+CAVA should launch and visualize the audio using Pipewire.
 
-**Notify maintainers**
+### Screenshots
+Not exactly a screenshot, but here's my terminal output verbatim:
+```console
+~ ❯ cava
+shader file is empty, creating default shader file
+shader file is empty, creating default shader file
+shader file is empty, creating default shader file
+Error loading config. cava was built without 'pipewire' input support
+```
 
-@lovesegfault @stepbrobd
------
+### Additional context
+I tried using `overrideAttrs` to add `pipewire` to the `buildInputs`, but the build failed after failing to find `spa/param/audio/format-utils.h`.
 
-Note for maintainers: Please tag this issue in your PR.
+### Notify maintainers
+@offlinehacker @mirrexagon 
+
+### Metadata
+```console
+~ ❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.45, NixOS, 23.11 (Tapir), 23.11.20230816.caac0eb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/store/hwp2x4k2p6ar2xpzbmjbl278sqxmxv0s-source`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249875
+GitHub: https://github.com/NixOS/nixpkgs/issues/249876
