@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/lxd-agent: init module from distrobuilder generator
-Date: Fri, 18 Aug 2023 02:02:24 +0000
-Message-ID: <248398.r1583714185@nixpkgs.nixlore.dev>
-In-Reply-To: <248398@nixpkgs.nixlore.dev>
-References: <248398@nixpkgs.nixlore.dev>
+Date: Fri, 18 Aug 2023 03:02:21 +0000
+Message-ID: <248398.rc1297936031@nixpkgs.nixlore.dev>
+In-Reply-To: <248398.rc1297905502@nixpkgs.nixlore.dev>
+References: <248398@nixpkgs.nixlore.dev> <248398.rc1297905502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248398#pullrequestreview-1583714185
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248398#discussion_r1297936031
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/virtualisation/lxd-agent.nix b/nixos/modules/virtualisation/lxd-agent.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +    systemd.paths.lxd-agent = {
+> +      enable = true;
+> +      wantedBy = ["multi-user.target"];
+> +      pathConfig.PathExists = "/dev/virtio-ports/org.linuxcontainers.lxd";
+> +    };
+> +  };
+> +
+> +  meta.maintainers = with lib.maintainers; [adamcstephens];
+
+Moved. 
+
+Wouldn't it be quicker to go to the bottom of the file rather than an arbitrary middle point? `let` can be as long or longer than the options/configs.
