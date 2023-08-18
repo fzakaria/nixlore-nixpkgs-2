@@ -1,32 +1,44 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: blender: no path-guided lighting support
-Date: Fri, 18 Aug 2023 08:27:41 +0000
-Message-ID: <249910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] granted: fix packaging and mark as broken
+Date: Fri, 18 Aug 2023 08:30:01 +0000
+Message-ID: <249911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249910
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249911
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-blender supports [path guiding](https://wiki.blender.org/wiki/Reference/Release_Notes/3.4/Cycles#Path_Guiding) for better lighting results since 3.4. the nixos package does not support this, presumably due to missing dependencies (at least that's what the hydra logs make it look like)
+The binaries itself work without any problem. The alias configuration drove me bewildered, even though letting the app writing to my ~/.zshenv to make an alias they want, did not prevent the app asking me again to do the same on shell restart. Very weird packaging and scripts architecture they have.
 
-### Notify maintainers
+Switched to aws-sso.
 
-@veprbl @cillianderoiste 
+I could have been lazy to allocate more time to figure out the issue, but then again it looks to complex to spend time when the other app just works.
 
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.41, NixOS, 23.11 (Tapir), 23.11.20230807.b367b9c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/store/ikmjxacwnd92gy39mrg8gm4fgn2di4kl-source`
-```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/249910
+GitHub: https://github.com/NixOS/nixpkgs/pull/249911
+base-commit: 616242324f221eabbe0b9eb229f5903195508993
