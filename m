@@ -1,19 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-boot-builder.py fails to parse systemd version with Fedora-specific suffix
-Date: Fri, 18 Aug 2023 17:17:38 +0000
-Message-ID: <246195.c1684210144@nixpkgs.nixlore.dev>
-In-Reply-To: <246195@nixpkgs.nixlore.dev>
-References: <246195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update Heroic Games Launcher and dependencies
+Date: Fri, 18 Aug 2023 19:18:37 +0000
+Message-ID: <246288.c1684339782@nixpkgs.nixlore.dev>
+In-Reply-To: <246288@nixpkgs.nixlore.dev>
+References: <246288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246195#issuecomment-1684210144
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246288#issuecomment-1684339782
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the script queries `bootctl status` and finds the first occurrence of `^\W+File:.*/EFI/(?:BOOT|systemd)/.*\.efi \(systemd-boot ([\d.]+[^)]*)\)$`
+@K900 For the Discord RPC patch, why is just disabling the setting in Heroic insufficient?
 
-If Fedora's bootloader happens to be the first that matches, this error is going to happen.
+For the Steam shortcuts patch, what is the problem that fixes?  I'm not familiar with that functionality, so I'm not sure what's going on there.
 
-Relevant code: https://github.com/NixOS/nixpkgs/blob/2f4e3f6fa553264d3b8bcf4d3561c0134b625afa/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L260-L287
+Edit: I just want to understand well enough to leave a comment in the code explaining the patch.
