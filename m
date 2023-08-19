@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openarena: compile from sources
-Date: Sat, 19 Aug 2023 08:09:06 +0000
-Message-ID: <250105.c1684888810@nixpkgs.nixlore.dev>
-In-Reply-To: <250105@nixpkgs.nixlore.dev>
-References: <250105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ioquake3: fix missing `.so` files at startup and clean-up
+Date: Sat, 19 Aug 2023 08:09:07 +0000
+Message-ID: <250100.c1684888817@nixpkgs.nixlore.dev>
+In-Reply-To: <250100@nixpkgs.nixlore.dev>
+References: <250100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250105#issuecomment-1684888810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250100#issuecomment-1684888817
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
