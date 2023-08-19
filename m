@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jaminW55" <jaminW55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2023.7.1 -> 2023.8.1
-Date: Sat, 19 Aug 2023 20:13:22 +0000
-Message-ID: <249966.merged.1692476002@nixpkgs.nixlore.dev>
-In-Reply-To: <249966@nixpkgs.nixlore.dev>
-References: <249966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] added gazou package
+Date: Sat, 19 Aug 2023 20:26:05 +0000
+Message-ID: <250029.rc1299255713@nixpkgs.nixlore.dev>
+In-Reply-To: <250029.rc1299134133@nixpkgs.nixlore.dev>
+References: <250029@nixpkgs.nixlore.dev> <250029.rc1299134133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249966
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250029#discussion_r1299255713
+X-GitHub-Login: jaminW55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de4e9a134575593fc289e23a7e90c36f84c1265e.
+> diff --git a/pkgs/development/tools/gazou/default.nix b/pkgs/development/tools/gazou/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  pname = "gazou";
+> +  version = "0.001-2023-08-18";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kamui-fin";
+> +    repo = "gazou";
+> +    rev = "2114963698c94ec7e8f9023f8b6dbfa8437337de";
+> +    sha256 = "sha256-CiIQNwL+vrCLgmOdPt6OaS0dJfw46lhM9u4hUSlTW5I=";
+
+Addressed.
