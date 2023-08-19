@@ -1,24 +1,17 @@
 From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] added gazou package
-Date: Sat, 19 Aug 2023 22:27:56 +0000
-Message-ID: <250029.rc1299274653@nixpkgs.nixlore.dev>
-In-Reply-To: <250029.patch.182c112b9b63@nixpkgs.nixlore.dev>
-References: <250029@nixpkgs.nixlore.dev> <250029.patch.182c112b9b63@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 22:28:46 +0000
+Message-ID: <250029.r1585763312@nixpkgs.nixlore.dev>
+In-Reply-To: <250029@nixpkgs.nixlore.dev>
+References: <250029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250029#discussion_r1299274653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250029#pullrequestreview-1585763312
 X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/Gazou/default.nix b/pkgs/tools/text/Gazou/default.nix
-> @@ -0,0 +1,29 @@
-> +# gazou.nix
-> +{ lib, stdenv, fetchFromGitHub, cmake, leptonica, pkgconfig, qtbase, qtx11extras, tesseract, wrapQtAppsHook }:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "gazou";
-> +  version = "unstable-2023-05-14";
+Changes requested.
 
-As there are releases available, please add a comment explaining why you use a snapshot.
+You are still missing the entry in the top-level
