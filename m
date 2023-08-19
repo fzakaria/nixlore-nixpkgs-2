@@ -1,40 +1,43 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make-squashfs: Only limit cores to 48 on i686
-Date: Sat, 19 Aug 2023 20:36:51 +0000
-Message-ID: <250248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make-squashfs: Only limit cores to 48 on i686
+Date: Sat, 19 Aug 2023 20:36:52 +0000
+Message-ID: <250248.patch.91dd8b932457@nixpkgs.nixlore.dev>
+In-Reply-To: <250248@nixpkgs.nixlore.dev>
+References: <250248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250248/commits/91dd8b932457a45f08be3d4d355c12cbb1703774
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 There shouldn't be a need to limit it on other systems
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250248
-base-commit: bbfcab42fd6f93f1f45fdd50544735edf79ffe90
+ nixos/lib/make-squashfs.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/make-squashfs.nix b/nixos/lib/make-squashfs.nix
+index d1260a48f229..b7c7078b73b1 100644
+--- a/nixos/lib/make-squashfs.nix
++++ b/nixos/lib/make-squashfs.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, squashfsTools, closureInfo
++{ lib, stdenv, squashfsTools, closureInfo
+ 
+ , # The root directory of the squashfs filesystem is filled with the
+   # closures of the Nix store paths listed here.
+@@ -22,11 +22,13 @@ stdenv.mkDerivation {
+       # for nix-store --load-db.
+       cp $closureInfo/registration nix-path-registration
+ 
++    '' + lib.optionalString stdenv.buildPlatform.is32bit ''
+       # 64 cores on i686 does not work
+       # fails with FATAL ERROR: mangle2:: xz compress failed with error code 5
+       if ((NIX_BUILD_CORES > 48)); then
+         NIX_BUILD_CORES=48
+       fi
++    '' + ''
+ 
+       # Generate the squashfs image.
+       mksquashfs nix-path-registration $(cat $closureInfo/store-paths) $out \
