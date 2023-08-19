@@ -1,17 +1,24 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "jaminW55" <jaminW55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] added gazou package
-Date: Sat, 19 Aug 2023 22:28:46 +0000
-Message-ID: <250029.r1585763312@nixpkgs.nixlore.dev>
-In-Reply-To: <250029@nixpkgs.nixlore.dev>
-References: <250029@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 22:29:39 +0000
+Message-ID: <250029.rc1299274745@nixpkgs.nixlore.dev>
+In-Reply-To: <250029.rc1299274653@nixpkgs.nixlore.dev>
+References: <250029@nixpkgs.nixlore.dev> <250029.rc1299274653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250029#pullrequestreview-1585763312
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250029#discussion_r1299274745
+X-GitHub-Login: jaminW55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/text/Gazou/default.nix b/pkgs/tools/text/Gazou/default.nix
+> @@ -0,0 +1,29 @@
+> +# gazou.nix
+> +{ lib, stdenv, fetchFromGitHub, cmake, leptonica, pkgconfig, qtbase, qtx11extras, tesseract, wrapQtAppsHook }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "gazou";
+> +  version = "unstable-2023-05-14";
 
-You are still missing the entry in the top-level
+Current release does not build properly or have proper support for X11. Verified w/ some community members this was the case as well.
