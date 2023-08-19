@@ -1,84 +1,40 @@
-From: "traxys" <quentin+dev@familleboyer.net>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] djlint: init at 1.32.1
-Date: Sat, 19 Aug 2023 11:40:31 +0000
-Message-ID: <250175.patch.08d84537592b@nixpkgs.nixlore.dev>
-In-Reply-To: <250175@nixpkgs.nixlore.dev>
-References: <250175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: update pdfjs to 3.9.179
+Date: Sat, 19 Aug 2023 11:42:19 +0000
+Message-ID: <250176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175/commits/08d84537592bd541e78622d2101050f9409ef562
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250176
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/djlint/default.nix | 45 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/tools/djlint/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/tools/djlint/default.nix b/pkgs/development/tools/djlint/default.nix
-new file mode 100644
-index 000000000000..ba3e5606d095
---- /dev/null
-+++ b/pkgs/development/tools/djlint/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "djlint";
-+  version = "1.32.1";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "Riverside-Healthcare";
-+    repo = "djlint";
-+    rev = "v${version}";
-+    hash = "sha256-///ZEkVohioloBJn6kxpEK5wmCzMp9ZYeAH1mONOA0E=";
-+  };
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.poetry-core
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    click
-+    colorama
-+    cssbeautifier
-+    html-tag-names
-+    html-void-elements
-+    jsbeautifier
-+    json5
-+    pathspec
-+    pyyaml
-+    regex
-+    tomli
-+    tqdm
-+  ];
-+
-+  pythonImportsCheck = [ "djlint" ];
-+
-+  meta = with lib; {
-+    description = "HTML Template Linter and Formatter. Django - Jinja - Nunjucks - Handlebars - GoLang";
-+    homepage = "https://github.com/Riverside-Healthcare/djlint";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ traxys ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c43fb7f893bb..e23bbd66e584 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17363,6 +17363,8 @@ with pkgs;
- 
-   devspace = callPackage ../development/tools/misc/devspace { };
- 
-+  djlint = callPackage ../development/tools/djlint { };
-+
-   leptosfmt = callPackage ../development/tools/rust/leptosfmt { };
- 
-   maturin = callPackage ../development/tools/rust/maturin {
+Bump pdfjs used inside of qutebrowser.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250176
+base-commit: 4fe4a74fe55fcb512902bbdee59a7fdcc9f7c754
