@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-burn: unstable-2021-04-29 -> unstable-2023-04-13
-Date: Sat, 19 Aug 2023 23:14:06 +0000
-Message-ID: <249554.r1585765931@nixpkgs.nixlore.dev>
-In-Reply-To: <249554@nixpkgs.nixlore.dev>
-References: <249554@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_freecad_0.20.2_=E2=86=92_0.21.0?=
+Date: Sat, 19 Aug 2023 23:16:31 +0000
+Message-ID: <249109.c1685129361@nixpkgs.nixlore.dev>
+In-Reply-To: <249109@nixpkgs.nixlore.dev>
+References: <249109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249554#pullrequestreview-1585765931
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249109#issuecomment-1685129361
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+Out of curiosity, anyone working on this ?
