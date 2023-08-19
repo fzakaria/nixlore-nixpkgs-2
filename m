@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheNexusAvenger" <TheNexusAvenger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pipdeptree: 2.12.0 -> 2.13.0
-Date: Sat, 19 Aug 2023 02:18:10 +0000
-Message-ID: <250079.patch.ad17e14f7132@nixpkgs.nixlore.dev>
-In-Reply-To: <250079@nixpkgs.nixlore.dev>
-References: <250079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grapejuice: 7.8.3 -> 7.14.4
+Date: Sat, 19 Aug 2023 02:20:11 +0000
+Message-ID: <250064.closed.1692411611@nixpkgs.nixlore.dev>
+In-Reply-To: <250064@nixpkgs.nixlore.dev>
+References: <250064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250079/commits/ad17e14f713253f6682116a4fee11f0631163a49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250064
+X-GitHub-Login: TheNexusAvenger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pipdeptree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
-index 43d99563a47c..d248672b170a 100644
---- a/pkgs/development/python-modules/pipdeptree/default.nix
-+++ b/pkgs/development/python-modules/pipdeptree/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "pipdeptree";
--  version = "2.12.0";
-+  version = "2.13.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "tox-dev";
-     repo = "pipdeptree";
-     rev = "refs/tags/${version}";
--    hash = "sha256-4qRMET04JLVuDRfQtv/uQquf76iU00rnsWNaUXj1Gfw=";
-+    hash = "sha256-mblj6SQK/az2al81wMiWXHuyn1+30jfAxrWGv9Nw/gw=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Closed without merging.
