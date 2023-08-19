@@ -1,179 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: symlink manpages to the correct output directory
-Date: Sat, 19 Aug 2023 00:08:50 +0000
-Message-ID: <249932.c1684564197@nixpkgs.nixlore.dev>
-In-Reply-To: <249932@nixpkgs.nixlore.dev>
-References: <249932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.langsmith: 0.0.14 -> 0.0.24
+Date: Sat, 19 Aug 2023 00:17:09 +0000
+Message-ID: <249977.r1585331131@nixpkgs.nixlore.dev>
+In-Reply-To: <249977@nixpkgs.nixlore.dev>
+References: <249977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249932#issuecomment-1684564197
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249977#pullrequestreview-1585331131
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+LGTM, thanks!
 
-- magnetophonDSP.ConstantDetuneChorus
-
-  10 packages failed to build:
-
-- geph.gui
-- imgbrd-grabber
-- iosevka
-- iosevka-comfy.comfy
-- iosevka-comfy.comfy-duo
-- iosevka-comfy.comfy-motion
-- iosevka-comfy.comfy-motion-duo
-- iosevka-comfy.comfy-motion-fixed
-- iosevka-comfy.comfy-wide
-- sitespeed-io
-
-  144 packages built:
-
-- activitywatch
-- ansible-language-server
-- antennas
-- antora
-- ariang
-- assemblyscript
-- audiobookshelf
-- authelia
-- aw-server-rust
-- balanceofsatoshis
-- bibtex-tidy
-- bitwarden
-- bitwarden-cli
-- castnow
-- cdxgen
-- cz-cli
-- deltachat-desktop
-- djot-js
-- docker-compose-language-service
-- documenso
-- dot-language-server
-- eask
-- emscripten
-- epgstation
-- eslint_d
-- faust (faust2)
-- faust2alqt
-- faust2alsa
-- faust2csound
-- faust2firefox
-- faust2jack
-- faust2jackrust
-- faust2jaqt
-- faust2ladspa
-- faust2lv2
-- faust2sc
-- faustPhysicalModeling
-- faustlive
-- filebrowser
-- flood
-- forgejo
-- forgejo.data
-- fx-cast-bridge
-- github-copilot-cli
-- gnomeExtensions.pop-shell
-- google-clasp
-- gtop
-- guitarix
-- haskellPackages.aeson-typescript
-- haskellPackages.aeson-typescript.doc
-- homepage-dashboard
-- hred
-- hueadm
-- husky
-- iosevka-comfy.comfy-fixed
-- iosevka-comfy.comfy-wide-duo
-- iosevka-comfy.comfy-wide-fixed
-- iosevka-comfy.comfy-wide-motion
-- iosevka-comfy.comfy-wide-motion-duo
-- iosevka-comfy.comfy-wide-motion-fixed
-- jellyfin
-- jellyfin-media-player
-- jellyfin-web
-- kapitonov-plugins-pack
-- karma-runner
-- kaufkauflist
-- kavita
-- lineselect
-- lv_img_conv
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- maizzle
-- markdownlint-cli
-- matrix-alertmanager
-- memos
-- mermaid-filter
-- mirakurun
-- mongosh
-- mooSpace
-- moonfire-nvr
-- mpvScripts.webtorrent-mpv-hook
-- mw
-- nest-cli
-- newman
-- node-manta
-- nodehun
-- npm-check
-- ntfy-sh
-- open-music-kontrollers.mephisto
-- open-stage-control
-- osmtogeojson
-- pairdrop
-- paperless-ngx
-- photofield
-- photoprism
-- pnpm-lock-export
-- polaris
-- polaris-web
-- psitransfer
-- pufferpanel
-- pyCA
-- pyCA.dist
-- readability-cli
-- resumed
-- reveal-md
-- semantic-release
-- sharing
-- slskd
-- sunshine
-- swagger-cli
-- tambura
-- terminal-stocks
-- thelounge
-- torq
-- triton
-- twspace-crawler
-- typescript
-- uivonim
-- uptime-kuma
-- vencord
-- vencord-web-extension
-- vieb
-- vimPlugins.YouCompleteMe
-- vsce
-- vscode-extensions.vadimcn.vscode-lldb
-- vscode-langservers-extracted
-- webcord
-- webcord-vencord
-- webtorrent_desktop
-- weylus
-- windmill
-- yarn-lock-converter
-- ycmd
-- zigbee2mqtt
-- zincsearch
-- zrythm
-- zx
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
