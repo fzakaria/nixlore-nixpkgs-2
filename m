@@ -1,71 +1,42 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.17 -> 9.18.18
-Date: Sat, 19 Aug 2023 08:32:41 +0000
-Message-ID: <250135.c1684893441@nixpkgs.nixlore.dev>
-In-Reply-To: <250135@nixpkgs.nixlore.dev>
-References: <250135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vale: 2.28.1 -> 2.28.2
+Date: Sat, 19 Aug 2023 08:34:25 +0000
+Message-ID: <250145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250135#issuecomment-1684893441
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250145
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/errata-ai/vale/compare/v2.28.1...v2.28.2
 
-  53 packages built:
+Changelog: https://github.com/errata-ai/vale/releases/tag/v2.28.2
 
-- acme-sh
-- asn
-- autofs5
-- bashSnippets
-- bind
-- bind.dev
-- dig (bind.dnsutils ,dig.dev ,dig.dnsutils ,dig.host ,dig.lib ,dig.man)
-- host (bind.host ,host.dev ,host.dnsutils ,host.host ,host.lib ,host.man)
-- bind.lib
-- bind.man
-- blueberry
-- check-wmiplus
-- checkSSLCert
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.nemo
-- cinnamon.nemo-fileroller
-- cinnamon.nemo-python
-- cinnamon.nemo-with-extensions
-- cinnamon.nemo.dev
-- cinnamon.pix
-- cinnamon.warpinator
-- cinnamon.xapp
-- cinnamon.xapp.dev
-- cinnamon.xreader
-- cinnamon.xviewer
-- dwm-status
-- freeipa
-- gnome.gnome-nettool
-- hw-probe
-- hypnotix
-- inxi
-- lightdm-slick-greeter
-- monitoring-plugins
-- nmapsi4
-- python310Packages.django-scim2
-- python310Packages.django-scim2.dist
-- python310Packages.xapp
-- python311Packages.django-scim2
-- python311Packages.django-scim2.dist
-- python311Packages.xapp
-- sssd
-- sticky
-- testssl
-- timeshift
-- timeshift-minimal
-- timeshift-unwrapped
-- twa
-- wsl-vpnkit
-- xed-editor
-- xplayer
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250145
+base-commit: 54563b90610b1e6cf5162292acbc61e9bd57dccc
