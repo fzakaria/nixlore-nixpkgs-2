@@ -1,43 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ggshield: init at 1.18.0
-Date: Sat, 19 Aug 2023 16:48:06 +0000
-Message-ID: <250213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.pytest-voluptuous: init at 1.2.0
+Date: Sat, 19 Aug 2023 16:48:07 +0000
+Message-ID: <250213.patch.00d240ed37e5@nixpkgs.nixlore.dev>
+In-Reply-To: <250213@nixpkgs.nixlore.dev>
+References: <250213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250213/commits/00d240ed37e5352bc46c357963c157db5c65487c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Tool to find and fix various types of hardcoded secrets and infrastructure-as-code misconfigurations
-
-https://github.com/GitGuardian/ggshield
-
-Related to #81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250213
-base-commit: 058a0bba89f7db2e95b0ef4ff1f3984d68e2ebcd
+ .../pytest-voluptuous/default.nix             | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-voluptuous/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-voluptuous/default.nix b/pkgs/development/python-modules/pytest-voluptuous/default.nix
+new file mode 100644
+index 000000000000..ce1081e5febf
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-voluptuous/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest
++, pytestCheckHook
++, pythonOlder
++, six
++, voluptuous
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-voluptuous";
++  version = "1.2.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "F-Secure";
++    repo = "pytest-voluptuous";
++    rev = "refs/tags/${version}";
++    hash = "sha256-xdj4qCSSJQI9Rb1WyUYrAg1I5wQ5o6IJyIjJAafP/LY=";
++  };
++
++  buildInputs = [
++    pytest
++  ];
++
++  propagatedBuildInputs = [
++    voluptuous
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    six
++  ];
++
++  pythonImportsCheck = [
++    "pytest_voluptuous"
++  ];
++
++  pytestFlagsArray = [
++    "tests/test_plugin.py"
++  ];
++
++  meta = with lib; {
++    description = "A pytest plugin for asserting data against voluptuous schema";
++    homepage = "https://github.com/F-Secure/pytest-voluptuous";
++    changelog = "https://github.com/F-Secure/pytest-voluptuous/blob/${version}/CHANGELOG.rst";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fc886945258c..5514d43ef5e4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10175,6 +10175,8 @@ self: super: with self; {
+ 
+   pytest-virtualenv = callPackage ../development/python-modules/pytest-virtualenv { };
+ 
++  pytest-voluptuous = callPackage ../development/python-modules/pytest-voluptuous { };
++
+   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
+ 
+   pytest-watch = callPackage ../development/python-modules/pytest-watch { };
