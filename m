@@ -1,42 +1,48 @@
-From: "tanneberger" <tanneberger@users.noreply.github.com>
+From: "revol-xut" <revol-xut@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Netbox added keycloakClientSecret Option
-Date: Sat, 19 Aug 2023 17:55:49 +0000
-Message-ID: <250225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/netbox: add keycloakClientSecret option
+Date: Sat, 19 Aug 2023 17:55:50 +0000
+Message-ID: <250225.patch.f50e8029cbaf@nixpkgs.nixlore.dev>
+In-Reply-To: <250225@nixpkgs.nixlore.dev>
+References: <250225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250225/commits/f50e8029cbaffc0a96c3a11d8f94ba273d9e7ada
 X-GitHub-Login: tanneberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-For single sign on with keycloak the client secret given out by keycloak should be accessible to netbox.
-
-Nixpkgs format was applied
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250225
-base-commit: 9be946f3129e3aec29ff84d3b0230cf6014cdd9c
+ nixos/modules/services/web-apps/netbox.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+index 5f42f42a9af9..6d89ffc2a7b7 100644
+--- a/nixos/modules/services/web-apps/netbox.nix
++++ b/nixos/modules/services/web-apps/netbox.nix
+@@ -169,6 +169,13 @@ in {
+         AUTH_LDAP_FIND_GROUP_PERMS = True
+       '';
+     };
++    keycloakClientSecret = lib.mkOption {
++      type = with lib.types; nullOr path;
++      default = null;
++      description = lib.mdDoc ''
++        File that contains the keycloak client secret.
++      '';
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -227,7 +234,10 @@ in {
+       extraConfig = ''
+         with open("${cfg.secretKeyFile}", "r") as file:
+             SECRET_KEY = file.readline()
+-      '';
++      '' + (lib.optionalString (cfg.keycloakClientSecret != null) ''
++        with open("${cfg.keycloakClientSecret}", "r") as file:
++            SOCIAL_AUTH_KEYCLOAK_SECRET = file.readline()
++      '');
+     };
+ 
+     services.redis.servers.netbox.enable = true;
