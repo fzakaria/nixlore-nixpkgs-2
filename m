@@ -1,38 +1,35 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [staging-next] More misc fixes
-Date: Sat, 19 Aug 2023 14:26:57 +0000
-Message-ID: <250193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.scikit-build-core: skip test that doesn't work with our ninja stub
+Date: Sat, 19 Aug 2023 14:26:58 +0000
+Message-ID: <250193.patch.bb4a69c2ad0c@nixpkgs.nixlore.dev>
+In-Reply-To: <250193@nixpkgs.nixlore.dev>
+References: <250193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250193/commits/bb4a69c2ad0c72965de60d1459ec7b193749d15c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250193
-base-commit: d3b2560b7382d97295baf2a0a0753ab110bf541b
+ .../python-modules/scikit-build-core/default.nix            | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/scikit-build-core/default.nix b/pkgs/development/python-modules/scikit-build-core/default.nix
+index c3fac4ea34df..bf0d3b28c9bb 100644
+--- a/pkgs/development/python-modules/scikit-build-core/default.nix
++++ b/pkgs/development/python-modules/scikit-build-core/default.nix
+@@ -74,6 +74,12 @@ buildPythonPackage rec {
+     "tests/test_setuptools_pep518.py"
+   ];
+ 
++  # Tries to access ninja.__version__ which our stub doesn't have.
++  # FIXME: remove for next cycle
++  disabledTests = [
++    "test_get_ninja_programs_cmake_module"
++  ];
++
+   pythonImportsCheck = [
+     "scikit_build_core"
+   ];
