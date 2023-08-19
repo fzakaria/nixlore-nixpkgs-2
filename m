@@ -1,31 +1,22 @@
-From: "traxys" <quentin+dev@familleboyer.net>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vimPlugins.sg-nvim: update cargoHash
-Date: Sat, 19 Aug 2023 18:42:06 +0000
-Message-ID: <250233.patch.305b0eb2d166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.efmls-configs-nvim: init at 2023-08-19
+Date: Sat, 19 Aug 2023 18:43:43 +0000
+Message-ID: <250233.rc1299239662@nixpkgs.nixlore.dev>
 In-Reply-To: <250233@nixpkgs.nixlore.dev>
 References: <250233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250233/commits/305b0eb2d16600fb0b06bdc0d3210e43f40f0902
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250233#discussion_r1299239662
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+> @@ -95,6 +95,7 @@ mapAliases (with prev; {
+>    neosnippet          = neosnippet-vim;
+>    The_NERD_Commenter  = nerdcommenter;
+>    The_NERD_tree       = nerdtree;
+> +  nvchad-extensions   = throw "nvchad-extensions: plugin has been deleted by upstream"; # Added 2023-08-19
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 010476b35491..68d1648bc73b 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -966,7 +966,7 @@ self: super: {
-         pname = "sg-nvim-rust";
-         inherit (old) version src;
- 
--        cargoHash = "sha256-cMMNur6QKp87Q28JyCH2IMLE3xDVd7Irg9HvJ2AsnZc=";
-+        cargoHash = "sha256-f14cGAGZFs4DG8FBKYDz1NY38TOuENW9Co2fywGc74E=";
- 
-         nativeBuildInputs = [ pkg-config ];
- 
+this will get overwritten by the deprecation, so should be safe to remove, `vimPlugins: resolve github repository redirects` can be squashed (rebased) into this commit as well since it is just sorting
