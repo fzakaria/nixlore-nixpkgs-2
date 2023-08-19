@@ -1,89 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.apricot-select: init at 0.5.0
-Date: Sat, 19 Aug 2023 09:17:20 +0000
-Message-ID: <250148.patch.eed3bdfed936@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.apricot-select: 0.5.0 -> 0.6.1
+Date: Sat, 19 Aug 2023 09:17:21 +0000
+Message-ID: <250148.patch.4e8cabf0a9cd@nixpkgs.nixlore.dev>
 In-Reply-To: <250148@nixpkgs.nixlore.dev>
 References: <250148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250148/commits/eed3bdfed936de8d84f6470f213b5680d093d9d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250148/commits/4e8cabf0a9cdeeb2496d66a27946ea95e1c7843b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apricot-select/default.nix | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/apricot-select/default.nix
+ .../python-modules/apricot-select/default.nix            | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/apricot-select/default.nix b/pkgs/development/python-modules/apricot-select/default.nix
-new file mode 100644
-index 000000000000..be0a87d5a937
---- /dev/null
+index be0a87d5a937..f25cb4f2d91e 100644
+--- a/pkgs/development/python-modules/apricot-select/default.nix
 +++ b/pkgs/development/python-modules/apricot-select/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, numba
-+, numpy
-+, pytestCheckHook
-+, pythonOlder
-+, scikit-learn
-+, scipy
-+, tqdm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "apricot-select";
-+  version = "0.5.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "jmschrei";
-+    repo = "apricot";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-1EQW44SWn8GBrIYl1yhzM5yNRjYKQKBa9eImp8kiXFg=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    numba
-+    numpy
-+    scikit-learn
-+    scipy
-+    tqdm
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "apricot"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module that implements submodular optimization for the purpose of selecting subsets of massive data sets";
-+    homepage = "https://github.com/jmschrei/apricot";
-+    changelog = "https://github.com/jmschrei/apricot/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 884dbeefbc75..9274e16b7a6f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -582,6 +582,8 @@ self: super: with self; {
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, nose
+ , numba
+ , numpy
+ , pytestCheckHook
+@@ -12,7 +13,7 @@
  
-   appthreat-vulnerability-db = callPackage ../development/python-modules/appthreat-vulnerability-db { };
+ buildPythonPackage rec {
+   pname = "apricot-select";
+-  version = "0.5.0";
++  version = "0.6.1";
+   format = "setuptools";
  
-+  apricot-select = callPackage ../development/python-modules/apricot-select { };
-+
-   aprslib = callPackage ../development/python-modules/aprslib { };
+   disabled = pythonOlder "3.7";
+@@ -20,8 +21,9 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "jmschrei";
+     repo = "apricot";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-1EQW44SWn8GBrIYl1yhzM5yNRjYKQKBa9eImp8kiXFg=";
++    # https://github.com/jmschrei/apricot/issues/38
++    rev = "7389a81cfa56a1abff17ffea64c244818c943df4";
++    hash = "sha256-ChfYDlGW7OrLVuVxp/n09zCzSEP9F4/UyOJnh5nIGvk=";
+   };
  
-   apscheduler = callPackage ../development/python-modules/apscheduler { };
+   propagatedBuildInputs = [
+@@ -33,6 +35,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    nose
+     pytestCheckHook
+   ];
+ 
