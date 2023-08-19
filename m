@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.snowflake-connector-python: 3.0.0 -> 3.1.0
-Date: Sat, 19 Aug 2023 16:02:37 +0000
-Message-ID: <250015.r1585685845@nixpkgs.nixlore.dev>
-In-Reply-To: <250015@nixpkgs.nixlore.dev>
-References: <250015@nixpkgs.nixlore.dev>
+Subject: Re: Broken Haskell package `arion-compose` on `haskell-updates` branch
+Date: Sat, 19 Aug 2023 16:03:20 +0000
+Message-ID: <249868.c1685035148@nixpkgs.nixlore.dev>
+In-Reply-To: <249868@nixpkgs.nixlore.dev>
+References: <249868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250015#pullrequestreview-1585685845
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249868#issuecomment-1685035148
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+That's great. I don't normally do these reviews but I think I had something helpful to say anyway. Thanks!
