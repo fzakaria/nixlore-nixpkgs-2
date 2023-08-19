@@ -1,15 +1,16 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] goxlr-utility: init at 0.12.6 (fixes #243701)
-Date: Sat, 19 Aug 2023 12:35:41 +0000
-Message-ID: <249860.r1585636549@nixpkgs.nixlore.dev>
-In-Reply-To: <249860@nixpkgs.nixlore.dev>
-References: <249860@nixpkgs.nixlore.dev>
+Subject: Re: pdf-sign install failure
+Date: Sat, 19 Aug 2023 12:38:36 +0000
+Message-ID: <250046.c1684935148@nixpkgs.nixlore.dev>
+In-Reply-To: <250046@nixpkgs.nixlore.dev>
+References: <250046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249860#pullrequestreview-1585636549
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250046#issuecomment-1684935148
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost prefect!
+Also, just a tip, if you're using flakes, you can run `nix shell .#pdf-sign` from the repo, which allows you to use the actual `nixpkgs` state. It also has autocompletion on the package names.
+(Although this means that running `nix-info` will just give back you channel's info and not the used `nixpkgs` revisions info)
