@@ -1,38 +1,79 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.edk2-pytool-library: 0.16.2 -> 0.17.0
-Date: Sat, 19 Aug 2023 02:22:37 +0000
-Message-ID: <250080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.tinyrecord: init at 0.2.0
+Date: Sat, 19 Aug 2023 02:22:38 +0000
+Message-ID: <250080.patch.9f92f12c8e0f@nixpkgs.nixlore.dev>
+In-Reply-To: <250080@nixpkgs.nixlore.dev>
+References: <250080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250080/commits/9f92f12c8e0fe449ec8aa599584d9bdab3cb743b
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250080
-base-commit: 5eefad900f332c0b87673b42b1db808ef8dd2fbd
+ .../python-modules/tinyrecord/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinyrecord/default.nix
+
+diff --git a/pkgs/development/python-modules/tinyrecord/default.nix b/pkgs/development/python-modules/tinyrecord/default.nix
+new file mode 100644
+index 000000000000..025ffdeefd49
+--- /dev/null
++++ b/pkgs/development/python-modules/tinyrecord/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, tinydb
++}:
++
++buildPythonPackage rec {
++  pname = "tinyrecord";
++  version = "0.2.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "eugene-eeo";
++    repo = "tinyrecord";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-mF4hpHuNyiQ5DurRnyLck5e/Vp26GCLkhD8eeSB4NYs=";
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    tinydb
++  ];
++
++  pytestFlagsArray = [
++    "tests.py"
++  ];
++
++  pythonImportsCheck = [
++    "tinyrecord"
++  ];
++
++  meta = with lib; {
++    description = "Transaction support for TinyDB";
++    homepage = "https://github.com/eugene-eeo/tinyrecord";
++    changelog = "https://github.com/eugene-eeo/tinyrecord/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ nickcao ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f70eb2f4e90e..f12101ff82d7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12702,6 +12702,8 @@ self: super: with self; {
+ 
+   tinyobjloader-py = callPackage ../development/python-modules/tinyobjloader-py { };
+ 
++  tinyrecord = callPackage ../development/python-modules/tinyrecord { };
++
+   tissue = callPackage ../development/python-modules/tissue { };
+ 
+   titlecase = callPackage ../development/python-modules/titlecase { };
