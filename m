@@ -1,46 +1,30 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] honk: 0.9.91 -> 1.0.0
-Date: Sat, 19 Aug 2023 08:01:59 +0000
-Message-ID: <250132.patch.a98ed1813ae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] honk: add `meta.mainProgram` attribute
+Date: Sat, 19 Aug 2023 08:02:00 +0000
+Message-ID: <250132.patch.41b5ccc774d1@nixpkgs.nixlore.dev>
 In-Reply-To: <250132@nixpkgs.nixlore.dev>
 References: <250132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250132/commits/a98ed1813ae6c324fa82a8f6382618dcf0c958ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250132/commits/41b5ccc774d1ea048cfde6cba03a26bb0e080425
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/honk/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/servers/honk/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/servers/honk/default.nix b/pkgs/servers/honk/default.nix
-index cdcc0ddb63ac..74ef1daa2135 100644
+index 74ef1daa2135..ab85abd939b5 100644
 --- a/pkgs/servers/honk/default.nix
 +++ b/pkgs/servers/honk/default.nix
-@@ -2,11 +2,11 @@
- 
- buildGoModule rec {
-   pname = "honk";
--  version = "0.9.91";
-+  version = "1.0.0";
- 
-   src = fetchurl {
-     url = "https://humungus.tedunangst.com/r/honk/d/honk-${version}.tgz";
--    hash = "sha256-+NFWTTMVdngWsC8/EIN2xJC/5C4naaAekk/YoA17wFk=";
-+    hash = "sha256-+0W9HncN+51dRE9bWJU4cAfYOc5bxNAqPe4xY+4UFg0=";
+@@ -42,6 +42,7 @@ buildGoModule rec {
+     description = "An ActivityPub server with minimal setup and support costs.";
+     homepage = "https://humungus.tedunangst.com/r/honk";
+     license = licenses.isc;
++    mainProgram = "honk";
+     maintainers = with maintainers; [ huyngo ];
    };
-   vendorHash = null;
- 
-@@ -14,6 +14,9 @@ buildGoModule rec {
-   nativeBuildInputs = [ installShellFiles ];
-   subPackages = [ "." ];
- 
-+  # This susbtitution is not mandatory. It is only existing to have something
-+  # working out of the box. This value can be overriden by the user, by
-+  # providing the `-viewdir` parameter in the command line.
-   postPatch = ''
-     substituteInPlace honk.go --replace \
-       "var viewDir = \".\"" \
+ }
