@@ -1,92 +1,117 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.pytest-voluptuous: init at 1.2.0
-Date: Sat, 19 Aug 2023 16:48:07 +0000
-Message-ID: <250213.patch.00d240ed37e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ggshield: init at 1.18.0
+Date: Sat, 19 Aug 2023 16:48:08 +0000
+Message-ID: <250213.patch.ea230941cb79@nixpkgs.nixlore.dev>
 In-Reply-To: <250213@nixpkgs.nixlore.dev>
 References: <250213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250213/commits/00d240ed37e5352bc46c357963c157db5c65487c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250213/commits/ea230941cb79d3457e6b052c1d1e907e13e1c98c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-voluptuous/default.nix             | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-voluptuous/default.nix
+ pkgs/tools/security/ggshield/default.nix | 78 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/tools/security/ggshield/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-voluptuous/default.nix b/pkgs/development/python-modules/pytest-voluptuous/default.nix
+diff --git a/pkgs/tools/security/ggshield/default.nix b/pkgs/tools/security/ggshield/default.nix
 new file mode 100644
-index 000000000000..ce1081e5febf
+index 000000000000..3f275875ed48
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-voluptuous/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/tools/security/ggshield/default.nix
+@@ -0,0 +1,78 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, pytest
-+, pytestCheckHook
-+, pythonOlder
-+, six
-+, voluptuous
++, git
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pytest-voluptuous";
-+  version = "1.2.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
++python3.pkgs.buildPythonApplication rec {
++  pname = "ggshield";
++  version = "1.18.0";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "F-Secure";
-+    repo = "pytest-voluptuous";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xdj4qCSSJQI9Rb1WyUYrAg1I5wQ5o6IJyIjJAafP/LY=";
++    owner = "GitGuardian";
++    repo = "ggshield";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-CWWgt2Ec8ChhH+nL6DkGqI3GsR52HforUYaaxSpKgCs=";
 +  };
 +
-+  buildInputs = [
-+    pytest
++  pythonRelaxDeps = true;
++
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++    setuptools
 +  ];
 +
-+  propagatedBuildInputs = [
-+    voluptuous
++  propagatedBuildInputs = with python3.pkgs; [
++    appdirs
++    charset-normalizer
++    click
++    cryptography
++    marshmallow
++    marshmallow-dataclass
++    oauthlib
++    pygitguardian
++    pyjwt
++    python-dotenv
++    pyyaml
++    requests
++    rich
 +  ];
 +
 +  nativeCheckInputs = [
++    git
++  ] ++ (with python3.pkgs; [
++    pyfakefs
++    pytest-mock
++    pytest-voluptuous
 +    pytestCheckHook
-+    six
-+  ];
++    snapshottest
++    vcrpy
++  ]);
 +
 +  pythonImportsCheck = [
-+    "pytest_voluptuous"
++    "ggshield"
 +  ];
 +
-+  pytestFlagsArray = [
-+    "tests/test_plugin.py"
++  disabledTestPaths = [
++    # Don't run functional tests
++    "tests/functional/"
++  ];
++
++  disabledTests = [
++    # No TLS certificate, no .git folder, etc.
++    "test_cache_catches"
++    "test_is_git_dir"
++    "test_is_valid_git_commit_ref"
++    "test_check_git_dir"
++    "test_does_not_fail_if_cache"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A pytest plugin for asserting data against voluptuous schema";
-+    homepage = "https://github.com/F-Secure/pytest-voluptuous";
-+    changelog = "https://github.com/F-Secure/pytest-voluptuous/blob/${version}/CHANGELOG.rst";
-+    license = licenses.asl20;
++    description = "Tool to find and fix various types of hardcoded secrets and infrastructure-as-code misconfigurations";
++    homepage = "https://github.com/GitGuardian/ggshield";
++    changelog = "https://github.com/GitGuardian/ggshield/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fc886945258c..5514d43ef5e4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10175,6 +10175,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3a2e7ac1389..cc95b2bd3225 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8366,6 +8366,8 @@ with pkgs;
  
-   pytest-virtualenv = callPackage ../development/python-modules/pytest-virtualenv { };
+   ggobi = callPackage ../tools/graphics/ggobi { };
  
-+  pytest-voluptuous = callPackage ../development/python-modules/pytest-voluptuous { };
++  ggshield = callPackage ../tools/security/ggshield { };
 +
-   pytest-warnings = callPackage ../development/python-modules/pytest-warnings { };
+   ghost = callPackage ../tools/security/ghost { };
  
-   pytest-watch = callPackage ../development/python-modules/pytest-watch { };
+   ghostunnel = callPackage ../tools/networking/ghostunnel { };
