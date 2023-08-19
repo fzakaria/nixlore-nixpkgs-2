@@ -1,40 +1,47 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vimPlugins.efmls-configs-nvim: init at 2023-08-19
-Date: Sat, 19 Aug 2023 18:42:01 +0000
-Message-ID: <250233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vimPlugins.nvchad-extensions: remove
+Date: Sat, 19 Aug 2023 18:42:02 +0000
+Message-ID: <250233.patch.53b7ecb4945e@nixpkgs.nixlore.dev>
+In-Reply-To: <250233@nixpkgs.nixlore.dev>
+References: <250233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250233/commits/53b7ecb4945e89ce23aa9a230d24f82b31a71a23
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the [efmls-configs-nvim](https://github.com/creativenull/efmls-configs-nvim) vim plugin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The upstream repo has been merged in nvchad-ui
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250233
-base-commit: ab1fe604816c81c5a605ecf4e65309cfcd6106c1
+ pkgs/applications/editors/vim/plugins/deprecated.json  | 4 ++++
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 -
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/deprecated.json b/pkgs/applications/editors/vim/plugins/deprecated.json
+index 473a981c1764..dec498313126 100644
+--- a/pkgs/applications/editors/vim/plugins/deprecated.json
++++ b/pkgs/applications/editors/vim/plugins/deprecated.json
+@@ -19,6 +19,10 @@
+         "date": "2022-10-20",
+         "new": "neodev-nvim"
+     },
++    "nvchad-extensions": {
++      "date": "2023-08-19",
++      "new": "nvchad-ui"
++    },
+     "nvim-bufferline-lua": {
+         "date": "2021-08-22",
+         "new": "bufferline-nvim"
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 60d051b72aca..71a96e3c352a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -265,7 +265,6 @@ https://github.com/vim-scripts/emodeline/,,
+ https://github.com/vim-scripts/errormarker.vim/,,
+ https://github.com/sainnhe/everforest/,,
+ https://github.com/google/executor.nvim/,HEAD,
+-https://github.com/nvchad/extensions/,HEAD,nvchad-extensions
+ https://github.com/jinh0/eyeliner.nvim/,HEAD,
+ https://github.com/fenetikm/falcon/,,
+ https://github.com/brooth/far.vim/,,
