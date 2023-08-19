@@ -1,57 +1,185 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openarena: compile from sources
-Date: Sat, 19 Aug 2023 05:23:00 +0000
-Message-ID: <250105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openarena: compile from sources
+Date: Sat, 19 Aug 2023 05:23:01 +0000
+Message-ID: <250105.patch.758b6fa94ba0@nixpkgs.nixlore.dev>
+In-Reply-To: <250105@nixpkgs.nixlore.dev>
+References: <250105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250105/commits/758b6fa94ba056a54b9cf0fd574232d987b93439
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR:
-
-openarena:
-
-- Compile OpenArena from sources
-- Remove the arch suffix from the binaries (`openarena.x86-64` -> `openarena`, `oa_ded.x86-64` -> `oa_ded`)
 - Add desktop item
 - Use `finalAttrs` pattern
 - Sort attributes and parameters naturally
-- Update licence
+- Update license
 - Add `meta.mainProgram` attribute
-- Add myself in the maintainer list
-
-nixos/openarena:
-
-- add `package` config option
-- remove top-level `with lib;`
-- Adjust paths accordingly in `ExecStart`
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Add `drupol` as maintainer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250105
-base-commit: 7a79430b0ef794cf638df6c24d271f2e83063132
+ pkgs/games/openarena/default.nix | 147 ++++++++++++++++++++++++-------
+ 1 file changed, 113 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
+index 7b1f793895ed..a90a6752ac8b 100644
+--- a/pkgs/games/openarena/default.nix
++++ b/pkgs/games/openarena/default.nix
+@@ -1,43 +1,122 @@
+-{ lib, fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libglvnd, libogg, libvorbis, curl, openal }:
++{ lib
++, fetchzip
++, fetchFromGitHub
++, stdenv
++, fetchpatch
++, copyDesktopItems
++, curl
++, makeBinaryWrapper
++, pkg-config
++, which
++, freetype
++, libglvnd
++, libogg
++, libvorbis
++, libxmp
++, openal
++, SDL2
++, speex
++, makeDesktopItem
++}:
+ 
+-stdenv.mkDerivation {
+-  pname = "openarena";
+-  version = "0.8.8";
++let
++  openarena-maps = fetchzip {
++    name = "openarena-maps";
++    url = "https://download.tuxfamily.org/openarena/rel/088/openarena-0.8.8.zip";
++    hash = "sha256-Rup1n14k9sKcyVFYzFqPYV+BEBCnUNwpnFsnyGrhl20=";
++  };
+ 
+-  src = fetchurl {
+-    name = "openarena.zip";
+-    url = "http://openarena.ws/request.php?4";
+-    sha256 = "0jmc1cmdz1rcvqc9ilzib1kilpwap6v0d331l6q53wsibdzsz3ss";
++  openarena-source = fetchFromGitHub {
++    name = "openarena-source";
++    owner = "OpenArena";
++    repo = "engine";
++    rev = "075cb860a4d2bc43e75e5f506eba7da877708aba";
++    hash = "sha256-ofQKQyS3ti5TSN+zqwPFYuJiB9kvdER6zTWn8yrOpQU=";
+   };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openarena";
++  version = "unstable-2023-03-02";
++
++  srcs = [
++    openarena-source
++    openarena-maps
++  ];
++
++  sourceRoot = "openarena-source";
++
++  patches = [
++    # Fix Makefile `copyFiles` target
++    # Related upstream issue: https://github.com/OpenArena/engine/issues/83
++    (fetchpatch {
++      url = "https://github.com/OpenArena/engine/commit/f2b424bd332e90a1e2592edd21c62bdb8cd05214.patch";
++      hash = "sha256-legiXLtZAeG2t1esiBa37qkAgxPJVM7JLhjpxGUmWCo=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    curl
++    makeBinaryWrapper
++    pkg-config
++    which
++  ];
++
++  buildInputs = [
++    freetype
++    libglvnd
++    libogg
++    libvorbis
++    libxmp
++    openal
++    SDL2
++    speex
++  ];
+ 
+-  nativeBuildInputs = [ pkgs.unzip patchelf makeWrapper];
+-
+-  installPhase = let
+-    gameDir = "$out/openarena-$version";
+-    interpreter = "$(< \"$NIX_CC/nix-support/dynamic-linker\")";
+-    libPath = lib.makeLibraryPath [ SDL libglvnd libogg libvorbis curl openal ];
+-    arch = {
+-      "x86_64-linux" = "x86_64";
+-      "i386-linux" = "i386";
+-    }.${stdenv.hostPlatform.system};
+-  in ''
+-    mkdir -pv $out/bin
+-    cd $out
+-    unzip $src
+-
+-    patchelf --set-interpreter "${interpreter}" "${gameDir}/openarena.${arch}"
+-    patchelf --set-interpreter "${interpreter}" "${gameDir}/oa_ded.${arch}"
+-
+-    makeWrapper "${gameDir}/openarena.${arch}" "$out/bin/openarena" \
+-      --prefix LD_LIBRARY_PATH : "${libPath}"
+-    makeWrapper "${gameDir}/oa_ded.${arch}" "$out/bin/oa_ded"
++  enableParallelBuilding = true;
++
++  makeFlags = [
++    "USE_INTERNAL_LIBS=0"
++    "USE_FREETYPE=1"
++    "USE_OPENAL_DLOPEN=0"
++    "USE_CURL_DLOPEN=0"
++    "ARCH=${stdenv.hostPlatform.linuxArch}"
++  ];
++
++  installTargets = [ "copyfiles" ];
++  installFlags = [ "COPYDIR=$(out)/share/openarena" ];
++
++  preInstall = ''
++    mkdir -p $out/share/openarena
++  '';
++
++  postInstall = ''
++    install -Dm644 misc/quake3.svg $out/share/icons/hicolor/scalable/apps/openarena.svg
++
++    makeWrapper $out/share/openarena/openarena.* $out/bin/openarena
++    makeWrapper $out/share/openarena/oa_ded.* $out/bin/oa_ded
++
++    ln -s ${openarena-maps}/baseoa $out/share/openarena/baseoa
++    ln -s ${openarena-maps}/missionpack $out/share/openarena/missionpack
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "OpenArena";
++      exec = "openarena";
++      icon = "openarena";
++      comment = "A fast-paced 3D first-person shooter, similar to id Software Inc.'s Quake III Arena";
++      desktopName = "openarena";
++      categories = [ "Game" "ActionGame" ];
++    })
++  ];
++
+   meta = {
+-    description = "Crossplatform openarena client";
++    description = "A fast-paced 3D first-person shooter, similar to id Software Inc.'s Quake III Arena";
+     homepage = "http://openarena.ws/";
+-    maintainers = [ lib.maintainers.wyvie ];
+-    platforms = [ "i386-linux" "x86_64-linux" ];
+-    license = lib.licenses.gpl2;
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "openarena";
++    maintainers = with lib.maintainers; [ drupol wyvie ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})
