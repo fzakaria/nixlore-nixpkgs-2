@@ -1,40 +1,32 @@
-From: "zombiezen" <zombiezen@users.noreply.github.com>
+From: "Ross Light" <ross@zombiezen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeromq: update license to LGPL
-Date: Sat, 19 Aug 2023 16:06:54 +0000
-Message-ID: <250205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeromq: update license to LGPL
+Date: Sat, 19 Aug 2023 16:06:55 +0000
+Message-ID: <250205.patch.95af888fe317@nixpkgs.nixlore.dev>
+In-Reply-To: <250205@nixpkgs.nixlore.dev>
+References: <250205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250205/commits/95af888fe317d2d7ef3e8c157b68148eed8f5cdd
 X-GitHub-Login: zombiezen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-zeromq 4.3.4 is [released under the LGPLv3](https://github.com/zeromq/libzmq/blob/v4.3.4/README.md#license). @fpletz 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+zeromq 4.3.4 is [released under the LGPLv3](https://github.com/zeromq/libzmq/blob/v4.3.4/README.md#license).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250205
-base-commit: 65d41fb588abfe78c5f0e29c711484e07ada0046
+ pkgs/development/libraries/zeromq/4.x.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/zeromq/4.x.nix b/pkgs/development/libraries/zeromq/4.x.nix
+index 53b1f2f7431a..9fa429f9a4ca 100644
+--- a/pkgs/development/libraries/zeromq/4.x.nix
++++ b/pkgs/development/libraries/zeromq/4.x.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     branch = "4";
+     homepage = "http://www.zeromq.org";
+     description = "The Intelligent Transport Layer";
+-    license = licenses.gpl3;
++    license = licenses.lgpl3Plus;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ fpletz ];
+   };
