@@ -1,51 +1,21 @@
-From: "hacker1024" <hacker1024@users.sourceforge.net>
+From: "nywilken" <nywilken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitkraken: Respect NIXOS_OZONE_WL
-Date: Sat, 19 Aug 2023 12:06:25 +0000
-Message-ID: <250178.patch.7114357d695a@nixpkgs.nixlore.dev>
-In-Reply-To: <250178@nixpkgs.nixlore.dev>
-References: <250178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 1.9.3 -> 1.9.4
+Date: Sat, 19 Aug 2023 12:08:14 +0000
+Message-ID: <250113.c1684929506@nixpkgs.nixlore.dev>
+In-Reply-To: <250113@nixpkgs.nixlore.dev>
+References: <250113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250178/commits/7114357d695af4c478511278de035ec09647866b
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250113#issuecomment-1684929506
+X-GitHub-Login: nywilken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/gitkraken/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> Since the licence changed between 1.9.3 and 1.9.4, can you update it to BSL
 
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index cedf8791fa79..a3160f1ce3a5 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -2,7 +2,7 @@
- , libXfixes, atk, gtk3, libXrender, pango, gnome, cairo, freetype, fontconfig
- , libX11, libXi, libxcb, libXext, libXcursor, glib, libXScrnSaver, libxkbfile, libXtst
- , nss, nspr, cups, fetchzip, expat, gdk-pixbuf, libXdamage, libXrandr, dbus
--, makeDesktopItem, openssl, wrapGAppsHook, at-spi2-atk, at-spi2-core, libuuid
-+, makeDesktopItem, openssl, wrapGAppsHook, makeShellWrapper, at-spi2-atk, at-spi2-core, libuuid
- , e2fsprogs, krb5, libdrm, mesa, unzip, copyDesktopItems, libxshmfence, libxkbcommon, git
- , libGL, zlib, cacert
- }:
-@@ -106,7 +106,7 @@ let
-       comment = "Graphical Git client from Axosoft";
-     }) ];
- 
--    nativeBuildInputs = [ copyDesktopItems makeWrapper wrapGAppsHook ];
-+    nativeBuildInputs = [ copyDesktopItems (wrapGAppsHook.override { makeWrapper = makeShellWrapper; }) ];
-     buildInputs = [ gtk3 gnome.adwaita-icon-theme ];
- 
-     # avoid double-wrapping
-@@ -124,6 +124,10 @@ let
-       runHook postInstall
-     '';
- 
-+    preFixup = ''
-+      gappsWrapperArgs+=(--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}")
-+    '';
-+
-     postFixup = ''
-       pushd $out/share/${pname}
-       for file in gitkraken chrome-sandbox chrome_crashpad_handler; do
+Hi @QJoly I'm a maintainer over on Packer. Thanks for making Packer available as a NixOS package. The license change takes affect starting with the next minor release, which will be 1.10.0. The 1.9.x releases should all still be under the MPL-2.0 license. 
+
+Do you have an example of documentation or license info indicating a license difference between 1.9.3 and 1.9.4? 
+
+I can assure you the license between the two release should be the same. But if you are seeing information indicating that it is not please let me know so that we can investigate further.
