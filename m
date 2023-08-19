@@ -1,15 +1,27 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "luizirber" <luizirber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsi686Linux.ffmpeg_5
-Date: Fri, 18 Aug 2023 07:11:32 +0000
-Message-ID: <231024.c1683458082@nixpkgs.nixlore.dev>
-In-Reply-To: <231024@nixpkgs.nixlore.dev>
-References: <231024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sourmash: init at 4.8.3
+Date: Sat, 19 Aug 2023 01:39:59 +0000
+Message-ID: <230596.rc1298987217@nixpkgs.nixlore.dev>
+In-Reply-To: <230596.rc1297930690@nixpkgs.nixlore.dev>
+References: <230596@nixpkgs.nixlore.dev> <230596.rc1297930690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231024#issuecomment-1683458082
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/230596#discussion_r1298987217
+X-GitHub-Login: luizirber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For root causing, work backwards from around http://git.ffmpeg.org/gitweb/ffmpeg.git/blob/963937e408fc68b5925f938a253cfff1d506f784:/tests/ref/vsynth/vsynth2-rv10.
+> diff --git a/pkgs/development/python-modules/sourmash/default.nix b/pkgs/development/python-modules/sourmash/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    "test_compare_no_such_file"
+> +    "test_do_sourmash_index_multiscaled_rescale_fail"
+> +    "test_metagenome_kreport_out_fail"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Quickly search, compare, and analyze genomic and metagenomic data sets";
+> +    homepage = "https://sourmash.bio";
+
+fixed!
