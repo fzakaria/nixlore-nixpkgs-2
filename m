@@ -1,27 +1,31 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] goxlr-utility: init at 0.12.6 (fixes #243701)
-Date: Sat, 19 Aug 2023 11:29:49 +0000
-Message-ID: <249860.rc1299174815@nixpkgs.nixlore.dev>
-In-Reply-To: <249860.rc1299169459@nixpkgs.nixlore.dev>
-References: <249860@nixpkgs.nixlore.dev> <249860.rc1299169459@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 11:31:42 +0000
+Message-ID: <249860.rc1299175049@nixpkgs.nixlore.dev>
+In-Reply-To: <249860.patch.a9365b9c098a@nixpkgs.nixlore.dev>
+References: <249860@nixpkgs.nixlore.dev> <249860.patch.a9365b9c098a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249860#discussion_r1299174815
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249860#discussion_r1299175049
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/audio/goxlr-utility/default.nix b/pkgs/tools/audio/goxlr-utility/default.nix
-> @@ -0,0 +1,70 @@
+> @@ -0,0 +1,63 @@
 > [...]
-> +    install -Dm644 "README.md" "$out/share/doc/${pname}/README.md"
-> +    install -Dm644 "LICENSE" "$out/share/licenses/${pname}/LICENSE"
-> +    install -Dm644 "LICENSE-3RD-PARTY" "$out/share/licenses/${pname}/LICENSE-3RD-PARTY"
+> +  postInstall = ''
+> +    install -Dm644 "50-goxlr.rules" "$out/etc/udev/rules.d/50-goxlr.rules"
 > +
-> +    mkdir -p $out/completions/
-> +    find target -name 'goxlr-*.bash' -exec cp "{}" $out/completions/  \;
-> +    find target -name 'goxlr-*.fish' -exec cp "{}" $out/completions/  \;
-> +    find target -name '_goxlr-*' -exec cp "{}" $out/completions/  \;
+> +    install -Dm644 "daemon/resources/goxlr-utility.png" "$out/share/icons/hicolor/48x48/apps/goxlr-utility.png"
+> +    install -Dm644 "daemon/resources/goxlr-utility.svg" "$out/share/icons/hicolor/scalable/apps/goxlr-utility.svg"
+> +    install -Dm644 "daemon/resources/goxlr-utility-large.png" "$out/share/pixmaps/goxlr-utility.png"
+> +    install -Dm644 "daemon/resources/goxlr-utility.desktop" "$out/share/applications/goxlr-utility.desktop"
+> +    sed -i -e "s#/usr/bin#$out/bin#g" -e "s#goxlr-launcher#goxlr-daemon#" "$out/share/applications/goxlr-utility.desktop"
 
-Instead of to `$out` at all? I think I was considering it at some point but wasn't sure if it was more idiomatic to copy them as well or not. Current version removes the copies, does it look like what you intended?
+Maybe it'd be better to use `substituteInPlace`? This way you'd get at least a warning if the substitution fails in future update:
+
+```
+substituteStream(): WARNING: pattern '$pattern' doesn't match anything in $description
+```
