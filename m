@@ -1,43 +1,49 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.8.7 -> 3.9.1
-Date: Sat, 19 Aug 2023 08:15:35 +0000
-Message-ID: <250136.patch.41a9cc792fd8@nixpkgs.nixlore.dev>
-In-Reply-To: <250136@nixpkgs.nixlore.dev>
-References: <250136@nixpkgs.nixlore.dev>
+Subject: Bpftune crashes when suspending
+Date: Sat, 19 Aug 2023 08:17:16 +0000
+Message-ID: <250137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250136/commits/41a9cc792fd8278f2ec9ee421df7e9235e1e4e76
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250137
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.8.7...v3.9.1
+### Describe the bug
+When the computer suspends bpftune crashes.
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.9.1
+### Steps To Reproduce
+Press the power button to suspend the laptop.
+The bpftune service stops.
+
+### Additional context
+```
+❯ journalctl -u bpftune.service
+Aug 19 10:10:50 nixos-dell systemd[1]: Started BPF-based auto-tuning of system parameters.
+Aug 19 10:10:50 nixos-dell bpftune[7957]: bpftune works fully
+Aug 19 10:10:50 nixos-dell bpftune[7957]: bpftune supports per-netns policy (via netns cookie)
+Aug 19 10:11:41 nixos-dell bpftune[7957]: ring_buffer__poll: Interrupted system call
+Aug 19 10:11:43 nixos-dell systemd[1]: bpftune.service: Deactivated successfully.
+Aug 19 10:11:43 nixos-dell systemd[1]: bpftune.service: Consumed 4.180s CPU time, no IO, no IP traffic.
+
+```
+### Notify maintainers
+
+ @NickCao
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.8, NixOS, 23.11 (Tapir), 23.11.20230805.5faab29`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - nixpkgs: `/run/current-system/nixpkgs`
+
+```
+
 ---
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 0aba0169fb28..547ffa814c87 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.8.7";
-+  version = "3.9.1";
-   format = "pyproject";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-WfOLDTwmHPfg4UkrPC7gvDNJtAorrateQ4W59NmhdHc=";
-+    hash = "sha256-XXmqDZJ5rjoBarhIYlzC2O9jf97SWJiILWLsHDgM78Q=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/250137
