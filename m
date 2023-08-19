@@ -1,73 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] etlegacy: fix and refactor
-Date: Sat, 19 Aug 2023 20:36:55 +0000
-Message-ID: <250249@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] etlegacy: remove unused `runCommand` argument
+Date: Sat, 19 Aug 2023 20:36:56 +0000
+Message-ID: <250249.patch.51824a08f328@nixpkgs.nixlore.dev>
+In-Reply-To: <250249@nixpkgs.nixlore.dev>
+References: <250249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249/commits/51824a08f3289f771594db0cf6b700392b2c0cf4
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-
-I'm unable to run `etlegacy` on my machine, I get the following error log:
-```
-❯ etl.x86_64
-tty]*** buffer overflow detected ***: terminated
-*** buffer overflow detected ***: terminated
-DOUBLE SIGNAL FAULT: Received signal 6, exiting...
-*** buffer overflow detected ***: terminated
-DOUBLE SIGNAL FAULT: Received signal 6, exiting...
-*** buffer overflow detected ***: terminated
-DOUBLE SIGNAL FAULT: Received signal 6, exiting...
-*** buffer overflow detected ***: terminated
-DOUBLE SIGNAL FAULT: Received signal 6, exiting...
-...
-DOUBLE SIGNAL FAULT: Received signal 6, exiting...
-*** buffer overflow detected ***: terminated
-DOUBLE SIGNAL FAULT: Received signal 6, exiting...
-*** buffer overflow detected ***: terminated
-fish: Job 1, 'etl.x86_64' terminated by signal SIGSEGV (Address boundary error)
-~ ✘
-```
-This PR:
-
-- [x] Added the `etl` and `etlded` binaries
-- [x] Disable `fortify` to have fully working binaries and fix the aforementioned issue
-- [x] Remove unused `runCommand` argument
-- [x] Add myself as maintainer
-- [x] Reduce amount of local vars
-- [x] Refactor `fetchAsset` function
-- [x] Build server and client
-- [x] Update `cmakeFlags` and change default install directories
-
-Ping @ashleyghooper
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250249
-base-commit: bceafd3a3ad0494c87922993a271606acabccf3d
+ pkgs/games/etlegacy/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
+index deb10bf3842e..7c9863fcef97 100644
+--- a/pkgs/games/etlegacy/default.nix
++++ b/pkgs/games/etlegacy/default.nix
+@@ -5,7 +5,6 @@
+   writeScriptBin,
+   fetchFromGitHub,
+   fetchurl,
+-  runCommand,
+   cmake,
+   git,
+   glew,
