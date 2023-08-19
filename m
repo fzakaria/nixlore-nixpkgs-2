@@ -1,19 +1,19 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writeDarwinBundle: use binary wrapper
-Date: Sat, 19 Aug 2023 07:31:03 +0000
-Message-ID: <249268.c1684879559@nixpkgs.nixlore.dev>
-In-Reply-To: <249268@nixpkgs.nixlore.dev>
-References: <249268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biber{,-ms}: misc biber fixes
+Date: Sat, 19 Aug 2023 07:58:58 +0000
+Message-ID: <249108.r1585609514@nixpkgs.nixlore.dev>
+In-Reply-To: <249108@nixpkgs.nixlore.dev>
+References: <249108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249268#issuecomment-1684879559
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249108#pullrequestreview-1585609514
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Instead of using a binary wrapper, does setting `LSArchitecturePriority` in the info.plist to `stdenv.hostPlatform.darwinArch` and `LSRequiresNativeExecution` to `true` work to run it natively when using a script-based wrapper?
+Approved.
 
-@reckenrode From my testing, this doesn't work and at least one other person online had this same experience:
+This fixes the licensing issues uncovered in #247798. I haven't tested it, but the diff looks fine.
 
-https://stackoverflow.com/a/68208374
+Reviewed-by: apfelkuchen6 <apfelkuchen6@users.noreply.github.com>
