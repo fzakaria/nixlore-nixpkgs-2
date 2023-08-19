@@ -1,8 +1,8 @@
 From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] get_iplayer: corrected bugfix
-Date: Sat, 19 Aug 2023 13:20:49 +0000
-Message-ID: <250028.reopened.1692451249@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 13:39:24 +0000
+Message-ID: <250028.closed.1692452364@nixpkgs.nixlore.dev>
 In-Reply-To: <250028@nixpkgs.nixlore.dev>
 References: <250028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
