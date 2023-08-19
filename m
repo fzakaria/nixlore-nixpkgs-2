@@ -1,24 +1,17 @@
 From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rofi-rbw: 1.1.0 -> 1.2.0
-Date: Sat, 19 Aug 2023 09:15:46 +0000
-Message-ID: <248543.c1684901522@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 09:22:20 +0000
+Message-ID: <248543.r1585619441@nixpkgs.nixlore.dev>
 In-Reply-To: <248543@nixpkgs.nixlore.dev>
 References: <248543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248543#issuecomment-1684901522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248543#pullrequestreview-1585619441
 X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- rofi-rbw
-- rofi-rbw-wayland
-- rofi-rbw-wayland.dist
-- rofi-rbw-x11
-- rofi-rbw-x11.dist
-- rofi-rbw.dist
+Reviewed-by: equirosa <equirosa@users.noreply.github.com>
