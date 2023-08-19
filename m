@@ -1,73 +1,84 @@
 From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.html-void-elements: init at 0.1.0
-Date: Sat, 19 Aug 2023 11:40:30 +0000
-Message-ID: <250175.patch.cb936ef04107@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] djlint: init at 1.32.1
+Date: Sat, 19 Aug 2023 11:40:31 +0000
+Message-ID: <250175.patch.08d84537592b@nixpkgs.nixlore.dev>
 In-Reply-To: <250175@nixpkgs.nixlore.dev>
 References: <250175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175/commits/cb936ef04107de448bf96d82c70ec255e0f8e4e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175/commits/08d84537592bd541e78622d2101050f9409ef562
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../html-void-elements/default.nix            | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/html-void-elements/default.nix
+ pkgs/development/tools/djlint/default.nix | 45 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/tools/djlint/default.nix
 
-diff --git a/pkgs/development/python-modules/html-void-elements/default.nix b/pkgs/development/python-modules/html-void-elements/default.nix
+diff --git a/pkgs/development/tools/djlint/default.nix b/pkgs/development/tools/djlint/default.nix
 new file mode 100644
-index 000000000000..bef3d9208026
+index 000000000000..ba3e5606d095
 --- /dev/null
-+++ b/pkgs/development/python-modules/html-void-elements/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/tools/djlint/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, poetry-core
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "html-void-elements";
-+  version = "0.1.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "djlint";
++  version = "1.32.1";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
 +    owner = "Riverside-Healthcare";
-+    repo = "html-void-elements";
-+    rev = version;
-+    hash = "sha256-Q5OEczTdgCCyoOsKv3MKRE3w4t/qyPG4YKbF19jlC88=";
++    repo = "djlint";
++    rev = "v${version}";
++    hash = "sha256-///ZEkVohioloBJn6kxpEK5wmCzMp9ZYeAH1mONOA0E=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    python3.pkgs.poetry-core
 +  ];
 +
-+  # has no tests
-+  doCheck = false;
++  propagatedBuildInputs = with python3.pkgs; [
++    click
++    colorama
++    cssbeautifier
++    html-tag-names
++    html-void-elements
++    jsbeautifier
++    json5
++    pathspec
++    pyyaml
++    regex
++    tomli
++    tqdm
++  ];
 +
-+  pythonImportsCheck = [ "HtmlVoidElements" ];
++  pythonImportsCheck = [ "djlint" ];
 +
 +  meta = with lib; {
-+    description = "List of HTML void tag names";
-+    homepage = "https://github.com/Riverside-Healthcare/html-void-elements";
++    description = "HTML Template Linter and Formatter. Django - Jinja - Nunjucks - Handlebars - GoLang";
++    homepage = "https://github.com/Riverside-Healthcare/djlint";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ traxys ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a8d31fb8c712..147ae2f425a0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4948,6 +4948,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c43fb7f893bb..e23bbd66e584 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17363,6 +17363,8 @@ with pkgs;
  
-   html-text = callPackage ../development/python-modules/html-text { };
+   devspace = callPackage ../development/tools/misc/devspace { };
  
-+  html-void-elements = callPackage ../development/python-modules/html-void-elements { };
++  djlint = callPackage ../development/tools/djlint { };
 +
-   htseq = callPackage ../development/python-modules/htseq { };
+   leptosfmt = callPackage ../development/tools/rust/leptosfmt { };
  
-   httmock = callPackage ../development/python-modules/httmock { };
+   maturin = callPackage ../development/tools/rust/maturin {
