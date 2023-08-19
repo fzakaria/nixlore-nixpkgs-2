@@ -1,17 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 2.4.18 -> 2.4.19
-Date: Sat, 19 Aug 2023 17:00:49 +0000
-Message-ID: <250141.r1585698051@nixpkgs.nixlore.dev>
-In-Reply-To: <250141@nixpkgs.nixlore.dev>
-References: <250141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: make main update script slightly more robust
+Date: Sat, 19 Aug 2023 17:13:29 +0000
+Message-ID: <250179.r1585699095@nixpkgs.nixlore.dev>
+In-Reply-To: <250179@nixpkgs.nixlore.dev>
+References: <250179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250141#pullrequestreview-1585698051
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250179#pullrequestreview-1585699095
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
