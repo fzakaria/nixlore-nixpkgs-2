@@ -1,50 +1,75 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: fix `lsp_2_1_0_0` and `hls-plugin-api` on `haskell-updates`
-Date: Sat, 19 Aug 2023 04:00:59 +0000
-Message-ID: <250095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix Haskell packages `lsp_2_1_0_0` and `hls-plugin-api`
+Date: Sat, 19 Aug 2023 04:01:00 +0000
+Message-ID: <250095.patch.f2fbf1e56be2@nixpkgs.nixlore.dev>
+In-Reply-To: <250095@nixpkgs.nixlore.dev>
+References: <250095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250095/commits/f2fbf1e56be256ba5dc63597f8259e4107199203
 X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/250091
-
-Fix `hls-plugin-api` and `lsp_2_1_0_0`
-
-Tested with
 ```
 nix build .#haskellPackages.hls-plugin-api
 
 nix build .#haskellPackages.lsp_2_1_0_0
 ```
-Possibly also fixes `ghcide`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+both work now
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250095
-base-commit: f6d36e44ca1ee957ce6f1c130c9c68f10bf00f5d
+ .../development/haskell-modules/hackage-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 1e26097db52e..fc16b3cc87f7 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -148464,7 +148464,7 @@ self: {
+     ({ mkDerivation, aeson, base, co-log-core, containers, criterion
+      , data-default, deepseq, dependent-map, dependent-sum, Diff, dlist
+      , extra, filepath, ghc, hashable, hls-graph, hw-fingertree, lens
+-     , lens-aeson, lsp, lsp-types, megaparsec, mtl, opentelemetry
++     , lens-aeson, lsp_2_1_0_0, lsp-types_2_0_1_1, megaparsec, mtl, opentelemetry
+      , optparse-applicative, prettyprinter, random, random-fu
+      , regex-tdfa, row-types, stm, tasty, tasty-hunit, tasty-quickcheck
+      , tasty-rerun, text, time, transformers, unix, unliftio
+@@ -148477,16 +148477,16 @@ self: {
+        libraryHaskellDepends = [
+          aeson base co-log-core containers data-default dependent-map
+          dependent-sum Diff dlist extra filepath ghc hashable hls-graph
+-         hw-fingertree lens lens-aeson lsp megaparsec mtl opentelemetry
++         hw-fingertree lens lens-aeson lsp_2_1_0_0 megaparsec mtl opentelemetry
+          optparse-applicative prettyprinter regex-tdfa row-types stm text
+          time transformers unix unliftio unordered-containers
+        ];
+        testHaskellDepends = [
+-         base containers lsp-types tasty tasty-hunit tasty-quickcheck
++         base containers lsp-types_2_0_1_1 tasty tasty-hunit tasty-quickcheck
+          tasty-rerun text
+        ];
+        benchmarkHaskellDepends = [
+-         base criterion deepseq lsp-types random random-fu
++         base criterion deepseq lsp-types_2_0_1_1 random random-fu
+        ];
+        description = "Haskell Language Server API for plugin communication";
+        license = lib.licenses.asl20;
+@@ -190968,7 +190968,7 @@ self: {
+   "lsp_2_1_0_0" = callPackage
+     ({ mkDerivation, aeson, async, attoparsec, base, bytestring
+      , co-log-core, containers, data-default, directory, exceptions
+-     , filepath, hashable, hspec, hspec-discover, lens, lsp-types, mtl
++     , filepath, hashable, hspec, hspec-discover, lens, lsp-types_2_0_1_1, mtl
+      , prettyprinter, random, row-types, sorted-list, stm, temporary
+      , text, text-rope, transformers, unliftio-core
+      , unordered-containers, uuid
+@@ -190981,7 +190981,7 @@ self: {
+        isExecutable = true;
+        libraryHaskellDepends = [
+          aeson async attoparsec base bytestring co-log-core containers
+-         data-default directory exceptions filepath hashable lens lsp-types
++         data-default directory exceptions filepath hashable lens lsp-types_2_0_1_1
+          mtl prettyprinter random row-types sorted-list stm temporary text
+          text-rope transformers unliftio-core unordered-containers uuid
+        ];
