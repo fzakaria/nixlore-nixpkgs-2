@@ -1,55 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typst-lsp: 0.9.3 -> 0.9.4
-Date: Sat, 19 Aug 2023 18:14:43 +0000
-Message-ID: <250226.patch.dc97e0f13223@nixpkgs.nixlore.dev>
-In-Reply-To: <250226@nixpkgs.nixlore.dev>
-References: <250226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchMavenDeps: add missing pre/post runHooks
+Date: Sat, 19 Aug 2023 18:17:58 +0000
+Message-ID: <250227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250226/commits/dc97e0f1322309aa2ba338beb0ea4784dce55642
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250227
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nvarner/typst-lsp/compare/v0.9.3...v0.9.4
+## Description of changes
 
-Changelog: https://github.com/nvarner/typst-lsp/releases/tag/v0.9.4
+Add missing pre/post runHooks to fetchMavenDeps.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/language-servers/typst-lsp/Cargo.lock  | 2 +-
- pkgs/development/tools/language-servers/typst-lsp/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/language-servers/typst-lsp/Cargo.lock b/pkgs/development/tools/language-servers/typst-lsp/Cargo.lock
-index e88ca86b615d..45443db84b5b 100644
---- a/pkgs/development/tools/language-servers/typst-lsp/Cargo.lock
-+++ b/pkgs/development/tools/language-servers/typst-lsp/Cargo.lock
-@@ -3267,7 +3267,7 @@ dependencies = [
- 
- [[package]]
- name = "typst-lsp"
--version = "0.9.3"
-+version = "0.9.4"
- dependencies = [
-  "anyhow",
-  "async-compression",
-diff --git a/pkgs/development/tools/language-servers/typst-lsp/default.nix b/pkgs/development/tools/language-servers/typst-lsp/default.nix
-index 5435deed6eff..e6f20062d39f 100644
---- a/pkgs/development/tools/language-servers/typst-lsp/default.nix
-+++ b/pkgs/development/tools/language-servers/typst-lsp/default.nix
-@@ -7,13 +7,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typst-lsp";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "nvarner";
-     repo = "typst-lsp";
-     rev = "v${version}";
--    hash = "sha256-maLiwM3ruCAf5qTv5Kky60eCdlpAp6JVKK6/E6vLVEw=";
-+    hash = "sha256-qbmNZFXg+XaDkHdBA3dU0ICKovEQrl7AAcMkElMLbMA=";
-   };
- 
-   cargoLock = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/250227
+base-commit: ca3c9ac9f4cdd4bea19f592b32bb59b74ab7d783
