@@ -1,111 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.pygitguardian: init at 1.9.0
-Date: Sat, 19 Aug 2023 16:48:09 +0000
-Message-ID: <250213.patch.5beb8ab767bf@nixpkgs.nixlore.dev>
-In-Reply-To: <250213@nixpkgs.nixlore.dev>
-References: <250213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gotosocial: 0.10.0->0.11.0
+Date: Sat, 19 Aug 2023 16:49:04 +0000
+Message-ID: <250214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250213/commits/5beb8ab767bf479e1afa3dd5d8174e01dbbac073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250214
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pygitguardian/default.nix  | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygitguardian/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pygitguardian/default.nix b/pkgs/development/python-modules/pygitguardian/default.nix
-new file mode 100644
-index 000000000000..9eff24633034
---- /dev/null
-+++ b/pkgs/development/python-modules/pygitguardian/default.nix
-@@ -0,0 +1,72 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, marshmallow
-+, marshmallow-dataclass
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, responses
-+, setuptools
-+, typing-extensions
-+, vcrpy
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pygitguardian";
-+  version = "1.9.0";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "GitGuardian";
-+    repo = "py-gitguardian";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-lDs2H5GUf3fhTSX+20dD0FNW2oirkgQQk5t7GKSnKe4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    marshmallow
-+    marshmallow-dataclass
-+    requests
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    vcrpy
-+    responses
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pygitguardian"
-+  ];
-+
-+  disabledTests = [
-+    # Tests require an API key
-+    "test_health_check"
-+    "test_multi_content_scan"
-+    "test_content_scan_exceptions"
-+    "test_multi_content_exceptions"
-+    "test_content_scan"
-+    "test_extra_headers"
-+    "test_multiscan_parameters"
-+    "test_quota_overview"
-+    "test_versions_from_headers"
-+    "test_create_honeytoken"
-+    "test_create_jwt"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library to access the GitGuardian API";
-+    homepage = "https://github.com/GitGuardian/py-gitguardian";
-+    changelog = "https://github.com/GitGuardian/py-gitguardian/blob/${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5514d43ef5e4..1ac473815c2a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9032,6 +9032,8 @@ self: super: with self; {
- 
-   pygit2 = callPackage ../development/python-modules/pygit2 { };
- 
-+  pygitguardian = callPackage ../development/python-modules/pygitguardian { };
-+
-   pygithub = callPackage ../development/python-modules/pygithub { };
- 
-   pyglet = callPackage ../development/python-modules/pyglet { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250214
+base-commit: ca3c9ac9f4cdd4bea19f592b32bb59b74ab7d783
