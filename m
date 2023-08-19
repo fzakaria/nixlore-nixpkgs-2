@@ -1,41 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] risor: 0.13.0 -> 0.14.0
-Date: Sat, 19 Aug 2023 21:15:46 +0000
-Message-ID: <250254.patch.397f008615c3@nixpkgs.nixlore.dev>
-In-Reply-To: <250254@nixpkgs.nixlore.dev>
-References: <250254@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.furo: 2023.7.26 -> 2023.9.10
+Date: Sat, 19 Aug 2023 21:25:17 +0000
+Message-ID: <250255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250254/commits/397f008615c33ca78cd597c9bf1f936c7de6ba38
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250255
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/risor-io/risor/compare/v0.13.0...v0.14.0
+## Description of changes
+https://github.com/pradyunsg/furo/releases/tag/2023.08.17
+https://github.com/pradyunsg/furo/releases/tag/2023.08.19
+https://github.com/pradyunsg/furo/releases/tag/2023.09.10
 
-Changelog: https://github.com/risor-io/risor/releases/tag/v0.14.0
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/risor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/risor/default.nix b/pkgs/development/interpreters/risor/default.nix
-index ac7ba0805f96..61753ba2b99e 100644
---- a/pkgs/development/interpreters/risor/default.nix
-+++ b/pkgs/development/interpreters/risor/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "risor";
--  version = "0.13.0";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "risor-io";
-     repo = "risor";
-     rev = "v${version}";
--    hash = "sha256-lalT9kwq0+y3xaYAcl/DqcwGXE27lNuL1DCr1wEE8ZE=";
-+    hash = "sha256-QhXIwFrApSkWY2YYYGlojKsByNA2xpyVTm0SpYWB/Ds=";
-   };
- 
-   vendorHash = "sha256-diAbQwnlhMm43ZlLKq3llMl9mO3sIkc80aCI5UDn7F4=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/250255
+base-commit: b606ebb35508204f7330ed9f3cf1303d3e639d8e
