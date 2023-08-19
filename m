@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-rapidjson: 1.9 -> 1.10
-Date: Tue, 15 Aug 2023 23:33:05 +0000
-Message-ID: <228169.merged.1692142385@nixpkgs.nixlore.dev>
-In-Reply-To: <228169@nixpkgs.nixlore.dev>
-References: <228169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luksroot: fix issue when yubikey is detached during boot process
+Date: Sat, 19 Aug 2023 08:55:06 +0000
+Message-ID: <228144.c1684897476@nixpkgs.nixlore.dev>
+In-Reply-To: <228144@nixpkgs.nixlore.dev>
+References: <228144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228169
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/228144#issuecomment-1684897476
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fb07f6d0fbf656c419239a142c59261a5f67b1f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/66
