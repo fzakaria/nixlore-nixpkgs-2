@@ -1,17 +1,17 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update Heroic Games Launcher and dependencies
-Date: Sat, 19 Aug 2023 09:40:12 +0000
-Message-ID: <246288.r1585621076@nixpkgs.nixlore.dev>
-In-Reply-To: <246288@nixpkgs.nixlore.dev>
-References: <246288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.05] matrix-hookshot: 4.0.0 -> 4.4.1
+Date: Sat, 19 Aug 2023 13:46:53 +0000
+Message-ID: <246513.c1684947261@nixpkgs.nixlore.dev>
+In-Reply-To: <246513@nixpkgs.nixlore.dev>
+References: <246513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246288#pullrequestreview-1585621076
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246513#issuecomment-1684947261
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: equirosa <equirosa@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2567
