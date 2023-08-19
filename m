@@ -1,42 +1,77 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.ml-dtypes: unpin build dependencies
-Date: Sat, 19 Aug 2023 21:49:09 +0000
-Message-ID: <250261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.ml-dtypes: unpin build dependencies
+Date: Sat, 19 Aug 2023 21:49:10 +0000
+Message-ID: <250261.patch.5b7aa076a5f1@nixpkgs.nixlore.dev>
+In-Reply-To: <250261@nixpkgs.nixlore.dev>
+References: <250261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250261/commits/5b7aa076a5f1509b4dd9bac895f6a81780e81249
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Also disable some failing tests on aarch64-darwin.
-
-This will help this package build once we switch from `pip` to [`build`](https://pypa-build.readthedocs.io/en/latest/). It looks like upstream chooses to pin these dependencies to their minor version, but it's a lot to keep it up to date in nixpkgs, so I chose to unpin it in a postPatch instead of fetching patches from upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250261
-base-commit: 7c75694db9ddc92bbcc60dc3de8c435eb1185c88
+ .../python-modules/ml-dtypes/default.nix      | 29 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+index c329196d51de..8c6a79d84d6c 100644
+--- a/pkgs/development/python-modules/ml-dtypes/default.nix
++++ b/pkgs/development/python-modules/ml-dtypes/default.nix
+@@ -1,12 +1,14 @@
+-{ lib
++{ stdenv
++, lib
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
+-, setuptools
+-, pybind11
++, absl-py
+ , numpy
++, pybind11
+ , pytestCheckHook
+-, absl-py
++, setuptools
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+@@ -27,9 +29,18 @@ buildPythonPackage rec {
+     fetchSubmodules = true;
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'numpy~=' 'numpy>=' \
++      --replace 'pybind11~=' 'pybind11>=' \
++      --replace 'setuptools~=' 'setuptools>='
++  '';
++
+   nativeBuildInputs = [
+-    setuptools
++    numpy
+     pybind11
++    setuptools
++    wheel
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -47,6 +58,14 @@ buildPythonPackage rec {
+     rm -rf ./ml_dtypes
+   '';
+ 
++  disabledTests = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++    # These tests have expected RuntimeWarning: invalid value encountered in cast
++    # that have not been ignored yet upstream
++    "testArgmax_bfloat16"
++    "testArgmin_bfloat16"
++    "testRoundTripToNumpy_bfloat16"
++  ];
++
+   pythonImportsCheck = [
+     "ml_dtypes"
+   ];
