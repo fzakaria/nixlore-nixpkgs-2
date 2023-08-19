@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmospwd: init at 5.1
-Date: Sat, 19 Aug 2023 18:42:55 +0000
-Message-ID: <249457.merged.1692470575@nixpkgs.nixlore.dev>
-In-Reply-To: <249457@nixpkgs.nixlore.dev>
-References: <249457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefox-{beta,devedition}-{bin-}unwrapped: 117.0b5 -> 117.0b9
+Date: Sat, 19 Aug 2023 19:53:51 +0000
+Message-ID: <249131.merged.1692474831@nixpkgs.nixlore.dev>
+In-Reply-To: <249131@nixpkgs.nixlore.dev>
+References: <249131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249457
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249131
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 058a0bba89f7db2e95b0ef4ff1f3984d68e2ebcd.
+Merged into master as 8482fe2b11b3b9e207153ddf5dad14f0c2529ed6.
