@@ -1,120 +1,39 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grapejuice: use upstream installation script
-Date: Sat, 19 Aug 2023 00:20:26 +0000
-Message-ID: <250064.patch.b33de2708f7e@nixpkgs.nixlore.dev>
-In-Reply-To: <250064@nixpkgs.nixlore.dev>
-References: <250064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 6.0.1 -> 6.1.0
+Date: Sat, 19 Aug 2023 00:28:09 +0000
+Message-ID: <250065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250064/commits/b33de2708f7edfaac2f6d9c3fea72912fe17b9ec
-X-GitHub-Login: TheNexusAvenger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250065
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/brinkervii/grapejuice/-/blob/master/src/grapejuice_packaging/builders/linux_package_builder.py
----
- pkgs/games/grapejuice/default.nix | 56 +++++++++++++++----------------
- 1 file changed, 28 insertions(+), 28 deletions(-)
+## Description of changes
+Changes: https://github.com/streamlink/streamlink/releases/tag/6.1.0
 
-diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
-index bd1c7218e793..9d401cb6162d 100644
---- a/pkgs/games/grapejuice/default.nix
-+++ b/pkgs/games/grapejuice/default.nix
-@@ -15,6 +15,7 @@
- , wine
- , glxinfo
- , xrandr
-+, bash
- }:
- 
- python3Packages.buildPythonApplication rec  {
-@@ -39,6 +40,7 @@ python3Packages.buildPythonApplication rec  {
-     cairo
-     gettext
-     gtk3
-+    bash
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -57,7 +59,6 @@ python3Packages.buildPythonApplication rec  {
-   dontWrapGApps = true;
- 
-   makeWrapperArgs = [
--    "\${gappsWrapperArgs[@]}"
-     "--prefix PATH : ${lib.makeBinPath [ xdg-user-dirs wine winetricks pciutils glxinfo xrandr ]}"
-     # make xdg-open overrideable at runtime
-     "--suffix PATH : ${lib.makeBinPath [ xdg-utils ]}"
-@@ -77,7 +78,7 @@ python3Packages.buildPythonApplication rec  {
-       --replace \$GRAPEJUICE_EXECUTABLE "$out/bin/grapejuice" \
-       --replace \$PLAYER_ICON "grapejuice-roblox-player"
- 
--    substituteInPlace src/grapejuice_common/assets/desktop/roblox-studio.desktop \
-+    substituteInPlace src/grapejuice_common/assets/desktop/roblox-studio.desktop src/grapejuice_common/assets/desktop/roblox-studio-auth.desktop \
-       --replace \$GRAPEJUICE_EXECUTABLE "$out/bin/grapejuice" \
-       --replace \$STUDIO_ICON "grapejuice-roblox-studio"
- 
-@@ -87,38 +88,37 @@ python3Packages.buildPythonApplication rec  {
-     substituteInPlace src/grapejuice_common/models/settings_model.py \
-       --replace 'default_wine_home: Optional[str] = ""' 'default_wine_home: Optional[str] = "${wine}"'
- 
--    # Removed in 7.10.3. Required to set up the binary files.
--   substituteInPlace setup.py \
--      --replace 'install_requires=install_requires(),' 'install_requires=install_requires(),
--        entry_points={
--            "console_scripts": [
--                "grapejuice=grapejuice.cli.main:easy_install_main",
--                "grapejuice-gui=grapejuice.cli.gui:easy_install_main"
--            ]
--        },'
-+    substituteInPlace src/grapejuice_packaging/builders/linux_package_builder.py \
-+      --replace '"--no-dependencies",' '"--no-dependencies", "--no-build-isolation",'
-+
-+    substituteInPlace src/grapejuice_packaging/packaging_resources/bin/grapejuice src/grapejuice_packaging/packaging_resources/bin/grapejuice-gui \
-+      --replace "/usr/bin/env python3" "${python3Packages.python.interpreter}"
-   '';
- 
--  postInstall = ''
--    mkdir -p "$out/share/icons" "$out/share/applications" "$out/share/mime/packages"
--    cp -r src/grapejuice_common/assets/desktop/* $out/share/applications/
--    cp -r src/grapejuice_common/assets/icons $out/share/
--    cp src/grapejuice_common/assets/mime_xml/*.xml $out/share/mime/packages/
-+  installPhase = ''
-+    runHook preInstall
-+
-+    PYTHONPATH=$(pwd)/src:$PYTHONPATH python3 -m grapejuice_packaging linux_package
-+
-+    mkdir -p "$out" "$out/${python3Packages.python.sitePackages}"
-+    tar -xvf ./dist/linux_package/grapejuice-''${version}.tar.gz --strip-components=1 -C "$out"
- 
--    # compile locales (*.po -> *.mo)
--    # from https://gitlab.com/brinkervii/grapejuice/-/blob/master/src/grapejuice_common/util/mo_util.py
--    LOCALE_DIR="$out/share/locale"
--    PO_DIR="src/grapejuice_common/assets/po"
--    LINGUAS_FILE="src/grapejuice_common/assets/po/LINGUAS"
-+    mv "$out/lib/python3/dist-packages/"* "$out/${python3Packages.python.sitePackages}"
-+    rmdir --ignore-fail-on-non-empty -p "$out/lib/python3/dist-packages"
-+
-+    runHook postInstall
-+  '';
- 
--    for lang in $(<"$LINGUAS_FILE") # extract langs from LINGUAS_FILE
--    do
--      po_file="$PO_DIR/$lang.po"
--      mo_file_dir="$LOCALE_DIR/$lang/LC_MESSAGES"
-+  postFixup = ''
-+    patchShebangs "$out/bin/grapejuice{,-gui}"
- 
--      mkdir -p $mo_file_dir
-+    buildPythonPath "$out $pythonPath"
- 
--      mo_file="$mo_file_dir/grapejuice.mo"
--      msgfmt $po_file -o $mo_file # msgfmt from gettext
-+    for bin in grapejuice grapejuice-gui; do
-+    wrapProgram "$out/bin/$bin" \
-+      --prefix PYTHONPATH : "$PYTHONPATH:$(toPythonPath $out)" \
-+      ''${makeWrapperArgs[@]} \
-+      ''${gappsWrapperArgs[@]}
-     done
-   '';
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250065
+base-commit: 2f9286912cb215969ece465147badf6d07aa43fe
