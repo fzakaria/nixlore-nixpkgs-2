@@ -1,21 +1,17 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] packer: 1.9.3 -> 1.9.4
-Date: Sat, 19 Aug 2023 12:25:21 +0000
-Message-ID: <250113.r1585635639@nixpkgs.nixlore.dev>
-In-Reply-To: <250113@nixpkgs.nixlore.dev>
-References: <250113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python310Packages.paddlepaddle: init at 2.5.0
+Date: Sat, 19 Aug 2023 12:28:28 +0000
+Message-ID: <250115.c1684933443@nixpkgs.nixlore.dev>
+In-Reply-To: <250115@nixpkgs.nixlore.dev>
+References: <250115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250113#pullrequestreview-1585635639
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250115#issuecomment-1684933443
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The update of licence isn't required for this version.
-
-Sorry for my error.
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+@natsukium Thanks for the review.
+I've commited those directly, and will just squash those together to retain your attribution when merging.
+Let me know if there is anything else of course.
