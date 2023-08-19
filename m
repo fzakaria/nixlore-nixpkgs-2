@@ -1,117 +1,111 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ggshield: init at 1.18.0
-Date: Sat, 19 Aug 2023 16:48:08 +0000
-Message-ID: <250213.patch.ea230941cb79@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.pygitguardian: init at 1.9.0
+Date: Sat, 19 Aug 2023 16:48:09 +0000
+Message-ID: <250213.patch.5beb8ab767bf@nixpkgs.nixlore.dev>
 In-Reply-To: <250213@nixpkgs.nixlore.dev>
 References: <250213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250213/commits/ea230941cb79d3457e6b052c1d1e907e13e1c98c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250213/commits/5beb8ab767bf479e1afa3dd5d8174e01dbbac073
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ggshield/default.nix | 78 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/tools/security/ggshield/default.nix
+ .../python-modules/pygitguardian/default.nix  | 72 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pygitguardian/default.nix
 
-diff --git a/pkgs/tools/security/ggshield/default.nix b/pkgs/tools/security/ggshield/default.nix
+diff --git a/pkgs/development/python-modules/pygitguardian/default.nix b/pkgs/development/python-modules/pygitguardian/default.nix
 new file mode 100644
-index 000000000000..3f275875ed48
+index 000000000000..9eff24633034
 --- /dev/null
-+++ b/pkgs/tools/security/ggshield/default.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/development/python-modules/pygitguardian/default.nix
+@@ -0,0 +1,72 @@
 +{ lib
++, buildPythonPackage
 +, fetchFromGitHub
-+, git
-+, python3
++, marshmallow
++, marshmallow-dataclass
++, pytestCheckHook
++, pythonOlder
++, requests
++, responses
++, setuptools
++, typing-extensions
++, vcrpy
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "ggshield";
-+  version = "1.18.0";
++buildPythonPackage rec {
++  pname = "pygitguardian";
++  version = "1.9.0";
 +  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "GitGuardian";
-+    repo = "ggshield";
++    repo = "py-gitguardian";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-CWWgt2Ec8ChhH+nL6DkGqI3GsR52HforUYaaxSpKgCs=";
++    hash = "sha256-lDs2H5GUf3fhTSX+20dD0FNW2oirkgQQk5t7GKSnKe4=";
 +  };
 +
-+  pythonRelaxDeps = true;
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
++  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    appdirs
-+    charset-normalizer
-+    click
-+    cryptography
++  propagatedBuildInputs = [
 +    marshmallow
 +    marshmallow-dataclass
-+    oauthlib
-+    pygitguardian
-+    pyjwt
-+    python-dotenv
-+    pyyaml
 +    requests
-+    rich
++    typing-extensions
 +  ];
 +
 +  nativeCheckInputs = [
-+    git
-+  ] ++ (with python3.pkgs; [
-+    pyfakefs
-+    pytest-mock
-+    pytest-voluptuous
 +    pytestCheckHook
-+    snapshottest
 +    vcrpy
-+  ]);
-+
-+  pythonImportsCheck = [
-+    "ggshield"
++    responses
 +  ];
 +
-+  disabledTestPaths = [
-+    # Don't run functional tests
-+    "tests/functional/"
++  pythonImportsCheck = [
++    "pygitguardian"
 +  ];
 +
 +  disabledTests = [
-+    # No TLS certificate, no .git folder, etc.
-+    "test_cache_catches"
-+    "test_is_git_dir"
-+    "test_is_valid_git_commit_ref"
-+    "test_check_git_dir"
-+    "test_does_not_fail_if_cache"
++    # Tests require an API key
++    "test_health_check"
++    "test_multi_content_scan"
++    "test_content_scan_exceptions"
++    "test_multi_content_exceptions"
++    "test_content_scan"
++    "test_extra_headers"
++    "test_multiscan_parameters"
++    "test_quota_overview"
++    "test_versions_from_headers"
++    "test_create_honeytoken"
++    "test_create_jwt"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Tool to find and fix various types of hardcoded secrets and infrastructure-as-code misconfigurations";
-+    homepage = "https://github.com/GitGuardian/ggshield";
-+    changelog = "https://github.com/GitGuardian/ggshield/blob/${version}/CHANGELOG.md";
++    description = "Library to access the GitGuardian API";
++    homepage = "https://github.com/GitGuardian/py-gitguardian";
++    changelog = "https://github.com/GitGuardian/py-gitguardian/blob/${version}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3a2e7ac1389..cc95b2bd3225 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8366,6 +8366,8 @@ with pkgs;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5514d43ef5e4..1ac473815c2a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9032,6 +9032,8 @@ self: super: with self; {
  
-   ggobi = callPackage ../tools/graphics/ggobi { };
+   pygit2 = callPackage ../development/python-modules/pygit2 { };
  
-+  ggshield = callPackage ../tools/security/ggshield { };
++  pygitguardian = callPackage ../development/python-modules/pygitguardian { };
 +
-   ghost = callPackage ../tools/security/ghost { };
+   pygithub = callPackage ../development/python-modules/pygithub { };
  
-   ghostunnel = callPackage ../tools/networking/ghostunnel { };
+   pyglet = callPackage ../development/python-modules/pyglet { };
