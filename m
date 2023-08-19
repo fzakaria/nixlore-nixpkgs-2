@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calc: 2.14.1.6 -> 2.14.3.5
-Date: Sat, 19 Aug 2023 22:37:26 +0000
-Message-ID: <249221.merged.1692484646@nixpkgs.nixlore.dev>
-In-Reply-To: <249221@nixpkgs.nixlore.dev>
-References: <249221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.25.1 -> 1.25.2
+Date: Sat, 19 Aug 2023 22:38:59 +0000
+Message-ID: <249536.merged.1692484739@nixpkgs.nixlore.dev>
+In-Reply-To: <249536@nixpkgs.nixlore.dev>
+References: <249536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249221
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249536
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aea9afbc0f93296fc16e46529c114edd3a05fe11.
+Merged into master as 835975d37cf841ca68d2c97881692e5520b89dc1.
