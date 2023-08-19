@@ -1,17 +1,15 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 2.5.4 -> 3.0.0
-Date: Sat, 19 Aug 2023 11:50:24 +0000
-Message-ID: <250171.r1585632359@nixpkgs.nixlore.dev>
-In-Reply-To: <250171@nixpkgs.nixlore.dev>
-References: <250171@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: julia_19
+Date: Sat, 19 Aug 2023 11:54:05 +0000
+Message-ID: <250172.c1684926873@nixpkgs.nixlore.dev>
+In-Reply-To: <250172@nixpkgs.nixlore.dev>
+References: <250172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250171#pullrequestreview-1585632359
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250172#issuecomment-1684926873
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+The failure is also reproducible on hydra: https://hydra.nixos.org/job/nixpkgs/trunk/julia_19.aarch64-linux, looks like the flaky tests that have been plaguing us for a long time.
