@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: more protobuf downgrades
-Date: Sat, 19 Aug 2023 07:17:48 +0000
-Message-ID: <249995.merged.1692429468@nixpkgs.nixlore.dev>
-In-Reply-To: <249995@nixpkgs.nixlore.dev>
-References: <249995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yaml-cpp: 0.7.0 -> 0.8.0
+Date: Sat, 19 Aug 2023 07:20:13 +0000
+Message-ID: <249947.c1684876742@nixpkgs.nixlore.dev>
+In-Reply-To: <249947@nixpkgs.nixlore.dev>
+References: <249947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249995
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249947#issuecomment-1684876742
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2eeb7391e562b120f26041f810a4da60afb19c91.
+I think we should wait for https://github.com/AcademySoftwareFoundation/OpenColorIO/pull/1823 then.
