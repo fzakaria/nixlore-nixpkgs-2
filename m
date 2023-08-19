@@ -1,41 +1,60 @@
-From: "Ludovico Piero" <ludovicopiero@pm.me>
+From: "peterbecich" <peterbecich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-shell-extension-impatience: unstable-2022-03-26 -> unstable-2023-04-04
-Date: Sat, 19 Aug 2023 03:27:31 +0000
-Message-ID: <250090.patch.e3fbb8ac71af@nixpkgs.nixlore.dev>
-In-Reply-To: <250090@nixpkgs.nixlore.dev>
-References: <250090@nixpkgs.nixlore.dev>
+Subject: Broken Haskell package `lsp_2_1_0_0` on `master`
+Date: Sat, 19 Aug 2023 03:28:11 +0000
+Message-ID: <250091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250090/commits/e3fbb8ac71afa25ef8ddd9de3f5e38c34428b9c1
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250091
+X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/impatience/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Describe the bug
+```
+       > Configuring lsp-2.1.0.0...
+       > CallStack (from HasCallStack):
+       >   withMetadata, called at libraries/Cabal/Cabal/src/Distribution/Simple/Utils.hs:370:14 in Cabal-3.8.1.0:Distribution.Simple.Utils
+       > Error: Setup: Encountered missing or private dependencies:
+       > lsp-types >=2.0.1 && <2.1
+       >
+       For full logs, run 'nix log /nix/store/jr04a76caf59g3cciczn62z9161ls5j4-lsp-2.1.0.0.drv'.
 
-diff --git a/pkgs/desktops/gnome/extensions/impatience/default.nix b/pkgs/desktops/gnome/extensions/impatience/default.nix
-index 559b5edf0a3f..5d56d6756855 100644
---- a/pkgs/desktops/gnome/extensions/impatience/default.nix
-+++ b/pkgs/desktops/gnome/extensions/impatience/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, glib }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "gnome-shell-extension-impatience";
--  version = "unstable-2022-03-26";
-+  version = "unstable-2023-04-04";
- 
-   src = fetchFromGitHub {
-     owner = "timbertson";
-     repo = "gnome-shell-impatience";
--    rev = "cf7c0bb8776af9a16e4ae114df0cc65869fb669d";
--    sha256 = "sha256-z/pZxSEFELtg7kueS2i6gN1+VbN0m4mxc34pOCMak5g=";
-+    rev = "0f961b860040ba0f7bbb51ebbaece7db29787313";
-+    hash = "sha256-c15zZC9xc0nq8NdnP0gjayMmnD8GyHFV8oZaD4LyR7w=";
-   };
- 
-   buildInputs = [
+
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+nix build nixpkgs/master#haskellPackages.lsp_2_1_0_0
+
+```
+### Expected behavior
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+No maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+
+$ nix-shell -p nix-info --run "nix-info -m"                  
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.0-11-amd64, Debian GNU/Linux, 12 (bookworm), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(peterbecich): `"nixos, nixpkgs"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/peterbecich/.nix-defexpr/channels/nixpkgs`
+
+
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250091
