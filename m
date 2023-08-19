@@ -1,22 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/influxdb2: add provisioning and nixos tests
-Date: Sat, 19 Aug 2023 15:17:40 +0000
-Message-ID: <249502.c1685026630@nixpkgs.nixlore.dev>
-In-Reply-To: <249502@nixpkgs.nixlore.dev>
-References: <249502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vengi-tools: 0.0.25 -> 0.0.26
+Date: Sat, 19 Aug 2023 15:51:24 +0000
+Message-ID: <249381.rc1299214133@nixpkgs.nixlore.dev>
+In-Reply-To: <249381.rc1296154748@nixpkgs.nixlore.dev>
+References: <249381@nixpkgs.nixlore.dev> <249381.rc1296154748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502#issuecomment-1685026630
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249381#discussion_r1299214133
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Summary of the last update:
+> diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
+> @@ -92,19 +100,19 @@ stdenv.mkDerivation rec {
+> [...]
+>      '';
+> -    homepage = "https://mgerhardy.github.io/vengi/";
+> -    downloadPage = "https://github.com/mgerhardy/vengi/releases";
+> -    license = [ licenses.mit licenses.cc-by-sa-30 ];
+> -    maintainers = with maintainers; [ fgaz ];
+> -    platforms = platforms.all;
+> +    maintainers = with lib.maintainers; [ fgaz ];
+> +    platforms = lib.platforms.all;
 
-- Switched to suggested configuration schema
-- I've switched to using an external python script that is utilizing influxdb-client and applies the desired state which is passed via json.
-- For now, I've removed provisioning of remotes and replications from the scope of this PR, because it will require more work (the library has the capability but doesn't contain all required classes to do so easily). Maybe for a future PR.
-- Added extensive testing
-- Shortly mention this change in the release notes
-- Rebased on master
+Thanks!
