@@ -1,40 +1,39 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cartridges: 2.1.1 -> 2.2.1
-Date: Sat, 19 Aug 2023 05:40:47 +0000
-Message-ID: <250108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cartridges: 2.1.1 -> 2.2.1
+Date: Sat, 19 Aug 2023 05:40:48 +0000
+Message-ID: <250108.patch.bc2634e5fbfd@nixpkgs.nixlore.dev>
+In-Reply-To: <250108@nixpkgs.nixlore.dev>
+References: <250108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250108/commits/bc2634e5fbfd27c115a7197e11bce38338538514
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/kra-mo/cartridges/compare/v2.1.1...v2.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250108
-base-commit: 50a4d6349c0e6a3610608f23bd66b2d0aaa47d2f
+ pkgs/applications/misc/cartridges/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/cartridges/default.nix b/pkgs/applications/misc/cartridges/default.nix
+index ad95480c642e..319d0a39be38 100644
+--- a/pkgs/applications/misc/cartridges/default.nix
++++ b/pkgs/applications/misc/cartridges/default.nix
+@@ -12,13 +12,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cartridges";
+-  version = "2.1.1";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "kra-mo";
+     repo = "cartridges";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-jycTLKTHKhxd4t+3NB23Tf1oAvqiDHHsNmS6uLikgGA=";
++    sha256 = "sha256-LCO3GSRNi1alP9rRwBAfVAF49i4FmhsMOG9LW4PGB3s=";
+   };
+ 
+   buildInputs = [
