@@ -1,10 +1,12 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "Lucas Savva" <lucas@m1cr0man.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/acme: Better error handling
-Date: Sat, 19 Aug 2023 21:43:08 +0000
-Message-ID: <250260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/acme: Better error handling
+Date: Sat, 19 Aug 2023 21:43:09 +0000
+Message-ID: <250260.patch.ffc9bf1882d5@nixpkgs.nixlore.dev>
+In-Reply-To: <250260@nixpkgs.nixlore.dev>
+References: <250260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250260/commits/ffc9bf1882d52ff5643fb6de2b6abbc1c5f4741c
 X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,28 +18,160 @@ apply some retry logic with backoff.
 
 Also wrapped the unwrapped add-a curl which
 was causing some fails.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250260
-base-commit: 3569a56280e8afba7c10f9171dac71ff882ff1c1
+ nixos/tests/acme.nix | 71 +++++++++++++++++++++++++-------------------
+ 1 file changed, 41 insertions(+), 30 deletions(-)
+
+diff --git a/nixos/tests/acme.nix b/nixos/tests/acme.nix
+index a4f00be887be..31015029c6eb 100644
+--- a/nixos/tests/acme.nix
++++ b/nixos/tests/acme.nix
+@@ -407,7 +407,6 @@ in {
+     ''
+       import time
+ 
+-
+       TOTAL_RETRIES = 20
+ 
+ 
+@@ -428,6 +427,16 @@ in {
+ 
+               return retries + 1
+ 
++          def protect(self, func):
++              def wrapper(*args, retries: int = 0, **kwargs):
++                  try:
++                      return func(*args, **kwargs)
++                  except Exception as err:
++                      retries = self.handle_fail(retries, err.args)
++                      return wrapper(*args, retries=retries, **kwargs)
++
++              return wrapper
++
+ 
+       backoff = BackoffTracker()
+ 
+@@ -437,11 +446,13 @@ in {
+           # quickly switch between derivations
+           root_specs = "/tmp/specialisation"
+           node.execute(
+-            f"test -e {root_specs}"
+-            f" || ln -s $(readlink /run/current-system)/specialisation {root_specs}"
++              f"test -e {root_specs}"
++              f" || ln -s $(readlink /run/current-system)/specialisation {root_specs}"
+           )
+ 
+-          switcher_path = f"/run/current-system/specialisation/{name}/bin/switch-to-configuration"
++          switcher_path = (
++              f"/run/current-system/specialisation/{name}/bin/switch-to-configuration"
++          )
+           rc, _ = node.execute(f"test -e '{switcher_path}'")
+           if rc > 0:
+               switcher_path = f"/tmp/specialisation/{name}/bin/switch-to-configuration"
+@@ -465,8 +476,9 @@ in {
+               actual_issuer = node.succeed(
+                   f"openssl x509 -noout -issuer -in /var/lib/acme/{cert_name}/{fname}"
+               ).partition("=")[2]
+-              print(f"{fname} issuer: {actual_issuer}")
+-              assert issuer.lower() in actual_issuer.lower()
++              assert (
++                  issuer.lower() in actual_issuer.lower()
++              ), f"{fname} issuer mismatch. Expected {issuer} got {actual_issuer}"
+ 
+ 
+       # Ensure cert comes before chain in fullchain.pem
+@@ -484,19 +496,21 @@ in {
+           assert False
+ 
+ 
+-      def check_connection(node, domain, retries=0):
++      @backoff.protect
++      def check_connection(node, domain):
+           result = node.succeed(
+               "openssl s_client -brief -verify 2 -CAfile /tmp/ca.crt"
+               f" -servername {domain} -connect {domain}:443 < /dev/null 2>&1"
+           )
+ 
+           for line in result.lower().split("\n"):
+-              if "verification" in line and "error" in line:
+-                  retries = backoff.handle_fail(retries, f"Failed to connect to https://{domain}")
+-                  return check_connection(node, domain, retries)
++              assert not (
++                  "verification" in line and "error" in line
++              ), f"Failed to connect to https://{domain}"
+ 
+ 
+-      def check_connection_key_bits(node, domain, bits, retries=0):
++      @backoff.protect
++      def check_connection_key_bits(node, domain, bits):
+           result = node.succeed(
+               "openssl s_client -CAfile /tmp/ca.crt"
+               f" -servername {domain} -connect {domain}:443 < /dev/null"
+@@ -504,12 +518,11 @@ in {
+           )
+           print("Key type:", result)
+ 
+-          if bits not in result:
+-              retries = backoff.handle_fail(retries, f"Did not find expected number of bits ({bits}) in key")
+-              return check_connection_key_bits(node, domain, bits, retries)
++          assert bits in result, f"Did not find expected number of bits ({bits}) in key"
+ 
+ 
+-      def check_stapling(node, domain, retries=0):
++      @backoff.protect
++      def check_stapling(node, domain):
+           # Pebble doesn't provide a full OCSP responder, so just check the URL
+           result = node.succeed(
+               "openssl s_client -CAfile /tmp/ca.crt"
+@@ -518,20 +531,20 @@ in {
+           )
+           print("OCSP Responder URL:", result)
+ 
+-          if "${caDomain}:4002" not in result.lower():
+-              retries = backoff.handle_fail(retries, "OCSP Stapling check failed")
+-              return check_stapling(node, domain, retries)
++          assert "${caDomain}:4002" in result.lower(), "OCSP Stapling check failed"
+ 
+ 
+-      def download_ca_certs(node, retries=0):
+-          exit_code, _ = node.execute("curl https://${caDomain}:15000/roots/0 > /tmp/ca.crt")
+-          exit_code_2, _ = node.execute(
+-              "curl https://${caDomain}:15000/intermediate-keys/0 >> /tmp/ca.crt"
+-          )
++      @backoff.protect
++      def download_ca_certs(node):
++          node.succeed("curl https://${caDomain}:15000/roots/0 > /tmp/ca.crt")
++          node.succeed("curl https://${caDomain}:15000/intermediate-keys/0 >> /tmp/ca.crt")
++
+ 
+-          if exit_code + exit_code_2 > 0:
+-              retries = backoff.handle_fail(retries, "Failed to connect to pebble to download root CA certs")
+-              return download_ca_certs(node, retries)
++      @backoff.protect
++      def set_a_record(node):
++          node.succeed(
++              'curl --data \'{"host": "${caDomain}", "addresses": ["${nodes.acme.networking.primaryIPAddress}"]}\' http://${dnsServerIP nodes}:8055/add-a'
++          )
+ 
+ 
+       start_all()
+@@ -539,9 +552,7 @@ in {
+       dnsserver.wait_for_unit("pebble-challtestsrv.service")
+       client.wait_for_unit("default.target")
+ 
+-      client.succeed(
+-          'curl --data \'{"host": "${caDomain}", "addresses": ["${nodes.acme.networking.primaryIPAddress}"]}\' http://${dnsServerIP nodes}:8055/add-a'
+-      )
++      set_a_record(client)
+ 
+       acme.systemctl("start network-online.target")
+       acme.wait_for_unit("network-online.target")
+@@ -638,7 +649,7 @@ in {
+           webserver.wait_for_unit("acme-finished-lego.example.test.target")
+           webserver.wait_for_unit("nginx.service")
+           webserver.succeed("echo HENLO && systemctl cat nginx.service")
+-          webserver.succeed("test \"$(stat -c '%U' /var/lib/acme/* | uniq)\" = \"root\"")
++          webserver.succeed('test "$(stat -c \'%U\' /var/lib/acme/* | uniq)" = "root"')
+           check_connection(client, "a.example.test")
+           check_connection(client, "lego.example.test")
+ 
