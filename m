@@ -1,12 +1,12 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] fix typo
-Date: Sat, 19 Aug 2023 06:13:40 +0000
-Message-ID: <250115.patch.09edd9ef3c77@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] formatting fix
+Date: Sat, 19 Aug 2023 06:13:41 +0000
+Message-ID: <250115.patch.b76661ef5d1d@nixpkgs.nixlore.dev>
 In-Reply-To: <250115@nixpkgs.nixlore.dev>
 References: <250115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250115/commits/09edd9ef3c776235c863da9652ac3f54925c6793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250115/commits/b76661ef5d1dc1882e46614b7e3542d680e71b00
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
-index 07fd3886bc4d..647198bd33eb 100644
+index 647198bd33eb..b68c75d0c398 100644
 --- a/pkgs/development/python-modules/paddlepaddle/default.nix
 +++ b/pkgs/development/python-modules/paddlepaddle/default.nix
-@@ -11,7 +11,7 @@
- , setuptools
- , cudaSupport ? config.cudaSupport or false
- , cudaPackages_11 ? {}
--, addOpenGLRunpah
-+, addOpenGLRunpath
- # runtime dependencies
- , httpx
- , numpy
+@@ -65,7 +65,7 @@ buildPythonPackage {
+     }
+     fixRunPath $out/${python.sitePackages}/paddle/fluid/libpaddle.so
+   '';
+-  
++
+   nativeBuildInputs = [
+     addOpenGLRunpath
+   ];
