@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "KunalSin9h" <KunalSin9h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grocy: 3.3.0 -> 4.0.0
-Date: Sat, 19 Aug 2023 11:41:22 +0000
-Message-ID: <246713.merged.1692445282@nixpkgs.nixlore.dev>
-In-Reply-To: <246713@nixpkgs.nixlore.dev>
-References: <246713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: bootstrap from 1.21
+Date: Sat, 19 Aug 2023 13:03:08 +0000
+Message-ID: <246935.c1684939215@nixpkgs.nixlore.dev>
+In-Reply-To: <246935@nixpkgs.nixlore.dev>
+References: <246935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246713
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246935#issuecomment-1684939215
+X-GitHub-Login: KunalSin9h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe4a74fe55fcb512902bbdee59a7fdcc9f7c754.
+When this will going to merge.
