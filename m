@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] honk: 0.9.91 -> 1.0.0
-Date: Sat, 19 Aug 2023 10:27:53 +0000
-Message-ID: <250132.rc1299168696@nixpkgs.nixlore.dev>
-In-Reply-To: <250132.rc1299159112@nixpkgs.nixlore.dev>
-References: <250132@nixpkgs.nixlore.dev> <250132.rc1299159112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openarena: compile from sources
+Date: Sat, 19 Aug 2023 10:28:29 +0000
+Message-ID: <250105.r1585625367@nixpkgs.nixlore.dev>
+In-Reply-To: <250105@nixpkgs.nixlore.dev>
+References: <250105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250132#discussion_r1299168696
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250105#pullrequestreview-1585625367
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/honk/default.nix b/pkgs/servers/honk/default.nix
-> @@ -1,21 +1,32 @@
-> [...]
-> +  ];
-> +
->    subPackages = [ "." ];
->  
->    postPatch = ''
-> -    substituteInPlace honk.go --replace \
-> +    substituteInPlace main.go --replace \
->        "var viewDir = \".\"" \
+Approved.
 
-I agree. Is it ok for you if I merge this?
+Reviewed-by: TheBrainScrambler <TheBrainScrambler@users.noreply.github.com>
