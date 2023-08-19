@@ -1,30 +1,15 @@
-From: "zeronobody0" <42700650+zeronobody0@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] make rc compile with a line editor by default
-Date: Sat, 19 Aug 2023 21:32:32 +0000
-Message-ID: <250257.patch.6dd17516cc18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Merge pull request #1 from zeronobody0/zeronobody0-patch-1
+Date: Sat, 19 Aug 2023 21:32:33 +0000
+Message-ID: <250257.patch.992e51734770@nixpkgs.nixlore.dev>
 In-Reply-To: <250257@nixpkgs.nixlore.dev>
 References: <250257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250257/commits/6dd17516cc189df4950ec0d029821955923d4366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250257/commits/992e51734770c12f9316468538f09488c9da78f7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/rc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
-index 422eb3d506ed..2366478f79d8 100644
---- a/pkgs/shells/rc/default.nix
-+++ b/pkgs/shells/rc/default.nix
-@@ -59,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "PREFIX=${placeholder "out"}"
-     "MANPREFIX=${placeholder "man"}/share/man"
-     "CPPFLAGS=\"-DSIGCLD=SIGCHLD\""
-+    "EDIT=readline"
-   ];
- 
-   buildFlags = [
+[nixlore: commit 992e51734770c12f9316468538f09488c9da78f7 is a merge and has no patch of its own.]
