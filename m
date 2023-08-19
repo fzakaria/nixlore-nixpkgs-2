@@ -1,40 +1,54 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-music: Respect NIXOS_OZONE_WL
-Date: Sat, 19 Aug 2023 12:18:44 +0000
-Message-ID: <250182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-music: Respect NIXOS_OZONE_WL
+Date: Sat, 19 Aug 2023 12:18:45 +0000
+Message-ID: <250182.patch.509b5ad9dbae@nixpkgs.nixlore.dev>
+In-Reply-To: <250182@nixpkgs.nixlore.dev>
+References: <250182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250182/commits/509b5ad9dbae637871020cd15e2d87ba6be6f194
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds Electron flags to use Wayland to `youtube-music` when NIXOS_OZONE_WL is set, as is done for Chromium and many other electron apps.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250182
-base-commit: b107015d47f20ab9a2491e62e73fa35f1a7956e6
+ pkgs/applications/audio/youtube-music/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+index 91cf74e65d0c..d6313c6bd84f 100644
+--- a/pkgs/applications/audio/youtube-music/default.nix
++++ b/pkgs/applications/audio/youtube-music/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, appimageTools, }:
++{ lib, fetchurl, appimageTools, makeWrapper }:
+ 
+ let
+   pname = "youtube-music";
+@@ -11,13 +11,16 @@ let
+ 
+   appimageContents = appimageTools.extract { inherit pname version src; };
+ in
+-appimageTools.wrapType2 rec {
++(appimageTools.wrapType2 rec {
+   inherit pname version src;
+   extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
+     ++ [ pkgs.libappindicator ];
+ 
+   extraInstallCommands = ''
+     mv $out/bin/{${pname}-${version},${pname}}
++    wrapProgram "$out/bin/${pname}" \
++       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
++
+     install -m 444 \
+         -D ${appimageContents}/youtube-music.desktop \
+         -t $out/share/applications
+@@ -36,4 +39,6 @@ appimageTools.wrapType2 rec {
+     maintainers = [ maintainers.aacebedo ];
+     mainProgram = "youtube-music";
+   };
+-}
++}).overrideAttrs ({ nativeBuildInputs ? [ ], ... }: {
++  nativeBuildInputs = nativeBuildInputs ++ [ makeWrapper ];
++})
