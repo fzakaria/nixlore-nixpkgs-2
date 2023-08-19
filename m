@@ -1,19 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arm-trusted-firmware: tell Makefile how our C compilers are named
-Date: Sat, 19 Aug 2023 21:28:13 +0000
-Message-ID: <247922.c1685115456@nixpkgs.nixlore.dev>
-In-Reply-To: <247922@nixpkgs.nixlore.dev>
-References: <247922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Add note about how to commit new maintainers-list.nix entry
+Date: Sat, 19 Aug 2023 21:30:16 +0000
+Message-ID: <248013.rc1299270253@nixpkgs.nixlore.dev>
+In-Reply-To: <248013.patch.aa25691630cb@nixpkgs.nixlore.dev>
+References: <248013@nixpkgs.nixlore.dev> <248013.patch.aa25691630cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247922#issuecomment-1685115456
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#discussion_r1299270253
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> overriding the binutils version used to build something is a bit finnicky.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -37,6 +37,8 @@ Below is a short excerpt of some points in there:
+> 
+>      The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
+> 
+> +  If you add yourself as maintainer, use `maintainers: add <handle>` as commit message ([see also](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers) and as a seperate commit.
 
-I've always wondered why that is so difficult.  Is there some fundamental reason why that is the case?
-
-Being able to `overrideBinutils` the same way we can `overrideCC` is a need that I encounter quite frequently.  I know @RaitoBezarius has a pressing need for it.
+```suggestion
+  In case of adding yourself (or anyone in general) as maintainer, do it in a separated commit (no need for a Pull Request), with message `maintainers: add <handle>`. See also ([the section of manual about meta.maintainers](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers).
+```
