@@ -1,236 +1,42 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] etlegacy: reformat files
-Date: Sat, 19 Aug 2023 20:37:06 +0000
-Message-ID: <250249.patch.2836fd6fce60@nixpkgs.nixlore.dev>
-In-Reply-To: <250249@nixpkgs.nixlore.dev>
-References: <250249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodePackages.musescore-downloader: use buildNpmPackage
+Date: Sat, 19 Aug 2023 20:37:55 +0000
+Message-ID: <250250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249/commits/2836fd6fce609d0fb1b01a9cb75500750a6ea5f3
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250250
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/etlegacy/default.nix | 199 +++++++++++++++++---------------
- 1 file changed, 103 insertions(+), 96 deletions(-)
+## Description of changes
+see #229475
 
-diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
-index cf22db9024d9..ee5d31874c68 100644
---- a/pkgs/games/etlegacy/default.nix
-+++ b/pkgs/games/etlegacy/default.nix
-@@ -1,28 +1,28 @@
--{
--  stdenv,
--  lib,
--  makeWrapper,
--  writeShellApplication,
--  fetchFromGitHub,
--  fetchurl,
--  cmake,
--  git,
--  glew,
--  SDL2,
--  zlib,
--  minizip,
--  libjpeg,
--  curl,
--  lua,
--  libogg,
--  libtheora,
--  freetype,
--  libpng,
--  sqlite,
--  openal,
--  unzip,
--  cjson,
--}: let
-+{ lib
-+, stdenv
-+, fetchurl
-+, writeShellApplication
-+, fetchFromGitHub
-+, cjson
-+, cmake
-+, git
-+, makeWrapper
-+, unzip
-+, curl
-+, freetype
-+, glew
-+, libjpeg
-+, libogg
-+, libpng
-+, libtheora
-+, lua
-+, minizip
-+, openal
-+, SDL2
-+, sqlite
-+, zlib
-+}:
-+let
-   version = "2.81.1";
- 
-   fetchAsset = { asset, hash }: fetchurl {
-@@ -55,81 +55,88 @@
-     '';
-   };
- in
--  stdenv.mkDerivation {
--    pname = "etlegacy";
--    inherit version;
-+stdenv.mkDerivation {
-+  pname = "etlegacy";
-+  inherit version;
- 
--    src = fetchFromGitHub {
--      owner = "etlegacy";
--      repo = "etlegacy";
--      rev = "refs/tags/v" + version;
--      sha256 = "sha256-CGXtc51vaId/SHbD34ZeT0gPsrl7p2DEw/Kp+GBZIaA="; # 2.81.1
--    };
-+  src = fetchFromGitHub {
-+    owner = "etlegacy";
-+    repo = "etlegacy";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-CGXtc51vaId/SHbD34ZeT0gPsrl7p2DEw/Kp+GBZIaA="; # 2.81.1
-+  };
- 
--    nativeBuildInputs = [cmake fakeGit git makeWrapper unzip cjson];
--    buildInputs = [
--      glew
--      SDL2
--      zlib
--      minizip
--      libjpeg
--      curl
--      lua
--      libogg
--      libtheora
--      freetype
--      libpng
--      sqlite
--      openal
--    ];
-+  nativeBuildInputs = [
-+    cjson
-+    cmake
-+    fakeGit
-+    git
-+    makeWrapper
-+    unzip
-+  ];
- 
--    preBuild = ''
--      # Required for build time to not be in 1980
--      export SOURCE_DATE_EPOCH=$(date +%s)
--      # This indicates the build was by a CI pipeline and prevents the resource
--      # files from being flagged as 'dirty' due to potentially being custom built.
--      export CI="true"
--    '';
-+  buildInputs = [
-+    curl
-+    freetype
-+    glew
-+    libjpeg
-+    libogg
-+    libpng
-+    libtheora
-+    lua
-+    minizip
-+    openal
-+    SDL2
-+    sqlite
-+    zlib
-+  ];
- 
--    cmakeFlags = [
--      "-DCMAKE_BUILD_TYPE=Release"
--      "-DCROSS_COMPILE32=0"
--      "-DBUILD_SERVER=1"
--      "-DBUILD_CLIENT=1"
--      "-DBUNDLED_JPEG=0"
--      "-DBUNDLED_LIBS=0"
--      "-DINSTALL_EXTRA=0"
--      "-DINSTALL_OMNIBOT=0"
--      "-DINSTALL_GEOIP=0"
--      "-DINSTALL_WOLFADMIN=0"
--      "-DFEATURE_AUTOUPDATE=0"
--      "-DINSTALL_DEFAULT_BASEDIR=${placeholder "out"}/lib/etlegacy"
--      "-DINSTALL_DEFAULT_BINDIR=${placeholder "out"}/bin"
--    ];
-+  preBuild = ''
-+    # Required for build time to not be in 1980
-+    export SOURCE_DATE_EPOCH=$(date +%s)
-+    # This indicates the build was by a CI pipeline and prevents the resource
-+    # files from being flagged as 'dirty' due to potentially being custom built.
-+    export CI="true"
-+  '';
- 
--    postInstall = ''
--      ETMAIN=$out/lib/etlegacy/etmain
--      mkdir -p $ETMAIN
--      ln -s ${pak0} $ETMAIN/pak0.pk3
--      ln -s ${pak1} $ETMAIN/pak1.pk3
--      ln -s ${pak2} $ETMAIN/pak2.pk3
--      makeWrapper $out/bin/etl.* $out/bin/etl
--      makeWrapper $out/bin/etlded.* $out/bin/etlded
--    '';
-+  cmakeFlags = [
-+    "-DCMAKE_BUILD_TYPE=Release"
-+    "-DCROSS_COMPILE32=0"
-+    "-DBUILD_SERVER=1"
-+    "-DBUILD_CLIENT=1"
-+    "-DBUNDLED_JPEG=0"
-+    "-DBUNDLED_LIBS=0"
-+    "-DINSTALL_EXTRA=0"
-+    "-DINSTALL_OMNIBOT=0"
-+    "-DINSTALL_GEOIP=0"
-+    "-DINSTALL_WOLFADMIN=0"
-+    "-DFEATURE_AUTOUPDATE=0"
-+    "-DINSTALL_DEFAULT_BASEDIR=${placeholder "out"}/lib/etlegacy"
-+    "-DINSTALL_DEFAULT_BINDIR=${placeholder "out"}/bin"
-+  ];
-+
-+  postInstall = ''
-+    ln -s ${pak0} $out/lib/etlegacy/etmain/pak0.pk3
-+    ln -s ${pak1} $out/lib/etlegacy/etmain/pak1.pk3
-+    ln -s ${pak2} $out/lib/etlegacy/etmain/pak2.pk3
- 
--    hardeningDisable = [ "fortify" ];
-+    makeWrapper $out/bin/etl.* $out/bin/etl
-+    makeWrapper $out/bin/etlded.* $out/bin/etlded
-+  '';
- 
--    meta = with lib; {
--      description = "ET: Legacy is an open source project based on the code of Wolfenstein: Enemy Territory which was released in 2010 under the terms of the GPLv3 license";
--      homepage = "https://etlegacy.com";
--      platforms = ["i686-linux" "x86_64-linux"];
--      license = [licenses.gpl3 licenses.cc-by-nc-sa-30];
--      longDescription = ''
--        ET: Legacy, an open source project fully compatible client and server
--        for the popular online FPS game Wolfenstein: Enemy Territory - whose
--        gameplay is still considered unmatched by many, despite its great age.
--      '';
--      mainProgram = "etl";
--      maintainers = with maintainers; [ashleyghooper drupol];
--    };
--  }
-+  hardeningDisable = [ "fortify" ];
-+
-+  meta = {
-+    description = "ET: Legacy is an open source project based on the code of Wolfenstein: Enemy Territory which was released in 2010 under the terms of the GPLv3 license";
-+    homepage = "https://etlegacy.com";
-+    license = with lib.licenses; [ gpl3 cc-by-nc-sa-30 ];
-+    longDescription = ''
-+      ET: Legacy, an open source project fully compatible client and server
-+      for the popular online FPS game Wolfenstein: Enemy Territory - whose
-+      gameplay is still considered unmatched by many, despite its great age.
-+    '';
-+    mainProgram = "etl";
-+    maintainers = with lib.maintainers; [ ashleyghooper drupol ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @legendofmiracles who originally packaged it in https://github.com/NixOS/nixpkgs/pull/131382
+closes https://github.com/NixOS/nixpkgs/issues/244285 (cc @ners)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250250
+base-commit: 39104a4d5755d940517483879a3b06b28ef5ff6d
