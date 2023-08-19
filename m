@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3.pkgs.matplotlib: add missing build dependencies
-Date: Sat, 19 Aug 2023 20:17:20 +0000
-Message-ID: <249459.rc1299252921@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 20:21:26 +0000
+Message-ID: <249459.rc1299254303@nixpkgs.nixlore.dev>
 In-Reply-To: <249459.rc1299252051@nixpkgs.nixlore.dev>
 References: <249459@nixpkgs.nixlore.dev> <249459.rc1299252051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249459#discussion_r1299252921
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249459#discussion_r1299254303
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    numpy
 > +    oldest-supported-numpy
 
-```suggestion
-    oldest-supported-numpy # TODO replace with `numpy` for 3.8.0
-```
+Good idea! I did that (just tweaked the comment to say remove since numpy is already in nativeBuildInputs).
