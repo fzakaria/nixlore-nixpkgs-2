@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.langsmith: 0.0.14 -> 0.0.24
-Date: Sat, 19 Aug 2023 00:17:22 +0000
-Message-ID: <249977.merged.1692404242@nixpkgs.nixlore.dev>
-In-Reply-To: <249977@nixpkgs.nixlore.dev>
-References: <249977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pg8000: add versioningit dependency
+Date: Sat, 19 Aug 2023 00:27:03 +0000
+Message-ID: <250036.r1585355242@nixpkgs.nixlore.dev>
+In-Reply-To: <250036@nixpkgs.nixlore.dev>
+References: <250036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250036#pullrequestreview-1585355242
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f9286912cb215969ece465147badf6d07aa43fe.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
