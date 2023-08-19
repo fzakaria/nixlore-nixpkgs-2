@@ -1,25 +1,33 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-08-18
-Date: Sat, 19 Aug 2023 10:56:20 +0000
-Message-ID: <249861.rc1299171501@nixpkgs.nixlore.dev>
-In-Reply-To: <249861.rc1297903625@nixpkgs.nixlore.dev>
-References: <249861@nixpkgs.nixlore.dev> <249861.rc1297903625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.snowflake-connector-python: 3.0.0 -> 3.1.0
+Date: Sat, 19 Aug 2023 10:56:58 +0000
+Message-ID: <250015.c1684918236@nixpkgs.nixlore.dev>
+In-Reply-To: <250015@nixpkgs.nixlore.dev>
+References: <250015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249861#discussion_r1299171501
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250015#issuecomment-1684918236
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-> @@ -29,9 +29,9 @@ let
->        # AMD P-state driver
->        X86_AMD_PSTATE = lib.mkOverride 60 yes;
->  
-> -      # Google's BBRv2 TCP congestion Control
-> -      TCP_CONG_BBR2 = yes;
-> -      DEFAULT_BBR2 = yes;
-> +      # Google's BBRv3 TCP congestion Control
+Result of `nixpkgs-review pr 250015` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-`pkgs.linux_xanmod_latest.configfile` and https://github.com/xanmod/linux/blob/6.4/CONFIGS/xanmod/gcc/config_x86-64-v1 seem pretty different when diffing, @Atemu @fortuneteller2k wanna take a look at it?
+  4 packages marked as broken and skipped:
+
+- python310Packages.snowflake-sqlalchemy
+- python310Packages.snowflake-sqlalchemy.dist
+- python311Packages.snowflake-sqlalchemy
+- python311Packages.snowflake-sqlalchemy.dist
+
+  8 packages built:
+
+- python310Packages.dbt-snowflake
+- python310Packages.dbt-snowflake.dist
+- python310Packages.snowflake-connector-python
+- python310Packages.snowflake-connector-python.dist
+- python311Packages.dbt-snowflake
+- python311Packages.dbt-snowflake.dist
+- python311Packages.snowflake-connector-python
+- python311Packages.snowflake-connector-python.dist
