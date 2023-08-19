@@ -1,74 +1,73 @@
 From: "traxys" <quentin+dev@familleboyer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.cssbeautifier: init at 1.14.9
-Date: Sat, 19 Aug 2023 11:40:28 +0000
-Message-ID: <250175.patch.df53ba2ca036@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.html-tag-names: init at 0.1.2
+Date: Sat, 19 Aug 2023 11:40:29 +0000
+Message-ID: <250175.patch.dcf69ccc4fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <250175@nixpkgs.nixlore.dev>
 References: <250175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175/commits/df53ba2ca036dda30f3736ee6dbed79a18226800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250175/commits/dcf69ccc4fb9ede3c8e815119dd45579962c06cd
 X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cssbeautifier/default.nix  | 35 +++++++++++++++++++
+ .../python-modules/html-tag-names/default.nix | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/cssbeautifier/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/html-tag-names/default.nix
 
-diff --git a/pkgs/development/python-modules/cssbeautifier/default.nix b/pkgs/development/python-modules/cssbeautifier/default.nix
+diff --git a/pkgs/development/python-modules/html-tag-names/default.nix b/pkgs/development/python-modules/html-tag-names/default.nix
 new file mode 100644
-index 000000000000..390c459242ae
+index 000000000000..543ef8686dc9
 --- /dev/null
-+++ b/pkgs/development/python-modules/cssbeautifier/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/html-tag-names/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, setuptools
-+, jsbeautifier
++, fetchFromGitHub
++, poetry-core
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cssbeautifier";
-+  version = "1.14.9";
++  pname = "html-tag-names";
++  version = "0.1.2";
 +  format = "pyproject";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-LaQyRy9oFw64VK/5exaiRyH1CQ7javLjEZlZConn9x8=";
++  src = fetchFromGitHub {
++    owner = "Riverside-Healthcare";
++    repo = "html-tag-names";
++    rev = version;
++    hash = "sha256-2YywP4/0yocejuJwanC5g9BR7mcy5C+zMhCjNZ9FRH4=";
 +  };
 +
 +  nativeBuildInputs = [
-+    setuptools
++    poetry-core
 +  ];
-+
-+  propagatedBuildInputs = [ jsbeautifier ];
 +
 +  # has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "cssbeautifier" ];
++  pythonImportsCheck = [ "HtmlTagNames" ];
 +
 +  meta = with lib; {
-+    description = "CSS unobfuscator and beautifier";
-+    homepage = "https://pypi.org/project/cssbeautifier/";
-+    license = licenses.mit;
++    description = "List of known HTML tags";
++    homepage = "https://github.com/Riverside-Healthcare/html-tag-names";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ traxys ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 241fcb19ad61..24878a3c70f1 100644
+index 24878a3c70f1..a8d31fb8c712 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2331,6 +2331,8 @@ self: super: with self; {
+@@ -4944,6 +4944,8 @@ self: super: with self; {
  
-   csrmesh  = callPackage ../development/python-modules/csrmesh { };
+   html-sanitizer = callPackage ../development/python-modules/html-sanitizer { };
  
-+  cssbeautifier = callPackage ../development/python-modules/cssbeautifier { };
++  html-tag-names = callPackage ../development/python-modules/html-tag-names { };
 +
-   csscompressor = callPackage ../development/python-modules/csscompressor { };
+   html-text = callPackage ../development/python-modules/html-text { };
  
-   cssmin = callPackage ../development/python-modules/cssmin { };
+   htseq = callPackage ../development/python-modules/htseq { };
