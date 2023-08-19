@@ -1,41 +1,41 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <ludovicopiero@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtension.impatience: unstable-2022-03-26 -> unstable-2023-04-04
-Date: Sat, 19 Aug 2023 03:27:30 +0000
-Message-ID: <250090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-shell-extension-impatience: unstable-2022-03-26 -> unstable-2023-04-04
+Date: Sat, 19 Aug 2023 03:27:31 +0000
+Message-ID: <250090.patch.e3fbb8ac71af@nixpkgs.nixlore.dev>
+In-Reply-To: <250090@nixpkgs.nixlore.dev>
+References: <250090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250090/commits/e3fbb8ac71afa25ef8ddd9de3f5e38c34428b9c1
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump version, added support for gnome 44
-Closes #248673
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250090
-base-commit: aea209b9ef70a635caab5c5db12be9e24610b462
+ pkgs/desktops/gnome/extensions/impatience/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/impatience/default.nix b/pkgs/desktops/gnome/extensions/impatience/default.nix
+index 559b5edf0a3f..5d56d6756855 100644
+--- a/pkgs/desktops/gnome/extensions/impatience/default.nix
++++ b/pkgs/desktops/gnome/extensions/impatience/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, glib }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "gnome-shell-extension-impatience";
+-  version = "unstable-2022-03-26";
++  version = "unstable-2023-04-04";
+ 
+   src = fetchFromGitHub {
+     owner = "timbertson";
+     repo = "gnome-shell-impatience";
+-    rev = "cf7c0bb8776af9a16e4ae114df0cc65869fb669d";
+-    sha256 = "sha256-z/pZxSEFELtg7kueS2i6gN1+VbN0m4mxc34pOCMak5g=";
++    rev = "0f961b860040ba0f7bbb51ebbaece7db29787313";
++    hash = "sha256-c15zZC9xc0nq8NdnP0gjayMmnD8GyHFV8oZaD4LyR7w=";
+   };
+ 
+   buildInputs = [
