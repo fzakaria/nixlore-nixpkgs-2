@@ -1,17 +1,31 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bpftune crashes when suspending
-Date: Sat, 19 Aug 2023 08:26:24 +0000
-Message-ID: <250137.c1684892263@nixpkgs.nixlore.dev>
-In-Reply-To: <250137@nixpkgs.nixlore.dev>
-References: <250137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.caio: 0.9.12 -> 0.9.13
+Date: Sat, 19 Aug 2023 08:30:41 +0000
+Message-ID: <250140.c1684893051@nixpkgs.nixlore.dev>
+In-Reply-To: <250140@nixpkgs.nixlore.dev>
+References: <250140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250137#issuecomment-1684892263
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250140#issuecomment-1684893051
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I suspect this could by an upstream issue, may you open an issue at https://github.com/oracle/bpftune
+Result of `nixpkgs-review pr 250140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done https://github.com/oracle/bpftune/issues/53
+  13 packages built:
+
+- home-assistant-component-tests.bmw_connected_drive
+- python310Packages.aiofile
+- python310Packages.aiofile.dist
+- python310Packages.bimmer-connected
+- python310Packages.bimmer-connected.dist
+- python310Packages.caio
+- python310Packages.caio.dist
+- python311Packages.aiofile
+- python311Packages.aiofile.dist
+- python311Packages.bimmer-connected
+- python311Packages.bimmer-connected.dist
+- python311Packages.caio
+- python311Packages.caio.dist
