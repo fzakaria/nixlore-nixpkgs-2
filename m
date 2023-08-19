@@ -1,69 +1,40 @@
-From: "jakuzure" <shin@posteo.jp>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certinfo: init at 1.0.21
-Date: Sat, 19 Aug 2023 13:25:15 +0000
-Message-ID: <250188.patch.ff6109bdadfc@nixpkgs.nixlore.dev>
-In-Reply-To: <250188@nixpkgs.nixlore.dev>
-References: <250188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xrdp: use patched xrdp sources when building xorgxrdp
+Date: Sat, 19 Aug 2023 13:27:24 +0000
+Message-ID: <250189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250188/commits/ff6109bdadfc2fec82627e1d3f27c8fca4102b15
-X-GitHub-Login: jakuzure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250189
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
----
- pkgs/tools/security/certinfo/default.nix | 29 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/security/certinfo/default.nix
+## Description of changes
 
-diff --git a/pkgs/tools/security/certinfo/default.nix b/pkgs/tools/security/certinfo/default.nix
-new file mode 100644
-index 000000000000..40a71a11da2e
---- /dev/null
-+++ b/pkgs/tools/security/certinfo/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, lib, buildGoModule, fetchFromGitHub, libX11, darwin }:
-+
-+buildGoModule rec {
-+  pname = "certinfo";
-+  version = "1.0.21";
-+
-+  src = fetchFromGitHub {
-+    owner = "pete911";
-+    repo = "certinfo";
-+    rev = "v${version}";
-+    sha256 = "acAjX4M/egAhGVOeEKw5r2wteA/UsWf9fGR/HnhUr/w=";
-+  };
-+
-+  # clipboard functionality not working on Darwin
-+  doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
-+
-+  buildInputs = [ ]
-+    ++ lib.optionals stdenv.isLinux [ libX11 ]
-+    ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
-+
-+  vendorSha256 = null;
-+
-+  meta = with lib; {
-+    description = "Print x509 certificate info";
-+    homepage = "https://github.com/pete911/certinfo";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jakuzure ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1a5dde7985f2..1775d26f0a1c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -439,6 +439,8 @@ with pkgs;
- 
-   certgraph = callPackage ../tools/security/certgraph { };
- 
-+  certinfo = callPackage ../tools/security/certinfo { };
-+
-   certsync = callPackage ../tools/security/certsync { };
- 
-   cewl = callPackage ../tools/security/cewl { };
+Fixes #249273. @adomixaszvers can you verify that this also fixes the issue for you?
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250189
+base-commit: b1aa4850b8cd114764bbe7ac7aecc20ed7b816f3
