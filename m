@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.numpyro: 0.11.0 -> 0.12.1
-Date: Sat, 19 Aug 2023 20:34:26 +0000
-Message-ID: <246761.c1685106182@nixpkgs.nixlore.dev>
-In-Reply-To: <246761@nixpkgs.nixlore.dev>
-References: <246761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
+Date: Sat, 19 Aug 2023 20:50:13 +0000
+Message-ID: <246577.c1685110130@nixpkgs.nixlore.dev>
+In-Reply-To: <246577@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246761#issuecomment-1685106182
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#issuecomment-1685110130
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures of `bambi` and `pymc` are unrelated to this update.
+Rebased against current master and applied relevant fixes for llvmPackages_15, which allows them to build. `pkgsLLVM.hello` also builds. However I'm not able to build `pkgsLLVM.nix` (with the overlay) because I get:
+```
+       > x86_64-unknown-linux-gnu-ld: error: unable to find library -l
+```
+I haven't yet dug into this further, but I would prefer not to hold up landing this; those other issues can be found and fixed by others wanting to experiment with this toolchain.
+
+I haven't yet looked at llvmPackages_git.
