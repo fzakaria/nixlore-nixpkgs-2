@@ -1,17 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "diamondburned" <diamondburned@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] texlive: fix tlmgr, tlshell, licenses
-Date: Fri, 18 Aug 2023 19:41:44 +0000
-Message-ID: <247798.c1684362087@nixpkgs.nixlore.dev>
-In-Reply-To: <247798@nixpkgs.nixlore.dev>
-References: <247798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: 1.21rc4 -> 1.21.0
+Date: Sat, 19 Aug 2023 05:21:53 +0000
+Message-ID: <248027.c1684826139@nixpkgs.nixlore.dev>
+In-Reply-To: <248027@nixpkgs.nixlore.dev>
+References: <248027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247798#issuecomment-1684362087
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248027#issuecomment-1684826139
+X-GitHub-Login: diamondburned
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tests.texlive
+> I think I'll leave this open as a draft and merge it to master after #238100 goes through staging-next.
 
-@veprbl could you please merge, assuming the tests pass?
+Why is this required? Isn't #238100 over 2 months old?
