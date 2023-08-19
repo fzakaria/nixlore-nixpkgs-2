@@ -1,41 +1,44 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.furo: 2023.7.26 -> 2023.9.10
-Date: Sat, 19 Aug 2023 21:25:17 +0000
-Message-ID: <250255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.furo: 2023.7.26 -> 2023.8.19
+Date: Sat, 19 Aug 2023 21:25:18 +0000
+Message-ID: <250255.patch.4a91c1cf1a63@nixpkgs.nixlore.dev>
+In-Reply-To: <250255@nixpkgs.nixlore.dev>
+References: <250255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250255/commits/4a91c1cf1a6391e35d22f429518d3c9160ecec65
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://github.com/pradyunsg/furo/releases/tag/2023.08.17
 https://github.com/pradyunsg/furo/releases/tag/2023.08.19
-https://github.com/pradyunsg/furo/releases/tag/2023.09.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250255
-base-commit: b606ebb35508204f7330ed9f3cf1303d3e639d8e
+ pkgs/development/python-modules/furo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/furo/default.nix b/pkgs/development/python-modules/furo/default.nix
+index 5aa3fbcc165b..93ca661245d8 100644
+--- a/pkgs/development/python-modules/furo/default.nix
++++ b/pkgs/development/python-modules/furo/default.nix
+@@ -10,16 +10,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "furo";
+-  version = "2023.7.26";
++  version = "2023.8.19";
+   format = "wheel";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version format;
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-HHk2kp7FfF3ezHyF8H+oss5Ta1yJE3dkzKUIvpDhHv0=";
++    hash = "sha256-Evmfh6GHO2dGIoz94Y93JE5sH/uF1/7ZXmOKrnDYBZA=";
+   };
+ 
+   nativeBuildInputs = [
