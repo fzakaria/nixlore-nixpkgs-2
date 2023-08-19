@@ -1,45 +1,325 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: refactor
-Date: Sat, 19 Aug 2023 04:38:10 +0000
-Message-ID: <250099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: refactor
+Date: Sat, 19 Aug 2023 04:38:11 +0000
+Message-ID: <250099.patch.c99944e52998@nixpkgs.nixlore.dev>
+In-Reply-To: <250099@nixpkgs.nixlore.dev>
+References: <250099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250099/commits/c99944e52998a1914aa61b8478641183ef3f3686
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - Reorder argument list
-- Use rec-less, overlay-style overridable recursive attributes (in effect since NixOS#119942);
+- Use rec-less, overlay-style overridable recursive attributes (in effect since
+NixOS#119942);
 - Use pushd/popd instead of subshell
 - Use lib.mesonEnable and lib.mesonBool
 - Indentation
 - Remove nested `with`
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250099
-base-commit: 6e1fe01570b8eed68e5969ee6c5fc77159891ed0
+ pkgs/applications/misc/waybar/default.nix | 248 +++++++++++++---------
+ 1 file changed, 145 insertions(+), 103 deletions(-)
+
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index dd1be1bf6284..eca16f3d7dbd 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -1,69 +1,92 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, meson
+-, pkg-config
+-, ninja
+-, wrapGAppsHook
+-, wayland
+-, wlroots
+-, gtkmm3
+-, libsigcxx
+-, jsoncpp
+-, scdoc
+-, spdlog
++, SDL2
++, alsa-lib
++, catch2_3
++, fftw
++, glib
++, gobject-introspection
+ , gtk-layer-shell
++, gtkmm3
+ , howard-hinnant-date
++, hyprland
++, iniparser
++, jsoncpp
++, libdbusmenu-gtk3
++, libevdev
+ , libinotify-kqueue
++, libinput
++, libjack2
++, libmpdclient
++, libnl
++, libpulseaudio
++, libsigcxx
+ , libxkbcommon
+-, cavaSupport     ? true,  alsa-lib, fftw, iniparser, ncurses, pipewire, portaudio, SDL2
+-, evdevSupport    ? true,  libevdev
+-, hyprlandSupport ? false, hyprland
+-, inputSupport    ? true,  libinput
+-, jackSupport     ? true,  libjack2
+-, mpdSupport      ? true,  libmpdclient
+-, mprisSupport    ? stdenv.isLinux, playerctl ? false
+-, nlSupport       ? true,  libnl
+-, pulseSupport    ? true,  libpulseaudio
+-, rfkillSupport   ? true
+-, runTests        ? true,  catch2_3
+-, sndioSupport    ? true,  sndio
+-, swaySupport     ? true,  sway
+-, traySupport     ? true,  libdbusmenu-gtk3
+-, udevSupport     ? true,  udev
+-, upowerSupport   ? true,  upower
+-, wireplumberSupport ? true, wireplumber
+-, withMediaPlayer ? mprisSupport && false, glib, gobject-introspection, python3
++, meson
++, ncurses
++, ninja
++, pipewire
++, pkg-config
++, playerctl
++, portaudio
++, python3
++, scdoc
++, sndio
++, spdlog
++, sway
++, udev
++, upower
++, wayland
++, wireplumber
++, wlroots
++, wrapGAppsHook
++
++, cavaSupport ? true
++, evdevSupport ? true
++, hyprlandSupport ? false
++, inputSupport ? true
++, jackSupport ? true
++, mpdSupport ? true
++, mprisSupport ? stdenv.isLinux
++, nlSupport ? true
++, pulseSupport ? true
++, rfkillSupport ? true
++, runTests ? true
++, sndioSupport ? true
++, swaySupport ? true
++, traySupport ? true
++, udevSupport ? true
++, upowerSupport ? true
++, wireplumberSupport ? true
++, withMediaPlayer ? mprisSupport && false
+ }:
++
+ let
+   # Derived from subprojects/cava.wrap
+-  libcava = rec {
+-    version = "0.8.5";
+-    src = fetchFromGitHub {
+-      owner = "LukashonakV";
+-      repo = "cava";
+-      rev = version;
+-      hash = "sha256-b/XfqLh8PnW018sGVKRRlFvBpo2Ru1R2lUeTR7pugBo=";
+-    };
++  libcava.src = fetchFromGitHub {
++    owner = "LukashonakV";
++    repo = "cava";
++    rev = "0.8.5";
++    hash = "sha256-b/XfqLh8PnW018sGVKRRlFvBpo2Ru1R2lUeTR7pugBo=";
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "waybar";
+   version = "0.9.22";
+ 
+   src = fetchFromGitHub {
+     owner = "Alexays";
+     repo = "Waybar";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-9LJDA+zrHF9Mn8+W9iUw50LvO+xdT7/l80KdltPrnDo=";
+   };
+ 
+   postUnpack = lib.optional cavaSupport ''
+-    (
+-      cd "$sourceRoot"
+-      cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-0.8.5
+-      patchShebangs .
+-    )
++    pushd "$sourceRoot"
++    cp -R --no-preserve=mode,ownership ${libcava.src} subprojects/cava-0.8.5
++    patchShebangs .
++    popd
+   '';
+ 
+   # Patch for workspaces support in wlr/workspaces
+@@ -71,7 +94,11 @@ stdenv.mkDerivation rec {
+   patches = lib.optional hyprlandSupport [ ./hyprland.diff ];
+ 
+   nativeBuildInputs = [
+-    meson ninja pkg-config scdoc wrapGAppsHook
++    meson
++    ninja
++    pkg-config
++    scdoc
++    wrapGAppsHook
+   ] ++ lib.optional withMediaPlayer gobject-introspection;
+ 
+   propagatedBuildInputs = lib.optionals withMediaPlayer [
+@@ -82,72 +109,87 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = false;
+ 
+-  buildInputs = with lib;
+-    [ wayland wlroots gtkmm3 libsigcxx jsoncpp spdlog gtk-layer-shell howard-hinnant-date libxkbcommon ]
+-    ++ optional  (!stdenv.isLinux) libinotify-kqueue
+-    ++ optional  cavaSupport   alsa-lib
+-    ++ optional  cavaSupport   iniparser
+-    ++ optional  cavaSupport   fftw
+-    ++ optional  cavaSupport   ncurses
+-    ++ optional  cavaSupport   pipewire
+-    ++ optional  cavaSupport   portaudio
+-    ++ optional  cavaSupport   SDL2
+-    ++ optional  evdevSupport  libevdev
+-    ++ optional  hyprlandSupport hyprland
+-    ++ optional  inputSupport  libinput
+-    ++ optional  jackSupport   libjack2
+-    ++ optional  mpdSupport    libmpdclient
+-    ++ optional  mprisSupport  playerctl
+-    ++ optional  nlSupport     libnl
+-    ++ optional  pulseSupport  libpulseaudio
+-    ++ optional  sndioSupport  sndio
+-    ++ optional  swaySupport   sway
+-    ++ optional  traySupport   libdbusmenu-gtk3
+-    ++ optional  udevSupport   udev
+-    ++ optional  upowerSupport upower
+-    ++ optional  wireplumberSupport wireplumber;
++  buildInputs = [
++    gtk-layer-shell
++    gtkmm3
++    howard-hinnant-date
++    jsoncpp
++    libsigcxx
++    libxkbcommon
++    spdlog
++    wayland
++    wlroots
++  ]
++  ++ lib.optionals cavaSupport  [
++    SDL2
++    alsa-lib
++    fftw
++    iniparser
++    ncurses
++    pipewire
++    portaudio
++  ]
++  ++ lib.optional evdevSupport libevdev
++  ++ lib.optional hyprlandSupport hyprland
++  ++ lib.optional inputSupport libinput
++  ++ lib.optional jackSupport libjack2
++  ++ lib.optional mpdSupport libmpdclient
++  ++ lib.optional mprisSupport playerctl
++  ++ lib.optional nlSupport libnl
++  ++ lib.optional pulseSupport libpulseaudio
++  ++ lib.optional sndioSupport sndio
++  ++ lib.optional swaySupport sway
++  ++ lib.optional traySupport libdbusmenu-gtk3
++  ++ lib.optional udevSupport udev
++  ++ lib.optional upowerSupport upower
++  ++ lib.optional wireplumberSupport wireplumber
++  ++ lib.optional (!stdenv.isLinux) libinotify-kqueue;
+ 
+   nativeCheckInputs = [ catch2_3 ];
+   doCheck = runTests;
+ 
+-  mesonFlags = (lib.mapAttrsToList
+-    (option: enable: "-D${option}=${if enable then "enabled" else "disabled"}")
+-    {
+-      cava = cavaSupport;
+-      dbusmenu-gtk = traySupport;
+-      jack = jackSupport;
+-      libinput = inputSupport;
+-      libnl = nlSupport;
+-      libudev = udevSupport;
+-      mpd = mpdSupport;
+-      mpris = mprisSupport;
+-      pulseaudio = pulseSupport;
+-      rfkill = rfkillSupport;
+-      sndio = sndioSupport;
+-      tests = runTests;
+-      upower_glib = upowerSupport;
+-      wireplumber = wireplumberSupport;
+-    }
+-  ) ++ [
+-    "-Dsystemd=disabled"
+-    "-Dgtk-layer-shell=enabled"
+-    "-Dman-pages=enabled"
+-  ] ++ lib.optional hyprlandSupport "-Dexperimental=true";
++  mesonFlags = (lib.mapAttrsToList lib.mesonEnable {
++    "cava" = cavaSupport;
++    "dbusmenu-gtk" = traySupport;
++    "gtk-layer-shell" = true;
++    "jack" = jackSupport;
++    "libinput" = inputSupport;
++    "libnl" = nlSupport;
++    "libudev" = udevSupport;
++    "man-pages" = true;
++    "mpd" = mpdSupport;
++    "mpris" = mprisSupport;
++    "pulseaudio" = pulseSupport;
++    "rfkill" = rfkillSupport;
++    "sndio" = sndioSupport;
++    "systemd" = false;
++    "tests" = runTests;
++    "upower_glib" = upowerSupport;
++    "wireplumber" = wireplumberSupport;
++  })
++  ++ lib.optional hyprlandSupport (lib.mesonBool "experimental" true);
+ 
+   preFixup = lib.optionalString withMediaPlayer ''
+-      cp $src/resources/custom_modules/mediaplayer.py $out/bin/waybar-mediaplayer.py
++    cp $src/resources/custom_modules/mediaplayer.py $out/bin/waybar-mediaplayer.py
+ 
+-      wrapProgram $out/bin/waybar-mediaplayer.py \
+-        --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
+-    '';
++    wrapProgram $out/bin/waybar-mediaplayer.py \
++      --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
++  '';
+ 
+-  meta = with lib; {
+-    changelog = "https://github.com/alexays/waybar/releases/tag/${version}";
+-    description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ FlorianFranzen minijackson synthetica lovesegfault rodrgz jtbx ];
+-    platforms = platforms.unix;
++  meta = {
+     homepage = "https://github.com/alexays/waybar";
++    description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";
++    changelog = "https://github.com/alexays/waybar/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
+     mainProgram = "waybar";
++    maintainers = with lib.maintainers; [
++      FlorianFranzen
++      jtbx
++      lovesegfault
++      minijackson
++      rodrgz
++      synthetica
++    ];
++    inherit (wlroots.meta) platforms;
+   };
+-}
++})
