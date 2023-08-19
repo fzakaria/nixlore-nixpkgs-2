@@ -1,41 +1,68 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.furo: 2023.8.19 -> 2023.9.10
-Date: Sat, 19 Aug 2023 21:25:19 +0000
-Message-ID: <250255.patch.be160f8f9a48@nixpkgs.nixlore.dev>
-In-Reply-To: <250255@nixpkgs.nixlore.dev>
-References: <250255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.httpie: add pip as a test dependency
+Date: Sat, 19 Aug 2023 21:27:59 +0000
+Message-ID: <250256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250255/commits/be160f8f9a48989fe70356d0e03b75df8db193e3
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250256
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pradyunsg/furo/releases/tag/2023.09.10
----
- pkgs/development/python-modules/furo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/furo/default.nix b/pkgs/development/python-modules/furo/default.nix
-index 93ca661245d8..ff74cbd6c9b0 100644
---- a/pkgs/development/python-modules/furo/default.nix
-+++ b/pkgs/development/python-modules/furo/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "furo";
--  version = "2023.8.19";
-+  version = "2023.9.10";
-   format = "wheel";
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     inherit pname version format;
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-Evmfh6GHO2dGIoz94Y93JE5sH/uF1/7ZXmOKrnDYBZA=";
-+    hash = "sha256-UTCSU4U33FxZZpHaBuPDcHFOyZvEOGgO3B3r/7c+W/w=";
-   };
- 
-   nativeBuildInputs = [
+This is needed once we remove `pip` from the ambient environment (which will happen when switching to [`build`](https://pypa-build.readthedocs.io/en/latest/) to build Python packages), or else we get mysterious test errors like:
+```
+_______________________ test_plugins_installation[True] ________________________
+
+httpie_plugins_success = <function httpie_plugins_success.<locals>.runner at 0x7ffff1df8550>
+interface = Interface(path=PosixPath('/build/pytest-of-nixbld/pytest-0/test_plugins_installation_True0/interface'), environment=<M...out': <tempfile._TemporaryFileWrapper object at 0x7ffff1deee90>,
+ 'stdout_encoding': 'utf-8',
+ 'stdout_isatty': True}>)
+dummy_plugin = Plugin(interface=Interface(path=PosixPath('/build/pytest-of-nixbld/pytest-0/test_plugins_installation_True0/interface'...ue}>), name='httpie-270ea5c7', version='1.0.0', entry_points=[EntryPoint(name='test', group='httpie.plugins.auth.v1')])
+cli_mode = True
+
+    @pytest.mark.requires_installation
+    @pytest.mark.parametrize('cli_mode', [True, False])
+    def test_plugins_installation(httpie_plugins_success, interface, dummy_plugin, cli_mode):
+>       lines = httpie_plugins_success('install', dummy_plugin.path, cli_mode=cli_mode)
+
+tests/test_plugins_cli.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cli_mode = True
+args = ('install', PosixPath('/build/pytest-of-nixbld/pytest-0/test_plugins_installation_True0/interface/httpie-270ea5c7'))
+response = 'Installing /build/pytest-of-nixbld/pytest-0/test_plugins_installation_True0/interface/httpie-270ea5c7...\n'
+
+    def runner(*args, cli_mode: bool = True):
+        response = httpie_plugins(*args, cli_mode=True)
+>       assert response.exit_status == ExitStatus.SUCCESS
+E       AssertionError
+
+tests/utils/plugins_cli.py:233: AssertionError
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250256
+base-commit: af569e487f4efdb003cdc231e1f906209bd2fe4d
