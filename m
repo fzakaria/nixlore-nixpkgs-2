@@ -1,15 +1,25 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 16.2.0 -> 16.2.1
-Date: Sat, 19 Aug 2023 08:35:36 +0000
-Message-ID: <249908.merged.1692434136@nixpkgs.nixlore.dev>
-In-Reply-To: <249908@nixpkgs.nixlore.dev>
-References: <249908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-08-18
+Date: Sat, 19 Aug 2023 08:35:41 +0000
+Message-ID: <249861.rc1299156752@nixpkgs.nixlore.dev>
+In-Reply-To: <249861.rc1297903625@nixpkgs.nixlore.dev>
+References: <249861@nixpkgs.nixlore.dev> <249861.rc1297903625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249908
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249861#discussion_r1299156752
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce3d6fe59b468395596a9d6adc67dcf2cf7a45f6.
+> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+> @@ -29,9 +29,9 @@ let
+>        # AMD P-state driver
+>        X86_AMD_PSTATE = lib.mkOverride 60 yes;
+>  
+> -      # Google's BBRv2 TCP congestion Control
+> -      TCP_CONG_BBR2 = yes;
+> -      DEFAULT_BBR2 = yes;
+> +      # Google's BBRv3 TCP congestion Control
+
+@xanmod, could you announce when configuration options change so that downstrams such as us can adjust?
