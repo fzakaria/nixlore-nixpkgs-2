@@ -1,15 +1,19 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.aiomysql: fix build dependency constraints
-Date: Sat, 19 Aug 2023 16:44:05 +0000
-Message-ID: <250206.c1685042380@nixpkgs.nixlore.dev>
-In-Reply-To: <250206@nixpkgs.nixlore.dev>
-References: <250206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh: 0.4.1 -> 0.5.1
+Date: Sat, 19 Aug 2023 16:45:35 +0000
+Message-ID: <250197.c1685042602@nixpkgs.nixlore.dev>
+In-Reply-To: <250197@nixpkgs.nixlore.dev>
+References: <250197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250206#issuecomment-1685042380
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250197#issuecomment-1685042602
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's unclear when a release will be made, and I need something like that for the work in https://github.com/NixOS/nixpkgs/issues/247287, because building a package with [`build`](https://pypa-build.readthedocs.io/en/latest/) validates build dependency constraints. At the moment, the failing constraint is that setuptools-scm in nixpkgs is too recent.
+Result of `nixpkgs-review pr 250197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- iroh
