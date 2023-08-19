@@ -1,31 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] lib.systems.parse: remove now-unnecessary windows hackery
-Date: Sat, 19 Aug 2023 01:31:25 +0000
-Message-ID: <249090.rc1298984415@nixpkgs.nixlore.dev>
-In-Reply-To: <249090.rc1295359969@nixpkgs.nixlore.dev>
-References: <249090@nixpkgs.nixlore.dev> <249090.rc1295359969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastfetch: 1.12.2 -> 2.0.0, yyjson: init at 0.7.0
+Date: Sat, 19 Aug 2023 01:42:02 +0000
+Message-ID: <249428.rc1298987475@nixpkgs.nixlore.dev>
+In-Reply-To: <249428.rc1295692410@nixpkgs.nixlore.dev>
+References: <249428@nixpkgs.nixlore.dev> <249428.rc1295692410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249090#discussion_r1298984415
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249428#discussion_r1298987475
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/triples.nix b/lib/tests/triples.nix
-> @@ -0,0 +1,157 @@
+> diff --git a/pkgs/development/libraries/yyjson/default.nix b/pkgs/development/libraries/yyjson/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
 > +
-> +    # start with the lists of known possibilities for each field
-> +    (_: with lib.systems.parse; {
-> +      cpu    = cpuTypes;
-> +      vendor = vendors;
-> +      kernel = kernels;
-> +      abi    = abis;
-> +    })
+> +  nativeBuildInputs = [
+> +    cmake
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "The fastest JSON library in C";
+> +    homepage = "https://github.com/ibireme/yyjson";
 
-> OK yes I agree this is better than going off `examples.nix`!
-
-Which is now ready for deprecation and removal:
-
-- https://github.com/NixOS/nixpkgs/pull/250073
+this is a bad practice indeed. Nixpkgs should not rely on "macro expansion".
