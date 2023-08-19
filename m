@@ -1,15 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.gyp: patch shebang in mac_tool.py
-Date: Sat, 19 Aug 2023 06:48:49 +0000
-Message-ID: <248708.merged.1692427729@nixpkgs.nixlore.dev>
-In-Reply-To: <248708@nixpkgs.nixlore.dev>
-References: <248708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpm: init at 1.51.5
+Date: Sat, 19 Aug 2023 08:20:32 +0000
+Message-ID: <248567.c1684890961@nixpkgs.nixlore.dev>
+In-Reply-To: <248567@nixpkgs.nixlore.dev>
+References: <248567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248708
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248567#issuecomment-1684890961
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 71154e01a2326ad819ddd0cf91cea6c57e9ccb1f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2565
