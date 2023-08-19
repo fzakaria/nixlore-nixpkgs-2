@@ -1,17 +1,30 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "mkohler" <mkohler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-settings terminated by signal SIGSEGV
-Date: Wed, 09 Aug 2023 14:19:43 +0000
-Message-ID: <171361.c1671430806@nixpkgs.nixlore.dev>
-In-Reply-To: <171361@nixpkgs.nixlore.dev>
-References: <171361@nixpkgs.nixlore.dev>
+Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
+Date: Sat, 19 Aug 2023 19:57:45 +0000
+Message-ID: <171136.c1685094762@nixpkgs.nixlore.dev>
+In-Reply-To: <171136@nixpkgs.nixlore.dev>
+References: <171136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171361#issuecomment-1671430806
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-1685094762
+X-GitHub-Login: mkohler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doronbehar That trace appears to be working as intended, its using the patched glvnd loader.
+> Hopefully, that will help somebody
 
-Could it be that your issue is actually https://github.com/NixOS/nixpkgs/issues/248119?
+Yes, that is a *huge* improvement for me on GDM on a Framework 13. Even though this is getting out of scope of the original issue, I'll mention what your PAM configuration fixes for me in case others end up here with the same problems.
+
+Prior to using the PAM configuration above, I was seeing these issues:
+- no feedback from fingerprint reader until a successful match happens and login starts
+- I would *always* get a failed fingerprint message on the gnome login screen before I could login successfully
+- Once I got a successful fingerprint reading, it would take ~20s to login. I think this behavior started with NixOS 23.05 but I never figured out what caused it.
+- The following messages in the logs `journalctl _UID=1000`
+
+```
+.gnome-shell-wr[3080]: Fingerprint service failed almost immediately, considering it unavailable.
+.gnome-shell-wr[3080]: Please fix your configuration by running: authselect select --force sssd with-fingerprint with-silent-lastlog
+```
+
+With the PAM configuration @arbv posted, I get appropriate text prompts in GDM and the message "Failed to match fingerprint" shakes back-and-forth immediately if it fails to match. And if it does match, then login is immediate.
