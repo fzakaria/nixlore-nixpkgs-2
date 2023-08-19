@@ -1,42 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jhead: enable tests
-Date: Sat, 19 Aug 2023 10:54:12 +0000
-Message-ID: <250168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jhead: enable tests
+Date: Sat, 19 Aug 2023 10:54:13 +0000
+Message-ID: <250168.patch.3d7aa58e0a4d@nixpkgs.nixlore.dev>
+In-Reply-To: <250168@nixpkgs.nixlore.dev>
+References: <250168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250168/commits/3d7aa58e0a4d4c21e4e6700584116d46b25a8fe3
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-:point_up:
-
-Also built `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform` & `pkgsLLVM` variants successfully.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250168
-base-commit: cac8909c856c5c4793cf90e0a975eb38ce791fc5
+ pkgs/tools/graphics/jhead/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/tools/graphics/jhead/default.nix b/pkgs/tools/graphics/jhead/default.nix
+index ad916624f6f1..35000088fea9 100644
+--- a/pkgs/tools/graphics/jhead/default.nix
++++ b/pkgs/tools/graphics/jhead/default.nix
+@@ -15,6 +15,19 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "CPPFLAGS=" "CFLAGS=-O3" "LDFLAGS=" ];
+ 
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++
++    (
++      cd tests
++      patchShebangs runtests pretend-editor
++      ./runtests
++    )
++
++    runHook postCheck
++  '';
++
+   installPhase = ''
+     mkdir -p \
+       $out/bin \
