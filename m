@@ -1,31 +1,44 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] august: init at unstable-2023-08-13
-Date: Sat, 19 Aug 2023 19:38:52 +0000
-Message-ID: <250232.rc1299244501@nixpkgs.nixlore.dev>
-In-Reply-To: <250232.rc1299244061@nixpkgs.nixlore.dev>
-References: <250232@nixpkgs.nixlore.dev> <250232.rc1299244061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xcrawl3r: init at 0.1.0
+Date: Sat, 19 Aug 2023 19:39:47 +0000
+Message-ID: <250237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250232#discussion_r1299244501
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250237
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/august/default.nix b/pkgs/development/compilers/august/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    rev = "42b8a1bf5ca079aca1769d92315f70b193a9cd4a";
-> +    hash = "sha256-58DZMoRH9PBbM4sok/XbUcwSXBeqUAmFZpffdMKQ+dE=";
-> +  };
-> +
-> +  cargoHash = "sha256-/GvBbsSL0dZ0xTystIpb8sk1nNg5hmP4yceCHlh7EQE=";
-> +
-> +  postInstall = ''
-> +    mv $out/bin/{august-cli,ag}
+## Description of changes
 
-This is what upstream documented: https://github.com/yoav-lavi/august#cli-usage-cli-command-tbd
+A CLI utility to recursively crawl webpages
 
-> ```
-> ag -o / --output [OUTPUT] (json|toml|yaml) [INPUT]
-> ```
+https://github.com/hueristiq/xcrawl3r
+
+Related to #81418
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250237
+base-commit: d14dd2e9af9398ff54aee8521722cba180e93b05
