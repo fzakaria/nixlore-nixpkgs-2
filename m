@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mommy: init at 1.2.3
-Date: Sat, 19 Aug 2023 01:35:19 +0000
-Message-ID: <250034.rc1298984912@nixpkgs.nixlore.dev>
-In-Reply-To: <250034.patch.c66b43deecbb@nixpkgs.nixlore.dev>
-References: <250034@nixpkgs.nixlore.dev> <250034.patch.c66b43deecbb@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 01:58:55 +0000
+Message-ID: <250034.rc1298996518@nixpkgs.nixlore.dev>
+In-Reply-To: <250034.rc1298984912@nixpkgs.nixlore.dev>
+References: <250034@nixpkgs.nixlore.dev> <250034.rc1298984912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250034#discussion_r1298984912
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250034#discussion_r1298996518
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ makeWrapper shellspec ];
 
-Is shellspec only required for tests? It should probably be `nativeCheckInputs` if so. Otherwise this looks good to me!
+done
+
+TIL [this is a no-op](https://github.com/ckiee/nixpkgs/blob/c9e0fc8e93047e165d9202f30073ffb37c48b5a2/pkgs/stdenv/generic/make-derivation.nix#L227-L231) on standard `stdenv.mkDerivation`s. not 100% sure on that.
