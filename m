@@ -1,39 +1,47 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] etlegacy: build server and client
-Date: Sat, 19 Aug 2023 20:37:00 +0000
-Message-ID: <250249.patch.f07f9addb14c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] etlegacy: update `cmakeFlags` and change default install directories
+Date: Sat, 19 Aug 2023 20:37:01 +0000
+Message-ID: <250249.patch.1461c8fdd3e8@nixpkgs.nixlore.dev>
 In-Reply-To: <250249@nixpkgs.nixlore.dev>
 References: <250249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249/commits/f07f9addb14c7c4dac2563faa4f74575e8514fde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249/commits/1461c8fdd3e89a7ebfd37cfadeb123c28285a76a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/etlegacy/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/games/etlegacy/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
-index 28eb6a7602a8..14b711947f10 100644
+index 14b711947f10..0b773dc162bc 100644
 --- a/pkgs/games/etlegacy/default.nix
 +++ b/pkgs/games/etlegacy/default.nix
-@@ -95,7 +95,7 @@ in
-     cmakeFlags = [
-       "-DCMAKE_BUILD_TYPE=Release"
-       "-DCROSS_COMPILE32=0"
--      "-DBUILD_SERVER=0"
-+      "-DBUILD_SERVER=1"
-       "-DBUILD_CLIENT=1"
-       "-DBUNDLED_JPEG=0"
-       "-DBUNDLED_LIBS=0"
-@@ -116,6 +116,7 @@ in
+@@ -104,19 +104,18 @@ in
+       "-DINSTALL_GEOIP=0"
+       "-DINSTALL_WOLFADMIN=0"
+       "-DFEATURE_AUTOUPDATE=0"
+-      "-DINSTALL_DEFAULT_BASEDIR=."
+-      "-DINSTALL_DEFAULT_BINDIR=."
+-      "-DINSTALL_DEFAULT_MODDIR=."
++      "-DINSTALL_DEFAULT_BASEDIR=${placeholder "out"}/lib/etlegacy"
++      "-DINSTALL_DEFAULT_BINDIR=${placeholder "out"}/bin"
+     ];
+ 
+     postInstall = ''
+-      ETMAIN=$out/etmain
++      ETMAIN=$out/lib/etlegacy/etmain
+       mkdir -p $ETMAIN
+       ln -s ${pak0} $ETMAIN/pak0.pk3
        ln -s ${pak1} $ETMAIN/pak1.pk3
        ln -s ${pak2} $ETMAIN/pak2.pk3
-       makeWrapper $out/${mainProgram} $out/bin/${mainProgram} --chdir $out
-+      makeWrapper $out/etlded.* $out/bin/etlded --chdir $out
+-      makeWrapper $out/${mainProgram} $out/bin/${mainProgram} --chdir $out
+-      makeWrapper $out/etlded.* $out/bin/etlded --chdir $out
++      makeWrapper $out/bin/etl.* $out/bin/etl
++      makeWrapper $out/bin/etlded.* $out/bin/etlded
      '';
  
      meta = with lib; {
