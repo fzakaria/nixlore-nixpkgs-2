@@ -1,27 +1,27 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] goxlr-utility: init at 0.12.6 (fixes #243701)
-Date: Sat, 19 Aug 2023 11:28:01 +0000
-Message-ID: <249860.rc1299174686@nixpkgs.nixlore.dev>
-In-Reply-To: <249860.rc1299169423@nixpkgs.nixlore.dev>
-References: <249860@nixpkgs.nixlore.dev> <249860.rc1299169423@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 11:28:46 +0000
+Message-ID: <249860.rc1299174724@nixpkgs.nixlore.dev>
+In-Reply-To: <249860.patch.a9365b9c098a@nixpkgs.nixlore.dev>
+References: <249860@nixpkgs.nixlore.dev> <249860.patch.a9365b9c098a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249860#discussion_r1299174686
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249860#discussion_r1299174724
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/audio/goxlr-utility/default.nix b/pkgs/tools/audio/goxlr-utility/default.nix
-> @@ -0,0 +1,70 @@
+> @@ -0,0 +1,63 @@
 > [...]
-> +    install -Dm644 "daemon/resources/goxlr-utility.desktop" "$out/share/applications/goxlr-utility.desktop"
-> +    sed -i -e "s#/usr/bin#$out/bin#g" -e "s#goxlr-launcher#goxlr-daemon#" "$out/share/applications/goxlr-utility.desktop"
+> +    installShellCompletion --zsh  $completions_dir/_goxlr-client
+> +    completions_dir=$(dirname $(find target -name 'goxlr-daemon.bash' | head -n 1))
+> +    installShellCompletion --bash $completions_dir/goxlr-daemon.bash
+> +    installShellCompletion --fish $completions_dir/goxlr-daemon.fish
+> +    installShellCompletion --zsh  $completions_dir/_goxlr-daemon
+> +  '';
 > +
-> +    install -Dm644 "README.md" "$out/share/doc/${pname}/README.md"
-> +    install -Dm644 "LICENSE" "$out/share/licenses/${pname}/LICENSE"
-> +    install -Dm644 "LICENSE-3RD-PARTY" "$out/share/licenses/${pname}/LICENSE-3RD-PARTY"
-> +
-> +    mkdir -p $out/completions/
+> +  cargoSha256 = "sha256-6Xw+A5l/bg8kHo5X3tc61Y8PagOSPpeF5Kealg7Y0hM=";
 
-Must admit that this was likely due laziness, fixed now.
+Usually people put it near `src`, so that simple version bump diffs are smaller in size.
