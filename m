@@ -1,42 +1,53 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] etlegacy: remove `mainprogram` attribute
-Date: Sat, 19 Aug 2023 20:37:03 +0000
-Message-ID: <250249.patch.3c9d06797bfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] etlegacy: replace `writeScriptBin` with `writeShellApplication`
+Date: Sat, 19 Aug 2023 20:37:04 +0000
+Message-ID: <250249.patch.d998c261ccb6@nixpkgs.nixlore.dev>
 In-Reply-To: <250249@nixpkgs.nixlore.dev>
 References: <250249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249/commits/3c9d06797bfd1a19c4d52bab2808223d63d130b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249/commits/d998c261ccb6abd400bcd837025e73fb45bda11f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/etlegacy/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/games/etlegacy/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
-index d13ac5d52613..0ae4bb93c2f8 100644
+index 0ae4bb93c2f8..e3fea938d43b 100644
 --- a/pkgs/games/etlegacy/default.nix
 +++ b/pkgs/games/etlegacy/default.nix
-@@ -51,10 +51,6 @@
-       echo "${version}"
-     fi
-   '';
--  mainProgram =
--    if stdenv.hostPlatform.system == "i686-linux"
--    then "etl.i386"
--    else "etl.x86_64";
+@@ -2,7 +2,7 @@
+   stdenv,
+   lib,
+   makeWrapper,
+-  writeScriptBin,
++  writeShellApplication,
+   fetchFromGitHub,
+   fetchurl,
+   cmake,
+@@ -45,12 +45,15 @@
+     hash = "sha256-pIq3SaGhKrTZE3KGsfI9ZCwp2lmEWyuvyPZOBSzwbz4=";
+   };
+ 
+-  fakeGit = writeScriptBin "git" ''
+-    #! ${stdenv.shell} -e
+-    if [ "$1" = "describe" ]; then
+-      echo "${version}"
+-    fi
+-  '';
++  fakeGit = writeShellApplication {
++    name = "git";
++
++    text = ''
++      if [ "$1" = "describe" ]; then
++        echo "${version}"
++      fi
++    '';
++  };
  in
    stdenv.mkDerivation {
      pname = "etlegacy";
-@@ -125,7 +121,7 @@ in
-       homepage = "https://etlegacy.com";
-       platforms = ["i686-linux" "x86_64-linux"];
-       license = [licenses.gpl3 licenses.cc-by-nc-sa-30];
--      inherit mainProgram;
-+      mainProgram = "etl";
-       maintainers = with maintainers; [ashleyghooper drupol];
-     };
-   }
