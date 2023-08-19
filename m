@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wasm-tools: 1.0.38 -> 1.0.39
-Date: Sat, 19 Aug 2023 01:29:40 +0000
-Message-ID: <250038.r1585386483@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 01:29:46 +0000
+Message-ID: <250038.merged.1692408586@nixpkgs.nixlore.dev>
 In-Reply-To: <250038@nixpkgs.nixlore.dev>
 References: <250038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250038#pullrequestreview-1585386483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250038
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 25cdc712eae9721530c38a8e81d44fd4346490dd.
