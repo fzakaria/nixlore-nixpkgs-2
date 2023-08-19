@@ -1,42 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-bind-exporter: 0.6.1 -> 0.7.0
-Date: Sat, 19 Aug 2023 05:18:59 +0000
-Message-ID: <250104.patch.ff078d1f5826@nixpkgs.nixlore.dev>
-In-Reply-To: <250104@nixpkgs.nixlore.dev>
-References: <250104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openarena: compile from sources
+Date: Sat, 19 Aug 2023 05:23:00 +0000
+Message-ID: <250105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250104/commits/ff078d1f5826f32a9e106f95785ddbda7955abc0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250105
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/bind-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR:
 
-diff --git a/pkgs/servers/monitoring/prometheus/bind-exporter.nix b/pkgs/servers/monitoring/prometheus/bind-exporter.nix
-index 8610a888c48a..1ee84e5e703a 100644
---- a/pkgs/servers/monitoring/prometheus/bind-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/bind-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "bind_exporter";
--  version = "0.6.1";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "prometheus-community";
-     repo = "bind_exporter";
--    sha256 = "sha256-qyTfo4Pkp07v575p7SePwe/OfCZRVuHKGyaEQQOkYjk=";
-+    sha256 = "sha256-x/XGatlXCKo9cI92JzFItApsjuZAfZX+8IZRpy7PVUo=";
-   };
- 
--  vendorHash = "sha256-ZQKQY7budLH6eAusLMwSF5cLJ6QdiXLJc29xJk+XBxI=";
-+  vendorHash = "sha256-f0ei/zotOj5ebURAOWUox/7J3jS2abQ5UgjninI9nRk=";
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) bind; };
- 
+openarena:
+
+- Compile OpenArena from sources
+- Remove the arch suffix from the binaries (`openarena.x86-64` -> `openarena`, `oa_ded.x86-64` -> `oa_ded`)
+- Add desktop item
+- Use `finalAttrs` pattern
+- Sort attributes and parameters naturally
+- Update licence
+- Add `meta.mainProgram` attribute
+- Add myself in the maintainer list
+
+nixos/openarena:
+
+- add `package` config option
+- remove top-level `with lib;`
+- Adjust paths accordingly in `ExecStart`
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250105
+base-commit: 7a79430b0ef794cf638df6c24d271f2e83063132
