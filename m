@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joincap: init at 0.10.2
-Date: Sat, 19 Aug 2023 20:42:36 +0000
-Message-ID: <250236.merged.1692477756@nixpkgs.nixlore.dev>
-In-Reply-To: <250236@nixpkgs.nixlore.dev>
-References: <250236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] etlegacy: fix and refactor
+Date: Sat, 19 Aug 2023 20:44:55 +0000
+Message-ID: <250249.c1685109479@nixpkgs.nixlore.dev>
+In-Reply-To: <250249@nixpkgs.nixlore.dev>
+References: <250249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250236
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249#issuecomment-1685109479
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 976fa3369d722e76f37c77493d99829540d43845.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/69
