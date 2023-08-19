@@ -1,43 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsubfind3r: init at 0.3.0
-Date: Sat, 19 Aug 2023 18:31:52 +0000
-Message-ID: <250230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsubfind3r: init at 0.3.0
+Date: Sat, 19 Aug 2023 18:31:53 +0000
+Message-ID: <250230.patch.c86f727cdd3a@nixpkgs.nixlore.dev>
+In-Reply-To: <250230@nixpkgs.nixlore.dev>
+References: <250230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250230/commits/c86f727cdd3a9ddc312e4cb3e9fb4e93a58887bd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-CLI utility to find subdomains from curated passive online sources
-
-https://github.com/hueristiq/xsubfind3r
-
-Related to #81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250230
-base-commit: ca3c9ac9f4cdd4bea19f592b32bb59b74ab7d783
+ pkgs/tools/security/xsubfind3r/default.nix | 31 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/security/xsubfind3r/default.nix
+
+diff --git a/pkgs/tools/security/xsubfind3r/default.nix b/pkgs/tools/security/xsubfind3r/default.nix
+new file mode 100644
+index 000000000000..9ca2d3457a05
+--- /dev/null
++++ b/pkgs/tools/security/xsubfind3r/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "xsubfind3r";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "hueristiq";
++    repo = "xsubfind3r";
++    rev = "refs/tags/${version}";
++    hash = "sha256-DY9/qcE8Ryue6NEWglM1F+xd669DPBIgt743ta+O//4=";
++  };
++
++  vendorHash = "sha256-dFjyeIiDGdGTlZoZvsW9cwb+urS0NRxBMFf3+Y+rsAE=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = with lib; {
++    description = "CLI utility to find subdomains from curated passive online sources";
++    homepage = "https://github.com/hueristiq/xsubfind3r";
++    changelog = "https://github.com/hueristiq/xsubfind3r/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3a2e7ac1389..53190c80a054 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36615,6 +36615,8 @@ with pkgs;
+ 
+   xscreensaver = callPackage ../misc/screensavers/xscreensaver { };
+ 
++  xsubfind3r = callPackage ../tools/security/xsubfind3r {  };
++
+   xsuspender = callPackage ../applications/misc/xsuspender {  };
+ 
+   xss-lock = callPackage ../misc/screensavers/xss-lock { };
