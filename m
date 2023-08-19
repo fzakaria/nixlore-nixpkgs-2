@@ -1,27 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grapejuice: 7.8.3 -> 7.14.4
-Date: Sat, 19 Aug 2023 19:04:16 +0000
-Message-ID: <250064.rc1299241578@nixpkgs.nixlore.dev>
-In-Reply-To: <250064.rc1299234889@nixpkgs.nixlore.dev>
-References: <250064@nixpkgs.nixlore.dev> <250064.rc1299234889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ggshield: init at 1.18.0
+Date: Sat, 19 Aug 2023 19:06:31 +0000
+Message-ID: <250213.c1685086037@nixpkgs.nixlore.dev>
+In-Reply-To: <250213@nixpkgs.nixlore.dev>
+References: <250213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250064#discussion_r1299241578
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250213#issuecomment-1685086037
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
-> @@ -86,6 +86,16 @@ python3Packages.buildPythonApplication rec  {
-> [...]
-> +   substituteInPlace setup.py \
-> +      --replace 'install_requires=install_requires(),' 'install_requires=install_requires(),
-> +        entry_points={
-> +            "console_scripts": [
-> +                "grapejuice=grapejuice.cli.main:easy_install_main",
-> +                "grapejuice-gui=grapejuice.cli.gui:easy_install_main"
-> +            ]
-> +        },'
+Result of `nixpkgs-review pr 250213` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No need now,  I moved to use the installation script
+  10 packages built:
+
+- ggshield
+- ggshield.dist
+- python310Packages.pygitguardian
+- python310Packages.pygitguardian.dist
+- python310Packages.pytest-voluptuous
+- python310Packages.pytest-voluptuous.dist
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist
+- python311Packages.pytest-voluptuous
+- python311Packages.pytest-voluptuous.dist
