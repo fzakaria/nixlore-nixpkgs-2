@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CAVA built without Pipewire support
-Date: Sat, 19 Aug 2023 08:03:25 +0000
-Message-ID: <249876.c1684887436@nixpkgs.nixlore.dev>
-In-Reply-To: <249876@nixpkgs.nixlore.dev>
-References: <249876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fzf-make: init at 0.6.0
+Date: Sat, 19 Aug 2023 08:23:58 +0000
+Message-ID: <250014.c1684891559@nixpkgs.nixlore.dev>
+In-Reply-To: <250014@nixpkgs.nixlore.dev>
+References: <250014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249876#issuecomment-1684887436
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250014#issuecomment-1684891559
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to fix the problem for me
+@figsoda There is a missing dependency for `bat`, what should we do about it?
