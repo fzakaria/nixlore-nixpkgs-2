@@ -1,20 +1,16 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mommy: init at 1.2.3
-Date: Sat, 19 Aug 2023 00:31:40 +0000
-Message-ID: <250034.r1585358856@nixpkgs.nixlore.dev>
-In-Reply-To: <250034@nixpkgs.nixlore.dev>
-References: <250034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatcam: do not pin setuptools in shapely
+Date: Sat, 19 Aug 2023 00:42:02 +0000
+Message-ID: <249849.c1684609085@nixpkgs.nixlore.dev>
+In-Reply-To: <249849@nixpkgs.nixlore.dev>
+References: <249849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250034#pullrequestreview-1585358856
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249849#issuecomment-1684609085
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Code LGTM, local testing indicates this is working as expected, e.g.:
-![2023-08-19_02-30](https://github.com/NixOS/nixpkgs/assets/89321978/adb619ee-ab1f-4786-aeaf-7f57d6078d97)
-
-Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>
+I suggest that we update the version of shapely as per this comment. https://github.com/NixOS/nixpkgs/pull/249847#issuecomment-1683233752
+However, a major update is required and needs to be checked.
