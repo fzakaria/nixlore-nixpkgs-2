@@ -1,41 +1,56 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.aiomysql: fix build dependency constraints
-Date: Sat, 19 Aug 2023 16:19:53 +0000
-Message-ID: <250206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.aiomysql: fix build dependency constraints
+Date: Sat, 19 Aug 2023 16:19:54 +0000
+Message-ID: <250206.patch.99055c0040ad@nixpkgs.nixlore.dev>
+In-Reply-To: <250206@nixpkgs.nixlore.dev>
+References: <250206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250206/commits/99055c0040ade5e42f68bb4e7a0cc55119e82de7
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. Pull patch that updates setuptools-scm and removes setuptools-scm-git-archive.
-2. Add wheel as an explicit build dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250206
-base-commit: e5c5118177c479078feb23aca2da147b2ef4c7dd
+ .../python-modules/aiomysql/default.nix           | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiomysql/default.nix b/pkgs/development/python-modules/aiomysql/default.nix
+index 3262ec4a1d21..acd3cc56e4a8 100644
+--- a/pkgs/development/python-modules/aiomysql/default.nix
++++ b/pkgs/development/python-modules/aiomysql/default.nix
+@@ -1,10 +1,11 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , pymysql
+ , pythonOlder
+ , setuptools-scm
+-, setuptools-scm-git-archive
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,9 +22,19 @@ buildPythonPackage rec {
+     hash = "sha256-m/EgoBU3e+s3soXyYtACMDSjJfMLBOk/00qPtgawwQ8=";
+   };
+ 
++  patches = [
++    # https://github.com/aio-libs/aiomysql/pull/955
++    (fetchpatch {
++      name = "remove-setuptools-scm-git-archive-dependency.patch";
++      url = "https://github.com/aio-libs/aiomysql/commit/fee997d2e848b634a84ce0c4e9025e3b3e761640.patch";
++      hash = "sha256-qKcOfdDaA9DLS2fdHOEUW37aCCdtZjN0zsFV9dK/umQ=";
++      includes = [ "pyproject.toml" ];
++    })
++  ];
++
+   nativeBuildInputs = [
+     setuptools-scm
+-    setuptools-scm-git-archive
++    wheel
+   ];
+ 
+   propagatedBuildInputs = [
