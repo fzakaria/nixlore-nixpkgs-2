@@ -1,40 +1,56 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansible-later: use poetry-dynamic-versioning like upstream
-Date: Sat, 19 Aug 2023 06:12:47 +0000
-Message-ID: <250114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansible-later: use poetry-dynamic-versioning like upstream
+Date: Sat, 19 Aug 2023 06:12:48 +0000
+Message-ID: <250114.patch.b593190dbfb4@nixpkgs.nixlore.dev>
+In-Reply-To: <250114@nixpkgs.nixlore.dev>
+References: <250114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250114/commits/b593190dbfb46dc4abf3337fa1880014fff487f1
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ongoing work switching to building Python packages with [build](https://pypa-build.readthedocs.io/en/latest/) revealed that upstream uses poetry-dynamic-versioning in its build. This pulls in a patch to fix upstream's usage of this and adds it as a build dependency. This enables removing the postPatch because this is taken care of automatically via an environment variable set in poetry-dynamic-versioning's setup hook.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250114
-base-commit: f7f5506f828ec95c407b4c0a00a614498b843dc0
+ pkgs/tools/admin/ansible/later.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/admin/ansible/later.nix b/pkgs/tools/admin/ansible/later.nix
+index db1c7beb2a58..733981ecd928 100644
+--- a/pkgs/tools/admin/ansible/later.nix
++++ b/pkgs/tools/admin/ansible/later.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch
+ , python3
+ }:
+ 
+@@ -15,9 +16,17 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-7k81eEcM+BXNrln6+Lu0+1LjsZdYkUidrRQCdlBbQB8=";
+   };
+ 
++  patches = [
++    # https://github.com/thegeeklab/ansible-later/pull/658
++    (fetchpatch {
++      name = "poetry-dynamic-versioning-pep517.patch";
++      url = "https://github.com/thegeeklab/ansible-later/commit/a2c278fb45769648df1439df5bb25883dddfc58a.patch";
++      hash = "sha256-++CiwwHZoaPC8XHaYbNQeU3zqEi2a4eIYbuSQkO0jTI=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'version = "0.0.0"' 'version = "${version}"' \
+       --replace " --cov=ansiblelater --cov-report=xml:coverage.xml --cov-report=term --no-cov-on-fail" ""
+   '';
+ 
+@@ -34,6 +43,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   nativeBuildInputs = with python3.pkgs; [
+     poetry-core
++    poetry-dynamic-versioning
+     pythonRelaxDepsHook
+   ];
+ 
