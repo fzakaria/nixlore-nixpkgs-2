@@ -1,15 +1,16 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carto: use buildNpmPackage
-Date: Sat, 19 Aug 2023 16:37:54 +0000
-Message-ID: <249879.r1585688511@nixpkgs.nixlore.dev>
-In-Reply-To: <249879@nixpkgs.nixlore.dev>
-References: <249879@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nvfetcher
+Date: Sat, 19 Aug 2023 16:44:57 +0000
+Message-ID: <249962.c1685042502@nixpkgs.nixlore.dev>
+In-Reply-To: <249962@nixpkgs.nixlore.dev>
+References: <249962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249879#pullrequestreview-1585688511
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249962#issuecomment-1685042502
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides a few nitpicks, LGTM.
+Thanks for fixing @amarshall !
+Have you made a PR to ship the fix upstream ?
