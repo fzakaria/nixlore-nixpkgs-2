@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] carto: use buildNpmPackage
-Date: Sat, 19 Aug 2023 17:03:15 +0000
-Message-ID: <249879.rc1299225274@nixpkgs.nixlore.dev>
+Date: Sat, 19 Aug 2023 17:08:42 +0000
+Message-ID: <249879.rc1299225789@nixpkgs.nixlore.dev>
 In-Reply-To: <249879.rc1299218878@nixpkgs.nixlore.dev>
 References: <249879@nixpkgs.nixlore.dev> <249879.rc1299218878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249879#discussion_r1299225274
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249879#discussion_r1299225789
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.asl20;
 > +    mainProgram = "carto";
 
-Not anymore: https://github.com/NixOS/nixpkgs/pull/246386
+Thanks, I didn't know.
