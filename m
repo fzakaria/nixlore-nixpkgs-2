@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-zfs-exporter: 2.2.8 -> 2.3.1
-Date: Sat, 19 Aug 2023 01:27:58 +0000
-Message-ID: <250050.merged.1692408478@nixpkgs.nixlore.dev>
-In-Reply-To: <250050@nixpkgs.nixlore.dev>
-References: <250050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] threatest: 1.2.1 -> 1.2.4
+Date: Sat, 19 Aug 2023 01:28:30 +0000
+Message-ID: <250045.c1684643186@nixpkgs.nixlore.dev>
+In-Reply-To: <250045@nixpkgs.nixlore.dev>
+References: <250045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250045#issuecomment-1684643186
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a8e9c71c377cdeb3d7151e5badc8284e0354191.
+Diff: https://github.com/DataDog/threatest/compare/v1.2.1...v1.2.4
