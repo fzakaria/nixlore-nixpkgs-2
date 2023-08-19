@@ -1,16 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bottles: Doesn't complete setup when installed
-Date: Sat, 19 Aug 2023 10:11:38 +0000
-Message-ID: <250159.c1684911149@nixpkgs.nixlore.dev>
-In-Reply-To: <250159@nixpkgs.nixlore.dev>
-References: <250159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pomegranate: 0.14.8 -> 1.0.0
+Date: Sat, 19 Aug 2023 10:15:17 +0000
+Message-ID: <250148.c1684911701@nixpkgs.nixlore.dev>
+In-Reply-To: <250148@nixpkgs.nixlore.dev>
+References: <250148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250159#issuecomment-1684911149
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250148#issuecomment-1684911701
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cannot reproduce.
-Maybe try deleting its data, then try again? (It's located in `$XDG_DATA_HOME/bottles`)
+pomegranate will be updated in #231118
