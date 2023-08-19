@@ -1,15 +1,15 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "midnightveil" <midnightveil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.12_=E2=86=92_2.1.13-unstable-2?= =?utf-8?q?023-08-02?=
-Date: Sat, 19 Aug 2023 02:36:35 +0000
-Message-ID: <246300.c1684699922@nixpkgs.nixlore.dev>
-In-Reply-To: <246300@nixpkgs.nixlore.dev>
-References: <246300@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dashy
+Date: Sat, 19 Aug 2023 03:24:21 +0000
+Message-ID: <246137.c1684732769@nixpkgs.nixlore.dev>
+In-Reply-To: <246137@nixpkgs.nixlore.dev>
+References: <246137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246300#issuecomment-1684699922
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246137#issuecomment-1684732769
+X-GitHub-Login: midnightveil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should `zfsUnstable` track the [2.2.0 release candidates](https://github.com/openzfs/zfs/releases/tag/zfs-2.2.0-rc3), or just [the `staging` branch](https://github.com/openzfs/zfs/tree/zfs-2.1.13-staging) of the next patch?
+I found a [version that someone seems to have made already](https://github.com/LongerHV/nixos-configuration/blob/master/overlay/dashy.nix) and another [by a different author](https://github.com/josephst/nixfiles/blob/main/pkgs/dashy/default.nix) that has a [service definition](https://github.com/josephst/nixfiles/blob/4dcbbad62a5698eb90010434d4143c240a9a20cc/modules/nixos/dashy.nix).
