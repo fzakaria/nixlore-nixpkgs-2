@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teensy-cmake-macros: init at unstable-2023-04-15
-Date: Sat, 19 Aug 2023 00:05:22 +0000
-Message-ID: <248797.rc1298938434@nixpkgs.nixlore.dev>
-In-Reply-To: <248797.rc1293914737@nixpkgs.nixlore.dev>
-References: <248797@nixpkgs.nixlore.dev> <248797.rc1293914737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.insteon-frontend-home-assistant: unpin setuptools dependency
+Date: Sat, 19 Aug 2023 00:43:08 +0000
+Message-ID: <248859.r1585363012@nixpkgs.nixlore.dev>
+In-Reply-To: <248859@nixpkgs.nixlore.dev>
+References: <248859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248797#discussion_r1298938434
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248859#pullrequestreview-1585363012
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/teensy-cmake-macros/default.nix b/pkgs/development/libraries/teensy-cmake-macros/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +stdenv.mkDerivation {
-> +  pname = "teensy-cmake-macros";
-> +  version = "0.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "newdigate";
-> +    repo = "teensy-cmake-macros";
-> +    rev = "dc401ed23e6e13a9db3cd2a65f611a4738df3b0e";
+Approved.
 
-Unfortunately, no one that I know.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
