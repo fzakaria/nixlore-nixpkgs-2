@@ -1,19 +1,24 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] valhalla: 3.1.0 -> 3.4.0
-Date: Sat, 19 Aug 2023 08:27:40 +0000
-Message-ID: <248414.r1585613686@nixpkgs.nixlore.dev>
-In-Reply-To: <248414@nixpkgs.nixlore.dev>
-References: <248414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-rbw: 1.1.0 -> 1.2.0
+Date: Sat, 19 Aug 2023 09:15:46 +0000
+Message-ID: <248543.c1684901522@nixpkgs.nixlore.dev>
+In-Reply-To: <248543@nixpkgs.nixlore.dev>
+References: <248543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248414#pullrequestreview-1585613686
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248543#issuecomment-1684901522
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 248543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-In combination with #250142, this looks good to me.
+  6 packages built:
 
-Reviewed-by: Thra11 <Thra11@users.noreply.github.com>
+- rofi-rbw
+- rofi-rbw-wayland
+- rofi-rbw-wayland.dist
+- rofi-rbw-x11
+- rofi-rbw-x11.dist
+- rofi-rbw.dist
