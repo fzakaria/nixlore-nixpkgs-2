@@ -1,15 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pyemd: add missing build dependencies
-Date: Sat, 19 Aug 2023 22:07:41 +0000
-Message-ID: <250262.c1685120641@nixpkgs.nixlore.dev>
-In-Reply-To: <250262@nixpkgs.nixlore.dev>
-References: <250262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/htop: fix boolean values in settings option
+Date: Sat, 19 Aug 2023 22:10:16 +0000
+Message-ID: <250231.r1585762393@nixpkgs.nixlore.dev>
+In-Reply-To: <250231@nixpkgs.nixlore.dev>
+References: <250231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250262#issuecomment-1685120641
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250231#pullrequestreview-1585762393
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.pyemd python311Packages.pyemd
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
