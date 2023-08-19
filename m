@@ -1,41 +1,42 @@
-From: "573" <573@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: julia_19
-Date: Sat, 19 Aug 2023 11:19:11 +0000
-Message-ID: <250172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbd: 2.6.1 -> 2.6.2
+Date: Sat, 19 Aug 2023 11:21:29 +0000
+Message-ID: <250173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250172
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250173
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+While at it added trivial updater.
 
-Steps to reproduce the behavior:
-1. `nix build --no-link  --accept-flake-config  --print-build-logs github:NixOS/nixpkgs#legacyPackages.aarch64-linux.julia_19`
+Changes: https://github.com/legionus/kbd/releases/tag/v2.6.2
 
-### Build log
-[log](https://gist.github.com/573/53113baba745d842a9617d718042db21)
+## Description of changes
 
-### Additional context
+## Things done
 
-I came up with the idea of building julia_19 for that platform as a possible resort as the binary artifact does not work as is on my hardware, causing a `ReadOnlyMemoryError()`, see also [this discussion](https://github.com/t184256/nix-on-droid/discussions/262).
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.90.1-microsoft-standard-WSL2, NixOS, 22.11 (Raccoon), 22.11.20230417.de66115`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - nixpkgs: `/nix/store/bmyw96kdilalipziklp47rva12f0fhbz-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/250172
+GitHub: https://github.com/NixOS/nixpkgs/pull/250173
+base-commit: 71154e01a2326ad819ddd0cf91cea6c57e9ccb1f
