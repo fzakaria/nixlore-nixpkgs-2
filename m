@@ -1,38 +1,47 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "Sam Willcocks" <sam@wlcx.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotosocial: 0.10.0->0.11.0
-Date: Sat, 19 Aug 2023 16:49:04 +0000
-Message-ID: <250214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotosocial: 0.10.0 -> 0.11.0
+Date: Sat, 19 Aug 2023 16:49:05 +0000
+Message-ID: <250214.patch.72b3452d940a@nixpkgs.nixlore.dev>
+In-Reply-To: <250214@nixpkgs.nixlore.dev>
+References: <250214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250214/commits/72b3452d940a676b6f851b4ce08cb455f4672d3b
 X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250214
-base-commit: ca3c9ac9f4cdd4bea19f592b32bb59b74ab7d783
+ pkgs/servers/gotosocial/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/gotosocial/default.nix b/pkgs/servers/gotosocial/default.nix
+index f264f8ac788e..b75ef3cff13b 100644
+--- a/pkgs/servers/gotosocial/default.nix
++++ b/pkgs/servers/gotosocial/default.nix
+@@ -9,13 +9,11 @@ let
+   owner = "superseriousbusiness";
+   repo = "gotosocial";
+ 
+-  version = "0.10.0";
+-  source-hash = "sha256-SE+u89xAV6jJulU8XETlzTrqtwBYeMdNGyjk648b7h8=";
+-  web-assets-hash = "sha256-tYqnGqII8gf+aVd/J5lvhurhCrH8ihWYn7noBJbEgqA=";
++  version = "0.11.0";
+ 
+   web-assets = fetchurl {
+     url = "https://github.com/${owner}/${repo}/releases/download/v${version}/${repo}_${version}_web-assets.tar.gz";
+-    hash = web-assets-hash;
++    hash = "sha256-NK5m+ERZQtl5Stq2+bWw0LS2SbmlhEJDZjTTxYciemE=";
+   };
+ in
+ buildGoModule rec {
+@@ -25,7 +23,7 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     inherit owner repo;
+     rev = "refs/tags/v${version}";
+-    hash = source-hash;
++    hash = "sha256-qbq5pDvG2L1s6BG+sh7eagcFNH/DWyANMQaAl2WcQzE=";
+   };
+ 
+   vendorHash = null;
