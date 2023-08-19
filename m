@@ -1,40 +1,105 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chessx: 1.5.8 -> 1.6.0; add meta.mainProgram and other cleanup
-Date: Sat, 19 Aug 2023 03:07:07 +0000
-Message-ID: <250086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chessx: 1.5.8 -> 1.6.0
+Date: Sat, 19 Aug 2023 03:07:08 +0000
+Message-ID: <250086.patch.c0b3521ea961@nixpkgs.nixlore.dev>
+In-Reply-To: <250086@nixpkgs.nixlore.dev>
+References: <250086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250086/commits/c0b3521ea96145b9d3aec077debebfc6e5a696fd
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump ver, add `meta.mainProgram`, use `finalAttrs` idiom instead of `rec`, add explicit `wrapQtAppsHook`, and other cleanup. Also include some upstream patches to ensure build actually works.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250086
-base-commit: 3cecf9ab0d6eef1d00d15a64f7ce1b149ba3e6f5
+ pkgs/games/chessx/default.nix | 43 ++++++++++++++++++++++++-----------
+ 1 file changed, 30 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/games/chessx/default.nix b/pkgs/games/chessx/default.nix
+index 8a316438a632..321bc83771bb 100644
+--- a/pkgs/games/chessx/default.nix
++++ b/pkgs/games/chessx/default.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation
++{ stdenv
+ , lib
+ , pkg-config
+ , zlib
+@@ -7,21 +7,24 @@
+ , qttools
+ , qtmultimedia
+ , qmake
++, fetchpatch
+ , fetchurl
++, wrapQtAppsHook
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "chessx";
+-  version = "1.5.8";
++  version = "1.6.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/chessx/chessx-${version}.tgz";
+-    sha256 = "sha256-ev+tK1CHLFt/RvmzyPVZ2c0nxfRwwb9ke7uTmm7REaM=";
++    hash = "sha256-76YOe1WpB+vdEoEKGTHeaWJLpCVE4RoyYu1WLy3Dxhg=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+     qmake
++    wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+@@ -32,25 +35,39 @@ mkDerivation rec {
+     zlib
+   ];
+ 
+-  # RCC: Error in 'resources.qrc': Cannot find file 'i18n/chessx_da.qm'
+-  enableParallelBuilding = false;
++  patches =
++    # needed to backport patches to successfully build, due to broken release
++    let
++      repo = "https://github.com/Isarhamster/chessx/";
++    in
++    [
++      (fetchpatch {
++        url = "${repo}/commit/9797d46aa28804282bd58ce139b22492ab6881e6.diff";
++        hash = "sha256-RnIf6bixvAvyp1CKuri5LhgYFqhDNiAVYWUmSUDMgVw=";
++      })
++      (fetchpatch {
++        url = "${repo}/commit/4fab4d2f649d1cae2b54464c4e28337d1f20c214.diff";
++        hash = "sha256-EJVHricN+6uabKLfn77t8c7JjO7tMmZGsj7ZyQUGcXA=";
++      })
++    ];
++
++  enableParallelBuilding = true;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p "$out/bin"
+-    mkdir -p "$out/share/applications"
+-    cp -pr release/chessx "$out/bin"
+-    cp -pr unix/chessx.desktop "$out/share/applications"
++    install -Dm555 release/chessx -t "$out/bin"
++    install -Dm444 unix/chessx.desktop -t "$out/share/applications"
+ 
+     runHook postInstall
+   '';
+ 
+   meta = with lib; {
+-    homepage = "http://chessx.sourceforge.net/";
++    homepage = "https://chessx.sourceforge.io/";
+     description = "Browse and analyse chess games";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.luispedro ];
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ eclairevoyant luispedro ];
+     platforms = platforms.linux;
++    mainProgram = "chessx";
+   };
+ }
