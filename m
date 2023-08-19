@@ -1,22 +1,25 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.snowflake-connector-python: 3.0.0 -> 3.1.0
-Date: Sat, 19 Aug 2023 10:54:03 +0000
-Message-ID: <250015.rc1299171273@nixpkgs.nixlore.dev>
-In-Reply-To: <250015.patch.f58f03daea6e@nixpkgs.nixlore.dev>
-References: <250015@nixpkgs.nixlore.dev> <250015.patch.f58f03daea6e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-08-18
+Date: Sat, 19 Aug 2023 10:56:20 +0000
+Message-ID: <249861.rc1299171501@nixpkgs.nixlore.dev>
+In-Reply-To: <249861.rc1297903625@nixpkgs.nixlore.dev>
+References: <249861@nixpkgs.nixlore.dev> <249861.rc1297903625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250015#discussion_r1299171273
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249861#discussion_r1299171501
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
-> @@ -48,6 +49,7 @@ buildPythonPackage rec {
->    '';
+> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+> @@ -29,9 +29,9 @@ let
+>        # AMD P-state driver
+>        X86_AMD_PSTATE = lib.mkOverride 60 yes;
 >  
->    nativeBuildInputs = [
-> +    packaging
+> -      # Google's BBRv2 TCP congestion Control
+> -      TCP_CONG_BBR2 = yes;
+> -      DEFAULT_BBR2 = yes;
+> +      # Google's BBRv3 TCP congestion Control
 
-Is this required? (I wasn't able to find a direct dependency on this in a build script.)
+`pkgs.linux_xanmod_latest.configfile` and https://github.com/xanmod/linux/blob/6.4/CONFIGS/xanmod/gcc/config_x86-64-v1 seem pretty different when diffing, @Atemu @fortuneteller2k wanna take a look at it?
