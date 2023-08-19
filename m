@@ -1,12 +1,12 @@
 From: "Yt" <happysalada@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] Update pkgs/development/python-modules/paddlepaddle/default.nix
-Date: Sat, 19 Aug 2023 06:13:38 +0000
-Message-ID: <250115.patch.d4122d790dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] Update pkgs/development/python-modules/paddlepaddle/default.nix
+Date: Sat, 19 Aug 2023 06:13:39 +0000
+Message-ID: <250115.patch.11cee0353c2a@nixpkgs.nixlore.dev>
 In-Reply-To: <250115@nixpkgs.nixlore.dev>
 References: <250115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250115/commits/d4122d790dbec1181c536eb11f24d6688d11c46e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250115/commits/11cee0353c2a92a56487c311814e20f69af6f0c3
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
- pkgs/development/python-modules/paddlepaddle/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/paddlepaddle/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/paddlepaddle/default.nix b/pkgs/development/python-modules/paddlepaddle/default.nix
-index b9d23c4ef280..7fdcb1be3597 100644
+index 7fdcb1be3597..07fd3886bc4d 100644
 --- a/pkgs/development/python-modules/paddlepaddle/default.nix
 +++ b/pkgs/development/python-modules/paddlepaddle/default.nix
-@@ -64,6 +64,10 @@ buildPythonPackage {
-     }
-     fixRunPath $out/${python.sitePackages}/paddle/fluid/libpaddle.so
-   '';
-+  
-+  nativeBuildInputs = [
-+    addOpenGLRunpath
-+  ];
- 
-   propagatedBuildInputs = [
-     setuptools
+@@ -11,6 +11,7 @@
+ , setuptools
+ , cudaSupport ? config.cudaSupport or false
+ , cudaPackages_11 ? {}
++, addOpenGLRunpah
+ # runtime dependencies
+ , httpx
+ , numpy
