@@ -1,19 +1,24 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carto: use buildNpmPackage
-Date: Sat, 19 Aug 2023 06:30:52 +0000
-Message-ID: <249879.r1585583356@nixpkgs.nixlore.dev>
-In-Reply-To: <249879@nixpkgs.nixlore.dev>
-References: <249879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] added gazou package
+Date: Sat, 19 Aug 2023 06:32:41 +0000
+Message-ID: <250029.rc1299131568@nixpkgs.nixlore.dev>
+In-Reply-To: <250029.r1585582241@nixpkgs.nixlore.dev>
+References: <250029@nixpkgs.nixlore.dev> <250029.r1585582241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249879#pullrequestreview-1585583356
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250029#discussion_r1299131568
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/gazou/default.nix b/pkgs/development/tools/gazou/default.nix
+> @@ -0,0 +1,28 @@
+> +# gazou.nix
+> +{ stdenv, fetchFromGitHub, cmake, pkgconfig , lib , tesseract , leptonica , qt5 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "gazou";
+> +  version = "0.001-2023-08-18";
 
-Still LGTM. Leaving another day or so for the maintainer to possibly comment on this, but I think it's ready to merge.
-
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Latest release seems to be the 0.2.1, please use that instead
