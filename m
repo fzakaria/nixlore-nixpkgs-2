@@ -1,74 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.edk2-pytool-library: 0.16.2 -> 0.17.0
-Date: Sat, 19 Aug 2023 02:22:39 +0000
-Message-ID: <250080.patch.c24fb60d9215@nixpkgs.nixlore.dev>
-In-Reply-To: <250080@nixpkgs.nixlore.dev>
-References: <250080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v2ray-domain-list-community: 20230810162343 -> 20230815132423
+Date: Sat, 19 Aug 2023 02:24:07 +0000
+Message-ID: <250081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250080/commits/c24fb60d9215f44a4628cae57eeb87da391367d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250081
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tianocore/edk2-pytool-library/compare/v0.16.2...v0.17.0
+Diff: https://github.com/v2fly/domain-list-community/compare/20230810162343...20230815132423
 
-Changelog: https://github.com/tianocore/edk2-pytool-library/releases/tag/v0.17.0
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../edk2-pytool-library/default.nix             | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-index 181692d4fe22..b92323e0c15c 100644
---- a/pkgs/development/python-modules/edk2-pytool-library/default.nix
-+++ b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-@@ -3,33 +3,46 @@
- , fetchFromGitHub
- , setuptools
- , setuptools-scm
-+, pythonRelaxDepsHook
- , pyasn1
- , pyasn1-modules
- , cryptography
-+, tinydb
-+, joblib
-+, tinyrecord
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "edk2-pytool-library";
--  version = "0.16.2";
-+  version = "0.17.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "tianocore";
-     repo = "edk2-pytool-library";
-     rev = "v${version}";
--    hash = "sha256-JL9znvXl+RIEzycKhXkggEJ87bQ+UzspBD1YM3AoYlc=";
-+    hash = "sha256-US9m7weW11+VxX6ZsKP5tYKp+bQoiI+TZ3YWE97D/f0=";
-   };
- 
-   nativeBuildInputs = [
-     setuptools
-     setuptools-scm
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "tinydb"
-+    "joblib"
-   ];
- 
-   propagatedBuildInputs = [
-     pyasn1
-     pyasn1-modules
-     cryptography
-+    tinydb
-+    joblib
-+    tinyrecord
-   ];
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/250081
+base-commit: 5eefad900f332c0b87673b42b1db808ef8dd2fbd
