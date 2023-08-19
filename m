@@ -1,25 +1,38 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python310Packages.paddlepaddle: init at 2.5.0
-Date: Sat, 19 Aug 2023 14:04:19 +0000
-Message-ID: <250115.c1684973469@nixpkgs.nixlore.dev>
-In-Reply-To: <250115@nixpkgs.nixlore.dev>
-References: <250115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [staging-next] More misc fixes
+Date: Sat, 19 Aug 2023 14:26:57 +0000
+Message-ID: <250193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250115#issuecomment-1684973469
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250193
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to recognize my GeForce RTX3080.
-```
-❯ python -c "import paddle; paddle.utils.run_check()"
-Running verify PaddlePaddle program ...
-I0819 22:58:56.524948 390677 interpretercore.cc:237] New Executor is Running.
-W0819 22:58:56.525087 390677 gpu_resources.cc:119] Please NOTE: device: 0, GPU Compute Capability: 8.6, Driver API Version: 12.1, Runtime API Version: 11.8
-W0819 22:58:56.612347 390677 gpu_resources.cc:149] device: 0, cuDNN Version: 8.9.
-I0819 22:59:00.330322 390677 interpreter_util.cc:518] Standalone Executor is Used.
-PaddlePaddle works well on 1 GPU.
-PaddlePaddle is installed successfully! Let's start deep learning with PaddlePaddle now.
-```
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250193
+base-commit: d3b2560b7382d97295baf2a0a0753ab110bf541b
