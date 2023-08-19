@@ -1,20 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 2.5.4 -> 3.0.0
-Date: Sat, 19 Aug 2023 12:19:44 +0000
-Message-ID: <250171.c1684931719@nixpkgs.nixlore.dev>
-In-Reply-To: <250171@nixpkgs.nixlore.dev>
-References: <250171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] nixos/direnv: init
+Date: Sat, 19 Aug 2023 12:20:40 +0000
+Message-ID: <250062.c1684931889@nixpkgs.nixlore.dev>
+In-Reply-To: <250062@nixpkgs.nixlore.dev>
+References: <250062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250171#issuecomment-1684931719
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250062#issuecomment-1684931889
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> this is backport of #241528
 
-  2 packages built:
-
-- qutebrowser
-- qutebrowser.dist
+Forgot to link it yeah, oops
