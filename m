@@ -1,16 +1,20 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken Haskell package `arion-compose` on `haskell-updates` branch
-Date: Sat, 19 Aug 2023 05:11:02 +0000
-Message-ID: <249868.c1684820802@nixpkgs.nixlore.dev>
-In-Reply-To: <249868@nixpkgs.nixlore.dev>
-References: <249868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openarena: cleanup
+Date: Sat, 19 Aug 2023 05:30:42 +0000
+Message-ID: <249902.c1684831487@nixpkgs.nixlore.dev>
+In-Reply-To: <249902@nixpkgs.nixlore.dev>
+References: <249902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249868#issuecomment-1684820802
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249902#issuecomment-1684831487
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @roberth , here are some additional fixes for `hls-plugin-api`, `lsp` 2, and `ghcide`: https://github.com/NixOS/nixpkgs/pull/250095
-I don't know if these have also been fixed upstream
+Thanks @reckenrode.
+
+As discussed on Matrix, the effort to get it running on Darwin is way too big at the moment.
+Therefore, I will not add the patch you made, it will only be for Linux, hoping that at some point, the upstream will support Darwin properly.
+
+I'm going to close this PR and continue the work in a new PR at #250105.
