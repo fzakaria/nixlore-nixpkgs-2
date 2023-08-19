@@ -1,63 +1,41 @@
 From: "Jiuyang Liu" <liu@jiuyang.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] use auto patch elf for jetbrain products
-Date: Sat, 19 Aug 2023 10:51:37 +0000
-Message-ID: <250167.patch.c93f54f4f939@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] add aarch64 to jetbrains products
+Date: Sat, 19 Aug 2023 10:51:38 +0000
+Message-ID: <250167.patch.b6105c6622e7@nixpkgs.nixlore.dev>
 In-Reply-To: <250167@nixpkgs.nixlore.dev>
 References: <250167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250167/commits/c93f54f4f93983a9ac992b1ec2a92d2a76568756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250167/commits/b6105c6622e73b1e05985553ffa3d732a1921dc9
 X-GitHub-Login: sequencer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jetbrains/linux.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/linux.nix b/pkgs/applications/editors/jetbrains/linux.nix
-index 2aa3d25098c8..cbb7ca450202 100644
---- a/pkgs/applications/editors/jetbrains/linux.nix
-+++ b/pkgs/applications/editors/jetbrains/linux.nix
-@@ -2,7 +2,7 @@
- , lib
- , makeDesktopItem
- , makeWrapper
--, patchelf
-+, autoPatchelfHook
- , writeText
- , coreutils
- , gnugrep
-@@ -13,6 +13,7 @@
- , libnotify
- , e2fsprogs
- , python3
-+, glib
- , vmopts ? null
- }:
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 91b803babdab..e1096e13f533 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -22,7 +22,7 @@
  
-@@ -55,20 +56,15 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
+ let
+   platforms = lib.platforms.linux ++ [ "x86_64-darwin" "aarch64-darwin" ];
+-  ideaPlatforms = [ "x86_64-darwin" "i686-darwin" "i686-linux" "x86_64-linux" "aarch64-darwin" ];
++  ideaPlatforms = [ "x86_64-darwin" "i686-darwin" "i686-linux" "x86_64-linux" "aarch64-darwin" "aarch64-linux" ];
  
-   vmoptsFile = lib.optionalString (vmopts != null) (writeText vmoptsName vmopts);
+   inherit (stdenv.hostPlatform) system;
  
--  nativeBuildInputs = [ makeWrapper patchelf unzip ];
-+  nativeBuildInputs = [ makeWrapper autoPatchelfHook unzip ];
-+
-+  buildInputs = [ glib ];
+@@ -74,7 +74,8 @@ let
+           ls -d $PWD/bin/lldb/linux/x64/lib/python3.8/lib-dynload/* |
+           xargs patchelf \
+             --replace-needed libssl.so.10 libssl.so \
+-            --replace-needed libcrypto.so.10 libcrypto.so
++            --replace-needed libcrypto.so.10 libcrypto.so \
++            --replace-needed libcrypt.so.1 libcrypt.so
  
-   postPatch = ''
-     rm -rf jbr
-     # When using the IDE as a remote backend using gateway, it expects the jbr directory to contain the jdk
-     ln -s ${jdk.home} jbr
- 
--    interpreter=$(echo ${stdenv.cc.libc}/lib/ld-linux*.so.2)
--    if [[ "${stdenv.hostPlatform.system}" == "x86_64-linux" && -e bin/fsnotifier64 ]]; then
--      patchelf --set-interpreter "$interpreter" bin/fsnotifier64
--    else
--      patchelf --set-interpreter "$interpreter" bin/fsnotifier
--    fi
--
-     if [ -d "plugins/remote-dev-server" ]; then
-       patch -p1 < ${./JetbrainsRemoteDev.patch}
-     fi
+           autoPatchelf $PWD/bin
+         )
