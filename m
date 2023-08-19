@@ -1,60 +1,40 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Broken Haskell package `lsp_2_1_0_0` on `master`
-Date: Sat, 19 Aug 2023 03:28:11 +0000
-Message-ID: <250091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ufbt: init at 0.2.4.3
+Date: Sat, 19 Aug 2023 03:35:02 +0000
+Message-ID: <250092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250091
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250092
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-       > Configuring lsp-2.1.0.0...
-       > CallStack (from HasCallStack):
-       >   withMetadata, called at libraries/Cabal/Cabal/src/Distribution/Simple/Utils.hs:370:14 in Cabal-3.8.1.0:Distribution.Simple.Utils
-       > Error: Setup: Encountered missing or private dependencies:
-       > lsp-types >=2.0.1 && <2.1
-       >
-       For full logs, run 'nix log /nix/store/jr04a76caf59g3cciczn62z9161ls5j4-lsp-2.1.0.0.drv'.
+## Description of changes
 
+Compact tool for building and debugging applications for Flipper Zero https://github.com/flipperdevices/flipperzero-ufbt
 
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```
-nix build nixpkgs/master#haskellPackages.lsp_2_1_0_0
+## Things done
 
-```
-### Expected behavior
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
-
-No maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-
-$ nix-shell -p nix-info --run "nix-info -m"                  
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.0-11-amd64, Debian GNU/Linux, 12 (bookworm), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(peterbecich): `"nixos, nixpkgs"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/home/peterbecich/.nix-defexpr/channels/nixpkgs`
-
-
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/250091
+GitHub: https://github.com/NixOS/nixpkgs/pull/250092
+base-commit: 6e1fe01570b8eed68e5969ee6c5fc77159891ed0
