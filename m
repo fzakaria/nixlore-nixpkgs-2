@@ -1,17 +1,15 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkosi: init at 15.2-pre
-Date: Sat, 19 Aug 2023 11:42:14 +0000
-Message-ID: <249564.r1585631676@nixpkgs.nixlore.dev>
-In-Reply-To: <249564@nixpkgs.nixlore.dev>
-References: <249564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.numexpr: 2.8.4 -> 2.8.5
+Date: Sat, 19 Aug 2023 12:10:41 +0000
+Message-ID: <249791.c1684929975@nixpkgs.nixlore.dev>
+In-Reply-To: <249791@nixpkgs.nixlore.dev>
+References: <249791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249564#pullrequestreview-1585631676
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249791#issuecomment-1684929975
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+@ofborg build python310Packages.numexpr
