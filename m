@@ -1,22 +1,24 @@
-From: "catouc" <catouc@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-plugin-docs: init at v0.16.0
-Date: Sat, 19 Aug 2023 20:36:43 +0000
-Message-ID: <249387.c1685106527@nixpkgs.nixlore.dev>
-In-Reply-To: <249387@nixpkgs.nixlore.dev>
-References: <249387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.matplotlib: add missing build dependencies
+Date: Sat, 19 Aug 2023 21:06:54 +0000
+Message-ID: <249459.rc1299268396@nixpkgs.nixlore.dev>
+In-Reply-To: <249459.rc1299252051@nixpkgs.nixlore.dev>
+References: <249459@nixpkgs.nixlore.dev> <249459.rc1299252051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249387#issuecomment-1685106527
-X-GitHub-Login: catouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249459#discussion_r1299268396
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm I made a lot of the patches work, but it seem that something is probably ending in a circular dependency on the postInstall wrapper:
+> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+> @@ -116,11 +119,14 @@ buildPythonPackage rec {
+>      '';
+>  
+>    nativeBuildInputs = [
+> +    certifi
+> +    numpy
+> +    oldest-supported-numpy
 
-```
-error: output '/nix/store/m6cwwqfnvw3z1prxzhlfp3f9bpgjx9ky-terraform-plugin-docs-0.16.0' is not allowed to refer to the following paths:
-         /nix/store/l9n531fcx4grk3wvfbigya3p66scj61h-go-1.20.6
-```
-
-@anthonyroussel Any ideas on if I may have missed something? I purposely left the commits separate, once we have a working setup I'd squash the history together but for debugging it's probably nicer to have commits separate.
+Thanks
