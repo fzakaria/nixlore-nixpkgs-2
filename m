@@ -1,73 +1,38 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cringify: init at 0.1.1
-Date: Sat, 19 Aug 2023 14:40:44 +0000
-Message-ID: <250196.patch.bbf6d7f2448a@nixpkgs.nixlore.dev>
-In-Reply-To: <250196@nixpkgs.nixlore.dev>
-References: <250196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iroh: 0.4.1 -> 0.5.1
+Date: Sat, 19 Aug 2023 14:42:22 +0000
+Message-ID: <250197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250196/commits/bbf6d7f2448aebb32731a3d6310a9117f3379f04
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250197
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/cringify/default.nix | 34 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/text/cringify/default.nix
+## Description of changes
 
-diff --git a/pkgs/tools/text/cringify/default.nix b/pkgs/tools/text/cringify/default.nix
-new file mode 100644
-index 000000000000..6230f6575c3f
---- /dev/null
-+++ b/pkgs/tools/text/cringify/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cringify";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "sansyrox";
-+    repo = "cringify";
-+    rev = "dd753818f8dd4b343be9370d2c29a6be070ad791";
-+    hash = "sha256-6hSgOk9DzDfGtZX1vt6AQsKSLdPdqy2Mz3UtK6d2AuA=";
-+  };
-+
-+  cargoHash = "sha256-w6lqPyUCaXZBQ1EmMyj0sVnEHugMD6JugIIK0rEa19Y=";
-+
-+  postPatch = ''
-+    # Upstream forgot to update the version value
-+    substituteInPlace src/main.rs --replace '0.1.0' ${version}
-+  '';
-+
-+  # No tests are present in the repository
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Annoy your friends with the cringified text";
-+    homepage = "https://github.com/sansyrox/cringify";
-+    license = lib.licenses.mit;
-+    mainProgram = "cringify";
-+    maintainers = with lib.maintainers; [ tomasajt ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4915ab18a3ae..18652ea821a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7096,6 +7096,8 @@ with pkgs;
- 
-   createrepo_c = callPackage ../tools/package-management/createrepo_c { };
- 
-+  cringify = callPackage ../tools/text/cringify { };
-+
-   cromfs = callPackage ../tools/archivers/cromfs {
-     stdenv = gcc10StdenvCompat;
-   };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250197
+base-commit: 9949be2f80b9eeb671e3260ea80df59194400b59
