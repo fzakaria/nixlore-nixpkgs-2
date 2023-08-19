@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kbd: 2.6.1 -> 2.6.2
-Date: Sat, 19 Aug 2023 11:21:29 +0000
-Message-ID: <250173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kbd: 2.6.1 -> 2.6.2
+Date: Sat, 19 Aug 2023 11:21:30 +0000
+Message-ID: <250173.patch.e7f7c7ba79ef@nixpkgs.nixlore.dev>
+In-Reply-To: <250173@nixpkgs.nixlore.dev>
+References: <250173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250173/commits/e7f7c7ba79ef62450a8fe91b91d91746211223af
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,63 @@ Content-Transfer-Encoding: 8bit
 While at it added trivial updater.
 
 Changes: https://github.com/legionus/kbd/releases/tag/v2.6.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250173
-base-commit: 71154e01a2326ad819ddd0cf91cea6c57e9ccb1f
+ pkgs/os-specific/linux/kbd/default.nix        | 14 +++++++++++---
+ pkgs/os-specific/linux/kbd/search-paths.patch |  3 +--
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
+index c19646ac529a..1c38f4b7f491 100644
+--- a/pkgs/os-specific/linux/kbd/default.nix
++++ b/pkgs/os-specific/linux/kbd/default.nix
+@@ -12,15 +12,16 @@
+ , bzip2
+ , xz
+ , zstd
++, gitUpdater
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kbd";
+-  version = "2.6.1";
++  version = "2.6.2";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/kbd/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-LrbGyXK+lYm6tzMnW/AgvrX2RNX5Q5c3kg5wGvbPNIU=";
++    sha256 = "sha256-M+O7PD9VkzsQ8FOxS19pouJMKFQ+nsdpAkb+R2KN2U8=";
+   };
+ 
+   # vlock is moved into its own output, since it depends on pam. This
+@@ -79,7 +80,14 @@ stdenv.mkDerivation rec {
+   passthru.tests = {
+     inherit (nixosTests) keymap kbd-setfont-decompress kbd-update-search-paths-patch;
+   };
+-  passthru.gzip = gzip;
++  passthru = {
++    gzip = gzip;
++    updateScript = gitUpdater {
++       # No nicer place to find latest release.
++       url = "https://github.com/legionus/kbd.git";
++       rev-prefix = "v";
++    };
++  };
+ 
+   meta = with lib; {
+     homepage = "https://kbd-project.org/";
+diff --git a/pkgs/os-specific/linux/kbd/search-paths.patch b/pkgs/os-specific/linux/kbd/search-paths.patch
+index 3b337ca7cc2b..fad33be45bdc 100644
+--- a/pkgs/os-specific/linux/kbd/search-paths.patch
++++ b/pkgs/os-specific/linux/kbd/search-paths.patch
+@@ -52,10 +52,9 @@ Without this patch, kbd will only look inside
+  };
+ --- a/src/loadkeys.c
+ +++ b/src/loadkeys.c
+-@@ -27,6 +27,7 @@
++@@ -27,5 +27,6 @@
+  
+  static const char *const dirpath1[] = {
+- 	"",
+ +	"/etc/kbd/" KEYMAPDIR "/**",
+  	DATADIR "/" KEYMAPDIR "/**",
+  	KERNDIR "/",
