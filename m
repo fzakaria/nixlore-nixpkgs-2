@@ -1,27 +1,27 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] molecule: init at 5.1.0, python310Packages.molecule-plugins: init at 23.4.1
-Date: Sat, 19 Aug 2023 13:52:43 +0000
-Message-ID: <241313.rc1299189071@nixpkgs.nixlore.dev>
-In-Reply-To: <241313.rc1298655398@nixpkgs.nixlore.dev>
-References: <241313@nixpkgs.nixlore.dev> <241313.rc1298655398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.orange3: init at 3.35.0
+Date: Sat, 19 Aug 2023 13:55:14 +0000
+Message-ID: <241537.rc1299189295@nixpkgs.nixlore.dev>
+In-Reply-To: <241537.patch.42d69013ec63@nixpkgs.nixlore.dev>
+References: <241537@nixpkgs.nixlore.dev> <241537.patch.42d69013ec63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241313#discussion_r1299189071
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241537#discussion_r1299189295
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/molecule/plugins.nix b/pkgs/development/python-modules/molecule/plugins.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
+> @@ -0,0 +1,169 @@
 > [...]
-> +    "molecule"
-> +  ];
+> +    };
 > +
-> +  nativeBuildInputs = [
-> +    pythonRelaxDepsHook
-> +    setuptools-scm
-> +  ];
+> +    pythonRelaxDeps = [
+> +      "scikit-learn"
+> +      "pyqtgraph" # TODO: remove after bump with a version greater than 0.13.1
+> +    ];
 > +
+> +    postPatch = ''
 
-https://github.com/NixOS/nixpkgs/pull/241313/commits/1d37534b1c1ac6259ee189a6c3971763765a1fc4, hope it's fine :smile:.
+Why do you have both `postPatch` and `pythonRelaxDeps`? I think only one or another is necessary (preferably the `pythobRelaxDeps`).
