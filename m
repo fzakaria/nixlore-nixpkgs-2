@@ -1,19 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] carto: use buildNpmPackage
-Date: Sat, 19 Aug 2023 17:09:59 +0000
-Message-ID: <249879.r1585698829@nixpkgs.nixlore.dev>
-In-Reply-To: <249879@nixpkgs.nixlore.dev>
-References: <249879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjack2: 1.9.19 -> 1.9.22
+Date: Sat, 19 Aug 2023 17:41:56 +0000
+Message-ID: <250030.c1685068791@nixpkgs.nixlore.dev>
+In-Reply-To: <250030@nixpkgs.nixlore.dev>
+References: <250030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249879#pullrequestreview-1585698829
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250030#issuecomment-1685068791
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+@ofborg eval
