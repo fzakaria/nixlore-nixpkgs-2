@@ -1,43 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.pomegranate: 0.14.8 -> 1.0.0
-Date: Sat, 19 Aug 2023 09:17:19 +0000
-Message-ID: <250148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.apricot-select: init at 0.5.0
+Date: Sat, 19 Aug 2023 09:17:20 +0000
+Message-ID: <250148.patch.eed3bdfed936@nixpkgs.nixlore.dev>
+In-Reply-To: <250148@nixpkgs.nixlore.dev>
+References: <250148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250148/commits/eed3bdfed936de8d84f6470f213b5680d093d9d5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jmschrei/pomegranate/compare/refs/tags/v0.14.8...v1.0.0
-
-Changelog: https://github.com/jmschrei/pomegranate/releases/tag/v1.0.0
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/230796260)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250148
-base-commit: 33cd48c86b25cef36b092005718738610ad82fd3
+ .../python-modules/apricot-select/default.nix | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apricot-select/default.nix
+
+diff --git a/pkgs/development/python-modules/apricot-select/default.nix b/pkgs/development/python-modules/apricot-select/default.nix
+new file mode 100644
+index 000000000000..be0a87d5a937
+--- /dev/null
++++ b/pkgs/development/python-modules/apricot-select/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, numba
++, numpy
++, pytestCheckHook
++, pythonOlder
++, scikit-learn
++, scipy
++, tqdm
++}:
++
++buildPythonPackage rec {
++  pname = "apricot-select";
++  version = "0.5.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "jmschrei";
++    repo = "apricot";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-1EQW44SWn8GBrIYl1yhzM5yNRjYKQKBa9eImp8kiXFg=";
++  };
++
++  propagatedBuildInputs = [
++    numba
++    numpy
++    scikit-learn
++    scipy
++    tqdm
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "apricot"
++  ];
++
++  meta = with lib; {
++    description = "Module that implements submodular optimization for the purpose of selecting subsets of massive data sets";
++    homepage = "https://github.com/jmschrei/apricot";
++    changelog = "https://github.com/jmschrei/apricot/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 884dbeefbc75..9274e16b7a6f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -582,6 +582,8 @@ self: super: with self; {
+ 
+   appthreat-vulnerability-db = callPackage ../development/python-modules/appthreat-vulnerability-db { };
+ 
++  apricot-select = callPackage ../development/python-modules/apricot-select { };
++
+   aprslib = callPackage ../development/python-modules/aprslib { };
+ 
+   apscheduler = callPackage ../development/python-modules/apscheduler { };
