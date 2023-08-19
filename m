@@ -1,17 +1,27 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "jaminW55" <jaminW55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sso-cli: 1.11.0 -> 1.12.0
-Date: Sat, 19 Aug 2023 20:56:56 +0000
-Message-ID: <249906.r1585758133@nixpkgs.nixlore.dev>
-In-Reply-To: <249906@nixpkgs.nixlore.dev>
-References: <249906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] added gazou package
+Date: Sat, 19 Aug 2023 21:01:00 +0000
+Message-ID: <250029.rc1299267907@nixpkgs.nixlore.dev>
+In-Reply-To: <250029.rc1299135813@nixpkgs.nixlore.dev>
+References: <250029@nixpkgs.nixlore.dev> <250029.rc1299135813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249906#pullrequestreview-1585758133
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250029#discussion_r1299267907
+X-GitHub-Login: jaminW55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/gazou/default.nix b/pkgs/development/tools/gazou/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  cmakeArgs = [
+> +    "-DGUI=ON"
+> +  ];
+> +
+> +  meta = {
+> +    description = "A OCR for Japanese and Chinese Characters";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with stdenv.lib.maintainers; [ jaminW55 ];
 
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+Added. Now to Commit.
