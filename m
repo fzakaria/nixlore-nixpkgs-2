@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slweb: 0.6.1 -> 0.6.7
-Date: Sat, 19 Aug 2023 01:25:40 +0000
-Message-ID: <250074.patch.08da063a5edc@nixpkgs.nixlore.dev>
-In-Reply-To: <250074@nixpkgs.nixlore.dev>
-References: <250074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grapejuice: 7.8.3 -> 7.14.4
+Date: Sat, 19 Aug 2023 01:25:49 +0000
+Message-ID: <250064.r1585385986@nixpkgs.nixlore.dev>
+In-Reply-To: <250064@nixpkgs.nixlore.dev>
+References: <250064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250074/commits/08da063a5edc304f8554efb2d2adb7a99e19037b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250064#pullrequestreview-1585385986
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/slweb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/misc/slweb/default.nix b/pkgs/applications/misc/slweb/default.nix
-index ace4db26bdc2..1fcee352bdc4 100644
---- a/pkgs/applications/misc/slweb/default.nix
-+++ b/pkgs/applications/misc/slweb/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slweb";
--  version = "0.6.1";
-+  version = "0.6.7";
- 
-   src = fetchFromSourcehut {
-     owner = "~strahinja";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-TZxnJEBodRdZzL96Ichs+oiXVltF2HXVUKDETBQcIaI=";
-+    sha256 = "sha256-Y7w3yVqA8MNJJ3OcGaeziydZyzF0bap41Il6eE/Hu40=";
-   };
- 
-   nativeBuildInputs = [ redo-apenwarr ];
+Looks great. I tried to do this but I couldn't find out why the binaries weren't building, nice job.
+
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
