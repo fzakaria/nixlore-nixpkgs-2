@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cinnamon: Override Qt apps style again
-Date: Sun, 20 Aug 2023 03:35:23 +0000
-Message-ID: <249712.merged.1692502523@nixpkgs.nixlore.dev>
-In-Reply-To: <249712@nixpkgs.nixlore.dev>
-References: <249712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Lemmy Caddy config static path handling
+Date: Sun, 20 Aug 2023 04:11:59 +0000
+Message-ID: <249612.c1685171213@nixpkgs.nixlore.dev>
+In-Reply-To: <249612@nixpkgs.nixlore.dev>
+References: <249612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249712
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249612#issuecomment-1685171213
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f75be53ea1c23d764652997f39136c0281ed168.
+@n3oney this looks like its defined with an environment variable. Did you try to add an export for this env var in the build step ?
