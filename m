@@ -1,42 +1,90 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.indium: drop
-Date: Sun, 20 Aug 2023 01:38:30 +0000
-Message-ID: <250281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.indium: drop
+Date: Sun, 20 Aug 2023 01:38:31 +0000
+Message-ID: <250281.patch.5e01c2cb3562@nixpkgs.nixlore.dev>
+In-Reply-To: <250281@nixpkgs.nixlore.dev>
+References: <250281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250281/commits/5e01c2cb3562b538405feb75cc79d238977a333d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to https://github.com/NicolasPetton/Indium/issues/275 it is broken.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @terlar who packaged it in https://github.com/NixOS/nixpkgs/pull/56594
-
+According to https://github.com/NicolasPetton/Indium/issues/275 it is
+broken.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250281
-base-commit: f83eae8af5537c42dca97c1f19d7d659d587260e
+ pkgs/development/node-packages/aliases.nix    |  1 +
+ .../node-packages/node-packages.json          |  1 -
+ .../node-packages/node-packages.nix           | 33 -------------------
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 863fc68dd040..a889cc8cba7d 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -58,6 +58,7 @@ mapAliases {
+   flood = pkgs.flood; # Added 2023-07-25
+   gtop = pkgs.gtop; # added 2023-07-31
+   hueadm = pkgs.hueadm; # added 2023-07-31
++  indium = throw "indium was removed because it was broken"; # added 2023-08-19
+   karma = pkgs.karma-runner; # added 2023-07-29
+   manta = pkgs.node-manta; # Added 2023-05-06
+   markdownlint-cli = pkgs.markdownlint-cli; # added 2023-07-29
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index 156e1c5f3c9d..1ce5bece4418 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -168,7 +168,6 @@
+ , "inliner"
+ , "imapnotify"
+ , "immich"
+-, "indium"
+ , "insect"
+ , "intelephense"
+ , "ionic"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index 4d2856fc429b..57a7d28a6fd2 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -108697,39 +108697,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  indium = nodeEnv.buildNodePackage {
+-    name = "indium";
+-    packageName = "indium";
+-    version = "5.0.0";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/indium/-/indium-5.0.0.tgz";
+-      sha512 = "NGgQYdtKoh6zXoo1Sp3cvBur7SMud1JU6ghMQTBUxmPGlRmoB0esc3qVlLbK8f0d8j7OZgUUYkfGd0+xTYGvOw==";
+-    };
+-    dependencies = [
+-      sources."async-limiter-1.0.1"
+-      sources."chrome-remote-interface-0.27.2"
+-      sources."commander-2.11.0"
+-      sources."encoding-0.1.13"
+-      sources."iconv-lite-0.6.3"
+-      sources."node-fetch-2.6.12"
+-      sources."safer-buffer-2.1.2"
+-      sources."semver-5.7.2"
+-      sources."source-map-0.7.4"
+-      sources."tr46-0.0.3"
+-      sources."webidl-conversions-3.0.1"
+-      sources."whatwg-url-5.0.0"
+-      sources."ws-6.2.2"
+-    ];
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "Indium server";
+-      homepage = "https://github.com/NicolasPetton/Indium#readme";
+-      license = "GPL-3.0";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   insect = nodeEnv.buildNodePackage {
+     name = "insect";
+     packageName = "insect";
