@@ -1,40 +1,76 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update/fix several python packages
-Date: Sun, 20 Aug 2023 13:26:16 +0000
-Message-ID: <250349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.flax: 0.6.5 -> 0.7.2
+Date: Sun, 20 Aug 2023 13:26:17 +0000
+Message-ID: <250349.patch.c9cff78c116e@nixpkgs.nixlore.dev>
+In-Reply-To: <250349@nixpkgs.nixlore.dev>
+References: <250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349/commits/c9cff78c116e2acc4166948a7c7f38d5abec74b1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-In this PR I went through a few python packages. I updated/upgraded/fixed them.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250349
-base-commit: a9c0720daf7f166918002e6b2fcc272615c95ae0
+ .../python-modules/flax/default.nix           | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index 0a6b086fe516..c9e28ae1e6a5 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -1,20 +1,20 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
+ , fetchFromGitHub
+ , jaxlib
++, pythonRelaxDepsHook
+ , jax
+-, keras
+-, lib
+ , matplotlib
+ , msgpack
+ , numpy
+ , optax
++, rich
++, tensorstore
++, einops
++, keras
+ , pytest-xdist
+ , pytestCheckHook
+-, pythonRelaxDepsHook
+ , tensorflow
+-, tensorstore
+-, fetchpatch
+-, rich
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,12 +23,15 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+-    repo = pname;
++    repo = "flax";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-i48omag/1Si3mCCGfsUD9qeejyeCLWzvvwKJqH8vm8k=";
+   };
+ 
+-  nativeBuildInputs = [ jaxlib pythonRelaxDepsHook ];
++  nativeBuildInputs = [
++    jaxlib
++    pythonRelaxDepsHook
++  ];
+ 
+   propagatedBuildInputs = [
+     jax
+@@ -48,6 +51,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    einops
+     keras
+     pytest-xdist
+     pytestCheckHook
