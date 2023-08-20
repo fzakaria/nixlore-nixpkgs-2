@@ -1,13 +1,13 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: Add note about how to commit new maintainers-list.nix entry
-Date: Sun, 20 Aug 2023 01:41:23 +0000
-Message-ID: <248013.rc1299287317@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 02:09:47 +0000
+Message-ID: <248013.rc1299288932@nixpkgs.nixlore.dev>
 In-Reply-To: <248013.rc1299270253@nixpkgs.nixlore.dev>
 References: <248013@nixpkgs.nixlore.dev> <248013.rc1299270253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#discussion_r1299287317
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#discussion_r1299288932
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 > 
 > +  If you add yourself as maintainer, use `maintainers: add <handle>` as commit message ([see also](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers) and as a seperate commit.
 
-It isn't even necessarily adding yourself. It's adding anyone to the maintainer list.
+This is the most common scenario: a newcomer adding a package.
+But point taken, I will update this.
