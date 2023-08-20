@@ -1,41 +1,27 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/testing/driver: Copy cross fix from `modules/misc/nixpkgs.nix`
-Date: Sun, 20 Aug 2023 09:16:31 +0000
-Message-ID: <250318.patch.053e69578fc1@nixpkgs.nixlore.dev>
-In-Reply-To: <250318@nixpkgs.nixlore.dev>
-References: <250318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: backport zlib-1.3 support
+Date: Sun, 20 Aug 2023 09:17:15 +0000
+Message-ID: <250184.rc1299342550@nixpkgs.nixlore.dev>
+In-Reply-To: <250184.rc1299209520@nixpkgs.nixlore.dev>
+References: <250184@nixpkgs.nixlore.dev> <250184.rc1299209520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250318/commits/053e69578fc1b2845ce3b768bd55a75588fe8b6e
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250184#discussion_r1299342550
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-f7077ba1311a49c91493a6696f4ec0dd568f297a
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -45,10 +45,14 @@ stdenv.mkDerivation {
+> [...]
+>      ''
+> +      # On Hydra this makes installation fail (sometimes?),
+> +      # and nix store doesn't allow such fancy permission bits anyway.
+>        substituteInPlace Makefile.in --replace '$(INSTALL) -m 4711' '$(INSTALL) -m 0711'
+> +
+> +      # Apply zlib-1.3 fix:
+> +      #   https://github.com/openssh/openssh-portable/commit/cb4ed12ffc332d1f72d054ed92655b5f1c38f621
+> +      substituteInPlace configure --replace 'if (n != 3 && n != 4)' 'if (n < 1)'
 
-Fixes `error: makeWrapper/makeShellWrapper must be in nativeBuildInputs`
-
-`pkgsCross.aarch64-multiplatform.nixosTests.sway`
----
- nixos/lib/testing/driver.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-index 23574698c062..cc97ca72083f 100644
---- a/nixos/lib/testing/driver.nix
-+++ b/nixos/lib/testing/driver.nix
-@@ -175,7 +175,12 @@ in
-   };
- 
-   config = {
--    _module.args.hostPkgs = config.hostPkgs;
-+    _module.args = {
-+      hostPkgs =
-+        # Comment is in nixos/modules/misc/nixpkgs.nix
-+        lib.mkOverride lib.modules.defaultOverridePriority
-+          config.hostPkgs.__splicedPackages;
-+    };
- 
-     driver = withChecks driver;
- 
+This is only until the next version is released, or am I mistaken here?
