@@ -1,23 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oil: 0.16.0 -> 0.17.0
-Date: Sun, 20 Aug 2023 19:49:31 +0000
-Message-ID: <249938.r1585954788@nixpkgs.nixlore.dev>
-In-Reply-To: <249938@nixpkgs.nixlore.dev>
-References: <249938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Woodpecker improvements
+Date: Sun, 20 Aug 2023 20:14:16 +0000
+Message-ID: <249964.c1685380828@nixpkgs.nixlore.dev>
+In-Reply-To: <249964@nixpkgs.nixlore.dev>
+References: <249964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249938#pullrequestreview-1585954788
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249964#issuecomment-1685380828
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> we should probably add a test since the modules are growing in complexity.
 
-Result of `nixpkgs-review pr 249938` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Unfortunately, testing the agent itself makes little sense.
 
-1 package built:
-
-- oil
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+And we can't really test the server AFAIK, as it needs to be provided a token from Gitea in order to register itself. This can't be provided at evaluation time in the tests, as it needs a pre-existing instance running.
