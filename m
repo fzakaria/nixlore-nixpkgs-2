@@ -1,21 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rxvt-unicode: 9.30 -> 9.31
-Date: Tue, 15 Aug 2023 19:53:06 +0000
-Message-ID: <236673.c1679515170@nixpkgs.nixlore.dev>
-In-Reply-To: <236673@nixpkgs.nixlore.dev>
-References: <236673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.dagger-io: init at 0.6.1
+Date: Sun, 20 Aug 2023 18:29:41 +0000
+Message-ID: <236916.rc1299418267@nixpkgs.nixlore.dev>
+In-Reply-To: <236916.rc1256463434@nixpkgs.nixlore.dev>
+References: <236916@nixpkgs.nixlore.dev> <236916.rc1256463434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236673#issuecomment-1679515170
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236916#discussion_r1299418267
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Most importantly unicode symbols are no longer working for me which also makes my prompt broken.
+> diff --git a/pkgs/development/python-modules/dagger-io/default.nix b/pkgs/development/python-modules/dagger-io/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    beartype
+> +    cattrs
+> +    colorama
+> +    gql
+> +    graphql-core
+> +    httpx
+> +    platformdirs
+> +    poetry-core
 
-This is new to me, open an issue and share your configuration.
-
->  Also in xmonad my the prompt is is located in bad place because it badly reacts to xmonad resizing the window immediately after it's been open.
-
-See https://github.com/NixOS/nixpkgs/issues/241646#issuecomment-1621482863
+It doesn't build without so I think it's fine to leave it.
