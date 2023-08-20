@@ -1,50 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libraw: add some key reverse dependencies to passthru.tests
-Date: Sun, 20 Aug 2023 06:08:19 +0000
-Message-ID: <250304.patch.42c658085d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <250304@nixpkgs.nixlore.dev>
-References: <250304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proot: add meta.mainProgram
+Date: Sun, 20 Aug 2023 06:12:00 +0000
+Message-ID: <250258.merged.1692511920@nixpkgs.nixlore.dev>
+In-Reply-To: <250258@nixpkgs.nixlore.dev>
+References: <250258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250304/commits/42c658085d3dfbc80b6fc5bcfcd26b35e885c3ab
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250258
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39070fdc9b861e776407a06546fcd77cfa842889)
----
- pkgs/development/libraries/libraw/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
-index bec526af8c1f..b03be435aac5 100644
---- a/pkgs/development/libraries/libraw/default.nix
-+++ b/pkgs/development/libraries/libraw/default.nix
-@@ -5,6 +5,13 @@
- , autoreconfHook
- , lcms2
- , pkg-config
-+
-+# for passthru.tests
-+, deepin
-+, freeimage
-+, hdrmerge
-+, imagemagick
-+, python3
- }:
- 
- stdenv.mkDerivation rec {
-@@ -34,6 +41,12 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.tests = {
-+    inherit imagemagick hdrmerge freeimage;
-+    inherit (deepin) deepin-image-viewer;
-+    inherit (python3.pkgs) rawkit;
-+  };
-+
-   meta = with lib; {
-     description = "Library for reading RAW files obtained from digital photo cameras (CRW/CR2, NEF, RAF, DNG, and others)";
-     homepage = "https://www.libraw.org/";
+Merged into master as 1f8285990b8865a92837867dc7e906ab9f9fd8a7.
