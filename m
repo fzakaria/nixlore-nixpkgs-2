@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "softinio" <softinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plausible: 1.4.4 -> 1.5.1
-Date: Sun, 20 Aug 2023 21:44:49 +0000
-Message-ID: <229201.rc1299439268@nixpkgs.nixlore.dev>
-In-Reply-To: <229201.patch.12ccd282a90c@nixpkgs.nixlore.dev>
-References: <229201@nixpkgs.nixlore.dev> <229201.patch.12ccd282a90c@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 22:20:58 +0000
+Message-ID: <229201.rc1299443566@nixpkgs.nixlore.dev>
+In-Reply-To: <229201.rc1299431098@nixpkgs.nixlore.dev>
+References: <229201@nixpkgs.nixlore.dev> <229201.rc1299431098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229201#discussion_r1299439268
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229201#discussion_r1299443566
+X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,15 +19,10 @@ Content-Transfer-Encoding: 8bit
 >              ${cfg.package}/migrate.sh
 > +            ${cfg.package}/bin/plausible eval '(Plausible.Release.prepare() ; Plausible.Auth.create_user("${ADMIN_USER_NAME}", "${ADMIN_USER_EMAIL}", "${ADMIN_USER_PWD}"))'
 
-it definitely fails on ofborg as well, for some reason it just doesn't mark as failed check in github
+I had issues with my laptop yesterday so relied on ofborg foolishly and check didn't give me a reason to look at logs. 
 
-```
-Cannot nix-instantiate `plausible.passthru.tests' because:
-error:
-       error: undefined variable 'ADMIN_USER_NAME'
-       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/ofborg-evaluator-1/nixos/modules/services/web-apps/plausible.nix:251:109:
-          250|             ${cfg.package}/migrate.sh
-          251|             ${cfg.package}/bin/plausible eval '(Plausible.Release.prepare() ; Plausible.Auth.create_user("${ADMIN_USER_NAME}", "${ADMIN_USER_EMAIL}", "${ADMIN_USER_PWD}"))'
-             |                                                                                                             ^
-          252|             ${optionalString cfg.adminUser.activate ''
-```
+Fixing local env now to reproduce and fix. Thanks for spotting this.
+
+I always think of CI as more reliable outcome than local as I tinker a lot on my local. Guess lesson learnt both important and check logs even with a check mark.
+
+Whilst I fix my local to reproduce locally I did make the change removing the brackets and push my branch.
