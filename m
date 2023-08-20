@@ -1,27 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nbsp" <nbsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] etlegacy: fix and refactor
-Date: Sun, 20 Aug 2023 16:01:20 +0000
-Message-ID: <250249.rc1299399763@nixpkgs.nixlore.dev>
-In-Reply-To: <250249.rc1299335948@nixpkgs.nixlore.dev>
-References: <250249@nixpkgs.nixlore.dev> <250249.rc1299335948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mus: init at 0.1.0
+Date: Sun, 20 Aug 2023 16:02:04 +0000
+Message-ID: <250375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249#discussion_r1299399763
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250375
+X-GitHub-Login: nbsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
-> @@ -1,138 +1,134 @@
-> [...]
-> +    ln -s ${pak0} $out/lib/etlegacy/etmain/pak0.pk3
-> +    ln -s ${pak1} $out/lib/etlegacy/etmain/pak1.pk3
-> +    ln -s ${pak2} $out/lib/etlegacy/etmain/pak2.pk3
-> +
-> +    makeWrapper $out/lib/etlegacy/etl.* $out/bin/etl
-> +    makeWrapper $out/lib/etlegacy/etlded.* $out/bin/etlded
-> +
-> +    rm -rf $out/share/applications/com.etlegacy.ETLegacy.x86_64.desktop
+## Description of changes
 
-You're right, I've skipped the `x86_64` in the filename, going to make an adjustment.
+https://sr.ht/~sfr/mus
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250375
+base-commit: 31cff015fe0a7ea5f9fd5f2b3f30864444e0017e
