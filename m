@@ -1,351 +1,802 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] texlive.buildTeXLivePackage: switch to fake multi-output derivations for TeX Live packages
-Date: Sun, 20 Aug 2023 20:21:55 +0000
-Message-ID: <250416.patch.77066f0c7fdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] texlive.__buildEnv: init
+Date: Sun, 20 Aug 2023 20:21:56 +0000
+Message-ID: <250416.patch.06c01da845f6@nixpkgs.nixlore.dev>
 In-Reply-To: <250416@nixpkgs.nixlore.dev>
 References: <250416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416/commits/77066f0c7fdc8ac940523591decb3cfb642b92c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416/commits/06c01da845f667c58a715ad5f24b9f610bdfc561
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Minimal implementation of texlive.buildEnv which builds the same outputs
+as texlive.combine. Prefixed to allow for testing and changes to the
+interface.
 ---
- .../tex/texlive/build-texlive-package.nix     | 262 +++++++++++-------
- .../tools/typesetting/tex/texlive/default.nix |  11 +-
- .../tex/texlive/generate-fixed-hashes.nix     |   2 +-
- 3 files changed, 175 insertions(+), 100 deletions(-)
+ .../typesetting/tex/texlive/buildenv.nix      | 355 ++++++++++++++++++
+ .../tex/texlive/combine-wrapper.nix           |  23 ++
+ .../tools/typesetting/tex/texlive/combine.nix | 297 ---------------
+ .../tools/typesetting/tex/texlive/default.nix |  42 ++-
+ 4 files changed, 403 insertions(+), 314 deletions(-)
+ create mode 100644 pkgs/tools/typesetting/tex/texlive/buildenv.nix
+ create mode 100644 pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix
+ delete mode 100644 pkgs/tools/typesetting/tex/texlive/combine.nix
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-index 1415d2d39f9f..4580ec67320c 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-@@ -15,17 +15,27 @@
- , texliveBinaries
- }:
- 
-+/* Convert an attribute set extracted from tlpdb.nix (with the deps attribute
-+  already processed) to a fake multi-output derivation with possible outputs
-+  [ "tex" "texdoc" "texsource" "tlpkg" "out" "man" "info" ]
-+*/
+diff --git a/pkgs/tools/typesetting/tex/texlive/buildenv.nix b/pkgs/tools/typesetting/tex/texlive/buildenv.nix
+new file mode 100644
+index 000000000000..1623d9c268cc
+--- /dev/null
++++ b/pkgs/tools/typesetting/tex/texlive/buildenv.nix
+@@ -0,0 +1,355 @@
++{
++  # texlive package set
++  self
 +
-+# TODO stabilise a generic interface decoupled from the finer details of the
-+# translation from texlive.tlpdb to tlpdb.nix
- { pname
- , revision
- , version ? toString revision
-+, extraRevision ? ""
++, lib
++, buildEnv
++, libfaketime
++, makeFontsConf
++, makeWrapper
++, runCommand
++, writeText
++, bash
++, perl
++
++  # common runtime dependencies
++, coreutils
++, gawk
++, gnugrep
++, gnused
++, ghostscript
++}:
++
++lib.makeOverridable ({ extraName ? "env"
 +, extraVersion ? ""
- , sha512
- , mirrors
--, extraVersion ? ""
- , fixedHashes ? { }
- , postUnpack ? ""
-+, postFixup ? ""
- , stripPrefix ? 1
- , license ? [ ]
- , hasHyphens ? false
-+, hasInfo ? false
- , hasManpages ? false
- , hasRunfiles ? false
- , hasTlpkg ? false
-@@ -33,108 +43,164 @@
- }@args:
- 
- let
--  meta = { license = map (x: lib.licenses.${x}) license; };
--
--  commonPassthru = {
--    inherit pname revision version;
--  } // lib.optionalAttrs (args ? extraRevision) {
--    inherit (args) extraRevision;
-+  # common metadata
-+  name = "${pname}-${version}${extraVersion}";
-+  meta = {
-+    license = map (x: lib.licenses.${x}) license;
-+    # TeX Live packages should not be installed directly into the user profile
-+    outputsToInstall = [ ];
-   };
- 
-+  hasBinfiles = args ? binfiles && args.binfiles != [ ];
-+  hasDocfiles = sha512 ? doc;
-+  hasSource = sha512 ? source;
++, extraOutputsToInstall ? [ "man" ]
++, packages ? ps: [ ps.scheme-infraonly ]
++, meta ? rec {
++    description = "TeX Live environment";
++    platforms = lib.platforms.all;
++  }
++# texlive.combine compatibility: preserve package order
++# to avoid rebuilds (for instance, do not resolve dependencies)
++, __calledFromCombine ? false
++}:
 +
-+  # emulate drv.all, drv.outputs lists
-+  all = lib.optional hasBinfiles out ++
-+    lib.optional hasRunfiles tex ++
-+    lib.optional hasDocfiles texdoc ++
-+    lib.optional hasSource texsource ++
-+    lib.optional hasTlpkg tlpkg ++
-+    lib.optional hasManpages man ++
-+    lib.optional hasInfo info;
-+  outputs = lib.catAttrs "tlOutputName" all;
++let
++  withMan = lib.elem "man" extraOutputsToInstall;
++  withDocs = lib.elem "texdoc" extraOutputsToInstall;
++  withSource = lib.elem "texsource" extraOutputsToInstall;
 +
-+  # texlive.combine compatibility layer
-+  # TODO move to upper level
-+  pkgs = [ tex ] ++
-+    lib.optional hasDocfiles (texdoc // { inherit hasManpages; }) ++
-+    lib.optional hasSource texsource ++
-+    lib.optional hasTlpkg tlpkg ++
-+    lib.optional hasBinfiles out;
++  pkgList = rec {
++    # resolve dependencies of the packages that affect the runtime
++    all =
++      let
++        list = packages self.__pkgs;
++        runtime = builtins.partition (p: p.outputSpecified or false -> builtins.elem p.tlOutputName [ "out" "tex" "tlpkg" ]) list;
++        keySet = p: { key = p.outPath or ((p.name or "${p.pname}-${p.version}") + "-" + p.tlOutputName or p.outputName or ""); inherit p; };
++      in
++      if __calledFromCombine then packages null else
++        with lib; lib.catAttrs "p" (genericClosure {
++          startSet = map keySet runtime.right;
++          operator = s: map keySet (s.p.tlDeps or [ ]);
++        }) ++ runtime.wrong;
 +
-+  # emulate multi-output derivation plus additional metadata
-+  # (out is handled in mkContainer)
-+  passthru = {
-+    inherit all outputs pname pkgs;
-+    revision = toString revision + extraRevision;
-+    version = version + extraVersion;
-+    outputSpecified = true;
-+    inherit tex;
-+  } // lib.optionalAttrs (args ? deps) { tlDeps = args.deps; }
-+  // lib.optionalAttrs (args ? formats) { inherit (args) formats; }
-+  // lib.optionalAttrs hasHyphens { inherit hasHyphens; }
-+  // lib.optionalAttrs (args ? postactionScript) { inherit (args) postactionScript; }
-+  // lib.optionalAttrs hasDocfiles { texdoc = texdoc; }
-+  // lib.optionalAttrs hasSource { texsource = texsource; }
-+  // lib.optionalAttrs hasTlpkg { tlpkg = tlpkg; }
-+  // lib.optionalAttrs hasManpages { man = man; }
-+  // lib.optionalAttrs hasInfo { info = info; };
++    # group the specified outputs
++    specified = builtins.partition (p: p.outputSpecified or false) all;
++    groups = lib.groupBy (p: p.tlOutputName or p.outputName) specified.right;
 +
-   # build run, doc, source, tlpkg containers
--  mkContainer = tlType: passthru: sha512:
-+  mkContainer = tlType: tlOutputName: sha512:
-     let
--      # NOTE: the fixed naming scheme must match generated-fixed-hashes.nix
-+      fixedHash = fixedHashes.${tlType} or null; # be graceful about missing hashes
-       # the basename used by upstream (without ".tar.xz" suffix)
-+      # tlpkg is not a true container but a subfolder of the run container
-       urlName = pname + (lib.optionalString (tlType != "run" && tlType != "tlpkg") ".${tlType}");
--      # name + version for the derivation
--      tlName = urlName + (lib.optionalString (tlType == "tlpkg") ".tlpkg") + "-${version}${extraVersion}";
--      fixedHash = fixedHashes.${tlType} or null; # be graceful about missing hashes
--
--      urls = args.urls or (if args ? url then [ args.url ] else
--      map (up: "${up}/archive/${urlName}.r${toString revision}.tar.xz") mirrors);
-+      urls = map (up: "${up}/archive/${urlName}.r${toString revision}.tar.xz") mirrors;
-+      # TODO switch to simpler "${name}-${tlOutputName}" (requires new fixed hashes)
-+      container = runCommand "texlive-${pname}${lib.optionalString (tlType != "run") ".${tlType}"}-${version}${extraVersion}"
-+        ({
-+          src = fetchurl { inherit urls sha512; };
-+          # save outputName as fixed output derivations cannot change nor override outputName
-+          passthru = passthru // { inherit tlOutputName; };
-+          # TODO move tlType to compatibility layer (requires a rebuild)
-+          inherit meta stripPrefix tlType;
-+        } // lib.optionalAttrs (fixedHash != null) {
-+          outputHash = fixedHash;
-+          outputHashAlgo = "sha256";
-+          outputHashMode = "recursive";
-+        })
-+        (''
-+          mkdir "$out"
-+          if [[ "$tlType"  == "tlpkg" ]]; then
-+            tar -xf "$src" \
-+              --strip-components=1 \
-+              -C "$out" --anchored --exclude=tlpkg/tlpobj --keep-old-files \
-+              tlpkg
-+          else
-+            tar -xf "$src" \
-+              --strip-components="$stripPrefix" \
-+              -C "$out" --anchored --exclude=tlpkg --keep-old-files
-+          fi
-+        '' + postUnpack);
-     in
--    runCommand "texlive-${tlName}"
--      ({
--        src = fetchurl { inherit urls sha512; };
--        inherit meta passthru stripPrefix tlType;
--      } // lib.optionalAttrs (fixedHash != null) {
--        outputHash = fixedHash;
--        outputHashAlgo = "sha256";
--        outputHashMode = "recursive";
--      })
--      (''
--        mkdir "$out"
--        if [[ "$tlType"  == "tlpkg" ]]; then
--          tar -xf "$src" \
--            --strip-components=1 \
--            -C "$out" --anchored --exclude=tlpkg/tlpobj --keep-old-files \
--            tlpkg
--        else
--          tar -xf "$src" \
--            --strip-components="$stripPrefix" \
--            -C "$out" --anchored --exclude=tlpkg --keep-old-files
--        fi
--      '' + postUnpack);
--
--  tex = [
--    (
--      let passthru = commonPassthru
--        // lib.optionalAttrs (args ? deps) { tlDeps = args.deps; }
--        // lib.optionalAttrs (args ? formats) { inherit (args) formats; }
--        // lib.optionalAttrs hasHyphens { inherit hasHyphens; }; in
--      if hasRunfiles then mkContainer "run" passthru sha512.run
--      else (passthru // { tlType = "run"; })
--    )
--  ];
--
--  doc = let passthru = commonPassthru
--    // lib.optionalAttrs hasManpages { inherit hasManpages; }; in
--    lib.optional (sha512 ? doc) (mkContainer "doc" passthru sha512.doc);
--
--  source = lib.optional (sha512 ? source) (mkContainer "source" commonPassthru sha512.source);
--
--  tlpkg = let passthru = commonPassthru
--    // lib.optionalAttrs (args ? postactionScript) { postactionScript = args.postactionScript; }; in
--    lib.optional hasTlpkg (mkContainer "tlpkg" passthru sha512.run);
--
--  bin = lib.optional (args ? binfiles && args.binfiles != [ ]) (
--    let
--      # find interpreters for the script extensions found in tlpdb
--      extToInput = {
--        jar = jdk;
--        lua = texliveBinaries.luatex;
--        py = python3;
--        rb = ruby;
--        sno = snobol4;
--        tcl = tk;
--        texlua = texliveBinaries.luatex;
--        tlu = texliveBinaries.luatex;
--      };
--      run = lib.head tex;
--    in
--    runCommand "texlive-${pname}.bin-${version}"
--      {
--        passthru = commonPassthru // { tlType = "bin"; };
--        inherit meta;
--        # shebang interpreters
--        buildInputs = (args.extraBuildInputs or [ ]) ++ [ bash perl ] ++ (lib.attrVals (args.scriptExts or [ ]) extToInput);
--        # absolute scripts folder
--        scriptsFolder = lib.optionalString (run ? outPath) (run.outPath + "/scripts/" + args.scriptsFolder or pname);
--        # binaries info
--        inherit (args) binfiles;
--        binlinks = builtins.attrNames (args.binlinks or { });
--        bintargets = builtins.attrValues (args.binlinks or { });
--        binfolders = [ (lib.getBin texliveBinaries.core) ] ++
--          lib.optional (texliveBinaries ? ${pname}) (lib.getBin texliveBinaries.${pname});
--        # build scripts
--        patchScripts = ./patch-scripts.sed;
--        makeBinContainers = ./make-bin-containers.sh;
--      }
--      ''
--        . "$makeBinContainers"
--        ${args.postFixup or ""}
--      ''
--  );
-+    # remove the standard drv.out, optionally replace it with the bin container
-+    builtins.removeAttrs container [ "out" ] // lib.optionalAttrs hasBinfiles { inherit out; };
++    # split binary and tlpkg from tex, texdoc, texsource
++    bin = lib.catAttrs "out" specified.wrong ++ groups.out or [ ];
++    tlpkg = lib.catAttrs "tlpkg" specified.wrong ++ groups.tlpkg or [ ];
 +
-+  tex =
-+    if hasRunfiles then mkContainer "run" "tex" sha512.run
-+    else passthru
-+      # TODO move tlType to compatibility layer (requires a rebuild)
-+      // { inherit meta; tlOutputName = "tex"; tlType = "run"; }
-+      // lib.optionalAttrs hasBinfiles { inherit out; };
++    # same build as texlive.combine: put all tex* outputs under the same tree
++    # in the order tex texdoc texsource
++    # if called from texlive.combine, preserve ordering inside all
++    nonbin = if __calledFromCombine
++      then lib.filter (p: lib.elem p.tlOutputName [ "tex" "texdoc" "texsource" ]) all
++      else lib.concatMap (p:
++        lib.optional (p ? tex) p.tex
++        ++ lib.optional ((withDocs || (withMan && p ? man)) && p ? texdoc) p.texdoc
++        ++ lib.optional (withSource && p ? texsource) p.texsource) specified.wrong
++        ++ groups.tex or [ ] ++ groups.texdoc or [ ] ++ groups.texsource or [ ];
 +
-+  texdoc = mkContainer "doc" "texdoc" sha512.doc;
++    # TODO handle other outputs
++  };
++  # list generated by inspecting `grep -IR '\([^a-zA-Z]\|^\)gs\( \|$\|"\)' "$TEXMFDIST"/scripts`
++  # and `grep -IR rungs "$TEXMFDIST"`
++  # and ignoring luatex, perl, and shell scripts (those must be patched using postFixup)
++  needsGhostscript = lib.any (p: lib.elem p.pname [ "context" "dvipdfmx" "latex-papersize" "lyluatex" ]) pkgList.bin;
 +
-+  texsource = mkContainer "source" "texsource" sha512.source;
++  name = "texlive-${extraName}-${self.bin.texliveYear}${extraVersion}";
 +
-+  tlpkg = mkContainer "tlpkg" "tlpkg" sha512.run;
++  texmfdist = (buildEnv {
++    name = "${name}-texmfdist";
 +
-+  # build bin container
-+  extToInput = {
-+    # find interpreters for the script extensions found in tlpdb
-+    jar = jdk;
-+    lua = texliveBinaries.luatex;
-+    py = python3;
-+    rb = ruby;
-+    sno = snobol4;
-+    tcl = tk;
-+    texlua = texliveBinaries.luatex;
-+    tlu = texliveBinaries.luatex;
++    # remove fake derivations (without 'outPath') to avoid undesired build dependencies
++    paths = lib.catAttrs "outPath" pkgList.nonbin;
++
++    # mktexlsr
++    nativeBuildInputs = [ self.__pkgs."texlive.infra" ];
++
++    postBuild = # generate ls-R database
++    ''
++      mktexlsr "$out"
++    '';
++  }).overrideAttrs (_: { allowSubstitutes = true; });
++
++  tlpkg = (buildEnv {
++    name = "${name}-tlpkg";
++
++    # remove fake derivations (without 'outPath') to avoid undesired build dependencies
++    paths = lib.catAttrs "outPath" pkgList.tlpkg;
++  }).overrideAttrs (_: { allowSubstitutes = true; });
++
++  # the 'non-relocated' packages must live in $TEXMFROOT/texmf-dist
++  # and sometimes look into $TEXMFROOT/tlpkg (notably fmtutil, updmap look for perl modules in both)
++  texmfroot = runCommand "${name}-texmfroot" {
++    inherit texmfdist tlpkg;
++  } ''
++    mkdir -p "$out"
++    ln -s "$texmfdist" "$out"/texmf-dist
++    ln -s "$tlpkg" "$out"/tlpkg
++  '';
++
++  # expose info and man pages in usual /share/{info,man} location
++  doc = buildEnv {
++    name = "${name}-doc";
++
++    paths = [ (texmfdist.outPath + "/doc") ];
++    extraPrefix = "/share";
++
++    pathsToLink = [
++      "/info"
++      "/man"
++    ];
 +  };
 +
-+  # TODO switch to simpler "${name}" (requires a rebuild)
-+  out = runCommand "texlive-${pname}.bin-${version}"
-+    {
-+      inherit meta;
-+      # TODO move tlType to compatibility layer
-+      passthru = passthru // { tlOutputName = "out"; tlType = "bin"; };
-+      # shebang interpreters
-+      buildInputs = (args.extraBuildInputs or [ ]) ++ [ bash perl ] ++ (lib.attrVals (args.scriptExts or [ ]) extToInput);
-+      # absolute scripts folder
-+      scriptsFolder = lib.optionalString (tex ? outPath) (tex.outPath + "/scripts/" + args.scriptsFolder or pname);
-+      # binaries info
-+      inherit (args) binfiles;
-+      binlinks = builtins.attrNames (args.binlinks or { });
-+      bintargets = builtins.attrValues (args.binlinks or { });
-+      binfolders = [ (lib.getBin texliveBinaries.core) ] ++
-+        lib.optional (texliveBinaries ? ${pname}) (lib.getBin texliveBinaries.${pname});
-+      # build scripts
-+      patchScripts = ./patch-scripts.sed;
-+      makeBinContainers = ./make-bin-containers.sh;
-+    }
-+    ''
-+      . "$makeBinContainers"
-+      ${postFixup}
-+    '';
++in (buildEnv {
 +
-+  # build man, info containers
-+  # TODO switch to simpler "${name}-man" (requires a rebuild)
-+  man = runCommand "texlive-${pname}.man-${version}${extraVersion}"
-+    {
-+      inherit meta texdoc;
-+      passthru = passthru // { tlOutputName = "man"; };
-+    }
-+    ''
-+      mkdir -p "$out"/share
-+      ln -s {"$texdoc"/doc,"$out"/share}/man
-+    '';
++  inherit name;
 +
-+  # TODO switch to simpler "${name}-info" (requires a rebuild)
-+  info = runCommand "texlive-${pname}.info-${version}${extraVersion}"
-+    {
-+      inherit meta texdoc;
-+      passthru = passthru // { tlOutputName = "info"; };
-+    }
-+    ''
-+      mkdir -p "$out"/share
-+      ln -s {"$texdoc"/doc,"$out"/share}/info
-+    '';
- in
--{ pkgs = tex ++ doc ++ source ++ tlpkg ++ bin; }
-+builtins.removeAttrs (if hasBinfiles then out else tex) [ "outputSpecified" ]
++  ignoreCollisions = false;
++
++  # remove fake derivations (without 'outPath') to avoid undesired build dependencies
++  paths = lib.catAttrs "outPath" pkgList.bin ++ [ doc ];
++  pathsToLink = [
++    "/"
++    "/share/texmf-var/scripts"
++    "/share/texmf-var/tex/generic/config"
++    "/share/texmf-var/web2c"
++    "/share/texmf-config"
++    "/bin" # ensure these are writeable directories
++  ];
++
++  nativeBuildInputs = [
++    makeWrapper
++    libfaketime
++    self.__pkgs."texlive.infra" # mktexlsr
++    self.__pkgs.texlive-scripts # fmtutil, updmap
++    self.__pkgs.texlive-scripts-extra # texlinks
++    perl
++  ];
++
++  inherit meta;
++
++  passthru = {
++    # This is set primarily to help find-tarballs.nix to do its job
++    packages = lib.filter lib.isDerivation pkgList.all;
++    # useful for inclusion in the `fonts.packages` nixos option or for use in devshells
++    fonts = "${texmfroot}/texmf-dist/fonts";
++  };
++
++  postBuild =
++    # environment variables (note: only export the ones that are used in the wrappers)
++  ''
++    TEXMFROOT="${texmfroot}"
++    TEXMFDIST="${texmfdist}"
++    export PATH="$out/bin:$PATH"
++    TEXMFSYSCONFIG="$out/share/texmf-config"
++    TEXMFSYSVAR="$out/share/texmf-var"
++    export TEXMFCNF="$TEXMFSYSVAR/web2c"
++  '' +
++    # wrap executables with required env vars as early as possible
++    # 1. we want texlive.combine to use the wrapped binaries, to catch bugs
++    # 2. we do not want to wrap links generated by texlinks
++  ''
++    enable -f '${bash}/lib/bash/realpath' realpath
++    declare -i wrapCount=0
++    for link in "$out"/bin/*; do
++      target="$(realpath "$link")"
++      if [[ "''${target##*/}" != "''${link##*/}" ]] ; then
++        # detected alias with different basename, use immediate target of $link to preserve $0
++        # relevant for mktexfmt, repstopdf, ...
++        target="$(readlink "$link")"
++      fi
++
++      rm "$link"
++      makeWrapper "$target" "$link" \
++        --inherit-argv0 \
++        --prefix PATH : "${
++          # very common dependencies that are not detected by tests.texlive.binaries
++          lib.makeBinPath ([ coreutils gawk gnugrep gnused ] ++ lib.optional needsGhostscript ghostscript)}:$out/bin" \
++        --set-default TEXMFCNF "$TEXMFCNF" \
++        --set-default FONTCONFIG_FILE "${
++          # necessary for XeTeX to find the fonts distributed with texlive
++          makeFontsConf { fontDirectories = [ "${texmfroot}/texmf-dist/fonts" ]; }
++        }"
++      wrapCount=$((wrapCount + 1))
++    done
++    echo "wrapped $wrapCount binaries and scripts"
++  '' +
++    # patch texmf-dist  -> $TEXMFDIST
++    # patch texmf-local -> $out/share/texmf-local
++    # patch texmf.cnf   -> $TEXMFSYSVAR/web2c/texmf.cnf
++    # TODO: perhaps do lua actions?
++    # tried inspiration from install-tl, sub do_texmf_cnf
++  ''
++    mkdir -p "$TEXMFCNF"
++    if [ -e "$TEXMFDIST/web2c/texmfcnf.lua" ]; then
++      sed \
++        -e "s,\(TEXMFOS[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFROOT\",g" \
++        -e "s,\(TEXMFDIST[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFDIST\",g" \
++        -e "s,\(TEXMFSYSVAR[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFSYSVAR\",g" \
++        -e "s,\(TEXMFSYSCONFIG[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFSYSCONFIG\",g" \
++        -e "s,\(TEXMFLOCAL[ ]*=[ ]*\)[^\,]*,\1\"$out/share/texmf-local\",g" \
++        -e "s,\$SELFAUTOLOC,$out,g" \
++        -e "s,selfautodir:/,$out/share/,g" \
++        -e "s,selfautodir:,$out/share/,g" \
++        -e "s,selfautoparent:/,$out/share/,g" \
++        -e "s,selfautoparent:,$out/share/,g" \
++        "$TEXMFDIST/web2c/texmfcnf.lua" > "$TEXMFCNF/texmfcnf.lua"
++    fi
++
++    sed \
++      -e "s,\(TEXMFROOT[ ]*=[ ]*\)[^\,]*,\1$TEXMFROOT,g" \
++      -e "s,\(TEXMFDIST[ ]*=[ ]*\)[^\,]*,\1$TEXMFDIST,g" \
++      -e "s,\(TEXMFSYSVAR[ ]*=[ ]*\)[^\,]*,\1$TEXMFSYSVAR,g" \
++      -e "s,\(TEXMFSYSCONFIG[ ]*=[ ]*\)[^\,]*,\1$TEXMFSYSCONFIG,g" \
++      -e "s,\$SELFAUTOLOC,$out,g" \
++      -e "s,\$SELFAUTODIR,$out/share,g" \
++      -e "s,\$SELFAUTOPARENT,$out/share,g" \
++      -e "s,\$SELFAUTOGRANDPARENT,$out/share,g" \
++      -e "/^mpost,/d" `# CVE-2016-10243` \
++      "$TEXMFDIST/web2c/texmf.cnf" > "$TEXMFCNF/texmf.cnf"
++  '' +
++    # now filter hyphenation patterns and formats
++  (let
++    hyphens = lib.filter (p: p.hasHyphens or false && p.tlOutputName or p.outputName == "tex") pkgList.nonbin;
++    hyphenPNames = map (p: p.pname) hyphens;
++    formats = lib.filter (p: p ? formats && p.tlOutputName or p.outputName == "tex") pkgList.nonbin;
++    formatPNames = map (p: p.pname) formats;
++    # sed expression that prints the lines in /start/,/end/ except for /end/
++    section = start: end: "/${start}/,/${end}/{ /${start}/p; /${end}/!p; };\n";
++    script =
++      writeText "hyphens.sed" (
++        # document how the file was generated (for language.dat)
++        "1{ s/^(% Generated by .*)$/\\1, modified by texlive.combine/; p; }\n"
++        # pick up the header
++        + "2,/^% from/{ /^% from/!p; };\n"
++        # pick up all sections matching packages that we combine
++        + lib.concatMapStrings (pname: section "^% from ${pname}:$" "^% from|^%%% No changes may be made beyond this point.$") hyphenPNames
++        # pick up the footer (for language.def)
++        + "/^%%% No changes may be made beyond this point.$/,$p;\n"
++      );
++    scriptLua =
++      writeText "hyphens.lua.sed" (
++        "1{ s/^(-- Generated by .*)$/\\1, modified by texlive.combine/; p; }\n"
++        + "2,/^-- END of language.us.lua/p;\n"
++        + lib.concatMapStrings (pname: section "^-- from ${pname}:$" "^}$|^-- from") hyphenPNames
++        + "$p;\n"
++      );
++    # formats not being installed must be disabled by prepending #! (see man fmtutil)
++    # sed expression that enables the formats in /start/,/end/
++    enableFormats = pname: "/^# from ${pname}:$/,/^# from/{ s/^#! //; };\n";
++    fmtutilSed =
++      writeText "fmtutil.sed" (
++        # document how file was generated
++        "1{ s/^(# Generated by .*)$/\\1, modified by texlive.combine/; }\n"
++        # disable all formats, even those already disabled
++        + "s/^([^#]|#! )/#! \\1/;\n"
++        # enable the formats from the packages being installed
++        + lib.concatMapStrings enableFormats formatPNames
++        # clean up formats that have been disabled twice
++        + "s/^#! #! /#! /;\n"
++      );
++  in ''
++    mkdir -p "$TEXMFSYSVAR/tex/generic/config"
++    for fname in tex/generic/config/language.{dat,def}; do
++      [[ -e "$TEXMFDIST/$fname" ]] && sed -E -n -f '${script}' "$TEXMFDIST/$fname" > "$TEXMFSYSVAR/$fname"
++    done
++    [[ -e "$TEXMFDIST"/tex/generic/config/language.dat.lua ]] && sed -E -n -f '${scriptLua}' \
++      "$TEXMFDIST"/tex/generic/config/language.dat.lua > "$TEXMFSYSVAR"/tex/generic/config/language.dat.lua
++    [[ -e "$TEXMFDIST"/web2c/fmtutil.cnf ]] && sed -E -f '${fmtutilSed}' "$TEXMFDIST"/web2c/fmtutil.cnf > "$TEXMFCNF"/fmtutil.cnf
++
++    # create $TEXMFSYSCONFIG database, make new $TEXMFSYSVAR files visible to kpathsea
++    mktexlsr "$TEXMFSYSCONFIG" "$TEXMFSYSVAR"
++  '') +
++    # generate format links (reads fmtutil.cnf to know which ones) *after* the wrappers have been generated
++  ''
++    texlinks --quiet "$out/bin"
++  '' +
++  # texlive postactions (see TeXLive::TLUtils::_do_postaction_script)
++  (lib.concatMapStrings (pkg: ''
++    postaction='${pkg.postactionScript}'
++    case "$postaction" in
++      *.pl) postInterp=perl ;;
++      *.texlua) postInterp=texlua ;;
++      *) postInterp= ;;
++    esac
++    echo "postaction install script for ${pkg.pname}: ''${postInterp:+$postInterp }$postaction install $TEXMFROOT"
++    $postInterp "$TEXMFROOT/$postaction" install "$TEXMFROOT"
++  '') (lib.filter (pkg: pkg ? postactionScript) pkgList.tlpkg)) +
++    # generate formats
++  ''
++    # many formats still ignore SOURCE_DATE_EPOCH even when FORCE_SOURCE_DATE=1
++    # libfaketime fixes non-determinism related to timestamps ignoring FORCE_SOURCE_DATE
++    # we cannot fix further randomness caused by luatex; for further details, see
++    # https://salsa.debian.org/live-team/live-build/-/blob/master/examples/hooks/reproducible/2006-reproducible-texlive-binaries-fmt-files.hook.chroot#L52
++    # note that calling faketime and fmtutil is fragile (faketime uses LD_PRELOAD, fmtutil calls /bin/sh, causing potential glibc issues on non-NixOS)
++    # so we patch fmtutil to use faketime, rather than calling faketime fmtutil
++    substitute "$TEXMFDIST"/scripts/texlive/fmtutil.pl fmtutil \
++      --replace 'my $cmdline = "$eng -ini ' 'my $cmdline = "faketime -f '"'"'\@1980-01-01 00:00:00 x0.001'"'"' $eng -ini '
++    FORCE_SOURCE_DATE=1 TZ= perl fmtutil --sys --all | grep '^fmtutil' # too verbose
++
++    # Disable unavailable map files
++    echo y | updmap --sys --syncwithtrees --force 2>&1 | grep '^\(updmap\|  /\)'
++    # Regenerate the map files (this is optional)
++    updmap --sys --force 2>&1 | grep '^\(updmap\|  /\)'
++
++    # sort entries to improve reproducibility
++    [[ -f "$TEXMFSYSCONFIG"/web2c/updmap.cfg ]] && sort -o "$TEXMFSYSCONFIG"/web2c/updmap.cfg "$TEXMFSYSCONFIG"/web2c/updmap.cfg
++
++    mktexlsr "$TEXMFSYSCONFIG" "$TEXMFSYSVAR" # to make sure (of what?)
++  '' +
++    # remove *-sys scripts since /nix/store is readonly
++  ''
++    rm "$out"/bin/*-sys
++  '' +
++  # TODO: a context trigger https://www.preining.info/blog/2015/06/debian-tex-live-2015-the-new-layout/
++    # http://wiki.contextgarden.net/ConTeXt_Standalone#Unix-like_platforms_.28Linux.2FMacOS_X.2FFreeBSD.2FSolaris.29
++
++  # MkIV uses its own lookup mechanism and we need to initialize
++  # caches for it.
++  # We use faketime to fix the embedded timestamps and patch the uuids
++  # with some random but constant values.
++  ''
++    if [[ -e "$out/bin/mtxrun" ]]; then
++      substitute "$TEXMFDIST"/scripts/context/lua/mtxrun.lua mtxrun.lua \
++        --replace 'cache_uuid=osuuid()' 'cache_uuid="e2402e51-133d-4c73-a278-006ea4ed734f"' \
++        --replace 'uuid=osuuid(),' 'uuid="242be807-d17e-4792-8e39-aa93326fc871",'
++      FORCE_SOURCE_DATE=1 TZ= faketime -f '@1980-01-01 00:00:00 x0.001' luatex --luaonly mtxrun.lua --generate
++    fi
++  '' +
++  # Get rid of all log files. They are not needed, but take up space
++  # and render the build unreproducible by their embedded timestamps
++  # and other non-deterministic diagnostics.
++  ''
++    find "$TEXMFSYSVAR"/web2c -name '*.log' -delete
++  '' +
++  # link TEXMFDIST in $out/share for backward compatibility
++  ''
++    ln -s "$TEXMFDIST" "$out"/share/texmf
++  ''
++  ;
++}).overrideAttrs (_: { allowSubstitutes = true; }))
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix b/pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix
+new file mode 100644
+index 000000000000..e74f957cb322
+--- /dev/null
++++ b/pkgs/tools/typesetting/tex/texlive/combine-wrapper.nix
+@@ -0,0 +1,23 @@
++params: with params;
++# texlive.combine backward compatibility
++args@{
++  pkgFilter ? (pkg: pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "core"
++                    || pkg.hasManpages or false)
++, extraName ? "combined"
++, extraVersion ? ""
++, ...
++}:
++let
++  pkgSet = removeAttrs args [ "pkgFilter" "extraName" "extraVersion" ];
++  combined = combinePkgs (lib.attrValues pkgSet);
++  tlTypeToOutName = { run = "tex"; doc = "texdoc"; source = "texsource"; bin = "out"; tlpkg = "tlpkg"; };
++  # in case of old style { pkgs = [ ... ]; } packages, convert them to specified outputs of the right name
++  convertToSpecified = p: p // { outputSpecified = true; tlOutputName = tlTypeToOutName.${p.tlType}; };
++  all = lib.filter pkgFilter combined ++ lib.filter (pkg: pkg.tlType == "tlpkg") combined;
++  converted = builtins.map convertToSpecified all;
++in
++__buildEnv {
++  inherit extraName extraVersion;
++  packages = _: converted;
++  __calledFromCombine = true;
++}
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+deleted file mode 100644
+index aa1cc6decf2a..000000000000
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ /dev/null
+@@ -1,297 +0,0 @@
+-params: with params;
+-# combine =
+-args@{
+-  pkgFilter ? (pkg: pkg.tlType == "run" || pkg.tlType == "bin" || pkg.pname == "core"
+-                    || pkg.hasManpages or false)
+-, extraName ? "combined"
+-, extraVersion ? ""
+-, ...
+-}:
+-let
+-  pkgSet = removeAttrs args [ "pkgFilter" "extraName" "extraVersion" ];
+-  pkgList = rec {
+-    combined = combinePkgs (lib.attrValues pkgSet);
+-    all = lib.filter pkgFilter combined;
+-    splitBin = builtins.partition (p: p.tlType == "bin") all;
+-    bin = splitBin.right;
+-    nonbin = splitBin.wrong;
+-    tlpkg = lib.filter (pkg: pkg.tlType == "tlpkg") combined;
+-  };
+-  # list generated by inspecting `grep -IR '\([^a-zA-Z]\|^\)gs\( \|$\|"\)' "$TEXMFDIST"/scripts`
+-  # and `grep -IR rungs "$TEXMFDIST"`
+-  # and ignoring luatex, perl, and shell scripts (those must be patched using postFixup)
+-  needsGhostscript = lib.any (p: lib.elem p.pname [ "context" "dvipdfmx" "latex-papersize" "lyluatex" ]) pkgList.bin;
+-
+-  name = "texlive-${extraName}-${bin.texliveYear}${extraVersion}";
+-
+-  texmfdist = (buildEnv {
+-    name = "${name}-texmfdist";
+-
+-    # remove fake derivations (without 'outPath') to avoid undesired build dependencies
+-    paths = lib.catAttrs "outPath" pkgList.nonbin;
+-
+-    # mktexlsr
+-    nativeBuildInputs = [ (lib.last tl."texlive.infra".pkgs) ];
+-
+-    postBuild = # generate ls-R database
+-    ''
+-      mktexlsr "$out"
+-    '';
+-  }).overrideAttrs (_: { allowSubstitutes = true; });
+-
+-  tlpkg = (buildEnv {
+-    name = "${name}-tlpkg";
+-
+-    # remove fake derivations (without 'outPath') to avoid undesired build dependencies
+-    paths = lib.catAttrs "outPath" pkgList.tlpkg;
+-  }).overrideAttrs (_: { allowSubstitutes = true; });
+-
+-  # the 'non-relocated' packages must live in $TEXMFROOT/texmf-dist
+-  # and sometimes look into $TEXMFROOT/tlpkg (notably fmtutil, updmap look for perl modules in both)
+-  texmfroot = runCommand "${name}-texmfroot" {
+-    inherit texmfdist tlpkg;
+-  } ''
+-    mkdir -p "$out"
+-    ln -s "$texmfdist" "$out"/texmf-dist
+-    ln -s "$tlpkg" "$out"/tlpkg
+-  '';
+-
+-  # expose info and man pages in usual /share/{info,man} location
+-  doc = buildEnv {
+-    name = "${name}-doc";
+-
+-    paths = [ (texmfdist.outPath + "/doc") ];
+-    extraPrefix = "/share";
+-
+-    pathsToLink = [
+-      "/info"
+-      "/man"
+-    ];
+-  };
+-
+-in (buildEnv {
+-
+-  inherit name;
+-
+-  ignoreCollisions = false;
+-
+-  # remove fake derivations (without 'outPath') to avoid undesired build dependencies
+-  paths = lib.catAttrs "outPath" pkgList.bin ++ [ doc ];
+-  pathsToLink = [
+-    "/"
+-    "/share/texmf-var/scripts"
+-    "/share/texmf-var/tex/generic/config"
+-    "/share/texmf-var/web2c"
+-    "/share/texmf-config"
+-    "/bin" # ensure these are writeable directories
+-  ];
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    libfaketime
+-    (lib.last tl."texlive.infra".pkgs) # mktexlsr
+-    (lib.last tl.texlive-scripts.pkgs) # fmtutil, updmap
+-    (lib.last tl.texlive-scripts-extra.pkgs) # texlinks
+-    perl
+-  ];
+-
+-  passthru = {
+-    # This is set primarily to help find-tarballs.nix to do its job
+-    packages = lib.filter lib.isDerivation pkgList.all;
+-    # useful for inclusion in the `fonts.packages` nixos option or for use in devshells
+-    fonts = "${texmfroot}/texmf-dist/fonts";
+-  };
+-
+-  postBuild =
+-    # environment variables (note: only export the ones that are used in the wrappers)
+-  ''
+-    TEXMFROOT="${texmfroot}"
+-    TEXMFDIST="${texmfdist}"
+-    export PATH="$out/bin:$PATH"
+-    TEXMFSYSCONFIG="$out/share/texmf-config"
+-    TEXMFSYSVAR="$out/share/texmf-var"
+-    export TEXMFCNF="$TEXMFSYSVAR/web2c"
+-  '' +
+-    # wrap executables with required env vars as early as possible
+-    # 1. we want texlive.combine to use the wrapped binaries, to catch bugs
+-    # 2. we do not want to wrap links generated by texlinks
+-  ''
+-    enable -f '${bash}/lib/bash/realpath' realpath
+-    declare -i wrapCount=0
+-    for link in "$out"/bin/*; do
+-      target="$(realpath "$link")"
+-      if [[ "''${target##*/}" != "''${link##*/}" ]] ; then
+-        # detected alias with different basename, use immediate target of $link to preserve $0
+-        # relevant for mktexfmt, repstopdf, ...
+-        target="$(readlink "$link")"
+-      fi
+-
+-      rm "$link"
+-      makeWrapper "$target" "$link" \
+-        --inherit-argv0 \
+-        --prefix PATH : "${
+-          # very common dependencies that are not detected by tests.texlive.binaries
+-          lib.makeBinPath ([ coreutils gawk gnugrep gnused ] ++ lib.optional needsGhostscript ghostscript)}:$out/bin" \
+-        --set-default TEXMFCNF "$TEXMFCNF" \
+-        --set-default FONTCONFIG_FILE "${
+-          # necessary for XeTeX to find the fonts distributed with texlive
+-          makeFontsConf { fontDirectories = [ "${texmfroot}/texmf-dist/fonts" ]; }
+-        }"
+-      wrapCount=$((wrapCount + 1))
+-    done
+-    echo "wrapped $wrapCount binaries and scripts"
+-  '' +
+-    # patch texmf-dist  -> $TEXMFDIST
+-    # patch texmf-local -> $out/share/texmf-local
+-    # patch texmf.cnf   -> $TEXMFSYSVAR/web2c/texmf.cnf
+-    # TODO: perhaps do lua actions?
+-    # tried inspiration from install-tl, sub do_texmf_cnf
+-  ''
+-    mkdir -p "$TEXMFCNF"
+-    if [ -e "$TEXMFDIST/web2c/texmfcnf.lua" ]; then
+-      sed \
+-        -e "s,\(TEXMFOS[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFROOT\",g" \
+-        -e "s,\(TEXMFDIST[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFDIST\",g" \
+-        -e "s,\(TEXMFSYSVAR[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFSYSVAR\",g" \
+-        -e "s,\(TEXMFSYSCONFIG[ ]*=[ ]*\)[^\,]*,\1\"$TEXMFSYSCONFIG\",g" \
+-        -e "s,\(TEXMFLOCAL[ ]*=[ ]*\)[^\,]*,\1\"$out/share/texmf-local\",g" \
+-        -e "s,\$SELFAUTOLOC,$out,g" \
+-        -e "s,selfautodir:/,$out/share/,g" \
+-        -e "s,selfautodir:,$out/share/,g" \
+-        -e "s,selfautoparent:/,$out/share/,g" \
+-        -e "s,selfautoparent:,$out/share/,g" \
+-        "$TEXMFDIST/web2c/texmfcnf.lua" > "$TEXMFCNF/texmfcnf.lua"
+-    fi
+-
+-    sed \
+-      -e "s,\(TEXMFROOT[ ]*=[ ]*\)[^\,]*,\1$TEXMFROOT,g" \
+-      -e "s,\(TEXMFDIST[ ]*=[ ]*\)[^\,]*,\1$TEXMFDIST,g" \
+-      -e "s,\(TEXMFSYSVAR[ ]*=[ ]*\)[^\,]*,\1$TEXMFSYSVAR,g" \
+-      -e "s,\(TEXMFSYSCONFIG[ ]*=[ ]*\)[^\,]*,\1$TEXMFSYSCONFIG,g" \
+-      -e "s,\$SELFAUTOLOC,$out,g" \
+-      -e "s,\$SELFAUTODIR,$out/share,g" \
+-      -e "s,\$SELFAUTOPARENT,$out/share,g" \
+-      -e "s,\$SELFAUTOGRANDPARENT,$out/share,g" \
+-      -e "/^mpost,/d" `# CVE-2016-10243` \
+-      "$TEXMFDIST/web2c/texmf.cnf" > "$TEXMFCNF/texmf.cnf"
+-  '' +
+-    # now filter hyphenation patterns and formats
+-  (let
+-    hyphens = lib.filter (p: p.hasHyphens or false && p.tlType == "run") pkgList.splitBin.wrong;
+-    hyphenPNames = map (p: p.pname) hyphens;
+-    formats = lib.filter (p: p ? formats && p.tlType == "run") pkgList.splitBin.wrong;
+-    formatPNames = map (p: p.pname) formats;
+-    # sed expression that prints the lines in /start/,/end/ except for /end/
+-    section = start: end: "/${start}/,/${end}/{ /${start}/p; /${end}/!p; };\n";
+-    script =
+-      writeText "hyphens.sed" (
+-        # document how the file was generated (for language.dat)
+-        "1{ s/^(% Generated by .*)$/\\1, modified by texlive.combine/; p; }\n"
+-        # pick up the header
+-        + "2,/^% from/{ /^% from/!p; };\n"
+-        # pick up all sections matching packages that we combine
+-        + lib.concatMapStrings (pname: section "^% from ${pname}:$" "^% from|^%%% No changes may be made beyond this point.$") hyphenPNames
+-        # pick up the footer (for language.def)
+-        + "/^%%% No changes may be made beyond this point.$/,$p;\n"
+-      );
+-    scriptLua =
+-      writeText "hyphens.lua.sed" (
+-        "1{ s/^(-- Generated by .*)$/\\1, modified by texlive.combine/; p; }\n"
+-        + "2,/^-- END of language.us.lua/p;\n"
+-        + lib.concatMapStrings (pname: section "^-- from ${pname}:$" "^}$|^-- from") hyphenPNames
+-        + "$p;\n"
+-      );
+-    # formats not being installed must be disabled by prepending #! (see man fmtutil)
+-    # sed expression that enables the formats in /start/,/end/
+-    enableFormats = pname: "/^# from ${pname}:$/,/^# from/{ s/^#! //; };\n";
+-    fmtutilSed =
+-      writeText "fmtutil.sed" (
+-        # document how file was generated
+-        "1{ s/^(# Generated by .*)$/\\1, modified by texlive.combine/; }\n"
+-        # disable all formats, even those already disabled
+-        + "s/^([^#]|#! )/#! \\1/;\n"
+-        # enable the formats from the packages being installed
+-        + lib.concatMapStrings enableFormats formatPNames
+-        # clean up formats that have been disabled twice
+-        + "s/^#! #! /#! /;\n"
+-      );
+-  in ''
+-    mkdir -p "$TEXMFSYSVAR/tex/generic/config"
+-    for fname in tex/generic/config/language.{dat,def}; do
+-      [[ -e "$TEXMFDIST/$fname" ]] && sed -E -n -f '${script}' "$TEXMFDIST/$fname" > "$TEXMFSYSVAR/$fname"
+-    done
+-    [[ -e "$TEXMFDIST"/tex/generic/config/language.dat.lua ]] && sed -E -n -f '${scriptLua}' \
+-      "$TEXMFDIST"/tex/generic/config/language.dat.lua > "$TEXMFSYSVAR"/tex/generic/config/language.dat.lua
+-    [[ -e "$TEXMFDIST"/web2c/fmtutil.cnf ]] && sed -E -f '${fmtutilSed}' "$TEXMFDIST"/web2c/fmtutil.cnf > "$TEXMFCNF"/fmtutil.cnf
+-
+-    # create $TEXMFSYSCONFIG database, make new $TEXMFSYSVAR files visible to kpathsea
+-    mktexlsr "$TEXMFSYSCONFIG" "$TEXMFSYSVAR"
+-  '') +
+-    # generate format links (reads fmtutil.cnf to know which ones) *after* the wrappers have been generated
+-  ''
+-    texlinks --quiet "$out/bin"
+-  '' +
+-  # texlive postactions (see TeXLive::TLUtils::_do_postaction_script)
+-  (lib.concatMapStrings (pkg: ''
+-    postaction='${pkg.postactionScript}'
+-    case "$postaction" in
+-      *.pl) postInterp=perl ;;
+-      *.texlua) postInterp=texlua ;;
+-      *) postInterp= ;;
+-    esac
+-    echo "postaction install script for ${pkg.pname}: ''${postInterp:+$postInterp }$postaction install $TEXMFROOT"
+-    $postInterp "$TEXMFROOT/$postaction" install "$TEXMFROOT"
+-  '') (lib.filter (pkg: pkg ? postactionScript) pkgList.tlpkg)) +
+-    # generate formats
+-  ''
+-    # many formats still ignore SOURCE_DATE_EPOCH even when FORCE_SOURCE_DATE=1
+-    # libfaketime fixes non-determinism related to timestamps ignoring FORCE_SOURCE_DATE
+-    # we cannot fix further randomness caused by luatex; for further details, see
+-    # https://salsa.debian.org/live-team/live-build/-/blob/master/examples/hooks/reproducible/2006-reproducible-texlive-binaries-fmt-files.hook.chroot#L52
+-    # note that calling faketime and fmtutil is fragile (faketime uses LD_PRELOAD, fmtutil calls /bin/sh, causing potential glibc issues on non-NixOS)
+-    # so we patch fmtutil to use faketime, rather than calling faketime fmtutil
+-    substitute "$TEXMFDIST"/scripts/texlive/fmtutil.pl fmtutil \
+-      --replace 'my $cmdline = "$eng -ini ' 'my $cmdline = "faketime -f '"'"'\@1980-01-01 00:00:00 x0.001'"'"' $eng -ini '
+-    FORCE_SOURCE_DATE=1 TZ= perl fmtutil --sys --all | grep '^fmtutil' # too verbose
+-
+-    # Disable unavailable map files
+-    echo y | updmap --sys --syncwithtrees --force 2>&1 | grep '^\(updmap\|  /\)'
+-    # Regenerate the map files (this is optional)
+-    updmap --sys --force 2>&1 | grep '^\(updmap\|  /\)'
+-
+-    # sort entries to improve reproducibility
+-    [[ -f "$TEXMFSYSCONFIG"/web2c/updmap.cfg ]] && sort -o "$TEXMFSYSCONFIG"/web2c/updmap.cfg "$TEXMFSYSCONFIG"/web2c/updmap.cfg
+-
+-    mktexlsr "$TEXMFSYSCONFIG" "$TEXMFSYSVAR" # to make sure (of what?)
+-  '' +
+-    # remove *-sys scripts since /nix/store is readonly
+-  ''
+-    rm "$out"/bin/*-sys
+-  '' +
+-  # TODO: a context trigger https://www.preining.info/blog/2015/06/debian-tex-live-2015-the-new-layout/
+-    # http://wiki.contextgarden.net/ConTeXt_Standalone#Unix-like_platforms_.28Linux.2FMacOS_X.2FFreeBSD.2FSolaris.29
+-
+-  # MkIV uses its own lookup mechanism and we need to initialize
+-  # caches for it.
+-  # We use faketime to fix the embedded timestamps and patch the uuids
+-  # with some random but constant values.
+-  ''
+-    if [[ -e "$out/bin/mtxrun" ]]; then
+-      substitute "$TEXMFDIST"/scripts/context/lua/mtxrun.lua mtxrun.lua \
+-        --replace 'cache_uuid=osuuid()' 'cache_uuid="e2402e51-133d-4c73-a278-006ea4ed734f"' \
+-        --replace 'uuid=osuuid(),' 'uuid="242be807-d17e-4792-8e39-aa93326fc871",'
+-      FORCE_SOURCE_DATE=1 TZ= faketime -f '@1980-01-01 00:00:00 x0.001' luatex --luaonly mtxrun.lua --generate
+-    fi
+-  '' +
+-  # Get rid of all log files. They are not needed, but take up space
+-  # and render the build unreproducible by their embedded timestamps
+-  # and other non-deterministic diagnostics.
+-  ''
+-    find "$TEXMFSYSVAR"/web2c -name '*.log' -delete
+-  '' +
+-  # link TEXMFDIST in $out/share for backward compatibility
+-  ''
+-    ln -s "$TEXMFDIST" "$out"/share/texmf
+-  ''
+-  ;
+-}).overrideAttrs (_: { allowSubstitutes = true; })
 diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 9839d764adf4..ba57b8e24e23 100644
+index ba57b8e24e23..1dbf43b5282f 100644
 --- a/pkgs/tools/typesetting/tex/texlive/default.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -502,8 +502,17 @@ let
-          fods = filter (p: isDerivation p && p.tlType != "bin") all;
-       in builtins.all (p: assertMsg (p ? outputHash) "The TeX Live package '${p.pname + lib.optionalString (p.tlType != "run") ("." + p.tlType)}' does not have a fixed output hash. Please read UPGRADING.md on how to build a new 'fixed-hashes.nix'.") fods));
+@@ -21,9 +21,10 @@ let
+     inherit useFixedHashes;
+   };
  
-+  # texlive.combine compatibility layer:
-+  # export packages as `texlive.pname = { pkgs = [ ... ]; };`
-+  combineCompatLayer = attrs:
-+    lib.mapAttrs (n: p: {
-+      pkgs = p.pkgs;
-+    }) attrs.__pkgs // attrs;
++  # texlive.combine backward compatibility: wrapped __buildEnv to provide old interface
+   # function for creating a working environment from a set of TL packages
+-  combine = import ./combine.nix {
+-    inherit bin combinePkgs buildEnv lib makeWrapper writeText runCommand
++  combine = import ./combine-wrapper.nix {
++    inherit bin __buildEnv combinePkgs buildEnv lib makeWrapper writeText runCommand
+       stdenv perl libfaketime makeFontsConf bash tl coreutils gawk gnugrep gnused;
+     ghostscript = ghostscript_headless;
+   };
+@@ -509,10 +510,19 @@ let
+       pkgs = p.pkgs;
+     }) attrs.__pkgs // attrs;
+ 
++  __buildEnv = import ./buildenv.nix {
++    self = { inherit bin; __pkgs = tl; };
++    ghostscript = ghostscript_headless;
++    inherit lib buildEnv libfaketime makeFontsConf makeWrapper runCommand
++      writeText bash perl coreutils gawk gnugrep gnused;
++  };
 +
  in
--  tl // {
-+  combineCompatLayer {
-+    # unstable interface, subject to change!
-+    __pkgs = tl;
+   combineCompatLayer {
+     # unstable interface, subject to change!
++    inherit __buildEnv;
+     __pkgs = tl;
++    __withPackages = packages: __buildEnv { inherit packages; };
  
      tlpdb = {
        # nested in an attribute set to prevent them from appearing in search
-diff --git a/pkgs/tools/typesetting/tex/texlive/generate-fixed-hashes.nix b/pkgs/tools/typesetting/tex/texlive/generate-fixed-hashes.nix
-index dedb877448a6..7d8b4e8161e5 100644
---- a/pkgs/tools/typesetting/tex/texlive/generate-fixed-hashes.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/generate-fixed-hashes.nix
-@@ -5,7 +5,7 @@ with lib; let
+@@ -527,7 +537,7 @@ in
  
-   # ugly hack to extract combine from collection-latexextra, since it is masked by texlive.combine
-   combine = lib.findFirst (p: (lib.head p.pkgs).pname == "combine") { pkgs = [ ]; } (lib.head texlive.collection-latexextra.pkgs).tlDeps;
--  all = filter (p: p ? pkgs) (attrValues (removeAttrs texlive [ "bin" "combine" "combined" "tlpdb" ])) ++ [ combine ];
-+  all = filter (p: p ? pkgs) (attrValues (removeAttrs texlive [ "bin" "combine" "combined" "tlpdb" ])) ++ [ { inherit (combine) pkgs; } ];
-   sorted = sort (a: b: (head a.pkgs).pname < (head b.pkgs).pname) all;
-   fods = filter isFod (concatMap (p: p.pkgs or [ ]) all);
+     combine = assert assertions; combine;
  
+-    # Pre-defined combined packages for TeX Live schemes,
++    # Pre-defined evironment packages for TeX Live schemes,
+     # to make nix-env usage more comfortable and build selected on Hydra.
+     combined = with lib;
+       let
+@@ -554,23 +564,21 @@ in
+             lppl13c mit ofl publicDomain x11];
+         };
+       in recurseIntoAttrs (
+-      mapAttrs
+-        (pname: attrs:
+-          addMetaAttrs rec {
+-            description = "TeX Live environment for ${pname}";
+-            platforms = lib.platforms.all;
+-            maintainers = with lib.maintainers;  [ veprbl ];
+-            license = licenses.${pname};
+-          }
+-          (combine {
+-            ${pname} = attrs;
++      lib.genAttrs [ "scheme-basic" "scheme-context" "scheme-full" "scheme-gust" "scheme-infraonly"
++        "scheme-medium" "scheme-minimal" "scheme-small" "scheme-tetex" ]
++        (pname:
++          (__buildEnv {
+             extraName = "combined" + lib.removePrefix "scheme" pname;
+             extraVersion = with version; if final then "-final" else ".${year}${month}${day}";
++            packages = ps: [ ps.${pname} ];
++            meta = {
++              description = "TeX Live environment for ${pname}";
++              platforms = lib.platforms.all;
++              maintainers = with lib.maintainers;  [ veprbl ];
++              license = licenses.${pname};
++            };
+           })
+         )
+-        { inherit (tl)
+-            scheme-basic scheme-context scheme-full scheme-gust scheme-infraonly
+-            scheme-medium scheme-minimal scheme-small scheme-tetex;
+-        }
+     );
++
+   }
