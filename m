@@ -1,27 +1,19 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyabc: pin wxPython
-Date: Sun, 20 Aug 2023 16:55:48 +0000
-Message-ID: <243787.rc1299406105@nixpkgs.nixlore.dev>
-In-Reply-To: <243787.rc1285597964@nixpkgs.nixlore.dev>
-References: <243787@nixpkgs.nixlore.dev> <243787.rc1285597964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scilla: 1.2.4 -> 1.2.7
+Date: Sun, 20 Aug 2023 20:58:33 +0000
+Message-ID: <243596.r1585960721@nixpkgs.nixlore.dev>
+In-Reply-To: <243596@nixpkgs.nixlore.dev>
+References: <243596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1299406105
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243596#pullrequestreview-1585960721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
-> @@ -1,7 +1,22 @@
-> [...]
-> -python39.pkgs.buildPythonApplication {
-> +let
-> +  # requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
-> +  python = python39.override {
-> +    packageOverrides = self: super: {
-> +      # currently broken with 4.2.1
-> +      # https://github.com/jwdj/EasyABC/issues/75
-> +      wxPython = self.wxPython_4_2.overrideAttrs (args: rec {
+Approved.
 
-applied in https://github.com/NixOS/nixpkgs/pull/243787/commits/6857e5dff352e1e5fda1b6e2fc33b69ac3b38bd9
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
