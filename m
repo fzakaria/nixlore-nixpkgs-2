@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
-Date: Sun, 20 Aug 2023 13:48:59 +0000
-Message-ID: <250352.r1585898262@nixpkgs.nixlore.dev>
-In-Reply-To: <250352@nixpkgs.nixlore.dev>
-References: <250352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: init at 1.21.0
+Date: Sun, 20 Aug 2023 13:49:14 +0000
+Message-ID: <250345.c1685290358@nixpkgs.nixlore.dev>
+In-Reply-To: <250345@nixpkgs.nixlore.dev>
+References: <250345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#pullrequestreview-1585898262
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250345#issuecomment-1685290358
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Nixpkgs that had releases _less_ stable than the average state of unstable for a few years to pretend that not having versioned releases is always a sign of instability is both disconnected from reality and hypocritical
+Duplicate of https://github.com/NixOS/nixpkgs/pull/238100 and https://github.com/NixOS/nixpkgs/pull/248027
