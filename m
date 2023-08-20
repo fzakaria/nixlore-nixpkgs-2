@@ -1,48 +1,19 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "liketechnik" <liketechnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdiff-backup: 2.0.5 -> 2.2.5
-Date: Sun, 20 Aug 2023 15:11:13 +0000
-Message-ID: <250370@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ripgrep-all
+Date: Sun, 20 Aug 2023 15:11:14 +0000
+Message-ID: <250306.c1685308474@nixpkgs.nixlore.dev>
+In-Reply-To: <250306@nixpkgs.nixlore.dev>
+References: <250306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250370
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250306#issuecomment-1685308474
+X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rdiff-backup/rdiff-backup/blob/master/CHANGELOG.adoc
-
-## Description of changes
-
-I'm very new to nix, but hope this is all correct.
-
-As this is the first update in three years, a lot of versions have been skipped.
-
-There's a new dependency in pyyaml that I added to `propagatedBuildInputs = with pypkgs; [pyyaml];`.
-
-I also removed the postPatch section as it seemingly isn't necessary anymore and formatted the file with alejandra.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+GitHub won't let me upload it here, so here's a [gist for a minimalist version of the original commit](https://gist.githubusercontent.com/liketechnik/2be6df2fa77728239d545a0d155afcc4/raw/4d5cf1afe207315f999db06f0cb4b5b816150b38/0001-fix-adapters-pandoc-adjust-flag-for-requesting-atx-h.patch). That patch can be applied to the 0.9.6 version and allows the tests to pass again. 
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250370
-base-commit: 4a46de78fbea00e459d62d33df09e243f733232d
+
+Does this approach sound feasible to you? I would open a PR then...
