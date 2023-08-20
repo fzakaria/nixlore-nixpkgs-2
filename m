@@ -1,15 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ragnarwm: init at 1.3.1
-Date: Sun, 20 Aug 2023 07:13:36 +0000
-Message-ID: <247909.r1585813702@nixpkgs.nixlore.dev>
-In-Reply-To: <247909@nixpkgs.nixlore.dev>
-References: <247909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-kde: init at unstable-2023-08-15
+Date: Sun, 20 Aug 2023 07:15:44 +0000
+Message-ID: <247601.rc1299318745@nixpkgs.nixlore.dev>
+In-Reply-To: <247601.patch.db58732cbe66@nixpkgs.nixlore.dev>
+References: <247601@nixpkgs.nixlore.dev> <247601.patch.db58732cbe66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247909#pullrequestreview-1585813702
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247601#discussion_r1299318745
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/data/themes/whitesur-kde/default.nix b/pkgs/data/themes/whitesur-kde/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/doc
+> +
+> +    name= ./install.sh
+
+What's this for?
