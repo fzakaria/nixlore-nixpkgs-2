@@ -1,83 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.fido2: disable on unsupported Python releases
-Date: Sun, 20 Aug 2023 18:51:04 +0000
-Message-ID: <250400.patch.aa327c9bad68@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.pylink-square: disable failing tests
+Date: Sun, 20 Aug 2023 18:51:05 +0000
+Message-ID: <250400.patch.c8dc909406be@nixpkgs.nixlore.dev>
 In-Reply-To: <250400@nixpkgs.nixlore.dev>
 References: <250400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250400/commits/aa327c9bad6859c03eade92eb4722253856174e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250400/commits/c8dc909406be6371195b4d7d741c5074badbdaf3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fido2/default.nix          | 34 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 9 deletions(-)
+ .../python-modules/pylink-square/default.nix  | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fido2/default.nix b/pkgs/development/python-modules/fido2/default.nix
-index 6e9169f0ccbe..7cd11eefcbcc 100644
---- a/pkgs/development/python-modules/fido2/default.nix
-+++ b/pkgs/development/python-modules/fido2/default.nix
-@@ -1,11 +1,12 @@
+diff --git a/pkgs/development/python-modules/pylink-square/default.nix b/pkgs/development/python-modules/pylink-square/default.nix
+index a037511288f8..2903c0f8d566 100644
+--- a/pkgs/development/python-modules/pylink-square/default.nix
++++ b/pkgs/development/python-modules/pylink-square/default.nix
+@@ -1,20 +1,21 @@
  { lib
  , buildPythonPackage
 -, fetchPypi
--, poetry-core
--, six
- , cryptography
+ , fetchFromGitHub
 +, fetchPypi
  , mock
-+, poetry-core
- , pyfakefs
+ , psutil
+-, six
+-, future
+ , pytestCheckHook
 +, pythonOlder
 +, six
- , unittestCheckHook
  }:
  
-@@ -14,23 +15,38 @@ buildPythonPackage rec {
-   version = "1.1.2";
-   format = "pyproject";
+ buildPythonPackage rec {
+   pname = "pylink-square";
+   version = "1.2.0";
+-
+   format = "setuptools";
  
 +  disabled = pythonOlder "3.7";
 +
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-YRDZExBvdhmSAbMtJisoV1YsxGuh0LnFH7zjDck2xXM=";
+   src = fetchFromGitHub {
+     owner = "square";
+     repo = "pylink";
+@@ -22,20 +23,32 @@ buildPythonPackage rec {
+     hash = "sha256-rcM7gvUUfXN5pL9uIihzmOCXA7NKjiMt2GaQaGJxD9M=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
- 
--  propagatedBuildInputs = [ six cryptography ];
+-  propagatedBuildInputs = [ psutil six future ];
 +  propagatedBuildInputs = [
-+    cryptography
++    psutil
 +    six
 +  ];
  
--  nativeCheckInputs = [ unittestCheckHook mock pyfakefs ];
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+    mock
-+    pyfakefs
-+  ];
+   nativeCheckInputs = [
+     mock
+     pytestCheckHook
+   ];
  
--  unittestFlagsArray = [ "-v" ];
-+  unittestFlagsArray = [
-+    "-v"
-+  ];
- 
--  pythonImportsCheck = [ "fido2" ];
+-  pythonImportsCheck = [ "pylink" ];
 +  pythonImportsCheck = [
-+    "fido2"
++    "pylink"
++  ];
++
++  disabledTests = [
++    # AttributeError: 'called_once_with' is not a valid assertion
++    "test_cp15_register_write_success"
++    "test_jlink_restarted"
++    "test_set_log_file_success"
 +  ];
  
    meta = with lib; {
--    description = "Provides library functionality for FIDO 2.0, including communication with a device over USB.";
-+    description = "Provides library functionality for FIDO 2.0, including communication with a device over USB";
-     homepage = "https://github.com/Yubico/python-fido2";
-     changelog = "https://github.com/Yubico/python-fido2/releases/tag/${version}";
-     license = licenses.bsd2;
+     description = "Python interface for the SEGGER J-Link";
+     homepage = "https://github.com/square/pylink";
+-    changelog = "https://github.com/square/pylink/blob/${src.rev}/CHANGELOG.md";
+-    maintainers = with maintainers; [ dump_stack ];
++    changelog = "https://github.com/square/pylink/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
++    maintainers = with maintainers; [ dump_stack ];
+   };
+ }
