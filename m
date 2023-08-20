@@ -1,40 +1,36 @@
-From: "nbsp" <nbsp@users.noreply.github.com>
+From: "Sol Fisher Romanoff" <sol@solfisher.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mus: init at 0.1.0
-Date: Sun, 20 Aug 2023 16:02:04 +0000
-Message-ID: <250375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sfr
+Date: Sun, 20 Aug 2023 16:02:05 +0000
+Message-ID: <250375.patch.b6ff8cc72543@nixpkgs.nixlore.dev>
+In-Reply-To: <250375@nixpkgs.nixlore.dev>
+References: <250375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250375/commits/b6ff8cc72543af85d9422fa96b433d1b07f66911
 X-GitHub-Login: nbsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://sr.ht/~sfr/mus
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250375
-base-commit: 31cff015fe0a7ea5f9fd5f2b3f30864444e0017e
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index de2e69d2d231..6cc6a641bcd5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15375,6 +15375,13 @@
+       fingerprint = "7246 B6E1 ABB9 9A48 4395  FD11 DC26 B921 A9E9 DBDE";
+     }];
+   };
++  sfr = {
++    email = "sol@solfisher.com";
++    matrix = "@sfr:enby.space";
++    github = "solfisher";
++    githubId = 57151943;
++    name = "Sol Fisher Romanoff";
++  };
+   sfrijters = {
+     email = "sfrijters@gmail.com";
+     github = "SFrijters";
