@@ -1,36 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grails: 5.3.3 -> 6.0.0
-Date: Sun, 20 Aug 2023 13:35:55 +0000
-Message-ID: <250354.patch.2c3114dd5e5a@nixpkgs.nixlore.dev>
-In-Reply-To: <250354@nixpkgs.nixlore.dev>
-References: <250354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pypdf: Apply patch for CVE-2023-3646
+Date: Sun, 20 Aug 2023 13:36:57 +0000
+Message-ID: <250355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250354/commits/2c3114dd5e5afdb402c61e534b2f735fd2308b07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250355
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/grails/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/web/grails/default.nix b/pkgs/development/web/grails/default.nix
-index 51bc4396c6e4..3450c693d454 100644
---- a/pkgs/development/web/grails/default.nix
-+++ b/pkgs/development/web/grails/default.nix
-@@ -11,11 +11,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "grails";
--  version = "5.3.3";
-+  version = "6.0.0";
- 
-   src = fetchurl {
-     url = "https://github.com/grails/grails-core/releases/download/v${version}/grails-${version}.zip";
--    sha256 = "sha256-uNp6jQAlSOQlZ26PBYofBWANhKEnkYN+PTOSy8bQQ/o=";
-+    sha256 = "sha256-Lh0bfU1A/deQiTunjGbhErd8GXiVwCJCI3cuvClVRTU=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+https://github.com/py-pdf/pypdf/security/advisories/GHSA-4vvm-4w3v-6mr8
+
+Tests did not apply cleanly, so I rebased the relevant parts of the upstream commit.
+
+https://github.com/py-pdf/pypdf/commit/b0e5c689df689ab173df84dacd77b6fc3c161932
+
+cc #250339
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250355
+base-commit: 48cfe254d0d9ab770417dd6a63823d13a9c2b209
