@@ -1,46 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 0.63.0 -> 0.65.1
-Date: Sun, 20 Aug 2023 21:15:59 +0000
-Message-ID: <250424.patch.890e954c169a@nixpkgs.nixlore.dev>
-In-Reply-To: <250424@nixpkgs.nixlore.dev>
-References: <250424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] complgen: unstable-2023-08-07 -> unstable-2023-08-17
+Date: Sun, 20 Aug 2023 21:16:51 +0000
+Message-ID: <250425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250424/commits/890e954c169a756a68b5068ed56b6e64dfe9a18a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250425
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Qovery/qovery-cli/compare/refs/tags/v0.63.0...v0.65.1
+Diff: https://github.com/adaszko/complgen/compare/7c81398e66e5728e0247b61e2210aad0b7a1d002...4f01c04184b31804009e0002ff6ba1c777439798
 
-Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v0.65.1
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/admin/qovery-cli/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index 9d072d728fe0..971e47d3ad61 100644
---- a/pkgs/tools/admin/qovery-cli/default.nix
-+++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "qovery-cli";
--  version = "0.63.0";
-+  version = "0.65.1";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = pname;
--    rev = "refs/tagsv${version}";
--    hash = "sha256-2w8z6/piPXJ4tGdO1IrzjLcCDGF/C8/Mln+XWu4U2+0=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-0Wg6E89+k7YKx+DpIcO76NJ+VzGPQc07PoR0FvmYeKg=";
-   };
- 
--  vendorHash = "sha256-UicCXaKA2xmkcYCz4RNN4kG2Rj0OIrN+IL3UJF97oIo=";
-+  vendorHash = "sha256-Fcm/f54zGgA742yhIVJxjv7Y2T8DblC71+hw5HTmOf0=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/250425
+base-commit: b3974af3bb4bfdc83180c95fa6016911efc3afc3
