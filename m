@@ -1,23 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-drawer: 0.3.8 -> 0.3.9
-Date: Sun, 20 Aug 2023 19:45:49 +0000
-Message-ID: <250069.r1585954490@nixpkgs.nixlore.dev>
-In-Reply-To: <250069@nixpkgs.nixlore.dev>
-References: <250069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: use pyqt6-webengine
+Date: Sun, 20 Aug 2023 19:48:16 +0000
+Message-ID: <250406.c1685375959@nixpkgs.nixlore.dev>
+In-Reply-To: <250406@nixpkgs.nixlore.dev>
+References: <250406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250069#pullrequestreview-1585954490
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250406#issuecomment-1685375959
+X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 250069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- nwg-drawer
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+I'm also a heavy user of qutebrowser, so happy to be marked as a maintainer. Early days on my contributing to nixpkgs, but been using nixos for over a year now. In particular I want to work on getting qutebrowser working on darwin again. This PR + https://github.com/NixOS/nixpkgs/pull/250407 should get it building on darwin again.
