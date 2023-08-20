@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cm256cc: pull fix pending upstream inclusion for gcc-13
-Date: Sun, 20 Aug 2023 11:36:06 +0000
-Message-ID: <250337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cm256cc: pull fix pending upstream inclusion for gcc-13
+Date: Sun, 20 Aug 2023 11:36:07 +0000
+Message-ID: <250337.patch.55e4f1fea4c3@nixpkgs.nixlore.dev>
+In-Reply-To: <250337@nixpkgs.nixlore.dev>
+References: <250337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250337/commits/55e4f1fea4c38928bef9db71b12010c5e6ecad38
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,30 +22,34 @@ Without the change build fails on `gcc-13` as:
     /build/source/unit_test/data.h:33:1: note: 'uint16_t' is defined in header '<cstdint>'; this is probably fixable by adding '#include <cstdint>'
        32 | #include <string.h>
       +++ |+#include <cstdint>
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250337
-base-commit: f03d4e0eec54bd1b344977bfc172446c56c95987
+ pkgs/development/libraries/cm256cc/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/cm256cc/default.nix b/pkgs/development/libraries/cm256cc/default.nix
+index 4b49bcbbcc99..0e8b03aa7236 100644
+--- a/pkgs/development/libraries/cm256cc/default.nix
++++ b/pkgs/development/libraries/cm256cc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, boost } :
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, boost } :
+ 
+ stdenv.mkDerivation rec {
+   pname = "cm256cc";
+@@ -11,6 +11,16 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-T7ZUVVYGdzAialse//MoqWCVNBpbZvzWMAKc0cw7O9k=";
+   };
+ 
++  patches = [
++    # Pull fix pending upstream inclusion for gcc-13 support:
++    #   https://github.com/f4exb/cm256cc/pull/18
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/f4exb/cm256cc/commit/a7f142bcdae8be1c646d67176ba0ba0f7e8dcd68.patch";
++      hash = "sha256-J7bm44sqnGsdPhJxQrE8LDxZ6tkTzLslHQnnKmtgrtM=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ boost ];
+ 
