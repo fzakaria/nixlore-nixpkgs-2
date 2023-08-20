@@ -1,27 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-sign: use makeBinPath instead of patching
-Date: Sun, 20 Aug 2023 19:30:21 +0000
-Message-ID: <250378.rc1299424891@nixpkgs.nixlore.dev>
-In-Reply-To: <250378.rc1299410881@nixpkgs.nixlore.dev>
-References: <250378@nixpkgs.nixlore.dev> <250378.rc1299410881@nixpkgs.nixlore.dev>
+Subject: Re: Call for help: build failure: tensorflow
+Date: Sun, 20 Aug 2023 19:36:02 +0000
+Message-ID: <250245.c1685373609@nixpkgs.nixlore.dev>
+In-Reply-To: <250245@nixpkgs.nixlore.dev>
+References: <250245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250378#discussion_r1299424891
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250245#issuecomment-1685373609
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pdf-sign/default.nix b/pkgs/tools/graphics/pdf-sign/default.nix
-> @@ -1,17 +1,19 @@
-> [...]
->  , python3
-> +
->  , ghostscript
-> -, coreutils
->  , pdftk
->  , poppler_utils
-> +
-> +, makeWrapper
-
-That's good to know :) thx
+Our current (lib)tensorflow version has some security issues as well, by a quick glance at https://github.com/tensorflow/tensorflow/releases
