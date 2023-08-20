@@ -1,49 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.django-ckeditor: disable on unsupported Python releases
-Date: Sun, 20 Aug 2023 09:02:22 +0000
-Message-ID: <250314.patch.4c9179371261@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.django-ckeditor: 6.5.1 -> 6.7
+Date: Sun, 20 Aug 2023 09:02:23 +0000
+Message-ID: <250314.patch.9c13e0e042c8@nixpkgs.nixlore.dev>
 In-Reply-To: <250314@nixpkgs.nixlore.dev>
 References: <250314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250314/commits/4c9179371261aecad99dd26b8f2214c1ab1d2dec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250314/commits/9c13e0e042c875663ee1eafc47e7e300aec2d511
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/django-ckeditor/django-ckeditor/compare/refs/tags/6.5.1...6.7
+
+Changelog: https://github.com/django-ckeditor/django-ckeditor/blob/6.7/CHANGELOG.rst
 ---
- .../python-modules/django-ckeditor/default.nix           | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/django-ckeditor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-ckeditor/default.nix b/pkgs/development/python-modules/django-ckeditor/default.nix
-index 2a916868e169..b741102f958e 100644
+index b741102f958e..b0df11aefd0c 100644
 --- a/pkgs/development/python-modules/django-ckeditor/default.nix
 +++ b/pkgs/development/python-modules/django-ckeditor/default.nix
-@@ -1,13 +1,14 @@
- { lib
- , buildPythonPackage
- , django
-+, django-extensions
- , django-js-asset
- , fetchFromGitHub
-+, pillow
- , python
--, setuptools-scm
--, django-extensions
-+, pythonOlder
- , selenium
--, pillow
-+, setuptools-scm
- }:
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-@@ -15,6 +16,8 @@ buildPythonPackage rec {
-   version = "6.5.1";
+   pname = "django-ckeditor";
+-  version = "6.5.1";
++  version = "6.7";
    format = "pyproject";
  
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
      owner = "django-ckeditor";
      repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Gk8mAG0WIMQZolaE1sRDmzSkfiNHi/BWiotEtIC4WLk=";
++    hash = "sha256-mZQ5s3YbumYmT0zRWPFIvzt2TbtDLvVcJjZVAwn31E8=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
