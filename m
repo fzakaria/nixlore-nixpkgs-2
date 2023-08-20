@@ -1,214 +1,50 @@
-From: "Kaleo" <kaleocheng@gmail.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add service for clash, a rule-based tunnel in Go.
-Date: Sun, 20 Aug 2023 06:04:10 +0000
-Message-ID: <250301.patch.e864a7f01f27@nixpkgs.nixlore.dev>
-In-Reply-To: <250301@nixpkgs.nixlore.dev>
-References: <250301@nixpkgs.nixlore.dev>
+Subject: Waydroid module needs ashmem
+Date: Sun, 20 Aug 2023 06:05:14 +0000
+Message-ID: <250302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250301/commits/e864a7f01f27c848f10bccc7a7287ffdba42e68b
-X-GitHub-Login: kaleocheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250302
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |   6 ++
- .../manual/release-notes/rl-2311.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/networking/clash.nix   | 102 ++++++++++++++++++
- nixos/tests/all-tests.nix                     |   1 +
- nixos/tests/clash.nix                         |  21 ++++
- 6 files changed, 133 insertions(+)
- create mode 100644 nixos/modules/services/networking/clash.nix
- create mode 100644 nixos/tests/clash.nix
+### Describe the bug
+When trying to add Waydroid, I got this assertion
+```
+error:
+       Failed assertions:
+       - CONFIG_ANDROID_BINDER_IPC is not enabled!
+       - CONFIG_ANDROID_BINDERFS is not enabled!
+       - CONFIG_ASHMEM is not enabled!
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `virtualisation.waydroid.enable = true;` on NixOs 23.05
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8053781c4e3c..2ff806af6609 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8723,6 +8723,12 @@
-     githubId = 367259;
-     name = "Konstantin Alekseev";
-   };
-+  kaleocheng = {
-+    email = "kaleocheng@gmail.com";
-+    github = "kaleocheng";
-+    githubId = 7939352;
-+    name = "Kaleo Cheng";
-+  };
-   kamadorueda = {
-     name = "Kevin Amado";
-     email = "kamadorueda@gmail.com";
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 8880c71fa9a6..e43add4b32b4 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -24,6 +24,8 @@
- 
- - [Typesense](https://github.com/typesense/typesense), a fast, typo-tolerant search engine for building delightful search experiences. Available as [services.typesense](#opt-services.typesense.enable).
- 
-+- [Clash](https://github.com/Dreamacro/clash), A rule-based tunnel in Go. Available as [services.clash](#opt-services.clash.enable).
-+
- * [NS-USBLoader](https://github.com/developersu/ns-usbloader/), an all-in-one tool for managing Nintendo Switch homebrew. Available as [programs.ns-usbloader](#opt-programs.ns-usbloader.enable).
- 
- - [Anuko Time Tracker](https://github.com/anuko/timetracker), a simple, easy to use, open source time tracking system. Available as [services.anuko-time-tracker](#opt-services.anuko-time-tracker.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 97b8f61e1e70..6c22109eada0 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -856,6 +856,7 @@
-   ./services/networking/charybdis.nix
-   ./services/networking/chisel-server.nix
-   ./services/networking/cjdns.nix
-+  ./services/networking/clash.nix
-   ./services/networking/cloudflare-dyndns.nix
-   ./services/networking/cloudflared.nix
-   ./services/networking/cntlm.nix
-diff --git a/nixos/modules/services/networking/clash.nix b/nixos/modules/services/networking/clash.nix
-new file mode 100644
-index 000000000000..89b49b8b029c
---- /dev/null
-+++ b/nixos/modules/services/networking/clash.nix
-@@ -0,0 +1,102 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.services.clash;
-+  settingsFormat = pkgs.formats.yaml { };
-+in
-+with lib;
-+{
-+  options = {
-+    services.clash = {
-+      enable = mkEnableOption (lib.mdDoc "A rule-based tunnel in Go. ");
-+      user = mkOption {
-+        type = types.str;
-+        default = "clash";
-+        description = lib.mdDoc "User account under which clash runs.";
-+      };
-+
-+      group = mkOption {
-+        type = types.str;
-+        default = "clash";
-+        description = lib.mdDoc "Group account under which clash runs.";
-+      };
-+
-+      settings = mkOption {
-+        type = settingsFormat.type;
-+        default = {
-+          mixed-port = 7890;
-+        };
-+        example = literalExpression ''
-+          {
-+            mixed-port = 7890;
-+            external-controller = "127.0.0.1:9090";
-+            allow-lan = false;
-+            mode = rule;
-+            proxies = [];
-+            proxy-groups = [];
-+            rules = [];
-+          }
-+        '';
-+        description = lib.mdDoc ''
-+          Configuration for Clash, see <https://dreamacro.github.io/clash/configuration/configuration-reference.html>
-+          for more information.
-+        '';
-+      };
-+
-+      configFile = mkOption {
-+        default = settingsFormat.generate "config.yaml" cfg.settings;
-+        defaultText = "A Clash configuration file automatically generated by values from services.clash.settings.*";
-+        type = types.path;
-+        description = lib.mdDoc "Path to Clash YAML configuration file.";
-+      };
-+
-+      package = mkOption {
-+        default = pkgs.clash;
-+        defaultText = literalExpression "pkgs.clash";
-+        type = types.package;
-+        description = lib.mdDoc "Clash package to use.";
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.clash = {
-+      description = "Clash";
-+      after = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        User = cfg.user;
-+        Group = cfg.group;
-+        Type = "simple";
-+        ExecStartPre = [
-+          "${pkgs.coreutils}/bin/ln -sf ${cfg.configFile} /var/lib/clash/config.yaml"
-+        ];
-+
-+        # clash need to download some meta data at the config folder.
-+        ExecStart = "${getBin cfg.package}/bin/clash -d /var/lib/clash";
-+        Restart = "always";
-+
-+        # NET_ADMIN for tproxy mode
-+        # NET_BIND_SERVICE for bind port < 1000
-+        AmbientCapabilities = ["CAP_NET_ADMIN" "CAP_NET_BIND_SERVICE"];
-+
-+        StateDirectory = "clash";
-+        StateDirectoryMode = "0750";
-+      };
-+    };
-+
-+    users.users = optionalAttrs (cfg.user == "clash") {
-+      clash = { group = cfg.group;
-+        isSystemUser = true;
-+      };
-+    };
-+
-+    users.groups = optionalAttrs (cfg.group == "clash") {
-+      clash = {};
-+    };
-+  };
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ kaleocheng ];
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 6f17bd2cdd3b..689a664276f0 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -171,6 +171,7 @@ in {
-   chrony-ptp = handleTestOn ["aarch64-linux" "x86_64-linux"] ./chrony-ptp.nix {};
-   cinnamon = handleTest ./cinnamon.nix {};
-   cjdns = handleTest ./cjdns.nix {};
-+  clash = handleTest ./clash.nix {};
-   clickhouse = handleTest ./clickhouse.nix {};
-   cloud-init = handleTest ./cloud-init.nix {};
-   cloud-init-hostname = handleTest ./cloud-init-hostname.nix {};
-diff --git a/nixos/tests/clash.nix b/nixos/tests/clash.nix
-new file mode 100644
-index 000000000000..12a610efdf02
---- /dev/null
-+++ b/nixos/tests/clash.nix
-@@ -0,0 +1,21 @@
-+import ./make-test-python.nix ({ pkgs, ... }:
-+{
-+  name = "clash";
-+  meta.maintainers = with pkgs.lib.maintainers; [ kaleocheng ];
-+
-+  nodes.machine = { ... }: {
-+    services.clash = {
-+      enable = true;
-+      settings = {
-+        mixed-port = 7890;
-+        external-controller = "127.0.0.1:9090";
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("clash.service")
-+    machine.wait_for_open_port(9090)
-+    assert machine.succeed("curl --fail http://localhost:9090") == '{"hello":"clash"}'
-+  '';
-+}
+### Expected behavior
+Config should work
+
+### Additional context
+Using [nixos-apple-silicon](https://github.com/tpwrules/nixos-apple-silicon) for Apple M1 Pro support.
+
+### Notify maintainers
+
+@eclairevoyant
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.3.0-asahi, NixOS, 23.11 (Tapir), 23.11pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+*Yes, I know it says 23.11pre-git but I am on NixOS 23.05 in my Flake.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250302
