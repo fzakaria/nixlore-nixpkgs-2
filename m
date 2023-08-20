@@ -1,20 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex-mpv-shim: rename dependency python-mpv -> mpv
-Date: Sun, 20 Aug 2023 08:20:51 +0000
-Message-ID: <250259.c1685222401@nixpkgs.nixlore.dev>
-In-Reply-To: <250259@nixpkgs.nixlore.dev>
-References: <250259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.policy-sentry: 0.12.7 -> 0.12.8
+Date: Sun, 20 Aug 2023 08:23:50 +0000
+Message-ID: <250310.r1585851679@nixpkgs.nixlore.dev>
+In-Reply-To: <250310@nixpkgs.nixlore.dev>
+References: <250310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250259#issuecomment-1685222401
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250310#pullrequestreview-1585851679
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- plex-mpv-shim
-- plex-mpv-shim.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
