@@ -1,53 +1,23 @@
-From: "dtasada" <dtasada@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python310Packages.pygame-ce
-Date: Sun, 20 Aug 2023 20:24:39 +0000
-Message-ID: <250417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] texlive: create scope
+Date: Sun, 20 Aug 2023 20:24:46 +0000
+Message-ID: <250416.rc1299430625@nixpkgs.nixlore.dev>
+In-Reply-To: <250416.patch.628ac6ebb20a@nixpkgs.nixlore.dev>
+References: <250416@nixpkgs.nixlore.dev> <250416.patch.628ac6ebb20a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250417
-X-GitHub-Login: dtasada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416#discussion_r1299430625
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+> @@ -478,12 +478,14 @@ let
+>      texliveBinaries = bin;
+>    };
+>  
+> -  tl = lib.mapAttrs (pname: { revision, extraRevision ? "", ... }@args:
+> +  texlivePackages = lib.makeScope newScope (self: lib.mapAttrs (pname: { revision, extraRevision ? "", ... }@args:
 
-pygame - Community Edition is a FOSS Python library for multimedia applications (like games). Built on top of the excellent SDL library. I have in fact attempted to package it on my own but I haven't quite been able to get it to work, so I figured in the meanwhile I'd make a request.
-
-**Metadata**
-
-I have compiled a few sources though:
-```
-(
-      buildPythonPackage rec {
-        pname = "pygame-ce";
-        version = "2.3.1";
-        src = fetchPypi {
-          inherit pname version;
-          sha256 = "sha256-xr7Ly4wWYjl9ptZ7nKtp5dFn/+rD2ZPrFUncHDe+eD4=";
-        };
-        doCheck = false;
-        propagatedBuildInputs = with pkgs; [
-          # Specify dependencies
-	 dpkg
-	 python310
-	 python310Packages.numpy
-	 SDL2
-	 SDL2_mixer
-	 SDL2_image
-	 SDL2_ttf
-	 SDL2_gfx
-        ];
-      }
-)
-```
-The above should work as far as I know, take this as base.
-
-* GitHub URL: https://github.com/pygame-community/pygame-ce
-* PyPi URL: https://pypi.org/project/pygame-ce/
-* Source URL (tar.gz download link): https://files.pythonhosted.org/packages/29/1f/8acc9e552047358688875e7a1ef8f5b5419a7bc5c1eeee3a5beab5a995ff/pygame-ce-2.3.1.tar.gz
-* license: GNU-LGPL 2.1
-* platforms: unix, linux, darwin, windows (anything that runs a Python interpreter)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/250417
+To understand: why do we need `newScope` here (as opposed to `(x: x)`)? The only difference seems to be the attribute `callPackage`, which we do not use, after all. Everybody else seems to be using `makeScope newScope`.
