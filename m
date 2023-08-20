@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.matplotlib: add missing build dependencies
-Date: Sun, 20 Aug 2023 06:58:04 +0000
-Message-ID: <249459.merged.1692514684@nixpkgs.nixlore.dev>
-In-Reply-To: <249459@nixpkgs.nixlore.dev>
-References: <249459@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_gitless_0.8.8_=E2=86=92_0.9.17?=
+Date: Sun, 20 Aug 2023 07:17:13 +0000
+Message-ID: <249543.closed.1692515833@nixpkgs.nixlore.dev>
+In-Reply-To: <249543@nixpkgs.nixlore.dev>
+References: <249543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249459
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249543
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2aa7c01f0ab76eb6d40a384f649b75d7a4cc098d.
+Closed.
