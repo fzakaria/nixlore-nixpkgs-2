@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutechess: init at 1.3.1
-Date: Sun, 20 Aug 2023 08:17:29 +0000
-Message-ID: <250126.merged.1692519449@nixpkgs.nixlore.dev>
-In-Reply-To: <250126@nixpkgs.nixlore.dev>
-References: <250126@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ripgrep-all
+Date: Sun, 20 Aug 2023 08:17:31 +0000
+Message-ID: <250306.c1685221695@nixpkgs.nixlore.dev>
+In-Reply-To: <250306@nixpkgs.nixlore.dev>
+References: <250306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250126
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250306#issuecomment-1685221695
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ad234e7b86e70dae175d57af32907c51cca0ea3.
+> Updating ripgrep-all to the latest version should fix this, the release in nixpkgs is from 2020-05-19.
+
+Upstream hasn't released a more recent version, fwiw. Probably best to cherry-pick the patch?
