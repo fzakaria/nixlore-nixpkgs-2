@@ -1,38 +1,39 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.uring:_0.6_=E2=86=92_0.7?=
-Date: Sun, 20 Aug 2023 08:39:52 +0000
-Message-ID: <250313@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.uring:_0.6_=E2=86=92_0.7?=
+Date: Sun, 20 Aug 2023 08:39:53 +0000
+Message-ID: <250313.patch.c84385808d83@nixpkgs.nixlore.dev>
+In-Reply-To: <250313@nixpkgs.nixlore.dev>
+References: <250313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250313/commits/c84385808d837d552a22271154ac628e9cb11c14
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250313
-base-commit: 992337459fa45fb283939d95662478c975649841
+ pkgs/development/ocaml-modules/uring/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/uring/default.nix b/pkgs/development/ocaml-modules/uring/default.nix
+index 0287f5843a4c..763ab87ddee9 100644
+--- a/pkgs/development/ocaml-modules/uring/default.nix
++++ b/pkgs/development/ocaml-modules/uring/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildDunePackage rec {
+   pname = "uring";
+-  version = "0.6";
++  version = "0.7";
+ 
+   minimalOCamlVersion = "4.12";
+   duneVersion = "3";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-multicore/ocaml-${pname}/releases/download/v${version}/${pname}-${version}.tbz";
+-    sha256 = "ZltD9JnF1lJs0xjWwFXBfWMP8e5XRhCaB2P4iqHFreo=";
++    sha256 = "khxV8aZYvdqYGjb1a27JQ+K8yg7OJN4ziJT2hzNIFQM=";
+   };
+ 
+   propagatedBuildInputs = [
