@@ -1,15 +1,19 @@
-From: "keegancsmith" <keegancsmith@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: use pyqt6-webengine
-Date: Sun, 20 Aug 2023 19:48:16 +0000
-Message-ID: <250406.c1685375959@nixpkgs.nixlore.dev>
-In-Reply-To: <250406@nixpkgs.nixlore.dev>
-References: <250406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cm256cc: pull fix pending upstream inclusion for gcc-13
+Date: Sun, 20 Aug 2023 19:50:45 +0000
+Message-ID: <250337.r1585954893@nixpkgs.nixlore.dev>
+In-Reply-To: <250337@nixpkgs.nixlore.dev>
+References: <250337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250406#issuecomment-1685375959
-X-GitHub-Login: keegancsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250337#pullrequestreview-1585954893
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also a heavy user of qutebrowser, so happy to be marked as a maintainer. Early days on my contributing to nixpkgs, but been using nixos for over a year now. In particular I want to work on getting qutebrowser working on darwin again. This PR + https://github.com/NixOS/nixpkgs/pull/250407 should get it building on darwin again.
+Approved.
+
+Looks good, thank you !
+
+Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>
