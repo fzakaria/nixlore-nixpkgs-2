@@ -1,39 +1,44 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] get_iplayer: Fix: Relisted Arguments Vertically and in Order of Use
-Date: Sun, 20 Aug 2023 14:19:10 +0000
-Message-ID: <250361.patch.eb84df8a886f@nixpkgs.nixlore.dev>
-In-Reply-To: <250361@nixpkgs.nixlore.dev>
-References: <250361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.python-magic: backport fix for file-5.45
+Date: Sun, 20 Aug 2023 14:19:31 +0000
+Message-ID: <250362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250361/commits/eb84df8a886fd216f4da803ba352ae95f4894d90
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250362
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/get_iplayer/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Without the change ther build fails on `staging` as:
 
-diff --git a/pkgs/applications/misc/get_iplayer/default.nix b/pkgs/applications/misc/get_iplayer/default.nix
-index 540051e2ff03..884ee44098bf 100644
---- a/pkgs/applications/misc/get_iplayer/default.nix
-+++ b/pkgs/applications/misc/get_iplayer/default.nix
-@@ -1,4 +1,15 @@
--{ lib, fetchFromGitHub, stdenv, shortenPerlShebang, atomicparsley, flvstreamer, ffmpeg, makeWrapper, perl, perlPackages, rtmpdump}:
-+{ lib
-+, perlPackages
-+, fetchFromGitHub
-+, makeWrapper
-+, stdenv
-+, shortenPerlShebang
-+, perl
-+, atomicparsley
-+, ffmpeg
-+, flvstreamer
-+, rtmpdump
-+}:
- 
- perlPackages.buildPerlPackage rec {
-   pname = "get_iplayer";
+    [   12s] test/python_magic_test.py:53: in assert_values
+    [   12s]     self.assertIn(value, expected_value)
+    [   12s] E   AssertionError: 'PDF document, version 1.2, 2 page(s)' not found in ('PDF document, version 1.2', 'PDF document, version 1.2, 2 pages')
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250362
+base-commit: 435d3aef59c6063ad491b7a3bd53589be6fb6f31
