@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todiff: use sri hash
-Date: Sun, 20 Aug 2023 10:03:46 +0000
-Message-ID: <250190.merged.1692525826@nixpkgs.nixlore.dev>
-In-Reply-To: <250190@nixpkgs.nixlore.dev>
-References: <250190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeromq: update license to LGPL
+Date: Sun, 20 Aug 2023 10:04:05 +0000
+Message-ID: <250205.r1585867098@nixpkgs.nixlore.dev>
+In-Reply-To: <250205@nixpkgs.nixlore.dev>
+References: <250205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250205#pullrequestreview-1585867098
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c54dca5c743029609aeda3d60b0dbda01a5c0dfd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
