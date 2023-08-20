@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: goxlr-utility
-Date: Sat, 19 Aug 2023 19:10:41 +0000
-Message-ID: <243701.closed.1692472241@nixpkgs.nixlore.dev>
-In-Reply-To: <243701@nixpkgs.nixlore.dev>
-References: <243701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 3.12.6 -> 4.0.0
+Date: Sun, 20 Aug 2023 05:22:13 +0000
+Message-ID: <244035.r1585783453@nixpkgs.nixlore.dev>
+In-Reply-To: <244035@nixpkgs.nixlore.dev>
+References: <244035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243701
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244035#pullrequestreview-1585783453
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
