@@ -1,21 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] kicad.libraries.packages3d: reduce size to allow caching
-Date: Sun, 20 Aug 2023 08:40:19 +0000
-Message-ID: <248517.c1685226133@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 10:10:24 +0000
+Message-ID: <248517.c1685245085@nixpkgs.nixlore.dev>
 In-Reply-To: <248517@nixpkgs.nixlore.dev>
 References: <248517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248517#issuecomment-1685226133
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248517#issuecomment-1685245085
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking forward to having this cached, thanks!
+> Can you comment why in the commit message?
 
-> [kicad: remove kiwi maintainer](https://github.com/NixOS/nixpkgs/pull/248517/commits/da346d9a004243d9969d76bb9564eedab552ce3e)
+done, thanks for pointing that out
 
-Can you comment why in the commit message?
+> Is stepreduce really needed / fully safe?
 
-Is stepreduce really needed / fully safe? If I read it right, it only takes the final output from 1.9 to 1.6 GiB. IMHO, that's not so big difference compared to the size reduction due to compression. The [code](https://gitlab.com/sethhillbrand/stepreduce/-/blob/master/stepreduce.cpp?ref_type=heads) seems simple enough, but (1) it has no release and (2) it's only packaged in archlinux (AUR) so far: https://repology.org/project/stepreduce/versions. (This is not me rejecting but just telling my current opinion and asking for feedback.)
+i think the advantage it brings is worth it
+(note that it makes the compressed NAR around 35% smaller vs just zip)
+the author has done some work verifying its output
+https://archive.fosdem.org/2020/schedule/event/step_reduce/
+(and also points out that this makes KiCad's board outputs smaller too)
+
+i believe the reason for the lack of adoption is mostly that people (including me) forgot about it or were too busy to apply it (i think the KiCad library team consisted of 0 people at some point)
+
+i've asked the author if he could tag a release and got a positive response
+but between managing the KiCad project and next month's KiCon,
+i suspect he's got a few more urgent things to attend to :)
