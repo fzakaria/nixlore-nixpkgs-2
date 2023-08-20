@@ -1,30 +1,17 @@
-From: "mkohler" <mkohler@users.noreply.github.com>
+From: "arbv" <arbv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
-Date: Sat, 19 Aug 2023 19:57:45 +0000
-Message-ID: <171136.c1685094762@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 07:12:46 +0000
+Message-ID: <171136.c1685207303@nixpkgs.nixlore.dev>
 In-Reply-To: <171136@nixpkgs.nixlore.dev>
 References: <171136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-1685094762
-X-GitHub-Login: mkohler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-1685207303
+X-GitHub-Login: arbv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hopefully, that will help somebody
+@mkohler Glad to hear that it helped you and thank you for your thorough investigation. I looked up these things on Arch and replicated the configuration as closely as I could.
 
-Yes, that is a *huge* improvement for me on GDM on a Framework 13. Even though this is getting out of scope of the original issue, I'll mention what your PAM configuration fixes for me in case others end up here with the same problems.
-
-Prior to using the PAM configuration above, I was seeing these issues:
-- no feedback from fingerprint reader until a successful match happens and login starts
-- I would *always* get a failed fingerprint message on the gnome login screen before I could login successfully
-- Once I got a successful fingerprint reading, it would take ~20s to login. I think this behavior started with NixOS 23.05 but I never figured out what caused it.
-- The following messages in the logs `journalctl _UID=1000`
-
-```
-.gnome-shell-wr[3080]: Fingerprint service failed almost immediately, considering it unavailable.
-.gnome-shell-wr[3080]: Please fix your configuration by running: authselect select --force sssd with-fingerprint with-silent-lastlog
-```
-
-With the PAM configuration @arbv posted, I get appropriate text prompts in GDM and the message "Failed to match fingerprint" shakes back-and-forth immediately if it fails to match. And if it does match, then login is immediate.
+In my opinion, fingerprinting auth support in NixOS is done in the most mindless way possible: basically it is implemented in the same generic way as other auth methods without giving a thought if it applies in this case or not. I can understand why it is this way, but the whole situation is still frustrating.
