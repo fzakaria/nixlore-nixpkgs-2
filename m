@@ -1,36 +1,42 @@
-From: "Keegan Carruthers-Smith" <keegan.csmith@gmail.com>
+From: "keegancsmith" <keegancsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qutebrowser: use pyqt6-webengine
-Date: Sun, 20 Aug 2023 19:42:30 +0000
-Message-ID: <250406.patch.c9cc3a2e3eb4@nixpkgs.nixlore.dev>
-In-Reply-To: <250406@nixpkgs.nixlore.dev>
-References: <250406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.readability-lxml: disable broken test on darwin
+Date: Sun, 20 Aug 2023 19:43:21 +0000
+Message-ID: <250407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250406/commits/c9cc3a2e3eb4661b49176e0c62afd097793c9626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250407
 X-GitHub-Login: keegancsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyqtwebengine uses qt5, but since qutebrowser 3.0.0 the derivation is
-only building for qt6.
+## Description of changes
 
-This is part of a goal to have no dependencies of qutebrowser marked as
-broken.
+This test is broken on darwin. The test is fixed in master for readability-lxml, but the fix requires pulling in a few dependencies which are not packaged in nixpkgs.
+
+My goal is to have no dependencies of qutebrowser marked as broken.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 84d4e69628fc..1f898ed87986 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -60,7 +60,7 @@ python3.pkgs.buildPythonApplication {
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; ([
--    pyyaml pyqtwebengine jinja2 pygments
-+    pyyaml pyqt6-webengine jinja2 pygments
-     # scripts and userscripts libs
-     tldextract beautifulsoup4
-     readability-lxml pykeepass stem
+GitHub: https://github.com/NixOS/nixpkgs/pull/250407
+base-commit: c5d067d0f23a3412312f036a315bd3e2a8970e9b
