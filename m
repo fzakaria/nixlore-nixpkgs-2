@@ -1,42 +1,21 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-magic: backport fix for file-5.45
-Date: Sun, 20 Aug 2023 14:19:32 +0000
-Message-ID: <250362.patch.a81473988db5@nixpkgs.nixlore.dev>
-In-Reply-To: <250362@nixpkgs.nixlore.dev>
-References: <250362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] get_iplayer: bugfix
+Date: Sun, 20 Aug 2023 14:22:12 +0000
+Message-ID: <250246.c1685297892@nixpkgs.nixlore.dev>
+In-Reply-To: <250246@nixpkgs.nixlore.dev>
+References: <250246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250362/commits/a81473988db5102a414680b1ecbb554e10131a73
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250246#issuecomment-1685297892
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change ther build fails on `staging` as:
+> Hi, thanks for your contribution! The changes itself look good to me (though I don't know the package), but the commit message does not explain what you did and why.
+> 
+> Would you mind fixing the commit message of the changes as suggested below?
+> 
+> 🙂
 
-    [   12s] test/python_magic_test.py:53: in assert_values
-    [   12s]     self.assertIn(value, expected_value)
-    [   12s] E   AssertionError: 'PDF document, version 1.2, 2 page(s)' not found in ('PDF document, version 1.2', 'PDF document, version 1.2, 2 pages')
----
- pkgs/development/python-modules/python-magic/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/python-modules/python-magic/default.nix b/pkgs/development/python-modules/python-magic/default.nix
-index 056b466216bf..890cfb50c2cc 100644
---- a/pkgs/development/python-modules/python-magic/default.nix
-+++ b/pkgs/development/python-modules/python-magic/default.nix
-@@ -29,6 +29,14 @@ buildPythonPackage rec {
-       url = "https://github.com/ahupp/python-magic/commit/4ffcd59113fa26d7c2e9d5897b1eef919fd4b457.patch";
-       hash = "sha256-67GpjlGiR4/os/iZ69V+ZziVLpjmid+7t+gQ2aQy9I0=";
-     })
-+
-+    # Upstream patch to amend test suite for-5.45:
-+    #   https://github.com/ahupp/python-magic/pull/290
-+    (fetchpatch {
-+      name = "file-5.45.patch";
-+      url = "https://github.com/ahupp/python-magic/commit/3d2405ca80cd39b2a91decd26af81dcf181390a4.patch";
-+      hash = "sha256-HRsnO9MGfMD9BkJdC4SrEFQ1OZEaXpwakXFLoaCPK94=";
-+    })
-   ];
- 
-   preCheck = ''
+Many thanks for the detailed feedback. It is much appreciated! I have done as requested and re-opened a new pull-request with the desired changes split into multiple commits. Wil tag you in that PR. Am closing this PR. Many thanks again!
