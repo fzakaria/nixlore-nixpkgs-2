@@ -1,22 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Woodpecker improvements
-Date: Sun, 20 Aug 2023 20:16:53 +0000
-Message-ID: <249964.rc1299429784@nixpkgs.nixlore.dev>
-In-Reply-To: <249964.patch.200c3bad4254@nixpkgs.nixlore.dev>
-References: <249964@nixpkgs.nixlore.dev> <249964.patch.200c3bad4254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azmq: init at unstable-2023-03-23
+Date: Sun, 20 Aug 2023 20:18:45 +0000
+Message-ID: <250002.c1685387311@nixpkgs.nixlore.dev>
+In-Reply-To: <250002@nixpkgs.nixlore.dev>
+References: <250002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249964#discussion_r1299429784
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250002#issuecomment-1685387311
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/woodpecker/agents.nix b/nixos/modules/services/continuous-integration/woodpecker/agents.nix
-> @@ -35,6 +35,16 @@ let
->          '';
->        };
->  
-> +      path = lib.mkOption {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I forgot the part that uses the option when `git add --patch`ing.
+https://discourse.nixos.org/t/prs-ready-for-review/1016/71
