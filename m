@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astronomer: init at 1.1.3
-Date: Sun, 20 Aug 2023 23:30:56 +0000
-Message-ID: <250007.merged.1692574256@nixpkgs.nixlore.dev>
-In-Reply-To: <250007@nixpkgs.nixlore.dev>
-References: <250007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commitmsgfmt: init at 1.6.0
+Date: Sun, 20 Aug 2023 23:47:24 +0000
+Message-ID: <249865.c1685428866@nixpkgs.nixlore.dev>
+In-Reply-To: <249865@nixpkgs.nixlore.dev>
+References: <249865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250007
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249865#issuecomment-1685428866
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 823d46a92f316e7484f44ae7ebf617d67ad6d120.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2569
