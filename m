@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.graphene-django: 3.1.3 -> 3.1.5
-Date: Sun, 20 Aug 2023 09:51:41 +0000
-Message-ID: <250291.merged.1692525101@nixpkgs.nixlore.dev>
-In-Reply-To: <250291@nixpkgs.nixlore.dev>
-References: <250291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] dolibarr: 16.0.4 -> 16.0.5
+Date: Sun, 20 Aug 2023 09:51:53 +0000
+Message-ID: <250156.r1585865407@nixpkgs.nixlore.dev>
+In-Reply-To: <250156@nixpkgs.nixlore.dev>
+References: <250156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250291
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250156#pullrequestreview-1585865407
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc5a7eadb5d34e4c29df737c1d0c9ac64c09c251.
+Approved.
+
+Builds and I did some basic tests, it looks fine.
+
+Result of `nixpkgs-review pr 250156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dolibarr
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
