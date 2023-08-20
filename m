@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sphinx-material: 0.0.35 -> 0.0.36
-Date: Sun, 20 Aug 2023 09:22:49 +0000
-Message-ID: <250270.merged.1692523369@nixpkgs.nixlore.dev>
-In-Reply-To: <250270@nixpkgs.nixlore.dev>
-References: <250270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: backport zlib-1.3 support
+Date: Sun, 20 Aug 2023 09:22:57 +0000
+Message-ID: <250184.merged.1692523377@nixpkgs.nixlore.dev>
+In-Reply-To: <250184@nixpkgs.nixlore.dev>
+References: <250184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250270
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250184
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79c829f9979355f8de878a3379af796ae8b15a77.
+Merged into master as dabce8d539cc403d9adb9fa03668755acc2c623c.
