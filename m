@@ -1,80 +1,61 @@
 From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] kernel: fix tpm_crb failed
-Date: Sun, 20 Aug 2023 19:38:36 +0000
-Message-ID: <250405.patch.2f150a0005c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] kernel: fix tpm with patch v2
+Date: Sun, 20 Aug 2023 19:38:37 +0000
+Message-ID: <250405.patch.71160ee79e1d@nixpkgs.nixlore.dev>
 In-Reply-To: <250405@nixpkgs.nixlore.dev>
 References: <250405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250405/commits/2f150a0005c58f3294a36826e6e1090881fed30a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250405/commits/71160ee79e1d233c89ebf086ff39bd4aa195ae7b
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=217804
-fix https://github.com/NixOS/nixpkgs/issues/250166
+from: https://lore.kernel.org/stable/20230821140230.1168-1-mario.limonciello@amd.com/
 patch credit: Mario Limonciello <mario.limonciello@amd.com>
 ---
- pkgs/os-specific/linux/kernel/patches.nix          |  6 ++++++
- ...dont-make-vendor-check-required-for-probe.patch | 14 ++++++++++++++
- pkgs/top-level/linux-kernels.nix                   |  2 ++
- 3 files changed, 22 insertions(+)
- create mode 100644 pkgs/os-specific/linux/kernel/tpm-dont-make-vendor-check-required-for-probe.patch
+ ...make-vendor-check-required-for-probe.patch | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index f941ca9f007a..1d6ca1354889 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -57,4 +57,10 @@
-     name = "export-rt-sched-migrate";
-     patch = ./export-rt-sched-migrate.patch;
-   };
-+
-+  #fix https://bugzilla.kernel.org/show_bug.cgi?id=217804
-+  tpm-dont-make-vendor-check-required-for-probe = {
-+    name = "tpm-dont-make-vendor-check-required-for-probe";
-+    patch = ./tpm-dont-make-vendor-check-required-for-probe.patch;
-+  };
- }
 diff --git a/pkgs/os-specific/linux/kernel/tpm-dont-make-vendor-check-required-for-probe.patch b/pkgs/os-specific/linux/kernel/tpm-dont-make-vendor-check-required-for-probe.patch
-new file mode 100644
-index 000000000000..a2a6a8249799
---- /dev/null
+index a2a6a8249799..5fb5ac72e942 100644
+--- a/pkgs/os-specific/linux/kernel/tpm-dont-make-vendor-check-required-for-probe.patch
 +++ b/pkgs/os-specific/linux/kernel/tpm-dont-make-vendor-check-required-for-probe.patch
-@@ -0,0 +1,14 @@
-+diff --git a/drivers/char/tpm/tpm_crb.c b/drivers/char/tpm/tpm_crb.c
-+index 9eb1a18590123..b0e9931fe436c 100644
-+--- a/drivers/char/tpm/tpm_crb.c
-++++ b/drivers/char/tpm/tpm_crb.c
-+@@ -472,8 +472,7 @@ static int crb_check_flags(struct tpm_chip *chip)
-+ 	if (ret)
-+ 		return ret;
+@@ -1,14 +1,26 @@
+ diff --git a/drivers/char/tpm/tpm_crb.c b/drivers/char/tpm/tpm_crb.c
+-index 9eb1a18590123..b0e9931fe436c 100644
++index 9eb1a18590123..7faf670201ccc 100644
+ --- a/drivers/char/tpm/tpm_crb.c
+ +++ b/drivers/char/tpm/tpm_crb.c
+-@@ -472,8 +472,7 @@ static int crb_check_flags(struct tpm_chip *chip)
++@@ -465,8 +465,12 @@ static bool crb_req_canceled(struct tpm_chip *chip, u8 status)
 + 
-+-	ret = tpm2_get_tpm_pt(chip, TPM2_PT_MANUFACTURER, &val, NULL);
-+-	if (ret)
-++	if (tpm2_get_tpm_pt(chip, TPM2_PT_MANUFACTURER, &val, NULL))
-+ 		goto release;
++ static int crb_check_flags(struct tpm_chip *chip)
++ {
+++	int ret = 0;
+++#ifdef CONFIG_X86
++ 	u32 val;
++-	int ret;
+++
+++	if (boot_cpu_data.x86_vendor != X86_VENDOR_AMD)
+++		return ret;
 + 
-+ 	if (val == 0x414D4400U /* AMD */)
++ 	ret = crb_request_locality(chip, 0);
+  	if (ret)
+- 		return ret;
++@@ -481,6 +485,7 @@ static int crb_check_flags(struct tpm_chip *chip)
+  
+--	ret = tpm2_get_tpm_pt(chip, TPM2_PT_MANUFACTURER, &val, NULL);
+--	if (ret)
+-+	if (tpm2_get_tpm_pt(chip, TPM2_PT_MANUFACTURER, &val, NULL))
+- 		goto release;
++ release:
++ 	crb_relinquish_locality(chip, 0);
+++#endif
+  
+- 	if (val == 0x414D4400U /* AMD */)
 \ No newline at end of file
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index bf2114130e74..200f51b3eed6 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -164,6 +164,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.tpm-dont-make-vendor-check-required-for-probe
-       ];
-     };
- 
-@@ -179,6 +180,7 @@ in {
-       kernelPatches = [
-         kernelPatches.bridge_stp_helper
-         kernelPatches.request_key_helper
-+        kernelPatches.tpm-dont-make-vendor-check-required-for-probe
-       ];
-     };
- 
++ 	return ret;
++ }
+\ No newline at end of file
