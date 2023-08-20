@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
-Date: Sun, 20 Aug 2023 15:59:52 +0000
-Message-ID: <250352.rc1299399560@nixpkgs.nixlore.dev>
-In-Reply-To: <250352.rc1299379704@nixpkgs.nixlore.dev>
-References: <250352@nixpkgs.nixlore.dev> <250352.rc1299379704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] etlegacy: fix and refactor
+Date: Sun, 20 Aug 2023 16:00:30 +0000
+Message-ID: <250249.rc1299399617@nixpkgs.nixlore.dev>
+In-Reply-To: <250249.rc1299335374@nixpkgs.nixlore.dev>
+References: <250249@nixpkgs.nixlore.dev> <250249.rc1299335374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#discussion_r1299399560
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249#discussion_r1299399617
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -23,7 +23,18 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
+> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
+> @@ -1,138 +1,134 @@
 > [...]
->  ## Quick Start to Adding a Package
 >  
-> -To add a package to Nixpkgs:
-> +Each new package has a cost for the maintainers, Hydra and users downloading
-> +Nixpkgs. Before adding a new package, please consider the following questions:
-> +* Does the package have a release?
-> +* How realistic is it that it will be used by other people?
-> +* Are you going to maintain the package?
+> -    preBuild = ''
+> -      # Required for build time to not be in 1980
+> -      export SOURCE_DATE_EPOCH=$(date +%s)
+> -      # This indicates the build was by a CI pipeline and prevents the resource
+> -      # files from being flagged as 'dirty' due to potentially being custom built.
+> -      export CI="true"
+> -    '';
 
-A more reasonable timeframe would be whether they indent to support it throughout the next NixOS release cycle, but I'm fine with a good faith commitment as well.
+Fair enough, going to revert my change.
