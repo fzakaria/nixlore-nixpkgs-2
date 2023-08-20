@@ -1,17 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] maintainers: document expectations
-Date: Sun, 20 Aug 2023 16:02:43 +0000
-Message-ID: <250344.c1685319525@nixpkgs.nixlore.dev>
-In-Reply-To: <250344@nixpkgs.nixlore.dev>
-References: <250344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] etlegacy: fix and refactor
+Date: Sun, 20 Aug 2023 16:02:47 +0000
+Message-ID: <250249.rc1299399954@nixpkgs.nixlore.dev>
+In-Reply-To: <250249.rc1299339386@nixpkgs.nixlore.dev>
+References: <250249@nixpkgs.nixlore.dev> <250249.rc1299339386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#issuecomment-1685319525
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249#discussion_r1299399954
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could write a script checking if a package is outdated for $timeframe based on repology data and if it doesn't get updated in $timeframe mark it as unmaintained. I already thought about that a bit.
+> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
+> @@ -1,138 +1,134 @@
+> [...]
+> -    if [ "$1" = "describe" ]; then
+> -      echo "${version}"
+> -    fi
+> -  '';
+> -  mainProgram =
+> -    if stdenv.hostPlatform.system == "i686-linux"
+> -    then "etl.i386"
+> -    else "etl.x86_64";
 
-I'd not go that far. For this PR we should only try to formalize a formal understanding of the role & the responsibilities and not discuss technical solutions for (arguably) social issues.
+Fair enough, going to leave the `.<arch>` in the next iteration and use their desktop file.
