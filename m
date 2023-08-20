@@ -1,90 +1,142 @@
-From: "f0x52" <f0x52@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: paperless-ngx 1.17.0 CERTIFICATE_VERIFY_FAILED
-Date: Sun, 20 Aug 2023 18:11:05 +0000
-Message-ID: <250394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.playwright: 1.36.0 -> 1.37.0
+Date: Sun, 20 Aug 2023 18:14:56 +0000
+Message-ID: <250395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250394
-X-GitHub-Login: f0x52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250395
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After updating paperless-ngx to 1.17.0 (from [1.16.5](https://github.com/NixOS/nixpkgs/commit/570e8cfb8f10323ef74a64aaa0412ef8b5fbbb6f)), the mail fetching tasks stopped working, with the following ssl related error in the logs:
-```
-Aug 20 19:20:53 cosmos gunicorn[2859903]: [2023-08-20 19:20:52,997] [ERROR] [django.request] Internal Server Error: /api/mail_accounts/test/
-Aug 20 19:20:53 cosmos gunicorn[2859903]: Traceback (most recent call last):
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/zpw6zvxy6kcm3r6rx54pa2irjjjy3nfk-python3.10-asgiref-3.7.2/lib/python3.10/site-packages/asgiref/sync.py", line 534, in thread_handler
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     raise exc_info[1]
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/g9khwc4vzvxczchnb8r6qgfrhzn1k1hh-python3.10-Django-4.2.4/lib/python3.10/site-packages/django/core/handlers/exception.py", line 42, in inner
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     response = await get_response(request)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/g9khwc4vzvxczchnb8r6qgfrhzn1k1hh-python3.10-Django-4.2.4/lib/python3.10/site-packages/django/core/handlers/base.py", line 253, in _get_response_async
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     response = await wrapped_callback(
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/zpw6zvxy6kcm3r6rx54pa2irjjjy3nfk-python3.10-asgiref-3.7.2/lib/python3.10/site-packages/asgiref/sync.py", line 479, in __call__
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     ret: _R = await loop.run_in_executor(
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/zpw6zvxy6kcm3r6rx54pa2irjjjy3nfk-python3.10-asgiref-3.7.2/lib/python3.10/site-packages/asgiref/current_thread_executor.py", line 40, in run
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     result = self.fn(*self.args, **self.kwargs)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/zpw6zvxy6kcm3r6rx54pa2irjjjy3nfk-python3.10-asgiref-3.7.2/lib/python3.10/site-packages/asgiref/sync.py", line 538, in thread_handler
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     return func(*args, **kwargs)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/g9khwc4vzvxczchnb8r6qgfrhzn1k1hh-python3.10-Django-4.2.4/lib/python3.10/site-packages/django/views/decorators/csrf.py", line 56, in wrapper_view
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     return view_func(*args, **kwargs)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/g9khwc4vzvxczchnb8r6qgfrhzn1k1hh-python3.10-Django-4.2.4/lib/python3.10/site-packages/django/views/generic/base.py", line 104, in view
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     return self.dispatch(request, *args, **kwargs)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/p1g03gnbhkqxgjiw8dm5fv4v48vmjj7h-python3.10-djangorestframework-3.14.0/lib/python3.10/site-packages/rest_framework/views.py", line 509, in dispatch
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     response = self.handle_exception(exc)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/p1g03gnbhkqxgjiw8dm5fv4v48vmjj7h-python3.10-djangorestframework-3.14.0/lib/python3.10/site-packages/rest_framework/views.py", line 469, in handle_exception
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     self.raise_uncaught_exception(exc)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/p1g03gnbhkqxgjiw8dm5fv4v48vmjj7h-python3.10-djangorestframework-3.14.0/lib/python3.10/site-packages/rest_framework/views.py", line 480, in raise_uncaught_exception
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     raise exc
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/p1g03gnbhkqxgjiw8dm5fv4v48vmjj7h-python3.10-djangorestframework-3.14.0/lib/python3.10/site-packages/rest_framework/views.py", line 506, in dispatch
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     response = handler(request, *args, **kwargs)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/kz2iq03l3ykwj0lxy1cgzfzl38phslqv-paperless-ngx-1.17.0/lib/paperless-ngx/src/paperless_mail/views.py", line 64, in post
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     with get_mailbox(
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/kz2iq03l3ykwj0lxy1cgzfzl38phslqv-paperless-ngx-1.17.0/lib/paperless-ngx/src/paperless_mail/mail.py", line 403, in get_mailbox
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     mailbox = MailBox(server, port, ssl_context=ssl.create_default_context())
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/p510fiprs4qqiw34007zknc6s6sf3jir-python3.10-imap-tools-1.2.0/lib/python3.10/site-packages/imap_tools/mailbox.py", line 296, in __init__
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     super().__init__()
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/p510fiprs4qqiw34007zknc6s6sf3jir-python3.10-imap-tools-1.2.0/lib/python3.10/site-packages/imap_tools/mailbox.py", line 32, in __init__
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     self.client = self._get_mailbox_client()
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/p510fiprs4qqiw34007zknc6s6sf3jir-python3.10-imap-tools-1.2.0/lib/python3.10/site-packages/imap_tools/mailbox.py", line 302, in _get_mailbox_client
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     return imaplib.IMAP4_SSL(self._host, self._port, self._keyfile, self._certfile, self._ssl_context,
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/imaplib.py", line 1323, in __init__
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     IMAP4.__init__(self, host, port, timeout)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/imaplib.py", line 202, in __init__
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     self.open(host, port, timeout)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/imaplib.py", line 1336, in open
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     IMAP4.open(self, host, port, timeout)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/imaplib.py", line 312, in open
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     self.sock = self._create_socket(timeout)
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/imaplib.py", line 1327, in _create_socket
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     return self.ssl_context.wrap_socket(sock,
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/ssl.py", line 513, in wrap_socket
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     return self.sslsocket_class._create(
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/ssl.py", line 1071, in _create
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     self.do_handshake()
-Aug 20 19:20:53 cosmos gunicorn[2859903]:   File "/nix/store/2c7sgx69p6mmp76cvmi5j6c72dj76jj8-python3-3.10.12/lib/python3.10/ssl.py", line 1342, in do_handshake
-Aug 20 19:20:53 cosmos gunicorn[2859903]:     self._sslobj.do_handshake()
-Aug 20 19:20:53 cosmos gunicorn[2859903]: ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1007)
-```
-Downgrading to 1.16.5 resulted in email working again.
+Automatic update generated by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update) tools. This update was made based on information from passthru.updateScript.
 
-### Notify maintainers
-@lukegb @gador @erikarvstedt
+meta.description for python310Packages.playwright is: Python version of the Playwright testing and automation library
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[cosmos] root [~] nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.42, NixOS, 23.05 (Stoat), 23.05.2918.4cdad15f34e6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(f0x): `"nixos-unstable"`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+meta.homepage for python310Packages.playwright is: https://github.com/microsoft/playwright-python
+
+###### Updates performed
+- Ran passthru.UpdateScript
+
+###### To inspect upstream changes
+
+###### Impact
+
+**Checks done** (click to expand)
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 1.37.0 with grep in /nix/store/0y8zhxkk95n9d02w29j4xk7ld5sv39hn-python3.10-playwright-1.37.0
+- found 1.37.0 in filename of file in /nix/store/0y8zhxkk95n9d02w29j4xk7ld5sv39hn-python3.10-playwright-1.37.0
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/250394
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+24 total rebuild path(s)
+
+24 package rebuild(s)
+
+First fifty rebuilds by attrpath
+changedetection-io
+pentestgpt
+playwright
+python310Packages.batchspawner
+python310Packages.dockerspawner
+python310Packages.jupyterhub
+python310Packages.jupyterhub-ldapauthenticator
+python310Packages.jupyterhub-systemdspawner
+python310Packages.jupyterhub-tmpauthenticator
+python310Packages.oauthenticator
+python310Packages.playwright
+python310Packages.pycookiecheat
+python310Packages.pytest-playwright
+python311Packages.batchspawner
+python311Packages.dockerspawner
+python311Packages.jupyterhub
+python311Packages.jupyterhub-ldapauthenticator
+python311Packages.jupyterhub-systemdspawner
+python311Packages.jupyterhub-tmpauthenticator
+python311Packages.oauthenticator
+python311Packages.playwright
+python311Packages.pycookiecheat
+python311Packages.pytest-playwright
+shot-scraper
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from Cachix**:
+```
+nix-store -r /nix/store/0y8zhxkk95n9d02w29j4xk7ld5sv39hn-python3.10-playwright-1.37.0 \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
+  --option trusted-public-keys '
+  nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The Cachix cache is only trusted for this store-path realization.)
+For the Cachix download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A python310Packages.playwright https://github.com/r-ryantm/nixpkgs/archive/ef96098be4b4cccef5a7328152c6d9d48997fa48.tar.gz
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/0y8zhxkk95n9d02w29j4xk7ld5sv39hn-python3.10-playwright-1.37.0
+ls -la /nix/store/0y8zhxkk95n9d02w29j4xk7ld5sv39hn-python3.10-playwright-1.37.0/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages failed to build:
+
+- python310Packages.batchspawner
+- python310Packages.dockerspawner
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.oauthenticator
+- python311Packages.batchspawner
+- python311Packages.dockerspawner
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.oauthenticator
+
+  9 packages built:
+
+- changedetection-io
+- pentestgpt
+- playwright (python310Packages.playwright)
+- python310Packages.pycookiecheat
+- python310Packages.pytest-playwright
+- python311Packages.playwright
+- python311Packages.pycookiecheat
+- python311Packages.pytest-playwright
+- shot-scraper
+
+---
+
+###### Maintainer pings
+
+cc @techknowlogick @yrd for [testing](https://github.com/ryantm/nixpkgs-update/blob/master/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250395
+base-commit: acd058629e98241897148e2ba07521c92552d12c
