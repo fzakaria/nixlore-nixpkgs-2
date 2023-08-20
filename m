@@ -1,15 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k2tf: reproducible vendor
-Date: Sun, 20 Aug 2023 18:21:04 +0000
-Message-ID: <246648.merged.1692555664@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 20:10:58 +0000
+Message-ID: <246648.c1685380237@nixpkgs.nixlore.dev>
 In-Reply-To: <246648@nixpkgs.nixlore.dev>
 References: <246648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246648
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246648#issuecomment-1685380237
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b873913c912f4a51eb3f4028df14773f1c26b077.
+> Sorry that it took me so long to respond 🙈
+
+no worries, appreciate your time !
