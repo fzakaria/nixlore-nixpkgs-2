@@ -1,17 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutechess: init at 1.3.1
-Date: Sun, 20 Aug 2023 07:21:13 +0000
-Message-ID: <250126.r1585815325@nixpkgs.nixlore.dev>
-In-Reply-To: <250126@nixpkgs.nixlore.dev>
-References: <250126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.24.2 -> 1.25.0
+Date: Sun, 20 Aug 2023 07:24:31 +0000
+Message-ID: <250283.c1685209213@nixpkgs.nixlore.dev>
+In-Reply-To: <250283@nixpkgs.nixlore.dev>
+References: <250283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250126#pullrequestreview-1585815325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250283#issuecomment-1685209213
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 250283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+  1 package built:
+
+- broot
