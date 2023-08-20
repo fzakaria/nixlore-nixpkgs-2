@@ -1,24 +1,24 @@
-From: "ElnuDev" <ElnuDev@users.noreply.github.com>
+From: "jaminW55" <jaminW55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] fcitx5-*: update to 5.1.0
-Date: Sun, 20 Aug 2023 19:09:04 +0000
-Message-ID: <249922.r1585951266@nixpkgs.nixlore.dev>
-In-Reply-To: <249922@nixpkgs.nixlore.dev>
-References: <249922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] added gazou package
+Date: Sun, 20 Aug 2023 19:18:30 +0000
+Message-ID: <250029.rc1299423713@nixpkgs.nixlore.dev>
+In-Reply-To: <250029.rc1299274653@nixpkgs.nixlore.dev>
+References: <250029@nixpkgs.nixlore.dev> <250029.rc1299274653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249922#pullrequestreview-1585951266
-X-GitHub-Login: ElnuDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250029#discussion_r1299423713
+X-GitHub-Login: jaminW55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/text/Gazou/default.nix b/pkgs/tools/text/Gazou/default.nix
+> @@ -0,0 +1,29 @@
+> +# gazou.nix
+> +{ lib, stdenv, fetchFromGitHub, cmake, leptonica, pkgconfig, qtbase, qtx11extras, tesseract, wrapQtAppsHook }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "gazou";
+> +  version = "unstable-2023-05-14";
 
-```
-> nix build --impure --expr 'with (builtins.getFlake "/home/elnu/Projects/nixpkgs").outputs.legacyPackages.x86_64-linux; fcitx5-with-addons.override { addons = [ fcitx5-anthy ]; }'
-> ./result/bin/fcitx5 -rd
-```
-
-LGTM
-
-Reviewed-by: ElnuDev <ElnuDev@users.noreply.github.com>
+I can simply provide the comment note to the right of the used hash to indicate the reason?
