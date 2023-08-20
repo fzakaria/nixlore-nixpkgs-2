@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.05] firefox-{beta,devedition}-{bin-}unwrapped: 117.0b5 -> 117.0b9
-Date: Sun, 20 Aug 2023 00:52:06 +0000
-Message-ID: <250239.merged.1692492726@nixpkgs.nixlore.dev>
-In-Reply-To: <250239@nixpkgs.nixlore.dev>
-References: <250239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Make rc shell compile with a line editing library by default.
+Date: Sun, 20 Aug 2023 00:58:36 +0000
+Message-ID: <250257.rc1299284679@nixpkgs.nixlore.dev>
+In-Reply-To: <250257.patch.a06b48a02944@nixpkgs.nixlore.dev>
+References: <250257@nixpkgs.nixlore.dev> <250257.patch.a06b48a02944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250239
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250257#discussion_r1299284679
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5e63e8bbc46bc4fc22254da1edaf42fc7549c18a.
+> diff --git a/pkgs/shells/rc/default.nix b/pkgs/shells/rc/default.nix
+> @@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      "PREFIX=${placeholder "out"}"
+>      "MANPREFIX=${placeholder "man"}/share/man"
+>      "CPPFLAGS=\"-DSIGCLD=SIGCHLD\""
+> +  ++ lib.optionals readlineSupport [
+> +    "EDIT=readline"
+>    ];
+
+```suggestion
+  ] ++ lib.optionals readlineSupport [
+    "EDIT=readline"
+  ];
+```
