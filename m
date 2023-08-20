@@ -1,15 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tests.texlive: several new tests
-Date: Sun, 20 Aug 2023 13:13:22 +0000
-Message-ID: <248960.c1685282806@nixpkgs.nixlore.dev>
-In-Reply-To: <248960@nixpkgs.nixlore.dev>
-References: <248960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Vim plugins
+Date: Sun, 20 Aug 2023 13:35:41 +0000
+Message-ID: <248762.c1685287537@nixpkgs.nixlore.dev>
+In-Reply-To: <248762@nixpkgs.nixlore.dev>
+References: <248762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248960#issuecomment-1685282806
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248762#issuecomment-1685287537
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tests.texlive
+@figsoda Disabling all plugins except `nvim-treesitter` I still see this problem.
+
+I forgot to specify that this *only* happens with Python files (`.py`). I cannot reproduce this with other file types.
