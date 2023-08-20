@@ -1,15 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] global-platform-pro: 18.09.14 -> 20.01.23
-Date: Sun, 20 Aug 2023 06:18:28 +0000
-Message-ID: <250228.c1685198373@nixpkgs.nixlore.dev>
-In-Reply-To: <250228@nixpkgs.nixlore.dev>
-References: <250228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] virtualbox: include Guest Additions ISO
+Date: Sun, 20 Aug 2023 06:26:48 +0000
+Message-ID: <250305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250228#issuecomment-1685198373
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250305
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Rebased on top of master after https://github.com/NixOS/nixpkgs/pull/250258 was merged to fix eval warning from `lib.getExe proot`.)
+Bot-based backport to `release-23.05`, triggered by a label in #249588.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250305
+base-commit: 5e63e8bbc46bc4fc22254da1edaf42fc7549c18a
