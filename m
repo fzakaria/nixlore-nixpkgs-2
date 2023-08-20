@@ -1,48 +1,25 @@
-From: "ionutnechita" <ionutnechita@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ripgrep-all-0.9.6_fish-completions
-Date: Sun, 20 Aug 2023 15:33:34 +0000
-Message-ID: <250373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
+Date: Sun, 20 Aug 2023 15:38:09 +0000
+Message-ID: <250352.rc1299396782@nixpkgs.nixlore.dev>
+In-Reply-To: <250352.patch.34a465b74255@nixpkgs.nixlore.dev>
+References: <250352@nixpkgs.nixlore.dev> <250352.patch.34a465b74255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250373
-X-GitHub-Login: ionutnechita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#discussion_r1299396782
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-building the system configuration...
-error: builder for '/nix/store/md5x85n2jdc3rxxi8i8nbb63g3qvp866-ripgrep-all-0.9.6.drv' failed with exit code 1;
-       last 25 log lines:
-       > adapter: zip
-       > adapter: tar
-       > adapter: poppler
-       > adapter: poppler
-       > adapter: zip
-       > adapter: poppler
-       > adapter: pandoc
-       > Unknown option --atx-headers.
-       > Try pandoc --help for more information.
-       > Error: Broken pipe (os error 32)
-       > -------------------------------------------------------------------------------
-       > exampledir/tar/test.tar.bz2: preprocessor command failed: '"/nix/store/z8d0i9krp1f48sgvyzki48sd8bv2dkpj-ripgrep-all-0.9.6/bin/rga-preproc" "exampledir/tar/test.tar.bz2"':
-       > -------------------------------------------------------------------------------
-       > adapter: decompress
-       > adapter: tar
-       > adapter: poppler
-       > adapter: poppler
-       > adapter: zip
-       > adapter: poppler
-       > adapter: pandoc
-       > Unknown option --atx-headers.
-       > Try pandoc --help for more information.
-       > Error: Broken pipe (os error 32)
-       > -------------------------------------------------------------------------------
-       > ERROR: test1 failed! Could not find the word 'hello' 26 times in the sample data.
-       For full logs, run 'nix log /nix/store/md5x85n2jdc3rxxi8i8nbb63g3qvp866-ripgrep-all-0.9.6.drv'.
-error: 1 dependencies of derivation '/nix/store/41qsd7h5x8fa1cxyfmr7cdk2lg7nranq-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/p3r52w6xd91g638clpf5rx2n6kg0566i-ripgrep-all-0.9.6_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1fkflds02l0hk8vwjgdnrwrj0r3h8lmh-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ffh8wc8hhkiv1gcqgvxw3i7dnn6f6alv-nixos-system-23.11.19700101.dirty.drv' failed to build
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -23,7 +23,18 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
+>  
+>  ## Quick Start to Adding a Package
+>  
+> -To add a package to Nixpkgs:
+> +Each new package has a cost for the maintainers, Hydra and users downloading
+> +Nixpkgs. Before adding a new package, please consider the following questions:
+> +* Does the package have a release?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/250373
+@7c6f434c what better metric for maturity do you propose? Let's restart the convo in this thread.
