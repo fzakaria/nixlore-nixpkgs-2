@@ -1,23 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad.libraries.packages3d: reduce size to allow caching
-Date: Sun, 20 Aug 2023 11:30:57 +0000
-Message-ID: <248517.c1685260571@nixpkgs.nixlore.dev>
-In-Reply-To: <248517@nixpkgs.nixlore.dev>
-References: <248517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immer: init at 0.8.0
+Date: Sun, 20 Aug 2023 20:45:53 +0000
+Message-ID: <248470.c1685393851@nixpkgs.nixlore.dev>
+In-Reply-To: <248470@nixpkgs.nixlore.dev>
+References: <248470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248517#issuecomment-1685260571
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248470#issuecomment-1685393851
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> xz compressed NAR sizes are:
-plain: 373M
-gzip: 712M
-zip: 712M
-stepreduce: 262M
-stepreduce & gzip: 465M
-stepreduce & zip: 468M
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Why is plain smaller than gzip etc.? Typo?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2568
