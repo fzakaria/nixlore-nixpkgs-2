@@ -1,27 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "j-brn" <j-brn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/modules: Add timetagger service
-Date: Sun, 20 Aug 2023 15:02:28 +0000
-Message-ID: <250356.rc1299392138@nixpkgs.nixlore.dev>
-In-Reply-To: <250356.rc1299391962@nixpkgs.nixlore.dev>
-References: <250356@nixpkgs.nixlore.dev> <250356.rc1299391962@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kvmfr + zen kernel
+Date: Sun, 20 Aug 2023 15:05:11 +0000
+Message-ID: <250368.c1685307063@nixpkgs.nixlore.dev>
+In-Reply-To: <250368@nixpkgs.nixlore.dev>
+References: <250368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250356#discussion_r1299392138
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250368#issuecomment-1685307063
+X-GitHub-Login: j-brn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +        CacheDirectory = "timetagger";
-> +        RuntimeDirectoryPreserve = true;
-> +
-> +        Environment = {
-> +          TIMETAGGER_BIND = "${cfg.address}:${cfg.port}";
-> +        };
-> +
-> +        ExecStart = "${cfg.packages}/bin/.timetagger-wrapper start";
+We probably need to include https://github.com/gnif/LookingGlass/commit/e32b292cc1ba089db6ed28e4d5eb0fc8cc4c2235 as patch since linux_zen is already on 6.4. 
 
-Because the package sets the environment variable which address/port to bind to.
+I'll test that later
