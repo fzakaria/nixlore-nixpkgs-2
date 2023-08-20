@@ -1,30 +1,40 @@
 From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.8.6 -> 2.8.9
-Date: Sun, 20 Aug 2023 07:40:37 +0000
-Message-ID: <250223.c1685212070@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 07:48:25 +0000
+Message-ID: <250223.c1685213667@nixpkgs.nixlore.dev>
 In-Reply-To: <250223@nixpkgs.nixlore.dev>
 References: <250223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250223#issuecomment-1685212070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250223#issuecomment-1685213667
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 250223` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  12 packages marked as broken and skipped:
 
 - linuxKernel.packages.hardkernel_4_14.ena
+- linuxKernel.packages.linux_lqx.ena
+- linuxKernel.packages.linux_xanmod.ena
+- linuxKernel.packages.linux_xanmod_latest.ena
+- linuxKernel.packages.linux_xanmod_stable.ena
+- linuxKernel.packages.linux_zen.ena
 - linuxPackages_hardkernel_latest.ena
+- linuxPackages_lqx.ena
+- linuxPackages_xanmod.ena
+- linuxPackages_xanmod_latest.ena
+- linuxPackages_xanmod_stable.ena
+- linuxPackages_zen.ena
 
   2 packages failed to build:
 
 - linuxKernel.packages.linux_4_19.ena
 - linuxPackages_4_19_hardened.ena (linuxKernel.packages.linux_4_19_hardened.ena)
 
-  19 packages built:
+  15 packages built:
 
 - linuxKernel.packages.linux_4_14.ena
 - linuxPackages_4_14_hardened.ena (linuxKernel.packages.linux_4_14_hardened.ena)
@@ -40,8 +50,4 @@ Result of `nixpkgs-review pr 250223` run on x86_64-linux [1](https://github.com/
 - linuxPackages_6_4_hardened.ena (linuxKernel.packages.linux_6_4_hardened.ena)
 - linuxPackages_latest-libre.ena (linuxKernel.packages.linux_latest_libre.ena)
 - linuxPackages-libre.ena (linuxKernel.packages.linux_libre.ena)
-- linuxPackages_lqx.ena (linuxKernel.packages.linux_lqx.ena)
 - linuxPackages_testing_bcachefs.ena (linuxKernel.packages.linux_testing_bcachefs.ena)
-- linuxPackages_xanmod.ena (linuxKernel.packages.linux_xanmod.ena)
-- linuxPackages_xanmod_latest.ena (linuxKernel.packages.linux_xanmod_latest.ena ,linuxPackages_xanmod_stable.ena)
-- linuxPackages_zen.ena (linuxKernel.packages.linux_zen.ena)
