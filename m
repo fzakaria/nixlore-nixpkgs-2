@@ -1,42 +1,47 @@
 From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] gnuradio: fix build with fmt-10.1
-Date: Sun, 20 Aug 2023 23:16:16 +0000
-Message-ID: <250435.patch.fd3acad64326@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] gerbera: fix build with fmt-10.1
+Date: Sun, 20 Aug 2023 23:16:17 +0000
+Message-ID: <250435.patch.4b919a5b8178@nixpkgs.nixlore.dev>
 In-Reply-To: <250435@nixpkgs.nixlore.dev>
 References: <250435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250435/commits/fd3acad64326a3b1ab9d7d07550b5ca5beaf848a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250435/commits/4b919a5b81789f7f5a49bf83d05174b75b719742
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/gnuradio/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/servers/gerbera/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
-index 49d3c4234cd4..a443aec53678 100644
---- a/pkgs/applications/radio/gnuradio/default.nix
-+++ b/pkgs/applications/radio/gnuradio/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
+diff --git a/pkgs/servers/gerbera/default.nix b/pkgs/servers/gerbera/default.nix
+index b62237866b3f..9cd7cadc09ee 100644
+--- a/pkgs/servers/gerbera/default.nix
++++ b/pkgs/servers/gerbera/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
  , fetchFromGitHub
 +, fetchpatch
  , cmake
- # Remove gcc and python references
- , removeReferencesTo
-@@ -299,6 +300,12 @@ stdenv.mkDerivation {
-   patches = [
-     # Not accepted upstream, see https://github.com/gnuradio/gnuradio/pull/5227
-     ./modtool-newmod-permissions.patch
-+    # https://github.com/gnuradio/gnuradio/pull/6808
+ , pkg-config
+ , nixosTests
+@@ -74,6 +75,16 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-j5J0u0zIjHY2kP5P8IzN2h+QQSCwsel/iTspad6V48s=";
+   };
+ 
++  patches = [
++    # Can be removed on the next bump, see:
++    # https://github.com/gerbera/gerbera/pull/2840.
 +    (fetchpatch {
-+      name = "gnuradio-fmt10.1.patch";
-+      url = "https://github.com/gnuradio/gnuradio/commit/9357c17721a27cc0aae3fe809af140c84e492f37.patch";
-+      hash = "sha256-w3b22PTqoORyYQ3RKRG+2htQWbITzQiOdSDyuejUtHQ=";
++      name = "gerbera-fmt10.patch";
++      url = "https://github.com/gerbera/gerbera/commit/37957aac0aea776e6f843af2358916f81056a405.patch";
++      hash = "sha256-U7dyFGEbelVZeHYX/4fLOC0k+9pUKZ8qP/LIVXWCMcU=";
 +    })
-   ];
-   passthru = shared.passthru // {
-     # Deps that are potentially overridden and are used inside GR plugins - the same version must
++  ];
++
+   postPatch = lib.optionalString enableMysql ''
+     substituteInPlace cmake/FindMySQL.cmake \
+       --replace /usr/include/mysql ${lib.getDev libmysqlclient}/include/mariadb \
