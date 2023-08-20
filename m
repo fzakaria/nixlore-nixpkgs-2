@@ -1,15 +1,181 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix GPU acceleration for X
-Date: Sat, 19 Aug 2023 22:41:23 +0000
-Message-ID: <249853.merged.1692484883@nixpkgs.nixlore.dev>
-In-Reply-To: <249853@nixpkgs.nixlore.dev>
-References: <249853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] carto: use buildNpmPackage
+Date: Sun, 20 Aug 2023 00:19:22 +0000
+Message-ID: <249879.c1685138373@nixpkgs.nixlore.dev>
+In-Reply-To: <249879@nixpkgs.nixlore.dev>
+References: <249879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249853
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249879#issuecomment-1685138373
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5726fc02de008b54171592c8066e42c5b6abb089.
+Result of `nixpkgs-review pr 249879` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- magnetophonDSP.ConstantDetuneChorus
+
+  6 packages failed to build:
+
+- geph.gui
+- imgbrd-grabber
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-motion
+- sitespeed-io
+
+  150 packages built:
+
+- activitywatch
+- ansible-language-server
+- antennas
+- antora
+- ariang
+- assemblyscript
+- audiobookshelf
+- authelia
+- aw-server-rust
+- balanceofsatoshis
+- bibtex-tidy
+- bitwarden
+- bitwarden-cli
+- carto
+- castnow
+- cdxgen
+- cz-cli
+- deltachat-desktop
+- djot-js
+- docker-compose-language-service
+- documenso
+- dot-language-server
+- eask
+- elmPackages.elm-test
+- emscripten
+- epgstation
+- eslint_d
+- faust (faust2)
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- filebrowser
+- flood
+- forgejo
+- forgejo.data
+- fx-cast-bridge
+- github-copilot-cli
+- gnomeExtensions.pop-shell
+- google-clasp
+- gtop
+- guitarix
+- haskellPackages.aeson-typescript
+- haskellPackages.aeson-typescript.doc
+- homepage-dashboard
+- hred
+- hueadm
+- husky
+- iosevka
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+- kapitonov-plugins-pack
+- karma-runner
+- kaufkauflist
+- kavita
+- lineselect
+- lv_img_conv
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- maizzle
+- markdownlint-cli
+- matrix-alertmanager
+- memos
+- mermaid-filter
+- mirakurun
+- mongosh
+- mooSpace
+- moonfire-nvr
+- mpvScripts.webtorrent-mpv-hook
+- mw
+- nest-cli
+- newman
+- node-manta
+- nodehun
+- npm-check
+- ntfy-sh
+- open-music-kontrollers.mephisto
+- open-stage-control
+- osmtogeojson
+- pairdrop
+- paperless-ngx
+- photofield
+- photoprism
+- pnpm-lock-export
+- polaris
+- polaris-web
+- psitransfer
+- pufferpanel
+- pyCA
+- pyCA.dist
+- readability-cli
+- resumed
+- reveal-md
+- semantic-release
+- sharing
+- slskd
+- sunshine
+- swagger-cli
+- tambura
+- terminal-stocks
+- thelounge
+- torq
+- triton
+- twspace-crawler
+- typescript
+- uivonim
+- uptime-kuma
+- vencord
+- vencord-web-extension
+- vieb
+- vimPlugins.YouCompleteMe
+- vsce
+- vscode-extensions.vadimcn.vscode-lldb
+- vscode-langservers-extracted
+- webcord
+- webcord-vencord
+- webtorrent_desktop
+- weylus
+- windmill
+- yarn-lock-converter
+- ycmd
+- zigbee2mqtt
+- zincsearch
+- zrythm
+- zx
