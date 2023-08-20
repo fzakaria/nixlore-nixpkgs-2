@@ -1,83 +1,142 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.pyhanko-certvalidator: 0.20.1 -> 0.23.0
-Date: Sun, 20 Aug 2023 17:31:11 +0000
-Message-ID: <250387.patch.df352f4274e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.certomancer: 0.9.1 -> 0.11.0
+Date: Sun, 20 Aug 2023 17:31:12 +0000
+Message-ID: <250387.patch.3bc0a7234299@nixpkgs.nixlore.dev>
 In-Reply-To: <250387@nixpkgs.nixlore.dev>
 References: <250387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250387/commits/df352f4274e43eb2425b810edfe70fc2bb2cd030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250387/commits/3bc0a7234299c69d6f73da32b6d7e1a966ed929c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthiasValvekens/certvalidator/compare/refs/tags/v0.20.1...v0.23.0
-
-Changelog: https://github.com/MatthiasValvekens/certvalidator/blob/v0.23.0/changelog.md
 ---
- .../pyhanko-certvalidator/default.nix         | 27 +++++++++++--------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ .../python-modules/certomancer/default.nix    | 75 ++++++++++++-------
+ 1 file changed, 50 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-index 9509f82494ca..5018f8f924a5 100644
---- a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-+++ b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-@@ -1,34 +1,38 @@
+diff --git a/pkgs/development/python-modules/certomancer/default.nix b/pkgs/development/python-modules/certomancer/default.nix
+index 324bb21f4d51..641941e7f38d 100644
+--- a/pkgs/development/python-modules/certomancer/default.nix
++++ b/pkgs/development/python-modules/certomancer/default.nix
+@@ -1,69 +1,94 @@
  { lib
 -, buildPythonPackage
 -, fetchFromGitHub
 -, pythonOlder
- , aiohttp
  , asn1crypto
 +, buildPythonPackage
- , cryptography
+ , click
+-, oscrypto
+-, pyyaml
+-, python-dateutil
+-, tzlocal
+-, pytest-aiohttp
+-, pytz
++, cryptography
 +, fetchFromGitHub
  , freezegun
--, oscrypto
--, requests
--, uritools
- , openssl
+ , jinja2
 +, oscrypto
- , pytest-asyncio
- , pytestCheckHook
+ , pyhanko-certvalidator
++, pytest-aiohttp
++, pytestCheckHook
++, python-dateutil
++, python-pkcs11
 +, pythonOlder
-+, requests
++, pytz
++, pyyaml
+ , requests
+ , requests-mock
 +, setuptools
-+, uritools
++, tzlocal
+ , werkzeug
+-, pytestCheckHook
++, wheel
  }:
  
  buildPythonPackage rec {
-   pname = "pyhanko-certvalidator";
--  version = "0.20.1";
+   pname = "certomancer";
+-  version = "0.9.1";
 -  format = "setuptools";
-+  version = "0.23.0";
++  version = "0.11.0";
 +  format = "pyproject";
- 
++
    disabled = pythonOlder "3.7";
  
 -  # Tests are only available on GitHub
    src = fetchFromGitHub {
      owner = "MatthiasValvekens";
-     repo = "certvalidator";
+     repo = "certomancer";
 -    rev = version;
--    hash = "sha256-0RSveoSZb7R6d4cMlF1mIrDfnTx2DYNwfTMMtmg+RpM=";
+-    sha256 = "4v2e46ZrzhKXpMULj0vmDRoLOypi030eaADAYjLMg5M=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-q2YxncyMHmbRmcoLb68huK02CYiKqF2CFRl8vkUfxg4=";
++    hash = "sha256-UQV0Tk4C5b5iBZ34Je59gK2dLTaJusnpxdyNicIh2Q8=";
    };
  
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace ' "pytest-runner",' "" \
++  '';
++
 +  nativeBuildInputs = [
 +    setuptools
++    wheel
 +  ];
 +
    propagatedBuildInputs = [
      asn1crypto
-     cryptography
-@@ -71,6 +75,7 @@ buildPythonPackage rec {
+     click
+     oscrypto
+-    pyyaml
+     python-dateutil
++    pyyaml
+     tzlocal
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py --replace ", 'pytest-runner'" ""
+-  '';
++  passthru.optional-dependencies = {
++    requests-mocker = [
++      requests-mock
++    ];
++    web-api = [
++      jinja2
++      werkzeug
++    ];
++    pkcs12 = [
++      cryptography
++    ];
++    pkcs11 = [
++      python-pkcs11
++    ];
++  };
+ 
+   nativeCheckInputs = [
+     freezegun
+-    jinja2
+     pyhanko-certvalidator
+     pytest-aiohttp
++    pytestCheckHook
+     pytz
+     requests
+-    requests-mock
+-    werkzeug
+-    pytestCheckHook
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   disabledTests = [
+     # pyhanko_certvalidator.errors.DisallowedAlgorithmError
+     "test_validate"
+   ];
+ 
+-  pythonImportsCheck = [ "certomancer" ];
++  pythonImportsCheck = [
++    "certomancer"
++  ];
+ 
    meta = with lib; {
-     description = "Python library for validating X.509 certificates and paths";
-     homepage = "https://github.com/MatthiasValvekens/certvalidator";
-+    changelog = "https://github.com/MatthiasValvekens/certvalidator/blob/v${version}/changelog.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ wolfangaukang ];
-   };
+     description = "Quickly construct, mock & deploy PKI test configurations using simple declarative configuration";
