@@ -1,43 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jhead: enable tests
-Date: Sun, 20 Aug 2023 08:16:13 +0000
-Message-ID: <250311.patch.d17cbea4d63d@nixpkgs.nixlore.dev>
-In-Reply-To: <250311@nixpkgs.nixlore.dev>
-References: <250311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutechess: init at 1.3.1
+Date: Sun, 20 Aug 2023 08:16:50 +0000
+Message-ID: <250126.c1685221548@nixpkgs.nixlore.dev>
+In-Reply-To: <250126@nixpkgs.nixlore.dev>
+References: <250126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250311/commits/d17cbea4d63dd4d5a93b7182cd289967257f2576
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250126#issuecomment-1685221548
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 174bd27ec81df6d6deccd7da05f3b10c3f7a93f4)
----
- pkgs/tools/graphics/jhead/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Result of `nixpkgs-review pr 250126` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/jhead/default.nix b/pkgs/tools/graphics/jhead/default.nix
-index ad916624f6f1..35000088fea9 100644
---- a/pkgs/tools/graphics/jhead/default.nix
-+++ b/pkgs/tools/graphics/jhead/default.nix
-@@ -15,6 +15,19 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "CPPFLAGS=" "CFLAGS=-O3" "LDFLAGS=" ];
- 
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    (
-+      cd tests
-+      patchShebangs runtests pretend-editor
-+      ./runtests
-+    )
-+
-+    runHook postCheck
-+  '';
-+
-   installPhase = ''
-     mkdir -p \
-       $out/bin \
+  1 package built:
+
+- cutechess
