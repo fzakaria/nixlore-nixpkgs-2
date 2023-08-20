@@ -1,35 +1,24 @@
-From: "Anund" <anundm@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pip: silence pip warning in build
-Date: Sun, 20 Aug 2023 18:40:43 +0000
-Message-ID: <250398.patch.b1c95fb84337@nixpkgs.nixlore.dev>
-In-Reply-To: <250398@nixpkgs.nixlore.dev>
-References: <250398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pem: 21.2.0 -> 23.1.0
+Date: Sun, 20 Aug 2023 18:43:39 +0000
+Message-ID: <250393.c1685363143@nixpkgs.nixlore.dev>
+In-Reply-To: <250393@nixpkgs.nixlore.dev>
+References: <250393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250398/commits/b1c95fb843374ca29684b89009a54955a22db8c5
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250393#issuecomment-1685363143
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 250393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-index 01cdb5f6273d..484a15e85876 100644
---- a/pkgs/development/python-modules/pip/default.nix
-+++ b/pkgs/development/python-modules/pip/default.nix
-@@ -80,9 +80,9 @@ buildPythonPackage rec {
-     installManPage docs/build/man/*
- 
-     installShellCompletion --cmd pip \
--      --bash <($out/bin/pip completion --bash) \
--      --fish <($out/bin/pip completion --fish) \
--      --zsh <($out/bin/pip completion --zsh)
-+      --bash <($out/bin/pip completion --bash --no-cache-dir) \
-+      --fish <($out/bin/pip completion --fish --no-cache-dir) \
-+      --zsh <($out/bin/pip completion --zsh --no-cache-dir)
-   '';
- 
-   passthru.tests = { inherit pip-tools; };
+  6 packages built:
+
+- python310Packages.pem
+- python310Packages.pem.dist
+- python311Packages.pem
+- python311Packages.pem.dist
+- syncplay
+- syncplay-nogui
