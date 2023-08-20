@@ -1,29 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "peacememories" <peacememories@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elpa-packages: build xeft dynamic module
-Date: Sun, 20 Aug 2023 15:44:24 +0000
-Message-ID: <249753.rc1299397660@nixpkgs.nixlore.dev>
-In-Reply-To: <249753.patch.5fe3bf0befb6@nixpkgs.nixlore.dev>
-References: <249753@nixpkgs.nixlore.dev> <249753.patch.5fe3bf0befb6@nixpkgs.nixlore.dev>
+Subject: Re: Trying to cross-compile with buildRustPackage from macOS fails.
+Date: Sun, 20 Aug 2023 16:15:22 +0000
+Message-ID: <249679.c1685322193@nixpkgs.nixlore.dev>
+In-Reply-To: <249679@nixpkgs.nixlore.dev>
+References: <249679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249753#discussion_r1299397660
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249679#issuecomment-1685322193
+X-GitHub-Login: peacememories
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
-> @@ -158,6 +158,23 @@ self: let
-> [...]
->        );
->  
-> +      xeft = super.xeft.overrideAttrs (old: let
-> +        libExt = pkgs.stdenv.targetPlatform.extensions.sharedLibrary;
-> +      in {
-> +        dontUnpack = false;
-> +
-> +        buildInputs = (old.buildInputs or [ ]) ++ [pkgs.xapian];
+I've since simplified my problems with `buildRustPackage` to the following:
 
-```suggestion
-        buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.xapian ];
-```
+* `nix-build pkgsCross.gnu64.buildPackages.rustc`
+
+    Fails with `unknown option: --version-script` [full error log](https://gist.github.com/peacememories/f3fd880c5e28a5aa41bb3027cdec196b#file-c8csl1lii5ynj07c2wl9h06wwxi626rz-x86_64-unknown-linux-gnu-rustc-1-69-0-log)
+
+* `nix-build pkgsCross.musl64.buildPackages.rustc`
+
+    Fails with `couldn't find libc.a in musl libdir: /nix/store/hg3vg4b2r1zgfcilx9l3q0gwi5cpcl3y-libSystem-11.0.0/lib'` [full error log](https://gist.github.com/peacememories/f3fd880c5e28a5aa41bb3027cdec196b#file-35qkha4ckqd3h4kl3dd1rn264l9wa30m-x86_64-unknown-linux-musl-rustc-1-69-0-log)
+
+These are the same errors that I get while trying to build my rust package
