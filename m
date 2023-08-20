@@ -1,42 +1,67 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] connman: 1.41 -> 1.42
-Date: Sun, 20 Aug 2023 06:54:44 +0000
-Message-ID: <250307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] connman: 1.41 -> 1.42
+Date: Sun, 20 Aug 2023 06:54:45 +0000
+Message-ID: <250307.patch.022158d461d1@nixpkgs.nixlore.dev>
+In-Reply-To: <250307@nixpkgs.nixlore.dev>
+References: <250307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250307/commits/022158d461d13a1a89ad51fb220501af642b6d82
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This release lets us obsolete a whole bunch of patches, and generally fixes bugs. The upstream tarball release of 1.42 had a mistake where a header was omitted. I chose to not use their tarball and just grab the git tag tarball from kernel.org, but this could go either way imo (we could equally fix it with a patch like other distros have done).
-
-Changelog: https://git.kernel.org/pub/scm/network/connman/connman.git/commit/?id=6a51d5d3396559ac1f8fa56f3739157ff18385bd
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This release lets us obsolete a whole bunch of patches, and generally
+fixes bugs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250307
-base-commit: f410499cb14a0ad85f76e55aab4c2cb5f36afab3
+ .../networking/connman/connman/default.nix    | 25 +++++++------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/tools/networking/connman/connman/default.nix b/pkgs/tools/networking/connman/connman/default.nix
+index 0f4e1aaf5fb3..c9b44d91946b 100644
+--- a/pkgs/tools/networking/connman/connman/default.nix
++++ b/pkgs/tools/networking/connman/connman/default.nix
+@@ -59,24 +59,15 @@ let inherit (lib) optionals; in
+ 
+ stdenv.mkDerivation rec {
+   pname = "connman";
+-  version = "1.41";
++  version = "1.42";
++  # Work around the broken 1.42 dist tarball having a missing libppp-compat.h
++  # by not using a dist tarball
+   src = fetchurl {
+-    url = "mirror://kernel/linux/network/connman/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-eftA9P3VUwxFqo5ZL7Froj02dPOpjPELiaZXbxmN5Yk=";
++    url = "https://git.kernel.org/pub/scm/network/connman/connman.git/snapshot/connman-1.42.tar.gz";
++    sha256 = "sha256-TXBIXhAwgCDxtLpiSr72XVJK+Dl/TmtjjcbtE9LHrP4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "pppd-2.5.0-compat.patch";
+-      url = "https://git.kernel.org/pub/scm/network/connman/connman.git/patch/?id=a48864a2e5d2a725dfc6eef567108bc13b43857f";
+-      sha256 = "sha256-jB1qL13mceQ1riv3K+oFWw4VC7ohv/CcH9sjxZPXcG4=";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2023-28488.patch";
+-      url = "https://git.kernel.org/pub/scm/network/connman/connman.git/patch/?id=99e2c16ea1cced34a5dc450d76287a1c3e762138";
+-      sha256 = "sha256-377CmsECji2w/c4bZXR+TxzTB7Lce0yo7KdK1oWfCVY=";
+-    })
+-  ] ++ lib.optionals stdenv.hostPlatform.isMusl [
++  patches = lib.optionals stdenv.hostPlatform.isMusl [
+     # Fix Musl build by avoiding a Glibc-only API.
+     (fetchpatch {
+       url = "https://git.alpinelinux.org/aports/plain/community/connman/libresolv.patch?id=e393ea84386878cbde3cccadd36a30396e357d1e";
+@@ -103,8 +94,10 @@ stdenv.mkDerivation rec {
+     autoreconfHook  # as long as we're patching configure.ac
+   ];
+ 
++  enableParallelBuilding = true;
++
+   # fix invalid path to 'file'
+-  postPatch = ''
++  preConfigure = ''
+     sed -i "s/\/usr\/bin\/file/file/g" ./configure
+   '';
+ 
