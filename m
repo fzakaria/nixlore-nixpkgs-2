@@ -1,15 +1,19 @@
-From: "lovasoa" <lovasoa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlpage: init at 0.9.5
-Date: Sun, 20 Aug 2023 10:56:31 +0000
-Message-ID: <250320.c1685254206@nixpkgs.nixlore.dev>
-In-Reply-To: <250320@nixpkgs.nixlore.dev>
-References: <250320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-08-12 -> 2023-08-20
+Date: Sun, 20 Aug 2023 10:56:57 +0000
+Message-ID: <250325.c1685254286@nixpkgs.nixlore.dev>
+In-Reply-To: <250325@nixpkgs.nixlore.dev>
+References: <250325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250320#issuecomment-1685254206
-X-GitHub-Login: lovasoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250325#issuecomment-1685254286
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you @dit7ya ! :rocket:
+Result of `nixpkgs-review pr 250325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- exploitdb
