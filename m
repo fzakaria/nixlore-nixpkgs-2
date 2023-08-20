@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scilla: 1.2.4 -> 1.2.7
-Date: Sun, 20 Aug 2023 16:22:08 +0000
-Message-ID: <243596.c1685323367@nixpkgs.nixlore.dev>
-In-Reply-To: <243596@nixpkgs.nixlore.dev>
-References: <243596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyabc: pin wxPython
+Date: Sun, 20 Aug 2023 16:55:41 +0000
+Message-ID: <243787.rc1299406081@nixpkgs.nixlore.dev>
+In-Reply-To: <243787.rc1286395550@nixpkgs.nixlore.dev>
+References: <243787@nixpkgs.nixlore.dev> <243787.rc1286395550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243596#issuecomment-1685323367
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243787#discussion_r1299406081
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 243596` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/audio/easyabc/default.nix b/pkgs/applications/audio/easyabc/default.nix
+> @@ -1,7 +1,23 @@
+> [...]
+>  
+> -# requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
+> -python39.pkgs.buildPythonApplication {
+> +let
+> +  # requires python39 due to https://stackoverflow.com/a/71902541 https://github.com/jwdj/EasyABC/issues/52
+> +  python = python39.override {
+> +    packageOverrides = self: super: {
+> +      self = python;
 
-  1 package built:
-
-- scilla
+applied in https://github.com/NixOS/nixpkgs/pull/243787/commits/6857e5dff352e1e5fda1b6e2fc33b69ac3b38bd9
