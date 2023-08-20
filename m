@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: include Guest Additions ISO
-Date: Sun, 20 Aug 2023 06:26:49 +0000
-Message-ID: <249588.c1685199760@nixpkgs.nixlore.dev>
-In-Reply-To: <249588@nixpkgs.nixlore.dev>
-References: <249588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitless: 0.8.8 -> 0.9.17
+Date: Sun, 20 Aug 2023 07:16:59 +0000
+Message-ID: <249787.r1585814815@nixpkgs.nixlore.dev>
+In-Reply-To: <249787@nixpkgs.nixlore.dev>
+References: <249787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249588#issuecomment-1685199760
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249787#pullrequestreview-1585814815
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #250305
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
