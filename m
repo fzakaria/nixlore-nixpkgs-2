@@ -1,12 +1,12 @@
 From: "xyven1" <xyven1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spotify-player: make build options configurable
-Date: Sun, 20 Aug 2023 21:28:24 +0000
-Message-ID: <218394.rc1299437394@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 21:33:55 +0000
+Message-ID: <218394.rc1299438057@nixpkgs.nixlore.dev>
 In-Reply-To: <218394.rc1299311251@nixpkgs.nixlore.dev>
 References: <218394@nixpkgs.nixlore.dev> <218394.rc1299311251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218394#discussion_r1299437394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218394#discussion_r1299438057
 X-GitHub-Login: xyven1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    meta = with lib; {
 
-sure, whats the replacement for that?
+This should be good now. I can also expand `with lib.maintainers` but that feels unnecessarily verbose.
