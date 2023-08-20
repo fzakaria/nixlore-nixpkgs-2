@@ -1,34 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pystache: 0.6.0 -> 0.6.4
-Date: Sun, 20 Aug 2023 08:56:24 +0000
-Message-ID: <250275.c1685229367@nixpkgs.nixlore.dev>
-In-Reply-To: <250275@nixpkgs.nixlore.dev>
-References: <250275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] etlegacy: fix and refactor
+Date: Sun, 20 Aug 2023 08:56:45 +0000
+Message-ID: <250249.rc1299339386@nixpkgs.nixlore.dev>
+In-Reply-To: <250249.patch.2836fd6fce60@nixpkgs.nixlore.dev>
+References: <250249@nixpkgs.nixlore.dev> <250249.patch.2836fd6fce60@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250275#issuecomment-1685229367
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249#discussion_r1299339386
+X-GitHub-Login: ashleyghooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
+> @@ -1,138 +1,134 @@
+> [...]
+> -    if [ "$1" = "describe" ]; then
+> -      echo "${version}"
+> -    fi
+> -  '';
+> -  mainProgram =
+> -    if stdenv.hostPlatform.system == "i686-linux"
+> -    then "etl.i386"
+> -    else "etl.x86_64";
 
-  16 packages built:
+I liked that the above enabled me to have both 64-bit and 32-bit (via `pkgsi686Linux`) versions installed without a collision on the executable - I can execute either executable to launch that version (and also can choose either `.desktop` file).  I admit that's probably not a particularly strong need though and of course an override could restore distinct executable names if versions for multiple architectures were installed.
 
-- liblinphone
-- linphone
-- markdown-anki-decks
-- markdown-anki-decks.dist
-- python310Packages.genanki
-- python310Packages.genanki.dist
-- python310Packages.pystache
-- python310Packages.pystache.dist
-- python311Packages.genanki
-- python311Packages.genanki.dist
-- python311Packages.pystache
-- python311Packages.pystache.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
+However, it also meant we could just use upstream's `.desktop` file instead of deleting theirs and taking responsibility for a new one as part of this build.
