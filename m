@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Netbox added keycloakClientSecret Option
-Date: Sun, 20 Aug 2023 15:18:31 +0000
-Message-ID: <250225.rc1299394297@nixpkgs.nixlore.dev>
-In-Reply-To: <250225.patch.f50e8029cbaf@nixpkgs.nixlore.dev>
-References: <250225@nixpkgs.nixlore.dev> <250225.patch.f50e8029cbaf@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ripgrep-all
+Date: Sun, 20 Aug 2023 15:18:59 +0000
+Message-ID: <250306.c1685310251@nixpkgs.nixlore.dev>
+In-Reply-To: <250306@nixpkgs.nixlore.dev>
+References: <250306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250225#discussion_r1299394297
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250306#issuecomment-1685310251
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-> @@ -227,146 +236,151 @@ in {
->        extraConfig = ''
->          with open("${cfg.secretKeyFile}", "r") as file:
->              SECRET_KEY = file.readline()
-> -      '';
-> -    };
-> +      '' + (if cfg.keycloakClientSecret != "" then ''
-
-This could be simplified with lib.optionalString
+I'm wondering if it's really better to keep patching 0.9.6 or updating directly to 1.0.0-alpha.5 in unstable and do a backport. Sure there are quite [some code changes](https://github.com/phiresky/ripgrep-all/compare/v0.9.6...v1.0.0-alpha.5) but if this issue went unnoticed all this time, the likelihood we'll actually break someone's usage is pretty low.
