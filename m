@@ -1,29 +1,42 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-sign: use makeBinPath instead of patching
-Date: Sun, 20 Aug 2023 19:03:17 +0000
-Message-ID: <250378.rc1299421971@nixpkgs.nixlore.dev>
-In-Reply-To: <250378.rc1299410881@nixpkgs.nixlore.dev>
-References: <250378@nixpkgs.nixlore.dev> <250378.rc1299410881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libsndfile: enable tests, add passthru.tests
+Date: Sun, 20 Aug 2023 19:07:42 +0000
+Message-ID: <250403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250378#discussion_r1299421971
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250403
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/pdf-sign/default.nix b/pkgs/tools/graphics/pdf-sign/default.nix
-> @@ -1,17 +1,19 @@
-> [...]
->  , python3
-> +
->  , ghostscript
-> -, coreutils
->  , pdftk
->  , poppler_utils
-> +
-> +, makeWrapper
+## Description of changes
 
-I guess it would be faster, but that's not the reason why I always advise people to use it.
+Tests are good, so is having suggested testing targets for packages with thousands of reverse-dependencies.
 
-The regular `makeWrapper` might cause some issue when running on Darwin, therefore, it's better to take the habit and use `makeBinaryWrapper` instead by default.
+Also tested `pkgsStatic` variant.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250403
+base-commit: b17d6431b00f4e002a0599e3f780bcfc525ebc3e
