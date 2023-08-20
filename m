@@ -1,42 +1,214 @@
-From: "kaleocheng" <kaleocheng@users.noreply.github.com>
+From: "Kaleo" <kaleocheng@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/clash: init
-Date: Sun, 20 Aug 2023 06:04:09 +0000
-Message-ID: <250301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add service for clash, a rule-based tunnel in Go.
+Date: Sun, 20 Aug 2023 06:04:10 +0000
+Message-ID: <250301.patch.e864a7f01f27@nixpkgs.nixlore.dev>
+In-Reply-To: <250301@nixpkgs.nixlore.dev>
+References: <250301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250301/commits/e864a7f01f27c848f10bccc7a7287ffdba42e68b
 X-GitHub-Login: kaleocheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add new service for [Clash](https://github.com/Dreamacro/clash). based on the content at https://dreamacro.github.io/clash/introduction/service.html#systemd.
-
-The clash package was added to nixpkgs https://github.com/NixOS/nixpkgs/pull/76572 at 2019 already.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250301
-base-commit: c078548076bb5a384162a2464da08e707408c940
+ maintainers/maintainer-list.nix               |   6 ++
+ .../manual/release-notes/rl-2311.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/networking/clash.nix   | 102 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/clash.nix                         |  21 ++++
+ 6 files changed, 133 insertions(+)
+ create mode 100644 nixos/modules/services/networking/clash.nix
+ create mode 100644 nixos/tests/clash.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8053781c4e3c..2ff806af6609 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8723,6 +8723,12 @@
+     githubId = 367259;
+     name = "Konstantin Alekseev";
+   };
++  kaleocheng = {
++    email = "kaleocheng@gmail.com";
++    github = "kaleocheng";
++    githubId = 7939352;
++    name = "Kaleo Cheng";
++  };
+   kamadorueda = {
+     name = "Kevin Amado";
+     email = "kamadorueda@gmail.com";
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 8880c71fa9a6..e43add4b32b4 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -24,6 +24,8 @@
+ 
+ - [Typesense](https://github.com/typesense/typesense), a fast, typo-tolerant search engine for building delightful search experiences. Available as [services.typesense](#opt-services.typesense.enable).
+ 
++- [Clash](https://github.com/Dreamacro/clash), A rule-based tunnel in Go. Available as [services.clash](#opt-services.clash.enable).
++
+ * [NS-USBLoader](https://github.com/developersu/ns-usbloader/), an all-in-one tool for managing Nintendo Switch homebrew. Available as [programs.ns-usbloader](#opt-programs.ns-usbloader.enable).
+ 
+ - [Anuko Time Tracker](https://github.com/anuko/timetracker), a simple, easy to use, open source time tracking system. Available as [services.anuko-time-tracker](#opt-services.anuko-time-tracker.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 97b8f61e1e70..6c22109eada0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -856,6 +856,7 @@
+   ./services/networking/charybdis.nix
+   ./services/networking/chisel-server.nix
+   ./services/networking/cjdns.nix
++  ./services/networking/clash.nix
+   ./services/networking/cloudflare-dyndns.nix
+   ./services/networking/cloudflared.nix
+   ./services/networking/cntlm.nix
+diff --git a/nixos/modules/services/networking/clash.nix b/nixos/modules/services/networking/clash.nix
+new file mode 100644
+index 000000000000..89b49b8b029c
+--- /dev/null
++++ b/nixos/modules/services/networking/clash.nix
+@@ -0,0 +1,102 @@
++{ config, lib, pkgs, ... }:
++
++let
++  cfg = config.services.clash;
++  settingsFormat = pkgs.formats.yaml { };
++in
++with lib;
++{
++  options = {
++    services.clash = {
++      enable = mkEnableOption (lib.mdDoc "A rule-based tunnel in Go. ");
++      user = mkOption {
++        type = types.str;
++        default = "clash";
++        description = lib.mdDoc "User account under which clash runs.";
++      };
++
++      group = mkOption {
++        type = types.str;
++        default = "clash";
++        description = lib.mdDoc "Group account under which clash runs.";
++      };
++
++      settings = mkOption {
++        type = settingsFormat.type;
++        default = {
++          mixed-port = 7890;
++        };
++        example = literalExpression ''
++          {
++            mixed-port = 7890;
++            external-controller = "127.0.0.1:9090";
++            allow-lan = false;
++            mode = rule;
++            proxies = [];
++            proxy-groups = [];
++            rules = [];
++          }
++        '';
++        description = lib.mdDoc ''
++          Configuration for Clash, see <https://dreamacro.github.io/clash/configuration/configuration-reference.html>
++          for more information.
++        '';
++      };
++
++      configFile = mkOption {
++        default = settingsFormat.generate "config.yaml" cfg.settings;
++        defaultText = "A Clash configuration file automatically generated by values from services.clash.settings.*";
++        type = types.path;
++        description = lib.mdDoc "Path to Clash YAML configuration file.";
++      };
++
++      package = mkOption {
++        default = pkgs.clash;
++        defaultText = literalExpression "pkgs.clash";
++        type = types.package;
++        description = lib.mdDoc "Clash package to use.";
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services.clash = {
++      description = "Clash";
++      after = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        Type = "simple";
++        ExecStartPre = [
++          "${pkgs.coreutils}/bin/ln -sf ${cfg.configFile} /var/lib/clash/config.yaml"
++        ];
++
++        # clash need to download some meta data at the config folder.
++        ExecStart = "${getBin cfg.package}/bin/clash -d /var/lib/clash";
++        Restart = "always";
++
++        # NET_ADMIN for tproxy mode
++        # NET_BIND_SERVICE for bind port < 1000
++        AmbientCapabilities = ["CAP_NET_ADMIN" "CAP_NET_BIND_SERVICE"];
++
++        StateDirectory = "clash";
++        StateDirectoryMode = "0750";
++      };
++    };
++
++    users.users = optionalAttrs (cfg.user == "clash") {
++      clash = { group = cfg.group;
++        isSystemUser = true;
++      };
++    };
++
++    users.groups = optionalAttrs (cfg.group == "clash") {
++      clash = {};
++    };
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ kaleocheng ];
++  };
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 6f17bd2cdd3b..689a664276f0 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -171,6 +171,7 @@ in {
+   chrony-ptp = handleTestOn ["aarch64-linux" "x86_64-linux"] ./chrony-ptp.nix {};
+   cinnamon = handleTest ./cinnamon.nix {};
+   cjdns = handleTest ./cjdns.nix {};
++  clash = handleTest ./clash.nix {};
+   clickhouse = handleTest ./clickhouse.nix {};
+   cloud-init = handleTest ./cloud-init.nix {};
+   cloud-init-hostname = handleTest ./cloud-init-hostname.nix {};
+diff --git a/nixos/tests/clash.nix b/nixos/tests/clash.nix
+new file mode 100644
+index 000000000000..12a610efdf02
+--- /dev/null
++++ b/nixos/tests/clash.nix
+@@ -0,0 +1,21 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++{
++  name = "clash";
++  meta.maintainers = with pkgs.lib.maintainers; [ kaleocheng ];
++
++  nodes.machine = { ... }: {
++    services.clash = {
++      enable = true;
++      settings = {
++        mixed-port = 7890;
++        external-controller = "127.0.0.1:9090";
++      };
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("clash.service")
++    machine.wait_for_open_port(9090)
++    assert machine.succeed("curl --fail http://localhost:9090") == '{"hello":"clash"}'
++  '';
++}
