@@ -1,35 +1,51 @@
 From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] hal-hardware-analyzer: fix build with fmt 10.1.0
-Date: Sun, 20 Aug 2023 23:16:14 +0000
-Message-ID: <250435.patch.1b6d20865438@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] bear: 3.1.2 -> 3.1.3
+Date: Sun, 20 Aug 2023 23:16:15 +0000
+Message-ID: <250435.patch.48cc84c52254@nixpkgs.nixlore.dev>
 In-Reply-To: <250435@nixpkgs.nixlore.dev>
 References: <250435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250435/commits/1b6d20865438bd48511f1e54631bf93d6fadc5f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250435/commits/48cc84c52254b0de33d09dfcbe57e2d09b8872ec
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/electronics/hal-hardware-analyzer/default.nix   | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/tools/build-managers/bear/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
-index 2b74a7de24e5..5c1a2d41c673 100644
---- a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
-+++ b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
-@@ -67,6 +67,12 @@ in stdenv.mkDerivation rec {
-       url = "https://github.com/emsec/hal/commit/37d5c1a0eacb25de57cc552c13e74f559a5aa6e8.patch";
-       hash = "sha256-a30VjDt4roJOTntisixqnH17wwCgWc4VWeh1+RgqFuY=";
-     })
-+    (fetchpatch {
-+      name = "hal-fix-fmt-10.1-compat.patch";
-+      # https://github.com/emsec/hal/pull/530
-+      url = "https://github.com/emsec/hal/commit/b639a56b303141afbf6731b70b7cc7452551f024.patch";
-+      hash = "sha256-a7AyDEKkqdbiHpa4OHTRuP9Yewb3Nxs/j6bwez5m0yU=";
-+    })
+diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
+index c82d322cf58e..953f82b9e273 100644
+--- a/pkgs/development/tools/build-managers/bear/default.nix
++++ b/pkgs/development/tools/build-managers/bear/default.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bear";
+-  version = "3.1.2";
++  version = "3.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "rizsotto";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-x46BS+By5Zj5xeYRD45eXRDCAOqwpkkivVyJPnhkAMc=";
++    hash = "sha256-1nZPzgLWcmaRkOUXdm16IW2Nw/p1w8GBGEfZX/v+En0=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+@@ -44,12 +44,6 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Default libexec would be set to /nix/store/*-bear//nix/store/*-bear/libexec/...
+     ./no-double-relative.patch
+-
+-    # Fix compatiblity with fmt 10.0. Remove with the next release
+-    (fetchpatch {
+-      url = "https://github.com/rizsotto/Bear/commit/46a032fa0fc8131779ece13f26735ec84be891e8.patch";
+-      hash = "sha256-zYKwQ5PLSTJ1hROGnTfP8xPoM0cBw6abAZLx6GxmdfI=";
+-    })
    ];
  
-   # make sure bundled dependencies don't get in the way - install also otherwise
+   meta = with lib; {
