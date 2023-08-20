@@ -1,41 +1,144 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jake: use buildNpmPackage
-Date: Sun, 20 Aug 2023 02:13:54 +0000
-Message-ID: <250284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jake: use buildNpmPackage
+Date: Sun, 20 Aug 2023 02:13:55 +0000
+Message-ID: <250284.patch.8b5c880ae5fb@nixpkgs.nixlore.dev>
+In-Reply-To: <250284@nixpkgs.nixlore.dev>
+References: <250284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250284/commits/8b5c880ae5fb1212d4d60a5ebed26f0bff9be15a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-see #229475
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @jasoncarr0 who originally packaged it in https://github.com/NixOS/nixpkgs/pull/44879
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250284
-base-commit: 6a4ede44de65ea6ff431387d32e1cb02e7d8f068
+ pkgs/development/node-packages/aliases.nix    |  1 +
+ .../node-packages/node-packages.json          |  1 -
+ .../node-packages/node-packages.nix           | 39 -------------------
+ pkgs/development/tools/jake/default.nix       | 28 +++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 5 files changed, 31 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/development/tools/jake/default.nix
+
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 707426d2c22c..6305117b4d33 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -76,6 +76,7 @@ mapAliases {
+   immich = pkgs.immich-cli; # added 2023-08-19
+   indium = throw "indium was removed because it was broken"; # added 2023-08-19
+   ionic = throw "ionic was replaced by @ionic/cli"; # added 2023-08-19
++  inherit (pkgs) jake; # added 2023-08-19
+   inherit (pkgs) javascript-typescript-langserver; # added 2023-08-19
+   karma = pkgs.karma-runner; # added 2023-07-29
+   manta = pkgs.node-manta; # Added 2023-05-06
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index be3b1826e120..a0d51b25d927 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -154,7 +154,6 @@
+ , "imapnotify"
+ , "insect"
+ , "intelephense"
+-, "jake"
+ , "joplin"
+ , "js-beautify"
+ , "js-yaml"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index f73e03a6be10..c487b3755e73 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -91730,45 +91730,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  jake = nodeEnv.buildNodePackage {
+-    name = "jake";
+-    packageName = "jake";
+-    version = "10.8.7";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/jake/-/jake-10.8.7.tgz";
+-      sha512 = "ZDi3aP+fG/LchyBzUM804VjddnwfSfsdeYkwt8NcbKRvo4rFkjhs456iLFn3k2ZUWvNe4i48WACDbza8fhq2+w==";
+-    };
+-    dependencies = [
+-      sources."ansi-styles-4.3.0"
+-      sources."async-3.2.4"
+-      sources."balanced-match-1.0.2"
+-      sources."brace-expansion-2.0.1"
+-      sources."chalk-4.1.2"
+-      sources."color-convert-2.0.1"
+-      sources."color-name-1.1.4"
+-      sources."concat-map-0.0.1"
+-      (sources."filelist-1.0.4" // {
+-        dependencies = [
+-          sources."minimatch-5.1.6"
+-        ];
+-      })
+-      sources."has-flag-4.0.0"
+-      (sources."minimatch-3.1.2" // {
+-        dependencies = [
+-          sources."brace-expansion-1.1.11"
+-        ];
+-      })
+-      sources."supports-color-7.2.0"
+-    ];
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "JavaScript build tool, similar to Make or Rake";
+-      license = "Apache-2.0";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   joplin = nodeEnv.buildNodePackage {
+     name = "joplin";
+     packageName = "joplin";
+diff --git a/pkgs/development/tools/jake/default.nix b/pkgs/development/tools/jake/default.nix
+new file mode 100644
+index 000000000000..b91a779cb53c
+--- /dev/null
++++ b/pkgs/development/tools/jake/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++}:
++
++buildNpmPackage rec {
++  pname = "jake";
++  version = "10.8.7";
++
++  src = fetchFromGitHub {
++    owner = "jakejs";
++    repo = "jake";
++    rev = "v${version}";
++    hash = "sha256-Qado9huQx9MVTFp8t7szB+IUVNWQqT/ni62JnURQqeM=";
++  };
++
++  npmDepsHash = "sha256-3pOFrH/em/HMTswrZLAeqPAb9U0/odcZPt4AkQkMhZM=";
++
++  dontNpmBuild = true;
++
++  meta = {
++    description = "JavaScript build tool, similar to Make or Rake";
++    homepage = "https://github.com/jakejs/jake";
++    license = lib.licenses.asl20;
++    mainProgram = "jake";
++    maintainers = with lib.maintainers; [ jasoncarr ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f9b93adf075..7f2fabaf3f6e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19587,6 +19587,8 @@ with pkgs;
+ 
+   jacoco = callPackage ../development/tools/analysis/jacoco { };
+ 
++  jake = callPackage ../development/tools/jake { };
++
+   inherit (callPackage ../development/tools/build-managers/jam { })
+     jam
+     ftjam;
