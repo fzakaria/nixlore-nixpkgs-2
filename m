@@ -1,27 +1,43 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] etlegacy: fix and refactor
-Date: Sun, 20 Aug 2023 08:58:02 +0000
-Message-ID: <250249.rc1299339626@nixpkgs.nixlore.dev>
-In-Reply-To: <250249.patch.2836fd6fce60@nixpkgs.nixlore.dev>
-References: <250249@nixpkgs.nixlore.dev> <250249.patch.2836fd6fce60@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.django-ckeditor: 6.5.1 -> 6.7
+Date: Sun, 20 Aug 2023 09:02:20 +0000
+Message-ID: <250314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250249#discussion_r1299339626
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250314
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/etlegacy/default.nix b/pkgs/games/etlegacy/default.nix
-> @@ -1,138 +1,134 @@
-> [...]
-> -      sha256 = "a48ab749a1a12ab4d9137286b1f23d642c29da59845b2bafc8f64e052cf06f3e";
-> -    };
-> -  fakeGit = writeScriptBin "git" ''
-> -    #! ${stdenv.shell} -e
-> -    if [ "$1" = "describe" ]; then
-> -      echo "${version}"
-> -    fi
-> -  '';
+Diff: https://github.com/django-ckeditor/django-ckeditor/compare/refs/tags/6.5.1...6.7
 
-The `fakeGit` seemed to be necessary to build previously, as the build process runs `git describe`.
+Changelog: https://github.com/django-ckeditor/django-ckeditor/blob/6.7/CHANGELOG.rst
+
+## Description of changes
+Fix build (https://hydra.nixos.org/build/231703324)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250314
+base-commit: 9da128a8b39d875a371194f27e843b719b23722f
