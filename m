@@ -1,41 +1,55 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] pkgs: add consideration for new packages
-Date: Sun, 20 Aug 2023 13:33:36 +0000
-Message-ID: <250352@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] pkgs: add consideration for new packages
+Date: Sun, 20 Aug 2023 13:33:37 +0000
+Message-ID: <250352.patch.a0da93694190@nixpkgs.nixlore.dev>
+In-Reply-To: <250352@nixpkgs.nixlore.dev>
+References: <250352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352/commits/a0da93694190a483861a7c3c0fe318806c6b37e1
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Add a light decision-making framework to help decide what fits in the project or not. To avoid nixpkgs becoming a dump of personal projects.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Nixpkgs is not your personal depot. Add a light decision-making
+framework to help decide what fits in the project or not.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250352
-base-commit: 06b79e335ac050fe2ce98e2d3bd63e3bc3168b37
+ pkgs/README.md | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/README.md b/pkgs/README.md
+index 4e0cc83ff919..58f0dd0fd5d1 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -23,7 +23,18 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
+ 
+ ## Quick Start to Adding a Package
+ 
+-To add a package to Nixpkgs:
++Each new package has a cost for the maintainers, Hydra and users downloading
++Nixpkgs. Before adding a new package, please consider the following questions:
++* Does the package have a release?
++* How realistic is it that it will be used by other people?
++* Are you going to maintain the package?
++
++If any of these questions' answer is no, then you should probably not add the
++package.
++
++---
++
++Now that this is out of the way. To add a package to Nixpkgs:
+ 
+ 1. Checkout the Nixpkgs source tree:
+ 
+@@ -67,7 +78,9 @@ To add a package to Nixpkgs:
+ 
+    Some notes:
+ 
+-   - All [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
++   - Add yourself as the maintainer of the package.
++
++   - All other [`meta`](https://nixos.org/manual/nixpkgs/stable/#chap-meta) attributes are optional, but it’s still a good idea to provide at least the `description`, `homepage` and [`license`](https://nixos.org/manual/nixpkgs/stable/#sec-meta-license).
+ 
+    - You can use `nix-prefetch-url url` to get the SHA-256 hash of source distributions. There are similar commands as `nix-prefetch-git` and `nix-prefetch-hg` available in `nix-prefetch-scripts` package.
+ 
