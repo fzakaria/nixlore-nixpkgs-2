@@ -1,25 +1,19 @@
-From: "kemalmao19" <kemalmao19@users.noreply.github.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Budgie extras
-Date: Sun, 20 Aug 2023 17:00:03 +0000
-Message-ID: <250384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.8.6 -> 2.8.9
+Date: Sun, 20 Aug 2023 17:00:58 +0000
+Message-ID: <250223.rc1299406676@nixpkgs.nixlore.dev>
+In-Reply-To: <250223.rc1299318748@nixpkgs.nixlore.dev>
+References: <250223@nixpkgs.nixlore.dev> <250223.rc1299318748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250384
-X-GitHub-Login: kemalmao19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250223#discussion_r1299406676
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/os-specific/linux/ena/default.nix b/pkgs/os-specific/linux/ena/default.nix
+> @@ -1,33 +1,16 @@
+>  { lib, stdenv, fetchFromGitHub, fetchpatch, kernel }:
 
-Budgie Desktop Environment Additional enhancements for the user experience
-
-**Metadata**
-
-* homepage URL: https://github.com/UbuntuBudgie/budgie-extras
-* source URL: https://github.com/UbuntuBudgie/budgie-extras/releases/download/v1.7.0/budgie-extras-1.7.0.tar.xz
-* license: mit, bsd, gpl2+ , gpl3
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/250384
+Thanks, done.
