@@ -1,15 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] nixos/htop: fix boolean values in settings option
-Date: Sun, 20 Aug 2023 11:01:27 +0000
-Message-ID: <250319.merged.1692529287@nixpkgs.nixlore.dev>
-In-Reply-To: <250319@nixpkgs.nixlore.dev>
-References: <250319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pysma: 0.7.4 -> 0.7.5
+Date: Sun, 20 Aug 2023 11:02:13 +0000
+Message-ID: <250328.c1685255269@nixpkgs.nixlore.dev>
+In-Reply-To: <250328@nixpkgs.nixlore.dev>
+References: <250328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250319
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250328#issuecomment-1685255269
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 1f275bad44bd6d89204b53465a08fa4f1be0cb2d.
+Result of `nixpkgs-review pr 250328` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.sma
+- python310Packages.pysma
+- python310Packages.pysma.dist
+- python311Packages.pysma
+- python311Packages.pysma.dist
