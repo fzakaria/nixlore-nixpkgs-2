@@ -1,12 +1,12 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
-Date: Sun, 20 Aug 2023 15:38:09 +0000
-Message-ID: <250352.rc1299396782@nixpkgs.nixlore.dev>
-In-Reply-To: <250352.patch.34a465b74255@nixpkgs.nixlore.dev>
-References: <250352@nixpkgs.nixlore.dev> <250352.patch.34a465b74255@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 15:41:16 +0000
+Message-ID: <250352.rc1299397235@nixpkgs.nixlore.dev>
+In-Reply-To: <250352.rc1299396782@nixpkgs.nixlore.dev>
+References: <250352@nixpkgs.nixlore.dev> <250352.rc1299396782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#discussion_r1299396782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#discussion_r1299397235
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +Nixpkgs. Before adding a new package, please consider the following questions:
 > +* Does the package have a release?
 
-@7c6f434c what better metric for maturity do you propose? Let's restart the convo in this thread.
+Also what kind of packages do you have in mind? The vast majority of packages have releases.
