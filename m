@@ -1,251 +1,228 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] texlive: create scope with splices
-Date: Sun, 20 Aug 2023 20:21:57 +0000
-Message-ID: <250416.patch.80933cc7acd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] texlive.bin: use self references instead of recursive attributes
+Date: Sun, 20 Aug 2023 20:21:58 +0000
+Message-ID: <250416.patch.9cfec41cf1ba@nixpkgs.nixlore.dev>
 In-Reply-To: <250416@nixpkgs.nixlore.dev>
 References: <250416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416/commits/80933cc7acd1d5b2ea875fa899da0190c48cc2f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416/commits/9cfec41cf1ba97f59f919a798ddb58697dfc696d
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial step to convert the texlive attribute into a scope with slices.
-This commit does not add the self references needed to make
-.overrideScope useful.
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix    |  6 +-
- .../tex/texlive/build-texlive-package.nix     | 10 +-
- .../tools/typesetting/tex/texlive/default.nix | 97 ++++++++++++-------
- 3 files changed, 64 insertions(+), 49 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/bin.nix    | 53 ++++++++++---------
+ .../tools/typesetting/tex/texlive/default.nix |  4 +-
+ 2 files changed, 29 insertions(+), 28 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index dd1822de4925..0970214ad344 100644
+index 0970214ad344..45b3b35b6ae2 100644
 --- a/pkgs/tools/typesetting/tex/texlive/bin.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -394,7 +394,7 @@ pygmentex = python3Packages.buildPythonApplication rec {
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, fetchpatch, buildPackages
+-, texlive
++, self
+ , zlib, libiconv, libpng, libX11
+ , freetype, gd, libXaw, icu, ghostscript, libXpm, libXmu, libXext
+ , perl, perlPackages, python3Packages, pkg-config
+@@ -74,7 +74,7 @@ let
+ 
+   # RISC-V: https://github.com/LuaJIT/LuaJIT/issues/628
+   withLuaJIT = !(stdenv.hostPlatform.isPower && stdenv.hostPlatform.is64bit) && !stdenv.hostPlatform.isRiscV;
+-in rec { # un-indented
++in { # un-indented
+ 
+ inherit (common) cleanBrokenLinks;
+ texliveYear = year;
+@@ -90,11 +90,12 @@ core = stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     pkg-config
+-  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform && self.bin.core ? __spliced) [
+     # configure: error: tangle was not found but is required when cross-compiling.
+     # dev (himktables) is used when building hitex to generate the additional source file hitables.c
+-    texlive.bin.core
+-    texlive.bin.core.dev
++    # check if __spliced exists to avoid infinite recursion in the splice hostHost
++    self.bin.core
++    self.bin.core.dev
+   ];
+ 
+   buildInputs = [
+@@ -181,7 +182,7 @@ core = stdenv.mkDerivation rec {
+   '' + /* install himktables in separate output for use in cross compilation */ ''
+      mkdir -p $dev/bin
+      cp texk/web2c/.libs/himktables $dev/bin/himktables
+-  '' + cleanBrokenLinks;
++  '' + self.bin.cleanBrokenLinks;
+ 
+   setupHook = ./setup-hook.sh; # TODO: maybe texmf-nix -> texmf (and all references)
+   passthru = { inherit version buildInputs; };
+@@ -196,12 +197,12 @@ core = stdenv.mkDerivation rec {
+ };
+ 
+ 
+-inherit (core-big) metafont mflua metapost luatex luahbtex luajittex xetex;
++inherit (self.bin.core-big) metafont mflua metapost luatex luahbtex luajittex xetex;
+ core-big = stdenv.mkDerivation { #TODO: upmendex
+   pname = "texlive-core-big.bin";
+   inherit version;
+ 
+-  inherit (common) src prePatch;
++  inherit (self.bin.core) src prePatch;
+ 
+   patches = [
+     # improves reproducibility of fmt files. This patch has been proposed upstream,
+@@ -238,8 +239,8 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  inherit (core) nativeBuildInputs depsBuildBuild;
+-  buildInputs = core.buildInputs ++ [ core cairo harfbuzz icu graphite2 libX11 ];
++  inherit (self.bin.core) nativeBuildInputs depsBuildBuild;
++  buildInputs = self.bin.core.buildInputs ++ [ self.bin.core cairo harfbuzz icu graphite2 libX11 ];
+ 
+   configureFlags = common.configureFlags
+     ++ withSystemLibs [ "kpathsea" "ptexenc" "cairo" "harfbuzz" "icu" "graphite2" ]
+@@ -334,11 +335,11 @@ chktex = stdenv.mkDerivation {
+   pname = "texlive-chktex.bin";
+   inherit version;
+ 
+-  inherit (common) src;
++  inherit (self.bin.core) src;
+ 
+   nativeBuildInputs = [ pkg-config ];
+   # perl used in shebang of script bin/deweb
+-  buildInputs = [ core/*kpathsea*/ perl ];
++  buildInputs = [ self.bin.core/*kpathsea*/ perl ];
+ 
+   preConfigure = "cd texk/chktex";
+ 
+@@ -353,7 +354,7 @@ dvisvgm = stdenv.mkDerivation rec {
+   pname = "texlive-dvisvgm.bin";
+   inherit version;
+ 
+-  inherit (common) src;
++  inherit (self.bin.core) src;
+ 
+   preConfigure = "cd texk/dvisvgm";
+ 
+@@ -361,7 +362,7 @@ dvisvgm = stdenv.mkDerivation rec {
+     ++ [ "--with-system-kpathsea" ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ core brotli ghostscript zlib freetype woff2 potrace xxHash ];
++  buildInputs = [ self.bin.core brotli ghostscript zlib freetype woff2 potrace xxHash ];
+ 
+   enableParallelBuilding = true;
+ };
+@@ -371,10 +372,10 @@ dvipng = stdenv.mkDerivation {
+   pname = "texlive-dvipng.bin";
+   inherit version;
+ 
+-  inherit (common) src;
++  inherit (self.bin.core) src;
+ 
+   nativeBuildInputs = [ perl pkg-config makeWrapper ];
+-  buildInputs = [ core/*kpathsea*/ zlib libpng freetype gd ghostscript ];
++  buildInputs = [ self.bin.core/*kpathsea*/ zlib libpng freetype gd ghostscript ];
+ 
+   preConfigure = ''
+     cd texk/dvipng
+@@ -394,7 +395,7 @@ pygmentex = python3Packages.buildPythonApplication rec {
    inherit (src) version;
    format = "other";
  
--  src = assertFixedHash pname (lib.head (builtins.filter (p: p.tlType == "run") texlive.pygmentex.pkgs));
-+  src = assertFixedHash pname texlive.__pkgs.pygmentex.tex;
+-  src = assertFixedHash pname texlive.__pkgs.pygmentex.tex;
++  src = assertFixedHash pname self.__pkgs.pygmentex.tex;
  
    propagatedBuildInputs = with python3Packages; [ pygments chardet ];
  
-@@ -475,7 +475,7 @@ xdvi = stdenv.mkDerivation {
+@@ -430,15 +431,15 @@ inherit asymptote;
+ 
+ inherit biber;
+ inherit biber-ms;
+-bibtexu = bibtex8;
++bibtexu = self.bin.bibtex8;
+ bibtex8 = stdenv.mkDerivation {
+   pname = "texlive-bibtex-x.bin";
+   inherit version;
+ 
+-  inherit (common) src;
++  inherit (self.bin.core) src;
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ core/*kpathsea*/ icu ];
++  buildInputs = [ self.bin.core/*kpathsea*/ icu ];
+ 
+   preConfigure = "cd texk/bibtex-x";
+ 
+@@ -453,10 +454,10 @@ xdvi = stdenv.mkDerivation {
+   pname = "texlive-xdvi.bin";
+   inherit version;
+ 
+-  inherit (common) src;
++  inherit (self.bin.core) src;
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ core/*kpathsea*/ freetype ghostscript ]
++  buildInputs = [ self.bin.core/*kpathsea*/ freetype ghostscript ]
+     ++ (with xorg; [ libX11 libXaw libXi libXpm libXmu libXaw libXext libXfixes ]);
+ 
+   preConfigure = "cd texk/xdvik";
+@@ -475,9 +476,9 @@ xdvi = stdenv.mkDerivation {
  
  xpdfopen = stdenv.mkDerivation {
    pname = "texlive-xpdfopen.bin";
--  inherit (lib.head texlive.xpdfopen.pkgs) version;
-+  inherit (texlive.__pkgs.xpdfopen) version;
+-  inherit (texlive.__pkgs.xpdfopen) version;
++  inherit (self.__pkgs.xpdfopen) version;
  
-   inherit (common) src;
+-  inherit (common) src;
++  inherit (self.bin.core) src;
  
-@@ -510,7 +510,7 @@ xindy = stdenv.mkDerivation {
+   buildInputs = [ libX11 ];
+ 
+@@ -495,7 +496,7 @@ xindy = stdenv.mkDerivation {
+   pname = "texlive-xindy.bin";
+   inherit version;
+ 
+-  inherit (common) src;
++  inherit (self.bin.core) src;
+ 
+   # If unset, xindy will try to mkdir /homeless-shelter
+   HOME = ".";
+@@ -510,7 +511,7 @@ xindy = stdenv.mkDerivation {
  
    nativeBuildInputs = [
      pkg-config perl
--    (texlive.combine { inherit (texlive) scheme-basic cyrillic ec; })
-+    (texlive.__withPackages (ps: with ps; [ scheme-basic cyrillic ec ]))
+-    (texlive.__withPackages (ps: with ps; [ scheme-basic cyrillic ec ]))
++    (self.__withPackages (ps: with ps; [ scheme-basic cyrillic ec ]))
    ];
    buildInputs = [ clisp libiconv perl ];
  
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-index 4580ec67320c..7d381906aec6 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-@@ -65,18 +65,10 @@ let
-     lib.optional hasInfo info;
-   outputs = lib.catAttrs "tlOutputName" all;
- 
--  # texlive.combine compatibility layer
--  # TODO move to upper level
--  pkgs = [ tex ] ++
--    lib.optional hasDocfiles (texdoc // { inherit hasManpages; }) ++
--    lib.optional hasSource texsource ++
--    lib.optional hasTlpkg tlpkg ++
--    lib.optional hasBinfiles out;
--
-   # emulate multi-output derivation plus additional metadata
-   # (out is handled in mkContainer)
-   passthru = {
--    inherit all outputs pname pkgs;
-+    inherit all outputs pname;
-     revision = toString revision + extraRevision;
-     version = version + extraVersion;
-     outputSpecified = true;
 diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 1dbf43b5282f..d8b09b9cd7f1 100644
+index d8b09b9cd7f1..6daa6b20e066 100644
 --- a/pkgs/tools/typesetting/tex/texlive/default.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -5,12 +5,16 @@
- { stdenv, lib, fetchurl, runCommand, writeText, buildEnv
- , callPackage, ghostscript_headless, harfbuzz
- , makeWrapper
-+, generateSplicesForMkScope, makeScopeWithSplicing', texliveAttr ? "texlive"
- , python3, ruby, perl, tk, jdk, bash, snobol4
- , coreutils, findutils, gawk, getopt, gnugrep, gnumake, gnupg, gnused, gzip, ncurses, zip
- , libfaketime, asymptote, biber-ms, makeFontsConf
- , useFixedHashes ? true
- , recurseIntoAttrs
- }:
-+
-+# function whose fixed point is the texlive scope
-+let makeTeXLive = self:
- let
-   # various binaries (compiled)
-   bin = callPackage ./bin.nix {
-@@ -21,14 +25,6 @@ let
-     inherit useFixedHashes;
+@@ -22,7 +22,7 @@ let
+     harfbuzz = harfbuzz.override {
+       withIcu = true; withGraphite2 = true;
+     };
+-    inherit useFixedHashes;
++    inherit self useFixedHashes;
    };
  
--  # texlive.combine backward compatibility: wrapped __buildEnv to provide old interface
--  # function for creating a working environment from a set of TL packages
--  combine = import ./combine-wrapper.nix {
--    inherit bin __buildEnv combinePkgs buildEnv lib makeWrapper writeText runCommand
--      stdenv perl libfaketime makeFontsConf bash tl coreutils gawk gnugrep gnused;
--    ghostscript = ghostscript_headless;
--  };
--
    tlpdb = import ./tlpdb.nix;
- 
-   tlpdbVersion = tlpdb."00texlive.config";
-@@ -160,7 +156,7 @@ let
- 
-       texlive-scripts.binlinks = {
-         mktexfmt = "fmtutil";
--        texhash = (lib.last tl."texlive.infra".pkgs) + "/bin/mktexlsr";
-+        texhash = tl."texlive.infra" + "/bin/mktexlsr";
-       };
- 
-       texlive-scripts-extra.binlinks = {
-@@ -403,14 +399,14 @@ let
-         license = [ "gpl2Plus" ] ++ lib.toList bin.core.meta.license.shortName ++ orig."texlive.infra".license or [ ];
- 
-         scriptsFolder = "texlive";
--        extraBuildInputs = [ coreutils gnused gnupg (lib.last tl.kpathsea.pkgs) (perl.withPackages (ps: with ps; [ Tk ])) ];
-+        extraBuildInputs = [ coreutils gnused gnupg tl.kpathsea (perl.withPackages (ps: with ps; [ Tk ])) ];
- 
-         # make tlmgr believe it can use kpsewhich to evaluate TEXMFROOT
-         postFixup = ''
-           substituteInPlace "$out"/bin/tlmgr \
-             --replace 'if (-r "$bindir/$kpsewhichname")' 'if (1)'
-           sed -i '2i$ENV{PATH}='"'"'${lib.makeBinPath [ gnupg ]}'"'"' . ($ENV{PATH} ? ":$ENV{PATH}" : '"'''"');' "$out"/bin/tlmgr
--          sed -i '2iPATH="${lib.makeBinPath [ coreutils gnused (lib.last tl.kpathsea.pkgs) ]}''${PATH:+:$PATH}"' "$out"/bin/mktexlsr
-+          sed -i '2iPATH="${lib.makeBinPath [ coreutils gnused tl.kpathsea ]}''${PATH:+:$PATH}"' "$out"/bin/mktexlsr
-         '';
- 
-         # add minimal texlive.tlpdb
-@@ -479,22 +475,7 @@ let
-       // lib.optionalAttrs (args ? deps) { deps = map (n: tl.${n}) (args.deps or [ ]); })
-   ) overriddenTlpdb;
- 
--  # combine a set of TL packages into a single TL meta-package
--  combinePkgs = pkgList: lib.catAttrs "pkg" (
--    let
--      # a TeX package is an attribute set { pkgs = [ ... ]; ... } where pkgs is a list of derivations
--      # the derivations make up the TeX package and optionally (for backward compatibility) its dependencies
--      tlPkgToSets = { pkgs, ... }: map ({ tlType, version ? "", outputName ? "", ... }@pkg: {
--          # outputName required to distinguish among bin.core-big outputs
--          key = "${pkg.pname or pkg.name}.${tlType}-${version}-${outputName}";
--          inherit pkg;
--        }) pkgs;
--      pkgListToSets = lib.concatMap tlPkgToSets; in
--    builtins.genericClosure {
--      startSet = pkgListToSets pkgList;
--      operator = { pkg, ... }: pkgListToSets (pkg.tlDeps or []);
--    });
--
-+  # TODO the assertions are oblivious to overrides
-   assertions = with lib;
-     assertMsg (tlpdbVersion.year == version.texliveYear) "TeX Live year in texlive does not match tlpdb.nix, refusing to evaluate" &&
-     assertMsg (tlpdbVersion.frozen == version.final) "TeX Live final status in texlive does not match tlpdb.nix, refusing to evaluate" &&
-@@ -503,13 +484,6 @@ let
-          fods = filter (p: isDerivation p && p.tlType != "bin") all;
-       in builtins.all (p: assertMsg (p ? outputHash) "The TeX Live package '${p.pname + lib.optionalString (p.tlType != "run") ("." + p.tlType)}' does not have a fixed output hash. Please read UPGRADING.md on how to build a new 'fixed-hashes.nix'.") fods));
- 
--  # texlive.combine compatibility layer:
--  # export packages as `texlive.pname = { pkgs = [ ... ]; };`
--  combineCompatLayer = attrs:
--    lib.mapAttrs (n: p: {
--      pkgs = p.pkgs;
--    }) attrs.__pkgs // attrs;
--
-   __buildEnv = import ./buildenv.nix {
-     self = { inherit bin; __pkgs = tl; };
-     ghostscript = ghostscript_headless;
-@@ -518,7 +492,7 @@ let
-   };
- 
- in
--  combineCompatLayer {
-+  {
-     # unstable interface, subject to change!
-     inherit __buildEnv;
-     __pkgs = tl;
-@@ -532,7 +506,7 @@ in
+@@ -506,7 +506,7 @@ in
  
      bin = assert assertions; bin // {
        # for backward compatibility
--      latexindent = lib.findFirst (p: p.tlType == "bin") tl.latexindent.pkgs;
-+      latexindent = tl.latexindent;
+-      latexindent = tl.latexindent;
++      latexindent = self.__pkgs.latexindent;
      };
  
      combine = assert assertions; combine;
-@@ -581,4 +555,53 @@ in
-         )
-     );
- 
--  }
-+  };
-+
-+  ### texlive.combine compatibility layer:
-+  # convert multi-output packages to lists of packages
-+  toListOfPkgs = p: p.pkgs or
-+    (lib.optional (p ? tex) (p.tex // { tlType = "run"; })
-+      ++ lib.optional (p ? texdoc) (p.texdoc // { tlType = "doc"; } // lib.optionalAttrs (p ? man) { hasManpages = true; })
-+      ++ lib.optional (p ? texsource) (p.texsource // { tlType = "source"; })
-+      ++ lib.optional (p ? tlpkg) (p.tlpkg // { tlType = "tlpkg"; })
-+      ++ lib.optional (p ? out) (p.out // { tlType = "bin"; }));
-+
-+  # combine a set of TL packages into a single TL meta-package
-+  combinePkgs = pkgList: lib.catAttrs "pkg" (
-+    let
-+      # a TeX package is an attribute set { pkgs = [ ... ]; ... } where pkgs is a list of derivations
-+      # the derivations make up the TeX package and optionally (for backward compatibility) its dependencies
-+      tlPkgToSets = p: map ({ tlType, version ? "", outputName ? "", ... }@pkg: {
-+          # outputName required to distinguish among bin.core-big outputs
-+          key = "${pkg.pname or pkg.name}.${tlType}-${version}-${outputName}";
-+          inherit pkg;
-+        }) (toListOfPkgs p);
-+      pkgListToSets = lib.concatMap tlPkgToSets; in
-+    builtins.genericClosure {
-+      startSet = pkgListToSets pkgList;
-+      operator = { pkg, ... }: pkgListToSets (pkg.tlDeps or []);
-+    });
-+
-+  # wrapped __buildEnv that accepts old packages
-+  combine = attrs: import ./combine-wrapper.nix {
-+    inherit (attrs) __buildEnv;
-+    inherit combinePkgs buildEnv lib makeWrapper writeText runCommand
-+      stdenv perl libfaketime makeFontsConf bash coreutils gawk gnugrep gnused;
-+    ghostscript = ghostscript_headless;
-+  };
-+
-+  # export packages as `texlive.pname = { pkgs = [ ... ]; };`
-+  combineCompatLayer = attrs:
-+    lib.mapAttrs (n: p: { pkgs = toListOfPkgs p; }) attrs.__pkgs
-+    // attrs
-+    // {
-+      combine = combine attrs;
-+      # reapply the compatibility layer after overrides
-+      overrideScope = g: combineCompatLayer (attrs.overrideScope g);
-+    };
-+
-+in
-+combineCompatLayer (makeScopeWithSplicing' {
-+  f = makeTeXLive;
-+  otherSplices = generateSplicesForMkScope texliveAttr;
-+})
