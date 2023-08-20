@@ -1,19 +1,25 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cm256cc: pull fix pending upstream inclusion for gcc-13
-Date: Sun, 20 Aug 2023 19:50:45 +0000
-Message-ID: <250337.r1585954893@nixpkgs.nixlore.dev>
-In-Reply-To: <250337@nixpkgs.nixlore.dev>
-References: <250337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf-sign: use makeBinPath instead of patching
+Date: Sun, 20 Aug 2023 19:51:16 +0000
+Message-ID: <250378.rc1299427129@nixpkgs.nixlore.dev>
+In-Reply-To: <250378.patch.8bd00717e817@nixpkgs.nixlore.dev>
+References: <250378@nixpkgs.nixlore.dev> <250378.patch.8bd00717e817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250337#pullrequestreview-1585954893
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250378#discussion_r1299427129
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/graphics/pdf-sign/default.nix b/pkgs/tools/graphics/pdf-sign/default.nix
+> @@ -1,17 +1,19 @@
+>  { lib
+>  , stdenv
+>  , fetchFromGitHub
+> -, substituteAll
+>  
+>  , python3
+> +
 
-Looks good, thank you !
-
-Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>
+This change is not necessary, but I won't complain
