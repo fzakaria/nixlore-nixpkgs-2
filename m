@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitless: 0.8.8 -> 0.9.17
-Date: Sun, 20 Aug 2023 07:17:09 +0000
-Message-ID: <249787.merged.1692515829@nixpkgs.nixlore.dev>
-In-Reply-To: <249787@nixpkgs.nixlore.dev>
-References: <249787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkosi: init at 15.2-pre
+Date: Sun, 20 Aug 2023 07:43:44 +0000
+Message-ID: <249564.r1585818141@nixpkgs.nixlore.dev>
+In-Reply-To: <249564@nixpkgs.nixlore.dev>
+References: <249564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249787
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249564#pullrequestreview-1585818141
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ad557c19c5640b3d169a139b0b2b41b69d7fce8.
+Approved.
+
+Reviewed-by: malt3 <malt3@users.noreply.github.com>
