@@ -1,12 +1,12 @@
 From: "Jonas Chevalier" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] Update maintainers/README.md
-Date: Sun, 20 Aug 2023 12:59:11 +0000
-Message-ID: <250344.patch.9025fb6a089d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] Update maintainers/README.md
+Date: Sun, 20 Aug 2023 12:59:12 +0000
+Message-ID: <250344.patch.e7d700b48568@nixpkgs.nixlore.dev>
 In-Reply-To: <250344@nixpkgs.nixlore.dev>
 References: <250344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344/commits/9025fb6a089d6e118438f44f636f217d04defef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344/commits/e7d700b4856825264a17b55de204958fee7d4e82
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: Valentin Gagarin <valentin.gagarin@tweag.io>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/maintainers/README.md b/maintainers/README.md
-index 14ec6801f432..8965e09e673a 100644
+index 8965e09e673a..57886e061f6d 100644
 --- a/maintainers/README.md
 +++ b/maintainers/README.md
-@@ -23,7 +23,7 @@ for the maintainers to provide feedback.
+@@ -34,7 +34,7 @@ the changes. This can happen for example if the maintainer was on holiday.
+ ### How to become a maintainer
  
- For critical packages, this convention needs to be negociated with the
- maintainer. A critical package is one that causes mass-rebuild, or where an
--author is listed in the CODEOWNERS file.
-+author is listed in the [`CODEOWNERS`](../.github/CODEOWNERS) file.
+ We encourage people who care about a package to assign themselves as a
+-maintainer. You don't require to have nixpkgs commit access to do so.
++maintainer. Commit access to the Nixpkgs repository is not required for that.
  
- In case of critical security updates, the [security team](https://nixos.org/community/teams/security) might override these
- heuristics in order to get the fixes in as fast as possible.
+ In order to do so, add yourself to the
+ [`maintainer-list.nix`](./maintainer-list.nix), and then to the desired
