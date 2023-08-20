@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] werf: 1.2.249 -> 1.2.252
-Date: Sun, 20 Aug 2023 20:59:50 +0000
-Message-ID: <249991.merged.1692565190@nixpkgs.nixlore.dev>
-In-Reply-To: <249991@nixpkgs.nixlore.dev>
-References: <249991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jsonpatch: 1.32 -> 1.33
+Date: Sun, 20 Aug 2023 21:32:50 +0000
+Message-ID: <249929.merged.1692567170@nixpkgs.nixlore.dev>
+In-Reply-To: <249929@nixpkgs.nixlore.dev>
+References: <249929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249991
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249929
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d82975920986a3e9ee5f25ec16cf8173a2f2d11.
+Merged into master as 3a6b86fe11f9df145260e9b0872d4f9e32207069.
