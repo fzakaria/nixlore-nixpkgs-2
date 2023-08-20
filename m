@@ -1,40 +1,26 @@
-From: =?utf-8?q?Andr=C3=A9_Schr=C3=B6der?= <andre.schroeder@andresco.de>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matrix-synapse: fix type of certificate options
-Date: Sun, 20 Aug 2023 22:15:02 +0000
-Message-ID: <250430.patch.2fc73d0977a7@nixpkgs.nixlore.dev>
-In-Reply-To: <250430@nixpkgs.nixlore.dev>
-References: <250430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.3.4 -> 1.4.5
+Date: Sun, 20 Aug 2023 22:15:11 +0000
+Message-ID: <250418.rc1299442954@nixpkgs.nixlore.dev>
+In-Reply-To: <250418.patch.cc8283b5c4d5@nixpkgs.nixlore.dev>
+References: <250418@nixpkgs.nixlore.dev> <250418.patch.cc8283b5c4d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250430/commits/2fc73d0977a73b2f99e661fb34b6c9e1e18e9fdb
-X-GitHub-Login: schra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250418#discussion_r1299442954
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/matrix/synapse.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
+> @@ -50,6 +50,11 @@ buildNpmPackage rec {
+>      ./disable-updater-ui.patch
+>    ];
+>  
+> +  postPatch = ''
+> +    # Prevent build scripts from including this file in builds
+> +    rm src/plugins/_core/settings.tsx.orig
 
-diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
-index ef69a8adebb0..194a452074d4 100644
---- a/nixos/modules/services/matrix/synapse.nix
-+++ b/nixos/modules/services/matrix/synapse.nix
-@@ -374,7 +374,7 @@ in {
-             };
- 
-             tls_certificate_path = mkOption {
--              type = types.nullOr types.str;
-+              type = types.nullOr types.path;
-               default = null;
-               example = "/var/lib/acme/example.com/fullchain.pem";
-               description = lib.mdDoc ''
-@@ -387,7 +387,7 @@ in {
-             };
- 
-             tls_private_key_path = mkOption {
--              type = types.nullOr types.str;
-+              type = types.nullOr types.path;
-               default = null;
-               example = "/var/lib/acme/example.com/key.pem";
-               description = lib.mdDoc ''
+Do you know why it's being created in the first place?
+It seems there's also `./scripts/build/common.mjs.orig`
+And there are no `./src/utils/updater.ts.orig` and `./src/components/VencordSettings/UpdaterTab.tsx.orig`.
