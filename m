@@ -1,19 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kuma,kuma-cp,kuma-dp,kuma-experimental,kumactl:?= =?utf-8?q?_1.8.1_=E2=86=92_2.3.1?=
-Date: Sun, 20 Aug 2023 20:50:04 +0000
-Message-ID: <246651.r1585960038@nixpkgs.nixlore.dev>
-In-Reply-To: <246651@nixpkgs.nixlore.dev>
-References: <246651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/mautrix-whatsapp: init
+Date: Sun, 20 Aug 2023 21:11:26 +0000
+Message-ID: <246842.c1685398167@nixpkgs.nixlore.dev>
+In-Reply-To: <246842@nixpkgs.nixlore.dev>
+References: <246842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246651#pullrequestreview-1585960038
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246842#issuecomment-1685398167
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+@frederictobiasc I don't see your name in the all-maintainers list. Can you add this in another PR, following these guidelines: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
