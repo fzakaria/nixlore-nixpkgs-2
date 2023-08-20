@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: update for cc-wrapper changes
-Date: Sun, 20 Aug 2023 21:41:29 +0000
-Message-ID: <250296.merged.1692567689@nixpkgs.nixlore.dev>
-In-Reply-To: <250296@nixpkgs.nixlore.dev>
-References: <250296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-cli: use buildNpmPackage
+Date: Sun, 20 Aug 2023 21:43:51 +0000
+Message-ID: <250280.c1685404170@nixpkgs.nixlore.dev>
+In-Reply-To: <250280@nixpkgs.nixlore.dev>
+References: <250280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250296
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250280#issuecomment-1685404170
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as fc70e5a33617615f02b6d16e0a82a9f32dcbd609.
+Result of `nixpkgs-review pr 250280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- immich-cli
