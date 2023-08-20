@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pyemd: add missing build dependencies
-Date: Sun, 20 Aug 2023 08:33:47 +0000
-Message-ID: <250262.merged.1692520427@nixpkgs.nixlore.dev>
-In-Reply-To: <250262@nixpkgs.nixlore.dev>
-References: <250262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.sphinx-material: 0.0.35 -> 0.0.36
+Date: Sun, 20 Aug 2023 08:34:30 +0000
+Message-ID: <250270.r1585853100@nixpkgs.nixlore.dev>
+In-Reply-To: <250270@nixpkgs.nixlore.dev>
+References: <250270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250262
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250270#pullrequestreview-1585853100
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d16328d6df7c66fcd80fc9e5eefe212d25e9054.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
