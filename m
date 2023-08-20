@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-bars: init at 2023-08-08
-Date: Sat, 19 Aug 2023 21:39:10 +0000
-Message-ID: <247982.r1585760412@nixpkgs.nixlore.dev>
-In-Reply-To: <247982@nixpkgs.nixlore.dev>
-References: <247982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Add note about how to commit new maintainers-list.nix entry
+Date: Sun, 20 Aug 2023 01:41:23 +0000
+Message-ID: <248013.rc1299287317@nixpkgs.nixlore.dev>
+In-Reply-To: <248013.rc1299270253@nixpkgs.nixlore.dev>
+References: <248013@nixpkgs.nixlore.dev> <248013.rc1299270253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247982#pullrequestreview-1585760412
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#discussion_r1299287317
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -37,6 +37,8 @@ Below is a short excerpt of some points in there:
+> 
+>      The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
+> 
+> +  If you add yourself as maintainer, use `maintainers: add <handle>` as commit message ([see also](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers) and as a seperate commit.
+
+It isn't even necessarily adding yourself. It's adding anyone to the maintainer list.
