@@ -1,40 +1,46 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mupdf: add some key reverse-dependencies to passthru.tests
-Date: Sun, 20 Aug 2023 16:27:00 +0000
-Message-ID: <250379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mupdf: add some key reverse-dependencies to passthru.tests
+Date: Sun, 20 Aug 2023 16:27:01 +0000
+Message-ID: <250379.patch.66b6041d369c@nixpkgs.nixlore.dev>
+In-Reply-To: <250379@nixpkgs.nixlore.dev>
+References: <250379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250379/commits/66b6041d369c8e48250dbf35b6f413e8318bb77d
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is becoming impractical to review with a full `nixpkgs-review`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250379
-base-commit: a4832e490d62bdb1e60cab751a9ae38b4431934e
+ pkgs/applications/misc/mupdf/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index d00b9103d8f0..6e3d37e2ef38 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -27,6 +27,11 @@
+ , freeglut
+ , libGLU
+ , xcbuild
++
++# for passthru.tests
++, cups-filters
++, python3
++, zathura
+ }:
+ let
+ 
+@@ -146,6 +151,11 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  passthru.tests = {
++    inherit cups-filters zathura;
++    inherit (python3.pkgs) pikepdf pymupdf;
++  };
++
+   meta = with lib; {
+     homepage = "https://mupdf.com";
+     description = "Lightweight PDF, XPS, and E-book viewer and toolkit written in portable C";
