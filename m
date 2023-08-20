@@ -1,21 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elpa-packages: build xeft dynamic module
-Date: Sat, 19 Aug 2023 22:56:39 +0000
-Message-ID: <249753.r1585765091@nixpkgs.nixlore.dev>
-In-Reply-To: <249753@nixpkgs.nixlore.dev>
-References: <249753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: fix make_deterministic_repo in submodules
+Date: Sun, 20 Aug 2023 01:06:32 +0000
+Message-ID: <249733.rc1299285164@nixpkgs.nixlore.dev>
+In-Reply-To: <249733.patch.981754aba87c@nixpkgs.nixlore.dev>
+References: <249733@nixpkgs.nixlore.dev> <249733.patch.981754aba87c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249753#pullrequestreview-1585765091
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249733#discussion_r1299285164
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchgit/nix-prefetch-git b/pkgs/build-support/fetchgit/nix-prefetch-git
 
-Tested on Linux.
-
-Could you change your commit message from `elpa-packages-devel: fix xeft build` to `elpa-devel-packages: build xeft dynamic module`?
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Still a minor problem.
