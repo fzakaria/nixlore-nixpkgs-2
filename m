@@ -1,83 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.certomancer: 0.9.1 -> 0.11.0
-Date: Sun, 20 Aug 2023 17:31:12 +0000
-Message-ID: <250387.patch.3bc0a7234299@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.pyhanko: 0.17.0 -> 0.20.0
+Date: Sun, 20 Aug 2023 17:31:13 +0000
+Message-ID: <250387.patch.614f26de2252@nixpkgs.nixlore.dev>
 In-Reply-To: <250387@nixpkgs.nixlore.dev>
 References: <250387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250387/commits/3bc0a7234299c69d6f73da32b6d7e1a966ed929c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250387/commits/614f26de225241837df5de715fe112c316059909
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/certomancer/default.nix    | 75 ++++++++++++-------
- 1 file changed, 50 insertions(+), 25 deletions(-)
+ .../python-modules/pyhanko/default.nix        | 65 ++++++++++---------
+ 1 file changed, 35 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certomancer/default.nix b/pkgs/development/python-modules/certomancer/default.nix
-index 324bb21f4d51..641941e7f38d 100644
---- a/pkgs/development/python-modules/certomancer/default.nix
-+++ b/pkgs/development/python-modules/certomancer/default.nix
-@@ -1,69 +1,94 @@
+diff --git a/pkgs/development/python-modules/pyhanko/default.nix b/pkgs/development/python-modules/pyhanko/default.nix
+index a7f6d4aaf7e9..8db7aef6d192 100644
+--- a/pkgs/development/python-modules/pyhanko/default.nix
++++ b/pkgs/development/python-modules/pyhanko/default.nix
+@@ -1,49 +1,58 @@
  { lib
 -, buildPythonPackage
 -, fetchFromGitHub
 -, pythonOlder
++, aiohttp
  , asn1crypto
 +, buildPythonPackage
++, certomancer
  , click
--, oscrypto
--, pyyaml
--, python-dateutil
--, tzlocal
--, pytest-aiohttp
--, pytz
-+, cryptography
+ , cryptography
++, defusedxml
 +, fetchFromGitHub
- , freezegun
- , jinja2
++, fonttools
++, freezegun
 +, oscrypto
++, pillow
  , pyhanko-certvalidator
 +, pytest-aiohttp
 +, pytestCheckHook
-+, python-dateutil
++, python-barcode
++, python-pae
 +, python-pkcs11
 +, pythonOlder
-+, pytz
-+, pyyaml
+ , pytz
+ , pyyaml
+ , qrcode
  , requests
+-, tzlocal
+-, certomancer
+-, freezegun
+-, python-pae
+-, pytest-aiohttp
  , requests-mock
+-, pytestCheckHook
+-
+-# optionals
+-, defusedxml
+-, oscrypto
+-, fonttools
 +, setuptools
 +, tzlocal
- , werkzeug
--, pytestCheckHook
+ , uharfbuzz
+-, pillow
+-, python-barcode
+-, python-pkcs11
+-, aiohttp
 +, wheel
  }:
  
  buildPythonPackage rec {
-   pname = "certomancer";
--  version = "0.9.1";
+   pname = "pyhanko";
+-  version = "0.17.0";
 -  format = "setuptools";
-+  version = "0.11.0";
++  version = "0.20.0";
 +  format = "pyproject";
-+
+ 
    disabled = pythonOlder "3.7";
  
 -  # Tests are only available on GitHub
    src = fetchFromGitHub {
      owner = "MatthiasValvekens";
-     repo = "certomancer";
--    rev = version;
--    sha256 = "4v2e46ZrzhKXpMULj0vmDRoLOypi030eaADAYjLMg5M=";
+     repo = "pyHanko";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-tvb2zdmIN6MkezmLNkyCcP8EfqxrbPg/FEqgW16Ka6Q=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-UQV0Tk4C5b5iBZ34Je59gK2dLTaJusnpxdyNicIh2Q8=";
++    hash = "sha256-mWhkTVhq3bDkOlhUZIBBqwXUuQCXcFHW1haGOGMywzg=";
    };
  
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace ' "pytest-runner",' "" \
++      --replace ' "pytest-runner",' ""
 +  '';
 +
 +  nativeBuildInputs = [
@@ -88,55 +102,38 @@ index 324bb21f4d51..641941e7f38d 100644
    propagatedBuildInputs = [
      asn1crypto
      click
-     oscrypto
--    pyyaml
-     python-dateutil
-+    pyyaml
-     tzlocal
+@@ -57,7 +66,7 @@ buildPythonPackage rec {
    ];
+ 
+   passthru.optional-dependencies = {
+-    extra_pubkey_algs = [
++    extra-pubkey-algs = [
+       oscrypto
+     ];
+     xmp = [
+@@ -74,16 +83,11 @@ buildPythonPackage rec {
+     pkcs11 = [
+       python-pkcs11
+     ];
+-    async_http = [
++    async-http = [
+       aiohttp
+     ];
+   };
  
 -  postPatch = ''
--    substituteInPlace setup.py --replace ", 'pytest-runner'" ""
+-    substituteInPlace setup.py \
+-      --replace ", 'pytest-runner'" "" \
 -  '';
-+  passthru.optional-dependencies = {
-+    requests-mocker = [
-+      requests-mock
-+    ];
-+    web-api = [
-+      jinja2
-+      werkzeug
-+    ];
-+    pkcs12 = [
-+      cryptography
-+    ];
-+    pkcs11 = [
-+      python-pkcs11
-+    ];
-+  };
- 
+-
    nativeCheckInputs = [
-     freezegun
--    jinja2
-     pyhanko-certvalidator
-     pytest-aiohttp
-+    pytestCheckHook
-     pytz
-     requests
--    requests-mock
--    werkzeug
--    pytestCheckHook
--  ];
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
-   disabledTests = [
-     # pyhanko_certvalidator.errors.DisallowedAlgorithmError
-     "test_validate"
-   ];
- 
--  pythonImportsCheck = [ "certomancer" ];
-+  pythonImportsCheck = [
-+    "certomancer"
-+  ];
- 
+     aiohttp
+     certomancer
+@@ -132,6 +136,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Quickly construct, mock & deploy PKI test configurations using simple declarative configuration";
+     description = "Sign and stamp PDF files";
+     homepage = "https://github.com/MatthiasValvekens/pyHanko";
++    changelog = "https://github.com/MatthiasValvekens/pyHanko/blob/v${version}/docs/changelog.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ wolfangaukang ];
+   };
