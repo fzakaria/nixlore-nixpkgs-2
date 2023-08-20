@@ -1,15 +1,17 @@
-From: "packruler" <packruler@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: 2023.5.1 -> 2023.8.3
-Date: Thu, 17 Aug 2023 13:48:09 +0000
-Message-ID: <243183.c1682320712@nixpkgs.nixlore.dev>
-In-Reply-To: <243183@nixpkgs.nixlore.dev>
-References: <243183@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Restructure staging workflow description
+Date: Sun, 20 Aug 2023 12:13:32 +0000
+Message-ID: <243177.c1685268976@nixpkgs.nixlore.dev>
+In-Reply-To: <243177@nixpkgs.nixlore.dev>
+References: <243177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243183#issuecomment-1682320712
-X-GitHub-Login: packruler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243177#issuecomment-1685268976
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kiwi are you able to review this? AFAIK this is a reletively quick update and the current version is >2 months old. I have validated the updates provided are successful and properly limited to only version and `sha` updates.
+In https://github.com/NixOS/nixpkgs/pull/245243 I effectively rewrote those parts of the contribution manual. There's now a dedicated section to explain which branch should be used [here](https://github.com/NixOS/nixpkgs/blob/f03d4e0eec54bd1b344977bfc172446c56c95987/CONTRIBUTING.md#branch-conventions) (linked to from a new section on how to make a pull request [here](https://github.com/NixOS/nixpkgs/blob/f03d4e0eec54bd1b344977bfc172446c56c95987/CONTRIBUTING.md#how-to-create-pull-requests)), and a section explaining how merged PR's propagate [here](https://github.com/NixOS/nixpkgs/blob/f03d4e0eec54bd1b344977bfc172446c56c95987/CONTRIBUTING.md#flow-of-merged-pull-requests).
+
+It's not perfect, but it's better than before, and maybe good enough for this to be closable.
