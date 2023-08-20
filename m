@@ -1,15 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] miru: init at 3.11.6
-Date: Sun, 20 Aug 2023 18:54:18 +0000
-Message-ID: <238429.r1585949908@nixpkgs.nixlore.dev>
-In-Reply-To: <238429@nixpkgs.nixlore.dev>
-References: <238429@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 22:23:11 +0000
+Message-ID: <238429.rc1299443825@nixpkgs.nixlore.dev>
+In-Reply-To: <238429.patch.0259a10d7724@nixpkgs.nixlore.dev>
+References: <238429@nixpkgs.nixlore.dev> <238429.patch.0259a10d7724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#pullrequestreview-1585949908
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238429#discussion_r1299443825
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At last you need to sqaush the commits so you only have `miru: init at 3.11.6` and `maintainers: add lyonsyonii`it should be good to go after that.
+> diff --git a/pkgs/applications/video/miru/default.nix b/pkgs/applications/video/miru/default.nix
+> @@ -0,0 +1,32 @@
+> +{ appimageTools, lib, fetchurl }:
+> +appimageTools.wrapType2 rec {
+
+```suggestion
+{ lib
+, appimageTools
+, fetchurl
+}:
+
+appimageTools.wrapType2 rec {
+```
