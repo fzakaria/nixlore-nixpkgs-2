@@ -1,53 +1,46 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.ena: 2.8.6 -> 2.8.9
-Date: Sun, 20 Aug 2023 07:48:25 +0000
-Message-ID: <250223.c1685213667@nixpkgs.nixlore.dev>
-In-Reply-To: <250223@nixpkgs.nixlore.dev>
-References: <250223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: disable redundant scheduler
+Date: Sun, 20 Aug 2023 07:50:03 +0000
+Message-ID: <250308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250223#issuecomment-1685213667
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250308
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250223` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I (according to the comment) wrote this somewhere and since then it has spread to many configs.
 
-  12 packages marked as broken and skipped:
+https://github.com/search?q=artturin+ENV%7BID_FS_TYPE%7D%3D%3D%22zfs_member%22%2C+ATTR%7B..%2Fqueue%2Fscheduler%7D%3D%22none%22&type=code
 
-- linuxKernel.packages.hardkernel_4_14.ena
-- linuxKernel.packages.linux_lqx.ena
-- linuxKernel.packages.linux_xanmod.ena
-- linuxKernel.packages.linux_xanmod_latest.ena
-- linuxKernel.packages.linux_xanmod_stable.ena
-- linuxKernel.packages.linux_zen.ena
-- linuxPackages_hardkernel_latest.ena
-- linuxPackages_lqx.ena
-- linuxPackages_xanmod.ena
-- linuxPackages_xanmod_latest.ena
-- linuxPackages_xanmod_stable.ena
-- linuxPackages_zen.ena
+https://github.com/NixOS/nixpkgs/issues/169457#issuecomment-1523873402
 
-  2 packages failed to build:
+Does anybody know where I wrote it?
 
-- linuxKernel.packages.linux_4_19.ena
-- linuxPackages_4_19_hardened.ena (linuxKernel.packages.linux_4_19_hardened.ena)
+## Description of changes
 
-  15 packages built:
+## Things done
 
-- linuxKernel.packages.linux_4_14.ena
-- linuxPackages_4_14_hardened.ena (linuxKernel.packages.linux_4_14_hardened.ena)
-- linuxKernel.packages.linux_5_10.ena
-- linuxPackages_5_10_hardened.ena (linuxKernel.packages.linux_5_10_hardened.ena)
-- linuxKernel.packages.linux_5_15.ena
-- linuxPackages_5_15_hardened.ena (linuxKernel.packages.linux_5_15_hardened.ena)
-- linuxKernel.packages.linux_5_4.ena
-- linuxPackages_5_4_hardened.ena (linuxKernel.packages.linux_5_4_hardened.ena)
-- linuxPackages.ena (linuxKernel.packages.linux_6_1.ena)
-- linuxPackages_hardened.ena (linuxPackages_6_1_hardened.ena)
-- linuxPackages_latest.ena (linuxKernel.packages.linux_6_4.ena)
-- linuxPackages_6_4_hardened.ena (linuxKernel.packages.linux_6_4_hardened.ena)
-- linuxPackages_latest-libre.ena (linuxKernel.packages.linux_latest_libre.ena)
-- linuxPackages-libre.ena (linuxKernel.packages.linux_libre.ena)
-- linuxPackages_testing_bcachefs.ena (linuxKernel.packages.linux_testing_bcachefs.ena)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250308
+base-commit: 9eaddb513969b971d913287e9370322be80d266a
