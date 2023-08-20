@@ -1,38 +1,61 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Trealla: 2.23.35 -> 2.24.21
-Date: Sun, 20 Aug 2023 00:16:27 +0000
-Message-ID: <250274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] trealla: 2.23.35 -> 2.23.48
+Date: Sun, 20 Aug 2023 00:16:28 +0000
+Message-ID: <250274.patch.2393e9d763cb@nixpkgs.nixlore.dev>
+In-Reply-To: <250274@nixpkgs.nixlore.dev>
+References: <250274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250274/commits/2393e9d763cb0a0c5ee0241d6c052b147c29c4b2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Set strictDeps
+- checkInputs -> nativeCheckInputs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250274
-base-commit: 0b6f3e17dda02c9cf1e8edc6e411ba37093f09e2
+ pkgs/development/interpreters/trealla/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/trealla/default.nix b/pkgs/development/interpreters/trealla/default.nix
+index 2fc3da05786b..336960860597 100644
+--- a/pkgs/development/interpreters/trealla/default.nix
++++ b/pkgs/development/interpreters/trealla/default.nix
+@@ -16,13 +16,13 @@
+ assert lib.elem lineEditingLibrary [ "isocline" "readline" ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "trealla";
+-  version = "2.23.35";
++  version = "2.23.48";
+ 
+   src = fetchFromGitHub {
+     owner = "trealla-prolog";
+     repo = "trealla";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-yCVBjxO9tEKlyWo6RlK4EdyUxCkxp0z2EzJ2np0xOUU=";
++    hash = "sha256-uL8nRVzb/PxrVvIQYRUkePTZIM8DBnc8eAU/2yfDNuQ=";
+   };
+ 
+   postPatch = ''
+@@ -41,9 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional enableSSL openssl
+     ++ lib.optional (lineEditingLibrary == "readline") readline;
+ 
+-  checkInputs = lib.optionals finalAttrs.doCheck [ valgrind ];
++  nativeCheckInputs = lib.optionals finalAttrs.doCheck [ valgrind ];
+ 
+-  dontConfigure = true;
++  strictDeps = true;
+ 
+   makeFlags = [
+     "GIT_VERSION=\"v${finalAttrs.version}\""
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "test"
+   ] ++ lib.optional checkLeaks "leaks";
+ 
+-  meta =  {
++  meta = {
+     homepage = "https://trealla-prolog.github.io/trealla/";
+     description = "A compact, efficient Prolog interpreter written in ANSI C";
+     longDescription = ''
