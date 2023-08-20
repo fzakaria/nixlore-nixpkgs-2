@@ -1,17 +1,32 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4: No HDMI console output after upgrade from 21.11 ceaca998029
-Date: Wed, 16 Aug 2023 01:38:09 +0000
-Message-ID: <179701.c1679841489@nixpkgs.nixlore.dev>
-In-Reply-To: <179701@nixpkgs.nixlore.dev>
-References: <179701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openocd-rp2040: init at version 0.12.0
+Date: Sun, 20 Aug 2023 18:58:41 +0000
+Message-ID: <179713.rc1299421431@nixpkgs.nixlore.dev>
+In-Reply-To: <179713.patch.954971826364@nixpkgs.nixlore.dev>
+References: <179713@nixpkgs.nixlore.dev> <179713.patch.954971826364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179701#issuecomment-1679841489
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179713#discussion_r1299421431
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One other alternative is using GitHub Actions to build the image. This is example is for a Pi 3 but builds an image and uploads it as a release artifact: https://github.com/n8henrie/nixos-btrfs-pi
+> diff --git a/pkgs/development/embedded/openocd-rp2040/default.nix b/pkgs/development/embedded/openocd-rp2040/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    longDescription = ''
+> +      This is a fork of OpenOCD by Raspberry Pi,
+> +      which brings support to the rp2040 microcontroller.
+> +    '';
+> +    homepage = "https://github.com/raspberrypi/openocd";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ lu15w1r7h ];
+> +    platforms = platforms.unix;
 
-Similar idea but builds an x86_64 NixOS rescue image that I can download from anywhere and throw on a USB: https://github.com/n8henrie/nixos-rescue
+Darwin is also a unix platform so you will have to limit it to 
+```suggestion
+    platforms = platforms.linux;
+```
+
+should be good to go after that.
