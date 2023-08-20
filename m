@@ -1,38 +1,73 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timetagger_cli: init at 23.8.3
-Date: Sun, 20 Aug 2023 13:18:05 +0000
-Message-ID: <250346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timetagger_cli: init at 23.8.3
+Date: Sun, 20 Aug 2023 13:18:06 +0000
+Message-ID: <250346.patch.0cbe9ce37cc6@nixpkgs.nixlore.dev>
+In-Reply-To: <250346@nixpkgs.nixlore.dev>
+References: <250346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250346/commits/0cbe9ce37cc6f25e2aa40443541e3148ecac2500
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250346
-base-commit: 260d7d11c58b5099d4aab5c022b14d1156275331
+ pkgs/tools/misc/timetagger_cli/default.nix | 33 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/misc/timetagger_cli/default.nix
+
+diff --git a/pkgs/tools/misc/timetagger_cli/default.nix b/pkgs/tools/misc/timetagger_cli/default.nix
+new file mode 100644
+index 000000000000..38b0cc88bb1e
+--- /dev/null
++++ b/pkgs/tools/misc/timetagger_cli/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "timetagger_cli";
++  version = "23.8.3";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "almarklein";
++    repo = "timetagger_cli";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-vOpwMR7/EGf/l5KvlHn7mQ1vGGZ1Whd5x2uxLV9nCbk=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    requests
++    toml
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Track your time from the command-line ";
++    homepage = "https://github.com/almarklein/timetagger_cli";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 967684213078..37a318530c94 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13681,6 +13681,8 @@ with pkgs;
+ 
+   timetagger = callPackage ../servers/timetagger { };
+ 
++  timetagger_cli = callPackage ../tools/misc/timetagger_cli { };
++
+   timezonemap = callPackage ../development/libraries/timezonemap { };
+ 
+   tzupdate = callPackage ../applications/misc/tzupdate { };
