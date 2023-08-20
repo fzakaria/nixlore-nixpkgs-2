@@ -1,32 +1,15 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "liketechnik" <liketechnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/misc/vial/default.nix
-Date: Sun, 20 Aug 2023 14:55:49 +0000
-Message-ID: <250367.patch.a1b9505d43cd@nixpkgs.nixlore.dev>
-In-Reply-To: <250367@nixpkgs.nixlore.dev>
-References: <250367@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ripgrep-all
+Date: Sun, 20 Aug 2023 14:57:52 +0000
+Message-ID: <250306.c1685305493@nixpkgs.nixlore.dev>
+In-Reply-To: <250306@nixpkgs.nixlore.dev>
+References: <250306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250367/commits/a1b9505d43cd7932c7a24d57296e5054e5d9260c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250306#issuecomment-1685305493
+X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/tools/misc/vial/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/vial/default.nix b/pkgs/tools/misc/vial/default.nix
-index 827a27cb5fea..1da7612968ae 100644
---- a/pkgs/tools/misc/vial/default.nix
-+++ b/pkgs/tools/misc/vial/default.nix
-@@ -6,7 +6,7 @@ let
- 
-   src = fetchurl {
-     url = "https://github.com/vial-kb/vial-gui/releases/download/v${version}/${pname}-v${version}-x86_64.AppImage";
--    sha256 = "sha256-IvOjwboxc3KRKUMXW3dWoHMy8Oh7NGsu0GIJcLZ6WR8=";
-+    hash = "sha256-IvOjwboxc3KRKUMXW3dWoHMy8Oh7NGsu0GIJcLZ6WR8=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit name src; };
+And I just checked, the [probably most relevant change](https://github.com/phiresky/ripgrep-all/commit/020000cc77d0d63c5a7b2871e6f22550b4dbc1a0#diff-2ed052dd4f13ac4841c1e3377b4c100faa9330c26d7ccbc30f971f3f87d9e30cL92) (which changes the options passed to pandoc, I believe from skimming the diff), cannot be applied stand-alone either, since the file does not exist in 0.9.6, which nixpkgs ships :(
