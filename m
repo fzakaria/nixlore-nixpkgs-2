@@ -1,31 +1,31 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] fixup! nixos/modules: Add timetagger service
-Date: Sun, 20 Aug 2023 13:39:22 +0000
-Message-ID: <250356.patch.6843a398fac8@nixpkgs.nixlore.dev>
-In-Reply-To: <250356@nixpkgs.nixlore.dev>
-References: <250356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
+Date: Sun, 20 Aug 2023 13:40:59 +0000
+Message-ID: <250352.rc1299379704@nixpkgs.nixlore.dev>
+In-Reply-To: <250352.patch.34a465b74255@nixpkgs.nixlore.dev>
+References: <250352@nixpkgs.nixlore.dev> <250352.patch.34a465b74255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250356/commits/6843a398fac8a1e204d8606e6064067ea2ea6a0d
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#discussion_r1299379704
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/timetagger.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -23,7 +23,18 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
+> [...]
+>  ## Quick Start to Adding a Package
+>  
+> -To add a package to Nixpkgs:
+> +Each new package has a cost for the maintainers, Hydra and users downloading
+> +Nixpkgs. Before adding a new package, please consider the following questions:
+> +* Does the package have a release?
+> +* How realistic is it that it will be used by other people?
+> +* Are you going to maintain the package?
 
-diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
-index dd7ecb596c3b..4e4a8591f1a3 100644
---- a/nixos/modules/services/web-apps/timetagger.nix
-+++ b/nixos/modules/services/web-apps/timetagger.nix
-@@ -49,7 +49,7 @@ in {
-         RuntimeDirectoryPreserve = true;
- 
-         Environment = {
--          TIMETAGGER_BIND = "${cfg.address}:${cfg.port}";
-+          TIMETAGGER_BIND = "${cfg.address}:${toString cfg.port}";
-         };
- 
-         ExecStart = "${cfg.packages}/bin/timetagger start";
+Wondering if we should specify a timeframe here, like
+
+```suggestion
+* Are you going to keep maintaining the package at least 6 months from today?
+```
