@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geos: pull upstream fix for gcc-13 build failure
-Date: Sun, 20 Aug 2023 11:13:30 +0000
-Message-ID: <250334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geos: pull upstream fix for gcc-13 build failure
+Date: Sun, 20 Aug 2023 11:13:31 +0000
+Message-ID: <250334.patch.2a3e20abeb14@nixpkgs.nixlore.dev>
+In-Reply-To: <250334@nixpkgs.nixlore.dev>
+References: <250334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250334/commits/2a3e20abeb14861b62d5d3b459573d5658c603d7
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,30 +22,35 @@ Without the change build against `gcc-13` fails as:
     /build/geos-3.11.2/include/geos/shape/fractal/HilbertEncoder.h:21:1: note: 'uint32_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
        20 | #include <vector>
       +++ |+#include <cstdint>
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250334
-base-commit: a7d879336e5d7892ccdc1c8aa0f82f9f821da91e
+ pkgs/development/libraries/geos/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/libraries/geos/default.nix b/pkgs/development/libraries/geos/default.nix
+index 49dc54c20fd5..5c2369cf4410 100644
+--- a/pkgs/development/libraries/geos/default.nix
++++ b/pkgs/development/libraries/geos/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchurl
++, fetchpatch
+ , stdenv
+ , testers
+ , cmake
+@@ -14,6 +15,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-sfB3ZpSBxaPmKv/EnpbrBvKBmHpdNv2rIlIX5bgl5Mw=";
+   };
+ 
++  patches = [
++    # Pull upstream fix of `gcc-13` build failure:
++    #   https://github.com/libgeos/geos/pull/805
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/libgeos/geos/commit/bea3188be44075034fd349f5bb117c943bdb7fb1.patch";
++      hash = "sha256-dQT3Hf9YJchgjon/r46TLIXXbE6C0ZnewyvfYJea4jM=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   doCheck = true;
