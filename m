@@ -1,19 +1,50 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "Nadir Ishiguro" <nadir-yttrium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ripgrep-all
+Subject: [PATCH 1/1] rdiff-backup: 2.0.5 -> 2.2.5
 Date: Sun, 20 Aug 2023 15:11:14 +0000
-Message-ID: <250306.c1685308474@nixpkgs.nixlore.dev>
-In-Reply-To: <250306@nixpkgs.nixlore.dev>
-References: <250306@nixpkgs.nixlore.dev>
+Message-ID: <250370.patch.200009610a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <250370@nixpkgs.nixlore.dev>
+References: <250370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250306#issuecomment-1685308474
-X-GitHub-Login: liketechnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250370/commits/200009610a4add0c79ca075b63d149f886b95c6c
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub won't let me upload it here, so here's a [gist for a minimalist version of the original commit](https://gist.githubusercontent.com/liketechnik/2be6df2fa77728239d545a0d155afcc4/raw/4d5cf1afe207315f999db06f0cb4b5b816150b38/0001-fix-adapters-pandoc-adjust-flag-for-requesting-atx-h.patch). That patch can be applied to the 0.9.6 version and allows the tests to pass again. 
-
+Changelog: https://github.com/rdiff-backup/rdiff-backup/blob/master/CHANGELOG.adoc
 ---
+ pkgs/tools/backup/rdiff-backup/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-Does this approach sound feasible to you? I would open a PR then...
+diff --git a/pkgs/tools/backup/rdiff-backup/default.nix b/pkgs/tools/backup/rdiff-backup/default.nix
+index 5892ddbe0106..654306f873b9 100644
+--- a/pkgs/tools/backup/rdiff-backup/default.nix
++++ b/pkgs/tools/backup/rdiff-backup/default.nix
+@@ -6,22 +6,18 @@ let
+ in
+ pypkgs.buildPythonApplication rec {
+   pname = "rdiff-backup";
+-  version = "2.0.5";
++  version = "2.2.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-VNFgOOYgFO2RbHHIMDsH0vphpqaAOMoYn8LTFTSw84s=";
++    sha256 = "sha256-huKCa3hOw+pO8YfZNu5fFSd0IsQHfvoBVu9n4xOeoI4=";
+   };
+ 
+-  # pkg_resources fails to find the version and then falls back to "DEV"
+-  postPatch = ''
+-    substituteInPlace src/rdiff_backup/Globals.py \
+-      --replace 'version = "DEV"' 'version = "${version}"'
+-  '';
++  nativeBuildInputs = with pypkgs; [ setuptools-scm ];
+ 
+   buildInputs = [ librsync ];
+ 
+-  nativeBuildInputs = with pypkgs; [ setuptools-scm ];
++  propagatedBuildInputs = with pypkgs; [ pyyaml ];
+ 
+   # no tests from pypi
+   doCheck = false;
