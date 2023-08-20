@@ -1,17 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] maintainers: document expectations
-Date: Sun, 20 Aug 2023 16:14:20 +0000
-Message-ID: <250344.c1685322001@nixpkgs.nixlore.dev>
-In-Reply-To: <250344@nixpkgs.nixlore.dev>
-References: <250344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mus: init at 0.1.0
+Date: Sun, 20 Aug 2023 16:16:02 +0000
+Message-ID: <250375.c1685322329@nixpkgs.nixlore.dev>
+In-Reply-To: <250375@nixpkgs.nixlore.dev>
+References: <250375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#issuecomment-1685322001
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250375#issuecomment-1685322329
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd not go that far. For this PR we should only try to formalize a formal understanding of the role & the responsibilities and not discuss technical solutions for (arguably) social issues.
+Result of `nixpkgs-review pr 250375` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm fine with that but then we should probably make the timeframe less specific for example writing something like package updates should be performed in a timely manner. I think the issue in this case is not just social since there are other reasons for people to not update stuff like f.e. death so some kind of automation that sends a ping after $months seems like a sensible thing.
+  1 package built:
+
+- mus
