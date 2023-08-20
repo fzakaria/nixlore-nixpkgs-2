@@ -1,17 +1,15 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ripgrep-all
-Date: Sun, 20 Aug 2023 08:17:31 +0000
-Message-ID: <250306.c1685221695@nixpkgs.nixlore.dev>
-In-Reply-To: <250306@nixpkgs.nixlore.dev>
-References: <250306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] jhead: 3.06.0.1 -> 3.08
+Date: Sun, 20 Aug 2023 08:20:00 +0000
+Message-ID: <250311.c1685222239@nixpkgs.nixlore.dev>
+In-Reply-To: <250311@nixpkgs.nixlore.dev>
+References: <250311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250306#issuecomment-1685221695
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250311#issuecomment-1685222239
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Updating ripgrep-all to the latest version should fix this, the release in nixpkgs is from 2020-05-19.
-
-Upstream hasn't released a more recent version, fwiw. Probably best to cherry-pick the patch?
+@GrahamcOfBorg build jhead
