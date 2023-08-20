@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Netbox added keycloakClientSecret Option
-Date: Sun, 20 Aug 2023 15:13:57 +0000
-Message-ID: <250225.rc1299393677@nixpkgs.nixlore.dev>
+Date: Sun, 20 Aug 2023 15:14:36 +0000
+Message-ID: <250225.rc1299393733@nixpkgs.nixlore.dev>
 In-Reply-To: <250225.patch.f50e8029cbaf@nixpkgs.nixlore.dev>
 References: <250225@nixpkgs.nixlore.dev> <250225.patch.f50e8029cbaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250225#discussion_r1299393677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250225#discussion_r1299393733
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +    keycloakClientSecret = mkOption
 > +      {
 > +        type = types.path;
+> +        default = "";
 
 ```suggestion
-        type = with types; nullOr path;
+        default = null;
 ```
