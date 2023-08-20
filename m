@@ -1,40 +1,81 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] khoj: 0.3.0 -> 0.11.1
-Date: Sun, 20 Aug 2023 16:29:08 +0000
-Message-ID: <250380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.gpt4all: init at 1.0.8
+Date: Sun, 20 Aug 2023 16:29:09 +0000
+Message-ID: <250380.patch.a76c983a21a1@nixpkgs.nixlore.dev>
+In-Reply-To: <250380@nixpkgs.nixlore.dev>
+References: <250380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250380/commits/a76c983a21a11a5b394f2d3a959472095ca73919
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Should be merged after #249553.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250380
-base-commit: a4832e490d62bdb1e60cab751a9ae38b4431934e
+ .../python-modules/gpt4all/default.nix        | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gpt4all/default.nix
+
+diff --git a/pkgs/development/python-modules/gpt4all/default.nix b/pkgs/development/python-modules/gpt4all/default.nix
+new file mode 100644
+index 000000000000..aa4626265f28
+--- /dev/null
++++ b/pkgs/development/python-modules/gpt4all/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, requests
++, tqdm
++}:
++
++buildPythonPackage rec {
++  pname = "gpt4all";
++  version = "1.0.8";
++  format = "wheel";
++
++  disabled = pythonOlder "3.8";
++
++  src = let
++    system = {
++      "x86_64-linux" = {
++        name = "x86_64";
++        hash = "sha256-lrX44Tl4TZzhGuosttOdeGaUPXy1dJF69I7KTMyzGhI=";
++      };
++    }.${stdenv.system} or (throw "Unsupported system");
++  in fetchPypi {
++    inherit pname format version;
++    inherit (system) hash;
++    platform = "manylinux1_${system.name}";
++    python = "py3";
++  };
++
++  nativeBuildInputs = [
++    requests
++    tqdm
++  ];
++
++  meta = with lib; {
++    description = "Python bindings for GPT4All";
++    homepage = "https://gpt4all.io";
++    license = licenses.zpl21;
++    maintainers = with maintainers; [ bbigras ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ae5a5da09ff4..bbb6fe2648ee 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4474,6 +4474,8 @@ self: super: with self; {
+ 
+   gpustat = callPackage ../development/python-modules/gpustat { };
+ 
++  gpt4all = callPackage ../development/python-modules/gpt4all { };
++
+   gpxpy = callPackage ../development/python-modules/gpxpy { };
+ 
+   gpy = callPackage ../development/python-modules/gpy { };
