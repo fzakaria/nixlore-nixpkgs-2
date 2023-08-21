@@ -1,39 +1,41 @@
-From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
+From: =?utf-8?q?=C5=A0imon_Brandner?= <simon.bra.ag@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geogebra6: 6-0-785-0 -> 6-0-794-0
-Date: Mon, 21 Aug 2023 19:45:34 +0000
-Message-ID: <250600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geogebra6: 6-0-785-0 -> 6-0-794-0
+Date: Mon, 21 Aug 2023 19:45:35 +0000
+Message-ID: <250600.patch.4920a168dc96@nixpkgs.nixlore.dev>
+In-Reply-To: <250600@nixpkgs.nixlore.dev>
+References: <250600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250600/commits/4920a168dc96f1ea8cc94768f03c8fece6358391
 X-GitHub-Login: SimonBrandner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update Geogebra 6 to `6-0-794-0`
-
-Fixes https://github.com/NixOS/nixpkgs/issues/250594
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Šimon Brandner <simon.bra.ag@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250600
-base-commit: 8bccf2aacd2cff75be189b37fa314144e8bd6c54
+ pkgs/applications/science/math/geogebra/geogebra6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
+index db066ea463175..4cfcb6debbe7a 100644
+--- a/pkgs/applications/science/math/geogebra/geogebra6.nix
++++ b/pkgs/applications/science/math/geogebra/geogebra6.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, unzip, fetchurl, electron, makeWrapper, geogebra }:
+ let
+   pname = "geogebra";
+-  version = "6-0-785-0";
++  version = "6-0-794-0";
+ 
+   srcIcon = geogebra.srcIcon;
+   desktopItem = geogebra.desktopItem;
+@@ -32,7 +32,7 @@ let
+         "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+         "https://web.archive.org/web/20230627211859/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+       ];
+-      hash = "sha256-Yv8pTCKkyM7XMUNV2Pcn/YxWo1MbOTNMQBFuJFhB/uE=";
++      hash = "sha256-sNCq1Xcx/Y5r+SIRiqQYcG9dVsfIC2Ef5KJf+tgfxC8=";
+     };
+ 
+     dontConfigure = true;
