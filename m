@@ -1,98 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.cerberus: 1.3.4 -> 1.3.5
-Date: Mon, 21 Aug 2023 18:49:31 +0000
-Message-ID: <250585.c1686854980@nixpkgs.nixlore.dev>
-In-Reply-To: <250585@nixpkgs.nixlore.dev>
-References: <250585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] nodePackages: drop broken ones
+Date: Mon, 21 Aug 2023 18:53:10 +0000
+Message-ID: <250592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250585#issuecomment-1686854980
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250592
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250585` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Most were marked broken in May 2020: https://github.com/NixOS/nixpkgs/commit/db062297cb47cb811021d527582d7a360ba1bd86
+Mdctl was marked broken in September 2022: https://github.com/NixOS/nixpkgs/commit/59911b6316fc4d2d7ecee2088d3c4f148ee9bbb5
 
-  80 packages built:
+## Description of changes
 
-- ansible (python310Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible.dist (python310Packages.ansible-core.dist)
-- ansible_2_13
-- ansible_2_13.dist
-- ansible_2_14
-- ansible_2_14.dist
-- kargo
-- kargo.dist
-- pyditz
-- pyditz.dist
-- python310Packages.ansible
-- python310Packages.ansible-compat
-- python310Packages.ansible-compat.dist
-- python310Packages.ansible-kernel
-- python310Packages.ansible-kernel.dist
-- python310Packages.ansible-runner
-- python310Packages.ansible-runner.dist
-- python310Packages.ansible-vault-rw
-- python310Packages.ansible-vault-rw.dist
-- python310Packages.ansible.dist
-- python310Packages.cerberus
-- python310Packages.cerberus.dist
-- python310Packages.deal
-- python310Packages.deal.dist
-- python310Packages.eve
-- python310Packages.eve.dist
-- python310Packages.icontract
-- python310Packages.icontract.dist
-- python310Packages.pylddwrap
-- python310Packages.pylddwrap.dist
-- python310Packages.pytest-ansible
-- python310Packages.pytest-ansible.dist
-- python310Packages.pytest-testinfra
-- python310Packages.pytest-testinfra.dist
-- python310Packages.riscof
-- python310Packages.riscof.dist
-- python310Packages.riscv-config
-- python310Packages.riscv-config.dist
-- ttp (python310Packages.ttp)
-- ttp.dist (python310Packages.ttp.dist)
-- python310Packages.vaa
-- python310Packages.vaa.dist
-- python311Packages.ansible
-- python311Packages.ansible-compat
-- python311Packages.ansible-compat.dist
-- python311Packages.ansible-core
-- python311Packages.ansible-core.dist
-- python311Packages.ansible-kernel
-- python311Packages.ansible-kernel.dist
-- python311Packages.ansible-runner
-- python311Packages.ansible-runner.dist
-- python311Packages.ansible-vault-rw
-- python311Packages.ansible-vault-rw.dist
-- python311Packages.ansible.dist
-- python311Packages.cerberus
-- python311Packages.cerberus.dist
-- python311Packages.deal
-- python311Packages.deal.dist
-- python311Packages.eve
-- python311Packages.eve.dist
-- python311Packages.icontract
-- python311Packages.icontract.dist
-- python311Packages.pylddwrap
-- python311Packages.pylddwrap.dist
-- python311Packages.pytest-ansible
-- python311Packages.pytest-ansible.dist
-- python311Packages.pytest-testinfra
-- python311Packages.pytest-testinfra.dist
-- python311Packages.riscof
-- python311Packages.riscof.dist
-- python311Packages.riscv-config
-- python311Packages.riscv-config.dist
-- python311Packages.ttp
-- python311Packages.ttp.dist
-- python311Packages.vaa
-- python311Packages.vaa.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250592
+base-commit: 1ae74bfb9aa3d775e4e3eb19db25875970f29fa4
