@@ -1,15 +1,15 @@
-From: "tavianator" <tavianator@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfs: 2.6.3 -> 3.0.1
-Date: Sun, 20 Aug 2023 15:38:32 +0000
-Message-ID: <244387.c1685314362@nixpkgs.nixlore.dev>
-In-Reply-To: <244387@nixpkgs.nixlore.dev>
-References: <244387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tint2: 17.0.2 -> 17.1.3, switch to fork, fix compatibility with glib >= 2.76
+Date: Mon, 21 Aug 2023 06:14:50 +0000
+Message-ID: <244547.c1685713549@nixpkgs.nixlore.dev>
+In-Reply-To: <244547@nixpkgs.nixlore.dev>
+References: <244547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244387#issuecomment-1685314362
-X-GitHub-Login: tavianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244547#issuecomment-1685713549
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing if https://github.com/NixOS/nixpkgs/pull/244387/checks?check_run_id=15192064238 hasn't started by now, it's not going to?
+Hmmm. This version itself segfaults on startup for me. Using the `o9000` version with the patch from [here](https://bbs.archlinux.org/viewtopic.php?pid=2090946#p2090946) works fine for me, I'll see if I can `git bisect` the issue later...
