@@ -1,42 +1,39 @@
-From: "thenbe" <thenbe@users.noreply.github.com>
+From: "nbe" <aleisa.naser@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-fzf-tab: 2023-05-19 -> 2023-06-11
-Date: Mon, 21 Aug 2023 17:23:35 +0000
-Message-ID: <250580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-fzf-tab: 2023-05-19 -> 2023-06-11
+Date: Mon, 21 Aug 2023 17:23:36 +0000
+Message-ID: <250580.patch.4f9e86116bc4@nixpkgs.nixlore.dev>
+In-Reply-To: <250580@nixpkgs.nixlore.dev>
+References: <250580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250580/commits/4f9e86116bc43c0657eb9770df811ba8eb17dc33
 X-GitHub-Login: thenbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Further info
-
-The most recent [update](https://github.com/NixOS/nixpkgs/commit/888717888db832c9193e75462656a1d7a5051c05) of this package was reusing the old contents. According to [this](https://ryantm.github.io/nixpkgs/builders/fetchers/), it was because the hash was not updated (only the `rev` was updated).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250580
-base-commit: c60346f790170f58d67773157bdc80698900cc2c
+ pkgs/shells/zsh/zsh-fzf-tab/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-fzf-tab/default.nix b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+index a173f8cbc506e..d84dc22335629 100644
+--- a/pkgs/shells/zsh/zsh-fzf-tab/default.nix
++++ b/pkgs/shells/zsh/zsh-fzf-tab/default.nix
+@@ -4,13 +4,13 @@ let
+   INSTALL_PATH="${placeholder "out"}/share/fzf-tab";
+ in stdenv.mkDerivation rec {
+   pname = "zsh-fzf-tab";
+-  version = "unstable-2023-05-19";
++  version = "unstable-2023-06-11";
+ 
+   src = fetchFromGitHub {
+     owner = "Aloxaf";
+     repo = "fzf-tab";
+-    rev = "5a81e13792a1eed4a03d2083771ee6e5b616b9ab";
+-    sha256 = "sha256-bIlnYKjjOC6h5/Gg7xBg+i2TBk+h82wmHgAJPhzMsek=";
++    rev = "c2b4aa5ad2532cca91f23908ac7f00efb7ff09c9";
++    sha256 = "sha256-gvZp8P3quOtcy1Xtt1LAW1cfZ/zCtnAmnWqcwrKel6w=";
+   };
+ 
+   strictDeps = true;
