@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.imagededup: init at 0.3.2
-Date: Fri, 18 Aug 2023 16:11:46 +0000
-Message-ID: <242522.merged.1692375106@nixpkgs.nixlore.dev>
-In-Reply-To: <242522@nixpkgs.nixlore.dev>
-References: <242522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] services/prometheus/exporters: add mysqld
+Date: Mon, 21 Aug 2023 08:09:56 +0000
+Message-ID: <242365.c1685858199@nixpkgs.nixlore.dev>
+In-Reply-To: <242365@nixpkgs.nixlore.dev>
+References: <242365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242522
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242365#issuecomment-1685858199
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06a21ebc4b37eb0a4c4f92b28866a2748baf984a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2571
