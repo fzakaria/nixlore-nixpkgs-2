@@ -1,19 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kicad.libraries.packages3d: reduce size to allow caching
-Date: Mon, 21 Aug 2023 06:21:25 +0000
-Message-ID: <248517.c1685719880@nixpkgs.nixlore.dev>
-In-Reply-To: <248517@nixpkgs.nixlore.dev>
-References: <248517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sparse: fix tests
+Date: Mon, 21 Aug 2023 10:54:18 +0000
+Message-ID: <248483.r1586732501@nixpkgs.nixlore.dev>
+In-Reply-To: <248483@nixpkgs.nixlore.dev>
+References: <248483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248517#issuecomment-1685719880
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248483#pullrequestreview-1586732501
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> kicad: remove kiwi maintainer
->
-> they're no longer active
+Approved.
 
-Nit: Commit message body (as opposed to the title) should be capitalized and punctuated.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
