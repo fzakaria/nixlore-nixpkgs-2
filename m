@@ -1,15 +1,15 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab-runner docker executor broken since golang 1.20.6
-Date: Mon, 21 Aug 2023 06:31:39 +0000
-Message-ID: <245365.c1685730123@nixpkgs.nixlore.dev>
-In-Reply-To: <245365@nixpkgs.nixlore.dev>
-References: <245365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.libretro-nestopia: init at 1.52.0.41
+Date: Mon, 21 Aug 2023 10:19:12 +0000
+Message-ID: <245367.merged.1692613152@nixpkgs.nixlore.dev>
+In-Reply-To: <245367@nixpkgs.nixlore.dev>
+References: <245367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245365#issuecomment-1685730123
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245367
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/249908 wasn't backported (yet?), so probably still an issue there.
+Merged into master as d3f00f8c1614faa7f0cdb041ded83406795817ce.
