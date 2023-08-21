@@ -1,32 +1,25 @@
-From: "K900" <me@0upti.me>
+From: "Foxboron" <Foxboron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] heroic: keep IPC namespace
-Date: Mon, 21 Aug 2023 07:33:55 +0000
-Message-ID: <250507.patch.b0e5c80cd64f@nixpkgs.nixlore.dev>
-In-Reply-To: <250507@nixpkgs.nixlore.dev>
-References: <250507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
+Date: Mon, 21 Aug 2023 07:39:17 +0000
+Message-ID: <250352.rc1299723494@nixpkgs.nixlore.dev>
+In-Reply-To: <250352.rc1299445040@nixpkgs.nixlore.dev>
+References: <250352@nixpkgs.nixlore.dev> <250352.rc1299445040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250507/commits/b0e5c80cd64f145e384105195ba59f63f9b12122
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#discussion_r1299723494
+X-GitHub-Login: Foxboron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/heroic/fhsenv.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -23,7 +23,20 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
+>  
+>  ## Quick Start to Adding a Package
+>  
+> -To add a package to Nixpkgs:
+> +Each new package has a cost for the maintainers, Hydra and users downloading
+> +Nixpkgs. Before adding a new package, please consider the following questions:
+> +* Is the package ready for general use? For example, if the author(s) is/are working towards the first release, it is probably too early.
 
-diff --git a/pkgs/games/heroic/fhsenv.nix b/pkgs/games/heroic/fhsenv.nix
-index 40a8ea37efae..3979b2823926 100644
---- a/pkgs/games/heroic/fhsenv.nix
-+++ b/pkgs/games/heroic/fhsenv.nix
-@@ -12,6 +12,9 @@ buildFHSEnv {
-   # Many Wine and native games need 32-bit libraries.
-   multiArch = true;
- 
-+  # required by Electron
-+  unshareIpc = false;
-+
-   targetPkgs = pkgs: with pkgs; [
-     heroic-unwrapped
-     gamemode
+Generally there should be a "when in doubt, ask upstream" note somewhere.
