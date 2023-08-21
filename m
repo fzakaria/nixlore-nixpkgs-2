@@ -1,12 +1,12 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] gcc: if atLeast 10, use deduplicated version
-Date: Mon, 21 Aug 2023 05:51:30 +0000
-Message-ID: <250489.patch.c72e13604685@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] gcc: if atLeast 9, use deduplicated version
+Date: Mon, 21 Aug 2023 05:51:31 +0000
+Message-ID: <250489.patch.01902c7b4574@nixpkgs.nixlore.dev>
 In-Reply-To: <250489@nixpkgs.nixlore.dev>
 References: <250489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250489/commits/c72e136046856c960890e59ed0443e2fde1816e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250489/commits/01902c7b4574fc5ae446af88764c96137a87eabd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 ---
  ...thread-model-support-from-mcfgthread.patch | 306 ------------------
- pkgs/development/compilers/gcc/10/default.nix | 296 -----------------
- pkgs/development/compilers/gcc/default.nix    |  47 ++-
+ .../gcc/9/avoid-cycling-subreg-reloads.patch  | 261 ---------------
+ pkgs/development/compilers/gcc/9/default.nix  | 294 -----------------
+ ...ix-struct-redefinition-on-glibc-2.36.patch |  31 --
+ .../gcc/9/gcc9-asan-glibc-2.34.patch          |  70 ----
+ pkgs/development/compilers/gcc/default.nix    |  25 +-
  ...thread-model-support-from-mcfgthread.patch | 306 ++++++++++++++++++
+ .../9/avoid-cycling-subreg-reloads.patch      | 261 +++++++++++++++
+ ...ix-struct-redefinition-on-glibc-2.36.patch |  31 ++
+ .../gcc/patches/9/gcc9-asan-glibc-2.34.patch  |  70 ++++
  pkgs/top-level/all-packages.nix               |   1 +
- 5 files changed, 339 insertions(+), 617 deletions(-)
- delete mode 100644 pkgs/development/compilers/gcc/10/Added-mcf-thread-model-support-from-mcfgthread.patch
- delete mode 100644 pkgs/development/compilers/gcc/10/default.nix
- create mode 100644 pkgs/development/compilers/gcc/patches/10/Added-mcf-thread-model-support-from-mcfgthread.patch
+ 11 files changed, 685 insertions(+), 971 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/9/Added-mcf-thread-model-support-from-mcfgthread.patch
+ delete mode 100644 pkgs/development/compilers/gcc/9/avoid-cycling-subreg-reloads.patch
+ delete mode 100644 pkgs/development/compilers/gcc/9/default.nix
+ delete mode 100644 pkgs/development/compilers/gcc/9/fix-struct-redefinition-on-glibc-2.36.patch
+ delete mode 100644 pkgs/development/compilers/gcc/9/gcc9-asan-glibc-2.34.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/9/Added-mcf-thread-model-support-from-mcfgthread.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/9/avoid-cycling-subreg-reloads.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/9/fix-struct-redefinition-on-glibc-2.36.patch
+ create mode 100644 pkgs/development/compilers/gcc/patches/9/gcc9-asan-glibc-2.34.patch
 
-diff --git a/pkgs/development/compilers/gcc/10/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/10/Added-mcf-thread-model-support-from-mcfgthread.patch
+diff --git a/pkgs/development/compilers/gcc/9/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/9/Added-mcf-thread-model-support-from-mcfgthread.patch
 deleted file mode 100644
 index d9809e828f10..000000000000
---- a/pkgs/development/compilers/gcc/10/Added-mcf-thread-model-support-from-mcfgthread.patch
+--- a/pkgs/development/compilers/gcc/9/Added-mcf-thread-model-support-from-mcfgthread.patch
 +++ /dev/null
 @@ -1,306 +0,0 @@
 -From 86f2f767ddffd9f7c6f1470b987ae7b0d251b988 Mon Sep 17 00:00:00 2001
@@ -335,12 +347,279 @@ index d9809e828f10..000000000000
 --- 
 -2.17.0
 -
-diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
+diff --git a/pkgs/development/compilers/gcc/9/avoid-cycling-subreg-reloads.patch b/pkgs/development/compilers/gcc/9/avoid-cycling-subreg-reloads.patch
 deleted file mode 100644
-index 0ab4819107f9..000000000000
---- a/pkgs/development/compilers/gcc/10/default.nix
+index 17a4e0a2447b..000000000000
+--- a/pkgs/development/compilers/gcc/9/avoid-cycling-subreg-reloads.patch
 +++ /dev/null
-@@ -1,296 +0,0 @@
+@@ -1,261 +0,0 @@
+-From 6001db79c477b03eacc7e7049560921fb54b7845 Mon Sep 17 00:00:00 2001
+-From: Richard Sandiford <richard.sandiford@arm.com>
+-Date: Mon, 7 Sep 2020 20:15:36 +0100
+-Subject: [PATCH] lra: Avoid cycling on certain subreg reloads [PR96796]
+-
+-This PR is about LRA cycling for a reload of the form:
+-
+-----------------------------------------------------------------------------
+-Changing pseudo 196 in operand 1 of insn 103 on equiv [r105:DI*0x8+r140:DI]
+-      Creating newreg=287, assigning class ALL_REGS to slow/invalid mem r287
+-      Creating newreg=288, assigning class ALL_REGS to slow/invalid mem r288
+-  103: r203:SI=r288:SI<<0x1+r196:DI#0
+-      REG_DEAD r196:DI
+-    Inserting slow/invalid mem reload before:
+-  316: r287:DI=[r105:DI*0x8+r140:DI]
+-  317: r288:SI=r287:DI#0
+-----------------------------------------------------------------------------
+-
+-The problem is with r287.  We rightly give it a broad starting class of
+-POINTER_AND_FP_REGS (reduced from ALL_REGS by preferred_reload_class).
+-However, we never make forward progress towards narrowing it down to
+-a specific choice of class (POINTER_REGS or FP_REGS).
+-
+-I think in practice we rely on two things to narrow a reload pseudo's
+-class down to a specific choice:
+-
+-(1) a restricted class is specified when the pseudo is created
+-
+-    This happens for input address reloads, where the class is taken
+-    from the target's chosen base register class.  It also happens
+-    for simple REG reloads, where the class is taken from the chosen
+-    alternative's constraints.
+-
+-(2) uses of the reload pseudo as a direct input operand
+-
+-    In this case get_reload_reg tries to reuse the existing register
+-    and narrow its class, instead of creating a new reload pseudo.
+-
+-However, neither occurs here.  As described above, r287 rightly
+-starts out with a wide choice of class, ultimately derived from
+-ALL_REGS, so we don't get (1).  And as the comments in the PR
+-explain, r287 is never used as an input reload, only the subreg is,
+-so we don't get (2):
+-
+-----------------------------------------------------------------------------
+-         Choosing alt 13 in insn 317:  (0) r  (1) w {*movsi_aarch64}
+-      Creating newreg=291, assigning class FP_REGS to r291
+-  317: r288:SI=r291:SI
+-    Inserting insn reload before:
+-  320: r291:SI=r287:DI#0
+-----------------------------------------------------------------------------
+-
+-IMO, in this case we should rely on the reload of r316 to narrow
+-down the class of r278.  Currently we do:
+-
+-----------------------------------------------------------------------------
+-         Choosing alt 7 in insn 316:  (0) r  (1) m {*movdi_aarch64}
+-      Creating newreg=289 from oldreg=287, assigning class GENERAL_REGS to r289
+-  316: r289:DI=[r105:DI*0x8+r140:DI]
+-    Inserting insn reload after:
+-  318: r287:DI=r289:DI
+----------------------------------------------------
+-
+-i.e. we create a new pseudo register r289 and give *that* pseudo
+-GENERAL_REGS instead.  This is because get_reload_reg only narrows
+-down the existing class for OP_IN and OP_INOUT, not OP_OUT.
+-
+-But if we have a reload pseudo in a reload instruction and have chosen
+-a specific class for the reload pseudo, I think we should simply install
+-it for OP_OUT reloads too, if the class is a subset of the existing class.
+-We will need to pick such a register whatever happens (for r289 in the
+-example above).  And as explained in the PR, doing this actually avoids
+-an unnecessary move via the FP registers too.
+-
+-The patch is quite aggressive in that it does this for all reload
+-pseudos in all reload instructions.  I wondered about reusing the
+-condition for a reload move in in_class_p:
+-
+-          INSN_UID (curr_insn) >= new_insn_uid_start
+-          && curr_insn_set != NULL
+-          && ((OBJECT_P (SET_SRC (curr_insn_set))
+-               && ! CONSTANT_P (SET_SRC (curr_insn_set)))
+-              || (GET_CODE (SET_SRC (curr_insn_set)) == SUBREG
+-                  && OBJECT_P (SUBREG_REG (SET_SRC (curr_insn_set)))
+-                  && ! CONSTANT_P (SUBREG_REG (SET_SRC (curr_insn_set)))))))
+-
+-but I can't really justify that on first principles.  I think we
+-should apply the rule consistently until we have a specific reason
+-for doing otherwise.
+-
+-gcc/
+-	PR rtl-optimization/96796
+-	* lra-constraints.c (in_class_p): Add a default-false
+-	allow_all_reload_class_changes_p parameter.  Do not treat
+-	reload moves specially when the parameter is true.
+-	(get_reload_reg): Try to narrow the class of an existing OP_OUT
+-	reload if we're reloading a reload pseudo in a reload instruction.
+-
+-gcc/testsuite/
+-	PR rtl-optimization/96796
+-	* gcc.c-torture/compile/pr96796.c: New test.
+----
+- gcc/lra-constraints.c                         | 54 ++++++++++++++----
+- gcc/testsuite/gcc.c-torture/compile/pr96796.c | 55 +++++++++++++++++++
+- 2 files changed, 99 insertions(+), 10 deletions(-)
+- create mode 100644 gcc/testsuite/gcc.c-torture/compile/pr96796.c
+-
+-diff --git a/gcc/lra-constraints.c b/gcc/lra-constraints.c
+-index 580da9c3ed6..161b721efb1 100644
+---- a/gcc/lra-constraints.c
+-+++ b/gcc/lra-constraints.c
+-@@ -236,12 +236,17 @@ get_reg_class (int regno)
+-    CL.  Use elimination first if REG is a hard register.  If REG is a
+-    reload pseudo created by this constraints pass, assume that it will
+-    be allocated a hard register from its allocno class, but allow that
+--   class to be narrowed to CL if it is currently a superset of CL.
+-+   class to be narrowed to CL if it is currently a superset of CL and
+-+   if either:
+-+
+-+   - ALLOW_ALL_RELOAD_CLASS_CHANGES_P is true or
+-+   - the instruction we're processing is not a reload move.
+- 
+-    If NEW_CLASS is nonnull, set *NEW_CLASS to the new allocno class of
+-    REGNO (reg), or NO_REGS if no change in its class was needed.  */
+- static bool
+--in_class_p (rtx reg, enum reg_class cl, enum reg_class *new_class)
+-+in_class_p (rtx reg, enum reg_class cl, enum reg_class *new_class,
+-+	    bool allow_all_reload_class_changes_p = false)
+- {
+-   enum reg_class rclass, common_class;
+-   machine_mode reg_mode;
+-@@ -266,7 +271,8 @@ in_class_p (rtx reg, enum reg_class cl, enum reg_class *new_class)
+- 	 typically moves that have many alternatives, and restricting
+- 	 reload pseudos for one alternative may lead to situations
+- 	 where other reload pseudos are no longer allocatable.  */
+--      || (INSN_UID (curr_insn) >= new_insn_uid_start
+-+      || (!allow_all_reload_class_changes_p
+-+	  && INSN_UID (curr_insn) >= new_insn_uid_start
+- 	  && curr_insn_set != NULL
+- 	  && ((OBJECT_P (SET_SRC (curr_insn_set))
+- 	       && ! CONSTANT_P (SET_SRC (curr_insn_set)))
+-@@ -598,13 +604,12 @@ canonicalize_reload_addr (rtx addr)
+-   return addr;
+- }
+- 
+--/* Create a new pseudo using MODE, RCLASS, ORIGINAL or reuse already
+--   created input reload pseudo (only if TYPE is not OP_OUT).  Don't
+--   reuse pseudo if IN_SUBREG_P is true and the reused pseudo should be
+--   wrapped up in SUBREG.  The result pseudo is returned through
+--   RESULT_REG.  Return TRUE if we created a new pseudo, FALSE if we
+--   reused the already created input reload pseudo.  Use TITLE to
+--   describe new registers for debug purposes.  */
+-+/* Create a new pseudo using MODE, RCLASS, ORIGINAL or reuse an existing
+-+   reload pseudo.  Don't reuse an existing reload pseudo if IN_SUBREG_P
+-+   is true and the reused pseudo should be wrapped up in a SUBREG.
+-+   The result pseudo is returned through RESULT_REG.  Return TRUE if we
+-+   created a new pseudo, FALSE if we reused an existing reload pseudo.
+-+   Use TITLE to describe new registers for debug purposes.  */
+- static bool
+- get_reload_reg (enum op_type type, machine_mode mode, rtx original,
+- 		enum reg_class rclass, bool in_subreg_p,
+-@@ -616,6 +621,35 @@ get_reload_reg (enum op_type type, machine_mode mode, rtx original,
+- 
+-   if (type == OP_OUT)
+-     {
+-+      /* Output reload registers tend to start out with a conservative
+-+	 choice of register class.  Usually this is ALL_REGS, although
+-+	 a target might narrow it (for performance reasons) through
+-+	 targetm.preferred_reload_class.  It's therefore quite common
+-+	 for a reload instruction to require a more restrictive class
+-+	 than the class that was originally assigned to the reload register.
+-+
+-+	 In these situations, it's more efficient to refine the choice
+-+	 of register class rather than create a second reload register.
+-+	 This also helps to avoid cycling for registers that are only
+-+	 used by reload instructions.  */
+-+      if (REG_P (original)
+-+	  && (int) REGNO (original) >= new_regno_start
+-+	  && INSN_UID (curr_insn) >= new_insn_uid_start
+-+	  && in_class_p (original, rclass, &new_class, true))
+-+	{
+-+	  unsigned int regno = REGNO (original);
+-+	  if (lra_dump_file != NULL)
+-+	    {
+-+	      fprintf (lra_dump_file, "	 Reuse r%d for output ", regno);
+-+	      dump_value_slim (lra_dump_file, original, 1);
+-+	    }
+-+	  if (new_class != lra_get_allocno_class (regno))
+-+	    lra_change_class (regno, new_class, ", change to", false);
+-+	  if (lra_dump_file != NULL)
+-+	    fprintf (lra_dump_file, "\n");
+-+	  *result_reg = original;
+-+	  return false;
+-+	}
+-       *result_reg
+- 	= lra_create_new_reg_with_unique_value (mode, original, rclass, title);
+-       return true;
+-diff --git a/gcc/testsuite/gcc.c-torture/compile/pr96796.c b/gcc/testsuite/gcc.c-torture/compile/pr96796.c
+-new file mode 100644
+-index 00000000000..8808e62fe77
+---- /dev/null
+-+++ b/gcc/testsuite/gcc.c-torture/compile/pr96796.c
+-@@ -0,0 +1,55 @@
+-+/* { dg-additional-options "-fcommon" } */
+-+
+-+struct S0 {
+-+  signed f0 : 8;
+-+  unsigned f1;
+-+  unsigned f4;
+-+};
+-+struct S1 {
+-+  long f3;
+-+  char f4;
+-+} g_3_4;
+-+
+-+int g_5, func_1_l_32, func_50___trans_tmp_31;
+-+static struct S0 g_144, g_834, g_1255, g_1261;
+-+
+-+int g_273[120] = {};
+-+int *g_555;
+-+char **g_979;
+-+static int g_1092_0;
+-+static int g_1193;
+-+int safe_mul_func_int16_t_s_s(int si1, int si2) { return si1 * si2; }
+-+static struct S0 *func_50();
+-+int func_1() { func_50(g_3_4, g_5, func_1_l_32, 8, 3); }
+-+void safe_div_func_int64_t_s_s(int *);
+-+void safe_mod_func_uint32_t_u_u(struct S0);
+-+struct S0 *func_50(int p_51, struct S0 p_52, struct S1 p_53, int p_54,
+-+                   int p_55) {
+-+  int __trans_tmp_30;
+-+  char __trans_tmp_22;
+-+  short __trans_tmp_19;
+-+  long l_985_1;
+-+  long l_1191[8];
+-+  safe_div_func_int64_t_s_s(g_273);
+-+  __builtin_printf((char*)g_1261.f4);
+-+  safe_mod_func_uint32_t_u_u(g_834);
+-+  g_144.f0 += 1;
+-+  for (;;) {
+-+    struct S1 l_1350 = {&l_1350};
+-+    for (; p_53.f3; p_53.f3 -= 1)
+-+      for (; g_1193 <= 2; g_1193 += 1) {
+-+        __trans_tmp_19 = safe_mul_func_int16_t_s_s(l_1191[l_985_1 + p_53.f3],
+-+                                                   p_55 % (**g_979 = 10));
+-+        __trans_tmp_22 = g_1255.f1 * p_53.f4;
+-+        __trans_tmp_30 = __trans_tmp_19 + __trans_tmp_22;
+-+        if (__trans_tmp_30)
+-+          g_1261.f0 = p_51;
+-+        else {
+-+          g_1255.f0 = p_53.f3;
+-+          int *l_1422 = g_834.f0 = g_144.f4 != (*l_1422)++ > 0 < 0 ^ 51;
+-+          g_555 = ~0;
+-+          g_1092_0 |= func_50___trans_tmp_31;
+-+        }
+-+      }
+-+  }
+-+}
+--- 
+-2.18.4
+-
+diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
+deleted file mode 100644
+index d08de2a5b79c..000000000000
+--- a/pkgs/development/compilers/gcc/9/default.nix
++++ /dev/null
+@@ -1,294 +0,0 @@
 -{ lib, stdenv, targetPackages, fetchurl, fetchpatch, noSysDirs
 -, langC ? true, langCC ? true, langFortran ? false
 -, langAda ? false
@@ -367,11 +646,15 @@ index 0ab4819107f9..000000000000
 -, threadsCross ? null # for MinGW
 -, withoutTargetLibc ? false
 -, gnused ? null
--, cloog ? null # unused; just for compat with gcc4, as we override the parameter on some places
+-, cloog # unused; just for compat with gcc4, as we override the parameter on some places
 -, buildPackages
--, libxcrypt
 -, callPackage
 -}:
+-
+-# Note: this package is used for bootstrapping fetchurl, and thus
+-# cannot use fetchpatch! All mutable patches (generated by GitHub or
+-# cgit) that are needed here should be included directly in Nixpkgs as
+-# files.
 -
 -# Make sure we get GNU sed.
 -assert stdenv.buildPlatform.isDarwin -> gnused != null;
@@ -390,17 +673,19 @@ index 0ab4819107f9..000000000000
 -with lib;
 -with builtins;
 -
--let majorVersion = "10";
+-let majorVersion = "9";
 -    version = "${majorVersion}.5.0";
 -
 -    inherit (stdenv) buildPlatform hostPlatform targetPlatform;
 -
 -    patches = [
+-      ./fix-struct-redefinition-on-glibc-2.36.patch
 -      # Fix https://gcc.gnu.org/bugzilla/show_bug.cgi?id=80431
 -      ../fix-bug-80431.patch
 -    ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
+-      ++ optional targetPlatform.isNetBSD ../libstdc++-netbsd-ctypes.patch
 -      ++ optional noSysDirs ../no-sys-dirs.patch
--      ++ optional noSysDirs ../no-sys-dirs-riscv.patch
+-      ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv-gcc9.patch
 -      /* ++ optional (hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
 -        url = "https://git.busybox.net/buildroot/plain/package/gcc/${version}/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
 -        sha256 = ""; # TODO: uncomment and check hash when available.
@@ -412,11 +697,7 @@ index 0ab4819107f9..000000000000
 -
 -      # Obtain latest patch with ../update-mcfgthread-patches.sh
 -      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
--
--      ++ optional (buildPlatform.system == "aarch64-darwin" && targetPlatform != buildPlatform) (fetchpatch {
--        url = "https://raw.githubusercontent.com/richard-vd/musl-cross-make/5e9e87f06fc3220e102c29d3413fbbffa456fcd6/patches/gcc-${version}/0008-darwin-aarch64-self-host-driver.patch";
--        sha256 = "sha256-XtykrPd5h/tsnjY1wGjzSOJ+AyyNLsfnjuOZ5Ryq9vA=";
--      });
+-      ;
 -
 -    /* Cross-gcc settings (build == host != target) */
 -    crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
@@ -436,7 +717,7 @@ index 0ab4819107f9..000000000000
 -        stageNameAddon
 -        crossNameAddon
 -      ;
--      # inherit generated with 'nix eval --json --impure --expr "with import ./. {}; lib.attrNames (lib.functionArgs gcc10.cc.override)" | jq '.[]' --raw-output'
+-      # inherit generated with 'nix eval --json --impure --expr "with import ./. {}; lib.attrNames (lib.functionArgs gcc9.cc.override)" | jq '.[]' --raw-output'
 -      inherit
 -        binutils
 -        buildPackages
@@ -465,7 +746,6 @@ index 0ab4819107f9..000000000000
 -        lib
 -        libcCross
 -        libmpc
--        libxcrypt
 -        mpfr
 -        name
 -        noSysDirs
@@ -492,7 +772,7 @@ index 0ab4819107f9..000000000000
 -
 -  src = fetchurl {
 -    url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
--    hash = "sha256-JRCVQ/30bzl8NHtdi3osflaUpaUczkucbh6opxyjB8E=";
+-    sha256 = "13ygjmd938m0wmy946pxdhz9i1wq7z4w10l6pvidak0xxxj9yxi7";
 -  };
 -
 -  inherit patches;
@@ -546,13 +826,12 @@ index 0ab4819107f9..000000000000
 -            sed -i gcc/config/linux.h -e '1i#undef LOCAL_INCLUDE_DIR'
 -        ''
 -        ))
--      )
+-    )
 -      + lib.optionalString targetPlatform.isAvr ''
--            makeFlagsArray+=(
--               '-s' # workaround for hitting hydra log limit
--               'LIMITS_H_TEST=false'
--            )
--          '';
+-          makeFlagsArray+=(
+-             'LIMITS_H_TEST=false'
+-          )
+-        '';
 -
 -  inherit noSysDirs staticCompiler withoutTargetLibc
 -    libcCross crossMingw;
@@ -562,9 +841,7 @@ index 0ab4819107f9..000000000000
 -
 -  NIX_LDFLAGS = lib.optionalString  hostPlatform.isSunOS "-lm";
 -
--  preConfigure = (callFile ../common/pre-configure.nix { }) + ''
--    ln -sf ${libxcrypt}/include/crypt.h libsanitizer/sanitizer_common/crypt.h
--  '';
+-  preConfigure = callFile ../common/pre-configure.nix { };
 -
 -  dontDisableStatic = true;
 -
@@ -616,7 +893,7 @@ index 0ab4819107f9..000000000000
 -  };
 -
 -  enableParallelBuilding = true;
--  inherit enableMultilib enableShared;
+-  inherit enableShared enableMultilib;
 -
 -  meta = {
 -    inherit (callFile ../common/meta.nix { })
@@ -629,153 +906,212 @@ index 0ab4819107f9..000000000000
 -    ;
 -    badPlatforms = [ "aarch64-darwin" ];
 -  };
--
 -}
 -
+-
 -// optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
--))
--[
+-)
+-) [
 -  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc enableShared; })
 -]
+diff --git a/pkgs/development/compilers/gcc/9/fix-struct-redefinition-on-glibc-2.36.patch b/pkgs/development/compilers/gcc/9/fix-struct-redefinition-on-glibc-2.36.patch
+deleted file mode 100644
+index 5b4abfd02e0b..000000000000
+--- a/pkgs/development/compilers/gcc/9/fix-struct-redefinition-on-glibc-2.36.patch
++++ /dev/null
+@@ -1,31 +0,0 @@
+-Derived from ../11/fix-struct-redefinition-on-glibc-2.36.patch (upstream commit d2356ebb0084a0d80dbfe33040c9afe938c15d19)
+-
+-diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
+-index e8fce8a02..cb1ac806e 100644
+---- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
+-+++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
+-@@ -65,7 +65,9 @@
+- #include <sys/vt.h>
+- #include <linux/cdrom.h>
+- #include <linux/fd.h>
+-+#if SANITIZER_ANDROID
+- #include <linux/fs.h>
+-+#endif
+- #include <linux/hdreg.h>
+- #include <linux/input.h>
+- #include <linux/ioctl.h>
+-@@ -846,10 +848,10 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
+-   unsigned IOCTL_EVIOCGPROP = IOCTL_NOT_PRESENT;
+-   unsigned IOCTL_EVIOCSKEYCODE_V2 = IOCTL_NOT_PRESENT;
+- #endif
+--  unsigned IOCTL_FS_IOC_GETFLAGS = FS_IOC_GETFLAGS;
+--  unsigned IOCTL_FS_IOC_GETVERSION = FS_IOC_GETVERSION;
+--  unsigned IOCTL_FS_IOC_SETFLAGS = FS_IOC_SETFLAGS;
+--  unsigned IOCTL_FS_IOC_SETVERSION = FS_IOC_SETVERSION;
+-+  unsigned IOCTL_FS_IOC_GETFLAGS = _IOR('f', 1, long);
+-+  unsigned IOCTL_FS_IOC_GETVERSION = _IOR('v', 1, long);
+-+  unsigned IOCTL_FS_IOC_SETFLAGS = _IOW('f', 2, long);
+-+  unsigned IOCTL_FS_IOC_SETVERSION = _IOW('v', 2, long);
+-   unsigned IOCTL_GIO_CMAP = GIO_CMAP;
+-   unsigned IOCTL_GIO_FONT = GIO_FONT;
+-   unsigned IOCTL_GIO_UNIMAP = GIO_UNIMAP;
+diff --git a/pkgs/development/compilers/gcc/9/gcc9-asan-glibc-2.34.patch b/pkgs/development/compilers/gcc/9/gcc9-asan-glibc-2.34.patch
+deleted file mode 100644
+index 1aea1f9b18a1..000000000000
+--- a/pkgs/development/compilers/gcc/9/gcc9-asan-glibc-2.34.patch
++++ /dev/null
+@@ -1,70 +0,0 @@
+-From 3d0135bf3be416bbe2531dc763d19b749eb2b856 Mon Sep 17 00:00:00 2001
+-From: Jakub Jelinek <jakub@redhat.com>
+-Date: Sat, 17 Apr 2021 11:27:14 +0200
+-Subject: [PATCH] sanitizer: Fix asan against glibc 2.34 [PR100114]
+-
+-As mentioned in the PR, SIGSTKSZ is no longer a compile time constant in
+-glibc 2.34 and later, so
+-static const uptr kAltStackSize = SIGSTKSZ * 4;
+-needs dynamic initialization, but is used by a function called indirectly
+-from .preinit_array and therefore before the variable is constructed.
+-This results in using 0 size instead and all asan instrumented programs
+-die with:
+-==91==ERROR: AddressSanitizer failed to allocate 0x0 (0) bytes of SetAlternateSignalStack (error code: 22)
+-
+-Here is a cherry-pick from upstream to fix this.
+-
+-2021-04-17  Jakub Jelinek  <jakub@redhat.com>
+-
+-	PR sanitizer/100114
+-	* sanitizer_common/sanitizer_posix_libcdep.cc: Cherry-pick
+-	llvm-project revisions 82150606fb11d28813ae6da1101f5bda638165fe
+-	and b93629dd335ffee2fc4b9b619bf86c3f9e6b0023.
+-
+-(cherry picked from commit 950bac27d63c1c2ac3a6ed867692d6a13f21feb3)
+----
+- .../sanitizer_common/sanitizer_posix_libcdep.cc     | 13 ++++++++-----
+- 1 file changed, 8 insertions(+), 5 deletions(-)
+-
+-diff --git a/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cc b/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cc
+-index d2fd76a6d36..1917e29ced2 100644
+---- a/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cc
+-+++ b/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cc
+-@@ -169,7 +169,11 @@ bool SupportsColoredOutput(fd_t fd) {
+- 
+- #if !SANITIZER_GO
+- // TODO(glider): different tools may require different altstack size.
+--static const uptr kAltStackSize = SIGSTKSZ * 4;  // SIGSTKSZ is not enough.
+-+static uptr GetAltStackSize() {
+-+  // SIGSTKSZ is not enough.
+-+  static const uptr kAltStackSize = SIGSTKSZ * 4;
+-+  return kAltStackSize;
+-+}
+- 
+- void SetAlternateSignalStack() {
+-   stack_t altstack, oldstack;
+-@@ -180,10 +184,9 @@ void SetAlternateSignalStack() {
+-   // TODO(glider): the mapped stack should have the MAP_STACK flag in the
+-   // future. It is not required by man 2 sigaltstack now (they're using
+-   // malloc()).
+--  void* base = MmapOrDie(kAltStackSize, __func__);
+--  altstack.ss_sp = (char*) base;
+-+  altstack.ss_size = GetAltStackSize();
+-+  altstack.ss_sp = (char *)MmapOrDie(altstack.ss_size, __func__);
+-   altstack.ss_flags = 0;
+--  altstack.ss_size = kAltStackSize;
+-   CHECK_EQ(0, sigaltstack(&altstack, nullptr));
+- }
+- 
+-@@ -191,7 +194,7 @@ void UnsetAlternateSignalStack() {
+-   stack_t altstack, oldstack;
+-   altstack.ss_sp = nullptr;
+-   altstack.ss_flags = SS_DISABLE;
+--  altstack.ss_size = kAltStackSize;  // Some sane value required on Darwin.
+-+  altstack.ss_size = GetAltStackSize();  // Some sane value required on Darwin.
+-   CHECK_EQ(0, sigaltstack(&altstack, &oldstack));
+-   UnmapOrDie(oldstack.ss_sp, oldstack.ss_size);
+- }
+--- 
+-2.27.0
+-
 diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 85122b45fba1..4b9282adc68e 100644
+index 4b9282adc68e..adfadd2e3915 100644
 --- a/pkgs/development/compilers/gcc/default.nix
 +++ b/pkgs/development/compilers/gcc/default.nix
-@@ -38,10 +38,11 @@ let
-   atLeast13 = lib.versionAtLeast version "13";
+@@ -39,10 +39,11 @@ let
    atLeast12 = lib.versionAtLeast version "12";
    atLeast11 = lib.versionAtLeast version "11";
-+  atLeast10 = lib.versionAtLeast version "10";
+   atLeast10 = lib.versionAtLeast version "10";
++  atLeast9  = lib.versionAtLeast version  "9";
  in
  
--# only gcc>=11 is currently supported
--assert atLeast11;
-+# only gcc>=10 is currently supported
-+assert atLeast10;
+-# only gcc>=10 is currently supported
+-assert atLeast10;
++# only gcc>=9 is currently supported
++assert atLeast9;
  
  # Make sure we get GNU sed.
  assert stdenv.buildPlatform.isDarwin -> gnused != null;
-@@ -66,18 +67,21 @@ with builtins;
- 
- let majorVersion = lib.versions.major version;
-     inherit version;
--    disableBootstrap = !stdenv.hostPlatform.isDarwin && (atLeast12 -> !profiledCompiler);
-+    disableBootstrap = atLeast11 && !stdenv.hostPlatform.isDarwin && (atLeast12 -> !profiledCompiler);
- 
+@@ -72,12 +73,15 @@ let majorVersion = lib.versions.major version;
      inherit (stdenv) buildPlatform hostPlatform targetPlatform;
  
      patches =
-          optional (!atLeast12) ./fix-bug-80431.patch
-+      ++ optional (!atLeast11) ./11/fix-struct-redefinition-on-glibc-2.36.patch
+-         optional (!atLeast12) ./fix-bug-80431.patch
+-      ++ optional (!atLeast11) ./11/fix-struct-redefinition-on-glibc-2.36.patch
++         optional (!atLeast10) ./9/fix-struct-redefinition-on-glibc-2.36.patch
++      ++ optional (!atLeast12) ./fix-bug-80431.patch
++      ++ optional (atLeast10 && !atLeast11) ./11/fix-struct-redefinition-on-glibc-2.36.patch
        ++ optional (targetPlatform != hostPlatform) ./libstdc++-target.patch
++      ++ optional (!atLeast10 && targetPlatform.isNetBSD) ./libstdc++-netbsd-ctypes.patch
        ++ optional (noSysDirs &&  atLeast12) ./gcc-12-no-sys-dirs.patch
        ++ optional (noSysDirs && !atLeast12) ./no-sys-dirs.patch
--      ++ optional (noSysDirs && (!atLeast12 -> hostPlatform.isRiscV)) ./no-sys-dirs-riscv.patch
-+      ++ optional (noSysDirs && (is10 || (!atLeast12 -> hostPlatform.isRiscV))) ./no-sys-dirs-riscv.patch
+-      ++ optional (noSysDirs && (is10 || (!atLeast12 -> hostPlatform.isRiscV))) ./no-sys-dirs-riscv.patch
++      ++ optional (noSysDirs && atLeast10 && (is10 || !atLeast12 -> hostPlatform.isRiscV)) ./no-sys-dirs-riscv.patch
++      ++ optional (noSysDirs && !atLeast10 && hostPlatform.isRiscV) ./no-sys-dirs-riscv-gcc9.patch
        ++ optionals (langAda || atLeast12) [
          ./gnat-cflags-11.patch
-+      ] ++ optionals (langAda && !atLeast11) [
-+        ./gnat-cflags.patch
-       ] ++ optionals atLeast12 [
-         ./gcc-12-gfortran-driving.patch
-         ./ppc-musl.patch
-@@ -105,7 +109,7 @@ let majorVersion = lib.versions.major version;
-       # TODO: deduplicate this with copy above -- leaving duplicated for now in order to avoid changing eval results by reordering
-       ++ optional (!atLeast12 && targetPlatform.libc == "musl" && targetPlatform.isPower) ./ppc-musl.patch
-       # TODO: deduplicate this with copy above -- leaving duplicated for now in order to avoid changing eval results by reordering
--      ++ optionals (!atLeast12 && stdenv.isDarwin) [
-+      ++ optionals (atLeast11 && !atLeast12 && stdenv.isDarwin) [
-         (fetchpatch {
-           # There are no upstream release tags in https://github.com/iains/gcc-11-branch.
-           # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-11.4.0
-@@ -114,7 +118,7 @@ let majorVersion = lib.versions.major version;
-         })
-       ]
-       # https://github.com/osx-cross/homebrew-avr/issues/280#issuecomment-1272381808
--      ++ optional (!atLeast12 && stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
-+      ++ optional (atLeast11 && !atLeast12 && stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
- 
-       # backport fixes to build gccgo with musl libc
-       ++ optionals (atLeast12 && langGo && stdenv.hostPlatform.isMusl) [
-@@ -166,7 +170,11 @@ let majorVersion = lib.versions.major version;
- 
+       ] ++ optionals (langAda && !atLeast11) [
+@@ -171,7 +175,7 @@ let majorVersion = lib.versions.major version;
        # openjdk build fails without this on -march=opteron; is upstream in gcc12
        ++ optionals (majorVersion == "11") [ ./11/gcc-issue-103910.patch ]
--    ;
-+
-+      ++ optional (!atLeast11 && buildPlatform.system == "aarch64-darwin" && targetPlatform != buildPlatform) (fetchpatch {
-+        url = "https://raw.githubusercontent.com/richard-vd/musl-cross-make/5e9e87f06fc3220e102c29d3413fbbffa456fcd6/patches/gcc-${version}/0008-darwin-aarch64-self-host-driver.patch";
-+        sha256 = "sha256-XtykrPd5h/tsnjY1wGjzSOJ+AyyNLsfnjuOZ5Ryq9vA=";
-+      });
  
-     /* Cross-gcc settings (build == host != target) */
-     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
-@@ -246,10 +254,11 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
- 
-   src = fetchurl {
-     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
--    ${if atLeast12 then "sha256" else "hash"} = {
-+    ${if majorVersion == "11" then "hash" else "sha256"} = {
-       "13.1.0" = "sha256-YdaE8Kpedqxlha2ImKJCeq3ol57V5/hUkihsTfwT7oY=";
+-      ++ optional (!atLeast11 && buildPlatform.system == "aarch64-darwin" && targetPlatform != buildPlatform) (fetchpatch {
++      ++ optional (majorVersion == "10" && buildPlatform.system == "aarch64-darwin" && targetPlatform != buildPlatform) (fetchpatch {
+         url = "https://raw.githubusercontent.com/richard-vd/musl-cross-make/5e9e87f06fc3220e102c29d3413fbbffa456fcd6/patches/gcc-${version}/0008-darwin-aarch64-self-host-driver.patch";
+         sha256 = "sha256-XtykrPd5h/tsnjY1wGjzSOJ+AyyNLsfnjuOZ5Ryq9vA=";
+       });
+@@ -259,6 +263,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
        "12.3.0" = "sha256-lJpdT5nnhkIak7Uysi/6tVeN5zITaZdbka7Jet/ajDs=";
        "11.4.0" = "sha256-Py2yIrAH6KSiPNW6VnJu8I6LHx6yBV7nLBQCzqc6jdk=";
-+      "10.5.0" = "sha256-JRCVQ/30bzl8NHtdi3osflaUpaUczkucbh6opxyjB8E=";
+       "10.5.0" = "sha256-JRCVQ/30bzl8NHtdi3osflaUpaUczkucbh6opxyjB8E=";
++      "9.5.0"  = "13ygjmd938m0wmy946pxdhz9i1wq7z4w10l6pvidak0xxxj9yxi7";
      }."${version}";
    };
  
-@@ -262,7 +271,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-   libc_dev = stdenv.cc.libc_dev;
+@@ -315,12 +320,14 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+         ''
+         )
+     ))
+-      + lib.optionalString targetPlatform.isAvr ''
++      + lib.optionalString targetPlatform.isAvr (''
+             makeFlagsArray+=(
++          '' + (lib.optionalString atLeast10 ''
+                '-s' # workaround for hitting hydra log limit
++          '') + ''
+                'LIMITS_H_TEST=false'
+             )
+-          '';
++          '');
  
-   hardeningDisable = [ "format" "pie" ]
--  ++ lib.optionals (!atLeast12 && langAda) [ "fortify3" ];
-+  ++ lib.optionals (atLeast11 && !atLeast12 && langAda) [ "fortify3" ];
+   inherit noSysDirs staticCompiler withoutTargetLibc
+     libcCross crossMingw;
+@@ -330,7 +337,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+   NIX_LDFLAGS = lib.optionalString  hostPlatform.isSunOS "-lm";
  
-   postPatch = ''
-     configureScripts=$(find . -name configure)
-@@ -336,10 +345,15 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-   buildFlags =
-     # we do not yet have Nix-driven profiling
-     assert atLeast12 -> (profiledCompiler -> !disableBootstrap);
--    let target =
--          lib.optionalString (profiledCompiler) "profiled" +
--          lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
--    in lib.optional (target != "") target;
-+    if atLeast11
-+    then let target =
-+               lib.optionalString (profiledCompiler) "profiled" +
-+               lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
-+         in lib.optional (target != "") target
-+    else
-+      optional
-+        (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
-+        (if profiledCompiler then "profiledbootstrap" else "bootstrap");
  
-   inherit (callFile ./common/strip-attributes.nix { })
-     stripDebugList
-@@ -391,13 +405,16 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-       platforms
-       maintainers
-     ;
-+  } // lib.optionalAttrs (!atLeast11) {
-+    badPlatforms = [ "aarch64-darwin" ];
-   };
- }
+-  preConfigure = (callFile ./common/pre-configure.nix { }) + ''
++  preConfigure = (callFile ./common/pre-configure.nix { }) + lib.optionalString atLeast10 ''
+     ln -sf ${libxcrypt}/include/crypt.h libsanitizer/sanitizer_common/crypt.h
+   '';
  
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
--[
-+([
-   (callPackage ./common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc enableShared; })
-+] ++ optionals atLeast11 [
-   (callPackage ./common/checksum.nix { inherit langC langCC; })
--]
-+])
- 
-diff --git a/pkgs/development/compilers/gcc/patches/10/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/patches/10/Added-mcf-thread-model-support-from-mcfgthread.patch
+diff --git a/pkgs/development/compilers/gcc/patches/9/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/patches/9/Added-mcf-thread-model-support-from-mcfgthread.patch
 new file mode 100644
 index 000000000000..d9809e828f10
 --- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/10/Added-mcf-thread-model-support-from-mcfgthread.patch
++++ b/pkgs/development/compilers/gcc/patches/9/Added-mcf-thread-model-support-from-mcfgthread.patch
 @@ -0,0 +1,306 @@
 +From 86f2f767ddffd9f7c6f1470b987ae7b0d251b988 Mon Sep 17 00:00:00 2001
 +From: Liu Hao <lh_mouse@126.com>
@@ -1083,15 +1419,395 @@ index 000000000000..d9809e828f10
 +-- 
 +2.17.0
 +
+diff --git a/pkgs/development/compilers/gcc/patches/9/avoid-cycling-subreg-reloads.patch b/pkgs/development/compilers/gcc/patches/9/avoid-cycling-subreg-reloads.patch
+new file mode 100644
+index 000000000000..17a4e0a2447b
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/9/avoid-cycling-subreg-reloads.patch
+@@ -0,0 +1,261 @@
++From 6001db79c477b03eacc7e7049560921fb54b7845 Mon Sep 17 00:00:00 2001
++From: Richard Sandiford <richard.sandiford@arm.com>
++Date: Mon, 7 Sep 2020 20:15:36 +0100
++Subject: [PATCH] lra: Avoid cycling on certain subreg reloads [PR96796]
++
++This PR is about LRA cycling for a reload of the form:
++
++----------------------------------------------------------------------------
++Changing pseudo 196 in operand 1 of insn 103 on equiv [r105:DI*0x8+r140:DI]
++      Creating newreg=287, assigning class ALL_REGS to slow/invalid mem r287
++      Creating newreg=288, assigning class ALL_REGS to slow/invalid mem r288
++  103: r203:SI=r288:SI<<0x1+r196:DI#0
++      REG_DEAD r196:DI
++    Inserting slow/invalid mem reload before:
++  316: r287:DI=[r105:DI*0x8+r140:DI]
++  317: r288:SI=r287:DI#0
++----------------------------------------------------------------------------
++
++The problem is with r287.  We rightly give it a broad starting class of
++POINTER_AND_FP_REGS (reduced from ALL_REGS by preferred_reload_class).
++However, we never make forward progress towards narrowing it down to
++a specific choice of class (POINTER_REGS or FP_REGS).
++
++I think in practice we rely on two things to narrow a reload pseudo's
++class down to a specific choice:
++
++(1) a restricted class is specified when the pseudo is created
++
++    This happens for input address reloads, where the class is taken
++    from the target's chosen base register class.  It also happens
++    for simple REG reloads, where the class is taken from the chosen
++    alternative's constraints.
++
++(2) uses of the reload pseudo as a direct input operand
++
++    In this case get_reload_reg tries to reuse the existing register
++    and narrow its class, instead of creating a new reload pseudo.
++
++However, neither occurs here.  As described above, r287 rightly
++starts out with a wide choice of class, ultimately derived from
++ALL_REGS, so we don't get (1).  And as the comments in the PR
++explain, r287 is never used as an input reload, only the subreg is,
++so we don't get (2):
++
++----------------------------------------------------------------------------
++         Choosing alt 13 in insn 317:  (0) r  (1) w {*movsi_aarch64}
++      Creating newreg=291, assigning class FP_REGS to r291
++  317: r288:SI=r291:SI
++    Inserting insn reload before:
++  320: r291:SI=r287:DI#0
++----------------------------------------------------------------------------
++
++IMO, in this case we should rely on the reload of r316 to narrow
++down the class of r278.  Currently we do:
++
++----------------------------------------------------------------------------
++         Choosing alt 7 in insn 316:  (0) r  (1) m {*movdi_aarch64}
++      Creating newreg=289 from oldreg=287, assigning class GENERAL_REGS to r289
++  316: r289:DI=[r105:DI*0x8+r140:DI]
++    Inserting insn reload after:
++  318: r287:DI=r289:DI
++---------------------------------------------------
++
++i.e. we create a new pseudo register r289 and give *that* pseudo
++GENERAL_REGS instead.  This is because get_reload_reg only narrows
++down the existing class for OP_IN and OP_INOUT, not OP_OUT.
++
++But if we have a reload pseudo in a reload instruction and have chosen
++a specific class for the reload pseudo, I think we should simply install
++it for OP_OUT reloads too, if the class is a subset of the existing class.
++We will need to pick such a register whatever happens (for r289 in the
++example above).  And as explained in the PR, doing this actually avoids
++an unnecessary move via the FP registers too.
++
++The patch is quite aggressive in that it does this for all reload
++pseudos in all reload instructions.  I wondered about reusing the
++condition for a reload move in in_class_p:
++
++          INSN_UID (curr_insn) >= new_insn_uid_start
++          && curr_insn_set != NULL
++          && ((OBJECT_P (SET_SRC (curr_insn_set))
++               && ! CONSTANT_P (SET_SRC (curr_insn_set)))
++              || (GET_CODE (SET_SRC (curr_insn_set)) == SUBREG
++                  && OBJECT_P (SUBREG_REG (SET_SRC (curr_insn_set)))
++                  && ! CONSTANT_P (SUBREG_REG (SET_SRC (curr_insn_set)))))))
++
++but I can't really justify that on first principles.  I think we
++should apply the rule consistently until we have a specific reason
++for doing otherwise.
++
++gcc/
++	PR rtl-optimization/96796
++	* lra-constraints.c (in_class_p): Add a default-false
++	allow_all_reload_class_changes_p parameter.  Do not treat
++	reload moves specially when the parameter is true.
++	(get_reload_reg): Try to narrow the class of an existing OP_OUT
++	reload if we're reloading a reload pseudo in a reload instruction.
++
++gcc/testsuite/
++	PR rtl-optimization/96796
++	* gcc.c-torture/compile/pr96796.c: New test.
++---
++ gcc/lra-constraints.c                         | 54 ++++++++++++++----
++ gcc/testsuite/gcc.c-torture/compile/pr96796.c | 55 +++++++++++++++++++
++ 2 files changed, 99 insertions(+), 10 deletions(-)
++ create mode 100644 gcc/testsuite/gcc.c-torture/compile/pr96796.c
++
++diff --git a/gcc/lra-constraints.c b/gcc/lra-constraints.c
++index 580da9c3ed6..161b721efb1 100644
++--- a/gcc/lra-constraints.c
+++++ b/gcc/lra-constraints.c
++@@ -236,12 +236,17 @@ get_reg_class (int regno)
++    CL.  Use elimination first if REG is a hard register.  If REG is a
++    reload pseudo created by this constraints pass, assume that it will
++    be allocated a hard register from its allocno class, but allow that
++-   class to be narrowed to CL if it is currently a superset of CL.
+++   class to be narrowed to CL if it is currently a superset of CL and
+++   if either:
+++
+++   - ALLOW_ALL_RELOAD_CLASS_CHANGES_P is true or
+++   - the instruction we're processing is not a reload move.
++ 
++    If NEW_CLASS is nonnull, set *NEW_CLASS to the new allocno class of
++    REGNO (reg), or NO_REGS if no change in its class was needed.  */
++ static bool
++-in_class_p (rtx reg, enum reg_class cl, enum reg_class *new_class)
+++in_class_p (rtx reg, enum reg_class cl, enum reg_class *new_class,
+++	    bool allow_all_reload_class_changes_p = false)
++ {
++   enum reg_class rclass, common_class;
++   machine_mode reg_mode;
++@@ -266,7 +271,8 @@ in_class_p (rtx reg, enum reg_class cl, enum reg_class *new_class)
++ 	 typically moves that have many alternatives, and restricting
++ 	 reload pseudos for one alternative may lead to situations
++ 	 where other reload pseudos are no longer allocatable.  */
++-      || (INSN_UID (curr_insn) >= new_insn_uid_start
+++      || (!allow_all_reload_class_changes_p
+++	  && INSN_UID (curr_insn) >= new_insn_uid_start
++ 	  && curr_insn_set != NULL
++ 	  && ((OBJECT_P (SET_SRC (curr_insn_set))
++ 	       && ! CONSTANT_P (SET_SRC (curr_insn_set)))
++@@ -598,13 +604,12 @@ canonicalize_reload_addr (rtx addr)
++   return addr;
++ }
++ 
++-/* Create a new pseudo using MODE, RCLASS, ORIGINAL or reuse already
++-   created input reload pseudo (only if TYPE is not OP_OUT).  Don't
++-   reuse pseudo if IN_SUBREG_P is true and the reused pseudo should be
++-   wrapped up in SUBREG.  The result pseudo is returned through
++-   RESULT_REG.  Return TRUE if we created a new pseudo, FALSE if we
++-   reused the already created input reload pseudo.  Use TITLE to
++-   describe new registers for debug purposes.  */
+++/* Create a new pseudo using MODE, RCLASS, ORIGINAL or reuse an existing
+++   reload pseudo.  Don't reuse an existing reload pseudo if IN_SUBREG_P
+++   is true and the reused pseudo should be wrapped up in a SUBREG.
+++   The result pseudo is returned through RESULT_REG.  Return TRUE if we
+++   created a new pseudo, FALSE if we reused an existing reload pseudo.
+++   Use TITLE to describe new registers for debug purposes.  */
++ static bool
++ get_reload_reg (enum op_type type, machine_mode mode, rtx original,
++ 		enum reg_class rclass, bool in_subreg_p,
++@@ -616,6 +621,35 @@ get_reload_reg (enum op_type type, machine_mode mode, rtx original,
++ 
++   if (type == OP_OUT)
++     {
+++      /* Output reload registers tend to start out with a conservative
+++	 choice of register class.  Usually this is ALL_REGS, although
+++	 a target might narrow it (for performance reasons) through
+++	 targetm.preferred_reload_class.  It's therefore quite common
+++	 for a reload instruction to require a more restrictive class
+++	 than the class that was originally assigned to the reload register.
+++
+++	 In these situations, it's more efficient to refine the choice
+++	 of register class rather than create a second reload register.
+++	 This also helps to avoid cycling for registers that are only
+++	 used by reload instructions.  */
+++      if (REG_P (original)
+++	  && (int) REGNO (original) >= new_regno_start
+++	  && INSN_UID (curr_insn) >= new_insn_uid_start
+++	  && in_class_p (original, rclass, &new_class, true))
+++	{
+++	  unsigned int regno = REGNO (original);
+++	  if (lra_dump_file != NULL)
+++	    {
+++	      fprintf (lra_dump_file, "	 Reuse r%d for output ", regno);
+++	      dump_value_slim (lra_dump_file, original, 1);
+++	    }
+++	  if (new_class != lra_get_allocno_class (regno))
+++	    lra_change_class (regno, new_class, ", change to", false);
+++	  if (lra_dump_file != NULL)
+++	    fprintf (lra_dump_file, "\n");
+++	  *result_reg = original;
+++	  return false;
+++	}
++       *result_reg
++ 	= lra_create_new_reg_with_unique_value (mode, original, rclass, title);
++       return true;
++diff --git a/gcc/testsuite/gcc.c-torture/compile/pr96796.c b/gcc/testsuite/gcc.c-torture/compile/pr96796.c
++new file mode 100644
++index 00000000000..8808e62fe77
++--- /dev/null
+++++ b/gcc/testsuite/gcc.c-torture/compile/pr96796.c
++@@ -0,0 +1,55 @@
+++/* { dg-additional-options "-fcommon" } */
+++
+++struct S0 {
+++  signed f0 : 8;
+++  unsigned f1;
+++  unsigned f4;
+++};
+++struct S1 {
+++  long f3;
+++  char f4;
+++} g_3_4;
+++
+++int g_5, func_1_l_32, func_50___trans_tmp_31;
+++static struct S0 g_144, g_834, g_1255, g_1261;
+++
+++int g_273[120] = {};
+++int *g_555;
+++char **g_979;
+++static int g_1092_0;
+++static int g_1193;
+++int safe_mul_func_int16_t_s_s(int si1, int si2) { return si1 * si2; }
+++static struct S0 *func_50();
+++int func_1() { func_50(g_3_4, g_5, func_1_l_32, 8, 3); }
+++void safe_div_func_int64_t_s_s(int *);
+++void safe_mod_func_uint32_t_u_u(struct S0);
+++struct S0 *func_50(int p_51, struct S0 p_52, struct S1 p_53, int p_54,
+++                   int p_55) {
+++  int __trans_tmp_30;
+++  char __trans_tmp_22;
+++  short __trans_tmp_19;
+++  long l_985_1;
+++  long l_1191[8];
+++  safe_div_func_int64_t_s_s(g_273);
+++  __builtin_printf((char*)g_1261.f4);
+++  safe_mod_func_uint32_t_u_u(g_834);
+++  g_144.f0 += 1;
+++  for (;;) {
+++    struct S1 l_1350 = {&l_1350};
+++    for (; p_53.f3; p_53.f3 -= 1)
+++      for (; g_1193 <= 2; g_1193 += 1) {
+++        __trans_tmp_19 = safe_mul_func_int16_t_s_s(l_1191[l_985_1 + p_53.f3],
+++                                                   p_55 % (**g_979 = 10));
+++        __trans_tmp_22 = g_1255.f1 * p_53.f4;
+++        __trans_tmp_30 = __trans_tmp_19 + __trans_tmp_22;
+++        if (__trans_tmp_30)
+++          g_1261.f0 = p_51;
+++        else {
+++          g_1255.f0 = p_53.f3;
+++          int *l_1422 = g_834.f0 = g_144.f4 != (*l_1422)++ > 0 < 0 ^ 51;
+++          g_555 = ~0;
+++          g_1092_0 |= func_50___trans_tmp_31;
+++        }
+++      }
+++  }
+++}
++-- 
++2.18.4
++
+diff --git a/pkgs/development/compilers/gcc/patches/9/fix-struct-redefinition-on-glibc-2.36.patch b/pkgs/development/compilers/gcc/patches/9/fix-struct-redefinition-on-glibc-2.36.patch
+new file mode 100644
+index 000000000000..5b4abfd02e0b
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/9/fix-struct-redefinition-on-glibc-2.36.patch
+@@ -0,0 +1,31 @@
++Derived from ../11/fix-struct-redefinition-on-glibc-2.36.patch (upstream commit d2356ebb0084a0d80dbfe33040c9afe938c15d19)
++
++diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
++index e8fce8a02..cb1ac806e 100644
++--- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
+++++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc
++@@ -65,7 +65,9 @@
++ #include <sys/vt.h>
++ #include <linux/cdrom.h>
++ #include <linux/fd.h>
+++#if SANITIZER_ANDROID
++ #include <linux/fs.h>
+++#endif
++ #include <linux/hdreg.h>
++ #include <linux/input.h>
++ #include <linux/ioctl.h>
++@@ -846,10 +848,10 @@ unsigned struct_ElfW_Phdr_sz = sizeof(Elf_Phdr);
++   unsigned IOCTL_EVIOCGPROP = IOCTL_NOT_PRESENT;
++   unsigned IOCTL_EVIOCSKEYCODE_V2 = IOCTL_NOT_PRESENT;
++ #endif
++-  unsigned IOCTL_FS_IOC_GETFLAGS = FS_IOC_GETFLAGS;
++-  unsigned IOCTL_FS_IOC_GETVERSION = FS_IOC_GETVERSION;
++-  unsigned IOCTL_FS_IOC_SETFLAGS = FS_IOC_SETFLAGS;
++-  unsigned IOCTL_FS_IOC_SETVERSION = FS_IOC_SETVERSION;
+++  unsigned IOCTL_FS_IOC_GETFLAGS = _IOR('f', 1, long);
+++  unsigned IOCTL_FS_IOC_GETVERSION = _IOR('v', 1, long);
+++  unsigned IOCTL_FS_IOC_SETFLAGS = _IOW('f', 2, long);
+++  unsigned IOCTL_FS_IOC_SETVERSION = _IOW('v', 2, long);
++   unsigned IOCTL_GIO_CMAP = GIO_CMAP;
++   unsigned IOCTL_GIO_FONT = GIO_FONT;
++   unsigned IOCTL_GIO_UNIMAP = GIO_UNIMAP;
+diff --git a/pkgs/development/compilers/gcc/patches/9/gcc9-asan-glibc-2.34.patch b/pkgs/development/compilers/gcc/patches/9/gcc9-asan-glibc-2.34.patch
+new file mode 100644
+index 000000000000..1aea1f9b18a1
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/9/gcc9-asan-glibc-2.34.patch
+@@ -0,0 +1,70 @@
++From 3d0135bf3be416bbe2531dc763d19b749eb2b856 Mon Sep 17 00:00:00 2001
++From: Jakub Jelinek <jakub@redhat.com>
++Date: Sat, 17 Apr 2021 11:27:14 +0200
++Subject: [PATCH] sanitizer: Fix asan against glibc 2.34 [PR100114]
++
++As mentioned in the PR, SIGSTKSZ is no longer a compile time constant in
++glibc 2.34 and later, so
++static const uptr kAltStackSize = SIGSTKSZ * 4;
++needs dynamic initialization, but is used by a function called indirectly
++from .preinit_array and therefore before the variable is constructed.
++This results in using 0 size instead and all asan instrumented programs
++die with:
++==91==ERROR: AddressSanitizer failed to allocate 0x0 (0) bytes of SetAlternateSignalStack (error code: 22)
++
++Here is a cherry-pick from upstream to fix this.
++
++2021-04-17  Jakub Jelinek  <jakub@redhat.com>
++
++	PR sanitizer/100114
++	* sanitizer_common/sanitizer_posix_libcdep.cc: Cherry-pick
++	llvm-project revisions 82150606fb11d28813ae6da1101f5bda638165fe
++	and b93629dd335ffee2fc4b9b619bf86c3f9e6b0023.
++
++(cherry picked from commit 950bac27d63c1c2ac3a6ed867692d6a13f21feb3)
++---
++ .../sanitizer_common/sanitizer_posix_libcdep.cc     | 13 ++++++++-----
++ 1 file changed, 8 insertions(+), 5 deletions(-)
++
++diff --git a/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cc b/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cc
++index d2fd76a6d36..1917e29ced2 100644
++--- a/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cc
+++++ b/libsanitizer/sanitizer_common/sanitizer_posix_libcdep.cc
++@@ -169,7 +169,11 @@ bool SupportsColoredOutput(fd_t fd) {
++ 
++ #if !SANITIZER_GO
++ // TODO(glider): different tools may require different altstack size.
++-static const uptr kAltStackSize = SIGSTKSZ * 4;  // SIGSTKSZ is not enough.
+++static uptr GetAltStackSize() {
+++  // SIGSTKSZ is not enough.
+++  static const uptr kAltStackSize = SIGSTKSZ * 4;
+++  return kAltStackSize;
+++}
++ 
++ void SetAlternateSignalStack() {
++   stack_t altstack, oldstack;
++@@ -180,10 +184,9 @@ void SetAlternateSignalStack() {
++   // TODO(glider): the mapped stack should have the MAP_STACK flag in the
++   // future. It is not required by man 2 sigaltstack now (they're using
++   // malloc()).
++-  void* base = MmapOrDie(kAltStackSize, __func__);
++-  altstack.ss_sp = (char*) base;
+++  altstack.ss_size = GetAltStackSize();
+++  altstack.ss_sp = (char *)MmapOrDie(altstack.ss_size, __func__);
++   altstack.ss_flags = 0;
++-  altstack.ss_size = kAltStackSize;
++   CHECK_EQ(0, sigaltstack(&altstack, nullptr));
++ }
++ 
++@@ -191,7 +194,7 @@ void UnsetAlternateSignalStack() {
++   stack_t altstack, oldstack;
++   altstack.ss_sp = nullptr;
++   altstack.ss_flags = SS_DISABLE;
++-  altstack.ss_size = kAltStackSize;  // Some sane value required on Darwin.
+++  altstack.ss_size = GetAltStackSize();  // Some sane value required on Darwin.
++   CHECK_EQ(0, sigaltstack(&altstack, &oldstack));
++   UnmapOrDie(oldstack.ss_sp, oldstack.ss_size);
++ }
++-- 
++2.27.0
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 43064e73c974..4c754a91fec6 100644
+index 4c754a91fec6..a292b4edc304 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15802,6 +15802,7 @@ with pkgs;
-             "13" = "13.1.0";
+@@ -15803,6 +15803,7 @@ with pkgs;
              "12" = "12.3.0";
              "11" = "11.4.0";
-+            "10" = "10.4.0";
+             "10" = "10.4.0";
++            "9"  =  "9.5.0";
            };
            deduplicated = deduplicatedVersions ? "${version}";
            path = if deduplicated
