@@ -1,20 +1,41 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] texlive: some small refactors
-Date: Mon, 21 Aug 2023 21:07:14 +0000
-Message-ID: <250621.c1687043932@nixpkgs.nixlore.dev>
-In-Reply-To: <250621@nixpkgs.nixlore.dev>
-References: <250621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osslsigncode: 2.5 -> 2.6
+Date: Mon, 21 Aug 2023 21:09:08 +0000
+Message-ID: <250622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250621#issuecomment-1687043932
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250622
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the test fails on my machine, but also did before this PR:
-```
-texlive-test-binaries> building '/nix/store/6a16fffzdsh183b7jjb86hsp80nkg96b-texlive-test-binaries.drv'
-texlive-test-binaries> failed 'pdfclose --version' (exit code: 1)
-texlive-test-binaries> tested 436 binaries: 17 ignored, 2 broken, 1 failed
-```
+## Description of changes
+The two patches got upstreamed into 2.6 and are no longer necessary.
+
+This fixes PKCS#11 signers on Nix as it restores the ability to specify a full path to the PKCS#11 engine shared object.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250622
+base-commit: 0ce130a11bc4bd3505daededc6c839355884f34e
