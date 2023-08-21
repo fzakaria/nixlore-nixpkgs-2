@@ -1,38 +1,24 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php83: 8.3.0beta2 -> 8.3.0beta3
-Date: Mon, 21 Aug 2023 21:02:54 +0000
-Message-ID: <250620.patch.4aeaaae5cfa4@nixpkgs.nixlore.dev>
-In-Reply-To: <250620@nixpkgs.nixlore.dev>
-References: <250620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.142 -> 2.1.143
+Date: Mon, 21 Aug 2023 21:04:01 +0000
+Message-ID: <250593.c1687040327@nixpkgs.nixlore.dev>
+In-Reply-To: <250593@nixpkgs.nixlore.dev>
+References: <250593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250620/commits/4aeaaae5cfa48dd7e3c6cbeff26b1275c437a041
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250593#issuecomment-1687040327
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/8.3.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index a12feb9c4e14f..0e7d7111f2454 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -2,12 +2,12 @@
- 
- let
-   base = (callPackage ./generic.nix (_args // {
--    version = "8.3.0beta2";
-+    version = "8.3.0beta3";
-     hash = null;
-   })).overrideAttrs (oldAttrs: {
-     src = fetchurl {
--      url = "https://downloads.php.net/~jakub/php-8.3.0beta2.tar.xz";
--      hash = "sha256-ND1OlmSMtBxTE/0qfgy3Cz/gF08eIzydU2W/eKg58wQ=";
-+      url = "https://downloads.php.net/~eric/php-8.3.0beta3.tar.xz";
-+      hash = "sha256-XW3t9BOsBFvThYXF66faVl8VyMLFB+Oi7h45vWUmE6Y=";
-     };
-   });
- in
+Result of `nixpkgs-review pr 250593` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- python310Packages.pex
+- python310Packages.pex.dist
+- python311Packages.pex
+- python311Packages.pex.dist
