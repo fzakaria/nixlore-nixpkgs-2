@@ -1,34 +1,42 @@
-From: "HuangYi" <huang@crypto.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: install go.env in go_1_21
-Date: Mon, 21 Aug 2023 03:22:05 +0000
-Message-ID: <250472.patch.9ada82afb345@nixpkgs.nixlore.dev>
-In-Reply-To: <250472@nixpkgs.nixlore.dev>
-References: <250472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bootstrap-studio: 6.2.1 -> 6.4.5
+Date: Mon, 21 Aug 2023 03:22:49 +0000
+Message-ID: <250473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250472/commits/9ada82afb34560c9aeecf94ecd52d3c2f9e8378e
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250473
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix build error: "GOPROXY list is not the empty string, but contains no entries"
+## Description of changes
 
-see: https://github.com/golang/go/issues/57179
+change log: https://bootstrapstudio.io/pages/releases/
+
+updated the download url as the old one doesn't provide newer releases where as the new url provides both the old and new releases
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/go/1.21.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
-index d565f1217029..c95211c6d9e3 100644
---- a/pkgs/development/compilers/go/1.21.nix
-+++ b/pkgs/development/compilers/go/1.21.nix
-@@ -157,7 +157,7 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $GOROOT_FINAL
--    cp -a bin pkg src lib misc api doc $GOROOT_FINAL
-+    cp -a bin pkg src lib misc api doc go.env $GOROOT_FINAL
-     mkdir -p $out/bin
-     ln -s $GOROOT_FINAL/bin/* $out/bin
-     runHook postInstall
+GitHub: https://github.com/NixOS/nixpkgs/pull/250473
+base-commit: 1394710f146bd1061ea367932164a00c2f9baf48
