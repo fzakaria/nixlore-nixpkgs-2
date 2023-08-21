@@ -1,22 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrgb: 0.8 -> 0.9
-Date: Mon, 21 Aug 2023 21:01:21 +0000
-Message-ID: <250358.c1687037479@nixpkgs.nixlore.dev>
-In-Reply-To: <250358@nixpkgs.nixlore.dev>
-References: <250358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/modules: Add timetagger service
+Date: Mon, 21 Aug 2023 21:06:27 +0000
+Message-ID: <250356.rc1300644460@nixpkgs.nixlore.dev>
+In-Reply-To: <250356.rc1299510697@nixpkgs.nixlore.dev>
+References: <250356@nixpkgs.nixlore.dev> <250356.rc1299510697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250358#issuecomment-1687037479
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250356#discussion_r1300644460
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250358` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +      ];
+> +      serviceConfig = {
+> +        Type = "simple";
+> +        User = cfg.user;
+> +        Group = cfg.group;
+> +        RuntimeDirectory = "timetagger";
+> +        CacheDirectory = "timetagger";
+> +        RuntimeDirectoryPreserve = true;
 
-  4 packages built:
-
-- openrgb
-- openrgb-plugin-effects
-- openrgb-plugin-hardwaresync
-- openrgb-with-all-plugins
+I mainly ask for the reason for setting `RuntimeDirectoryPreserve`.  If it is necessary, adding a comment around it would be good.
