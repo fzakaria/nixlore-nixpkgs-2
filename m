@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.aioshelly: 5.4.0 -> 6.0.0
-Date: Mon, 21 Aug 2023 07:58:32 +0000
-Message-ID: <250513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.opower: 0.0.29 -> 0.0.31
+Date: Mon, 21 Aug 2023 07:58:45 +0000
+Message-ID: <250514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250514
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aioshelly/compare/refs/tags/5.4.0...6.0.0
+Diff: https://github.com/tronikos/opower/compare/refs/tags/v0.0.29...v0.0.31
 
-Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/6.0.0
+Changelog: https://github.com/tronikos/opower/releases/tag/v0.0.31
 
 ## Description of changes
 
@@ -38,5 +38,5 @@ Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/6.0.0
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250513
-base-commit: 7d1f5020fd06c4b7136a110687c372153868177b
+GitHub: https://github.com/NixOS/nixpkgs/pull/250514
+base-commit: d92c5c1d9d2090aaab025c1ffdef66cb8434461a
