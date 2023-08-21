@@ -1,17 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.0.0 -> 2.0.1
-Date: Mon, 21 Aug 2023 19:14:40 +0000
-Message-ID: <250589.r1587699121@nixpkgs.nixlore.dev>
-In-Reply-To: <250589@nixpkgs.nixlore.dev>
-References: <250589@nixpkgs.nixlore.dev>
+Subject: Re: Apptainer is missing the /var/lib/apptainer/mnt/session directory
+Date: Mon, 21 Aug 2023 19:17:40 +0000
+Message-ID: <250581.c1686897723@nixpkgs.nixlore.dev>
+In-Reply-To: <250581@nixpkgs.nixlore.dev>
+References: <250581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250589#pullrequestreview-1587699121
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250581#issuecomment-1686897723
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+1. The NixOS module `programs.singularity` provides those top-level directories.
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+2. I discussed with one of the main Apptainer developer in https://github.com/apptainer/apptainer/issues/1283 . He think it should be easy to specify a directory that will always exist at build time.
+
+   Regalding this, I'm considering the possibility to put those dilectories under the derivation store path. Not sure if there would be potential problem using a store path as a mount point, but it seems to work without problem.
