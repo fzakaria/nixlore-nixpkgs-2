@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.1.1 -> 5.2.0
-Date: Mon, 21 Aug 2023 20:36:11 +0000
-Message-ID: <250598.merged.1692650171@nixpkgs.nixlore.dev>
-In-Reply-To: <250598@nixpkgs.nixlore.dev>
-References: <250598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.4.2 -> 2.4.5
+Date: Mon, 21 Aug 2023 20:39:21 +0000
+Message-ID: <250568.merged.1692650361@nixpkgs.nixlore.dev>
+In-Reply-To: <250568@nixpkgs.nixlore.dev>
+References: <250568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250598
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250568
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 177a39ee23692bc090c8eb6e328681fb05f1fef3.
+Merged into master as 1fb7f5cb1ccee3c6465cba5c699e9106437d325f.
