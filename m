@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpbm: 11.3.2 -> 11.3.4
-Date: Mon, 21 Aug 2023 09:46:09 +0000
-Message-ID: <250323.c1686003833@nixpkgs.nixlore.dev>
-In-Reply-To: <250323@nixpkgs.nixlore.dev>
-References: <250323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.generators.toGitINI: escape string values in configuration
+Date: Mon, 21 Aug 2023 09:50:14 +0000
+Message-ID: <250220.rc1299884071@nixpkgs.nixlore.dev>
+In-Reply-To: <250220.patch.147560180c5b@nixpkgs.nixlore.dev>
+References: <250220@nixpkgs.nixlore.dev> <250220.patch.147560180c5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250323#issuecomment-1686003833
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250220#discussion_r1299884071
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure about the build failure. Should we merge either way?
+> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+
+Please use spaces instead of tabs
