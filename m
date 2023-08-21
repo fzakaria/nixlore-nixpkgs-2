@@ -1,44 +1,39 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] netbox,netbox_3_3: link netbox-upgrade NixOS test
-Date: Mon, 21 Aug 2023 20:23:19 +0000
-Message-ID: <250608.patch.38e4aef5c932@nixpkgs.nixlore.dev>
-In-Reply-To: <250608@nixpkgs.nixlore.dev>
-References: <250608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf5: 1.14.1-2 -> 1.14.2
+Date: Mon, 21 Aug 2023 20:25:51 +0000
+Message-ID: <250609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250608/commits/38e4aef5c9329a4777aca43cfe95b9dc61f3fa58
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250609
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1bac8f5aa1046a8882a6dba2ad66f4b11d1ab066)
----
- pkgs/servers/web-apps/netbox/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
+Release notes: https://github.com/HDFGroup/hdf5/releases/tag/hdf5-1_14_2
 
-diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
-index 647cf9a34625d..e5f99033b5d41 100644
---- a/pkgs/servers/web-apps/netbox/default.nix
-+++ b/pkgs/servers/web-apps/netbox/default.nix
-@@ -17,7 +17,10 @@ in
-       })
-     ];
- 
--    tests.netbox = nixosTests.netbox_3_3;
-+    tests = {
-+      netbox = nixosTests.netbox_3_3;
-+      inherit (nixosTests) netbox-upgrade;
-+    };
-     maintainers = with lib.maintainers; [ n0emis raitobezarius ];
-     eol = true;
-   };
-@@ -30,7 +33,7 @@ in
-       ./config.patch
-     ];
-     tests = {
--      inherit (nixosTests) netbox;
-+      inherit (nixosTests) netbox netbox-upgrade;
-     };
- 
-     maintainers = with lib.maintainers; [ minijackson n0emis raitobezarius ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250609
+base-commit: 962b4b0f620eb78780e2bc1b846877498dff67ff
