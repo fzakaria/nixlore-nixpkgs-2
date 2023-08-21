@@ -1,15 +1,15 @@
-From: "thenbe" <thenbe@users.noreply.github.com>
+From: "theduke" <theduke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.prisma: 5.0.0 -> 5.1.1
-Date: Mon, 21 Aug 2023 17:38:39 +0000
-Message-ID: <249007.closed.1692639519@nixpkgs.nixlore.dev>
-In-Reply-To: <249007@nixpkgs.nixlore.dev>
-References: <249007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokio-console: 0.1.7 -> 0.1.9
+Date: Mon, 21 Aug 2023 18:50:10 +0000
+Message-ID: <248948.c1686855810@nixpkgs.nixlore.dev>
+In-Reply-To: <248948@nixpkgs.nixlore.dev>
+References: <248948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249007
-X-GitHub-Login: thenbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248948#issuecomment-1686855810
+X-GitHub-Login: theduke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@AndersonTorres ping
