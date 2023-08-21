@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.python-manilaclient: 4.5.0 -> 4.5.1
-Date: Mon, 21 Aug 2023 14:05:15 +0000
-Message-ID: <249887.r1587075103@nixpkgs.nixlore.dev>
-In-Reply-To: <249887@nixpkgs.nixlore.dev>
-References: <249887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chickenPackages: turn into scope, update
+Date: Mon, 21 Aug 2023 15:02:32 +0000
+Message-ID: <249982.c1686501341@nixpkgs.nixlore.dev>
+In-Reply-To: <249982@nixpkgs.nixlore.dev>
+References: <249982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249887#pullrequestreview-1587075103
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249982#issuecomment-1686501341
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Good catch, thank you. I am trying to figure out to get `nix-env -f ... -qaP|grep chicken` to show some results, but currently I am unable to. I will undraft this when I have found a solution.
