@@ -1,15 +1,22 @@
-From: "barbosaaob" <barbosaaob@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge branch 'master' of github.com:barbosaaob/nixpkgs
-Date: Mon, 21 Aug 2023 18:32:03 +0000
-Message-ID: <250591.patch.acf672c0ff70@nixpkgs.nixlore.dev>
-In-Reply-To: <250591@nixpkgs.nixlore.dev>
-References: <250591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.cert-chain-resolver: 1.0.1 -> 1.1.0
+Date: Mon, 21 Aug 2023 18:49:25 +0000
+Message-ID: <250586.c1686854836@nixpkgs.nixlore.dev>
+In-Reply-To: <250586@nixpkgs.nixlore.dev>
+References: <250586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250591/commits/acf672c0ff70860565a86f2b8a50a896f3c1813e
-X-GitHub-Login: barbosaaob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250586#issuecomment-1686854836
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit acf672c0ff70860565a86f2b8a50a896f3c1813e is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 250586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.cert-chain-resolver
+- python310Packages.cert-chain-resolver.dist
+- python311Packages.cert-chain-resolver
+- python311Packages.cert-chain-resolver.dist
