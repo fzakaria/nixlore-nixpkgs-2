@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.mkdocstrings-python: 1.4.0 -> 1.5.0
-Date: Mon, 21 Aug 2023 15:10:09 +0000
-Message-ID: <250558.patch.d032f1043e1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.mkdocstrings-python: update disabled
+Date: Mon, 21 Aug 2023 15:10:10 +0000
+Message-ID: <250558.patch.9cac0ea125d5@nixpkgs.nixlore.dev>
 In-Reply-To: <250558@nixpkgs.nixlore.dev>
 References: <250558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250558/commits/d032f1043e1a9dc053e457167b8324a7ac118449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250558/commits/9cac0ea125d5e245c098cc55e2ee6554c3566e9b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mkdocstrings-python/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mkdocstrings-python/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index aed13929e8894..04308c85f4c11 100644
+index 04308c85f4c11..e297f47a0b5d6 100644
 --- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
 +++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "1.4.0";
-+  version = "1.5.0";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "1.5.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-O4lKL7b85lbF04p8pZrtg5CSVLJQIsktNUn7HDdDYio=";
-+    hash = "sha256-Z92w84JI7tzARHNdVZvOrMHFbMLUayf6uHak++C0suc=";
-   };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "mkdocstrings";
