@@ -1,23 +1,88 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.vsure: 2.6.4 -> 2.6.5
-Date: Mon, 21 Aug 2023 14:37:01 +0000
-Message-ID: <250550.c1686456238@nixpkgs.nixlore.dev>
-In-Reply-To: <250550@nixpkgs.nixlore.dev>
-References: <250550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.fido2: 1.1.1 -> 1.1.2
+Date: Mon, 21 Aug 2023 14:37:14 +0000
+Message-ID: <250400.c1686456615@nixpkgs.nixlore.dev>
+In-Reply-To: <250400@nixpkgs.nixlore.dev>
+References: <250400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250550#issuecomment-1686456238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250400#issuecomment-1686456615
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 250400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  4 packages marked as broken and skipped:
 
-- home-assistant-component-tests.verisure
-- python310Packages.vsure
-- python310Packages.vsure.dist
-- python311Packages.vsure
-- python311Packages.vsure.dist
+- python310Packages.solo-python
+- python310Packages.solo-python.dist
+- python311Packages.solo-python
+- python311Packages.solo-python.dist
+
+  2 packages failed to build:
+
+- pynitrokey
+- pynitrokey.dist
+
+  58 packages built:
+
+- aws-adfs (python310Packages.aws-adfs)
+- aws-adfs.dist (python310Packages.aws-adfs.dist)
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- gen-oath-safe
+- gimme-aws-creds
+- gimme-aws-creds.dist
+- healthchecks
+- home-assistant-component-tests.asuswrt
+- onlykey-agent
+- onlykey-agent.dist
+- onlykey-cli
+- onlykey-cli.dist
+- python310Packages.aioasuswrt
+- python310Packages.aioasuswrt.dist
+- python310Packages.asyncssh
+- python310Packages.asyncssh.dist
+- python310Packages.ctap-keyring-device
+- python310Packages.ctap-keyring-device.dist
+- python310Packages.dvc-ssh
+- python310Packages.dvc-ssh.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.fido2
+- python310Packages.fido2.dist
+- python310Packages.onlykey-solo-python
+- python310Packages.onlykey-solo-python.dist
+- python310Packages.scmrepo
+- python310Packages.scmrepo.dist
+- python310Packages.sshfs
+- python310Packages.sshfs.dist
+- python311Packages.aioasuswrt
+- python311Packages.aioasuswrt.dist
+- python311Packages.asyncssh
+- python311Packages.asyncssh.dist
+- python311Packages.aws-adfs
+- python311Packages.aws-adfs.dist
+- python311Packages.ctap-keyring-device
+- python311Packages.ctap-keyring-device.dist
+- python311Packages.dvc-ssh
+- python311Packages.dvc-ssh.dist
+- python311Packages.fido2
+- python311Packages.fido2.dist
+- python311Packages.onlykey-solo-python
+- python311Packages.onlykey-solo-python.dist
+- python311Packages.scmrepo
+- python311Packages.scmrepo.dist
+- python311Packages.sshfs
+- python311Packages.sshfs.dist
+- yubikey-manager
+- yubikey-manager-qt
+- yubikey-manager.dist
+- yubikey-manager4
+- yubikey-manager4.dist
+- yubioath-flutter
+- yubioath-flutter.debug
