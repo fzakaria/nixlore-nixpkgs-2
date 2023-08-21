@@ -1,41 +1,50 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] colorpicker: switch to Jack12816's fork
-Date: Mon, 21 Aug 2023 23:26:13 +0000
-Message-ID: <250636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] colorpicker: switch to Jack12816's fork
+Date: Mon, 21 Aug 2023 23:26:14 +0000
+Message-ID: <250636.patch.be4967cc4e55@nixpkgs.nixlore.dev>
+In-Reply-To: <250636@nixpkgs.nixlore.dev>
+References: <250636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250636/commits/be4967cc4e554ec2ecfb87e06b41fe9411892664
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This fork introduces the --preview option.
-Diff: https://github.com/Ancurio/colorpicker/compare/287676947e6e3b5b0cee784aeb1638cf22f0ce17...Jack12816:colorpicker:a4455b92fde1dfbac81e7852f171093932154a30
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](httsps://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250636
-base-commit: 9b562802e0a1ce7c0412bf230bc24fccdfcd94c7
+ pkgs/tools/misc/colorpicker/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/colorpicker/default.nix b/pkgs/tools/misc/colorpicker/default.nix
+index 475041b4f6828..8b45da17626c1 100644
+--- a/pkgs/tools/misc/colorpicker/default.nix
++++ b/pkgs/tools/misc/colorpicker/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "colorpicker";
+-  version = "unstable-2018-01-14";
++  version = "unstable-2017-09-01";
+ 
+   src = fetchFromGitHub {
+-    owner = "Ancurio";
++    owner = "Jack12816";
+     repo = "colorpicker";
+-    rev = "287676947e6e3b5b0cee784aeb1638cf22f0ce17";
+-    sha256 = "1kj1dpb79llrfpszraaz6r7ci114zqi5rmqxwsvq2dnnpjxyi29r";
++    rev = "a4455b92fde1dfbac81e7852f171093932154a30";
++    sha256 = "z2asxTIP8WcsWcePmIg0k4bOF2JwkqOxNqSpQv4/a40=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Click on a pixel on your screen and print its color value in RGB";
+-    homepage = "https://github.com/Ancurio/colorpicker";
++    homepage = "https://github.com/Jack12816/colorpicker";
+     maintainers = with maintainers; [ jb55 ];
+     license = licenses.mit;
+     mainProgram = "colorpicker";
