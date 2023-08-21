@@ -1,42 +1,82 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] texlive: some small refactors
-Date: Mon, 21 Aug 2023 21:05:57 +0000
-Message-ID: <250621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] texlive: move combinePkgs from default.nix to combine.nix
+Date: Mon, 21 Aug 2023 21:05:58 +0000
+Message-ID: <250621.patch.a424dacb8a50@nixpkgs.nixlore.dev>
+In-Reply-To: <250621@nixpkgs.nixlore.dev>
+References: <250621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250621/commits/a424dacb8a50f08bef9dbe7eeaa309d8f8880d9a
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-These changes move some code around to make texlive more managable. This should not cause any rebuilds.
-
-This is split off from the texlive scopification PR I'll create right after this in the hope that this can be merged almost immediately and I won't have to rebase these commits.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250621
-base-commit: 987e3230eea10b9bf80f0f20c140b36bdf5e52b0
+ pkgs/tools/typesetting/tex/texlive/combine.nix | 16 ++++++++++++++++
+ pkgs/tools/typesetting/tex/texlive/default.nix | 18 +-----------------
+ 2 files changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index 1821d1c090de1..a39b9da2309e7 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -8,6 +8,22 @@ args@{
+ , ...
+ }:
+ let
++  # combine a set of TL packages into a single TL meta-package
++  combinePkgs = pkgList: lib.catAttrs "pkg" (
++    let
++      # a TeX package is an attribute set { pkgs = [ ... ]; ... } where pkgs is a list of derivations
++      # the derivations make up the TeX package and optionally (for backward compatibility) its dependencies
++      tlPkgToSets = { pkgs, ... }: map ({ tlType, version ? "", outputName ? "", ... }@pkg: {
++          # outputName required to distinguish among bin.core-big outputs
++          key = "${pkg.pname or pkg.name}.${tlType}-${version}-${outputName}";
++          inherit pkg;
++        }) pkgs;
++      pkgListToSets = lib.concatMap tlPkgToSets; in
++    builtins.genericClosure {
++      startSet = pkgListToSets pkgList;
++      operator = { pkg, ... }: pkgListToSets (pkg.tlDeps or []);
++    });
++
+   pkgSet = removeAttrs args [ "pkgFilter" "extraName" "extraVersion" ];
+   pkgList = rec {
+     combined = combinePkgs (lib.attrValues pkgSet);
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 90a65ab1405e3..37b10f28b336f 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -23,7 +23,7 @@ let
+ 
+   # function for creating a working environment from a set of TL packages
+   combine = import ./combine.nix {
+-    inherit bin combinePkgs buildEnv lib makeWrapper writeText runCommand
++    inherit bin buildEnv lib makeWrapper writeText runCommand
+       stdenv perl libfaketime makeFontsConf bash tl coreutils gawk gnugrep gnused;
+     ghostscript = ghostscript_headless;
+   };
+@@ -492,22 +492,6 @@ let
+       // lib.optionalAttrs (args ? deps) { deps = map (n: tl.${n}) (args.deps or [ ]); })
+   ) overriddenTlpdb;
+ 
+-  # combine a set of TL packages into a single TL meta-package
+-  combinePkgs = pkgList: lib.catAttrs "pkg" (
+-    let
+-      # a TeX package is an attribute set { pkgs = [ ... ]; ... } where pkgs is a list of derivations
+-      # the derivations make up the TeX package and optionally (for backward compatibility) its dependencies
+-      tlPkgToSets = { pkgs, ... }: map ({ tlType, version ? "", outputName ? "", ... }@pkg: {
+-          # outputName required to distinguish among bin.core-big outputs
+-          key = "${pkg.pname or pkg.name}.${tlType}-${version}-${outputName}";
+-          inherit pkg;
+-        }) pkgs;
+-      pkgListToSets = lib.concatMap tlPkgToSets; in
+-    builtins.genericClosure {
+-      startSet = pkgListToSets pkgList;
+-      operator = { pkg, ... }: pkgListToSets (pkg.tlDeps or []);
+-    });
+-
+   assertions = with lib;
+     assertMsg (tlpdbVersion.year == version.texliveYear) "TeX Live year in texlive does not match tlpdb.nix, refusing to evaluate" &&
+     assertMsg (tlpdbVersion.frozen == version.final) "TeX Live final status in texlive does not match tlpdb.nix, refusing to evaluate";
