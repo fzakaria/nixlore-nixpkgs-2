@@ -1,24 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.3.4 -> 1.4.5
-Date: Mon, 21 Aug 2023 06:38:58 +0000
-Message-ID: <250418.rc1299669967@nixpkgs.nixlore.dev>
-In-Reply-To: <250418.rc1299442954@nixpkgs.nixlore.dev>
-References: <250418@nixpkgs.nixlore.dev> <250418.rc1299442954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pyerfa: add missing build dependencies
+Date: Mon, 21 Aug 2023 06:39:46 +0000
+Message-ID: <250209.c1685738777@nixpkgs.nixlore.dev>
+In-Reply-To: <250209@nixpkgs.nixlore.dev>
+References: <250209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250418#discussion_r1299669967
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250209#issuecomment-1685738777
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
-> @@ -50,6 +50,11 @@ buildNpmPackage rec {
->      ./disable-updater-ui.patch
->    ];
->  
-> +  postPatch = ''
-> +    # Prevent build scripts from including this file in builds
-> +    rm src/plugins/_core/settings.tsx.orig
-
-That was indeed the case!
+@ofborg build python310Packages.pyerfa
