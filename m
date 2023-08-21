@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
-Date: Mon, 21 Aug 2023 08:09:55 +0000
-Message-ID: <244941.c1685858165@nixpkgs.nixlore.dev>
-In-Reply-To: <244941@nixpkgs.nixlore.dev>
-References: <244941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: Add rfc42 settings option
+Date: Mon, 21 Aug 2023 08:49:38 +0000
+Message-ID: <244626.c1685915843@nixpkgs.nixlore.dev>
+In-Reply-To: <244626@nixpkgs.nixlore.dev>
+References: <244626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#issuecomment-1685858165
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244626#issuecomment-1685915843
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2571
+Push. CC @emilylange
