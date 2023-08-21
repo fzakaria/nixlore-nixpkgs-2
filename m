@@ -1,35 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.python-rtmidi: 1.5.4 -> 1.5.5
-Date: Mon, 21 Aug 2023 08:50:32 +0000
-Message-ID: <250117.c1685917200@nixpkgs.nixlore.dev>
-In-Reply-To: <250117@nixpkgs.nixlore.dev>
-References: <250117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scipy: regular pyproject build
+Date: Mon, 21 Aug 2023 08:50:50 +0000
+Message-ID: <250509.merged.1692607850@nixpkgs.nixlore.dev>
+In-Reply-To: <250509@nixpkgs.nixlore.dev>
+References: <250509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250117#issuecomment-1685917200
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250509
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250117` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  17 packages built:
-
-- cantoolz
-- cantoolz.dist
-- ledfx
-- ledfx.dist
-- open-stage-control
-- pianotrans
-- pianotrans.dist
-- python310Packages.mido
-- python310Packages.mido.dist
-- python310Packages.piano-transcription-inference
-- python310Packages.piano-transcription-inference.dist
-- python310Packages.python-rtmidi
-- python310Packages.python-rtmidi.dist
-- python311Packages.mido
-- python311Packages.mido.dist
-- python311Packages.python-rtmidi
-- python311Packages.python-rtmidi.dist
+Merged into staging as 92ccc5f48b4f59e36175115abf334a1cc7d2c48e.
