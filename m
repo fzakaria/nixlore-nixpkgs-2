@@ -1,31 +1,22 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Doppler Terraform provider
-Date: Mon, 21 Aug 2023 22:18:55 +0000
-Message-ID: <250556.rc1300706462@nixpkgs.nixlore.dev>
-In-Reply-To: <250556.patch.17024177a360@nixpkgs.nixlore.dev>
-References: <250556@nixpkgs.nixlore.dev> <250556.patch.17024177a360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xkcdpass: 1.19.3 -> 1.19.4
+Date: Mon, 21 Aug 2023 22:20:39 +0000
+Message-ID: <250630.c1687128305@nixpkgs.nixlore.dev>
+In-Reply-To: <250630@nixpkgs.nixlore.dev>
+References: <250630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250556#discussion_r1300706462
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250630#issuecomment-1687128305
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-> @@ -353,6 +353,15 @@
-> [...]
->    },
-> +  "doppler": {
-> +    "hash": "sha256-GhJ8wOsl696nBZwoTx7o1JzLP35CiTeUKP/d6LrzOqE",
-> +    "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
-> +    "owner": "DopplerHQ",
-> +    "repo": "terraform-provider-doppler",
-> +    "rev": "v1.2.3",
-> +    "spdx": "MPL-2.0",
+Result of `nixpkgs-review pr 250630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/DopplerHQ/terraform-provider-doppler 
+  4 packages built:
 
-Where did you get the license from, upstream doesn't seem to have one in their repo? 
-
-Almost all of the providers set their license automatically when they are updated based on what is used in the upstream repo.
+- xkcdpass (python310Packages.xkcdpass)
+- xkcdpass.dist (python310Packages.xkcdpass.dist)
+- python311Packages.xkcdpass
+- python311Packages.xkcdpass.dist
