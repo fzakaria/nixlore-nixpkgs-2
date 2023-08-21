@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan_1: init at 1.63.0
-Date: Mon, 21 Aug 2023 15:17:14 +0000
-Message-ID: <250020.rc1300268573@nixpkgs.nixlore.dev>
-In-Reply-To: <250020.rc1299602371@nixpkgs.nixlore.dev>
-References: <250020@nixpkgs.nixlore.dev> <250020.rc1299602371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smuxi: init at unstable-2023-07-01
+Date: Mon, 21 Aug 2023 16:21:35 +0000
+Message-ID: <249831.rc1300352448@nixpkgs.nixlore.dev>
+In-Reply-To: <249831.r1587406589@nixpkgs.nixlore.dev>
+References: <249831@nixpkgs.nixlore.dev> <249831.r1587406589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250020#discussion_r1300268573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249831#discussion_r1300352448
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/conan_1_xx/default.nix b/pkgs/development/tools/build-managers/conan_1_xx/default.nix
-> @@ -0,0 +1,100 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/smuxi/default.nix b/pkgs/applications/networking/instant-messengers/smuxi/default.nix
+> @@ -0,0 +1,102 @@
 > [...]
-> +  ];
-> +
-> +  pytestFlagsArray = [
-> +    "-n"
-> +    "$NIX_BUILD_CORES"
-> +  ];
-> +
-> +  doCheck = false;
+> +, gettext
+> +, mono
+> +, stfl
+> +, makeWrapper, lib
+> +, guiSupport ? true
+> +, gtk-sharp-2_0
+> +, gdk-pixbuf
+> +, gnome2
 
-What's the error message?
+```suggestion
+, pango
+```
