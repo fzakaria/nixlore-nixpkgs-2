@@ -1,15 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] peazip: init at 9.9.0
-Date: Thu, 17 Aug 2023 07:03:30 +0000
-Message-ID: <169447.c1681738383@nixpkgs.nixlore.dev>
+Date: Mon, 21 Aug 2023 15:02:32 +0000
+Message-ID: <169447.c1686501363@nixpkgs.nixlore.dev>
 In-Reply-To: <169447@nixpkgs.nixlore.dev>
 References: <169447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#issuecomment-1681738383
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169447#issuecomment-1686501363
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I did not, was just my suggestion.
+@auroraanna did it.
