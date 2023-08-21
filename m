@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncdu: pie for darwin builds
-Date: Mon, 21 Aug 2023 15:01:57 +0000
-Message-ID: <249722.c1686500394@nixpkgs.nixlore.dev>
-In-Reply-To: <249722@nixpkgs.nixlore.dev>
-References: <249722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] input-remapper: 1.5.0 -> 2.0.1
+Date: Mon, 21 Aug 2023 15:32:43 +0000
+Message-ID: <249777.rc1300290175@nixpkgs.nixlore.dev>
+In-Reply-To: <249777.rc1300176016@nixpkgs.nixlore.dev>
+References: <249777@nixpkgs.nixlore.dev> <249777.rc1300176016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249722#issuecomment-1686500394
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249777#discussion_r1300290175
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That being said, this expression should not expose `pie` as option.
+> diff --git a/pkgs/tools/inputmethods/input-remapper/default.nix b/pkgs/tools/inputmethods/input-remapper/default.nix
+> @@ -35,13 +35,13 @@ let
+> [...]
+> -  version = "1.5.0";
+> +  version = "2.0.0";
+>  
+>    src = fetchFromGitHub {
+> -    rev = "e31a1b2bc5d23fe13130afcc242063196335399f";
+> +    rev = "9e04df79ca4dca77516a9864d740b9b2d4aef788";
+>      owner = "sezanzeb";
+>      repo = "input-remapper";
 
-Indeed I believe much of these things will be solved only after 1.0.
+Not great for the use of final.src.rev on 155
