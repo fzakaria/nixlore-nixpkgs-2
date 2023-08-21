@@ -1,17 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] texlive: create scope
-Date: Mon, 21 Aug 2023 23:38:41 +0000
-Message-ID: <250416.c1687202116@nixpkgs.nixlore.dev>
-In-Reply-To: <250416@nixpkgs.nixlore.dev>
-References: <250416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cambrinary: init at unstable-2023-07-16
+Date: Mon, 21 Aug 2023 23:45:15 +0000
+Message-ID: <250422.r1588059947@nixpkgs.nixlore.dev>
+In-Reply-To: <250422@nixpkgs.nixlore.dev>
+References: <250422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416#issuecomment-1687202116
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250422#pullrequestreview-1588059947
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nix-repl> pkgsCross.aarch64-multiplatform.__splicedPackages.texlive.bin.core.__spliced
+Approved.
 
-Oh so it's the packages under `__splicedPackages` that get the splices (well, most of them, not `texlive.bin.core` right now)... Thanks!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
