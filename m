@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual: Don't render Contributing section
-Date: Mon, 21 Aug 2023 14:28:57 +0000
-Message-ID: <244056.closed.1692628137@nixpkgs.nixlore.dev>
-In-Reply-To: <244056@nixpkgs.nixlore.dev>
-References: <244056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbox-agent: init at unstable-2023-03-19
+Date: Mon, 21 Aug 2023 20:39:10 +0000
+Message-ID: <244549.c1687011592@nixpkgs.nixlore.dev>
+In-Reply-To: <244549@nixpkgs.nixlore.dev>
+References: <244549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244056
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244549#issuecomment-1687011592
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+If this is ready for someone to review and possibly merge, please remove the draft status!
