@@ -1,38 +1,61 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {ioquake3, urbanterror}: fix `Makefile.local` creation and use, and align
-Date: Mon, 21 Aug 2023 20:01:37 +0000
-Message-ID: <250604@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ioquake3: fix `preConfigure` phase
+Date: Mon, 21 Aug 2023 20:01:38 +0000
+Message-ID: <250604.patch.b2871a6ca8cf@nixpkgs.nixlore.dev>
+In-Reply-To: <250604@nixpkgs.nixlore.dev>
+References: <250604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250604/commits/b2871a6ca8cfb0e40f74bf004c0f292b9057a08b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Using `makeFlags` doesn't do anything, using the local `Makefile.local` is actually working.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250604
-base-commit: 6ff132d038aeb880acdbc8b37991bd49c3f38e29
+ pkgs/games/quake3/ioquake/Makefile.local | 6 ++++++
+ pkgs/games/quake3/ioquake/default.nix    | 6 +++++-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/games/quake3/ioquake/Makefile.local
+
+diff --git a/pkgs/games/quake3/ioquake/Makefile.local b/pkgs/games/quake3/ioquake/Makefile.local
+new file mode 100644
+index 0000000000000..9f487970eabcd
+--- /dev/null
++++ b/pkgs/games/quake3/ioquake/Makefile.local
+@@ -0,0 +1,6 @@
++USE_CURL = 1
++USE_CURL_DLOPEN = 0
++USE_FREETYPE = 1
++USE_INTERNAL_LIBS = 0
++USE_OPENAL = 1
++USE_OPENAL_DLOPEN = 0
+diff --git a/pkgs/games/quake3/ioquake/default.nix b/pkgs/games/quake3/ioquake/default.nix
+index 7161b9474f24b..437b99ae34391 100644
+--- a/pkgs/games/quake3/ioquake/default.nix
++++ b/pkgs/games/quake3/ioquake/default.nix
+@@ -16,6 +16,7 @@
+ , libjpeg
+ , makeDesktopItem
+ , freetype
++, mumble
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -47,11 +48,14 @@ stdenv.mkDerivation {
+     libvorbis
+     libjpeg
+     freetype
++    mumble
+   ];
+ 
+   enableParallelBuilding = true;
+ 
+-  makeFlags = [ "USE_INTERNAL_LIBS=0" "USE_FREETYPE=1" "USE_OPENAL_DLOPEN=0" "USE_CURL_DLOPEN=0" ];
++  preConfigure = ''
++    cp ${./Makefile.local} ./Makefile.local
++  '';
+ 
+   installTargets = [ "copyfiles" ];
+ 
