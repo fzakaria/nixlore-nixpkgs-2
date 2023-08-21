@@ -1,17 +1,22 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: Add submenu for each generation with specialisation
-Date: Mon, 21 Aug 2023 04:09:47 +0000
-Message-ID: <245739.r1586150443@nixpkgs.nixlore.dev>
-In-Reply-To: <245739@nixpkgs.nixlore.dev>
-References: <245739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots: set default to 0.16
+Date: Mon, 21 Aug 2023 06:39:44 +0000
+Message-ID: <245704.c1685738760@nixpkgs.nixlore.dev>
+In-Reply-To: <245704@nixpkgs.nixlore.dev>
+References: <245704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245739#pullrequestreview-1586150443
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245704#issuecomment-1685738760
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is basically approved and almost merged.
+Result of `nixpkgs-review pr 245704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Only a nit and a less nitty but resolved ~~problem~~ preference to look into.
+  4 packages built:
+
+- tinywl
+- waybar-hyprland
+- wlroots
+- wlroots.examples
