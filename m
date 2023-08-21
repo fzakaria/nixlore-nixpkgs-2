@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Betterbird missing language packs
-Date: Mon, 21 Aug 2023 14:48:38 +0000
-Message-ID: <249110.c1686476920@nixpkgs.nixlore.dev>
-In-Reply-To: <249110@nixpkgs.nixlore.dev>
-References: <249110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rxvt-unicode: patch to support perl 5.38
+Date: Mon, 21 Aug 2023 15:21:54 +0000
+Message-ID: <249166.c1686537781@nixpkgs.nixlore.dev>
+In-Reply-To: <249166@nixpkgs.nixlore.dev>
+References: <249166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249110#issuecomment-1686476920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249166#issuecomment-1686537781
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to provide a PR to fix this but I am currently not planning to work on this.
+I'm not running into any issues anymore after applying the patch but I'm running a bit of a mix of hack/dejavu/noto/symbola/tamzen
+
+It might be worth checking that you're not running into something like this: https://github.com/NixOS/nixpkgs/issues/245393#issuecomment-1650532982
