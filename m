@@ -1,42 +1,36 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bootstrap-studio: 6.2.1 -> 6.4.5
-Date: Mon, 21 Aug 2023 03:22:49 +0000
-Message-ID: <250473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bootstrap-studio: 6.2.1 -> 6.4.5
+Date: Mon, 21 Aug 2023 03:22:50 +0000
+Message-ID: <250473.patch.d6855fb33a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <250473@nixpkgs.nixlore.dev>
+References: <250473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250473/commits/d6855fb33a6c4455a63558c96379f5dd92ec52e8
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://bootstrapstudio.io/pages/releases/
-
-updated the download url as the old one doesn't provide newer releases where as the new url provides both the old and new releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250473
-base-commit: 1394710f146bd1061ea367932164a00c2f9baf48
+ pkgs/development/web/bootstrap-studio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/bootstrap-studio/default.nix b/pkgs/development/web/bootstrap-studio/default.nix
+index 67b2af313a6a..e82d69a94a20 100644
+--- a/pkgs/development/web/bootstrap-studio/default.nix
++++ b/pkgs/development/web/bootstrap-studio/default.nix
+@@ -2,10 +2,10 @@
+ 
+ let
+   pname = "bootstrap-studio";
+-  version = "6.2.1";
++  version = "6.4.5";
+   src = fetchurl {
+-    url = "https://bootstrapstudio.io/releases/desktop/${version}/Bootstrap%20Studio.AppImage";
+-    sha256 = "sha256-1+3YCM1K2k1Gga7Y2ciMqmwzxYJQ7Ab5uDHP1iHXK7g=";
++    url = "https://releases.bootstrapstudio.io/${version}/Bootstrap%20Studio.AppImage";
++    sha256 = "sha256-kCMqDNRC3H3WBpDJCBXBxvWRuiGCrZ7gRGghXiGtGq8=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ in
