@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tom Westerhout" <14264576+twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] halide: 15.0.1 -> 16.0.0
-Date: Mon, 21 Aug 2023 13:52:06 +0000
-Message-ID: <250545.patch.394763b58355@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] halide: build against llvmPackages_16
+Date: Mon, 21 Aug 2023 13:52:07 +0000
+Message-ID: <250545.patch.77486e6c9335@nixpkgs.nixlore.dev>
 In-Reply-To: <250545@nixpkgs.nixlore.dev>
 References: <250545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250545/commits/394763b58355aac20f9fe2ba094cce716ef75faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250545/commits/77486e6c93353cdabccb650bc257e270be0cddb1
 X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/halide/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-index 0f5a330faa18..8a93b3cbb9d1 100644
---- a/pkgs/development/compilers/halide/default.nix
-+++ b/pkgs/development/compilers/halide/default.nix
-@@ -18,13 +18,13 @@ assert blas.implementation == "openblas" && lapack.implementation == "openblas";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ae6f3be59fef..e6b3f91f133a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8648,7 +8648,7 @@ with pkgs;
+   halibut = callPackage ../tools/typesetting/halibut { };
  
- stdenv.mkDerivation rec {
-   pname = "halide";
--  version = "15.0.1";
-+  version = "16.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "halide";
-     repo = "Halide";
-     rev = "v${version}";
--    sha256 = "sha256-mnZ6QMqDr48bH2W+andGZj2EhajXKApjuW6B50xtzx0=";
-+    sha256 = "sha256-lJQrXkJgBmGb/QMSxwuPkkHOSgEDowLWzIolp1km2Y8=";
+   halide = callPackage ../development/compilers/halide {
+-    llvmPackages = llvmPackages_14;
++    llvmPackages = llvmPackages_16;
    };
  
-   cmakeFlags = [
+   harePackages = recurseIntoAttrs (callPackage ../development/compilers/hare { });
