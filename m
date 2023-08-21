@@ -1,27 +1,17 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_flutter_3.10.5_=E2=86=92_3.13.0?=
-Date: Mon, 21 Aug 2023 09:11:57 +0000
-Message-ID: <250519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] gcc: deduplicate version expressions
+Date: Mon, 21 Aug 2023 09:17:41 +0000
+Message-ID: <250489.c1685958055@nixpkgs.nixlore.dev>
+In-Reply-To: <250489@nixpkgs.nixlore.dev>
+References: <250489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250519
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250489#issuecomment-1685958055
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: flutter
-- Latest released version: 3.13.0
-- Current version on the unstable channel: 3.10.5
-- Current version on the stable/release channel: 3.10.0
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+The last merge of `staging` into `master` caused a really nasty merge conflict here.
 
-**Notify maintainers**
-@NixOS/flutter
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/250519
+Since this is strictly cleanup (no change after eval), in order to prevent that from happening again I am merging this to both `master` and `staging`.  It's much easier to rebase other patches past this one than it is to rebase this one past other patches.
