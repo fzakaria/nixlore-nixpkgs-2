@@ -1,31 +1,38 @@
 From: "Tom Westerhout" <14264576+twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] halide: build against llvmPackages_16
-Date: Mon, 21 Aug 2023 13:52:07 +0000
-Message-ID: <250545.patch.77486e6c9335@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] halide: disable float16 support on aarch16-linux
+Date: Mon, 21 Aug 2023 13:52:08 +0000
+Message-ID: <250545.patch.ed6e240d32e6@nixpkgs.nixlore.dev>
 In-Reply-To: <250545@nixpkgs.nixlore.dev>
 References: <250545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250545/commits/77486e6c93353cdabccb650bc257e270be0cddb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250545/commits/ed6e240d32e6359be3947bdd8c852876e4464e4f
 X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/halide/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ae6f3be59fef..e6b3f91f133a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8648,7 +8648,7 @@ with pkgs;
-   halibut = callPackage ../tools/typesetting/halibut { };
- 
-   halide = callPackage ../development/compilers/halide {
--    llvmPackages = llvmPackages_14;
-+    llvmPackages = llvmPackages_16;
+diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
+index 8a93b3cbb9d1..b508433bf94b 100644
+--- a/pkgs/development/compilers/halide/default.nix
++++ b/pkgs/development/compilers/halide/default.nix
+@@ -27,6 +27,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-lJQrXkJgBmGb/QMSxwuPkkHOSgEDowLWzIolp1km2Y8=";
    };
  
-   harePackages = recurseIntoAttrs (callPackage ../development/compilers/hare { });
++  postPatch = ''
++    # See https://github.com/halide/Halide/issues/7785
++    substituteInPlace 'src/runtime/HalideRuntime.h' \
++      --replace '#if defined(__x86_64__) || defined(__i386__) || defined(__arm__) || defined(__aarch64__)
++    #define HALIDE_CPP_COMPILER_HAS_FLOAT16' \
++                '#if defined(__x86_64__) || defined(__i386__)
++    #define HALIDE_CPP_COMPILER_HAS_FLOAT16'
++  '';
++
+   cmakeFlags = [
+     "-DWARNINGS_AS_ERRORS=OFF"
+     "-DWITH_PYTHON_BINDINGS=OFF"
