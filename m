@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flatcam: 8.5 -> unstable-2022-02-02
-Date: Mon, 21 Aug 2023 09:35:28 +0000
-Message-ID: <248004.c1685986437@nixpkgs.nixlore.dev>
-In-Reply-To: <248004@nixpkgs.nixlore.dev>
-References: <248004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-bars: init at 2023-08-08
+Date: Mon, 21 Aug 2023 10:03:51 +0000
+Message-ID: <247982.r1586655003@nixpkgs.nixlore.dev>
+In-Reply-To: <247982@nixpkgs.nixlore.dev>
+References: <247982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248004#issuecomment-1685986437
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247982#pullrequestreview-1586655003
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lol, does the makefile handle "3.10" as "3.1"? :laughing:
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
