@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oculante: 0.6.69 -> 0.7.2
-Date: Mon, 21 Aug 2023 23:27:40 +0000
-Message-ID: <250631.merged.1692660460@nixpkgs.nixlore.dev>
-In-Reply-To: <250631@nixpkgs.nixlore.dev>
-References: <250631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xkcdpass: 1.19.3 -> 1.19.4
+Date: Mon, 21 Aug 2023 23:29:04 +0000
+Message-ID: <250630.r1588050228@nixpkgs.nixlore.dev>
+In-Reply-To: <250630@nixpkgs.nixlore.dev>
+References: <250630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250630#pullrequestreview-1588050228
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7b4aee78bec9ab8218b42d495f376021b8dac4e.
+Approved.
+
+https://github.com/redacted/XKCD-password-generator/compare/xkcdpass-1.19.3...xkcdpass-1.19.4
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
