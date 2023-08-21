@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "ic4-y" <ic4-y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rwedid: init at 0.3.2
-Date: Sun, 20 Aug 2023 20:15:11 +0000
-Message-ID: <237942.c1685382076@nixpkgs.nixlore.dev>
-In-Reply-To: <237942@nixpkgs.nixlore.dev>
-References: <237942@nixpkgs.nixlore.dev>
+Subject: Re: Github-desktop broken since update to NixOS 23.05 due to dependency on openssl-1.1.1u
+Date: Mon, 21 Aug 2023 08:42:44 +0000
+Message-ID: <237944.c1685905663@nixpkgs.nixlore.dev>
+In-Reply-To: <237944@nixpkgs.nixlore.dev>
+References: <237944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237942#issuecomment-1685382076
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237944#issuecomment-1685905663
+X-GitHub-Login: ic4-y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what is keeping this from getting merged?
+As of right now this appears to be working again, I will close this issue
