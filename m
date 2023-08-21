@@ -1,76 +1,72 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clipboard sync broken with both `xpra` and `xrdp`
-Date: Mon, 21 Aug 2023 11:59:10 +0000
-Message-ID: <250533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump korthout/backport-action from 1.3.1 to 1.4.0
+Date: Mon, 21 Aug 2023 12:02:11 +0000
+Message-ID: <250534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250533
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250534
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I can not make clipboard sync work with neither `xpra` nor `xrdp`. Copy pasting does not work in any direction.
+Bumps [korthout/backport-action](https://github.com/korthout/backport-action) from 1.3.1 to 1.4.0.
 
-### Steps To Reproduce
+Release notes
+*Sourced from korthout/backport-action's releases <https://github.com/korthout/backport-action/releases>.*
+<blockquote>
+<h2>Backport-action v1.4.0</h2>
+<h2>What's Changed</h2>
 
-```nix
-{ config, pkgs, lib, modulesPath, ... }: {
-  # for nixos-rebuild build-vm
-  imports = [ (modulesPath + "/virtualisation/qemu-vm.nix") ];
-  virtualisation =
-    {
-      forwardPorts = [
-        { from = "host"; host.port = 3389; guest.port = 3389; }
-        { from = "host"; host.port = 10000; guest.port = 10000; }
-      ];
-      cores = 4;
-      memorySize = 1024;
-      graphics = false;
-    };
+- Use `merge_commits` <https://github.com/korthout/backport-action#merge_commits> input to skip merge commits by `@​korthout` <https://github.com/korthout> in korthout/backport-action#375 <https://redirect.github.com/korthout/backport-action/pull/375> korthout/backport-action#376 <https://redirect.github.com/korthout/backport-action/pull/376> korthout/backport-action#377 <https://redirect.github.com/korthout/backport-action/pull/377>
 
-  # global stuff
-  system.stateVersion = "23.05";
+<h2>Other</h2>
 
-  # xrdp specifics
-  services.xrdp = {
-    enable = true;
-    openFirewall = true;
-    defaultWindowManager = "xfce4-session";
-  };
+- Update dependencies to latest available
 
-  services.xserver = {
-    enable = true;
-    desktopManager.xfce.enable = true;
-    exportConfiguration = true;
-    autorun = false;
-    displayManager.xpra.enable = true;
-  };
-  # ...
-}
-```
+**Full Changelog**: https://github.com/korthout/backport-action/compare/v1.3.0...v1.4.0 <https://github.com/korthout/backport-action/compare/v1.3.0...v1.4.0>
+</blockquote>
 
-### Expected behavior
-Clipboard sync should work?
+Commits
 
-### Additional context
-Maybe this is an issue in some common part of both xpra and xrdp, i.e. a bug in Xorg itself?
+- `bd68141` <https://github.com/korthout/backport-action/commit/bd68141f079bd036e45ea8149bc9d174d5a04703> dist: release 1.4.0
+- `d3bc03e` <https://github.com/korthout/backport-action/commit/d3bc03e49249ce2d9f6419d395d75e4f3eb1dd4b> dist: build new artifacts
+- `5011de9` <https://github.com/korthout/backport-action/commit/5011de915ce987d968cfe2111fa623017092c4b8> Merge pull request #366 <https://redirect.github.com/korthout/backport-action/issues/366> from korthout/dependabot/npm_and_yarn/execa-7.2.0
+- `63d2bf4` <https://github.com/korthout/backport-action/commit/63d2bf457545222324d1a72b4b1b487ca4c475b6> build(deps): bump execa from 7.1.1 to 7.2.0
+- `15b4541` <https://github.com/korthout/backport-action/commit/15b454110eb8a2d3bef8ec7732eb216c6270f23e> dist: build new artifacts
+- `7f34f87` <https://github.com/korthout/backport-action/commit/7f34f876b5ccaf78f1b8750d7dbb96df0f30ecce> Merge pull request #370 <https://redirect.github.com/korthout/backport-action/issues/370> from korthout/dependabot/npm_and_yarn/dedent-1.5.1
+- `1958a77` <https://github.com/korthout/backport-action/commit/1958a77d5a50d25ec2dade8a585f554644b7ff0a> dist: build new artifacts
+- `6de6a10` <https://github.com/korthout/backport-action/commit/6de6a10bf0f98900e3be8f429bca16396974d261> Merge pull request #377 <https://redirect.github.com/korthout/backport-action/issues/377> from korthout/revert-376-revert-375-skipMergeCommits
+- `8ffa5c7` <https://github.com/korthout/backport-action/commit/8ffa5c7fbc8b0627b7111d683dd798af73696afe> fix: check length of merge commit array
+- `483eb25` <https://github.com/korthout/backport-action/commit/483eb25776f965436d59fd42a1590a9e087021ab> fix: remove typo from error message
+- Additional commits viewable in compare view <https://github.com/korthout/backport-action/compare/v1.3.1...v1.4.0>
 
-### Notify maintainers
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=korthout/backport-action&package-manager=github_actions&previous-version=1.3.1&new-version=1.4.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
 
-@offline @numinit @mvnetbiz @chvp
+You can trigger a rebase of this PR by commenting `@dependabot rebase`.
 
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.43, NixOS, 23.05 (Stoat), 23.05.20230808.7828754`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(root): `""`
- - channels(wucke13): `"nixpkgs-unstable-19.09pre170896.6e5caa3f8ac, nixos-unstable-small-19.03pre161392.50bb0afa7ce, nixos-unstable-21.03pre246062.420f89ceb26"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/250533
+
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+> **Note**
+> Automatic rebases have been disabled on this pull request as it has been open for over 30 days.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250534
+base-commit: 3eb1a985b2317be75e46305c1c6a2ac5de4e0160
