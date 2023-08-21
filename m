@@ -1,39 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.xkcdpass: 1.19.3 -> 1.19.4
-Date: Mon, 21 Aug 2023 22:11:02 +0000
-Message-ID: <250630.patch.74067bbf9d3b@nixpkgs.nixlore.dev>
-In-Reply-To: <250630@nixpkgs.nixlore.dev>
-References: <250630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Doppler Terraform provider
+Date: Mon, 21 Aug 2023 22:18:55 +0000
+Message-ID: <250556.rc1300706462@nixpkgs.nixlore.dev>
+In-Reply-To: <250556.patch.17024177a360@nixpkgs.nixlore.dev>
+References: <250556@nixpkgs.nixlore.dev> <250556.patch.17024177a360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250630/commits/74067bbf9d3b84e8f2db5f612634a69aab41c7ba
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250556#discussion_r1300706462
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xkcdpass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+> @@ -353,6 +353,15 @@
+> [...]
+>    },
+> +  "doppler": {
+> +    "hash": "sha256-GhJ8wOsl696nBZwoTx7o1JzLP35CiTeUKP/d6LrzOqE",
+> +    "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
+> +    "owner": "DopplerHQ",
+> +    "repo": "terraform-provider-doppler",
+> +    "rev": "v1.2.3",
+> +    "spdx": "MPL-2.0",
 
-diff --git a/pkgs/development/python-modules/xkcdpass/default.nix b/pkgs/development/python-modules/xkcdpass/default.nix
-index 1186cac192134..4610e71876e6a 100644
---- a/pkgs/development/python-modules/xkcdpass/default.nix
-+++ b/pkgs/development/python-modules/xkcdpass/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "xkcdpass";
--  version = "1.19.3";
-+  version = "1.19.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-xaLpSHRtpv5QToQEKE9FfY6Y2m31BHxrs/cbGIgunSo=";
-+    hash = "sha256-KTXVS0gtGby1Rla9oBy77J7kH/1C0jWlJwX9lcq3D9c=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/DopplerHQ/terraform-provider-doppler 
+
+Where did you get the license from, upstream doesn't seem to have one in their repo? 
+
+Almost all of the providers set their license automatically when they are updated based on what is used in the upstream repo.
