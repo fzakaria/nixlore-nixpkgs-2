@@ -1,43 +1,64 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "tredeneo" <tredeneo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.9.1 -> 3.9.3
-Date: Mon, 21 Aug 2023 01:26:25 +0000
-Message-ID: <250450.patch.c6bce150f3ca@nixpkgs.nixlore.dev>
-In-Reply-To: <250450@nixpkgs.nixlore.dev>
-References: <250450@nixpkgs.nixlore.dev>
+Subject: flatpak no launch some apps after update
+Date: Mon, 21 Aug 2023 01:32:41 +0000
+Message-ID: <250451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250450/commits/c6bce150f3ca58136d6d5e7061b86f61f03bc898
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250451
+X-GitHub-Login: tredeneo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.9.1...v3.9.3
+### Describe the bug
+after update flatpak (nix package), the desktop file is not update the new flatpak location. flatpaks apps after update works
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.9.3
+### Steps To Reproduce
+Steps to reproduce the behavior:
+install flatpak apps in user
+update flatpak package
+
+
+### Expected behavior
+open app via menu
+
+
+### Additional context
+example with filelight without update
+
+```
+$org.kde.filelight
+/home/dnl/.local/share/flatpak/exports/bin/org.kde.filelight: linha 2: /nix/store/c26251y1a8ndncj92qjmx525m1vz1pjs-flatpak-1.14.4/bin/flatpak: No such file or directory
+```
+desktop file
+```
+#!/bin/sh
+exec /nix/store/c26251y1a8ndncj92qjmx525m1vz1pjs-flatpak-1.14.4/bin/flatpak run --branch=stable --arch=x86_64 org.kde.filelight "$@"
+```
+
+steam (flatpak) after update
+
+```
+#!/bin/sh
+exec flatpak run --branch=stable --arch=x86_64 com.valvesoftware.Steam "$@"
+```
+
+
+is there way update automatic desktop file without reinstall all not updated apps?
+without ```flatpak repair --reinstall-all --user``` 
+
+
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.1-zen1, NixOS, 23.05 (Stoat), 23.05.2918.4cdad15f34e6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(dnl): `"home-manager, nixpkgs"`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/home/dnl/.nix-defexpr/channels/nixpkgs`
+
 ---
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 547ffa814c87..fc1c948ae495 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -6,7 +6,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.9.1";
-+  version = "3.9.3";
-   format = "pyproject";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XXmqDZJ5rjoBarhIYlzC2O9jf97SWJiILWLsHDgM78Q=";
-+    hash = "sha256-IP6rVOrhIWrEWqrA0BCthAbCD2pRNnDzvY7bP4ANTCc=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/issues/250451
