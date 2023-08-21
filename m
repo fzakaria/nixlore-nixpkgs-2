@@ -1,54 +1,39 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] urbanterror: fix `configurePhase` phase
-Date: Mon, 21 Aug 2023 20:01:39 +0000
-Message-ID: <250604.patch.8f508af8dce8@nixpkgs.nixlore.dev>
-In-Reply-To: <250604@nixpkgs.nixlore.dev>
-References: <250604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdma-core: 46.1 -> 47.0
+Date: Mon, 21 Aug 2023 20:12:22 +0000
+Message-ID: <250605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250604/commits/8f508af8dce8fa5145ef6562449564a6b583da1c
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250605
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `preConfigure` and external file instead.
----
- pkgs/games/urbanterror/Makefile.local |  5 +++++
- pkgs/games/urbanterror/default.nix    | 11 ++---------
- 2 files changed, 7 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/games/urbanterror/Makefile.local
+## Description of changes
+Regular update
 
-diff --git a/pkgs/games/urbanterror/Makefile.local b/pkgs/games/urbanterror/Makefile.local
-new file mode 100644
-index 0000000000000..aee08a8ade797
---- /dev/null
-+++ b/pkgs/games/urbanterror/Makefile.local
-@@ -0,0 +1,5 @@
-+USE_CURL = 1
-+USE_CURL_DLOPEN = 0
-+USE_FREETYPE = 1
-+USE_OPENAL = 1
-+USE_OPENAL_DLOPEN = 0
-diff --git a/pkgs/games/urbanterror/default.nix b/pkgs/games/urbanterror/default.nix
-index 6c54984eccbf0..a1bf80784d03b 100644
---- a/pkgs/games/urbanterror/default.nix
-+++ b/pkgs/games/urbanterror/default.nix
-@@ -56,15 +56,8 @@ stdenv.mkDerivation {
-     SDL
-   ];
- 
--  configurePhase = ''
--    runHook preConfigure
--
--    echo "USE_OPENAL = 1" > Makefile.local
--    echo "USE_OPENAL_DLOPEN = 0" >> Makefile.local
--    echo "USE_CURL = 1" >> Makefile.local
--    echo "USE_CURL_DLOPEN = 0" >> Makefile.local
--
--    runHook postConfigure
-+  preConfigure = ''
-+    cp ${./Makefile.local} ./Makefile.local
-   '';
- 
-   installTargets = [ "copyfiles" ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250605
+base-commit: 6ff132d038aeb880acdbc8b37991bd49c3f38e29
