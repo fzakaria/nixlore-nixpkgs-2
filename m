@@ -1,15 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] discord-canary: 0.0.162 -> 0.0.163
-Date: Mon, 21 Aug 2023 19:53:08 +0000
-Message-ID: <250601.merged.1692647588@nixpkgs.nixlore.dev>
-In-Reply-To: <250601@nixpkgs.nixlore.dev>
-References: <250601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.163 -> 0.0.166
+Date: Mon, 21 Aug 2023 19:53:53 +0000
+Message-ID: <250579.c1686950775@nixpkgs.nixlore.dev>
+In-Reply-To: <250579@nixpkgs.nixlore.dev>
+References: <250579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250601
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250579#issuecomment-1686950775
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 39a93b65faa4e68f8f8dc51e5ab45d6bb59de71c.
+Successfully created backport PR for `release-23.05`:
+- #250603
