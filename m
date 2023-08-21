@@ -1,40 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopls: 0.13.1 -> 0.13.2
-Date: Mon, 21 Aug 2023 12:35:37 +0000
-Message-ID: <250537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopls: 0.13.1 -> 0.13.2
+Date: Mon, 21 Aug 2023 12:35:38 +0000
+Message-ID: <250537.patch.446506799804@nixpkgs.nixlore.dev>
+In-Reply-To: <250537@nixpkgs.nixlore.dev>
+References: <250537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250537/commits/446506799804d248b31b74280e0e05a4b378554d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/golang/tools/compare/gopls/v0.13.1...gopls%2Fv0.13.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250537
-base-commit: c5d067d0f23a3412312f036a315bd3e2a8970e9b
+ pkgs/development/tools/language-servers/gopls/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/gopls/default.nix b/pkgs/development/tools/language-servers/gopls/default.nix
+index 3ae6bdef70c7..55b473cd881a 100644
+--- a/pkgs/development/tools/language-servers/gopls/default.nix
++++ b/pkgs/development/tools/language-servers/gopls/default.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "gopls";
+-  version = "0.13.1";
++  version = "0.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "golang";
+     repo = "tools";
+     rev = "gopls/v${version}";
+-    hash = "sha256-2eGnctA5HlNRGv9iV5HoT4ByA8fK/mTxldHll0UMD5c=";
++    hash = "sha256-fRpVAYg4UwRe3bcjQPOnCGWSANfoTwD5Y9vs3QET1eM=";
+   };
+ 
+   modRoot = "gopls";
+-  vendorHash = "sha256-2H8Qh88ikmEqToGOCOoovcCh3dMToeFP/GavG9dlML8=";
++  vendorHash = "sha256-9d7vgCMc1M5Cab+O10lQmKGfL9gqO3sajd+3rF5cums=";
+ 
+   doCheck = false;
+ 
