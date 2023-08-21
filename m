@@ -1,16 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcam: do not pin setuptools in shapely
-Date: Mon, 21 Aug 2023 08:41:05 +0000
-Message-ID: <249849.c1685903244@nixpkgs.nixlore.dev>
-In-Reply-To: <249849@nixpkgs.nixlore.dev>
-References: <249849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] selenium webdriver at spi
+Date: Mon, 21 Aug 2023 09:02:45 +0000
+Message-ID: <250039.closed.1692608565@nixpkgs.nixlore.dev>
+In-Reply-To: <250039@nixpkgs.nixlore.dev>
+References: <250039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249849#issuecomment-1685903244
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250039
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found this while drowning in the sea of PR.
-https://github.com/NixOS/nixpkgs/pull/248004
+Closed without merging.
