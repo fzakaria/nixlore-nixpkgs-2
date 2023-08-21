@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "buildGoModule: set GOPROXY to go default"
-Date: Mon, 21 Aug 2023 23:20:23 +0000
-Message-ID: <250492.merged.1692660023@nixpkgs.nixlore.dev>
-In-Reply-To: <250492@nixpkgs.nixlore.dev>
-References: <250492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] texlive: create scope
+Date: Mon, 21 Aug 2023 23:38:41 +0000
+Message-ID: <250416.c1687202116@nixpkgs.nixlore.dev>
+In-Reply-To: <250416@nixpkgs.nixlore.dev>
+References: <250416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250492
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416#issuecomment-1687202116
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b562802e0a1ce7c0412bf230bc24fccdfcd94c7.
+> nix-repl> pkgsCross.aarch64-multiplatform.__splicedPackages.texlive.bin.core.__spliced
+
+Oh so it's the packages under `__splicedPackages` that get the splices (well, most of them, not `texlive.bin.core` right now)... Thanks!
