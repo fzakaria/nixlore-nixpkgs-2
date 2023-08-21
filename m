@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect superuser setup instructions for paperless service
-Date: Sat, 19 Aug 2023 11:07:10 +0000
-Message-ID: <199568.c1684919861@nixpkgs.nixlore.dev>
-In-Reply-To: <199568@nixpkgs.nixlore.dev>
-References: <199568@nixpkgs.nixlore.dev>
+Subject: Re: Package request: (Pop!_OS) COSMIC Epoch Desktop Environment
+Date: Mon, 21 Aug 2023 15:21:23 +0000
+Message-ID: <199563.c1686536307@nixpkgs.nixlore.dev>
+In-Reply-To: <199563@nixpkgs.nixlore.dev>
+References: <199563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199568#issuecomment-1684919861
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199563#issuecomment-1686536307
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yes that's right, you need to `sudo -u paperless /var/lib/paperless-manage`. I forgot I was doing that because it's so obvious. Not doing that would indeed confuse a permissions check.
+Is there any progress whatsoever on this, COSMIC is getting more mature.
