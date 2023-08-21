@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "thegamerx1" <thegamerx1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.92.1 -> 1.93.0
-Date: Mon, 21 Aug 2023 15:29:39 +0000
-Message-ID: <249365.merged.1692631779@nixpkgs.nixlore.dev>
-In-Reply-To: <249365@nixpkgs.nixlore.dev>
-References: <249365@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ntfs-3g-system-compression
+Date: Mon, 21 Aug 2023 15:54:08 +0000
+Message-ID: <249098.c1686591624@nixpkgs.nixlore.dev>
+In-Reply-To: <249098@nixpkgs.nixlore.dev>
+References: <249098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249365
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249098#issuecomment-1686591624
+X-GitHub-Login: thegamerx1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e02f38d4b7a9fe34abbf99309337e8f3cb0751a.
+Just use ntfs3. Kinda buggy for writes tho
