@@ -1,36 +1,20 @@
-From: "Tom Westerhout" <14264576+twesterhout@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] halide: use preCheck instead of overwriting checkPhase
-Date: Mon, 21 Aug 2023 13:52:12 +0000
-Message-ID: <250545.patch.da893e4d1786@nixpkgs.nixlore.dev>
-In-Reply-To: <250545@nixpkgs.nixlore.dev>
-References: <250545@nixpkgs.nixlore.dev>
+Subject: cudaPackages: add in-tree derivation for cuda-redist-find-features
+Date: Mon, 21 Aug 2023 13:53:49 +0000
+Message-ID: <250546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250545/commits/da893e4d17861e4a716d1d842ea141656e09a663
-X-GitHub-Login: twesterhout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250546
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/halide/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+> I saw packages(nix-init) that both provide a flake and a nixpkgs attribute. I think it's reasonable that we make one in cudaPackages (the sources would still reside in your repo, but we'd  fetchFromGitHub)
 
-diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
-index 7684ffded9ea..738ecc81a156 100644
---- a/pkgs/development/compilers/halide/default.nix
-+++ b/pkgs/development/compilers/halide/default.nix
-@@ -67,11 +67,8 @@ stdenv.mkDerivation rec {
- 
-   # Note: disable mullapudi2016_fibonacci because it requires too much
-   # parallelism for remote builders
--  ctestArgs = "--output-on-failure -E 'mullapudi2016_fibonacci'";
--  checkPhase = ''
--    runHook preCheck
--    ctest ${ctestArgs}
--    runHook postCheck
-+  preCheck = ''
-+    checkFlagsArray+=("ARGS=-E 'mullapudi2016_fibonacci'")
-   '';
- 
-   # Note: only openblas and not atlas part of this Nix expression
+_Originally posted by @SomeoneSerge in https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1281621946_
+
+https://github.com/ConnorBaker/cuda-redist-find-features
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250546
