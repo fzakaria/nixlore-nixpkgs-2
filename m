@@ -1,15 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.18.17 -> 9.18.18
-Date: Mon, 21 Aug 2023 20:19:03 +0000
-Message-ID: <250135.c1686985594@nixpkgs.nixlore.dev>
-In-Reply-To: <250135@nixpkgs.nixlore.dev>
-References: <250135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percollate: init at 4.0.2
+Date: Mon, 21 Aug 2023 20:21:25 +0000
+Message-ID: <250471.rc1300607289@nixpkgs.nixlore.dev>
+In-Reply-To: <250471.patch.e3f46dfb1f18@nixpkgs.nixlore.dev>
+References: <250471@nixpkgs.nixlore.dev> <250471.patch.e3f46dfb1f18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250135#issuecomment-1686985594
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250471#discussion_r1300607289
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having spent some time bisecting `bind9` down to https://github.com/isc-projects/bind9/commit/a2c5503bba8ded457efed0cd0dfb376e828d8128 I see you already filed https://gitlab.isc.org/isc-projects/bind9/-/issues/4269.
+> diff --git a/pkgs/tools/text/percollate/default.nix b/pkgs/tools/text/percollate/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/percollate \
+> +      --set PUPPETEER_EXECUTABLE_PATH ${chromium}/bin/chromium
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A command-line tool to turn web pages into readable PDF, EPUB, HTML, or Markdown docs.";
+
+```suggestion
+    description = "A command-line tool to turn web pages into readable PDF, EPUB, HTML, or Markdown docs";
+```
