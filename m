@@ -1,29 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/modules: Add timetagger service
-Date: Mon, 21 Aug 2023 02:24:56 +0000
-Message-ID: <250356.rc1299511686@nixpkgs.nixlore.dev>
-In-Reply-To: <250356.patch.6843a398fac8@nixpkgs.nixlore.dev>
-References: <250356@nixpkgs.nixlore.dev> <250356.patch.6843a398fac8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.imageio-ffmpeg: patch out pip requirement
+Date: Mon, 21 Aug 2023 02:25:21 +0000
+Message-ID: <250458.c1685521331@nixpkgs.nixlore.dev>
+In-Reply-To: <250458@nixpkgs.nixlore.dev>
+References: <250458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250356#discussion_r1299511686
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250458#issuecomment-1685521331
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        RuntimeDirectory = "timetagger";
-> +        CacheDirectory = "timetagger";
-> +        RuntimeDirectoryPreserve = true;
-> +
-> +        Environment = {
-> +          TIMETAGGER_BIND = "${cfg.address}:${cfg.port}";
-
-```suggestion
-          TIMETAGGER_BIND = "${cfg.address}:${toString cfg.port}";
-```
+@ofborg build python310Packages.imageio-ffmpeg python311Packages.imageio-ffmpeg
