@@ -1,27 +1,27 @@
 From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.ibis-framework: 5.1.0 -> 6.0.0
-Date: Mon, 21 Aug 2023 09:29:21 +0000
-Message-ID: <246170.rc1299859656@nixpkgs.nixlore.dev>
-In-Reply-To: <246170.rc1291134088@nixpkgs.nixlore.dev>
-References: <246170@nixpkgs.nixlore.dev> <246170.rc1291134088@nixpkgs.nixlore.dev>
+Date: Mon, 21 Aug 2023 09:30:36 +0000
+Message-ID: <246170.rc1299861027@nixpkgs.nixlore.dev>
+In-Reply-To: <246170.rc1291134558@nixpkgs.nixlore.dev>
+References: <246170@nixpkgs.nixlore.dev> <246170.rc1291134558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246170#discussion_r1299859656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246170#discussion_r1299861027
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
-> @@ -60,99 +57,81 @@
+> diff --git a/pkgs/development/python-modules/clickhouse-connect/default.nix b/pkgs/development/python-modules/clickhouse-connect/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> -      url = "https://github.com/ibis-project/ibis/commit/009230421b2bc1f86591e8b850d37a489e8e4f06.patch";
-> -      hash = "sha256-5NHkgc8d2bkOMpbY1vme1XgNfyHSr0f7BrR3JTTjjPI=";
-> -    })
-> -  ];
-> -
->    nativeBuildInputs = [
->      poetry-core
-> +    poetry-dynamic-versioning
+> +    ++ passthru.optional-dependencies.sqlalchemy
+> +    ++ passthru.optional-dependencies.numpy;
+> +
+> +  # these tests require a running clickhouse instance
+> +  pytestFlagsArray = [
+> +    "--deselect=tests/integration_tests"
+> +    "--deselect=tests/tls"
+> +  ];
 
-It's correct. This dependency is roughly equivalent to depending on `setuptools-scm`. What's the problem with depending on it?
+Because I forget about all the ways there are to ignore tests 😂
