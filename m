@@ -1,27 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bwa-mem2: init at version 2.2.1
-Date: Mon, 21 Aug 2023 14:56:54 +0000
-Message-ID: <248172.rc1300230712@nixpkgs.nixlore.dev>
-In-Reply-To: <248172.rc1295510652@nixpkgs.nixlore.dev>
-References: <248172@nixpkgs.nixlore.dev> <248172.rc1295510652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-displays: add optional Hyprland dependencies
+Date: Mon, 21 Aug 2023 14:59:19 +0000
+Message-ID: <248228.rc1300233816@nixpkgs.nixlore.dev>
+In-Reply-To: <248228.rc1300191689@nixpkgs.nixlore.dev>
+References: <248228@nixpkgs.nixlore.dev> <248228.rc1300191689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248172#discussion_r1300230712
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248228#discussion_r1300233816
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bwa-mem2/default.nix b/pkgs/applications/science/biology/bwa-mem2/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    cp bwa-mem2* $out/bin/
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Next version of the bwa-mem algorithm in bwa, a software package for mapping low-divergent sequences against a large reference genome";
-> +    license     = licenses.mit;
-> +    homepage    = "https://github.com/bwa-mem2/bwa-mem2/";
+> diff --git a/pkgs/applications/misc/nwg-displays/default.nix b/pkgs/applications/misc/nwg-displays/default.nix
+> @@ -38,6 +40,8 @@ python310Packages.buildPythonApplication rec {
+>      python310Packages.gst-python
+>      python310Packages.i3ipc
+>      python310Packages.pygobject3
+> +  ] ++ lib.optional hyprlandSupport [
 
-Ah, please try the newly added comment.
+Yes, there's a flattening process happening somewhere, but like you said, it's not ok semantically. Thanks for making the change, going to validate the PR now for good hopefully
