@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gdal: introduce a gdalMinimal variant with a smaller closure size
-Date: Mon, 21 Aug 2023 08:58:53 +0000
-Message-ID: <249220.c1685929732@nixpkgs.nixlore.dev>
-In-Reply-To: <249220@nixpkgs.nixlore.dev>
-References: <249220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 9.21.0 -> 9.21.1
+Date: Mon, 21 Aug 2023 09:05:33 +0000
+Message-ID: <249060.r1586549961@nixpkgs.nixlore.dev>
+In-Reply-To: <249060@nixpkgs.nixlore.dev>
+References: <249060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249220#issuecomment-1685929732
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249060#pullrequestreview-1586549961
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea of having configurable GDAL. Thank you very much for this work.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
