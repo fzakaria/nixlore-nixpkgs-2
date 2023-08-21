@@ -1,12 +1,12 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nodePackages.coc-imselect: drop
-Date: Mon, 21 Aug 2023 18:53:13 +0000
-Message-ID: <250592.patch.1472f0e8b9a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nodePackages.dat: drop
+Date: Mon, 21 Aug 2023 18:53:14 +0000
+Message-ID: <250592.patch.3a6cdb824c6f@nixpkgs.nixlore.dev>
 In-Reply-To: <250592@nixpkgs.nixlore.dev>
 References: <250592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250592/commits/1472f0e8b9a116337cc0da7afac5b647fdf412e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250592/commits/3a6cdb824c6f3845b2208e44a8ce2f011aa3d9b3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,89 +15,687 @@ Content-Transfer-Encoding: 8bit
 It was marked broken in May 2020:
 https://github.com/NixOS/nixpkgs/commit/db062297cb47cb811021d527582d7a360ba1bd86
 ---
- .../editors/vim/plugins/overrides.nix           |  1 -
- pkgs/development/node-packages/aliases.nix      |  1 +
- .../node-packages/node-packages.json            |  1 -
- .../development/node-packages/node-packages.nix | 17 -----------------
- pkgs/development/node-packages/overrides.nix    |  4 ----
- 5 files changed, 1 insertion(+), 23 deletions(-)
+ pkgs/development/node-packages/aliases.nix    |   1 +
+ .../node-packages/node-packages.json          |   1 -
+ .../node-packages/node-packages.nix           | 626 ------------------
+ pkgs/development/node-packages/overrides.nix  |   6 -
+ 4 files changed, 1 insertion(+), 633 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 68d1648bc73b9..0751740059afb 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1635,7 +1635,6 @@ self: super: {
-       "coc-haxe"
-       "coc-highlight"
-       "coc-html"
--      "coc-imselect"
-       "coc-java"
-       "coc-jest"
-       "coc-json"
 diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 424fd6938b063..961359c8f6971 100644
+index 961359c8f6971..c5fdcbb761ac9 100644
 --- a/pkgs/development/node-packages/aliases.nix
 +++ b/pkgs/development/node-packages/aliases.nix
-@@ -54,6 +54,7 @@ mapAliases {
-   inherit (pkgs) carto; # added 2023-08-17
-   castnow = pkgs.castnow; # added 2023-07-30
-   inherit (pkgs) clean-css-cli; # added 2023-08-18
-+  coc-imselect = throw "coc-imselect was removed because it was broken"; # added 2023-08-21
+@@ -57,6 +57,7 @@ mapAliases {
+   coc-imselect = throw "coc-imselect was removed because it was broken"; # added 2023-08-21
    inherit (pkgs) configurable-http-proxy; # added 2023-08-19
    inherit (pkgs) cordova; # added 2023-08-18
++  dat = throw "dat was removed because it was broken"; # added 2023-08-21
    eask = pkgs.eask; # added 2023-08-17
+   inherit (pkgs.elmPackages) elm-test;
+   eslint_d = pkgs.eslint_d; # Added 2023-05-26
 diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index 5c344a80f9956..26b156b891de0 100644
+index 26b156b891de0..4f30a9048c129 100644
 --- a/pkgs/development/node-packages/node-packages.json
 +++ b/pkgs/development/node-packages/node-packages.json
-@@ -57,7 +57,6 @@
- , "coc-haxe"
- , "coc-highlight"
- , "coc-html"
--, "coc-imselect"
- , "coc-java"
- , "coc-jest"
- , "coc-json"
+@@ -103,7 +103,6 @@
+ , "create-react-native-app"
+ , "cspell"
+ , "csslint"
+-, "dat"
+ , "degit"
+ , "dhcp"
+ , "diagnostic-languageserver"
 diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-index 44a0122b72851..edede368f0da4 100644
+index edede368f0da4..fec6d4374e993 100644
 --- a/pkgs/development/node-packages/node-packages.nix
 +++ b/pkgs/development/node-packages/node-packages.nix
-@@ -91203,23 +91203,6 @@ in
+@@ -93994,632 +93994,6 @@ in
      bypassCache = true;
      reconstructLock = true;
    };
--  coc-imselect = nodeEnv.buildNodePackage {
--    name = "coc-imselect";
--    packageName = "coc-imselect";
--    version = "0.0.15";
+-  dat = nodeEnv.buildNodePackage {
+-    name = "dat";
+-    packageName = "dat";
+-    version = "14.0.3";
 -    src = fetchurl {
--      url = "https://registry.npmjs.org/coc-imselect/-/coc-imselect-0.0.15.tgz";
--      sha512 = "CtKPtAx7s1PTxbuYp4PmUq6Pmwt4HmLcNk39bvjzajR+5sx67N7MjHvF51oDTIqJA/9mxb+prqMcmPfnTYo5Eg==";
+-      url = "https://registry.npmjs.org/dat/-/dat-14.0.3.tgz";
+-      sha512 = "3aU21K/7C0oviDjDNelk7Xl3UwPV3zJs6fzZa63BMpTrQPxxTN7OA7pp+oRy7thRlrBe+ZF5FHXkwYE4P2PFsA==";
 -    };
+-    dependencies = [
+-      sources."@colors/colors-1.5.0"
+-      (sources."@hyperswarm/dht-4.0.1" // {
+-        dependencies = [
+-          sources."sodium-native-3.4.1"
+-        ];
+-      })
+-      sources."@hyperswarm/discovery-2.0.1"
+-      (sources."@hyperswarm/hypersign-2.1.1" // {
+-        dependencies = [
+-          sources."sodium-native-3.4.1"
+-        ];
+-      })
+-      sources."@hyperswarm/network-2.1.0"
+-      sources."@leichtgewicht/ip-codec-2.0.4"
+-      sources."abstract-random-access-1.1.2"
+-      sources."ajv-6.12.6"
+-      sources."ansi-align-2.0.0"
+-      sources."ansi-diff-1.1.1"
+-      sources."ansi-regex-3.0.1"
+-      sources."ansi-split-1.0.1"
+-      sources."ansi-styles-3.2.1"
+-      sources."anymatch-2.0.0"
+-      sources."ap-0.1.0"
+-      (sources."append-tree-2.4.4" // {
+-        dependencies = [
+-          sources."process-nextick-args-1.0.7"
+-        ];
+-      })
+-      sources."arr-diff-4.0.0"
+-      sources."arr-flatten-1.1.0"
+-      sources."arr-union-3.1.0"
+-      sources."array-lru-1.1.1"
+-      sources."array-unique-0.3.2"
+-      sources."asn1-0.2.6"
+-      sources."assert-plus-1.0.0"
+-      sources."assign-symbols-1.0.0"
+-      sources."async-3.2.3"
+-      sources."asynckit-0.4.0"
+-      sources."atob-2.1.2"
+-      sources."atomic-batcher-1.0.2"
+-      sources."aws-sign2-0.7.0"
+-      sources."aws4-1.12.0"
+-      sources."b4a-1.6.4"
+-      sources."balanced-match-1.0.2"
+-      (sources."base-0.11.2" // {
+-        dependencies = [
+-          sources."define-property-1.0.0"
+-        ];
+-      })
+-      sources."bcrypt-pbkdf-1.0.2"
+-      (sources."bitfield-rle-2.2.1" // {
+-        dependencies = [
+-          sources."varint-4.0.1"
+-        ];
+-      })
+-      (sources."blake2b-2.1.4" // {
+-        dependencies = [
+-          sources."nanoassert-2.0.0"
+-        ];
+-      })
+-      (sources."blake2b-universal-1.0.1" // {
+-        dependencies = [
+-          sources."sodium-native-3.4.1"
+-        ];
+-      })
+-      (sources."blake2b-wasm-2.4.0" // {
+-        dependencies = [
+-          sources."nanoassert-2.0.0"
+-        ];
+-      })
+-      sources."body-0.1.0"
+-      sources."boxen-1.3.0"
+-      sources."brace-expansion-1.1.11"
+-      (sources."braces-2.3.2" // {
+-        dependencies = [
+-          sources."extend-shallow-2.0.1"
+-        ];
+-      })
+-      sources."buffer-alloc-1.2.0"
+-      sources."buffer-alloc-unsafe-1.1.0"
+-      sources."buffer-fill-1.0.0"
+-      sources."buffer-from-1.1.2"
+-      sources."bulk-write-stream-1.1.4"
+-      sources."bytes-3.1.2"
+-      sources."cache-base-1.0.1"
+-      sources."call-me-maybe-1.0.2"
+-      sources."camelcase-4.1.0"
+-      sources."capture-stack-trace-1.0.2"
+-      sources."caseless-0.12.0"
+-      sources."chalk-2.4.2"
+-      sources."ci-info-1.6.0"
+-      (sources."class-utils-0.3.6" // {
+-        dependencies = [
+-          sources."define-property-0.2.5"
+-          (sources."is-accessor-descriptor-0.1.6" // {
+-            dependencies = [
+-              sources."kind-of-3.2.2"
+-            ];
+-          })
+-          (sources."is-data-descriptor-0.1.4" // {
+-            dependencies = [
+-              sources."kind-of-3.2.2"
+-            ];
+-          })
+-          sources."is-descriptor-0.1.6"
+-          sources."kind-of-5.1.0"
+-        ];
+-      })
+-      sources."cli-boxes-1.0.0"
+-      sources."cli-truncate-1.1.0"
+-      sources."cliclopts-1.1.1"
+-      sources."codecs-1.2.1"
+-      sources."collection-visit-1.0.0"
+-      sources."color-convert-1.9.3"
+-      sources."color-name-1.1.3"
+-      sources."colors-1.0.3"
+-      sources."combined-stream-1.0.8"
+-      sources."component-emitter-1.3.0"
+-      sources."concat-map-0.0.1"
+-      sources."concat-stream-1.6.2"
+-      sources."configstore-3.1.5"
+-      sources."content-types-0.1.0"
+-      sources."copy-descriptor-0.1.1"
+-      sources."core-util-is-1.0.3"
+-      sources."corsify-2.1.0"
+-      sources."count-trailing-zeros-1.0.1"
+-      sources."create-error-class-3.0.2"
+-      sources."cross-spawn-5.1.0"
+-      sources."crypto-random-string-1.0.0"
+-      sources."cycle-1.0.3"
+-      sources."dashdash-1.14.1"
+-      sources."dat-dns-3.2.1"
+-      sources."dat-encoding-5.0.2"
+-      sources."dat-ignore-2.1.3"
+-      sources."dat-json-1.0.3"
+-      sources."dat-link-resolve-2.3.1"
+-      (sources."dat-log-2.0.1" // {
+-        dependencies = [
+-          sources."neat-log-2.4.0"
+-        ];
+-      })
+-      sources."dat-node-4.0.1"
+-      sources."dat-registry-4.0.2"
+-      sources."dat-secret-storage-4.0.2"
+-      sources."dat-storage-1.1.2"
+-      (sources."debug-4.3.4" // {
+-        dependencies = [
+-          sources."ms-2.1.2"
+-        ];
+-      })
+-      sources."decode-uri-component-0.2.2"
+-      sources."decompress-response-4.2.1"
+-      sources."deep-extend-0.6.0"
+-      sources."define-property-2.0.2"
+-      sources."delayed-stream-1.0.0"
+-      (sources."dht-rpc-4.9.6" // {
+-        dependencies = [
+-          sources."codecs-2.2.0"
+-          sources."sodium-native-3.4.1"
+-        ];
+-      })
+-      sources."diffy-2.1.0"
+-      sources."directory-index-html-2.1.0"
+-      sources."dns-packet-5.6.0"
+-      sources."dom-walk-0.1.2"
+-      sources."dot-prop-4.2.1"
+-      sources."duplexer3-0.1.5"
+-      sources."duplexify-3.7.1"
+-      sources."ecc-jsbn-0.1.2"
+-      sources."end-of-stream-1.4.4"
+-      sources."escape-string-regexp-1.0.5"
+-      sources."events-3.3.0"
+-      sources."execa-0.7.0"
+-      (sources."expand-brackets-2.1.4" // {
+-        dependencies = [
+-          sources."debug-2.6.9"
+-          sources."define-property-0.2.5"
+-          sources."extend-shallow-2.0.1"
+-          (sources."is-accessor-descriptor-0.1.6" // {
+-            dependencies = [
+-              sources."kind-of-3.2.2"
+-            ];
+-          })
+-          (sources."is-data-descriptor-0.1.4" // {
+-            dependencies = [
+-              sources."kind-of-3.2.2"
+-            ];
+-          })
+-          sources."is-descriptor-0.1.6"
+-          sources."kind-of-5.1.0"
+-        ];
+-      })
+-      sources."extend-3.0.2"
+-      (sources."extend-shallow-3.0.2" // {
+-        dependencies = [
+-          sources."is-extendable-1.0.1"
+-        ];
+-      })
+-      (sources."extglob-2.0.4" // {
+-        dependencies = [
+-          sources."define-property-1.0.0"
+-          sources."extend-shallow-2.0.1"
+-        ];
+-      })
+-      sources."extsprintf-1.3.0"
+-      sources."eyes-0.1.8"
+-      sources."fast-bitfield-1.2.2"
+-      sources."fast-deep-equal-3.1.3"
+-      sources."fast-json-stable-stringify-2.1.0"
+-      sources."fd-lock-1.2.0"
+-      sources."fd-read-stream-1.1.0"
+-      (sources."fill-range-4.0.0" // {
+-        dependencies = [
+-          sources."extend-shallow-2.0.1"
+-        ];
+-      })
+-      sources."flat-tree-1.9.0"
+-      sources."for-in-1.0.2"
+-      sources."forever-agent-0.6.1"
+-      sources."form-data-2.3.3"
+-      sources."fragment-cache-0.2.1"
+-      sources."from2-2.3.0"
+-      sources."fs.realpath-1.0.0"
+-      sources."get-stream-3.0.0"
+-      sources."get-value-2.0.6"
+-      sources."getpass-0.1.7"
+-      sources."glob-7.2.3"
+-      sources."global-4.4.0"
+-      sources."global-dirs-0.1.1"
+-      sources."got-6.7.1"
+-      sources."graceful-fs-4.2.11"
+-      sources."guard-timeout-2.0.0"
+-      sources."har-schema-2.0.0"
+-      sources."har-validator-5.1.5"
+-      sources."has-flag-3.0.0"
+-      sources."has-symbols-1.0.3"
+-      sources."has-tostringtag-1.0.0"
+-      sources."has-value-1.0.0"
+-      (sources."has-values-1.0.0" // {
+-        dependencies = [
+-          sources."kind-of-4.0.0"
+-        ];
+-      })
+-      sources."hashlru-2.3.0"
+-      sources."http-methods-0.1.0"
+-      sources."http-signature-1.2.0"
+-      (sources."hypercore-7.7.1" // {
+-        dependencies = [
+-          sources."codecs-2.2.0"
+-        ];
+-      })
+-      sources."hypercore-crypto-1.0.0"
+-      sources."hypercore-protocol-6.12.0"
+-      sources."hyperdrive-9.16.0"
+-      sources."hyperdrive-http-4.4.1"
+-      (sources."hyperdrive-network-speed-2.1.1" // {
+-        dependencies = [
+-          sources."debug-3.2.7"
+-          sources."ms-2.1.3"
+-        ];
+-      })
+-      sources."hyperswarm-2.15.3"
+-      sources."import-lazy-2.1.0"
+-      sources."imurmurhash-0.1.4"
+-      sources."inflight-1.0.6"
+-      sources."inherits-2.0.4"
+-      sources."ini-1.3.8"
+-      sources."inspect-custom-symbol-1.1.1"
+-      sources."ipv4-peers-2.0.0"
+-      sources."is-accessor-descriptor-1.0.0"
+-      sources."is-buffer-1.1.6"
+-      sources."is-ci-1.2.1"
+-      sources."is-data-descriptor-1.0.0"
+-      sources."is-descriptor-1.0.2"
+-      sources."is-extendable-0.1.1"
+-      sources."is-fullwidth-code-point-2.0.0"
+-      sources."is-function-1.0.2"
+-      sources."is-installed-globally-0.1.0"
+-      sources."is-npm-1.0.0"
+-      (sources."is-number-3.0.0" // {
+-        dependencies = [
+-          sources."kind-of-3.2.2"
+-        ];
+-      })
+-      sources."is-obj-1.0.1"
+-      sources."is-options-1.0.2"
+-      sources."is-path-inside-1.0.1"
+-      sources."is-plain-object-2.0.4"
+-      sources."is-redirect-1.0.0"
+-      sources."is-retry-allowed-1.2.0"
+-      sources."is-stream-1.1.0"
+-      sources."is-string-1.0.7"
+-      sources."is-typedarray-1.0.0"
+-      sources."is-windows-1.0.2"
+-      sources."isarray-1.0.0"
+-      sources."isexe-2.0.0"
+-      sources."isobject-3.0.1"
+-      sources."isstream-0.1.2"
+-      sources."iterators-0.1.0"
+-      sources."jsbn-0.1.1"
+-      sources."json-schema-0.4.0"
+-      sources."json-schema-traverse-0.4.1"
+-      sources."json-stringify-safe-5.0.1"
+-      sources."jsprim-1.4.2"
+-      sources."k-bucket-5.1.0"
+-      sources."keypress-0.2.1"
+-      sources."kind-of-6.0.3"
+-      sources."last-one-wins-1.0.4"
+-      sources."latest-version-3.1.0"
+-      sources."lodash-4.17.21"
+-      sources."lodash.throttle-4.1.1"
+-      sources."lowercase-keys-1.0.1"
+-      sources."lru-cache-4.1.5"
+-      sources."make-dir-1.3.0"
+-      sources."map-cache-0.2.2"
+-      sources."map-visit-1.0.0"
+-      sources."memory-pager-1.5.0"
+-      sources."merkle-tree-stream-3.0.3"
+-      sources."micromatch-3.1.10"
+-      sources."mime-2.6.0"
+-      sources."mime-db-1.52.0"
+-      sources."mime-types-2.1.35"
+-      sources."mimic-response-2.1.0"
+-      sources."min-document-2.19.0"
+-      sources."minimatch-3.1.2"
+-      sources."minimist-1.2.8"
+-      sources."mirror-folder-3.1.0"
+-      (sources."mixin-deep-1.3.2" // {
+-        dependencies = [
+-          sources."is-extendable-1.0.1"
+-        ];
+-      })
+-      sources."mkdirp-classic-0.5.3"
+-      sources."ms-2.0.0"
+-      sources."multi-random-access-2.1.1"
+-      sources."multicast-dns-7.2.5"
+-      sources."mute-stream-0.0.8"
+-      sources."mutexify-1.4.0"
+-      sources."nan-2.17.0"
+-      sources."nanoassert-1.1.0"
+-      sources."nanobus-4.5.0"
+-      sources."nanoguard-1.3.0"
+-      sources."nanomatch-1.2.13"
+-      sources."nanoresource-1.3.0"
+-      sources."nanoscheduler-1.0.3"
+-      sources."nanotiming-7.3.1"
+-      sources."napi-macros-2.2.2"
+-      sources."neat-input-1.11.1"
+-      sources."neat-log-3.1.0"
+-      sources."nets-3.2.0"
+-      sources."node-gyp-build-4.6.0"
+-      sources."normalize-path-2.1.1"
+-      sources."npm-run-path-2.0.2"
+-      sources."oauth-sign-0.9.0"
+-      (sources."object-copy-0.1.0" // {
+-        dependencies = [
+-          sources."define-property-0.2.5"
+-          sources."is-accessor-descriptor-0.1.6"
+-          sources."is-data-descriptor-0.1.4"
+-          (sources."is-descriptor-0.1.6" // {
+-            dependencies = [
+-              sources."kind-of-5.1.0"
+-            ];
+-          })
+-          sources."kind-of-3.2.2"
+-        ];
+-      })
+-      sources."object-visit-1.0.1"
+-      sources."object.pick-1.3.0"
+-      sources."once-1.4.0"
+-      sources."os-homedir-1.0.2"
+-      sources."p-finally-1.0.0"
+-      sources."package-json-4.0.1"
+-      sources."parse-headers-2.0.5"
+-      sources."pascalcase-0.1.1"
+-      sources."path-is-absolute-1.0.1"
+-      sources."path-is-inside-1.0.2"
+-      sources."path-key-2.0.1"
+-      sources."performance-now-2.1.0"
+-      sources."pify-3.0.0"
+-      sources."posix-character-classes-0.1.1"
+-      sources."prepend-http-1.0.4"
+-      sources."prettier-bytes-1.0.4"
+-      sources."pretty-hash-1.0.1"
+-      sources."process-0.11.10"
+-      sources."process-nextick-args-2.0.1"
+-      sources."progress-string-1.2.2"
+-      sources."prompt-1.3.0"
+-      (sources."protocol-buffers-encodings-1.2.0" // {
+-        dependencies = [
+-          sources."varint-5.0.0"
+-        ];
+-      })
+-      sources."pseudomap-1.0.2"
+-      sources."psl-1.9.0"
+-      sources."pump-3.0.0"
+-      sources."punycode-2.3.0"
+-      sources."qs-6.5.3"
+-      sources."queue-tick-1.0.1"
+-      sources."random-access-file-2.2.1"
+-      sources."random-access-memory-3.1.4"
+-      sources."random-access-storage-1.4.3"
+-      sources."randombytes-2.1.0"
+-      sources."range-parser-1.2.1"
+-      sources."rc-1.2.8"
+-      sources."read-1.0.7"
+-      (sources."readable-stream-2.3.8" // {
+-        dependencies = [
+-          sources."safe-buffer-5.1.2"
+-        ];
+-      })
+-      sources."record-cache-1.2.0"
+-      sources."recursive-watch-1.1.4"
+-      sources."regex-not-1.0.2"
+-      sources."registry-auth-token-3.4.0"
+-      sources."registry-url-3.1.0"
+-      sources."remove-array-items-1.1.1"
+-      sources."remove-trailing-separator-1.1.0"
+-      sources."repeat-element-1.1.4"
+-      sources."repeat-string-1.6.1"
+-      sources."request-2.88.2"
+-      sources."resolve-url-0.2.1"
+-      sources."ret-0.1.15"
+-      sources."revalidator-0.1.8"
+-      sources."rimraf-2.7.1"
+-      sources."safe-buffer-5.2.1"
+-      sources."safe-regex-1.1.0"
+-      sources."safer-buffer-2.1.2"
+-      sources."semver-5.7.2"
+-      sources."semver-diff-2.1.0"
+-      (sources."set-value-2.0.1" // {
+-        dependencies = [
+-          sources."extend-shallow-2.0.1"
+-        ];
+-      })
+-      sources."shebang-command-1.2.0"
+-      sources."shebang-regex-1.0.0"
+-      sources."shuffled-priority-queue-2.1.0"
+-      sources."signal-exit-3.0.7"
+-      sources."signed-varint-2.0.1"
+-      sources."simple-concat-1.0.1"
+-      sources."simple-get-3.1.1"
+-      (sources."siphash24-1.3.1" // {
+-        dependencies = [
+-          sources."nanoassert-2.0.0"
+-        ];
+-      })
+-      sources."slice-ansi-1.0.0"
+-      (sources."snapdragon-0.8.2" // {
+-        dependencies = [
+-          sources."debug-2.6.9"
+-          sources."define-property-0.2.5"
+-          sources."extend-shallow-2.0.1"
+-          (sources."is-accessor-descriptor-0.1.6" // {
+-            dependencies = [
+-              sources."kind-of-3.2.2"
+-            ];
+-          })
+-          (sources."is-data-descriptor-0.1.4" // {
+-            dependencies = [
+-              sources."kind-of-3.2.2"
+-            ];
+-          })
+-          sources."is-descriptor-0.1.6"
+-          sources."kind-of-5.1.0"
+-        ];
+-      })
+-      (sources."snapdragon-node-2.1.1" // {
+-        dependencies = [
+-          sources."define-property-1.0.0"
+-        ];
+-      })
+-      (sources."snapdragon-util-3.0.1" // {
+-        dependencies = [
+-          sources."kind-of-3.2.2"
+-        ];
+-      })
+-      sources."sodium-javascript-0.5.6"
+-      sources."sodium-native-2.4.9"
+-      sources."sodium-universal-2.0.0"
+-      sources."sorted-array-functions-1.3.0"
+-      sources."sorted-indexof-1.0.0"
+-      sources."source-map-0.5.7"
+-      sources."source-map-resolve-0.5.3"
+-      sources."source-map-url-0.4.1"
+-      sources."sparse-bitfield-3.0.3"
+-      sources."speedometer-1.1.0"
+-      sources."split-string-3.1.0"
+-      sources."sshpk-1.17.0"
+-      sources."stack-trace-0.0.10"
+-      (sources."static-extend-0.1.2" // {
+-        dependencies = [
+-          sources."define-property-0.2.5"
+-          (sources."is-accessor-descriptor-0.1.6" // {
+-            dependencies = [
+-              sources."kind-of-3.2.2"
+-            ];
+-          })
+-          (sources."is-data-descriptor-0.1.4" // {
+-            dependencies = [
+-              sources."kind-of-3.2.2"
+-            ];
+-          })
+-          sources."is-descriptor-0.1.6"
+-          sources."kind-of-5.1.0"
+-        ];
+-      })
+-      sources."stream-collector-1.0.1"
+-      sources."stream-each-1.2.3"
+-      (sources."stream-parser-0.3.1" // {
+-        dependencies = [
+-          sources."debug-2.6.9"
+-        ];
+-      })
+-      sources."stream-shift-1.0.1"
+-      sources."string-width-2.1.1"
+-      (sources."string_decoder-1.1.1" // {
+-        dependencies = [
+-          sources."safe-buffer-5.1.2"
+-        ];
+-      })
+-      sources."strip-ansi-4.0.0"
+-      sources."strip-eof-1.0.0"
+-      sources."strip-json-comments-2.0.1"
+-      sources."subcommand-2.1.1"
+-      sources."supports-color-5.5.0"
+-      sources."term-size-1.2.0"
+-      sources."throttle-1.0.3"
+-      sources."thunky-1.1.0"
+-      sources."time-ordered-set-1.0.2"
+-      sources."timed-out-4.0.1"
+-      sources."timeout-refresh-1.0.3"
+-      (sources."to-object-path-0.3.0" // {
+-        dependencies = [
+-          sources."kind-of-3.2.2"
+-        ];
+-      })
+-      sources."to-regex-3.0.2"
+-      sources."to-regex-range-2.1.1"
+-      (sources."toiletdb-1.4.1" // {
+-        dependencies = [
+-          sources."debug-2.6.9"
+-        ];
+-      })
+-      sources."tough-cookie-2.5.0"
+-      (sources."township-client-1.3.2" // {
+-        dependencies = [
+-          sources."is-number-2.1.0"
+-          sources."kind-of-3.2.2"
+-        ];
+-      })
+-      sources."ttl-1.3.1"
+-      sources."tunnel-agent-0.6.0"
+-      sources."tweetnacl-0.14.5"
+-      sources."typedarray-0.0.6"
+-      sources."uint64be-2.0.2"
+-      sources."union-value-1.0.1"
+-      sources."unique-string-1.0.0"
+-      sources."unixify-1.0.0"
+-      sources."unordered-array-remove-1.0.2"
+-      sources."unordered-set-2.0.1"
+-      (sources."unset-value-1.0.0" // {
+-        dependencies = [
+-          (sources."has-value-0.3.1" // {
+-            dependencies = [
+-              sources."isobject-2.1.0"
+-            ];
+-          })
+-          sources."has-values-0.1.4"
+-        ];
+-      })
+-      sources."untildify-3.0.3"
+-      sources."unzip-response-2.0.1"
+-      sources."update-notifier-2.5.0"
+-      sources."uri-js-4.4.1"
+-      sources."urix-0.1.0"
+-      sources."url-parse-lax-1.0.0"
+-      sources."use-3.1.1"
+-      sources."util-deprecate-1.0.2"
+-      (sources."utp-native-2.5.3" // {
+-        dependencies = [
+-          sources."readable-stream-3.6.2"
+-        ];
+-      })
+-      sources."uuid-3.4.0"
+-      sources."varint-5.0.2"
+-      (sources."verror-1.10.0" // {
+-        dependencies = [
+-          sources."core-util-is-1.0.2"
+-        ];
+-      })
+-      sources."which-1.3.1"
+-      sources."widest-line-2.0.1"
+-      (sources."winston-2.4.7" // {
+-        dependencies = [
+-          sources."async-2.6.4"
+-        ];
+-      })
+-      sources."wrappy-1.0.2"
+-      sources."write-file-atomic-2.4.3"
+-      sources."xdg-basedir-3.0.0"
+-      sources."xhr-2.6.0"
+-      sources."xor-distance-2.0.0"
+-      sources."xsalsa20-1.2.0"
+-      sources."xtend-4.0.2"
+-      sources."yallist-2.1.2"
+-    ];
 -    buildInputs = globalBuildInputs;
 -    meta = {
--      description = "Input method extension for coc.nvim on mac.";
--      license = "MIT";
+-      description = "Dat is the package manager for data. Easily share and version control data.";
+-      homepage = "https://datproject.org";
+-      license = "BSD-3-Clause";
 -    };
 -    production = true;
 -    bypassCache = true;
 -    reconstructLock = true;
 -  };
-   coc-java = nodeEnv.buildNodePackage {
-     name = "coc-java";
-     packageName = "coc-java";
+   degit = nodeEnv.buildNodePackage {
+     name = "degit";
+     packageName = "degit";
 diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
-index af74c82505011..0ff06f818a8f3 100644
+index 0ff06f818a8f3..7333d96bf4f6d 100644
 --- a/pkgs/development/node-packages/overrides.nix
 +++ b/pkgs/development/node-packages/overrides.nix
-@@ -92,10 +92,6 @@ final: prev: {
+@@ -92,12 +92,6 @@ final: prev: {
      '';
    };
  
--  coc-imselect = prev.coc-imselect.override (oldAttrs: {
--    meta = oldAttrs.meta // { broken = since "10"; };
+-  dat = prev.dat.override (oldAttrs: {
+-    buildInputs = [ final.node-gyp-build pkgs.libtool pkgs.autoconf pkgs.automake ];
+-    meta = oldAttrs.meta // { broken = since "12"; };
 -  });
 -
-   dat = prev.dat.override (oldAttrs: {
-     buildInputs = [ final.node-gyp-build pkgs.libtool pkgs.autoconf pkgs.automake ];
-     meta = oldAttrs.meta // { broken = since "12"; };
+-
+   expo-cli = prev."expo-cli".override (oldAttrs: {
+     # The traveling-fastlane-darwin optional dependency aborts build on Linux.
+     dependencies = builtins.filter (d: d.packageName != "@expo/traveling-fastlane-${if stdenv.isLinux then "darwin" else "linux"}") oldAttrs.dependencies;
