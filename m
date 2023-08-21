@@ -1,40 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aws-sam-translator: 1.60.1 -> 1.73.0
-Date: Mon, 21 Aug 2023 14:27:34 +0000
-Message-ID: <250552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aws-sam-translator: 1.60.1 -> 1.73.0
+Date: Mon, 21 Aug 2023 14:27:35 +0000
+Message-ID: <250552.patch.a253ead5689a@nixpkgs.nixlore.dev>
+In-Reply-To: <250552@nixpkgs.nixlore.dev>
+References: <250552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250552/commits/a253ead5689ab53f8289c7f902564f07c5d71919
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/aws/serverless-application-model/compare/refs/tags/v1.60.1...v1.73.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250552
-base-commit: 6dc3a5b506b670636561a67abc47f425d8724781
+ .../aws-sam-translator/default.nix              | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
+index 227c0f608df8..2a2915afcd75 100644
+--- a/pkgs/development/python-modules/aws-sam-translator/default.nix
++++ b/pkgs/development/python-modules/aws-sam-translator/default.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   version = "1.73.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "aws";
+@@ -28,6 +28,11 @@ buildPythonPackage rec {
+     hash = "sha256-rj+q/06gIvPYTJP/EH9ZrP0Sp4J3K1aCRyNkgpphWP4=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace " --cov samtranslator --cov-report term-missing --cov-fail-under 95" ""
++  '';
++
+   propagatedBuildInputs = [
+     boto3
+     jsonschema
+@@ -35,12 +40,6 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
+-  preCheck = ''
+-    sed -i '2ienv =\n\tAWS_DEFAULT_REGION=us-east-1' pytest.ini
+-    substituteInPlace pytest.ini \
+-      --replace " --cov samtranslator --cov-report term-missing --cov-fail-under 95" ""
+-  '';
+-
+   nativeCheckInputs = [
+     parameterized
+     pytest-env
+@@ -54,6 +53,10 @@ buildPythonPackage rec {
+     "samtranslator"
+   ];
+ 
++  preCheck = ''
++    sed -i '2ienv =\n\tAWS_DEFAULT_REGION=us-east-1' pytest.ini
++  '';
++
+   meta = with lib; {
+     description = "Python library to transform SAM templates into AWS CloudFormation templates";
+     homepage = "https://github.com/aws/serverless-application-model";
