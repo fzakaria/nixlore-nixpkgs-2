@@ -1,85 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages_{15,16,git}.clang.cc: Fix `canExecute == true` cross
-Date: Mon, 21 Aug 2023 20:33:13 +0000
-Message-ID: <250612.patch.45ee21ca30a7@nixpkgs.nixlore.dev>
-In-Reply-To: <250612@nixpkgs.nixlore.dev>
-References: <250612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.dbus-fast: 1.92.0 -> 1.93.0
+Date: Mon, 21 Aug 2023 20:34:54 +0000
+Message-ID: <250613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250612/commits/45ee21ca30a76d2c703b30d030a3aa4c9ced4023
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250613
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `pkgsCross.musl64.llvmPackages_16.clang.cc`.
+Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/refs/tags/v1.92.0...v1.93.0
 
-buildLlvmTools shouldn't be needed at all when build canExecute host,
-but i'll need more work to fix.
+Changelog: https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v1.93.0
 
-`build/build.ninja`
+## Description of changes
 
-has lines like
+## Things done
 
-```
-build include/clang/AST/TypeNodes.inc | ${cmake_ninja_workdir}include/clang/AST/TypeNodes.inc: CUSTOM_COMMAND bin/clang-tblgen bin/clang-tblgen /build/clang-src-16.0.6/clang/include/clang/Basic/TypeNodes.td || bin/clang-tblgen lib/Support/obj.clangSupport
-  COMMAND = cd /build/clang-src-16.0.6/clang/build && clang-tblgen -gen-clang-type-nodes ...
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-`&& clang-tblgen` should be `&& bin/clang-tblgen`
-
-Maybe `"-DCLANG_TABLEGEN=bin/clang-tblgen"` would work
-
-Reported here:
-
-  https://github.com/NixOS/nixpkgs/pull/226551#discussion_r1300386564
-
-Co-authored-by: Artturin <Artturin@artturin.com>
 ---
- pkgs/development/compilers/llvm/15/clang/default.nix  | 3 ++-
- pkgs/development/compilers/llvm/16/clang/default.nix  | 3 ++-
- pkgs/development/compilers/llvm/git/clang/default.nix | 3 ++-
- 3 files changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/llvm/15/clang/default.nix b/pkgs/development/compilers/llvm/15/clang/default.nix
-index 894db1a4975f6..2ccacb43ddd9d 100644
---- a/pkgs/development/compilers/llvm/15/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/15/clang/default.nix
-@@ -36,7 +36,8 @@ let
-       "-DSPHINX_OUTPUT_MAN=ON"
-       "-DSPHINX_OUTPUT_HTML=OFF"
-       "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
--    ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+      # Should use canExecute but `pkgsCross.musl64.llvmPackages_XX.clang.cc` fails with `/bin/sh: clang-tblgen: not found`
-+    ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-       "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
-       "-DCLANG_TABLEGEN=${buildLlvmTools.libclang.dev}/bin/clang-tblgen"
-       # Added in LLVM15:
-diff --git a/pkgs/development/compilers/llvm/16/clang/default.nix b/pkgs/development/compilers/llvm/16/clang/default.nix
-index 2a2656df5fe1c..5f32ef5e5aa00 100644
---- a/pkgs/development/compilers/llvm/16/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/16/clang/default.nix
-@@ -36,7 +36,8 @@ let
-       "-DSPHINX_OUTPUT_MAN=ON"
-       "-DSPHINX_OUTPUT_HTML=OFF"
-       "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
--    ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+      # Should use canExecute but `pkgsCross.musl64.llvmPackages_XX.clang.cc` fails with `/bin/sh: clang-tblgen: not found`
-+    ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-       "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
-       "-DCLANG_TABLEGEN=${buildLlvmTools.libclang.dev}/bin/clang-tblgen"
-       # Added in LLVM15:
-diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
-index 733f5462d320c..09f4840c69ca0 100644
---- a/pkgs/development/compilers/llvm/git/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/git/clang/default.nix
-@@ -36,7 +36,8 @@ let
-       "-DSPHINX_OUTPUT_MAN=ON"
-       "-DSPHINX_OUTPUT_HTML=OFF"
-       "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
--    ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+      # Should use canExecute but `pkgsCross.musl64.llvmPackages_git.clang.cc` fails with `/bin/sh: clang-tblgen: not found`
-+    ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-       "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
-       "-DCLANG_TABLEGEN=${buildLlvmTools.libclang.dev}/bin/clang-tblgen"
-       # Added in LLVM15:
+GitHub: https://github.com/NixOS/nixpkgs/pull/250613
+base-commit: 24a6b33776897700f8adf4b4449ceeb375c255ba
