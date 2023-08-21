@@ -1,19 +1,19 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bootstrap-studio: 6.2.1 -> 6.4.5
-Date: Mon, 21 Aug 2023 03:32:49 +0000
-Message-ID: <250473.c1685577487@nixpkgs.nixlore.dev>
-In-Reply-To: <250473@nixpkgs.nixlore.dev>
-References: <250473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrap: fix build
+Date: Mon, 21 Aug 2023 03:35:27 +0000
+Message-ID: <250447.c1685581046@nixpkgs.nixlore.dev>
+In-Reply-To: <250447@nixpkgs.nixlore.dev>
+References: <250447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250473#issuecomment-1685577487
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250447#issuecomment-1685581046
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 250447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- bootstrap-studio
+- wrap
