@@ -1,40 +1,32 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] gcc: if atLeast 11, use deduplicated version
-Date: Mon, 21 Aug 2023 05:51:29 +0000
-Message-ID: <250489.patch.8a822d6e5d94@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] gcc: if atLeast 10, use deduplicated version
+Date: Mon, 21 Aug 2023 05:51:30 +0000
+Message-ID: <250489.patch.c72e13604685@nixpkgs.nixlore.dev>
 In-Reply-To: <250489@nixpkgs.nixlore.dev>
 References: <250489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250489/commits/8a822d6e5d94f8c5e7ce0785f463d6068e8b5bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250489/commits/c72e136046856c960890e59ed0443e2fde1816e8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...thread-model-support-from-mcfgthread.patch | 306 -----------------
- .../gcc/11/avr-gcc-11.3-darwin.patch          |  20 --
- pkgs/development/compilers/gcc/11/default.nix | 311 ------------------
- .../compilers/gcc/11/gcc-issue-103910.patch   |  41 ---
- pkgs/development/compilers/gcc/default.nix    |  75 +++--
- ...thread-model-support-from-mcfgthread.patch | 306 +++++++++++++++++
- .../gcc/patches/11/avr-gcc-11.3-darwin.patch  |  20 ++
- .../gcc/patches/11/gcc-issue-103910.patch     |  41 +++
+ ...thread-model-support-from-mcfgthread.patch | 306 ------------------
+ pkgs/development/compilers/gcc/10/default.nix | 296 -----------------
+ pkgs/development/compilers/gcc/default.nix    |  47 ++-
+ ...thread-model-support-from-mcfgthread.patch | 306 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |   1 +
- 9 files changed, 421 insertions(+), 700 deletions(-)
- delete mode 100644 pkgs/development/compilers/gcc/11/Added-mcf-thread-model-support-from-mcfgthread.patch
- delete mode 100644 pkgs/development/compilers/gcc/11/avr-gcc-11.3-darwin.patch
- delete mode 100644 pkgs/development/compilers/gcc/11/default.nix
- delete mode 100644 pkgs/development/compilers/gcc/11/gcc-issue-103910.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/11/Added-mcf-thread-model-support-from-mcfgthread.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/11/gcc-issue-103910.patch
+ 5 files changed, 339 insertions(+), 617 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/10/Added-mcf-thread-model-support-from-mcfgthread.patch
+ delete mode 100644 pkgs/development/compilers/gcc/10/default.nix
+ create mode 100644 pkgs/development/compilers/gcc/patches/10/Added-mcf-thread-model-support-from-mcfgthread.patch
 
-diff --git a/pkgs/development/compilers/gcc/11/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/11/Added-mcf-thread-model-support-from-mcfgthread.patch
+diff --git a/pkgs/development/compilers/gcc/10/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/10/Added-mcf-thread-model-support-from-mcfgthread.patch
 deleted file mode 100644
-index 77202438e47d..000000000000
---- a/pkgs/development/compilers/gcc/11/Added-mcf-thread-model-support-from-mcfgthread.patch
+index d9809e828f10..000000000000
+--- a/pkgs/development/compilers/gcc/10/Added-mcf-thread-model-support-from-mcfgthread.patch
 +++ /dev/null
 @@ -1,306 +0,0 @@
 -From 86f2f767ddffd9f7c6f1470b987ae7b0d251b988 Mon Sep 17 00:00:00 2001
@@ -261,16 +253,16 @@ index 77202438e47d..000000000000
 -+#ifdef __USING_MCFGTHREAD__
 -+
 -+#include <mcfgthread/gthread.h>
--+namespace __cxxabiv1 {
+-+
 -+extern "C" int
--+__cxa_thread_atexit (void (_GLIBCXX_CDTOR_CALLABI *dtor)(void *),
+-+__cxxabiv1::__cxa_thread_atexit (void (*dtor)(void *),
 -+				 void *obj, void *dso_handle)
 -+  _GLIBCXX_NOTHROW
 -+{
 -+  return ::_MCFCRT_AtThreadExit((void (*)(_MCFCRT_STD intptr_t))dtor, (_MCFCRT_STD intptr_t)obj) ? 0 : -1;
 -+  (void)dso_handle;
 -+}
--+}
+-+
 -+#else // __USING_MCFGTHREAD__
 -+
 - #ifdef _GLIBCXX_THREAD_ATEXIT_WIN32
@@ -343,38 +335,12 @@ index 77202438e47d..000000000000
 --- 
 -2.17.0
 -
-diff --git a/pkgs/development/compilers/gcc/11/avr-gcc-11.3-darwin.patch b/pkgs/development/compilers/gcc/11/avr-gcc-11.3-darwin.patch
+diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
 deleted file mode 100644
-index 787862fbcffa..000000000000
---- a/pkgs/development/compilers/gcc/11/avr-gcc-11.3-darwin.patch
+index 0ab4819107f9..000000000000
+--- a/pkgs/development/compilers/gcc/10/default.nix
 +++ /dev/null
-@@ -1,20 +0,0 @@
----- a/gcc/config/avr/avr.c	2022-10-08 19:18:33.000000000 +0200
--+++ b/gcc/config/avr/avr.patched.c	2022-10-08 19:19:34.000000000 +0200
--@@ -10196,7 +10196,7 @@
--    to track need of __do_copy_data.  */
-- 
-- static void
---avr_output_data_section_asm_op (const void *data)
--+avr_output_data_section_asm_op (const char *data)
-- {
--   avr_need_copy_data_p = true;
-- 
--@@ -10209,7 +10209,7 @@
--    to track need of __do_clear_bss.  */
-- 
-- static void
---avr_output_bss_section_asm_op (const void *data)
--+avr_output_bss_section_asm_op (const char *data)
-- {
--   avr_need_clear_bss_p = true;
-- 
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-deleted file mode 100644
-index b00997230774..000000000000
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ /dev/null
-@@ -1,311 +0,0 @@
+@@ -1,296 +0,0 @@
 -{ lib, stdenv, targetPackages, fetchurl, fetchpatch, noSysDirs
 -, langC ? true, langCC ? true, langFortran ? false
 -, langAda ? false
@@ -401,11 +367,9 @@ index b00997230774..000000000000
 -, threadsCross ? null # for MinGW
 -, withoutTargetLibc ? false
 -, gnused ? null
--, cloog # unused; just for compat with gcc4, as we override the parameter on some places
+-, cloog ? null # unused; just for compat with gcc4, as we override the parameter on some places
 -, buildPackages
 -, libxcrypt
--, disableGdbPlugin ? !enablePlugin
--, nukeReferences
 -, callPackage
 -}:
 -
@@ -426,9 +390,8 @@ index b00997230774..000000000000
 -with lib;
 -with builtins;
 -
--let majorVersion = "11";
--    version = "${majorVersion}.4.0";
--    disableBootstrap = !stdenv.hostPlatform.isDarwin;
+-let majorVersion = "10";
+-    version = "${majorVersion}.5.0";
 -
 -    inherit (stdenv) buildPlatform hostPlatform targetPlatform;
 -
@@ -437,32 +400,23 @@ index b00997230774..000000000000
 -      ../fix-bug-80431.patch
 -    ] ++ optional (targetPlatform != hostPlatform) ../libstdc++-target.patch
 -      ++ optional noSysDirs ../no-sys-dirs.patch
--      ++ optional (noSysDirs && hostPlatform.isRiscV) ../no-sys-dirs-riscv.patch
+-      ++ optional noSysDirs ../no-sys-dirs-riscv.patch
 -      /* ++ optional (hostPlatform != buildPlatform) (fetchpatch { # XXX: Refine when this should be applied
 -        url = "https://git.busybox.net/buildroot/plain/package/gcc/${version}/0900-remove-selftests.patch?id=11271540bfe6adafbc133caf6b5b902a816f5f02";
 -        sha256 = ""; # TODO: uncomment and check hash when available.
 -      }) */
--      ++ optional langAda ../gnat-cflags-11.patch
+-      ++ optional langAda ../gnat-cflags.patch
 -      ++ optional langD ../libphobos.patch
 -      ++ optional langFortran ../gfortran-driving.patch
 -      ++ optional (targetPlatform.libc == "musl" && targetPlatform.isPower) ../ppc-musl.patch
 -
--      ++ optionals stdenv.isDarwin [
--        (fetchpatch {
--          # There are no upstream release tags in https://github.com/iains/gcc-11-branch.
--          # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-11.4.0
--          url = "https://github.com/iains/gcc-11-branch/compare/ff4bf326d03e750a8d4905ea49425fe7d15a04b8..gcc-11.4-darwin-r0.diff";
--          hash = "sha256-6prPgR2eGVJs7vKd6iM1eZsEPCD1ShzLns2Z+29vlt4=";
--        })
--      ]
--      # https://github.com/osx-cross/homebrew-avr/issues/280#issuecomment-1272381808
--      ++ optional (stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
--
 -      # Obtain latest patch with ../update-mcfgthread-patches.sh
 -      ++ optional (!withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf") ./Added-mcf-thread-model-support-from-mcfgthread.patch
 -
--      # openjdk build fails without this on -march=opteron; is upstream in gcc12
--      ++ [ ./gcc-issue-103910.patch ];
+-      ++ optional (buildPlatform.system == "aarch64-darwin" && targetPlatform != buildPlatform) (fetchpatch {
+-        url = "https://raw.githubusercontent.com/richard-vd/musl-cross-make/5e9e87f06fc3220e102c29d3413fbbffa456fcd6/patches/gcc-${version}/0008-darwin-aarch64-self-host-driver.patch";
+-        sha256 = "sha256-XtykrPd5h/tsnjY1wGjzSOJ+AyyNLsfnjuOZ5Ryq9vA=";
+-      });
 -
 -    /* Cross-gcc settings (build == host != target) */
 -    crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
@@ -482,7 +436,7 @@ index b00997230774..000000000000
 -        stageNameAddon
 -        crossNameAddon
 -      ;
--      # inherit generated with 'nix eval --json --impure --expr "with import ./. {}; lib.attrNames (lib.functionArgs gcc11.cc.override)" | jq '.[]' --raw-output'
+-      # inherit generated with 'nix eval --json --impure --expr "with import ./. {}; lib.attrNames (lib.functionArgs gcc10.cc.override)" | jq '.[]' --raw-output'
 -      inherit
 -        binutils
 -        buildPackages
@@ -491,9 +445,7 @@ index b00997230774..000000000000
 -        enableLTO
 -        enableMultilib
 -        enablePlugin
--        disableGdbPlugin
 -        enableShared
--        disableBootstrap
 -        fetchpatch
 -        fetchurl
 -        gettext
@@ -540,7 +492,7 @@ index b00997230774..000000000000
 -
 -  src = fetchurl {
 -    url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
--    hash = "sha256-Py2yIrAH6KSiPNW6VnJu8I6LHx6yBV7nLBQCzqc6jdk=";
+-    hash = "sha256-JRCVQ/30bzl8NHtdi3osflaUpaUczkucbh6opxyjB8E=";
 -  };
 -
 -  inherit patches;
@@ -551,8 +503,7 @@ index b00997230774..000000000000
 -
 -  libc_dev = stdenv.cc.libc_dev;
 -
--  hardeningDisable = [ "format" "pie" ]
--    ++ optional langAda "fortify3";
+-  hardeningDisable = [ "format" "pie" ];
 -
 -  postPatch = ''
 -    configureScripts=$(find . -name configure)
@@ -595,7 +546,7 @@ index b00997230774..000000000000
 -            sed -i gcc/config/linux.h -e '1i#undef LOCAL_INCLUDE_DIR'
 -        ''
 -        ))
--    )
+-      )
 -      + lib.optionalString targetPlatform.isAvr ''
 -            makeFlagsArray+=(
 -               '-s' # workaround for hitting hydra log limit
@@ -623,10 +574,9 @@ index b00997230774..000000000000
 -
 -  targetConfig = if targetPlatform != hostPlatform then targetPlatform.config else null;
 -
--  buildFlags =
--    let target = lib.optionalString (profiledCompiler) "profiled"
--      + lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
--    in lib.optional (target != "") target;
+-  buildFlags = optional
+-    (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
+-    (if profiledCompiler then "profiledbootstrap" else "bootstrap");
 -
 -  # https://gcc.gnu.org/PR109898
 -  enableParallelInstalling = false;
@@ -666,7 +616,7 @@ index b00997230774..000000000000
 -  };
 -
 -  enableParallelBuilding = true;
--  inherit enableShared enableMultilib;
+-  inherit enableMultilib enableShared;
 -
 -  meta = {
 -    inherit (callFile ../common/meta.nix { })
@@ -677,237 +627,155 @@ index b00997230774..000000000000
 -      platforms
 -      maintainers
 -    ;
+-    badPlatforms = [ "aarch64-darwin" ];
 -  };
+-
 -}
 -
 -// optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
 -))
 -[
 -  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc enableShared; })
--  (callPackage ../common/checksum.nix { inherit langC langCC; })
 -]
-diff --git a/pkgs/development/compilers/gcc/11/gcc-issue-103910.patch b/pkgs/development/compilers/gcc/11/gcc-issue-103910.patch
-deleted file mode 100644
-index c3edd960f097..000000000000
---- a/pkgs/development/compilers/gcc/11/gcc-issue-103910.patch
-+++ /dev/null
-@@ -1,41 +0,0 @@
--From d243f4009d8071b734df16cd70f4c5d09a373769 Mon Sep 17 00:00:00 2001
--From: Andrew Pinski <apinski@marvell.com>
--Date: Wed, 5 Jan 2022 22:00:07 +0000
--Subject: [PATCH] Fix target/103910: missing GTY on x86_mfence causing PCH
-- usage to ICE
--
--With -O3 -march=opteron, a mfence builtin is added after the loop
--to say the nontemporal stores are no longer needed. This all good
--without precompiled headers as the function decl that is referneced
--by x86_mfence is referenced in another variable but with precompiled
--headers, x86_mfence is all messed up and the decl was GC'ed away.
--This fixes the problem by marking x86_mfence as GTY to save/restore
--during precompiled headers just like most other variables in
--the header file.
--
--Committed as obvious after a bootstrap/test on x86_64-linux-gnu.
--
--gcc/ChangeLog:
--
--	PR target/103910
--	* config/i386/i386.h (x86_mfence): Mark with GTY.
-----
-- gcc/config/i386/i386.h | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/gcc/config/i386/i386.h b/gcc/config/i386/i386.h
--index f027608eefa..3ac0f698ae2 100644
----- a/gcc/config/i386/i386.h
--+++ b/gcc/config/i386/i386.h
--@@ -486,7 +486,7 @@ extern unsigned char ix86_prefetch_sse;
-- 
-- /* Fence to use after loop using storent.  */
-- 
---extern tree x86_mfence;
--+extern GTY(()) tree x86_mfence;
-- #define FENCE_FOLLOWING_MOVNT x86_mfence
-- 
-- /* Once GDB has been enhanced to deal with functions without frame
---- 
--2.31.1
--
 diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 623e1719e9d0..85122b45fba1 100644
+index 85122b45fba1..4b9282adc68e 100644
 --- a/pkgs/development/compilers/gcc/default.nix
 +++ b/pkgs/development/compilers/gcc/default.nix
-@@ -34,8 +34,14 @@
- , version
- }:
+@@ -38,10 +38,11 @@ let
+   atLeast13 = lib.versionAtLeast version "13";
+   atLeast12 = lib.versionAtLeast version "12";
+   atLeast11 = lib.versionAtLeast version "11";
++  atLeast10 = lib.versionAtLeast version "10";
+ in
  
--# only gcc>=12 is currently supported
--assert lib.versionAtLeast version "12";
-+let
-+  atLeast13 = lib.versionAtLeast version "13";
-+  atLeast12 = lib.versionAtLeast version "12";
-+  atLeast11 = lib.versionAtLeast version "11";
-+in
-+
-+# only gcc>=11 is currently supported
-+assert atLeast11;
+-# only gcc>=11 is currently supported
+-assert atLeast11;
++# only gcc>=10 is currently supported
++assert atLeast10;
  
  # Make sure we get GNU sed.
  assert stdenv.buildPlatform.isDarwin -> gnused != null;
-@@ -46,7 +52,7 @@ assert langAda -> gnat-bootstrap != null;
- 
- # TODO: fixup D bootstapping, probably by using gdc11 (and maybe other changes).
- #   error: GDC is required to build d
--assert !langD;
-+assert atLeast12 -> !langD;
- 
- # threadsCross is just for MinGW
- assert threadsCross != {} -> stdenv.targetPlatform.isWindows;
-@@ -60,16 +66,19 @@ with builtins;
+@@ -66,18 +67,21 @@ with builtins;
  
  let majorVersion = lib.versions.major version;
      inherit version;
--    disableBootstrap = !stdenv.hostPlatform.isDarwin && !profiledCompiler;
-+    disableBootstrap = !stdenv.hostPlatform.isDarwin && (atLeast12 -> !profiledCompiler);
+-    disableBootstrap = !stdenv.hostPlatform.isDarwin && (atLeast12 -> !profiledCompiler);
++    disableBootstrap = atLeast11 && !stdenv.hostPlatform.isDarwin && (atLeast12 -> !profiledCompiler);
  
      inherit (stdenv) buildPlatform hostPlatform targetPlatform;
  
      patches =
--         optional (targetPlatform != hostPlatform) ./libstdc++-target.patch
--      ++ optional noSysDirs ./gcc-12-no-sys-dirs.patch
--      ++ optional noSysDirs ./no-sys-dirs-riscv.patch
--      ++ [
-+         optional (!atLeast12) ./fix-bug-80431.patch
-+      ++ optional (targetPlatform != hostPlatform) ./libstdc++-target.patch
-+      ++ optional (noSysDirs &&  atLeast12) ./gcc-12-no-sys-dirs.patch
-+      ++ optional (noSysDirs && !atLeast12) ./no-sys-dirs.patch
-+      ++ optional (noSysDirs && (!atLeast12 -> hostPlatform.isRiscV)) ./no-sys-dirs-riscv.patch
-+      ++ optionals (langAda || atLeast12) [
+          optional (!atLeast12) ./fix-bug-80431.patch
++      ++ optional (!atLeast11) ./11/fix-struct-redefinition-on-glibc-2.36.patch
+       ++ optional (targetPlatform != hostPlatform) ./libstdc++-target.patch
+       ++ optional (noSysDirs &&  atLeast12) ./gcc-12-no-sys-dirs.patch
+       ++ optional (noSysDirs && !atLeast12) ./no-sys-dirs.patch
+-      ++ optional (noSysDirs && (!atLeast12 -> hostPlatform.isRiscV)) ./no-sys-dirs-riscv.patch
++      ++ optional (noSysDirs && (is10 || (!atLeast12 -> hostPlatform.isRiscV))) ./no-sys-dirs-riscv.patch
+       ++ optionals (langAda || atLeast12) [
          ./gnat-cflags-11.patch
-+      ] ++ optionals atLeast12 [
++      ] ++ optionals (langAda && !atLeast11) [
++        ./gnat-cflags.patch
+       ] ++ optionals atLeast12 [
          ./gcc-12-gfortran-driving.patch
          ./ppc-musl.patch
-       ] ++ optionals (majorVersion == "12") [
-@@ -78,22 +87,37 @@ let majorVersion = lib.versions.major version;
+@@ -105,7 +109,7 @@ let majorVersion = lib.versions.major version;
+       # TODO: deduplicate this with copy above -- leaving duplicated for now in order to avoid changing eval results by reordering
+       ++ optional (!atLeast12 && targetPlatform.libc == "musl" && targetPlatform.isPower) ./ppc-musl.patch
+       # TODO: deduplicate this with copy above -- leaving duplicated for now in order to avoid changing eval results by reordering
+-      ++ optionals (!atLeast12 && stdenv.isDarwin) [
++      ++ optionals (atLeast11 && !atLeast12 && stdenv.isDarwin) [
+         (fetchpatch {
+           # There are no upstream release tags in https://github.com/iains/gcc-11-branch.
+           # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-11.4.0
+@@ -114,7 +118,7 @@ let majorVersion = lib.versions.major version;
+         })
        ]
-       # We only apply this patch when building a native toolchain for aarch64-darwin, as it breaks building
-       # a foreign one: https://github.com/iains/gcc-12-branch/issues/18
--      ++ optional (stdenv.isDarwin && stdenv.isAarch64 && buildPlatform == hostPlatform && hostPlatform == targetPlatform) ({
--        "13" = fetchpatch {
-+      ++ optionals (stdenv.isDarwin && stdenv.isAarch64 && buildPlatform == hostPlatform && hostPlatform == targetPlatform) ({
-+        "13" = [ (fetchpatch {
-           name = "gcc-13-darwin-aarch64-support.patch";
-           url = "https://raw.githubusercontent.com/Homebrew/formula-patches/3c5cbc8e9cf444a1967786af48e430588e1eb481/gcc/gcc-13.2.0.diff";
-           sha256 = "sha256-Y5r3U3dwAFG6+b0TNCFd18PNxYu2+W/5zDbZ5cHvv+U=";
--        };
--        "12" = fetchurl {
-+        }) ];
-+        "12" = [ (fetchurl {
-           name = "gcc-12-darwin-aarch64-support.patch";
-           url = "https://raw.githubusercontent.com/Homebrew/formula-patches/f1188b90d610e2ed170b22512ff7435ba5c891e2/gcc/gcc-12.3.0.diff";
-           sha256 = "sha256-naL5ZNiurqfDBiPSU8PTbTmLqj25B+vjjiqc4fAFgYs=";
--        };
--      }."${majorVersion}")
-+        }) ];
-+      }."${majorVersion}" or [])
-       ++ optional langD ./libphobos.patch
-+      ++ optional langFortran ../gfortran-driving.patch
-+
-+      # TODO: deduplicate this with copy above -- leaving duplicated for now in order to avoid changing eval results by reordering
-+      ++ optional (!atLeast12 && targetPlatform.libc == "musl" && targetPlatform.isPower) ./ppc-musl.patch
-+      # TODO: deduplicate this with copy above -- leaving duplicated for now in order to avoid changing eval results by reordering
-+      ++ optionals (!atLeast12 && stdenv.isDarwin) [
-+        (fetchpatch {
-+          # There are no upstream release tags in https://github.com/iains/gcc-11-branch.
-+          # ff4bf32 is the commit from https://github.com/gcc-mirror/gcc/releases/tag/releases%2Fgcc-11.4.0
-+          url = "https://github.com/iains/gcc-11-branch/compare/ff4bf326d03e750a8d4905ea49425fe7d15a04b8..gcc-11.4-darwin-r0.diff";
-+          hash = "sha256-6prPgR2eGVJs7vKd6iM1eZsEPCD1ShzLns2Z+29vlt4=";
-+        })
-+      ]
-+      # https://github.com/osx-cross/homebrew-avr/issues/280#issuecomment-1272381808
-+      ++ optional (!atLeast12 && stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
+       # https://github.com/osx-cross/homebrew-avr/issues/280#issuecomment-1272381808
+-      ++ optional (!atLeast12 && stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
++      ++ optional (atLeast11 && !atLeast12 && stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
  
        # backport fixes to build gccgo with musl libc
--      ++ optionals (langGo && stdenv.hostPlatform.isMusl) [
-+      ++ optionals (atLeast12 && langGo && stdenv.hostPlatform.isMusl) [
-         (fetchpatch {
-           excludes = [ "gcc/go/gofrontend/MERGE" ];
-           url = "https://github.com/gcc-mirror/gcc/commit/cf79b1117bd177d3d4c6ed24b6fa243c3628ac2d.diff";
-@@ -131,14 +155,17 @@ let majorVersion = lib.versions.major version;
-       ]
+       ++ optionals (atLeast12 && langGo && stdenv.hostPlatform.isMusl) [
+@@ -166,7 +170,11 @@ let majorVersion = lib.versions.major version;
  
-       # Fix detection of bootstrap compiler Ada support (cctools as) on Nix Darwin
--      ++ optional (stdenv.isDarwin && langAda) ./ada-cctools-as-detection-configure.patch
-+      ++ optional (atLeast12 && stdenv.isDarwin && langAda) ./ada-cctools-as-detection-configure.patch
- 
-       # Use absolute path in GNAT dylib install names on Darwin
--      ++ optional (stdenv.isDarwin && langAda) ./gnat-darwin-dylib-install-name.patch
-+      ++ optional (atLeast12 && stdenv.isDarwin && langAda) ./gnat-darwin-dylib-install-name.patch
- 
-       # Obtain latest patch with ../update-mcfgthread-patches.sh
--      ++ optional (majorVersion == "12" && !withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf")
-+      ++ optional (!atLeast13 && !withoutTargetLibc && targetPlatform.isMinGW && threadsCross.model == "mcf")
-         ./Added-mcf-thread-model-support-from-mcfgthread.patch
+       # openjdk build fails without this on -march=opteron; is upstream in gcc12
+       ++ optionals (majorVersion == "11") [ ./11/gcc-issue-103910.patch ]
+-    ;
 +
-+      # openjdk build fails without this on -march=opteron; is upstream in gcc12
-+      ++ optionals (majorVersion == "11") [ ./11/gcc-issue-103910.patch ]
-     ;
++      ++ optional (!atLeast11 && buildPlatform.system == "aarch64-darwin" && targetPlatform != buildPlatform) (fetchpatch {
++        url = "https://raw.githubusercontent.com/richard-vd/musl-cross-make/5e9e87f06fc3220e102c29d3413fbbffa456fcd6/patches/gcc-${version}/0008-darwin-aarch64-self-host-driver.patch";
++        sha256 = "sha256-XtykrPd5h/tsnjY1wGjzSOJ+AyyNLsfnjuOZ5Ryq9vA=";
++      });
  
      /* Cross-gcc settings (build == host != target) */
-@@ -219,9 +246,10 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+     crossMingw = targetPlatform != hostPlatform && targetPlatform.libc == "msvcrt";
+@@ -246,10 +254,11 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
  
    src = fetchurl {
      url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
--    sha256 = {
-+    ${if atLeast12 then "sha256" else "hash"} = {
+-    ${if atLeast12 then "sha256" else "hash"} = {
++    ${if majorVersion == "11" then "hash" else "sha256"} = {
        "13.1.0" = "sha256-YdaE8Kpedqxlha2ImKJCeq3ol57V5/hUkihsTfwT7oY=";
        "12.3.0" = "sha256-lJpdT5nnhkIak7Uysi/6tVeN5zITaZdbka7Jet/ajDs=";
-+      "11.4.0" = "sha256-Py2yIrAH6KSiPNW6VnJu8I6LHx6yBV7nLBQCzqc6jdk=";
+       "11.4.0" = "sha256-Py2yIrAH6KSiPNW6VnJu8I6LHx6yBV7nLBQCzqc6jdk=";
++      "10.5.0" = "sha256-JRCVQ/30bzl8NHtdi3osflaUpaUczkucbh6opxyjB8E=";
      }."${version}";
    };
  
-@@ -233,7 +261,8 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
- 
+@@ -262,7 +271,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
    libc_dev = stdenv.cc.libc_dev;
  
--  hardeningDisable = [ "format" "pie" ];
-+  hardeningDisable = [ "format" "pie" ]
-+  ++ lib.optionals (!atLeast12 && langAda) [ "fortify3" ];
+   hardeningDisable = [ "format" "pie" ]
+-  ++ lib.optionals (!atLeast12 && langAda) [ "fortify3" ];
++  ++ lib.optionals (atLeast11 && !atLeast12 && langAda) [ "fortify3" ];
  
    postPatch = ''
      configureScripts=$(find . -name configure)
-@@ -244,7 +273,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-   # This should kill all the stdinc frameworks that gcc and friends like to
-   # insert into default search paths.
-   + lib.optionalString hostPlatform.isDarwin ''
--    substituteInPlace gcc/config/darwin-c.cc \
-+    substituteInPlace gcc/config/darwin-c.c${lib.optionalString atLeast12 "c"} \
-       --replace 'if (stdinc)' 'if (0)'
- 
-     substituteInPlace libgcc/config/t-slibgcc-darwin \
-@@ -306,7 +335,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
- 
+@@ -336,10 +345,15 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
    buildFlags =
      # we do not yet have Nix-driven profiling
--    assert profiledCompiler -> !disableBootstrap;
-+    assert atLeast12 -> (profiledCompiler -> !disableBootstrap);
-     let target =
-           lib.optionalString (profiledCompiler) "profiled" +
-           lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
-@@ -346,6 +375,8 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-   passthru = {
-     inherit langC langCC langObjC langObjCpp langAda langFortran langGo langD version;
-     isGNU = true;
-+  } // lib.optionalAttrs (!atLeast12) {
-+    hardeningUnsupportedFlags = [ "fortify3" ];
-   };
+     assert atLeast12 -> (profiledCompiler -> !disableBootstrap);
+-    let target =
+-          lib.optionalString (profiledCompiler) "profiled" +
+-          lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
+-    in lib.optional (target != "") target;
++    if atLeast11
++    then let target =
++               lib.optionalString (profiledCompiler) "profiled" +
++               lib.optionalString (targetPlatform == hostPlatform && hostPlatform == buildPlatform && !disableBootstrap) "bootstrap";
++         in lib.optional (target != "") target
++    else
++      optional
++        (targetPlatform == hostPlatform && hostPlatform == buildPlatform)
++        (if profiledCompiler then "profiledbootstrap" else "bootstrap");
  
-   enableParallelBuilding = true;
-diff --git a/pkgs/development/compilers/gcc/patches/11/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/patches/11/Added-mcf-thread-model-support-from-mcfgthread.patch
+   inherit (callFile ./common/strip-attributes.nix { })
+     stripDebugList
+@@ -391,13 +405,16 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+       platforms
+       maintainers
+     ;
++  } // lib.optionalAttrs (!atLeast11) {
++    badPlatforms = [ "aarch64-darwin" ];
+   };
+ }
+ 
+ // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
+ ))
+-[
++([
+   (callPackage ./common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform withoutTargetLibc enableShared; })
++] ++ optionals atLeast11 [
+   (callPackage ./common/checksum.nix { inherit langC langCC; })
+-]
++])
+ 
+diff --git a/pkgs/development/compilers/gcc/patches/10/Added-mcf-thread-model-support-from-mcfgthread.patch b/pkgs/development/compilers/gcc/patches/10/Added-mcf-thread-model-support-from-mcfgthread.patch
 new file mode 100644
-index 000000000000..77202438e47d
+index 000000000000..d9809e828f10
 --- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/11/Added-mcf-thread-model-support-from-mcfgthread.patch
++++ b/pkgs/development/compilers/gcc/patches/10/Added-mcf-thread-model-support-from-mcfgthread.patch
 @@ -0,0 +1,306 @@
 +From 86f2f767ddffd9f7c6f1470b987ae7b0d251b988 Mon Sep 17 00:00:00 2001
 +From: Liu Hao <lh_mouse@126.com>
@@ -1133,16 +1001,16 @@ index 000000000000..77202438e47d
 ++#ifdef __USING_MCFGTHREAD__
 ++
 ++#include <mcfgthread/gthread.h>
-++namespace __cxxabiv1 {
+++
 ++extern "C" int
-++__cxa_thread_atexit (void (_GLIBCXX_CDTOR_CALLABI *dtor)(void *),
+++__cxxabiv1::__cxa_thread_atexit (void (*dtor)(void *),
 ++				 void *obj, void *dso_handle)
 ++  _GLIBCXX_NOTHROW
 ++{
 ++  return ::_MCFCRT_AtThreadExit((void (*)(_MCFCRT_STD intptr_t))dtor, (_MCFCRT_STD intptr_t)obj) ? 0 : -1;
 ++  (void)dso_handle;
 ++}
-++}
+++
 ++#else // __USING_MCFGTHREAD__
 ++
 + #ifdef _GLIBCXX_THREAD_ATEXIT_WIN32
@@ -1215,88 +1083,15 @@ index 000000000000..77202438e47d
 +-- 
 +2.17.0
 +
-diff --git a/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch b/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
-new file mode 100644
-index 000000000000..787862fbcffa
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/11/avr-gcc-11.3-darwin.patch
-@@ -0,0 +1,20 @@
-+--- a/gcc/config/avr/avr.c	2022-10-08 19:18:33.000000000 +0200
-++++ b/gcc/config/avr/avr.patched.c	2022-10-08 19:19:34.000000000 +0200
-+@@ -10196,7 +10196,7 @@
-+    to track need of __do_copy_data.  */
-+ 
-+ static void
-+-avr_output_data_section_asm_op (const void *data)
-++avr_output_data_section_asm_op (const char *data)
-+ {
-+   avr_need_copy_data_p = true;
-+ 
-+@@ -10209,7 +10209,7 @@
-+    to track need of __do_clear_bss.  */
-+ 
-+ static void
-+-avr_output_bss_section_asm_op (const void *data)
-++avr_output_bss_section_asm_op (const char *data)
-+ {
-+   avr_need_clear_bss_p = true;
-+ 
-diff --git a/pkgs/development/compilers/gcc/patches/11/gcc-issue-103910.patch b/pkgs/development/compilers/gcc/patches/11/gcc-issue-103910.patch
-new file mode 100644
-index 000000000000..c3edd960f097
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/11/gcc-issue-103910.patch
-@@ -0,0 +1,41 @@
-+From d243f4009d8071b734df16cd70f4c5d09a373769 Mon Sep 17 00:00:00 2001
-+From: Andrew Pinski <apinski@marvell.com>
-+Date: Wed, 5 Jan 2022 22:00:07 +0000
-+Subject: [PATCH] Fix target/103910: missing GTY on x86_mfence causing PCH
-+ usage to ICE
-+
-+With -O3 -march=opteron, a mfence builtin is added after the loop
-+to say the nontemporal stores are no longer needed. This all good
-+without precompiled headers as the function decl that is referneced
-+by x86_mfence is referenced in another variable but with precompiled
-+headers, x86_mfence is all messed up and the decl was GC'ed away.
-+This fixes the problem by marking x86_mfence as GTY to save/restore
-+during precompiled headers just like most other variables in
-+the header file.
-+
-+Committed as obvious after a bootstrap/test on x86_64-linux-gnu.
-+
-+gcc/ChangeLog:
-+
-+	PR target/103910
-+	* config/i386/i386.h (x86_mfence): Mark with GTY.
-+---
-+ gcc/config/i386/i386.h | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/gcc/config/i386/i386.h b/gcc/config/i386/i386.h
-+index f027608eefa..3ac0f698ae2 100644
-+--- a/gcc/config/i386/i386.h
-++++ b/gcc/config/i386/i386.h
-+@@ -486,7 +486,7 @@ extern unsigned char ix86_prefetch_sse;
-+ 
-+ /* Fence to use after loop using storent.  */
-+ 
-+-extern tree x86_mfence;
-++extern GTY(()) tree x86_mfence;
-+ #define FENCE_FOLLOWING_MOVNT x86_mfence
-+ 
-+ /* Once GDB has been enhanced to deal with functions without frame
-+-- 
-+2.31.1
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c87920a5ab3..43064e73c974 100644
+index 43064e73c974..4c754a91fec6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15801,6 +15801,7 @@ with pkgs;
-           deduplicatedVersions = { # map from majorVersion to exact version
+@@ -15802,6 +15802,7 @@ with pkgs;
              "13" = "13.1.0";
              "12" = "12.3.0";
-+            "11" = "11.4.0";
+             "11" = "11.4.0";
++            "10" = "10.4.0";
            };
            deduplicated = deduplicatedVersions ? "${version}";
            path = if deduplicated
