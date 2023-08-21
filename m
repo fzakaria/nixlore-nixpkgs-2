@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] make pre-commit use venv's even for `meta` hooks
-Date: Sun, 20 Aug 2023 21:58:09 +0000
-Message-ID: <241698.c1685406752@nixpkgs.nixlore.dev>
+Date: Mon, 21 Aug 2023 02:09:55 +0000
+Message-ID: <241698.c1685511668@nixpkgs.nixlore.dev>
 In-Reply-To: <241698@nixpkgs.nixlore.dev>
 References: <241698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241698#issuecomment-1685406752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241698#issuecomment-1685511668
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/where-did-you-get-stuck-in-the-nix-ecosystem-tell-me-your-story/31415/60
+https://discourse.nixos.org/t/where-did-you-get-stuck-in-the-nix-ecosystem-tell-me-your-story/31415/62
