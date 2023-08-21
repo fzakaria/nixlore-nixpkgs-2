@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amazon-ec2-utils: 2.0 -> 2.1.0
-Date: Mon, 21 Aug 2023 20:53:02 +0000
-Message-ID: <249764.c1687028103@nixpkgs.nixlore.dev>
-In-Reply-To: <249764@nixpkgs.nixlore.dev>
-References: <249764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop: 3.0.1 -> 3.0.2
+Date: Mon, 21 Aug 2023 20:53:03 +0000
+Message-ID: <249600.c1687028119@nixpkgs.nixlore.dev>
+In-Reply-To: <249600@nixpkgs.nixlore.dev>
+References: <249600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249764#issuecomment-1687028103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249600#issuecomment-1687028119
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
