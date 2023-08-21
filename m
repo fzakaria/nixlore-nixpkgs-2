@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-component: unstable-2023-08-16 -> unstable-2023-08-19
-Date: Mon, 21 Aug 2023 00:57:28 +0000
-Message-ID: <250426.merged.1692579448@nixpkgs.nixlore.dev>
-In-Reply-To: <250426@nixpkgs.nixlore.dev>
-References: <250426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hnswlib: add patch for CVE-2023-37365
+Date: Mon, 21 Aug 2023 01:04:04 +0000
+Message-ID: <250421.c1685469603@nixpkgs.nixlore.dev>
+In-Reply-To: <250421@nixpkgs.nixlore.dev>
+References: <250421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250426
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250421#issuecomment-1685469603
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36ec59c0ff9bd8fd40e355b87c67a91a6cb02309.
+Ah, NixOS 23.05 doesn't have this package.
