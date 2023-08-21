@@ -1,40 +1,75 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rune-languageserver: init at 0.12.4
-Date: Mon, 21 Aug 2023 19:22:46 +0000
-Message-ID: <250595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rune-languageserver: init at 0.12.4
+Date: Mon, 21 Aug 2023 19:22:47 +0000
+Message-ID: <250595.patch.5a6a5dc43c36@nixpkgs.nixlore.dev>
+In-Reply-To: <250595@nixpkgs.nixlore.dev>
+References: <250595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250595/commits/5a6a5dc43c36d4a94ada54aa0d9c9e43ca2c6d13
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://crates.io/crates/rune-languageserver
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250595
-base-commit: 8bccf2aacd2cff75be189b37fa314144e8bd6c54
+ .../rune-languageserver/default.nix           | 35 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/tools/language-servers/rune-languageserver/default.nix
+
+diff --git a/pkgs/development/tools/language-servers/rune-languageserver/default.nix b/pkgs/development/tools/language-servers/rune-languageserver/default.nix
+new file mode 100644
+index 0000000000000..32bec82979e9c
+--- /dev/null
++++ b/pkgs/development/tools/language-servers/rune-languageserver/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, rustPlatform
++, fetchCrate
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rune-languageserver";
++  version = "0.12.4";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-KVNof5s3hiCabsoypwS22FMyJIPF9aU8HNqVKPNo7Fk=";
++  };
++
++  cargoHash = "sha256-HiydWqOHz4LJJwJTclRlQfOphE1W03HTMjCtqr1XnJs=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  env = {
++    RUNE_VERSION = version;
++  };
++
++  meta = with lib; {
++    description = "A language server for the Rune Language, an embeddable dynamic programming language for Rust";
++    homepage = "https://crates.io/crates/rune-languageserver";
++    changelog = "https://github.com/rune-rs/rune/releases/tag/${version}";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "rune-languageserver";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 51315795c270b..75136c3ae9c32 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18442,6 +18442,8 @@ with pkgs;
+ 
+   ruff-lsp = python3Packages.callPackage ../development/tools/language-servers/ruff-lsp { };
+ 
++  rune-languageserver = callPackage ../development/tools/language-servers/rune-languageserver { };
++
+   svls = callPackage ../development/tools/language-servers/svls { };
+ 
+   typst-lsp = callPackage ../development/tools/language-servers/typst-lsp { };
