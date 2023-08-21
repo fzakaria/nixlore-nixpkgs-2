@@ -1,19 +1,27 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb-bin: 23.1.7 -> 23.1.8
-Date: Mon, 21 Aug 2023 13:24:36 +0000
-Message-ID: <250442.c1686325691@nixpkgs.nixlore.dev>
-In-Reply-To: <250442@nixpkgs.nixlore.dev>
-References: <250442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update/fix several python packages
+Date: Mon, 21 Aug 2023 13:41:30 +0000
+Message-ID: <250349.rc1300129997@nixpkgs.nixlore.dev>
+In-Reply-To: <250349@nixpkgs.nixlore.dev>
+References: <250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250442#issuecomment-1686325691
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#discussion_r1300129997
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We'll probably need to package from source to support darwin, maybe the packaging got easier?
+> diff --git a/pkgs/applications/video/manim/default.nix b/pkgs/applications/video/manim/default.nix
+> @@ -69,14 +69,14 @@ let
+> [...]
+> -  version = "0.16.0.post0";
+> +  version = "0.17.3";
+>    disabled = python3.pythonOlder "3.8";
+>  
+>    src = fetchFromGitHub {
+>      owner  = "ManimCommunity";
+> -    repo = pname;
+> +    repo = "manim";
 
-https://github.com/NixOS/nixpkgs/pull/152626#issuecomment-1424217447
-
-I tried updating the `cockroachdb` package 2 times I think. This comment explains some of the difficulties surrounding building from source.
+This change is not needed. It's common practice to use `pname`.
