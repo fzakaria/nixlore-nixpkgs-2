@@ -1,16 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.readability-lxml: disable broken test on darwin
-Date: Mon, 21 Aug 2023 09:58:53 +0000
-Message-ID: <250407.c1686024019@nixpkgs.nixlore.dev>
-In-Reply-To: <250407@nixpkgs.nixlore.dev>
-References: <250407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.numba: fix cuda path patch
+Date: Mon, 21 Aug 2023 09:59:47 +0000
+Message-ID: <250181.c1686025399@nixpkgs.nixlore.dev>
+In-Reply-To: <250181@nixpkgs.nixlore.dev>
+References: <250181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250407#issuecomment-1686024019
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250181#issuecomment-1686025399
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change looks good to me.
-Would you please rewrite the commit message as `python310Packages.readability-lxml: disable broken test on darwin`?
+Result of nixpkgs-review pr 250181 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+- python310Packages.numbaWithCuda
+- python310Packages.numbaWithCuda.dist
