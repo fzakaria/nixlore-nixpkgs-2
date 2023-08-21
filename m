@@ -1,44 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf: 3.23.4 -> 3.24.1
-Date: Mon, 21 Aug 2023 05:43:12 +0000
-Message-ID: <250487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf: init 3.24
+Date: Mon, 21 Aug 2023 05:43:13 +0000
+Message-ID: <250487.patch.74ac830839eb@nixpkgs.nixlore.dev>
+In-Reply-To: <250487@nixpkgs.nixlore.dev>
+References: <250487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250487/commits/74ac830839ebe3297dafa25d36961b137325d689
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/protocolbuffers/protobuf/releases/tag/v24.0
-
-cc @tobim @jonringer
-
-Continuation of #235392
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250487
-base-commit: d49408401798a6736825c4ac6a9bc0c94c0f335b
+ pkgs/development/libraries/protobuf/3.24.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix              | 3 ++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/protobuf/3.24.nix
+
+diff --git a/pkgs/development/libraries/protobuf/3.24.nix b/pkgs/development/libraries/protobuf/3.24.nix
+new file mode 100644
+index 000000000000..5534e16b17ac
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/3.24.nix
+@@ -0,0 +1,6 @@
++{ callPackage, ... } @ args:
++
++callPackage ./generic-v3-cmake.nix ({
++  version = "3.24.1";
++  sha256 = "sha256-70gKH18Ak3TJisscj8JsbOJavOFxbWbVEtGjTXUlqSI=";
++} // args)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afa659852f35..a0163f0435e3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24525,8 +24525,9 @@ with pkgs;
+ 
+   prospector = callPackage ../development/tools/prospector { };
+ 
+-  protobuf = protobuf3_23;
++  protobuf = protobuf3_24;
+ 
++  protobuf3_24 = callPackage ../development/libraries/protobuf/3.24.nix { };
+   protobuf3_23 = callPackage ../development/libraries/protobuf/3.23.nix { };
+   protobuf3_21 = callPackage ../development/libraries/protobuf/3.21.nix {
+     abseil-cpp = abseil-cpp_202103;
