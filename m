@@ -1,17 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pycocotools: 2.0.6 -> 2.0.7
-Date: Mon, 21 Aug 2023 20:44:49 +0000
-Message-ID: <250583.r1587849404@nixpkgs.nixlore.dev>
-In-Reply-To: <250583@nixpkgs.nixlore.dev>
-References: <250583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-auditable-cargo-wrapper: don't wrap if cargo-auditable is meta.broken
+Date: Mon, 21 Aug 2023 20:45:49 +0000
+Message-ID: <250615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250583#pullrequestreview-1587849404
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250615
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Recent changes to `cargo-auditable-cargo-wrapper` and `librsvg`    caused it to ignore the user's decision to opt out of `cargo-audit`    functionality, partially because `librsvg` does not use    `buildRustPackage`.
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+This commit restores the single-point-of-opt-out from this mis-named    functionality: `cargo-audit.meta.broken`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250615
+base-commit: b34fcf1afbb7003770d970f13db1e8b53af3416f
