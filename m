@@ -1,19 +1,15 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kernel: fix tpm_crb failed
-Date: Mon, 21 Aug 2023 20:12:38 +0000
-Message-ID: <250405.c1686977631@nixpkgs.nixlore.dev>
-In-Reply-To: <250405@nixpkgs.nixlore.dev>
-References: <250405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.18.17 -> 9.18.18
+Date: Mon, 21 Aug 2023 20:19:03 +0000
+Message-ID: <250135.c1686985594@nixpkgs.nixlore.dev>
+In-Reply-To: <250135@nixpkgs.nixlore.dev>
+References: <250135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250405#issuecomment-1686977631
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250135#issuecomment-1686985594
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to patch [v2](https://lore.kernel.org/stable/20230821140230.1168-1-mario.limonciello@amd.com/)
-
-Works on my machine with i7-9750H, not tests for AMD because of no device.
-
-thx for telling me that ^_^
+Having spent some time bisecting `bind9` down to https://github.com/isc-projects/bind9/commit/a2c5503bba8ded457efed0cd0dfb376e828d8128 I see you already filed https://gitlab.isc.org/isc-projects/bind9/-/issues/4269.
