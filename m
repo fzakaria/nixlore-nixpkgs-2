@@ -1,40 +1,21 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datadog-agent: unpin go1.18
-Date: Mon, 21 Aug 2023 08:34:43 +0000
-Message-ID: <250517.patch.4f2e5c57e19e@nixpkgs.nixlore.dev>
-In-Reply-To: <250517@nixpkgs.nixlore.dev>
-References: <250517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: fix `NIX_LDFLAGS` propagation to `ld` wrapper
+Date: Mon, 21 Aug 2023 08:34:53 +0000
+Message-ID: <250500.c1685894231@nixpkgs.nixlore.dev>
+In-Reply-To: <250500@nixpkgs.nixlore.dev>
+References: <250500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250517/commits/4f2e5c57e19e030141e18a13108354fa4c2d55b9
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250500#issuecomment-1685894231
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dd-agent/datadog-agent.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+All failures are pre-existing. `radicle-upstream` specifically is broken for a few months:
 
-diff --git a/pkgs/tools/networking/dd-agent/datadog-agent.nix b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-index 1fa275ab2b53..1968d866c91f 100644
---- a/pkgs/tools/networking/dd-agent/datadog-agent.nix
-+++ b/pkgs/tools/networking/dd-agent/datadog-agent.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , cmake
--, buildGo118Module
-+, buildGoModule
- , makeWrapper
- , fetchFromGitHub
- , pythonPackages
-@@ -35,7 +35,7 @@ let
-     cmakeFlags = ["-DBUILD_DEMO=OFF" "-DDISABLE_PYTHON2=ON"];
-   };
- 
--in buildGo118Module rec {
-+in buildGoModule rec {
-   pname = "datadog-agent";
-   inherit src version;
- 
+```
+       > searching for dependencies of /nix/store/8p9yb88z7wd4v095bn5qa7bfkxh5z992-git-remote-rad-0.3.0/bin/git-remote-rad
+       >     libgcc_s.so.1 -> not found!
+       > auto-patchelf: 1 dependencies could not be satisfied
+```
