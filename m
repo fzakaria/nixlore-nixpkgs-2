@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] aws-sam-cli: 1.90.0 -> 1.103.0
-Date: Mon, 21 Aug 2023 20:53:01 +0000
-Message-ID: <249774.c1687028077@nixpkgs.nixlore.dev>
-In-Reply-To: <249774@nixpkgs.nixlore.dev>
-References: <249774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amazon-ec2-utils: 2.0 -> 2.1.0
+Date: Mon, 21 Aug 2023 20:53:02 +0000
+Message-ID: <249764.c1687028103@nixpkgs.nixlore.dev>
+In-Reply-To: <249764@nixpkgs.nixlore.dev>
+References: <249764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249774#issuecomment-1687028077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249764#issuecomment-1687028103
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
