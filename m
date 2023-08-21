@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update/fix several python packages
-Date: Mon, 21 Aug 2023 14:31:30 +0000
-Message-ID: <250349.rc1300197276@nixpkgs.nixlore.dev>
-In-Reply-To: <250349.rc1300129997@nixpkgs.nixlore.dev>
-References: <250349@nixpkgs.nixlore.dev> <250349.rc1300129997@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ripgrep-all
+Date: Mon, 21 Aug 2023 14:33:19 +0000
+Message-ID: <250306.c1686449879@nixpkgs.nixlore.dev>
+In-Reply-To: <250306@nixpkgs.nixlore.dev>
+References: <250306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#discussion_r1300197276
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250306#issuecomment-1686449879
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/manim/default.nix b/pkgs/applications/video/manim/default.nix
-> @@ -69,14 +69,14 @@ let
-> [...]
-> -  version = "0.16.0.post0";
-> +  version = "0.17.3";
->    disabled = python3.pythonOlder "3.8";
->  
->    src = fetchFromGitHub {
->      owner  = "ManimCommunity";
-> -    repo = pname;
-> +    repo = "manim";
-
-it is common that people use this but they shouldn't. Using pname wherever the literal string would match is bad practise.
+@zaninime I tried updating to `1.0.0-alpha.5`, [it's not good](https://github.com/lelgenio/nixpkgs/commit/7a5cf816ff2ed4bcd28a177616e6fa924c6c0dc1). In particular `adapters=tesseract` does not seem to work.
+I would advise patching `0.9.6` until `1.0`.
