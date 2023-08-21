@@ -1,187 +1,36 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: fix `NIX_LDFLAGS` propagation to `ld` wrapper
-Date: Mon, 21 Aug 2023 08:18:55 +0000
-Message-ID: <250500.c1685870859@nixpkgs.nixlore.dev>
-In-Reply-To: <250500@nixpkgs.nixlore.dev>
-References: <250500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dprint: 0.40.0 -> 0.40.2
+Date: Mon, 21 Aug 2023 08:28:50 +0000
+Message-ID: <250516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250500#issuecomment-1685870859
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250516
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Things done
 
-  1 package blacklisted:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- appimage-run-tests
-
-  5 packages failed to build:
-
-- ciscoPacketTracer7
-- houdini
-- pdfstudioviewer
-- pureref
-- radicle-upstream
-
-  157 packages built:
-
-- Sylk
-- altair
-- android-studio
-- androidStudioPackages.beta
-- androidStudioPackages.canary
-- androidStudioPackages.dev
-- anki-bin
-- anytype
-- appimage-run
-- arduino
-- arduino-ci
-- arduino-cli
-- arduino-core
-- atlauncher
-- beekeeper-studio
-- betterdiscord-installer
-- beyond-identity
-- bitscope.chart
-- bitscope.console
-- bitscope.display
-- bitscope.dso
-- bitscope.logic
-- bitscope.meter
-- bitscope.proto
-- bitscope.server
-- bloomrpc
-- bootstrap-studio
-- bottles
-- burpsuite
-- buttercup-desktop
-- caprine-bin
-- chrysalis
-- cider
-- cockroachdb-bin
-- codux
-- conda
-- cozy-drive
-- crypto-org-wallet
-- davinci-resolve
-- devdocs-desktop
-- dropbox
-- dropbox-cli
-- dropbox-cli.nautilusExtension
-- electron-fiddle
-- electron-mail
-- electronplayer
-- esphome
-- esphome.dist
-- expressvpn
-- fahclient
-- firefly-desktop
-- flexoptix-app
-- fluent-reader
-- framesh
-- fspy
-- golden-cheetah-bin
-- hamsket
-- heroic
-- hover
-- insync
-- irccloud
-- jbrowse
-- jetbrains-toolbox
-- joplin-desktop
-- keet
-- kingstvis
-- kodiPackages.steam-launcher
-- lbry
-- ldtk
-- ledger-live-desktop
-- left4gore-bin
-- lens
-- lightworks
-- localsend
-- losslesscut-bin
-- lunar-client
-- lunatask
-- lutris
-- lutris-free
-- marktext
-- mate.caja-dropbox
-- mathpix-snipping-tool
-- mendeley
-- minigalaxy
-- minigalaxy.dist
-- mobilecoin-wallet
-- mockoon
-- molotov
-- motrix
-- museeks
-- mycrypto
-- neo4j-desktop
-- nextflow
-- notable
-- notesnook
-- notion-app-enhanced
-- nuclear
-- octant-desktop
-- openlens
-- osu-lazer-bin
-- p3x-onenote
-- passky-desktop
-- pdfstudio2021
-- pdfstudio2022
-- platformio
-- playonlinux
-- plex
-- plexamp
-- polypane
-- protontricks
-- protontricks.dist
-- protonup-qt
-- quartus-prime-lite
-- rambox
-- raven-reader
-- remnote
-- requestly
-- saleae-logic-2
-- session-desktop
-- shticker-book-unwritten
-- sidequest
-- sonixd
-- space-station-14-launcher
-- sparrow
-- ssb-patchwork
-- station
-- steam
-- steam-rom-manager
-- steam-run
-- steam-small
-- steam-tui
-- steamPackages.steam-fhsenv-without-steam
-- steamPackages.steamcmd
-- teensyduino
-- timeular
-- trezor-suite
-- tusk
-- uhk-agent
-- uhk-udev-rules
-- unigine-superposition
-- unityhub
-- unvanquished
-- upscayl
-- via
-- vial
-- vmware-horizon-client
-- vmware-workstation
-- vscode-fhs
-- vscodium-fhs
-- wootility
-- xivlauncher
-- youtube-music
-- ytmdesktop
-- zecwallet-lite
-- zettlr
-- zettlr-beta
-- zulip
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250516
+base-commit: be7283b1d5783cc514c916eb2054bfb9d5291724
