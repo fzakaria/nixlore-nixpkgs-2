@@ -1,59 +1,62 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdf5: 1.14.1-2 -> 1.14.2
-Date: Mon, 21 Aug 2023 20:25:52 +0000
-Message-ID: <250609.patch.bae6f6346fba@nixpkgs.nixlore.dev>
-In-Reply-To: <250609@nixpkgs.nixlore.dev>
-References: <250609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libavif: add pcre2 to fix cross
+Date: Mon, 21 Aug 2023 20:27:59 +0000
+Message-ID: <250610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250609/commits/bae6f6346fba0adf6cfccf427ebc06ef7549c0b0
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250610
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hdf5/default.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-index 1dc0eda83f675..3c9c6169192d8 100644
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ b/pkgs/tools/misc/hdf5/default.nix
-@@ -26,7 +26,7 @@ assert !cppSupport || !mpiSupport;
- let inherit (lib) optional optionals; in
- 
- stdenv.mkDerivation rec {
--  version = "1.14.1-2";
-+  version = "1.14.2";
-   pname = "hdf5"
-     + lib.optionalString cppSupport "-cpp"
-     + lib.optionalString fortranSupport "-fortran"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-         majorMinor = lib.versions.majorMinor version;
-         majorMinorPatch = with lib.versions; "${major version}.${minor version}.${patch version}";
-       in "https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-${majorMinor}/hdf5-${majorMinorPatch}/src/hdf5-${version}.tar.bz2";
--    sha256 = "sha256-BsoUHRo8MStdfMSCahJzcpOuExAxdIhhaJ9qLsghnb0=";
-+    sha256 = "sha256-6jxeJX7zIq9ed/weUurTrWvzu0rAZIDdF+45ANeiTPs=";
-   };
- 
-   passthru = {
-@@ -94,18 +94,6 @@ stdenv.mkDerivation rec {
-     moveToOutput 'bin/h5pcc' "''${!outputDev}"
-   '';
- 
--  # Remove reference to /build, which get introduced
--  # into AM_CPPFLAGS since hdf5-1.14.0. Cmake of various
--  # packages using HDF5 gets confused trying access the non-existent path.
--  postFixup = ''
--    for i in h5cc h5pcc h5c++; do
--      if [ -f $dev/bin/$i ]; then
--        substituteInPlace $dev/bin/$i --replace \
--          '-I/build/hdf5-${version}/src/H5FDsubfiling' ""
--      fi
--    done
--  '';
--
-   enableParallelBuilding = true;
- 
-   passthru.tests = {
+libavif appears to require pcre2, which it can find (indirectly) through the nativeBuildInputs for native builds.  For cross builds we need to add it explicitly.
+
+Error which this fixed:
+```
+-- Found PkgConfig: /nix/store/13a2qvyl3lfcw0i50kfzlry5apjagn9f-aarch64-unknown-linux-gnu-pkg-config-wrapper-0.29.2/bin/aarch64-unknown-linux-gnu-pkg-config (found version
+"0.29.2")
+-- Checking for one of the modules 'gdk-pixbuf-2.0'
+Package libpcre2-8 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libpcre2-8.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libpcre2-8', required by 'glib-2.0', not found
+Package libpcre2-8 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libpcre2-8.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libpcre2-8', required by 'glib-2.0', not found
+Package libpcre2-8 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libpcre2-8.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libpcre2-8', required by 'glib-2.0', not found
+Package libpcre2-8 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `libpcre2-8.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'libpcre2-8', required by 'glib-2.0', not found
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250610
+base-commit: 24a6b33776897700f8adf4b4449ceeb375c255ba
