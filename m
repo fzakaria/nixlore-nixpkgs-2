@@ -1,17 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpd-nftables: init at 2.3.3
-Date: Sun, 20 Aug 2023 23:04:17 +0000
-Message-ID: <239028.c1685419355@nixpkgs.nixlore.dev>
-In-Reply-To: <239028@nixpkgs.nixlore.dev>
-References: <239028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang: fix crosscompilation for 16.x
+Date: Mon, 21 Aug 2023 16:54:00 +0000
+Message-ID: <238597.c1686689813@nixpkgs.nixlore.dev>
+In-Reply-To: <238597@nixpkgs.nixlore.dev>
+References: <238597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239028#issuecomment-1685419355
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238597#issuecomment-1686689813
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, without #207758 there's a problem in that there's no way to restart a systemd service upon another service's reload, so if nftables is reloaded miniupnpd won't know about it and won't re-initialize the table. This problem can be ignored for now, but a potential solution without #207758 is forcing nftables *restart* (rather than reload) if miniupnpd is enabled.
+> Seems like `pkgsStatic.llvmPackages_15.clang-unwrapped` is still broken with trouble executing `clang-tblgen`. Seems it also doesn't work for 15, will need some investigation. It definitely used to work for `llvmPackages_11`.
 
-Also, the ordering is defined if priority is different.
+https://github.com/NixOS/nixpkgs/pull/226551/files#r1300386564
