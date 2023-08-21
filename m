@@ -1,54 +1,25 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.hack_parallel: fix for OCaml 5.0
-Date: Mon, 21 Aug 2023 20:41:05 +0000
-Message-ID: <250614.patch.e55d51881ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <250614@nixpkgs.nixlore.dev>
-References: <250614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyflume: 0.7.2 -> 0.8.3
+Date: Mon, 21 Aug 2023 20:42:20 +0000
+Message-ID: <250590.c1687015582@nixpkgs.nixlore.dev>
+In-Reply-To: <250590@nixpkgs.nixlore.dev>
+References: <250590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250614/commits/e55d51881ea16623b1efb799f5c002ee3c78e379
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250590#issuecomment-1687015582
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/hack_parallel/default.nix    | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/ocaml-modules/hack_parallel/default.nix b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-index 6ce3288f647b9..8ed2011b31c88 100644
---- a/pkgs/development/ocaml-modules/hack_parallel/default.nix
-+++ b/pkgs/development/ocaml-modules/hack_parallel/default.nix
-@@ -3,7 +3,6 @@
- buildDunePackage rec {
-   pname = "hack_parallel";
-   version = "1.0.1";
--  duneVersion = "3";
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchFromGitHub {
-@@ -15,6 +14,23 @@ buildDunePackage rec {
- 
-   patches = [ ./hack_parallel.patch ];
- 
-+  postPatch = ''
-+    substituteInPlace src/third-party/hack_core/hack_caml.ml --replace 'include Pervasives' ""
-+    substituteInPlace \
-+      src/interface/hack_parallel_intf.mli \
-+      src/procs/worker.ml \
-+      src/third-party/hack_core/hack_core_list.ml \
-+      src/third-party/hack_core/hack_result.ml* \
-+      src/utils/collections/myMap.ml \
-+      src/utils/daemon.ml* \
-+      src/utils/exit_status.ml \
-+      src/utils/hack_path.ml \
-+      src/utils/measure.ml \
-+      src/utils/timeout.ml \
-+      --replace Pervasives. Stdlib.
-+    substituteInPlace src/utils/sys_utils.ml --replace String.create Bytes.create
-+  '';
-+
-   nativeBuildInputs = [ pkg-config ];
- 
-   propagatedBuildInputs = [ core core_unix sqlite ];
+Result of `nixpkgs-review pr 250590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+5 packages built:
+
+- home-assistant-component-tests.flume
+- python310Packages.pyflume
+- python310Packages.pyflume.dist
+- python311Packages.pyflume
+- python311Packages.pyflume.dist
