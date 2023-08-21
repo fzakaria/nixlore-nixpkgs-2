@@ -1,56 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.qcheck-stm: init at 0.2
-Date: Mon, 21 Aug 2023 06:12:55 +0000
-Message-ID: <250493.patch.6698fd456eed@nixpkgs.nixlore.dev>
-In-Reply-To: <250493@nixpkgs.nixlore.dev>
-References: <250493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.32.0 -> 2023.34.0
+Date: Mon, 21 Aug 2023 06:15:10 +0000
+Message-ID: <250494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250493/commits/6698fd456eed52fdf91e5fd48b6d6cef478ff3ff
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250494
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/qcheck/stm.nix | 17 +++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/qcheck/stm.nix
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/qcheck/stm.nix b/pkgs/development/ocaml-modules/qcheck/stm.nix
-new file mode 100644
-index 000000000000..a4cd762ea5e4
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/qcheck/stm.nix
-@@ -0,0 +1,17 @@
-+{ buildDunePackage
-+, qcheck-multicoretests-util
-+}:
-+
-+buildDunePackage {
-+  pname = "qcheck-stm";
-+
-+  inherit (qcheck-multicoretests-util) src version;
-+
-+  propagatedBuildInputs = [ qcheck-multicoretests-util ];
-+
-+  doCheck = true;
-+
-+  meta = qcheck-multicoretests-util.meta // {
-+    description = "State-machine testing library for sequential and parallel model-based tests";
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f62c7364302a..b50358e4f2ec 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1470,6 +1470,8 @@ let
- 
-     qcheck-ounit = callPackage ../development/ocaml-modules/qcheck/ounit.nix { };
- 
-+    qcheck-stm = callPackage ../development/ocaml-modules/qcheck/stm.nix { };
-+
-     qtest = callPackage ../development/ocaml-modules/qtest { };
- 
-     ### R ###
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250494
+base-commit: cbc976a97c3372e1eec5db021db994b85e098d12
