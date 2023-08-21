@@ -1,16 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.python-rtmidi: 1.5.4 -> 1.5.5
-Date: Mon, 21 Aug 2023 06:53:52 +0000
-Message-ID: <250117.c1685754374@nixpkgs.nixlore.dev>
-In-Reply-To: <250117@nixpkgs.nixlore.dev>
-References: <250117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: fix `NIX_LDFLAGS` propagation to `ld` wrapper
+Date: Mon, 21 Aug 2023 06:55:46 +0000
+Message-ID: <250500.c1685756486@nixpkgs.nixlore.dev>
+In-Reply-To: <250500@nixpkgs.nixlore.dev>
+References: <250500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250117#issuecomment-1685754374
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250500#issuecomment-1685756486
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is already broken on darwin.
-https://hydra.nixos.org/build/231633375
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/development-on-gcc-on-nixos/18376/8
