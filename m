@@ -1,27 +1,36 @@
-From: "alxsimon" <alxsimon@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bwa-mem2: init at version 2.2.1
-Date: Mon, 21 Aug 2023 17:38:08 +0000
-Message-ID: <248172.rc1300447672@nixpkgs.nixlore.dev>
-In-Reply-To: <248172.rc1295510652@nixpkgs.nixlore.dev>
-References: <248172@nixpkgs.nixlore.dev> <248172.rc1295510652@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Improve section on how to use Quicklisp/ASDF/other library manager for `lisp-modules`
+Date: Mon, 21 Aug 2023 18:47:20 +0000
+Message-ID: <248132.c1686852222@nixpkgs.nixlore.dev>
+In-Reply-To: <248132@nixpkgs.nixlore.dev>
+References: <248132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248172#discussion_r1300447672
-X-GitHub-Login: alxsimon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248132#issuecomment-1686852222
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bwa-mem2/default.nix b/pkgs/applications/science/biology/bwa-mem2/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    cp bwa-mem2* $out/bin/
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Next version of the bwa-mem algorithm in bwa, a software package for mapping low-divergent sequences against a large reference genome";
-> +    license     = licenses.mit;
-> +    homepage    = "https://github.com/bwa-mem2/bwa-mem2/";
+Hi Ashvith10 - lisp-modules doesn't use Quicklisp or ASDF's `~/common-lisp` - instead, all systems are in the Nix store. You can discover what systems are packaged in `nix repl`:
+```
+nix-repl> :l <nixpkgs>
+nix-repl> builtins.attrNames sbcl.pkgs
+```Then, you can build a wrapper like this:
+```
+nix-repl> :b sbcl.withPackages (ps: [ ps.alexandria ps.bordeaux-threads ])
+```
+Then, you can load the systems like this:
+```
+$ /nix/store/abc...-sbcl-with-packages/bin/sbcl
+* (load (sb-ext:posix-getenv "ASDF"))
+* (asdf:load-system 'alexandria)
+* (asdf:load-system 'bordeaux-threads)
+```
+Notice that ASDF is `load`'ed directly instead of using `(require 'asdf)` - this is to ensure the same version of ASDF is used on run time as was used on build time.
 
-ah ok I see thanks, I can also use rec to have a recursive set! neat
+`sbcl.pkgs.quick-patch` seems to already exist - I don't know if that's the version that you need?. `lem-ncurses` and `lem-sdl2` are not packaged yet.
+
+I'm not familiar with Lem build system but looks like we have to package a bunch of extensions
+
+For examples of how to package, see [packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/lisp-modules/packages.nix). You can start with `pname`, `version`, `src` and `systems` and work your way through the errors.
