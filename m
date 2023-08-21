@@ -1,15 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules: Add declarationPositions
-Date: Sun, 20 Aug 2023 21:40:31 +0000
-Message-ID: <249243.c1685403608@nixpkgs.nixlore.dev>
-In-Reply-To: <249243@nixpkgs.nixlore.dev>
-References: <249243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notation: 1.0.0-rc.7 -> 1.0.0
+Date: Mon, 21 Aug 2023 00:57:50 +0000
+Message-ID: <249238.c1685464976@nixpkgs.nixlore.dev>
+In-Reply-To: <249238@nixpkgs.nixlore.dev>
+References: <249238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249243#issuecomment-1685403608
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249238#issuecomment-1685464976
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alright, applied all the suggestions. Thanks for the review!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2570
