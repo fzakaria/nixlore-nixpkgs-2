@@ -1,27 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qt5.qtbase: fix cross
-Date: Mon, 21 Aug 2023 06:37:32 +0000
-Message-ID: <227900.rc1299668907@nixpkgs.nixlore.dev>
-In-Reply-To: <227900.rc1297649962@nixpkgs.nixlore.dev>
-References: <227900@nixpkgs.nixlore.dev> <227900.rc1297649962@nixpkgs.nixlore.dev>
+Date: Mon, 21 Aug 2023 06:38:45 +0000
+Message-ID: <227900.c1685737642@nixpkgs.nixlore.dev>
+In-Reply-To: <227900@nixpkgs.nixlore.dev>
+References: <227900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227900#discussion_r1299668907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/227900#issuecomment-1685737642
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-> @@ -161,6 +171,13 @@ stdenv.mkDerivation (finalAttrs: {
->      export MAKEFLAGS+=" -j$NIX_BUILD_CORES"
->  
->      ./bin/syncqt.pl -version $version
-> +  '' + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    # QT's configure script will refuse to use pkg-config unless these two environment variables are set
-> +    export PKG_CONFIG_SYSROOT_DIR=/
-> +    export PKG_CONFIG_LIBDIR=${lib.getLib pkg-config}/lib
-
-> I like this option. Testing it now.
-
-Implemented in f81e02d9a771
+@OPNA2608 let me know what you think of the latest push.
