@@ -1,49 +1,44 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: 4.4.5 -> 4.4.6
-Date: Mon, 21 Aug 2023 12:46:51 +0000
-Message-ID: <250539.patch.4621ca2b14dd@nixpkgs.nixlore.dev>
-In-Reply-To: <250539@nixpkgs.nixlore.dev>
-References: <250539@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"python3Packages.scikit-build-core:_skip_tes?= =?utf-8?q?t_that_doesn't_wor=E2=80=A6?=
+Date: Mon, 21 Aug 2023 12:54:42 +0000
+Message-ID: <250540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250539/commits/4621ca2b14dd8acad344c41f75b17ed15916756c
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250540
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+…k with our ninja stub"
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index 9137dc74d726..a1300983d28f 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -11,7 +11,7 @@
- }:
- 
- let
--  version = "4.4.5";
-+  version = "4.4.6";
- 
-   libsecp256k1_name =
-     if stdenv.isLinux then "libsecp256k1.so.{v}"
-@@ -28,7 +28,7 @@ let
-     owner = "spesmilo";
-     repo = "electrum";
-     rev = version;
--    sha256 = "sha256-R5jFxqaKnqQ+WNp4l0u34wMFxlbIsQ+9qDQxiQEu6kM=";
-+    sha256 = "sha256-nd435CgF0a6JOni/OXcxkciVCR1aQqzfGfDSg1gPQ8Q=";
- 
-     postFetch = ''
-       mv $out ./all
-@@ -44,7 +44,7 @@ python3.pkgs.buildPythonApplication {
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
--    sha256 = "sha256-rTQcnEfHaFrLvPnI1IZl9uk2D0NFLn0PSaGsI9KyLr4=";
-+    sha256 = "sha256-BxxC1xVKToUjgBo4mEeK9Tdhbd/+doHcTTJsXDtaELg=";
-   };
- 
-   postUnpack = ''
+This reverts commit bb4a69c2ad0c72965de60d1459ec7b193749d15c.
+
+## Description of changes
+
+No longer necessary as the stub is fixed now.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250540
+base-commit: 56f5b9fafc82b8ebd80bc81e0310e02fec37f013
