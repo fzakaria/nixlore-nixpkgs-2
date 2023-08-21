@@ -1,15 +1,15 @@
-From: "thegamerx1" <thegamerx1@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: ntfs-3g-system-compression
-Date: Mon, 21 Aug 2023 15:54:08 +0000
-Message-ID: <249098.closed.1692633248@nixpkgs.nixlore.dev>
-In-Reply-To: <249098@nixpkgs.nixlore.dev>
-References: <249098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv/stdenv.chapter.md: add information about nix-update-script and nixpkgs-update
+Date: Mon, 21 Aug 2023 16:54:21 +0000
+Message-ID: <249105.merged.1692636861@nixpkgs.nixlore.dev>
+In-Reply-To: <249105@nixpkgs.nixlore.dev>
+References: <249105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249098
-X-GitHub-Login: thegamerx1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249105
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e9ad5bd174baef4a758a978e86c73c73727c55ca.
