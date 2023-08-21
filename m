@@ -1,38 +1,39 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-manager: 5.1.1 -> 5.2.0
-Date: Mon, 21 Aug 2023 19:34:05 +0000
-Message-ID: <250598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-manager: 5.1.1 -> 5.2.0
+Date: Mon, 21 Aug 2023 19:34:06 +0000
+Message-ID: <250598.patch.7f7b3ef4a566@nixpkgs.nixlore.dev>
+In-Reply-To: <250598@nixpkgs.nixlore.dev>
+References: <250598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250598/commits/7f7b3ef4a5663623b3c199e774ccd98009d3ecfe
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250598
-base-commit: 8bccf2aacd2cff75be189b37fa314144e8bd6c54
+ pkgs/tools/misc/yubikey-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
+index 4ec5052503eaf..81610e41cef86 100644
+--- a/pkgs/tools/misc/yubikey-manager/default.nix
++++ b/pkgs/tools/misc/yubikey-manager/default.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "yubikey-manager";
+-  version = "5.1.1";
++  version = "5.2.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "Yubico";
+     repo = "yubikey-manager";
+     rev = version;
+-    hash = "sha256-rF1oOhlZP1EKiqErJ4L/otkoEvW0iA2P4g5MWCKrCO4=";
++    hash = "sha256-33Y2adUuGIDi5gdenkwZJKKKk2NtcHwLzxy1NXhBa9M=";
+   };
+ 
+   postPatch = ''
