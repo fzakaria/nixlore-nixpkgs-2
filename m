@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-displays: add optional Hyprland dependencies
-Date: Mon, 21 Aug 2023 15:34:56 +0000
-Message-ID: <248228.merged.1692632096@nixpkgs.nixlore.dev>
-In-Reply-To: <248228@nixpkgs.nixlore.dev>
-References: <248228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet-sdk: 6.0.412 -> 6.0.413, dotnet-sdk_7: 7.0.306 -> 7.0.400
+Date: Mon, 21 Aug 2023 15:41:25 +0000
+Message-ID: <248208.r1587314885@nixpkgs.nixlore.dev>
+In-Reply-To: <248208@nixpkgs.nixlore.dev>
+References: <248208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248228
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248208#pullrequestreview-1587314885
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65f386101de5b38540ff2211e8b345ff6ceb163b.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
