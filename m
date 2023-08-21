@@ -1,44 +1,87 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fastfetch: 2.0.0 -> 2.0.1
-Date: Mon, 21 Aug 2023 18:23:14 +0000
-Message-ID: <250589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fastfetch: 2.0.0 -> 2.0.1
+Date: Mon, 21 Aug 2023 18:23:15 +0000
+Message-ID: <250589.patch.e04d0f24cbaa@nixpkgs.nixlore.dev>
+In-Reply-To: <250589@nixpkgs.nixlore.dev>
+References: <250589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250589/commits/e04d0f24cbaad72192973ad7c6fecf85ebb5d0f3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/fastfetch-cli/fastfetch/releases/tag/2.0.1
-
-- Enables the new `ENABLE_SYSTEM_YYJSON` flag.
-- Adds `ddcutil` to `buildInputs` (enables the Brightness module, which was added back in 2.0.0).
-- Adds myself as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250589
-base-commit: 25d583b5719cfc7881c57814754f9155f101c1bc
+ pkgs/tools/misc/fastfetch/default.nix | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+index 722f81cb751cf..eb914227c47a0 100644
+--- a/pkgs/tools/misc/fastfetch/default.nix
++++ b/pkgs/tools/misc/fastfetch/default.nix
+@@ -1,11 +1,11 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , chafa
+ , cmake
+ , dbus
+ , dconf
++, ddcutil
+ , glib
+ , imagemagick_light
+ , libglvnd
+@@ -42,23 +42,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fastfetch";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fastfetch-cli";
+     repo = "fastfetch";
+     rev = finalAttrs.version;
+-    hash = "sha256-mXbkzPlX1OsK+ahUSJWktV5D7Mo2zkhXgXP54QjbIR4=";
++    hash = "sha256-7Sk2Fd9u5c1XLTd9vl32TpD10M1JeB9V05yF/dF+Sfk=";
+   };
+ 
+-  patches = [
+-    # Don't fetch yyjson.
+-    (fetchpatch {
+-      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-misc/fastfetch/files/fastfetch-2.0.0-dont-fetch-yyjson.patch";
+-      hash = "sha256-mOykwXSuad8BrUBmjX39EmQb0/hnKezgmWe8cpAybsw=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     makeBinaryWrapper
+@@ -74,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.isLinux [
+     dbus
+     dconf
++    ddcutil
+     glib
+     libglvnd
+     libpulseaudio
+@@ -105,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_SYSCONFDIR=${placeholder "out"}/etc"
++    "-DENABLE_SYSTEM_YYJSON=YES"
+   ];
+ 
+   postInstall = ''
+@@ -127,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Like neofetch, but much faster because written in C";
+     homepage = "https://github.com/fastfetch-cli/fastfetch";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ gerg-l khaneliman ];
++    maintainers = with lib.maintainers; [ gerg-l khaneliman federicoschonborn ];
+     platforms = lib.platforms.all;
+     mainProgram = "fastfetch";
+   };
