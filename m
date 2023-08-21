@@ -1,21 +1,35 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prusa-Slicer Printables.com integration is broken
-Date: Sun, 20 Aug 2023 11:58:52 +0000
-Message-ID: <246261.c1685265563@nixpkgs.nixlore.dev>
-In-Reply-To: <246261@nixpkgs.nixlore.dev>
-References: <246261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
+Date: Mon, 21 Aug 2023 07:58:45 +0000
+Message-ID: <246115.rc1299743547@nixpkgs.nixlore.dev>
+In-Reply-To: <246115.rc1295868791@nixpkgs.nixlore.dev>
+References: <246115@nixpkgs.nixlore.dev> <246115.rc1295868791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246261#issuecomment-1685265563
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1299743547
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<strike>I can reproduce this. Sadly th logging messages don't seem to be helpful and the last supported curl version doesn't easily build with the current curl derivation.
+> diff --git a/pkgs/pkgs-lib/formats/libconfig/default.nix b/pkgs/pkgs-lib/formats/libconfig/default.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +
+> +  libconfig-validator = runCommandCC "libconfig-validator"
+> +    {
+> +      buildInputs = [ libconfig ];
+> +    }
+> +    ''
+> +      $CC -lconfig -x c - -o "$out" ${./validator.c}
+> +    '';
 
-Interestingly the API of libcurl should be backwards compatible. The issue isn't the lib version but the build flags that are used when prusa-slicer builds its vendors dependencies. Those are in the `deps/curl` CMakefile in the prusa-slicer source.
+> Turns these into proper packages.
 
-I'm not sure when and if I have time to debug this. :/</strike>
+This would certainly make it easier to run the update script, but the packages themselves are a bit weird to use standalone. Maybe if we clean up the cli interface a bit?
 
-See below, I was mistaken.
+> making commands like these official.
+
+I'm a bit unsure about what you mean here. libconfig doesn't seem to have any existing cli interface, it's just a library and nothing more. Are you proposing we ask whether they'd be interested in making a cli interface to host the `validate` command?
+
+I think I'll use `buildPackages` for now. Might move it later.
