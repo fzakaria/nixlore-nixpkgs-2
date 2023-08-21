@@ -1,49 +1,42 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screen: 4.9.0 -> 4.9.1
-Date: Mon, 21 Aug 2023 07:52:26 +0000
-Message-ID: <250511.patch.c69ff4bf86b7@nixpkgs.nixlore.dev>
-In-Reply-To: <250511@nixpkgs.nixlore.dev>
-References: <250511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.griffe: 0.33.0 -> 0.34.0
+Date: Mon, 21 Aug 2023 07:55:00 +0000
+Message-ID: <250512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250511/commits/c69ff4bf86b7f939069a66a843a9980fb8475323
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250512
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/screen/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+Diff: https://github.com/mkdocstrings/griffe/compare/refs/tags/0.33.0...0.34.0
 
-diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-index 5b1e7e232a0a..9d6d302634f8 100644
---- a/pkgs/tools/misc/screen/default.nix
-+++ b/pkgs/tools/misc/screen/default.nix
-@@ -11,23 +11,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "screen";
--  version = "4.9.0";
-+  version = "4.9.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/screen/${pname}-${version}.tar.gz";
--    sha256 = "1x1hqy4h47i7hk85f779lkwkm7gkq8h8mxwd0znkh5adpf0m4czr";
-+    hash = "sha256-Js7z48QlccDUhK1vrxEMXBUJH7+HKwb6eqR2bHQFrGk=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2023-24626.patch";
--      url = "https://git.savannah.gnu.org/cgit/screen.git/patch/?id=e9ad41bfedb4537a6f0de20f00b27c7739f168f7";
--      stripLen = 1;
--      sha256 = "sha256-NV6Uh4h9AK7kQMHqbxeuhjFEvwQH7OWdu7h8pZCGFog=";
--    })
--  ];
--
--  configureFlags= [
-+  configureFlags = [
-     "--enable-telnet"
-     "--enable-pam"
-     "--with-sys-screenrc=/etc/screenrc"
+Changelog: https://github.com/mkdocstrings/griffe/blob/0.34.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250512
+base-commit: 325b09c1b514d9ec4cf5f987eb6e576acb7fbc31
