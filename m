@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSEnv: fix `NIX_LDFLAGS` propagation to `ld` wrapper
-Date: Mon, 21 Aug 2023 06:51:25 +0000
-Message-ID: <250500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSEnv: fix `NIX_LDFLAGS` propagation to `ld` wrapper
+Date: Mon, 21 Aug 2023 06:51:26 +0000
+Message-ID: <250500.patch.2da030722062@nixpkgs.nixlore.dev>
+In-Reply-To: <250500@nixpkgs.nixlore.dev>
+References: <250500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250500/commits/2da03072206223ed6ee968bdd654a4d82da33001
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -41,30 +43,32 @@ The change adds BINTOOLS role and fixes linking:
     $ printf "int main(){}" |  gcc -x c - -lmpc -o a
     $ ld -lmpc -o a
     ld: warning: cannot find entry symbol _start; not setting start address
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250500
-base-commit: e95a587614bebb9df4323370b06bf2124508c97c
+ pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix | 1 +
+ pkgs/build-support/build-fhsenv-chroot/env.nix             | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+index 3e6fc922906f..2c0c4a3d513a 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+@@ -105,6 +105,7 @@ let
+ 
+     # Force compilers and other tools to look in default search paths
+     unset NIX_ENFORCE_PURITY
++    export NIX_BINTOOLS_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
+     export NIX_CC_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
+     export NIX_CFLAGS_COMPILE='-idirafter /usr/include'
+     export NIX_CFLAGS_LINK='-L/usr/lib -L/usr/lib32'
+diff --git a/pkgs/build-support/build-fhsenv-chroot/env.nix b/pkgs/build-support/build-fhsenv-chroot/env.nix
+index abc9ac4c026f..a1a26472373f 100644
+--- a/pkgs/build-support/build-fhsenv-chroot/env.nix
++++ b/pkgs/build-support/build-fhsenv-chroot/env.nix
+@@ -78,6 +78,7 @@ let
+ 
+     # Force compilers and other tools to look in default search paths
+     unset NIX_ENFORCE_PURITY
++    export NIX_BINTOOLS_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
+     export NIX_CC_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}=1
+     export NIX_CFLAGS_COMPILE='-idirafter /usr/include'
+     export NIX_CFLAGS_LINK='-L/usr/lib -L/usr/lib32'
