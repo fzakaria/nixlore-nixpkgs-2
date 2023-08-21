@@ -1,15 +1,17 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into meshlab-fix
-Date: Mon, 21 Aug 2023 05:34:46 +0000
-Message-ID: <250485.patch.c23ba4a42e63@nixpkgs.nixlore.dev>
-In-Reply-To: <250485@nixpkgs.nixlore.dev>
-References: <250485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fzf-make: 0.6.0 -> 0.7.0, add preview dependencies
+Date: Mon, 21 Aug 2023 05:37:02 +0000
+Message-ID: <250187.r1586219014@nixpkgs.nixlore.dev>
+In-Reply-To: <250187@nixpkgs.nixlore.dev>
+References: <250187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250485/commits/c23ba4a42e6338af6788fe61d420efa043beea5a
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250187#pullrequestreview-1586219014
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c23ba4a42e6338af6788fe61d420efa043beea5a is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
