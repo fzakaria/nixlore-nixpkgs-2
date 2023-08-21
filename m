@@ -1,19 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] murex: 4.4.9100 -> 4.4.9500; added maintainer
-Date: Mon, 21 Aug 2023 03:16:48 +0000
-Message-ID: <250467.c1685564539@nixpkgs.nixlore.dev>
-In-Reply-To: <250467@nixpkgs.nixlore.dev>
-References: <250467@nixpkgs.nixlore.dev>
+Subject: Re: Waydroid module needs ashmem
+Date: Mon, 21 Aug 2023 03:20:44 +0000
+Message-ID: <250302.c1685566941@nixpkgs.nixlore.dev>
+In-Reply-To: <250302@nixpkgs.nixlore.dev>
+References: <250302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250467#issuecomment-1685564539
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250302#issuecomment-1685566941
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250467` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- murex
+But how do I change that when I can't even enable Waydroid in the first place?
