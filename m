@@ -1,17 +1,27 @@
-From: "panda2134" <panda2134@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrgb: 0.8 -> 0.9
-Date: Mon, 21 Aug 2023 21:10:21 +0000
-Message-ID: <250358.c1687048038@nixpkgs.nixlore.dev>
-In-Reply-To: <250358@nixpkgs.nixlore.dev>
-References: <250358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/modules: Add timetagger service
+Date: Mon, 21 Aug 2023 21:11:04 +0000
+Message-ID: <250356.rc1300649051@nixpkgs.nixlore.dev>
+In-Reply-To: <250356.patch.6843a398fac8@nixpkgs.nixlore.dev>
+References: <250356@nixpkgs.nixlore.dev> <250356.patch.6843a398fac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250358#issuecomment-1687048038
-X-GitHub-Login: panda2134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250356#discussion_r1300649051
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: well i get the same result when building from master so just ignore my runtime result executing the binary directly, i guess.
+> diff --git a/nixos/modules/services/web-apps/timetagger.nix b/nixos/modules/services/web-apps/timetagger.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    users = {
+> +      users."${cfg.user}" = {
+> +        description = "Timetagger user";
+> +        group = cfg.group;
+> +        isSystemUser = true;
+> +      };
+> +      groups."${cfg.group}" = { };
+> +    };
 
-Yeah that could be the reason. I'm testing with `nixpkgs-unstable` which is a bit newer than `nixos-unstable`, so the Qt version might differ.
+Remove it.  The point of using dynamic user is to get rid of this.
