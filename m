@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.9.1 -> 0.10.0
-Date: Mon, 21 Aug 2023 09:09:14 +0000
-Message-ID: <250235.c1685945113@nixpkgs.nixlore.dev>
-In-Reply-To: <250235@nixpkgs.nixlore.dev>
-References: <250235@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_flutter_3.10.5_=E2=86=92_3.13.0?=
+Date: Mon, 21 Aug 2023 09:11:57 +0000
+Message-ID: <250519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250235#issuecomment-1685945113
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250519
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+- Package name: flutter
+- Latest released version: 3.13.0
+- Current version on the unstable channel: 3.10.5
+- Current version on the stable/release channel: 3.10.0
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2572
+**Notify maintainers**
+@NixOS/flutter
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250519
