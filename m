@@ -1,17 +1,15 @@
-From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
-Date: Mon, 21 Aug 2023 19:19:50 +0000
-Message-ID: <246115.c1686905404@nixpkgs.nixlore.dev>
-In-Reply-To: <246115@nixpkgs.nixlore.dev>
-References: <246115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] netbox: 3.5.6 -> 3.5.7 + migration fixes + upgrade NixOS test
+Date: Mon, 21 Aug 2023 20:22:38 +0000
+Message-ID: <246354.merged.1692649358@nixpkgs.nixlore.dev>
+In-Reply-To: <246354@nixpkgs.nixlore.dev>
+References: <246354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#issuecomment-1686905404
-X-GitHub-Login: felixalbrigtsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246354
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix build "github:h7x4/nixpkgs/add-libconfig-format-generator#legacyPackages.aarch64-darwin.tests.pkgs-lib.libconfig.comprehensive"`
-
-Builds successfully for me on `aarch64-darwin` as well!
+Merged into master as 63e9b2f8c0d160257a0b6b8d39b849528e13545d.
