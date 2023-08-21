@@ -1,38 +1,57 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wrap: fix build
-Date: Mon, 21 Aug 2023 01:20:34 +0000
-Message-ID: <250447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wrap: fix build
+Date: Mon, 21 Aug 2023 01:20:35 +0000
+Message-ID: <250447.patch.25c4a8c09274@nixpkgs.nixlore.dev>
+In-Reply-To: <250447@nixpkgs.nixlore.dev>
+References: <250447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250447/commits/25c4a8c092749bef04610e68708dc4e9af823660
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250447
-base-commit: 4bb71b50b9ccf897df394420667986501ceb9568
+ pkgs/tools/text/wrap/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/text/wrap/default.nix b/pkgs/tools/text/wrap/default.nix
+index 728cad2c3fee..4eebcf60437b 100644
+--- a/pkgs/tools/text/wrap/default.nix
++++ b/pkgs/tools/text/wrap/default.nix
+@@ -8,18 +8,23 @@ buildGoModule rec {
+     owner = "Wraparound";
+     repo = "wrap";
+     rev = "v${version}";
+-    sha256 = "0scf7v83p40r9k7k5v41rwiy9yyanfv3jm6jxs9bspxpywgjrk77";
++    hash = "sha256-58wsH/e3X72S7tJUObazyvvkI8+B7DLPTBmQO9A+jmk=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  vendorHash = "sha256-vg61Vypd+mSF9FyLFVpnS5UCTJDoobkDE1Cneg8O0RM=";
+ 
+-  vendorSha256 = null; #vendorSha256 = "";
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   patches = [
+     (fetchpatch {
+       name = "courier-prime-variants.patch";
+       url = "https://github.com/Wraparound/wrap/commit/b72c280b6eddba9ec7b3507c1f143eb28a85c9c1.patch";
+-      sha256 = "1d9v0agfd7mgd17k4a8l6vr2kyswyfsyq3933dz56pgs5d3jric5";
++      hash = "sha256-hcUsRyv6XVN+GyMN7LXzXPsp8jYUKTJPaK+e5p4CO7U=";
++    })
++    # Fix build on Go 1.17+
++    (fetchpatch {
++      url = "https://github.com/Wraparound/wrap/commit/a222c18a7e0810486741684781ff6158a359a8ba.patch";
++      hash = "sha256-eIKvA91olfbNJhOhIUu3GOL/rbgX3m6unmU8nRdKbtc=";
+     })
+   ];
+ 
+@@ -32,6 +37,5 @@ buildGoModule rec {
+     homepage = "https://github.com/Wraparound/wrap";
+     license = licenses.gpl3Only;
+     maintainers = [ maintainers.austinbutler ];
+-    broken = true; # vendor isn't reproducible with go > 1.17: nix-build -A $name.goModules --check
+   };
+ }
