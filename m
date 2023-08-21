@@ -1,26 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update/fix several python packages
-Date: Mon, 21 Aug 2023 13:44:16 +0000
-Message-ID: <250349.rc1300133476@nixpkgs.nixlore.dev>
-In-Reply-To: <250349.patch.dedc4085fc93@nixpkgs.nixlore.dev>
-References: <250349@nixpkgs.nixlore.dev> <250349.patch.dedc4085fc93@nixpkgs.nixlore.dev>
+Date: Mon, 21 Aug 2023 13:46:09 +0000
+Message-ID: <250349.rc1300136022@nixpkgs.nixlore.dev>
+In-Reply-To: <250349@nixpkgs.nixlore.dev>
+References: <250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#discussion_r1300133476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#discussion_r1300136022
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dalle-mini/default.nix b/pkgs/development/python-modules/dalle-mini/default.nix
-> @@ -24,8 +25,20 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/sparse/default.nix b/pkgs/development/python-modules/sparse/default.nix
+> @@ -42,6 +42,11 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
 >  
->    format = "setuptools";
->  
-> -  buildInputs = [
-> -    jaxlib
-> +  # Those two patches are caused by changes in the latest jax versions
-> +  patches = [
-> +    ./fix-partitionspec-import.patch
+> +  disabledTests = [
+> +    # Fails because it tries to allocate "too big" arrays (non-nix related)
+> +    "test_tensordot"
 
-Please add links to the details of the patches, if possible. Without pointing to the upstream issues it's quite difficult to track the patches.
+This was already fixed with a patch.
