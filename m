@@ -1,26 +1,15 @@
-From: "yihuang" <yihuang@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_21: bootstrap from 1.21
-Date: Mon, 21 Aug 2023 03:05:08 +0000
-Message-ID: <246935.rc1299538096@nixpkgs.nixlore.dev>
-In-Reply-To: <246935.rc1288448924@nixpkgs.nixlore.dev>
-References: <246935@nixpkgs.nixlore.dev> <246935.rc1288448924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.numpyro: 0.11.0 -> 0.12.1
+Date: Mon, 21 Aug 2023 03:27:13 +0000
+Message-ID: <246761.merged.1692588433@nixpkgs.nixlore.dev>
+In-Reply-To: <246761@nixpkgs.nixlore.dev>
+References: <246761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246935#discussion_r1299538096
-X-GitHub-Login: yihuang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246761
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -85,6 +87,9 @@ let
->        runHook preConfigure
->        export GOCACHE=$TMPDIR/go-cache
->        export GOPATH="$TMPDIR/go"
-> +      # fixes 'GOPROXY list is not the empty string, but contains no entries'
-> +      # "https://proxy.golang.org,direct" is the go default
-> +      export GOPROXY="''${GOPROXY:-"https://proxy.golang.org,direct"}" # respect impureEnvVars
-
-we just need to install the `go.env` into GOROOT.
-https://github.com/golang/go/blob/master/go.env
-https://github.com/golang/go/issues/57179
+Merged into master as b4eb95d28bca1e7650980303e891e8188221a458.
