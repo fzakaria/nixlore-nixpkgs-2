@@ -1,44 +1,39 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pypaInstallHook: enter "dist" directory before installing
-Date: Mon, 21 Aug 2023 03:01:05 +0000
-Message-ID: <250464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pypaInstallHook: enter "dist" directory before installing
+Date: Mon, 21 Aug 2023 03:01:06 +0000
+Message-ID: <250464.patch.6d1df4cf4b66@nixpkgs.nixlore.dev>
+In-Reply-To: <250464@nixpkgs.nixlore.dev>
+References: <250464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250464/commits/6d1df4cf4b66f70ec6ccbf088b2d48b15fe1f9eb
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[openshot-qt](https://github.com/OpenShot/openshot-qt) has an `installer` directory in its source tree, which breaks the current simple logic in pypaInstallHook. Let's fix that by always entering the `dist` directory before we install.
-
-I paid a bit more attention to the log output and decided to silence the success output of `pushd` and `popd`, which just prints the directory stack and isn't useful and added a message to report when a wheel was successfully installed to mirror the output of `pypaBuildHook` (except without the nice terminal colors that [`build`](https://github.com/pypa/build) uses).
-
-/cc @FRidh
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250464
-base-commit: ef4e037e2b3029c6e70433c872c167ef6b78e621
+ .../interpreters/python/hooks/pypa-install-hook.sh         | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/pypa-install-hook.sh b/pkgs/development/interpreters/python/hooks/pypa-install-hook.sh
+index 1a7b30116904..2d925742daa7 100644
+--- a/pkgs/development/interpreters/python/hooks/pypa-install-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pypa-install-hook.sh
+@@ -5,10 +5,15 @@ pypaInstallPhase() {
+     echo "Executing pypaInstallPhase"
+     runHook preInstall
+ 
+-    for wheel in dist/*.whl; do
++    pushd dist > /dev/null
++
++    for wheel in *.whl; do
+         @pythonInterpreter@ -m installer --prefix "$out" "$wheel"
++        echo "Successfully installed $wheel"
+     done
+ 
++    popd > /dev/null
++
+     export PYTHONPATH="$out/@pythonSitePackages@:$PYTHONPATH"
+ 
+     runHook postInstall
