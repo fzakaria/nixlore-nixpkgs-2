@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypaInstallHook: enter "dist" directory before installing
-Date: Mon, 21 Aug 2023 06:41:59 +0000
-Message-ID: <250464.c1685741111@nixpkgs.nixlore.dev>
-In-Reply-To: <250464@nixpkgs.nixlore.dev>
-References: <250464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pytest-mockservers: fully replace poetry with poetry-core
+Date: Mon, 21 Aug 2023 06:44:21 +0000
+Message-ID: <250165.r1586303087@nixpkgs.nixlore.dev>
+In-Reply-To: <250165@nixpkgs.nixlore.dev>
+References: <250165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250464#issuecomment-1685741111
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250165#pullrequestreview-1586303087
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue as with build. Have you tested this with some builds?
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
