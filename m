@@ -1,40 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.cerberus: 1.3.4 -> 1.3.5
-Date: Mon, 21 Aug 2023 17:57:04 +0000
-Message-ID: <250585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.cerberus: 1.3.4 -> 1.3.5
+Date: Mon, 21 Aug 2023 17:57:05 +0000
+Message-ID: <250585.patch.f3364ed6f184@nixpkgs.nixlore.dev>
+In-Reply-To: <250585@nixpkgs.nixlore.dev>
+References: <250585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250585/commits/f3364ed6f1849ad2416120cb14e3f4cd32df39da
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/pyeve/cerberus/blob/1.3.5/CHANGES.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250585
-base-commit: 48f8f3700a7f0d8f1f8f8f4ed6791da84b555ecb
+ .../python-modules/cerberus/default.nix       | 35 ++++++++++---------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cerberus/default.nix b/pkgs/development/python-modules/cerberus/default.nix
+index aa8c9b2f0440e..3afb5bfca7ad3 100644
+--- a/pkgs/development/python-modules/cerberus/default.nix
++++ b/pkgs/development/python-modules/cerberus/default.nix
+@@ -1,22 +1,28 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, setuptools
++, poetry-core
+ , pytestCheckHook
++, pythonOlder
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "Cerberus";
+-  version = "1.3.4";
++  pname = "cerberus";
++  version = "1.3.5";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "pyeve";
+     repo = "cerberus";
+-    rev = version;
+-    sha256 = "03kj15cf1pbd11mxsik96m5w1m6p0fbdc4ia5ihzmq8rz28razpq";
++    rev = "refs/tags/${version}";
++    hash = "sha256-4sVNM4zHc9nsrntmJVdE9nm47CSF0UOJPPI9z3Z2YDc=";
+   };
+ 
+   propagatedBuildInputs = [
++    poetry-core
+     setuptools
+   ];
+ 
+@@ -24,23 +30,20 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  preCheck = ''
+-    export TESTDIR=$(mktemp -d)
+-    cp -R ./cerberus/tests $TESTDIR
+-    pushd $TESTDIR
+-  '';
+-
+-  postCheck = ''
+-    popd
+-  '';
+-
+   pythonImportsCheck = [
+     "cerberus"
+   ];
+ 
++  disabledTestPaths = [
++    # We don't care about benchmarks
++    "cerberus/benchmarks/"
++  ];
++
+   meta = with lib; {
++    description = "Schema and data validation tool for Python dictionaries";
+     homepage = "http://python-cerberus.org/";
+-    description = "Lightweight, extensible schema and data validation tool for Python dictionaries";
++    changelog = "https://github.com/pyeve/cerberus/blob/${version}/CHANGES.rst";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }
