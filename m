@@ -1,27 +1,40 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: yazi
-Date: Mon, 21 Aug 2023 15:38:25 +0000
-Message-ID: <250564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mission-center: 0.2.5 -> 0.3.1
+Date: Mon, 21 Aug 2023 15:40:34 +0000
+Message-ID: <250565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250564
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250565
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-⚡️ Blazing fast terminal file manager written in Rust, based on async I/O.
+Changelog: https://gitlab.com/mission-center-devs/mission-center/-/releases/v0.3.0
 
-**Metadata**
+## Things done
 
-* homepage URL:https://github.com/sxyazi/yazi
-* source URL:https://github.com/sxyazi/yazi
-* license: mit
-* platforms: all
-
-The package already exists on @XYenon's NUR - https://github.com/nix-community/nur-combined/blob/master/repos/xyenon/pkgs/yazi/default.nix so the package request goes to them primarily.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/250564
+GitHub: https://github.com/NixOS/nixpkgs/pull/250565
+base-commit: 5a6cd93cb5b9a0e1c60a823cd51496395b7b9f1b
