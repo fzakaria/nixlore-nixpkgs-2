@@ -1,25 +1,30 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cudaPackages.autoAddOpenGLRunpathHook: fix to skip unsupported
-Date: Mon, 21 Aug 2023 23:38:30 +0000
-Message-ID: <245789.c1687201967@nixpkgs.nixlore.dev>
+Date: Mon, 21 Aug 2023 23:56:56 +0000
+Message-ID: <245789.c1687215040@nixpkgs.nixlore.dev>
 In-Reply-To: <245789@nixpkgs.nixlore.dev>
 References: <245789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#issuecomment-1687201967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#issuecomment-1687215040
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/03e72e46cbbde146046bbc85fca41e90bcebad57 seems to have introduced a regression, affecting pytorchWithCuda&c:
+```
+❯ patchelf --print-interpreter /nix/store/yzi9jfm4faias1zmf91iwlrd90r433rz-cuda_cudart-11.8.89/lib/libcudart.so.11.8.89
+patchelf: cannot find section '.interp'. The input file is most likely statically linked
+```
+
+I was wrong about `.interp` (only dynamically linked _executables_ got it, afaiu)
+
+On the other hand, testing for `--print-rpath` (the `.dynamic` section) gives:
 
 ```
-❯ NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:NixOS/nixpkgs/03e72e4#cudaPackages.cuda_cudart
-❯ patchelf --print-rpath result/lib/libcudart.so
+❯ patchelf --print-rpath /nix/store/yzi9jfm4faias1zmf91iwlrd90r433rz-cuda_cudart-11.8.89/lib/libcudart.so.11.8.89
 $ORIGIN
-❯ NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:NixOS/nixpkgs/6a83031#cudaPackages.cuda_cudart
-/run/opengl-driver/lib:$ORIGIN
+❯ # On a static binary:
+❯ patchelf --print-rpath ./result/bin/wpa_supplicant
+patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
 ```
-
-...I wonder if we could somehow unit-test these helper functions (`isELF`, `isDynamic`, etc) separately from everything else. We could e.g. compare `"${hello}/bin/hello"` and `"${pkgsStatic.hello}/bin/hello"`
