@@ -1,19 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeScopeWithSplicing: fix `makeScopeWithSplicing'` call
-Date: Mon, 21 Aug 2023 19:03:47 +0000
-Message-ID: <250575.r1587685371@nixpkgs.nixlore.dev>
-In-Reply-To: <250575@nixpkgs.nixlore.dev>
-References: <250575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.163 -> 0.0.166
+Date: Mon, 21 Aug 2023 19:04:56 +0000
+Message-ID: <250579.merged.1692644696@nixpkgs.nixlore.dev>
+In-Reply-To: <250579@nixpkgs.nixlore.dev>
+References: <250579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250575#pullrequestreview-1587685371
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250579
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested that this fixes evaluating my NixOS config, thanks!
-
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+Merged into master as e2b5418ca2e684f185708bdbb3aaa82cdd86a266.
