@@ -1,17 +1,26 @@
-From: "ebardie" <ebardie@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fusuma: enable "essential" plugins
-Date: Mon, 21 Aug 2023 14:20:39 +0000
-Message-ID: <250149.c1686427846@nixpkgs.nixlore.dev>
-In-Reply-To: <250149@nixpkgs.nixlore.dev>
-References: <250149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.furo: 2023.7.26 -> 2023.9.10
+Date: Mon, 21 Aug 2023 14:20:44 +0000
+Message-ID: <250255.rc1300182482@nixpkgs.nixlore.dev>
+In-Reply-To: <250255.rc1299289218@nixpkgs.nixlore.dev>
+References: <250255@nixpkgs.nixlore.dev> <250255.rc1299289218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250149#issuecomment-1686427846
-X-GitHub-Login: ebardie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250255#discussion_r1300182482
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't add suggested reviewers to the PR, even after reverting to Draft status.
+> diff --git a/pkgs/development/python-modules/furo/default.nix b/pkgs/development/python-modules/furo/default.nix
+> @@ -10,7 +10,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "furo";
+> -  version = "2023.7.26";
+> +  version = "2023.8.19";
+>    format = "wheel";
+>  
+>    disable = pythonOlder "3.7";
 
-Adding the maintainers from `default.nix` here: @jfrankenau @nicknovitski @Br1ght0ne
+Good catch!
