@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: disable tests on i686
-Date: Mon, 21 Aug 2023 15:35:30 +0000
-Message-ID: <250563.r1587297700@nixpkgs.nixlore.dev>
-In-Reply-To: <250563@nixpkgs.nixlore.dev>
-References: <250563@nixpkgs.nixlore.dev>
+Subject: Package request: yazi
+Date: Mon, 21 Aug 2023 15:38:25 +0000
+Message-ID: <250564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250563#pullrequestreview-1587297700
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250564
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+⚡️ Blazing fast terminal file manager written in Rust, based on async I/O.
+
+**Metadata**
+
+* homepage URL:https://github.com/sxyazi/yazi
+* source URL:https://github.com/sxyazi/yazi
+* license: mit
+* platforms: all
+
+The package already exists on @XYenon's NUR - https://github.com/nix-community/nur-combined/blob/master/repos/xyenon/pkgs/yazi/default.nix so the package request goes to them primarily.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250564
