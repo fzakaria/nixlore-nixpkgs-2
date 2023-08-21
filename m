@@ -1,16 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.163 -> 0.0.166
+Subject: [PATCH 0/1] [Backport release-23.05] discord-canary: 0.0.163 -> 0.0.166
 Date: Mon, 21 Aug 2023 19:53:53 +0000
-Message-ID: <250579.c1686950775@nixpkgs.nixlore.dev>
-In-Reply-To: <250579@nixpkgs.nixlore.dev>
-References: <250579@nixpkgs.nixlore.dev>
+Message-ID: <250603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250579#issuecomment-1686950775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250603
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #250603
+Bot-based backport to `release-23.05`, triggered by a label in #250579.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250603
+base-commit: 39a93b65faa4e68f8f8dc51e5ab45d6bb59de71c
