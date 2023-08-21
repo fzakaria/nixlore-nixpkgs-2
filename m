@@ -1,19 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol: init at 1.1.1
-Date: Mon, 21 Aug 2023 10:24:58 +0000
-Message-ID: <248972.c1686061680@nixpkgs.nixlore.dev>
-In-Reply-To: <248972@nixpkgs.nixlore.dev>
-References: <248972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pysim: init at unstable-2023-08-11
+Date: Mon, 21 Aug 2023 12:03:48 +0000
+Message-ID: <248897.r1586838151@nixpkgs.nixlore.dev>
+In-Reply-To: <248897@nixpkgs.nixlore.dev>
+References: <248897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248972#issuecomment-1686061680
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248897#pullrequestreview-1586838151
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you pull https://github.com/OPNA2608/nixpkgs/commit/161b8dcc9cd090b8b1927f95021d24a221a26d06 into this?
+Approved.
 
-This will offer the following option:
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/8f4731f8-f483-4983-9f19-72af0e0be915)
-which should install `coolercontrol-gui` for the user and set up the `coolercontrol-liqctld` & `coolercontrold` system services, with a workaround for #81138.
+LGTM; I sadly don't have the hardware on hand to test if pysim works.
+
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
