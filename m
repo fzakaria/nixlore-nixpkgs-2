@@ -1,19 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungit: use buildNpmPackage
-Date: Mon, 21 Aug 2023 07:51:54 +0000
-Message-ID: <250483.c1685829062@nixpkgs.nixlore.dev>
-In-Reply-To: <250483@nixpkgs.nixlore.dev>
-References: <250483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scipy: regular pyproject build
+Date: Mon, 21 Aug 2023 07:52:15 +0000
+Message-ID: <250509.r1586403046@nixpkgs.nixlore.dev>
+In-Reply-To: <250509@nixpkgs.nixlore.dev>
+References: <250509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250483#issuecomment-1685829062
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250509#pullrequestreview-1586403046
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250483` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Haven't tested but in general looks good.
 
-- ungit
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
