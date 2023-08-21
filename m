@@ -1,15 +1,15 @@
-From: "gbytedev" <gbytedev@users.noreply.github.com>
+From: "star-szr" <star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ddev: init at 1.21.4
-Date: Sun, 20 Aug 2023 20:59:44 +0000
-Message-ID: <210579.c1685396039@nixpkgs.nixlore.dev>
+Date: Mon, 21 Aug 2023 15:22:48 +0000
+Message-ID: <210579.c1686539874@nixpkgs.nixlore.dev>
 In-Reply-To: <210579@nixpkgs.nixlore.dev>
 References: <210579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210579#issuecomment-1685396039
-X-GitHub-Login: gbytedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/210579#issuecomment-1686539874
+X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@star-szr Feel free add me; I'm happy to deprecate my NUR package and support the upstream one as it has just been merged apparently. 🙌
+@gbytedev I don't see you in https://raw.githubusercontent.com/NixOS/nixpkgs/master/maintainers/maintainer-list.nix, but if you'd like to help maintain the newly merged package, please open a PR to add yourself to the maintainer list and to the ddev package and I'd be happy to give it a +1. Thanks!
