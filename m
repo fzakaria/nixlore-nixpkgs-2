@@ -1,19 +1,17 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pysim: init at unstable-2023-08-11
-Date: Mon, 21 Aug 2023 12:03:48 +0000
-Message-ID: <248897.r1586838151@nixpkgs.nixlore.dev>
-In-Reply-To: <248897@nixpkgs.nixlore.dev>
-References: <248897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 5.0.0 -> 5.1.1
+Date: Mon, 21 Aug 2023 12:13:32 +0000
+Message-ID: <249007.c1686215507@nixpkgs.nixlore.dev>
+In-Reply-To: <249007@nixpkgs.nixlore.dev>
+References: <249007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248897#pullrequestreview-1586838151
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249007#issuecomment-1686215507
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+~~fwiw there's an earlier PR opened by me (I don't mind which of the two gets merged): https://github.com/NixOS/nixpkgs/pull/249148~~
 
-LGTM; I sadly don't have the hardware on hand to test if pysim works.
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Ah, no, I'm wrong, yours is actually earlier, sorry for not noticing!
