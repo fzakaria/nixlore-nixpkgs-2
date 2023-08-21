@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sparse: fix tests
-Date: Mon, 21 Aug 2023 10:54:25 +0000
-Message-ID: <248483.merged.1692615265@nixpkgs.nixlore.dev>
-In-Reply-To: <248483@nixpkgs.nixlore.dev>
-References: <248483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kicad.libraries.packages3d: reduce size to allow caching
+Date: Mon, 21 Aug 2023 11:16:40 +0000
+Message-ID: <248517.c1686135889@nixpkgs.nixlore.dev>
+In-Reply-To: <248517@nixpkgs.nixlore.dev>
+References: <248517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248517#issuecomment-1686135889
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c15f3f09cb61fc3ef638fc05ed3c6307ed24673.
+not according to my style :)
