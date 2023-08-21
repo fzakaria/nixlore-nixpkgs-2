@@ -1,17 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clang: fix crosscompilation for 16.x
-Date: Mon, 21 Aug 2023 16:54:00 +0000
-Message-ID: <238597.c1686689813@nixpkgs.nixlore.dev>
-In-Reply-To: <238597@nixpkgs.nixlore.dev>
-References: <238597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpd-nftables: init at 2.3.3
+Date: Mon, 21 Aug 2023 17:00:13 +0000
+Message-ID: <239028.c1686704854@nixpkgs.nixlore.dev>
+In-Reply-To: <239028@nixpkgs.nixlore.dev>
+References: <239028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238597#issuecomment-1686689813
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239028#issuecomment-1686704854
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like `pkgsStatic.llvmPackages_15.clang-unwrapped` is still broken with trouble executing `clang-tblgen`. Seems it also doesn't work for 15, will need some investigation. It definitely used to work for `llvmPackages_11`.
+> Also, the ordering is defined if priority is different.
 
-https://github.com/NixOS/nixpkgs/pull/226551/files#r1300386564
+That's true, my statement was a bit oversimplified.
+
+However, in reality issues would arise in conjunction with stuff like `filterForward`, as both that and miniupnpd's default scripts use the same chain priority (`filter`, i.e. `0`):
+
+* https://github.com/miniupnp/miniupnp/blob/master/miniupnpd/netfilter_nft/scripts/nft_init.sh#L22-L23
+* https://github.com/NixOS/nixpkgs/blob/5d74a825b578781e1712f3f5a1e7265317aaaf39/nixos/modules/services/networking/firewall-nftables.nix#L150
+
+and one chain's `deny` would override the others `accept`.
+
+The solution is to `jump miniupnpd` (as done by the default scripts), but that can only be done within the same table.
+
+~Another way to solve this could be to use slightly altered table dedicated to miniupnpd, adjust its priority to run before the NixOS fw and set a mark on the packets so we can match in the NixOS fw chains and accept these.~ nvm, it slipped my mind that we can't easily make miniupnpd add a "mark" rule into the filter chain, it just adds "accept"-s.
