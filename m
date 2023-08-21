@@ -1,24 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writeDarwinBundle: use binary wrapper
-Date: Mon, 21 Aug 2023 03:29:40 +0000
-Message-ID: <249268.rc1299557157@nixpkgs.nixlore.dev>
-In-Reply-To: <249268.rc1295835546@nixpkgs.nixlore.dev>
-References: <249268@nixpkgs.nixlore.dev> <249268.rc1295835546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rxvt-unicode: patch to support perl 5.38
+Date: Mon, 21 Aug 2023 06:30:17 +0000
+Message-ID: <249166.c1685728684@nixpkgs.nixlore.dev>
+In-Reply-To: <249166@nixpkgs.nixlore.dev>
+References: <249166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249268#discussion_r1299557157
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249166#issuecomment-1685728684
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix b/pkgs/build-support/make-darwin-bundle/write-darwin-bundle.nix
-> @@ -17,23 +17,30 @@ in writeScriptBin "write-darwin-bundle" ''
->  
->      readonly prefix=$1
->      readonly name=$2
-> -    readonly exec=$3
-> +    readonly execName=''${3%% *} # Before the first space
-> +    [[ $3 =~ " " ]] && readonly execArgs=''${3#* } # Everything after the first space
-
-Updated :+1:
+Applying this fixed the rendering of standard unicode characters in urxvt for me, but glyphs added by nerdfonts patching are still broken, oddly. Anyone else seeing this behaviour?
