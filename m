@@ -1,39 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.cert-chain-resolver: add changelog to meta
-Date: Mon, 21 Aug 2023 18:01:34 +0000
-Message-ID: <250586.patch.130c12576da3@nixpkgs.nixlore.dev>
-In-Reply-To: <250586@nixpkgs.nixlore.dev>
-References: <250586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] couchdb3: fix jiffy NIF on darwin
+Date: Mon, 21 Aug 2023 18:03:47 +0000
+Message-ID: <250587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250586/commits/130c12576da34500b9420e135f9137c135ee8f82
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250587
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/cert-chain-resolver/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/cert-chain-resolver/default.nix b/pkgs/development/python-modules/cert-chain-resolver/default.nix
-index bba1dff0b28e8..b1cbde96ab385 100644
---- a/pkgs/development/python-modules/cert-chain-resolver/default.nix
-+++ b/pkgs/development/python-modules/cert-chain-resolver/default.nix
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "rkoopmans";
-     repo = "python-certificate-chain-resolver";
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-2itpu/Ap5GNnqAiw3Cp+8rndreWlwfPd+WwM99G7U2E=";
-   };
- 
-@@ -45,6 +45,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Resolve / obtain the certificate intermediates of a x509 certificate";
-     homepage = "https://github.com/rkoopmans/python-certificate-chain-resolver";
-+    changelog = "https://github.com/rkoopmans/python-certificate-chain-resolver/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ veehaitch ];
-   };
+On Darwin, CouchDB would crash at runtime with:
+```
+[warning] 2023-08-21T11:08:01.997154Z couchdb@127.0.0.1 <0.705.0> -------- The on_load function for module jiffy returned:
+{error,{bad_lib,"Failed to find library init function: 'dlsym(0x7ff90389cd10, _nif_init): symbol not found'"}}
+```
+This PR fixes that.
+
+I'm not sure if an `isClang` check is better here. I was worried it might be too broad, and maybe it's something Darwin-specific. So I stuck with `isDarwin` to be safe.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250587
+base-commit: 48f8f3700a7f0d8f1f8f8f4ed6791da84b555ecb
