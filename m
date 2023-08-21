@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skopeo: 1.13.1 -> 1.13.2
-Date: Mon, 21 Aug 2023 03:28:41 +0000
-Message-ID: <250445.merged.1692588521@nixpkgs.nixlore.dev>
-In-Reply-To: <250445@nixpkgs.nixlore.dev>
-References: <250445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootstrap-studio: 6.2.1 -> 6.4.5
+Date: Mon, 21 Aug 2023 03:32:49 +0000
+Message-ID: <250473.c1685577487@nixpkgs.nixlore.dev>
+In-Reply-To: <250473@nixpkgs.nixlore.dev>
+References: <250473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250445
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250473#issuecomment-1685577487
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48aa62d0c8f7e699a669392e4be61e40f5df6322.
+Result of `nixpkgs-review pr 250473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bootstrap-studio
