@@ -1,47 +1,17 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] murex: 4.4.9100 -> 4.4.9500
-Date: Mon, 21 Aug 2023 03:04:48 +0000
-Message-ID: <250467.patch.90ddf43816b0@nixpkgs.nixlore.dev>
-In-Reply-To: <250467@nixpkgs.nixlore.dev>
-References: <250467@nixpkgs.nixlore.dev>
+Subject: Re: Waydroid module needs ashmem
+Date: Mon, 21 Aug 2023 03:06:26 +0000
+Message-ID: <250302.c1685555032@nixpkgs.nixlore.dev>
+In-Reply-To: <250302@nixpkgs.nixlore.dev>
+References: <250302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250467/commits/90ddf43816b0ec78704672ce4dec3413504e3c82
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250302#issuecomment-1685555032
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-murex: added kashw2 maintainer
----
- pkgs/shells/murex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`ASHMEM` is set only when the kernel version is between 5.0 and 5.18 as defined in [Nixpkgs here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/common-config.nix#L1025). My non-Asahi stock NixOS system is 6.1.43 and my Asahi NixOS system is 6.3.0. I doubt this is an Asahi NixOS specific problem and might more be of Nixpkgs isn't picking up the kernel config right.
 
-diff --git a/pkgs/shells/murex/default.nix b/pkgs/shells/murex/default.nix
-index 2f47dcc6e171..386e92defad3 100644
---- a/pkgs/shells/murex/default.nix
-+++ b/pkgs/shells/murex/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "murex";
--  version = "4.4.9100";
-+  version = "4.4.9500";
- 
-   src = fetchFromGitHub {
-     owner = "lmorg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3YXRjwDEJC4rZdvrgj8Hp8oD+4NN5LOUJmM/9bjwfQw=";
-+    sha256 = "sha256-4BtpnGsXgGKIY3+SAZpfUnh+tQWsXyuIfXbvUvEAjy4=";
-   };
- 
-   vendorHash = "sha256-eQfffqNxt6es/3/H59FC5mLn1IU3oMpY/quzgNOgOaU=";
-@@ -22,6 +22,6 @@ buildGoModule rec {
-     description = "Bash-like shell and scripting environment with advanced features designed for safety and productivity";
-     homepage = "https://murex.rocks";
-     license = licenses.gpl2;
--    maintainers = with maintainers; [ dit7ya ];
-+    maintainers = with maintainers; [ dit7ya kashw2 ];
-   };
- }
+Plus I did set other kernel config like `ANDROID_BINDER_IPC` to `y` (as mentioned earlier) which the error mentions needing to be set. Despite it being set, it still throws the error saying that option isn't set but it is. So just "enabling ashmem" would not work, especially since `ASHMEM` was removed from the kernel in 5.18 which is in that version's changelog.
