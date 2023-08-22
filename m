@@ -1,38 +1,51 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmtime: 11.0.1 -> 12.0.0
-Date: Tue, 22 Aug 2023 12:34:23 +0000
-Message-ID: <250758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmtime: 11.0.1 -> 12.0.0
+Date: Tue, 22 Aug 2023 12:34:24 +0000
+Message-ID: <250758.patch.1f5fcea4fc3e@nixpkgs.nixlore.dev>
+In-Reply-To: <250758@nixpkgs.nixlore.dev>
+References: <250758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250758/commits/1f5fcea4fc3e7107eac1da58a40b2ed7ce7c97ef
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250758
-base-commit: 2ff705ac55b1aaca6a394a706c069f5ef3124c8d
+ pkgs/development/interpreters/wasmtime/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index d121f61b52d28..414bccfb85230 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -2,17 +2,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+-  version = "11.0.1";
++  version = "12.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-uHnHtviGieNyVQHMHsvHocJqC/n9bc6Mv0Uy6lBIuuQ=";
++    hash = "sha256-6bbz8FH87MahD3R7G3cmsJD0461L4OoCbFejyXsuER0=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-XTpXVBsZvgY2SnTwe1dh/XYmXapu+LQ0etelO8fj7Nc=";
++  cargoHash = "sha256-QbKYnKdJK9zImZDl057l8/Za4A+N82WrqQCzrOsc6fE=";
+ 
+   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
+ 
+@@ -47,6 +47,7 @@ rustPlatform.buildRustPackage rec {
+       "Standalone JIT-style runtime for WebAssembly, using Cranelift";
+     homepage = "https://wasmtime.dev/";
+     license = licenses.asl20;
++    mainProgram = "wasmtime";
+     maintainers = with maintainers; [ ereslibre matthewbauer ];
+     platforms = platforms.unix;
+     changelog = "https://github.com/bytecodealliance/wasmtime/blob/v${version}/RELEASES.md";
