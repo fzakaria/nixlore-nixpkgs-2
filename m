@@ -1,54 +1,47 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.autoAddOpenGLRunpathHook: don't skip shared libraries
-Date: Tue, 22 Aug 2023 00:23:25 +0000
-Message-ID: <250639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.autoAddOpenGLRunpathHook: don't skip shared libraries
+Date: Tue, 22 Aug 2023 00:23:26 +0000
+Message-ID: <250639.patch.065f90d25c22@nixpkgs.nixlore.dev>
+In-Reply-To: <250639@nixpkgs.nixlore.dev>
+References: <250639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250639/commits/065f90d25c2265f6daf2fe2ba4c56c579eba3d48
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-Hotfix for https://github.com/NixOS/nixpkgs/pull/245789#issuecomment-1687215040:
-
-> I was wrong about [the] `.interp` [section of an ELF file]: only dynamically linked _executables_ [, as opposed to libraries,] got it, as far as I now understand
-> 
-> On the other hand, testing for `--print-rpath` (the `.dynamic` section [of the ELF]) gives:
-> 
-> ```
-> ❯ patchelf --print-rpath /nix/store/yzi9jfm4faias1zmf91iwlrd90r433rz-cuda_cudart-11.8.89/lib/libcudart.so.11.8.89
-> $ORIGIN
-> ❯ # On a static binary:
-> ❯ patchelf --print-rpath ./result/bin/wpa_supplicant
-> patchelf: cannot find section '.dynamic'. The input file is most likely statically linked
-> ```
-
-
-## Things done
-
-```
-❯ nix build -f with-my-cuda.nix cudaPackages.cuda_cudart 
-❯ patchelf --print-rpath result/lib/libcudart.so.11.0
-/run/opengl-driver/lib:$ORIGIN
-```
-
-
-## Things NOT done
-
-I didn't test if @de11n's original use-case (static libraries) is still handled correctly
-
-We should write an automated test which would verify that the hook
-
-- when used with a shared (i.e. dynamic) library in the outputs does actually prefix the runpath;
-- when used with a static library and `NIX_DEBUG=1` does produce a message about the library presumed static, and does indeed leave the file intact;
-- same for executables
-
-We should also set up GPU-enabled tests, including one that would verify `torch.cuda.is_available()`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250639
-base-commit: a1a55a20a6a4687bd6ec69638a27047a9ba0fbb3
+ .../cudatoolkit/auto-add-opengl-runpath-hook.sh        | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh b/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh
+index 395229ca79b70..f50a5f6c25c66 100644
+--- a/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh
++++ b/pkgs/development/compilers/cudatoolkit/auto-add-opengl-runpath-hook.sh
+@@ -2,17 +2,21 @@
+ # Run addOpenGLRunpath on all dynamically linked, ELF files
+ echo "Sourcing auto-add-opengl-runpath-hook"
+ 
++elfHasDynamicSection() {
++    patchelf --print-rpath "$1" >& /dev/null
++}
++
+ autoAddOpenGLRunpathPhase() (
+   local outputPaths
+   mapfile -t outputPaths < <(for o in $(getAllOutputNames); do echo "${!o}"; done)
+   find "${outputPaths[@]}" -type f -executable -print0  | while IFS= read -rd "" f; do
+     if isELF "$f"; then
+       # patchelf returns an error on statically linked ELF files
+-      if patchelf --print-interpreter "$f" >/dev/null 2>&1; then
++      if elfHasDynamicSection "$f" ; then
+         echo "autoAddOpenGLRunpathHook: patching $f"
+         addOpenGLRunpath "$f"
+-      elif [ -n "${DEBUG-}" ]; then
+-        echo "autoAddOpenGLRunpathHook: skipping ELF file $f"
++      elif (( "${NIX_DEBUG:-0}" >= 1 )) ; then
++        echo "autoAddOpenGLRunpathHook: skipping a statically-linked ELF file $f"
+       fi
+     fi
+   done
