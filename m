@@ -1,88 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.cryptography: 41.0.2 -> 41.0.3
-Date: Tue, 22 Aug 2023 08:50:20 +0000
-Message-ID: <250716.patch.65fb82bad16d@nixpkgs.nixlore.dev>
-In-Reply-To: <250716@nixpkgs.nixlore.dev>
-References: <250716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] gitlab-runner: 16.2.1 -> 16.3.0
+Date: Tue, 22 Aug 2023 08:50:21 +0000
+Message-ID: <250699.c1687755852@nixpkgs.nixlore.dev>
+In-Reply-To: <250699@nixpkgs.nixlore.dev>
+References: <250699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250716/commits/65fb82bad16dab2e8ed4974255203da0e26bbff9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250699#issuecomment-1687755852
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://cryptography.io/en/latest/changelog/#v41-0-3
----
- .../python-modules/cryptography/default.nix   | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 076e045d7272f..aa762e315c138 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -1,10 +1,10 @@
- { lib
- , stdenv
--, callPackage
- , buildPythonPackage
--, fetchPypi
-+, callPackage
- , cargo
- , cffi
-+, fetchPypi
- , hypothesis
- , iso8601
- , isPyPy
-@@ -14,8 +14,8 @@
- , pkg-config
- , pretend
- , py
--, pytestCheckHook
- , pytest-subtests
-+, pytestCheckHook
- , pythonOlder
- , pytz
- , rustc
-@@ -29,20 +29,20 @@ let
- in
- buildPythonPackage rec {
-   pname = "cryptography";
--  version = "41.0.2"; # Also update the hash in vectors.nix
-+  version = "41.0.3"; # Also update the hash in vectors.nix
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fSML+FYWTeFk7LYVzMFMf8beaQbd1bSR86+Q01FMklw=";
-+    hash = "sha256-bRknQRE+9eMNidy1uVbvThV48wRwhwG4tz044+FGHzQ=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "${pname}-${version}/${cargoRoot}";
-     name = "${pname}-${version}";
--    hash = "sha256-hkuoICa/suMXlr4u95JbMlFzi27lJqJRmWnX3nZfzKU=";
-+    hash = "sha256-LQu7waympGUs+CZun2yDQd2gUUAgyisKBG5mddrfSo0=";
-   };
- 
-   postPatch = ''
-@@ -62,9 +62,14 @@ buildPythonPackage rec {
-     cffi
-   ];
- 
--  buildInputs = [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [ Security libiconv ]
--    ++ lib.optionals (pythonOlder "3.9") [ libxcrypt ];
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Security
-+    libiconv
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    libxcrypt
-+  ];
- 
-   propagatedBuildInputs = lib.optionals (!isPyPy) [
-     cffi
+@ofborg eval
