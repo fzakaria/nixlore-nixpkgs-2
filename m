@@ -1,50 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] nifi: 1.22.0 -> 1.23.0
-Date: Tue, 22 Aug 2023 07:33:36 +0000
-Message-ID: <250698.patch.a24b5a26ee32@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] owncloud-client: 4.1.0 -> 4.2.0
+Date: Tue, 22 Aug 2023 07:33:37 +0000
+Message-ID: <250698.patch.9a2573d832bd@nixpkgs.nixlore.dev>
 In-Reply-To: <250698@nixpkgs.nixlore.dev>
 References: <250698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698/commits/a24b5a26ee32cd79a858b009a419f0d665f197fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698/commits/9a2573d832bd7ddd3c12620d7bcb9ee1c98fee43
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-36542, see https://nifi.apache.org/security.html#CVE-2023-36542
-
-Release notes:
-https://cwiki.apache.org/confluence/display/NIFI/Release+Notes#ReleaseNotes-Version1.23.0
-
-(cherry picked from commit b1f7d88470fd0f8451dffda281359a3621bdcc3d)
+(cherry picked from commit 07fec85bd90e66bb8f13cf19b00febf173743053)
 ---
- pkgs/servers/web-apps/nifi/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/owncloud-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/web-apps/nifi/default.nix b/pkgs/servers/web-apps/nifi/default.nix
-index 734ced245056e..49403b24f8947 100644
---- a/pkgs/servers/web-apps/nifi/default.nix
-+++ b/pkgs/servers/web-apps/nifi/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/networking/owncloud-client/default.nix b/pkgs/applications/networking/owncloud-client/default.nix
+index c0b3d3c0f2894..7da1a368d8455 100644
+--- a/pkgs/applications/networking/owncloud-client/default.nix
++++ b/pkgs/applications/networking/owncloud-client/default.nix
+@@ -16,7 +16,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "nifi";
--  version = "1.22.0";
-+  version = "1.23.0";
+   pname = "owncloud-client";
+-  version = "4.1.0";
++  version = "4.2.0";
  
-   src = fetchzip {
-     url = "mirror://apache/nifi/${version}/nifi-${version}-bin.zip";
--    hash = "sha256-IzTGsD6nL7UrXuHrJc8Dt1C6r137UjT/V4vES2m/8cg=";
-+    hash = "sha256-IWmekIrWGvVTOX2MG+3EkX4phWzdrhxH5vNWpsrsrvM=";
+   libregraph = callPackage ./libre-graph-api-cpp-qt-client.nix { };
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     owner = "owncloud";
+     repo = "client";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-L0xeLYzlonzNClOcijyucGdwgQHTS7TlczIyJGbVQ5E=";
++    hash = "sha256-dPNVp5DxCI4ye8eFjHoLGDlf8Ap682o1UB0k2VNr2rs=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
-@@ -40,6 +40,7 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     homepage = "https://nifi.apache.org";
-     platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     maintainers = with maintainers; [ izorkin ];
-   };
- }
+   nativeBuildInputs = [ pkg-config cmake extra-cmake-modules wrapQtAppsHook qttools ];
