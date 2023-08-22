@@ -1,44 +1,19 @@
-From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] move reference/wheelUnpackHook to reference/API listing
-Date: Tue, 22 Aug 2023 15:44:37 +0000
-Message-ID: <250780.patch.96531ee1d5f4@nixpkgs.nixlore.dev>
-In-Reply-To: <250780@nixpkgs.nixlore.dev>
-References: <250780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] nixpkgs manual: doc python: reference api coverage
+Date: Tue, 22 Aug 2023 15:49:38 +0000
+Message-ID: <250780.rc1301853032@nixpkgs.nixlore.dev>
+In-Reply-To: <250780.patch.96531ee1d5f4@nixpkgs.nixlore.dev>
+References: <250780@nixpkgs.nixlore.dev> <250780.patch.96531ee1d5f4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250780/commits/96531ee1d5f43107858c80f38e1226f5cd7b616b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250780#discussion_r1301853032
 X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.section.md | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 1e53ecba0c48f..e6737434f2476 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -363,7 +363,8 @@ are used in `buildPythonPackage`.
- 
- #### pkgs.${python}.setupHooks.wheelUnpackHook {#python-pkgs-varPYTHON-setupHooks-wheelUnpackHook}
- 
--`TODO`
-+`wheelUnpackHook` to move a wheel to the correct folder so it can be installed
-+  with the `pipInstallHook`.
- 
- #### pkgs.${python}.sitePackages {#python-pkgs-varPYTHON-sitePackages}
- 
-@@ -813,11 +814,6 @@ need them, you have to use `python.buildEnv`.
- Python 2 namespace packages may provide `__init__.py` that collide. In that case
- `python.buildEnv` should be used with `ignoreCollisions = true`.
- 
--#### Setup hooks {#setup-hooks}
--
--- `wheelUnpackHook` to move a wheel to the correct folder so it can be installed
--  with the `pipInstallHook`.
--
- ### Development mode {#development-mode}
- 
- Development or editable mode is supported. To develop Python packages
+I'm still thinking whether it's best to provide the API as a flattened list of headers instead of nested headers.
+
+With the current manual rendering, I prefer the flattened approach, hence why this commit implements for the time being.
