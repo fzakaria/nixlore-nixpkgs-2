@@ -1,20 +1,17 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [xmrig] `*** buffer overflow detected ***: terminated` on recent NixOS
-Date: Tue, 22 Aug 2023 01:29:43 +0000
-Message-ID: <245534.c1687277810@nixpkgs.nixlore.dev>
-In-Reply-To: <245534@nixpkgs.nixlore.dev>
-References: <245534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] inkscape: 1.2.2 -> 1.3, lib2geom: 1.2.2 -> 1.3
+Date: Tue, 22 Aug 2023 03:39:28 +0000
+Message-ID: <245431.c1687367343@nixpkgs.nixlore.dev>
+In-Reply-To: <245431@nixpkgs.nixlore.dev>
+References: <245431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245534#issuecomment-1687277810
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245431#issuecomment-1687367343
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry for taking this long to reply. I tried debugging this issue and couldn't find a root cause for now, it's out of my league...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Just to make it clear what I tried:
-
-- running the nixos-unstable `xmrig` on the stable branch
-- cherry picking each dependency and pinning them to the stable branch
+https://discourse.nixos.org/t/inkscape-possible-domain-compromise/32008/5
