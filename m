@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.homeassistant-stubs: 2023.8.2 -> 2023.8.3
-Date: Tue, 22 Aug 2023 07:15:53 +0000
-Message-ID: <250694.patch.43ee4c737903@nixpkgs.nixlore.dev>
-In-Reply-To: <250694@nixpkgs.nixlore.dev>
-References: <250694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogebra6: 6-0-785-0 -> 6-0-794-0
+Date: Tue, 22 Aug 2023 07:16:00 +0000
+Message-ID: <250600.rc1301133521@nixpkgs.nixlore.dev>
+In-Reply-To: <250600.patch.4920a168dc96@nixpkgs.nixlore.dev>
+References: <250600@nixpkgs.nixlore.dev> <250600.patch.4920a168dc96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250694/commits/43ee4c73790395688ec300f69bc4ecc04d8fc717
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250600#discussion_r1301133521
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KapJI/homeassistant-stubs/compare/refs/tags/2023.8.2...2023.8.3
+> diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
+> @@ -32,7 +32,7 @@ let
+>          "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
+>          "https://web.archive.org/web/20230627211859/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
 
-Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.8.3
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index c40b8beb8b7a0..b8259e5736730 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.8.2";
-+  version = "2023.8.3";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-uoDpwXJfZC26oesMTv1mjO7Ib0dKamTQdIYyLJnrERk=";
-+    hash = "sha256-odZ0rKydFtj2bwNrP3KsE5xxFLAssYMoaEe+sBMIeYI=";
-   };
- 
-   nativeBuildInputs = [
+I guess web archive url is broken now?
