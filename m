@@ -1,37 +1,42 @@
-From: "Emily" <vcs@emily.moe>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] cdrdao: add patch to fix uninitialized variable
-Date: Tue, 22 Aug 2023 07:33:41 +0000
-Message-ID: <250698.patch.8836b3a3daf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] grafana-loki,promtail: 2.8.3 -> 2.8.4
+Date: Tue, 22 Aug 2023 07:33:42 +0000
+Message-ID: <250698.patch.187fb1e3ccc7@nixpkgs.nixlore.dev>
 In-Reply-To: <250698@nixpkgs.nixlore.dev>
 References: <250698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698/commits/8836b3a3daf7da6b18e5a4c97524cc8dde26c3be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698/commits/187fb1e3ccc76312748197af6983fe5dc3325880
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8d08ce1f93bfec78965195851b874abf904f8cc9)
+https://github.com/grafana/loki/releases/tag/v2.8.4
+diff: https://github.com/grafana/loki/compare/v2.8.3...v2.8.4
+(cherry picked from commit 0660ea28dae1b67d9203630ac82c7e1c51b33e7e)
 ---
- pkgs/tools/cd-dvd/cdrdao/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/servers/monitoring/loki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/cd-dvd/cdrdao/default.nix b/pkgs/tools/cd-dvd/cdrdao/default.nix
-index 8d557993f9dcb..959899d3b3f37 100644
---- a/pkgs/tools/cd-dvd/cdrdao/default.nix
-+++ b/pkgs/tools/cd-dvd/cdrdao/default.nix
-@@ -46,6 +46,13 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/cdrdao/cdrdao/commit/105d72a61f510e3c47626476f9bbc9516f824ede.patch";
-       hash = "sha256-NVIw59CSrc/HcslhfbYQNK/qSmD4QbfuV8hWYhWelX4=";
-     })
-+
-+    # Fix undefined behaviour caused by uninitialized variable
-+    # https://github.com/cdrdao/cdrdao/pull/21
-+    (fetchpatch {
-+      url = "https://github.com/cdrdao/cdrdao/commit/251a40ab42305c412674c7c2d391374d91e91c95.patch";
-+      hash = "sha256-+nGlWw5rgc5Ns2l+6fQ4Hp2LbhO4R/I95h9WGIh/Ebw=";
-+    })
-   ];
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index b47603c66d88f..407aa5fc5f73c 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
+@@ -8,14 +8,14 @@
+ }:
  
-   # we have glibc/include/linux as a symlink to the kernel headers,
+ buildGoModule rec {
+-  version = "2.8.3";
++  version = "2.8.4";
+   pname = "grafana-loki";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "loki";
+     rev = "v${version}";
+-    hash = "sha256-Ceuxaxl4KHOlS51MbpYYox6r/SfbGcLrmKbst+xQk74=";
++    hash = "sha256-imMtVjDOkm+cFjyKbP/QNUTYLoLo8TbDQroT0fvbe10=";
+   };
+ 
+   vendorHash = null;
