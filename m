@@ -1,17 +1,19 @@
-From: "DMills27" <DMills27@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcrq: 0.1.0 -> 0.1.1
-Date: Tue, 22 Aug 2023 23:28:04 +0000
-Message-ID: <250851.r1590470376@nixpkgs.nixlore.dev>
-In-Reply-To: <250851@nixpkgs.nixlore.dev>
-References: <250851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssl-proxy: init at 0.2.7
+Date: Tue, 22 Aug 2023 23:31:26 +0000
+Message-ID: <250584.rc1302287079@nixpkgs.nixlore.dev>
+In-Reply-To: <250584.rc1301611608@nixpkgs.nixlore.dev>
+References: <250584@nixpkgs.nixlore.dev> <250584.rc1301611608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250851#pullrequestreview-1590470376
-X-GitHub-Login: DMills27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250584#discussion_r1302287079
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/ssl-proxy/default.nix b/pkgs/tools/networking/ssl-proxy/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, stdenv, buildGo118Module, fetchFromGitHub }:
 
-Reviewed-by: DMills27 <DMills27@users.noreply.github.com>
+done!
