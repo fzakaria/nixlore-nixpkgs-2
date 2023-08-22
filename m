@@ -1,39 +1,52 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Gerg-L" <GregLeyda@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numlockx: Add meta.mainProgram and clean up
-Date: Tue, 22 Aug 2023 03:00:03 +0000
-Message-ID: <250657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numlockx: Add meta.mainProgram and clean up
+Date: Tue, 22 Aug 2023 03:00:04 +0000
+Message-ID: <250657.patch.b9d877aa2682@nixpkgs.nixlore.dev>
+In-Reply-To: <250657@nixpkgs.nixlore.dev>
+References: <250657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250657/commits/b9d877aa268209ca3f1cfec5f06adf7601381411
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-checked for updates, there was none
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250657
-base-commit: c61d68ab95240ec011c9ddd7224d9769bbf5cd99
+ pkgs/tools/X11/numlockx/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/X11/numlockx/default.nix b/pkgs/tools/X11/numlockx/default.nix
+index 5cd23a81f308e..32eb652d8b721 100644
+--- a/pkgs/tools/X11/numlockx/default.nix
++++ b/pkgs/tools/X11/numlockx/default.nix
+@@ -1,21 +1,22 @@
+-{ lib, stdenv, fetchFromGitHub, libX11, libXext, autoconf }:
++{ lib, stdenv, fetchFromGitHub, autoconf, libX11, libXext }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   version = "1.2";
+   pname = "numlockx";
+ 
+   src = fetchFromGitHub {
+     owner = "rg3";
+-    repo = pname;
++    repo = "numlockx";
+     rev = "9159fd3c5717c595dadfcb33b380a85c88406185";
+-    sha256 = "1w49fayhwzn5rx0z1q2lrvm7z8jrd34lgb89p853a024bixc3cf2";
++    hash = "sha256-wrHBelxEADUKugmtR8loWaJ/6s5U4PBBz8V+Dr1yifA=";
+   };
+ 
+   buildInputs = [ libX11 libXext autoconf ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Allows to start X with NumLock turned on";
+-    license = licenses.mit;
+-    platforms = platforms.all;
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    mainProgram = "numlockx";
+   };
+ }
