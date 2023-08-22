@@ -1,39 +1,40 @@
-From: "asonix" <asonix@users.noreply.github.com>
+From: "asonix" <asonix@asonix.dog>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrbk: fix btrfs path for passwordless execution
-Date: Tue, 22 Aug 2023 18:43:26 +0000
-Message-ID: <250810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/btrbk: fix btrfs path for passwordless execution
+Date: Tue, 22 Aug 2023 18:43:27 +0000
+Message-ID: <250810.patch.a8c1811bf6f4@nixpkgs.nixlore.dev>
+In-Reply-To: <250810@nixpkgs.nixlore.dev>
+References: <250810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250810/commits/a8c1811bf6f4336860854b182d756d2049913938
 X-GitHub-Login: asonix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updated path to `btrfs` binary for ssh-triggered execution.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250810
-base-commit: d599794c5ac62d07ec7919ffe64768f3499e192b
+ nixos/modules/services/backup/btrbk.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
+index b838c174553d2..9b7f1566eb1ed 100644
+--- a/nixos/modules/services/backup/btrbk.nix
++++ b/nixos/modules/services/backup/btrbk.nix
+@@ -166,7 +166,7 @@ in
+             { command = "${pkgs.coreutils}/bin/mkdir"; options = [ "NOPASSWD" ]; }
+             { command = "${pkgs.coreutils}/bin/readlink"; options = [ "NOPASSWD" ]; }
+             # for ssh, they are not the same than the one hard coded in ${pkgs.btrbk}
+-            { command = "/run/current-system/bin/btrfs"; options = [ "NOPASSWD" ]; }
++            { command = "/run/current-system/sw/bin/btrfs"; options = [ "NOPASSWD" ]; }
+             { command = "/run/current-system/sw/bin/mkdir"; options = [ "NOPASSWD" ]; }
+             { command = "/run/current-system/sw/bin/readlink"; options = [ "NOPASSWD" ]; }
+             ];
+@@ -182,7 +182,7 @@ in
+             (doasCmdNoPass "${pkgs.coreutils}/bin/mkdir")
+             (doasCmdNoPass "${pkgs.coreutils}/bin/readlink")
+             # for ssh, they are not the same than the one hard coded in ${pkgs.btrbk}
+-            (doasCmdNoPass "/run/current-system/bin/btrfs")
++            (doasCmdNoPass "/run/current-system/sw/bin/btrfs")
+             (doasCmdNoPass "/run/current-system/sw/bin/mkdir")
+             (doasCmdNoPass "/run/current-system/sw/bin/readlink")
+ 
