@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] junicode: 1.003 -> 2.200
-Date: Tue, 22 Aug 2023 13:44:02 +0000
-Message-ID: <250525.r1589460944@nixpkgs.nixlore.dev>
-In-Reply-To: <250525@nixpkgs.nixlore.dev>
-References: <250525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Zig: reword
+Date: Tue, 22 Aug 2023 13:45:39 +0000
+Message-ID: <250532.rc1301675027@nixpkgs.nixlore.dev>
+In-Reply-To: <250532.rc1300827602@nixpkgs.nixlore.dev>
+References: <250532@nixpkgs.nixlore.dev> <250532.rc1300827602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250525#pullrequestreview-1589460944
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250532#discussion_r1301675027
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/zig/hook.nix b/pkgs/development/compilers/zig/hook.nix
+> @@ -10,10 +10,13 @@ makeSetupHook {
+> [...]
+> -        "-Drelease-safe=true -Dcpu=baseline";
+> +      let
+> +        cpu = "-Dcpu=baseline";
+> +        releaseType = if lib.versionAtLeast zig.version "0.11"
+> +                      then "-Doptimize=ReleaseSafe"
+> +                      else "-Drelease-safe=true";
+> +      in
+> +        lib.concatStringsSep " " [ cpu releaseType ];
+
+It gets casted to a string automatically, the rebuild was because of the change in order
