@@ -1,27 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pip: generate and install man pages
-Date: Tue, 22 Aug 2023 15:48:07 +0000
-Message-ID: <250398.rc1301851167@nixpkgs.nixlore.dev>
-In-Reply-To: <250398.patch.b1c95fb84337@nixpkgs.nixlore.dev>
-References: <250398@nixpkgs.nixlore.dev> <250398.patch.b1c95fb84337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] junicode: 1.003 -> 2.200
+Date: Tue, 22 Aug 2023 15:48:29 +0000
+Message-ID: <250525.rc1301851606@nixpkgs.nixlore.dev>
+In-Reply-To: <250525.rc1301657494@nixpkgs.nixlore.dev>
+References: <250525@nixpkgs.nixlore.dev> <250525.rc1301657494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250398#discussion_r1301851167
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250525#discussion_r1301851606
+X-GitHub-Login: ivan-timokhin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-> @@ -36,18 +39,53 @@ buildPythonPackage rec {
+> diff --git a/pkgs/data/fonts/junicode/default.nix b/pkgs/data/fonts/junicode/default.nix
+> @@ -1,24 +1,19 @@
 > [...]
-> +    substituteInPlace html/conf.py --replace '"sphinx.ext.intersphinx",' "#"sphinx.ext.intersphinx","
-> +
-> +    # remove sphinx extensions used in html generation and not used in man generation
-> +    # sphinxcontrib.towncrier is not currently packaged in nixpkgs
-> +    substituteInPlace html/conf.py --replace '"sphinx_copybutton",' "#"sphinx_copybutton","
-> +    substituteInPlace html/conf.py --replace '"sphinx_inline_tabs",' "#"sphinx_inline_tabs","
-> +    substituteInPlace html/conf.py --replace '"sphinxcontrib.towncrier",' "#"sphinxcontrib.towncrier","
-> +    substituteInPlace html/conf.py --replace '"myst_parser",' "#"myst_parser","
+> -    mkdir -p $out_ttf
+> -    cp legacy/*.ttf $out_ttf
+> -
+> -    runHook postInstall
+> +    install -Dt $out/share/fonts/truetype TTF/*.ttf VAR/*.ttf
+> +    install -Dt $out/share/fonts/opentype OTF/*.otf
+> +    install -Dt $out/share/fonts/woff2 WOFF2/*.woff2
+> +    install -Dt $out/share/doc/${pname}-${version} docs/*.pdf
 
-For loop maybe?
+Fixed
