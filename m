@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatekeeper: 3.12.0 -> 3.13.0
-Date: Tue, 22 Aug 2023 09:17:59 +0000
-Message-ID: <249129.r1588949113@nixpkgs.nixlore.dev>
-In-Reply-To: <249129@nixpkgs.nixlore.dev>
-References: <249129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kikit and kicad package set
+Date: Tue, 22 Aug 2023 11:34:15 +0000
+Message-ID: <249464.c1688013326@nixpkgs.nixlore.dev>
+In-Reply-To: <249464@nixpkgs.nixlore.dev>
+References: <249464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249129#pullrequestreview-1588949113
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249464#issuecomment-1688013326
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+nice
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+i've been a bit busier than expected, and don't immediately foresee a moment i'll have time
+
+don't hesitate to poke me again in a week if i haven't gotten around to it then
