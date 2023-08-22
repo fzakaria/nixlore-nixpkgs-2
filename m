@@ -1,15 +1,29 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-llvm-lines: 0.4.32 -> 0.4.33
-Date: Tue, 22 Aug 2023 22:00:51 +0000
-Message-ID: <250808.merged.1692741651@nixpkgs.nixlore.dev>
-In-Reply-To: <250808@nixpkgs.nixlore.dev>
-References: <250808@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_Flutter_3.10.5_=E2=86=92_3.13.0?=
+Date: Tue, 22 Aug 2023 22:11:25 +0000
+Message-ID: <250844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250808
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250844
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79d7dadab74b5a296842a09044f2fa8546ee326c.
+- Package name: Flutter
+- Latest released version: 3.13.0
+
+- Current version on the unstable channel: 3.10.5
+- Current version on the stable/release channel: 3.10.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@babariviere @ericdallo @FlafyDev @gilice @hacker1024
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250844
