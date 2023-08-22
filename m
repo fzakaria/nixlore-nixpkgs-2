@@ -1,27 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] add mpiCheckPhaseHook
-Date: Tue, 22 Aug 2023 20:31:59 +0000
-Message-ID: <246867.rc1302165353@nixpkgs.nixlore.dev>
-In-Reply-To: <246867.rc1301814638@nixpkgs.nixlore.dev>
-References: <246867@nixpkgs.nixlore.dev> <246867.rc1301814638@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_kuma,kuma-cp,kuma-dp,kuma-experimental,kumactl:?= =?utf-8?q?_1.8.1_=E2=86=92_2.3.1?=
+Date: Tue, 22 Aug 2023 22:17:27 +0000
+Message-ID: <246651.c1689000595@nixpkgs.nixlore.dev>
+In-Reply-To: <246651@nixpkgs.nixlore.dev>
+References: <246651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246867#discussion_r1302165353
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246651#issuecomment-1689000595
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/mpi-check-hook/mpi-check-hook.sh b/pkgs/build-support/setup-hooks/mpi-check-hook/mpi-check-hook.sh
-> @@ -0,0 +1,50 @@
-> [...]
-> +    version=$(mpichversion)
-> +    if [[ "$version" == *"MPICH"* ]]; then
-> +      mpiType="MPICH"
-> +    fi
-> +    if [[ "$version" == *"MVAPICH"* ]]; then
-> +      mpiType="MVAPICH"
-> +    fi
-> +  fi
+@Janik-Haag build failure on darwin is happening in dependency
 
-In the build sandbox this is rather unlikely, but it could happen in a nix-shell.
+will try to fix it here https://github.com/NixOS/nixpkgs/pull/250749
