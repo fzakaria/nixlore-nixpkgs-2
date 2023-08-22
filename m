@@ -1,15 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkade: 0.9.23 -> 0.9.26
-Date: Tue, 22 Aug 2023 11:49:41 +0000
-Message-ID: <248294.merged.1692704981@nixpkgs.nixlore.dev>
-In-Reply-To: <248294@nixpkgs.nixlore.dev>
-References: <248294@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Improve section on how to use Quicklisp/ASDF/other library manager for `lisp-modules`
+Date: Tue, 22 Aug 2023 12:26:07 +0000
+Message-ID: <248132.c1688086625@nixpkgs.nixlore.dev>
+In-Reply-To: <248132@nixpkgs.nixlore.dev>
+References: <248132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248294
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248132#issuecomment-1688086625
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a88fa29c897d595f7bcd3c64e4c123257ea5a838.
+We could try to avoid this build script, and use asdf:load-system instead. 
+
+There were two other places with references to QL, I patched them out.
+
+To add Lem, we can do something like this : https://github.com/Uthar/nixpkgs/commit/7c51d8ed0f015303a4cc3a58b8929600a2bcf8cd
+
+For now I'm running it like this:
+
+```
+$ NIX_PATH=nixpkgs=https://github.com/uthar/nixpkgs/archive/lem.tar.gz nix-shell -p 'sbcl.withPackages (ps: [ ps.lem-ncurses ])'
+$ sbcl
+* (load (sb-ext:posix-getenv "ASDF"))
+* (asdf:load-system 'lem-ncurses)
+* (lem:main)
+```
+
+There is some warning about missing font, I skip it with space.
+
+I need some help packaging the extensions, it's a lot of work
