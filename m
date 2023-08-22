@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chisel: 1.9.0 -> 1.9.1
-Date: Tue, 22 Aug 2023 16:13:32 +0000
-Message-ID: <250786.patch.0109e117747b@nixpkgs.nixlore.dev>
-In-Reply-To: <250786@nixpkgs.nixlore.dev>
-References: <250786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclei: 2.9.11 -> 2.9.12
+Date: Tue, 22 Aug 2023 16:14:26 +0000
+Message-ID: <250787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250786/commits/0109e117747bc68bfa22a79aad2c88f59fe853de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250787
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpillora/chisel/compare/refs/tags/v1.9.0...v1.9.1
+Diff: https://github.com/projectdiscovery/nuclei/compare/refs/tags/v2.9.11...v2.9.12
 
-Changelog: https://github.com/jpillora/chisel/releases/tag/v1.9.1
+Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v2.9.12
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/chisel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/chisel/default.nix b/pkgs/tools/networking/chisel/default.nix
-index a6b6d266cb4de..d5a54ba15e927 100644
---- a/pkgs/tools/networking/chisel/default.nix
-+++ b/pkgs/tools/networking/chisel/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "chisel";
--  version = "1.9.0";
-+  version = "1.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "jpillora";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Rq8IBT29K3QiaYXFaARg5ak9llcNS/9laal/LrHM4zY=";
-+    hash = "sha256-hZm0dVDwX6cHiN0TvAcHCWbMAf+k9CCQfC9nlV2vfN4=";
-   };
- 
-   vendorHash = "sha256-i6Fb+jSP6LzZoPTHhjQi3YbPBWY6OmsORV8ATcLrHG0=";
+GitHub: https://github.com/NixOS/nixpkgs/pull/250787
+base-commit: 2ff705ac55b1aaca6a394a706c069f5ef3124c8d
