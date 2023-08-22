@@ -1,82 +1,182 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.jarowinkler: fix build dependencies
-Date: Tue, 22 Aug 2023 08:13:14 +0000
-Message-ID: <250706.patch.397c07e14685@nixpkgs.nixlore.dev>
-In-Reply-To: <250706@nixpkgs.nixlore.dev>
-References: <250706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.marshmallow: 3.19.0 -> 3.20.1
+Date: Tue, 22 Aug 2023 08:14:17 +0000
+Message-ID: <250696.c1687697836@nixpkgs.nixlore.dev>
+In-Reply-To: <250696@nixpkgs.nixlore.dev>
+References: <250696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250706/commits/397c07e146851e0abb83ff2597ed85d62dd412f5
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250696#issuecomment-1687697836
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jarowinkler/default.nix          | 13 +++++++++++--
- pkgs/top-level/python-packages.nix                  |  4 +++-
- 2 files changed, 14 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 250696` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/jarowinkler/default.nix b/pkgs/development/python-modules/jarowinkler/default.nix
-index 9748c4121f152..7265505fe13b1 100644
---- a/pkgs/development/python-modules/jarowinkler/default.nix
-+++ b/pkgs/development/python-modules/jarowinkler/default.nix
-@@ -8,6 +8,7 @@
- , rapidfuzz-capi
- , scikit-build
- , setuptools
-+, wheel
- , jarowinkler-cpp
- , hypothesis
- , pytestCheckHook
-@@ -16,11 +17,10 @@
- buildPythonPackage rec {
-   pname = "jarowinkler";
-   version = "1.2.3";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
- 
--  format = "pyproject";
--
-   src = fetchFromGitHub {
-     owner = "maxbachmann";
-     repo = "JaroWinkler";
-@@ -28,6 +28,14 @@ buildPythonPackage rec {
-     hash = "sha256-j+ZabVsiVitNkTPhGjDg72XogjvPaL453lTW45ITm90=";
-   };
- 
-+  # We cannot use Cython version 3.0.0 because the code in jarowinkler has not
-+  # been adapted for https://github.com/cython/cython/issues/4280 yet
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'scikit-build==' 'scikit-build>=' \
-+      --replace 'Cython==3.0.0a11' 'Cython'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     cython
-@@ -35,6 +43,7 @@ buildPythonPackage rec {
-     rapidfuzz-capi
-     scikit-build
-     setuptools
-+    wheel
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e5bd99704fa9..5d6980de965fc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5333,7 +5333,9 @@ self: super: with self; {
- 
-   jaraco-text = callPackage ../development/python-modules/jaraco-text { };
- 
--  jarowinkler = callPackage ../development/python-modules/jarowinkler { };
-+  jarowinkler = callPackage ../development/python-modules/jarowinkler {
-+    inherit (pkgs) cmake ninja;
-+  };
- 
-   javaobj-py3 = callPackage ../development/python-modules/javaobj-py3 { };
- 
+  10 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- python310Packages.flask-appbuilder
+- python310Packages.flask-appbuilder.dist
+- python310Packages.hug
+- python310Packages.hug.dist
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+- python311Packages.hug
+- python311Packages.hug.dist
+
+  151 packages built:
+
+- ansible-doctor
+- ansible-doctor.dist
+- apache-airflow
+- apache-airflow.dist
+- esphome
+- esphome.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- flashfocus
+- flashfocus.dist
+- ggshield
+- ggshield.dist
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.sia
+- json-schema-for-humans (python310Packages.json-schema-for-humans)
+- json-schema-for-humans.dist (python310Packages.json-schema-for-humans.dist)
+- lektor
+- lektor.dist
+- localstack (python310Packages.localstack)
+- localstack.dist (python310Packages.localstack.dist)
+- platformio
+- platformio-core
+- platformio-core.dist
+- platformio-core.udev
+- python310Packages.aiohttp-apispec
+- python310Packages.aiohttp-apispec.dist
+- python310Packages.aiomysensors
+- python310Packages.aiomysensors.dist
+- python310Packages.apispec
+- python310Packages.apispec-webframeworks
+- python310Packages.apispec-webframeworks.dist
+- python310Packages.apispec.dist
+- python310Packages.cairo-lang
+- python310Packages.cairo-lang.dist
+- python310Packages.dataclasses-json
+- python310Packages.dataclasses-json.dist
+- python310Packages.deal
+- python310Packages.deal.dist
+- python310Packages.deezer-python
+- python310Packages.deezer-python.dist
+- python310Packages.environs
+- python310Packages.environs.dist
+- python310Packages.faraday-agent-parameters-types
+- python310Packages.faraday-agent-parameters-types.dist
+- python310Packages.flask-marshmallow
+- python310Packages.flask-marshmallow.dist
+- python310Packages.gradient
+- python310Packages.gradient.dist
+- python310Packages.icontract
+- python310Packages.icontract.dist
+- python310Packages.marshmallow
+- python310Packages.marshmallow-dataclass
+- python310Packages.marshmallow-dataclass.dist
+- python310Packages.marshmallow-enum
+- python310Packages.marshmallow-enum.dist
+- python310Packages.marshmallow-oneofschema
+- python310Packages.marshmallow-oneofschema.dist
+- python310Packages.marshmallow-polyfield
+- python310Packages.marshmallow-polyfield.dist
+- python310Packages.marshmallow-sqlalchemy
+- python310Packages.marshmallow-sqlalchemy.dist
+- python310Packages.marshmallow.dist
+- python310Packages.netapp-ontap
+- python310Packages.netapp-ontap.dist
+- python310Packages.pygitguardian
+- python310Packages.pygitguardian.dist
+- python310Packages.pylddwrap
+- python310Packages.pylddwrap.dist
+- python310Packages.pymilvus
+- python310Packages.pymilvus.dist
+- python310Packages.pysiaalarm
+- python310Packages.pysiaalarm.dist
+- python310Packages.pytenable
+- python310Packages.pytenable.dist
+- python310Packages.python-youtube
+- python310Packages.python-youtube.dist
+- python310Packages.renault-api
+- python310Packages.renault-api.dist
+- python310Packages.spyse-python
+- python310Packages.spyse-python.dist
+- python310Packages.vaa
+- python310Packages.vaa.dist
+- python310Packages.webargs
+- python310Packages.webargs.dist
+- python311Packages.aiohttp-apispec
+- python311Packages.aiohttp-apispec.dist
+- python311Packages.aiomysensors
+- python311Packages.aiomysensors.dist
+- python311Packages.apispec
+- python311Packages.apispec-webframeworks
+- python311Packages.apispec-webframeworks.dist
+- python311Packages.apispec.dist
+- python311Packages.cairo-lang
+- python311Packages.cairo-lang.dist
+- python311Packages.dataclasses-json
+- python311Packages.dataclasses-json.dist
+- python311Packages.deal
+- python311Packages.deal.dist
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
+- python311Packages.environs
+- python311Packages.environs.dist
+- python311Packages.faraday-agent-parameters-types
+- python311Packages.faraday-agent-parameters-types.dist
+- python311Packages.flask-marshmallow
+- python311Packages.flask-marshmallow.dist
+- python311Packages.gradient
+- python311Packages.gradient.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.json-schema-for-humans
+- python311Packages.json-schema-for-humans.dist
+- python311Packages.localstack
+- python311Packages.localstack.dist
+- python311Packages.marshmallow
+- python311Packages.marshmallow-dataclass
+- python311Packages.marshmallow-dataclass.dist
+- python311Packages.marshmallow-enum
+- python311Packages.marshmallow-enum.dist
+- python311Packages.marshmallow-oneofschema
+- python311Packages.marshmallow-oneofschema.dist
+- python311Packages.marshmallow-polyfield
+- python311Packages.marshmallow-polyfield.dist
+- python311Packages.marshmallow-sqlalchemy
+- python311Packages.marshmallow-sqlalchemy.dist
+- python311Packages.marshmallow.dist
+- python311Packages.netapp-ontap
+- python311Packages.netapp-ontap.dist
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist
+- python311Packages.pymilvus
+- python311Packages.pymilvus.dist
+- python311Packages.pysiaalarm
+- python311Packages.pysiaalarm.dist
+- python311Packages.pytenable
+- python311Packages.pytenable.dist
+- python311Packages.python-youtube
+- python311Packages.python-youtube.dist
+- python311Packages.renault-api
+- python311Packages.renault-api.dist
+- python311Packages.spyse-python
+- python311Packages.spyse-python.dist
+- python311Packages.vaa
+- python311Packages.vaa.dist
+- python311Packages.webargs
+- python311Packages.webargs.dist
+- sublime-music
+- sublime-music.dist
+- tribler
