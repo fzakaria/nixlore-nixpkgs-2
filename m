@@ -1,19 +1,23 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] texlive: create scope
-Date: Tue, 22 Aug 2023 09:44:47 +0000
-Message-ID: <250416.c1687846207@nixpkgs.nixlore.dev>
-In-Reply-To: <250416@nixpkgs.nixlore.dev>
-References: <250416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Zig: reword
+Date: Tue, 22 Aug 2023 10:15:48 +0000
+Message-ID: <250532.rc1301422653@nixpkgs.nixlore.dev>
+In-Reply-To: <250532.rc1300826838@nixpkgs.nixlore.dev>
+References: <250532@nixpkgs.nixlore.dev> <250532.rc1300826838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416#issuecomment-1687846207
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250532#discussion_r1301422653
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When accessing things via "fully qualified attr paths" such as `pkgsCross.aarch64-multiplatform.__splicedPackages.texlive.bin.core.__spliced`, everything should be spliced without any individual support by the specific derivations / scopes / whatever as it's handled from the top by `splice.nix`, which creates `__slpicedPackages` by recursing into all the attrs and adding the `__spliced` attributes to every derivation.
+> diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+> @@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://ziglang.org/";
+>      changelog = "https://ziglang.org/download/${finalAttrs.version}/release-notes.html";
+>      license = lib.licenses.mit;
+> -    maintainers = with lib.maintainers; [ andrewrk ] ++ lib.teams.zig.members;
+> +    maintainers = [ lib.maintainers.andrewrk ] ++ lib.teams.zig.members;
 
-Adding custom splicing-magic is only neccessary when things in scope refer to each other "relatively" via the scope and not "fully qualified" via the top level. In this case, the splicing done in `__splicedPackages` is not applied yet, so the scope has to add the `__spliced` attributes for relative references itself.
-
-But this means that there probably is no pretty way to debug whether the splicing is done correctly inside the scope, as we only have the "outside view" where `splice.nix` messes with the `__spliced` attributes (or does it? I don't fully understand all this splicing voodoo). So the only way to "correctly" debug the splicing in the scope is to check with which arguments the individual functions are actually called by inserting `builtins.trace` all over the place.
+Because `with` has unintuitive behavior, especially outside "simple" expressions.
