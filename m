@@ -1,64 +1,53 @@
-From: "figsoda" <figsoda@pm.me>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csv2svg: init at 0.1.9
-Date: Tue, 22 Aug 2023 00:49:44 +0000
-Message-ID: <250642.patch.3dd5066dd323@nixpkgs.nixlore.dev>
-In-Reply-To: <250642@nixpkgs.nixlore.dev>
-References: <250642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.autoAddOpenGLRunpathHook: don't skip shared libraries
+Date: Tue, 22 Aug 2023 00:53:43 +0000
+Message-ID: <250639.c1687253499@nixpkgs.nixlore.dev>
+In-Reply-To: <250639@nixpkgs.nixlore.dev>
+References: <250639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250642/commits/3dd5066dd323c0ecb40765c7192ccf0de512bed8
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250639#issuecomment-1687253499
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Canop/csv2svg
----
- pkgs/tools/graphics/csv2svg/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/graphics/csv2svg/default.nix
+Worked for me!
 
-diff --git a/pkgs/tools/graphics/csv2svg/default.nix b/pkgs/tools/graphics/csv2svg/default.nix
-new file mode 100644
-index 0000000000000..e8c28cf51a614
---- /dev/null
-+++ b/pkgs/tools/graphics/csv2svg/default.nix
-@@ -0,0 +1,24 @@
-+{ lib
-+, rustPlatform
-+, fetchCrate
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "csv2svg";
-+  version = "0.1.9";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-3VebLFkeJLK97jqoPXt4Wt6QTR0Zyu+eQV9oaLBSeHE=";
-+  };
-+
-+  cargoHash = "sha256-EIsKb9BzM+H3BO7OpoTmvIvGd578gYSq5vU18BejT0s=";
-+
-+  meta = with lib; {
-+    description = "Take a csv as input and outputs svg";
-+    homepage = "https://github.com/Canop/csv2svg";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "csv2svg";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b1857254af0d..7c9d29efe77b4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31019,6 +31019,8 @@ with pkgs;
- 
-   csdp = callPackage ../applications/science/math/csdp { };
- 
-+  csv2svg = callPackage ../tools/graphics/csv2svg { };
-+
-   ctop = callPackage ../tools/system/ctop { };
- 
-   cubicsdr = callPackage ../applications/radio/cubicsdr {
+Using `nix-cuda-test` with commit 3074628f4a0ece4928e032f9e2f2f1307b6ed22d: https://github.com/ConnorBaker/nix-cuda-test/tree/3074628f4a0ece4928e032f9e2f2f1307b6ed22d.
+
+The parent commit of the PR change which caused the breakage works as expected:
+
+```console
+[connorbaker@nixos-desktop:~/nix-cuda-test]$ nix run .#torch-cuda-is-available --override-input nixpkgs github:nixos/nixpkgs/6a830314d4da9242e61a485f050d4fe6c4d1dba6
+warning: Git tree '/home/connorbaker/nix-cuda-test' is dirty
+warning: not writing modified lock file of flake 'git+file:///home/connorbaker/nix-cuda-test':
+• Updated input 'nixpkgs':
+    'github:NixOS/nixpkgs/cf795c35039b544a66a29a9ad3cd4d37bd1d6cb3' (2023-08-21)
+  → 'github:nixos/nixpkgs/6a830314d4da9242e61a485f050d4fe6c4d1dba6' (2023-07-27)
+True
+```
+
+The change which broke things is broke as expected:
+
+```console
+[connorbaker@nixos-desktop:~/nix-cuda-test]$ nix run .#torch-cuda-is-available --override-input nixpkgs github:nixos/nixpkgs/03e72e46cbbde146046bbc85fca41e90bcebad57
+warning: Git tree '/home/connorbaker/nix-cuda-test' is dirty
+warning: not writing modified lock file of flake 'git+file:///home/connorbaker/nix-cuda-test':
+• Updated input 'nixpkgs':
+    'github:NixOS/nixpkgs/cf795c35039b544a66a29a9ad3cd4d37bd1d6cb3' (2023-08-21)
+  → 'github:nixos/nixpkgs/03e72e46cbbde146046bbc85fca41e90bcebad57' (2023-08-06)
+False
+```
+
+And with this PR, it's fixed again!
+
+```console
+[connorbaker@nixos-desktop:~/nix-cuda-test]$ nix run .#torch-cuda-is-available --override-input nixpkgs github:nixos/nixpkgs/065f90d25c2265f6daf2fe2ba4c56c579eba3d48
+warning: Git tree '/home/connorbaker/nix-cuda-test' is dirty
+warning: not writing modified lock file of flake 'git+file:///home/connorbaker/nix-cuda-test':
+• Updated input 'nixpkgs':
+    'github:NixOS/nixpkgs/cf795c35039b544a66a29a9ad3cd4d37bd1d6cb3' (2023-08-21)
+  → 'github:nixos/nixpkgs/065f90d25c2265f6daf2fe2ba4c56c579eba3d48' (2023-08-22)
+True
+```
