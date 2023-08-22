@@ -1,26 +1,53 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-bsblan: 0.5.11 -> 0.5.12
-Date: Tue, 22 Aug 2023 10:19:07 +0000
-Message-ID: <250725.c1687910022@nixpkgs.nixlore.dev>
-In-Reply-To: <250725@nixpkgs.nixlore.dev>
-References: <250725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.u-msgpack-python: 2.7.2 -> 2.8.0
+Date: Tue, 22 Aug 2023 10:19:28 +0000
+Message-ID: <250672.c1687910546@nixpkgs.nixlore.dev>
+In-Reply-To: <250672@nixpkgs.nixlore.dev>
+References: <250672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250725#issuecomment-1687910022
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250672#issuecomment-1687910546
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 250672` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages failed to build:
 
-- home-assistant-component-tests.bsblan
+- kanidm
+- tests.pkgs-lib
 
-  4 packages built:
+  30 packages built:
 
-- python310Packages.python-bsblan
-- python310Packages.python-bsblan.dist
-- python311Packages.python-bsblan
-- python311Packages.python-bsblan.dist
+- iosevka
+- iosevka-comfy.comfy
+- iosevka-comfy.comfy-duo
+- iosevka-comfy.comfy-fixed
+- iosevka-comfy.comfy-motion
+- iosevka-comfy.comfy-motion-duo
+- iosevka-comfy.comfy-motion-fixed
+- iosevka-comfy.comfy-wide
+- iosevka-comfy.comfy-wide-duo
+- iosevka-comfy.comfy-wide-fixed
+- iosevka-comfy.comfy-wide-motion
+- iosevka-comfy.comfy-wide-motion-duo
+- iosevka-comfy.comfy-wide-motion-fixed
+- python310Packages.meshcat
+- python310Packages.meshcat.dist
+- python310Packages.pytest-expect
+- python310Packages.pytest-expect.dist
+- remarshal (python310Packages.remarshal)
+- remarshal.dist (python310Packages.remarshal.dist)
+- python310Packages.u-msgpack-python
+- python310Packages.u-msgpack-python.dist
+- python311Packages.meshcat
+- python311Packages.meshcat.dist
+- python311Packages.pytest-expect
+- python311Packages.pytest-expect.dist
+- python311Packages.remarshal
+- python311Packages.remarshal.dist
+- python311Packages.u-msgpack-python
+- python311Packages.u-msgpack-python.dist
+- spacevim
