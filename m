@@ -1,46 +1,42 @@
-From: "QJoly" <github@thoughtless.eu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.9.26 -> 0.9.27
-Date: Tue, 22 Aug 2023 18:31:43 +0000
-Message-ID: <250806.patch.97cd532b992a@nixpkgs.nixlore.dev>
-In-Reply-To: <250806@nixpkgs.nixlore.dev>
-References: <250806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] markdownlint-cli2: use buildNpmPackage
+Date: Tue, 22 Aug 2023 18:33:33 +0000
+Message-ID: <250807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250806/commits/97cd532b992afad61dfa14cdb36ad60808701ef8
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250807
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/arkade/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+see #229475
 
-diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
-index d82c1bce0318b..3a3e5c1adeea9 100644
---- a/pkgs/applications/networking/cluster/arkade/default.nix
-+++ b/pkgs/applications/networking/cluster/arkade/default.nix
-@@ -7,20 +7,20 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.9.26";
-+  version = "0.9.27";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    hash = "sha256-difvEmFfwH7+d2qAcNwTcydP0WHDvHkOSXilaWLrHoM=";
-+    hash = "sha256-PVnUfDUj2CazmvNZbRuHUIiP6Ta+3x6aeDSowgzAhiU=";
-   };
- 
-   CGO_ENABLED = 0;
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  vendorHash = "sha256-bWiBY3Bo/FpipUHhbsbPNLKxvJF7L0tpuPi0Cb0firU=";
-+  vendorHash = "sha256-uByv18e9fLALWoXc8hD4HGv8DFRJejCyzD8tjU5FQn0=";
- 
-   # Exclude pkg/get: tests downloading of binaries which fail when sandbox=true
-   subPackages = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @notquiteamonad who originally packaged it in #125275
+cc @natsukium who tried to repackage it in #231615
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250807
+base-commit: bb604b3a76882cc4f1cb2346ad2c1f512a37869f
