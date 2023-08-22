@@ -1,75 +1,70 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] vulkan-utility-libraries: init at 1.3.261
-Date: Tue, 22 Aug 2023 17:32:33 +0000
-Message-ID: <250795.patch.8a02618d5774@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] glslang: 12.2.0 -> 12.3.1
+Date: Tue, 22 Aug 2023 17:32:34 +0000
+Message-ID: <250795.patch.4e951d327373@nixpkgs.nixlore.dev>
 In-Reply-To: <250795@nixpkgs.nixlore.dev>
 References: <250795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795/commits/8a02618d577437c6df429fa26e3bf5e37bd8074f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795/commits/4e951d32737324633a7c0ddf6d54b3a512c7ebe6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/KhronosGroup/glslang/compare/12.2.0...12.3.1
 ---
- .../libraries/vulkan-headers/update.sh        |  1 +
- .../vulkan-utility-libraries/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/vulkan-utility-libraries/default.nix
+ .../development/compilers/glslang/default.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/vulkan-headers/update.sh b/pkgs/development/libraries/vulkan-headers/update.sh
-index b61be25ca2e74..f1cba0c123525 100755
---- a/pkgs/development/libraries/vulkan-headers/update.sh
-+++ b/pkgs/development/libraries/vulkan-headers/update.sh
-@@ -11,6 +11,7 @@ V_PACKAGES=(
-     "vulkan-tools"
-     "vulkan-tools-lunarg"
-     "vulkan-extension-layer"
-+    "vulkan-utility-libraries"
- )
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index a53e78103ad55..9753a1077a639 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , bison
+ , cmake
+ , jq
+@@ -10,24 +9,15 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "glslang";
+-  version = "12.2.0";
++  version = "12.3.1";
  
- SDK_PACKAGES=(
-diff --git a/pkgs/development/libraries/vulkan-utility-libraries/default.nix b/pkgs/development/libraries/vulkan-utility-libraries/default.nix
-new file mode 100644
-index 0000000000000..54e7afb3e58c2
---- /dev/null
-+++ b/pkgs/development/libraries/vulkan-utility-libraries/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, python3, vulkan-headers }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "vulkan-utility-libraries";
-+  version = "1.3.261";
-+
-+  src = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "Vulkan-Utility-Libraries";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-szkBKNcxTHMYhhHFWr5WjD91Vf/AyZaGymvlDU9ff7s=";
-+  };
-+
-+  nativeBuildInputs = [ cmake python3 ];
-+  buildInputs = [ vulkan-headers ];
-+
-+  meta = with lib; {
-+    description = "A set of utility libraries for Vulkan";
-+    homepage = "https://github.com/KhronosGroup/Vulkan-Utility-Libraries";
-+    platforms = platforms.all;
-+    license = licenses.asl20;
-+    maintainers = [];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ad17ae5b1427..c2ded3fc5a69a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25528,6 +25528,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
+   src = fetchFromGitHub {
+     owner = "KhronosGroup";
+     repo = "glslang";
+     rev = version;
+-    hash = "sha256-2i6DZA42b0s1ul6VDhjPi9lpSYvsRD8r9yiRoRfVoW0=";
++    hash = "sha256-NP5ph598YSPbpzJJUR2r+EkqFmuItxgvOSDgDaN+Swg=";
    };
-   vulkan-tools-lunarg = callPackage ../tools/graphics/vulkan-tools-lunarg { };
-+  vulkan-utility-libraries = callPackage ../development/libraries/vulkan-utility-libraries { };
-   vulkan-validation-layers = callPackage ../development/tools/vulkan-validation-layers { };
  
-   vxl = callPackage ../development/libraries/vxl { };
+-  patches = [
+-    # Fix build on Darwin
+-    # FIXME: remove for next release
+-    (fetchpatch {
+-      url = "https://github.com/KhronosGroup/glslang/commit/6a7ec4be7b8a22ab16cea0f294b5973dbcdd637a.diff";
+-      hash = "sha256-O1N62X6LZNRNHHz90TLJDbt6pDr28EI6IKMbMXcKBj8=";
+-    })
+-  ];
+-
+   # These get set at all-packages, keep onto them for child drvs
+   passthru = {
+     spirv-tools = spirv-tools;
+@@ -48,8 +38,11 @@ stdenv.mkDerivation rec {
+ 
+   # Fix the paths in .pc, even though it's unclear if these .pc are really useful.
+   postFixup = ''
+-    substituteInPlace "$out"/lib/pkgconfig/SPIRV-Tools{,-shared}.pc \
++    substituteInPlace $out/lib/pkgconfig/*.pc \
+       --replace '=''${prefix}//' '=/'
++
++    # add a symlink for backwards compatibility
++    ln -s $out/bin/glslang $out/bin/glslangValidator
+   '';
+ 
+   meta = with lib; {
