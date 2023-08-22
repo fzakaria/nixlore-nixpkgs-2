@@ -1,45 +1,37 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] iwona: use new texlive package source
-Date: Tue, 22 Aug 2023 18:23:22 +0000
-Message-ID: <250805.patch.e910132c4fb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] biber: use new texlive package source
+Date: Tue, 22 Aug 2023 18:23:23 +0000
+Message-ID: <250805.patch.5d3d8b92fd16@nixpkgs.nixlore.dev>
 In-Reply-To: <250805@nixpkgs.nixlore.dev>
 References: <250805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805/commits/e910132c4fb09c47b734f2c6d7ec93bc94d9dac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805/commits/5d3d8b92fd1696141fc798c06c98defc73139122
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/iwona/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/tools/typesetting/biber/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/fonts/iwona/default.nix b/pkgs/data/fonts/iwona/default.nix
-index 0d3944b2da106..df5569f53797a 100644
---- a/pkgs/data/fonts/iwona/default.nix
-+++ b/pkgs/data/fonts/iwona/default.nix
-@@ -1,10 +1,9 @@
- { lib, stdenvNoCC, texlive }:
+diff --git a/pkgs/tools/typesetting/biber/default.nix b/pkgs/tools/typesetting/biber/default.nix
+index bf4740802be3b..b09a4b092f9b2 100644
+--- a/pkgs/tools/typesetting/biber/default.nix
++++ b/pkgs/tools/typesetting/biber/default.nix
+@@ -1,12 +1,11 @@
+ { lib, stdenv, fetchurl, perlPackages, shortenPerlShebang, texlive }:
  
--stdenvNoCC.mkDerivation {
--  pname = "iwona";
--  version = "0.995b";
-+stdenvNoCC.mkDerivation rec {
-+  inherit (src) pname version;
+ let
+-  biberSource = lib.head (builtins.filter (p: p.tlType == "source") texlive.biber.pkgs);
++  biberSource = texlive.pkgs.biber.texsource;
+ in
  
--  src = lib.head (builtins.filter (p: p.tlType == "run") texlive.iwona.pkgs);
-+  src = texlive.pkgs.iwona;
+ perlPackages.buildPerlModule {
+-  pname = "biber";
+-  inherit (biberSource) version;
++  inherit (biberSource) pname version;
  
-   installPhase = ''
-     runHook preInstall
-@@ -20,7 +19,7 @@ stdenvNoCC.mkDerivation {
-     # "[...] GUST Font License (GFL), which is a free license, legally
-     # equivalent to the LaTeX Project Public # License (LPPL), version 1.3c or
-     # later." - GUST website
--    license = licenses.lppl13c;
-+    license = src.meta.license;
-     maintainers = with maintainers; [ siddharthist ];
-     platforms = platforms.all;
-   };
+   src = "${biberSource}/source/bibtex/biber/biblatex-biber.tar.gz";
+ 
