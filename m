@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bisect-rustc: 0.6.6 -> 0.6.7
-Date: Tue, 22 Aug 2023 21:54:45 +0000
-Message-ID: <250788.merged.1692741285@nixpkgs.nixlore.dev>
-In-Reply-To: <250788@nixpkgs.nixlore.dev>
-References: <250788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pyfibaro: 0.7.2 -> 0.7.3
+Date: Tue, 22 Aug 2023 21:55:03 +0000
+Message-ID: <250798.r1590397981@nixpkgs.nixlore.dev>
+In-Reply-To: <250798@nixpkgs.nixlore.dev>
+References: <250798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250788
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250798#pullrequestreview-1590397981
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 127b6270dfca0a253ef04c0911f587ac04aef8cf.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
