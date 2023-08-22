@@ -1,42 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.ppxlib:_0.28.0_=E2=86=92_0.30.0?=
-Date: Tue, 22 Aug 2023 06:02:22 +0000
-Message-ID: <250678.patch.df2dcf612251@nixpkgs.nixlore.dev>
-In-Reply-To: <250678@nixpkgs.nixlore.dev>
-References: <250678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.pypiserver: add pip dependency and audit tests
+Date: Tue, 22 Aug 2023 06:02:31 +0000
+Message-ID: <250679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250678/commits/df2dcf61225128b08140e75ead7a17f314941485
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250679
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/ppxlib/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
-index 75a779100a8dc..f2bad712bce76 100644
---- a/pkgs/development/ocaml-modules/ppxlib/default.nix
-+++ b/pkgs/development/ocaml-modules/ppxlib/default.nix
-@@ -3,7 +3,7 @@
-   if lib.versionAtLeast ocaml.version "4.07"
-   then if lib.versionAtLeast ocaml.version "4.08"
-   then if lib.versionAtLeast ocaml.version "4.11"
--  then "0.28.0" else "0.24.0" else "0.15.0" else "0.13.0"
-+  then "0.30.0" else "0.24.0" else "0.15.0" else "0.13.0"
- , ocaml-compiler-libs, ocaml-migrate-parsetree, ppx_derivers, stdio
- , stdlib-shims, ocaml-migrate-parsetree-2
- }:
-@@ -60,6 +60,10 @@ let param = {
-     min_version = "4.07";
-     max_version = "5.1";
-   };
-+  "0.30.0" = {
-+    sha256 = "sha256-3UpjvenSm0mBDgTXZTk3yTLxd6lByg4ZgratU6xEIRA=";
-+    min_version = "4.07";
-+  };
- }."${version}"; in
- 
- if param ? max_version && lib.versionAtLeast ocaml.version param.max_version
+This started failing (on staging) after https://github.com/NixOS/nixpkgs/pull/248866 because `pip` is a dependency of this package but is no longer present in the environment.
+
+In addition to adding it, we also add a few other missing build-time dependencies, verified that a few tests that used to fail now pass, and added a sandbox profile so that tests pass on Darwin with the sandbox enabled.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250679
+base-commit: 54fa599980499747ecb1aabf67f6f24efd0d4b9d
