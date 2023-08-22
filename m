@@ -1,38 +1,39 @@
-From: "superwhiskers" <whiskerdev@protonmail.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rakudo: 2023.06 -> 2023.08
-Date: Tue, 22 Aug 2023 21:13:27 +0000
-Message-ID: <250835.patch.02e4469bf3d5@nixpkgs.nixlore.dev>
-In-Reply-To: <250835@nixpkgs.nixlore.dev>
-References: <250835@nixpkgs.nixlore.dev>
+Subject: Build failure: haskellPackages.patch-image
+Date: Tue, 22 Aug 2023 21:15:14 +0000
+Message-ID: <250836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250835/commits/02e4469bf3d5eb191131e0d709dff0ef686c5647
-X-GitHub-Login: superwhiskers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250836
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/rakudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/interpreters/rakudo/default.nix b/pkgs/development/interpreters/rakudo/default.nix
-index fbef54290c157..db3153dc370fd 100644
---- a/pkgs/development/interpreters/rakudo/default.nix
-+++ b/pkgs/development/interpreters/rakudo/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rakudo";
--  version = "2023.06";
-+  version = "2023.08";
- 
-   src = fetchFromGitHub {
-     owner = "rakudo";
-     repo = "rakudo";
-     rev = version;
--    hash = "sha256-t+zZEokjcDXp8uuHaOHp1R9LuS0Q3CSDOWhbSFXlNaU=";
-+    hash = "sha256-wvHMyXMkI2RarmUeC8lKGgy3TNmVQsZo/3D/eS4FUrI=";
-     fetchSubmodules = true;
-   };
- 
+`haskellPackages.patch-image` cannot be built with GHC-9.4 anymore because of a GHC-9.4 bug that lets build of `llvm-tf` fail. The problem is fixed at Hackage, but it requires a major version bump of `llvm-tf`, `llvm-extra`, `llvm-dsl`, `knead`, `synthesizer-llvm`. What can I do to upgrade these?
+
+https://hydra.nixos.org/build/230970343/nixlog/1
+
+### Notify maintainers
+
+@sternenseemann @maralorn
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.0-25-amd64, Debian GNU/Linux, 11 (bullseye), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250836
