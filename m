@@ -1,49 +1,82 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {,nixos/}rkvm: init
-Date: Tue, 22 Aug 2023 16:55:22 +0000
-Message-ID: <250792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rkvm: init at 0.5.1
+Date: Tue, 22 Aug 2023 16:55:23 +0000
+Message-ID: <250792.patch.177e36be7fde@nixpkgs.nixlore.dev>
+In-Reply-To: <250792@nixpkgs.nixlore.dev>
+References: <250792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792/commits/177e36be7fde6b81ac264521b1481af6370441d1
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/htrefil/rkvm: Virtual KVM switch for Linux machines
-
-Fixes https://github.com/NixOS/nixpkgs/issues/108276
-
-#### TODO
-- [ ] hardening
-- [ ] `passwordFile`
-- [ ] autogenerate cert/key pair, `StateDirectory`
-- [X] update to rkvm 0.5.1 when it comes out (current ver is a bit broken
-- [x] nixos test (thanks @h7x4)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Lin Jian <me@linj.tech>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250792
-base-commit: 6f18106ea5b07e0242d7156728ed0864da593e28
+ pkgs/tools/misc/rkvm/default.nix | 42 ++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/tools/misc/rkvm/default.nix
+
+diff --git a/pkgs/tools/misc/rkvm/default.nix b/pkgs/tools/misc/rkvm/default.nix
+new file mode 100644
+index 0000000000000..073df38ed39a8
+--- /dev/null
++++ b/pkgs/tools/misc/rkvm/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, pkg-config
++, libevdev
++, openssl
++, makeWrapper
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rkvm";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "htrefil";
++    repo = pname;
++    rev = version;
++    hash = "sha256-3IdwBMN+VZBrcoT5vF7pF6xoNWZBn4k/jRJqADlpM7k=";
++  };
++
++  cargoHash = "sha256-/SZKJI4gMkike2m8UVzbwfMqj697A8zbJEKAnnbSx3s=";
++
++  nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook makeWrapper ];
++  buildInputs = [ libevdev ];
++
++  postInstall = ''
++    install -Dm444 -t "$out/lib/systemd/system" systemd/rkvm-*.service
++    install -Dm444 example/server.toml "$out/etc/rkvm/server.example.toml"
++    install -Dm444 example/client.toml "$out/etc/rkvm/client.example.toml"
++
++    wrapProgram $out/bin/rkvm-certificate-gen --prefix PATH : ${lib.makeBinPath [ openssl ]}
++  '';
++
++  meta = with lib; {
++    description = "Virtual KVM switch for Linux machines";
++    homepage = "https://github.com/htrefil/rkvm";
++    changelog = "https://github.com/htrefil/rkvm/releases/tag/${version}";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ ckie ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23af6b6182afc..77dae268a153d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12446,6 +12446,8 @@ with pkgs;
+ 
+   rkflashtool = callPackage ../tools/misc/rkflashtool { };
+ 
++  rkvm = callPackage ../tools/misc/rkvm { };
++
+   rkrlv2 = callPackage ../applications/audio/rkrlv2 { };
+ 
+   rmlint = callPackage ../tools/misc/rmlint {
