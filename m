@@ -1,20 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 5.9.0 -> 5.9.2
-Date: Tue, 22 Aug 2023 07:46:36 +0000
-Message-ID: <250624.c1687650861@nixpkgs.nixlore.dev>
-In-Reply-To: <250624@nixpkgs.nixlore.dev>
-References: <250624@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.ppxlib:_0.28.0_=E2=86=92_0.30.0?=
+Date: Tue, 22 Aug 2023 07:46:58 +0000
+Message-ID: <250678.r1588687136@nixpkgs.nixlore.dev>
+In-Reply-To: <250678@nixpkgs.nixlore.dev>
+References: <250678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250624#issuecomment-1687650861
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250678#pullrequestreview-1588687136
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250624` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Changes looks good, just waiting for nixpkgs-review to run before I merge
 
-- texlab
-- texlab.man
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
