@@ -1,83 +1,47 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] vulkan-validation-layers: 1.3.254 -> 1.3.261
-Date: Tue, 22 Aug 2023 17:32:38 +0000
-Message-ID: <250795.patch.670447c1a0a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] vulkan-tools: 1.3.254 -> 1.3.261
+Date: Tue, 22 Aug 2023 17:32:39 +0000
+Message-ID: <250795.patch.6c37d0f5744d@nixpkgs.nixlore.dev>
 In-Reply-To: <250795@nixpkgs.nixlore.dev>
 References: <250795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795/commits/670447c1a0a923df1becbe6a3323a325a6cffd4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795/commits/6c37d0f5744de2e0fa7e7853c058a6dff1457f47
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/Vulkan-ValidationLayers/compare/v1.3.254...v1.3.261
+Diff: https://github.com/KhronosGroup/Vulkan-Tools/compare/v1.3.254...v1.3.261
 ---
- .../vulkan-validation-layers/default.nix      | 26 ++++---------------
- 1 file changed, 5 insertions(+), 21 deletions(-)
+ pkgs/tools/graphics/vulkan-tools/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/vulkan-validation-layers/default.nix b/pkgs/development/tools/vulkan-validation-layers/default.nix
-index 2d500eb9eba4a..377f87b164531 100644
---- a/pkgs/development/tools/vulkan-validation-layers/default.nix
-+++ b/pkgs/development/tools/vulkan-validation-layers/default.nix
-@@ -14,33 +14,16 @@
- , libXrandr
- , spirv-headers
- , vulkan-headers
-+, vulkan-utility-libraries
- , wayland
- }:
+diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
+index 3f36e8abf7f97..9327bd9c9d6ed 100644
+--- a/pkgs/tools/graphics/vulkan-tools/default.nix
++++ b/pkgs/tools/graphics/vulkan-tools/default.nix
+@@ -22,13 +22,13 @@
  
- let
-   robin-hood-hashing = callPackage ./robin-hood-hashing.nix {};
--
--  # Current VVL version requires a newer spirv-headers than the latest release tag.
--  # This should hopefully not be too common and the override should be removed after
--  # the next SPIRV headers release.
--  # FIXME: if this ever becomes common, figure out a way to pull revisions directly
--  # from upstream known-good.json
--  spirv-headers' = spirv-headers.overrideAttrs(_: {
--    version = "unstable-2023-04-27";
--
--    src = fetchFromGitHub {
--      owner = "KhronosGroup";
--      repo = "SPIRV-Headers";
--      rev = "7f1d2f4158704337aff1f739c8e494afc5716e7e";
--      hash = "sha256-DHOYIZQqP5uWDYdb+vePpMBaQDOCB5Pcg8wPBMF8itk=";
--    };
--
--    postPatch = "";
--  });
- in
  stdenv.mkDerivation rec {
-   pname = "vulkan-validation-layers";
+   pname = "vulkan-tools";
 -  version = "1.3.254";
 +  version = "1.3.261";
  
-   # If we were to use "dev" here instead of headers, the setupHook would be
-   # placed in that output instead of "out".
-@@ -51,7 +34,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-ValidationLayers";
+     repo = "Vulkan-Tools";
      rev = "v${version}";
--    hash = "sha256-hh/lCXSKq8xmygVsFFOGu79DvBvBPcc1l1e5wQskK7M=";
-+    hash = "sha256-4kE3pkyYu6hnbv19fHhON+hI2HU4vLm31tNlp5fhndM=";
+-    hash = "sha256-MyYngyoIGpGu1jFN1GDm9BcFye1JRz1cN6SaZue1ZGQ=";
++    hash = "sha256-C5FVkI9F/dgIS8qp7VaOn9J2zoNLb1PnmgAemsVO6zM=";
    };
  
    nativeBuildInputs = [
-@@ -68,12 +51,13 @@ stdenv.mkDerivation rec {
-     libffi
-     libxcb
-     vulkan-headers
-+    vulkan-utility-libraries
-     wayland
-   ];
- 
-   cmakeFlags = [
-     "-DGLSLANG_INSTALL_DIR=${glslang}"
--    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers'}"
-+    "-DSPIRV_HEADERS_INSTALL_DIR=${spirv-headers}"
-     "-DROBIN_HOOD_HASHING_INSTALL_DIR=${robin-hood-hashing}"
-     "-DBUILD_LAYER_SUPPORT_FILES=ON"
+@@ -86,6 +86,7 @@ stdenv.mkDerivation rec {
+     # vulkaninfo loads libvulkan using dlopen, so we have to add it manually to RPATH
+     "-DCMAKE_INSTALL_RPATH=${libraryPath}"
      "-DPKG_CONFIG_EXECUTABLE=${pkg-config}/bin/pkg-config"
++    "-DGLSLANG_INSTALL_DIR=${glslang}"
+     # Hide dev warnings that are useless for packaging
+     "-Wno-dev"
+   ] ++ lib.optionals stdenv.isDarwin [
