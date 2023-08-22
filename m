@@ -1,46 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arkade: 0.9.23 -> 0.9.27
-Date: Tue, 22 Aug 2023 07:20:24 +0000
-Message-ID: <250695.patch.fcb461aa0f0a@nixpkgs.nixlore.dev>
-In-Reply-To: <250695@nixpkgs.nixlore.dev>
-References: <250695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.homeassistant-stubs: 2023.8.2 -> 2023.8.3
+Date: Tue, 22 Aug 2023 07:23:38 +0000
+Message-ID: <250694.c1687619470@nixpkgs.nixlore.dev>
+In-Reply-To: <250694@nixpkgs.nixlore.dev>
+References: <250694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250695/commits/fcb461aa0f0aad5e0b23cc13b7c130d4535c6ee7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250694#issuecomment-1687619470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/arkade/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 250694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
-index 9da400620c2c3..2379ba5507fab 100644
---- a/pkgs/applications/networking/cluster/arkade/default.nix
-+++ b/pkgs/applications/networking/cluster/arkade/default.nix
-@@ -7,20 +7,20 @@
- 
- buildGoModule rec {
-   pname = "arkade";
--  version = "0.9.23";
-+  version = "0.9.27";
- 
-   src = fetchFromGitHub {
-     owner = "alexellis";
-     repo = "arkade";
-     rev = version;
--    sha256 = "sha256-opq6XurS3hWI7U3fukTy2VdxxVJAO16mCjd6CZyAJ1w=";
-+    sha256 = "sha256-PVnUfDUj2CazmvNZbRuHUIiP6Ta+3x6aeDSowgzAhiU=";
-   };
- 
-   CGO_ENABLED = 0;
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  vendorHash = "sha256-cI/Q6eeLw3oJtEHNcFvl5nq+x4dSJUDI/BdLkMzkncs=";
-+  vendorHash = "sha256-uByv18e9fLALWoXc8hD4HGv8DFRJejCyzD8tjU5FQn0=";
- 
-   # Exclude pkg/get: tests downloading of binaries which fail when sandbox=true
-   subPackages = [
+  2 packages built:
+
+- python311Packages.homeassistant-stubs
+- python311Packages.homeassistant-stubs.dist
