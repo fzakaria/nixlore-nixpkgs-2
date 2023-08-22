@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mdformat-beautysh: add missing input
-Date: Tue, 22 Aug 2023 09:53:36 +0000
-Message-ID: <248677.c1687861067@nixpkgs.nixlore.dev>
-In-Reply-To: <248677@nixpkgs.nixlore.dev>
-References: <248677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.texlive.fixedHashes: init
+Date: Tue, 22 Aug 2023 10:10:37 +0000
+Message-ID: <248746.r1589075618@nixpkgs.nixlore.dev>
+In-Reply-To: <248746@nixpkgs.nixlore.dev>
+References: <248746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248677#issuecomment-1687861067
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248746#pullrequestreview-1589075618
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.mdformat-beautysh
-- python310Packages.mdformat-beautysh.dist
-- python311Packages.mdformat-beautysh
-- python311Packages.mdformat-beautysh.dist
+Reviewed-by: apfelkuchen6 <apfelkuchen6@users.noreply.github.com>
