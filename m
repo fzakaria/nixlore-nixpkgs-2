@@ -1,40 +1,60 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.aioambient: clean up build dependency constraints
-Date: Tue, 22 Aug 2023 06:30:41 +0000
-Message-ID: <250687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.aioambient: clean up build dependency constraints
+Date: Tue, 22 Aug 2023 06:30:42 +0000
+Message-ID: <250687.patch.4871dd06865c@nixpkgs.nixlore.dev>
+In-Reply-To: <250687@nixpkgs.nixlore.dev>
+References: <250687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250687/commits/4871dd06865c33f5fab71e41482a40a2f22195f3
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-After https://github.com/NixOS/nixpkgs/pull/248866, we need to clean up the build dependencies in this project. (It asks for `setuptools`, `wheel`, and `poetry` but only needs `poetry-core`.)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250687
-base-commit: 6c681469cbed646f0e009086ec24fc16ab39c374
+ .../python-modules/aioambient/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aioambient/default.nix b/pkgs/development/python-modules/aioambient/default.nix
+index 15d3d7ae5617d..d907014a169d8 100644
+--- a/pkgs/development/python-modules/aioambient/default.nix
++++ b/pkgs/development/python-modules/aioambient/default.nix
+@@ -3,6 +3,7 @@
+ , aresponses
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , poetry-core
+ , pytest-aiohttp
+ , pytest-asyncio
+@@ -27,6 +28,20 @@ buildPythonPackage rec {
+     hash = "sha256-ar2UGSlVukMD5EZsEn7TFfIOovaI+B3Ym+UeGo95oks=";
+   };
+ 
++  patches = [
++    # This patch removes references to setuptools and wheel that are no longer
++    # necessary and changes poetry to poetry-core, so that we don't need to add
++    # unnecessary nativeBuildInputs.
++    #
++    #   https://github.com/bachya/aioambient/pull/295
++    #
++    (fetchpatch {
++      name = "clean-up-build-dependencies.patch";
++      url = "https://github.com/bachya/aioambient/commit/fa21a2e82678a231a73c8a1153032980926f4c35.patch";
++      hash = "sha256-RLRbHmaR2A8MNc96WHx0L8ccyygoBUaOulAuRJkFuUM=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace 'websockets = ">=11.0.1"' 'websockets = "*"'
+@@ -43,6 +58,8 @@ buildPythonPackage rec {
+     websockets
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aresponses
+     pytest-aiohttp
