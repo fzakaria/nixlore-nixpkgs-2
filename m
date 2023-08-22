@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaphor: fix double wrapping
-Date: Tue, 22 Aug 2023 17:48:26 +0000
-Message-ID: <250475.r1590009777@nixpkgs.nixlore.dev>
-In-Reply-To: <250475@nixpkgs.nixlore.dev>
-References: <250475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-doctor: use poetry-dynamic-versioning like upstream
+Date: Tue, 22 Aug 2023 17:50:08 +0000
+Message-ID: <250111.merged.1692726608@nixpkgs.nixlore.dev>
+In-Reply-To: <250111@nixpkgs.nixlore.dev>
+References: <250111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250475#pullrequestreview-1590009777
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250111
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+Merged into master as 098b9921f82b5cfdd5c6e157eee167c0c92e726c.
