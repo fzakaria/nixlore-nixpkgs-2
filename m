@@ -1,27 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "JaviMerino" <JaviMerino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrgb: 0.8 -> 0.9
-Date: Tue, 22 Aug 2023 05:33:44 +0000
-Message-ID: <250358.rc1300963199@nixpkgs.nixlore.dev>
-In-Reply-To: <250358.patch.eb96603c38a7@nixpkgs.nixlore.dev>
-References: <250358@nixpkgs.nixlore.dev> <250358.patch.eb96603c38a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guilt: init at 0.37-rc1
+Date: Tue, 22 Aug 2023 05:49:03 +0000
+Message-ID: <250204.c1687480143@nixpkgs.nixlore.dev>
+In-Reply-To: <250204@nixpkgs.nixlore.dev>
+References: <250204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250358#discussion_r1300963199
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250204#issuecomment-1687480143
+X-GitHub-Login: JaviMerino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix b/pkgs/applications/misc/openrgb-plugins/hardwaresync/default.nix
-> @@ -14,28 +14,15 @@
-> [...]
->      repo = "OpenRGBHardwareSyncPlugin";
->      rev = "release_${version}";
-> -    hash = "sha256-P+IitP8pQLUkBdMfcNw4fOggqyFfg6lNlnSfUGjddzo=";
-> +    hash = "sha256-3sQFiqmXhuavce/6v3XBpp6PAduY7t440nXfbfCX9a0=";
->    };
->  
-> -  patches = [
-> -    (fetchpatch {
-
-`fetchpatch` is unused now, remove it from the inputs
+Converted to draft as it needs work: the testsuite fails on x86_64-darwin: https://logs.ofborg.org/?key=nixos/nixpkgs.250204&attempt_id=dc0967cd-0f66-47a9-9493-779c5fc14f2b
