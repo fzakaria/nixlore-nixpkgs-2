@@ -1,49 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: 0.3.77 -> 0.3.78, fix passthru.tests
-Date: Tue, 22 Aug 2023 17:00:17 +0000
-Message-ID: <250793.patch.6f246e043027@nixpkgs.nixlore.dev>
-In-Reply-To: <250793@nixpkgs.nixlore.dev>
-References: <250793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash: 1.17.0 -> 1.18.0
+Date: Tue, 22 Aug 2023 17:02:39 +0000
+Message-ID: <250659.c1688591479@nixpkgs.nixlore.dev>
+In-Reply-To: <250659@nixpkgs.nixlore.dev>
+References: <250659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250793/commits/6f246e0430278a9fbbe3f450529f8a07b296acce
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250659#issuecomment-1688591479
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 250659` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 08b92288e5447..941d4da56894b 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -75,7 +75,7 @@ let
- 
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.77";
-+    version = "0.3.78";
- 
-     outputs = [
-       "out"
-@@ -93,7 +93,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-dRAo/GzWvXKVCGLM12YyTQmgXHEYn3QbOyaZKmlqTYY=";
-+      sha256 = "sha256-tiVuab8kugp9ZOKL/m8uZQps/pcrVihwB3rRf6SGuzc=";
-     };
- 
-     patches = [
-@@ -221,7 +221,7 @@ let
-       moveToOutput "bin/pw-jack" "$jack"
-     '';
- 
--    passthru.tests = nixosTests.installed-tests.pipewire;
-+    passthru.tests.installed-tests = nixosTests.installed-tests.pipewire;
- 
-     meta = with lib; {
-       description = "Server and user space API to deal with multimedia pipelines";
+  2 packages built:
+
+- clash
+- clash-verge
