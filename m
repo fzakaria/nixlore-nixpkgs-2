@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cudaPackages.autoAddOpenGLRunpathHook: fix to skip unsupported
-Date: Tue, 22 Aug 2023 00:20:11 +0000
-Message-ID: <245789.c1687232029@nixpkgs.nixlore.dev>
-In-Reply-To: <245789@nixpkgs.nixlore.dev>
-References: <245789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grub: Add submenu for each generation with specialisation
+Date: Tue, 22 Aug 2023 03:03:55 +0000
+Message-ID: <245739.c1687345106@nixpkgs.nixlore.dev>
+In-Reply-To: <245739@nixpkgs.nixlore.dev>
+References: <245739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245789#issuecomment-1687232029
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245739#issuecomment-1687345106
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/NixOS/nixpkgs/commit/03e72e46cbbde146046bbc85fca41e90bcebad57 seems to have introduced a regression, affecting pytorchWithCuda&c:
-
-this is also a good usecase for us having a GPU-enabled test suite 🤔
+Thanks a lot! Procrastinating doing a thing paid off once again ;)
