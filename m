@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpressPackages: add plugin translations
-Date: Sun, 06 Aug 2023 21:03:16 +0000
-Message-ID: <195953.closed.1691355796@nixpkgs.nixlore.dev>
-In-Reply-To: <195953@nixpkgs.nixlore.dev>
-References: <195953@nixpkgs.nixlore.dev>
+Subject: Re: Kolide launcher
+Date: Tue, 22 Aug 2023 11:30:36 +0000
+Message-ID: <195965.c1688008245@nixpkgs.nixlore.dev>
+In-Reply-To: <195965@nixpkgs.nixlore.dev>
+References: <195965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195953
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195965#issuecomment-1688008245
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+cc @Taneb 
+
+https://github.com/NixOS/nixpkgs/issues/193673#issuecomment-1279013344
