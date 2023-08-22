@@ -1,47 +1,39 @@
 From: "Tom Westerhout" <14264576+twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] arrayfire: use plain callPackage instead of darwin.apple_sdk_11_0.callPackage
-Date: Tue, 22 Aug 2023 12:06:02 +0000
-Message-ID: <250753.patch.4dc3266a3b67@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] arrayfire: 3.9.0-pre -> 3.9.0
+Date: Tue, 22 Aug 2023 12:06:03 +0000
+Message-ID: <250753.patch.8fc2536265bd@nixpkgs.nixlore.dev>
 In-Reply-To: <250753@nixpkgs.nixlore.dev>
 References: <250753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250753/commits/4dc3266a3b6770ef2859152536209d95a7e879ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250753/commits/8fc2536265bd4a887a406fe11793e691f8e76b6e
 X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/forge/default.nix | 4 ++++
- pkgs/top-level/all-packages.nix              | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/arrayfire/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/forge/default.nix b/pkgs/development/libraries/forge/default.nix
-index 5497aec839ede..c5fe5dcc9af10 100644
---- a/pkgs/development/libraries/forge/default.nix
-+++ b/pkgs/development/libraries/forge/default.nix
-@@ -48,6 +48,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
+index 269b5a4e950a3..e957eed1c6d47 100644
+--- a/pkgs/development/libraries/arrayfire/default.nix
++++ b/pkgs/development/libraries/arrayfire/default.nix
+@@ -40,13 +40,13 @@ assert blas.isILP64 == false;
  
-   nativeBuildInputs = [
-     cmake
-+    # ArrayFire have their own CMake functions for downloading the
-+    # dependencies, and it uses git. Even though we bypass that system by
-+    # downloading the dependencies beforehand, CMake files still invoke git for
-+    # checking...
-     git
-     pkg-config
-   ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4df715fd30296..67d4ffda063e0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20548,7 +20548,7 @@ with pkgs;
+ stdenv.mkDerivation rec {
+   pname = "arrayfire";
+-  version = "3.9.0-pre";
++  version = "3.9.0";
  
-   armadillo = callPackage ../development/libraries/armadillo { };
- 
--  arrayfire = darwin.apple_sdk_11_0.callPackage ../development/libraries/arrayfire {
-+  arrayfire = callPackage ../development/libraries/arrayfire {
-     cudaPackages = cudaPackages_12;
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+-    rev = "d2a66367d859cdb554f2374e29d39c88d5fff978";
+-    hash = "sha256-9r1w0U9MvhduHwBpEWpqkrQPawd94EY3FAqSJghi09I=";
++    rev = "v3.9.0";
++    hash = "sha256-80fxdkaeAQ5u0X/UGPaI/900cdkZ/vXNcOn5tkZ+C3Y=";
    };
  
+   # We cannot use the clfft from Nixpkgs because ArrayFire maintain a fork
