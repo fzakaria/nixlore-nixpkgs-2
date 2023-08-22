@@ -1,15 +1,15 @@
 From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] Merge pull request #248115 from yu-re-ka/element-23-05
-Date: Tue, 22 Aug 2023 07:32:20 +0000
-Message-ID: <250698.patch.e00a6f5e7422@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] Merge pull request #238257 from NixOS/backport-233035-to-release-23.05
+Date: Tue, 22 Aug 2023 07:32:21 +0000
+Message-ID: <250698.patch.16620fb00910@nixpkgs.nixlore.dev>
 In-Reply-To: <250698@nixpkgs.nixlore.dev>
 References: <250698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698/commits/e00a6f5e742206ad50686b158003bfa4bfb83888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698/commits/16620fb0091042f6bb704be8f3ac07d31c907139
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e00a6f5e742206ad50686b158003bfa4bfb83888 is a merge and has no patch of its own.]
+[nixlore: commit 16620fb0091042f6bb704be8f3ac07d31c907139 is a merge and has no patch of its own.]
