@@ -1,27 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pip: generate and install man pages
-Date: Tue, 22 Aug 2023 07:41:35 +0000
-Message-ID: <250398.rc1301164140@nixpkgs.nixlore.dev>
-In-Reply-To: <250398.patch.b1c95fb84337@nixpkgs.nixlore.dev>
-References: <250398@nixpkgs.nixlore.dev> <250398.patch.b1c95fb84337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.2.13 -> 1.3
+Date: Tue, 22 Aug 2023 07:42:29 +0000
+Message-ID: <250131.c1687645112@nixpkgs.nixlore.dev>
+In-Reply-To: <250131@nixpkgs.nixlore.dev>
+References: <250131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250398#discussion_r1301164140
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250131#issuecomment-1687645112
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-> @@ -36,14 +43,48 @@ buildPythonPackage rec {
-> [...]
-> +    "out"
-> +    "man"
->    ];
->  
-> +  postBuild = ''
-> +    cd docs
-> +    # remove intersphinx extension as it reaches out to the internet and is not needed for man page generation
-> +    sed -i '/"sphinx.ext.intersphinx",/d' html/conf.py
+Both fixes reached `staging`. Rebased the branch against `staging`.
 
-Reading [the file](https://github.com/pypa/pip/blob/23.2.1/docs/html/conf.py) now, it should be safe, or even safer to use `substituteInPlace`. This way you'd at least get a warning in the future when the substitution doesn't apply anymore.
+I tried to build a few thousands of packages with direct `zlib` dependency and saw no failures so far.
+
+We could do one of two things:
+1. just merge it to `staging` (ready)
+2. have a hydra jobset (should wait for fixes to reach `master` and then rebase again)
