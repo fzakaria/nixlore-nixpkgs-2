@@ -1,38 +1,29 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.afdko: add ninja build dependency
-Date: Tue, 22 Aug 2023 06:11:51 +0000
-Message-ID: <250681.patch.9766bfa42940@nixpkgs.nixlore.dev>
-In-Reply-To: <250681@nixpkgs.nixlore.dev>
-References: <250681@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_telegram-desktop_4.8.4_=E2=86=92_4.9.1?=
+Date: Tue, 22 Aug 2023 06:14:32 +0000
+Message-ID: <250682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250681/commits/9766bfa42940acd4f12efc1a5c5cad284238e5ff
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250682
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/afdko/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+- Package name: telegram-desktop
+- Latest released version: 4.9.1
 
-diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
-index dc14fdf51ac61..214a85f8c9152 100644
---- a/pkgs/development/python-modules/afdko/default.nix
-+++ b/pkgs/development/python-modules/afdko/default.nix
-@@ -23,6 +23,7 @@
- , setuptools-scm
- , scikit-build
- , cmake
-+, ninja
- , antlr4_9
- , libxml2
- , pytestCheckHook
-@@ -47,6 +48,7 @@ buildPythonPackage rec {
-     setuptools-scm
-     scikit-build
-     cmake
-+    ninja
-   ];
- 
-   buildInputs = [
+- Current version on the unstable channel: 4.8.4
+- Current version on the stable/release channel: 4.8.4
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@NickCao
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250682
