@@ -1,79 +1,64 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] listmonk: 2.2.0 -> 2.5.1
-Date: Tue, 22 Aug 2023 21:51:53 +0000
-Message-ID: <250843.patch.4e9874aaa6f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] listmonk: revamp the tests
+Date: Tue, 22 Aug 2023 21:51:54 +0000
+Message-ID: <250843.patch.b4658cada308@nixpkgs.nixlore.dev>
 In-Reply-To: <250843@nixpkgs.nixlore.dev>
 References: <250843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250843/commits/4e9874aaa6f9d065e17bdf774abeb2cd26973da7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250843/commits/b4658cada308e81fb3a39ba4f9b8aec6786967c2
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was impossible to package further versions before
-because listmonk upstream was using a very EOL Go version.
+Previously, the transactional template was in id=2.
+It is now id=3.
 
-I was waiting for upstream to bump this, but it didn't happen, so I take
-the matters in my hand.
-
-Hopefully, the upstream PR will be accepted.
+I moved a bit the code to improve the ability to load templates and subscribers properly.
+I am planning to upstream `type` for templates API request so we can easily filter out
+and select the accordingly template.
 ---
- pkgs/servers/mail/listmonk/default.nix  | 15 +++++++++++----
- pkgs/servers/mail/listmonk/frontend.nix |  4 ++--
- 2 files changed, 13 insertions(+), 6 deletions(-)
+ nixos/tests/listmonk.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/mail/listmonk/default.nix b/pkgs/servers/mail/listmonk/default.nix
-index 97ec1924c2a83..7e55fde4504eb 100644
---- a/pkgs/servers/mail/listmonk/default.nix
-+++ b/pkgs/servers/mail/listmonk/default.nix
-@@ -1,17 +1,24 @@
--{ lib, buildGoModule, fetchFromGitHub, callPackage, stuffbin, nixosTests }:
-+{ lib, buildGoModule, fetchFromGitHub, callPackage, stuffbin, nixosTests, fetchpatch }:
+diff --git a/nixos/tests/listmonk.nix b/nixos/tests/listmonk.nix
+index 91003653c09ed..938c36026a7f8 100644
+--- a/nixos/tests/listmonk.nix
++++ b/nixos/tests/listmonk.nix
+@@ -42,20 +42,27 @@ import ./make-test-python.nix ({ lib, ... }: {
+     machine.wait_for_open_port(9000)
+     machine.succeed("[[ -f /var/lib/listmonk/.db_settings_initialized ]]")
  
- buildGoModule rec {
-   pname = "listmonk";
--  version = "2.2.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "knadh";
-     repo = "listmonk";
-     rev = "v${version}";
--    sha256 = "sha256-dtIM0dkr8y+GbyCqrBlR5VRq6qMiZdmQyFvIoVY1eUg=";
-+    sha256 = "sha256-gCnIblc83CmG1auvYYxqW/xBl6Oy1KHGkqSY/3yIm3I=";
-   };
- 
--  vendorSha256 = "sha256-qeBuDM3REUxgu3ty02d7qsULH04USE0JUvBrtVnW8vg=";
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/knadh/listmonk/pull/1479.patch";
-+      hash = "sha256-SYACM8r+NgeSWn9VJV4+wkm+6s/MhNGwn5zyc2tw7FU=";
-+    })
-+  ];
++    assert json.loads(machine.succeed(generate_listmonk_request("GET", 'health')))['data'], 'Health endpoint returned unexpected value'
 +
-+  vendorSha256 = "sha256-0sgC1+ueZTUCP+7JwI/OKLktfMHQq959GEk1mC0TQgE=";
++    # A sample subscriber is guaranteed to exist at install-time
++    # A sample transactional template is guaranteed to exist at install-time
++    subscribers = json.loads(machine.succeed(generate_listmonk_request('GET', "subscribers")))['data']['results']
++    templates = json.loads(machine.succeed(generate_listmonk_request('GET', "templates")))['data']
++    tx_template = templates[2]
++
+     # Test transactional endpoint
+-    # subscriber_id=1 is guaranteed to exist at install-time
+-    # template_id=2 is guaranteed to exist at install-time and is a transactional template (1 is a campaign template).
+-    machine.succeed(
+-      generate_listmonk_request('POST', 'tx', data={'subscriber_id': 1, 'template_id': 2})
+-    )
+-    assert 'Welcome John Doe' in machine.succeed(
++    print(machine.succeed(
++      generate_listmonk_request('POST', 'tx', data={'subscriber_id': subscribers[0]['id'], 'template_id': tx_template['id']})
++    ))
++
++    assert 'Welcome Anon Doe' in machine.succeed(
+         "curl --fail http://localhost:8025/api/v2/messages"
+-    )
++    ), "Failed to find Welcome John Doe inside the messages API endpoint"
  
-   nativeBuildInputs = [
-     stuffbin
-diff --git a/pkgs/servers/mail/listmonk/frontend.nix b/pkgs/servers/mail/listmonk/frontend.nix
-index 81e5afa8fd96c..1e5cccc36415a 100644
---- a/pkgs/servers/mail/listmonk/frontend.nix
-+++ b/pkgs/servers/mail/listmonk/frontend.nix
-@@ -5,13 +5,13 @@
+     # Test campaign endpoint
+     # Based on https://github.com/knadh/listmonk/blob/174a48f252a146d7e69dab42724e3329dbe25ebe/cmd/campaigns.go#L549 as docs do not exist.
+     campaign_data = json.loads(machine.succeed(
+-      generate_listmonk_request('POST', 'campaigns/1/test', data={'template_id': 1, 'subscribers': ['john@example.com'], 'name': 'Test', 'subject': 'NixOS is great', 'lists': [1], 'messenger': 'email'})
++      generate_listmonk_request('POST', 'campaigns/1/test', data={'template_id': templates[0]['id'], 'subscribers': ['john@example.com'], 'name': 'Test', 'subject': 'NixOS is great', 'lists': [1], 'messenger': 'email'})
+     ))
  
- yarn2nix-moretea.mkYarnPackage rec {
-   pname = "listmonk-frontend";
--  version = "2.2.0";
-+  version = "2.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "knadh";
-     repo = "listmonk";
-     rev = "v${version}";
--    sha256 = "sha256-dtIM0dkr8y+GbyCqrBlR5VRq6qMiZdmQyFvIoVY1eUg=";
-+    sha256 = "sha256-gCnIblc83CmG1auvYYxqW/xBl6Oy1KHGkqSY/3yIm3I=";
-   };
- 
-   packageJSON = ./package.json;
+     assert campaign_data['data']  # This is a boolean asserting if the test was successful or not: https://github.com/knadh/listmonk/blob/174a48f252a146d7e69dab42724e3329dbe25ebe/cmd/campaigns.go#L626
