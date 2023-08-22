@@ -1,54 +1,33 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] python3.pkgs.scipy: Fix some issues in update script
-Date: Tue, 22 Aug 2023 14:59:52 +0000
-Message-ID: <250778.patch.854302c4e666@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] python3.pkgs.scipy: 1.11.1 -> 1.11.2
+Date: Tue, 22 Aug 2023 14:59:53 +0000
+Message-ID: <250778.patch.bc1fea42cafc@nixpkgs.nixlore.dev>
 In-Reply-To: <250778@nixpkgs.nixlore.dev>
 References: <250778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250778/commits/854302c4e666a3648f974d288e7a2bf3d79f953a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250778/commits/bc1fea42cafcd99b6fa4b2896ec27470073c8e96
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scipy/default.nix | 4 +---
- pkgs/development/python-modules/scipy/update.sh   | 8 +++++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/scipy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 40448fc878970..ad5b032d0a438 100644
+index ad5b032d0a438..5f9e5017739d2 100644
 --- a/pkgs/development/python-modules/scipy/default.nix
 +++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -33,9 +33,7 @@ let
-   #
+@@ -34,8 +34,8 @@ let
    #     nix-shell maintainers/scripts/update.nix --argstr package python3.pkgs.scipy
    #
--  # Even if you do update these hashes manually, don't change their base
--  # (base16 or base64), because the update script uses sed regexes to replace
--  # them with the updated hashes.
-+  # The update script uses sed regexes to replace them with the updated hashes.
-   version = "1.11.1";
-   srcHash = "sha256-bgnYXe3EhzL7+Gfriz1cXCl2eYQJ8zF+rcIwHyZR8bQ=";
+   # The update script uses sed regexes to replace them with the updated hashes.
+-  version = "1.11.1";
+-  srcHash = "sha256-bgnYXe3EhzL7+Gfriz1cXCl2eYQJ8zF+rcIwHyZR8bQ=";
++  version = "1.11.2";
++  srcHash = "sha256-7FE740/yKUXtujVX60fQB/xvCZFfV69FRihvSi6+UWo=";
    datasetsHashes = {
-diff --git a/pkgs/development/python-modules/scipy/update.sh b/pkgs/development/python-modules/scipy/update.sh
-index b0d6e2da4f41d..c6b3dca491864 100755
---- a/pkgs/development/python-modules/scipy/update.sh
-+++ b/pkgs/development/python-modules/scipy/update.sh
-@@ -16,10 +16,12 @@ if grep -q 'version = "'$version $fname; then
-     echo "Current version $version is the latest available, will update only datasets' hashes (don't take long)"
- else
-     echoerr got version $version
--    sed -i -E 's/(version = ).*=/\1'$version'/g' $fname
-+    sed -i -E 's/(version = ").*(";)/\1'$version'\2/g' $fname
-+    # Verify the sed command above did not fail
-+    grep -q $version $fname
-     # Update srcHash
--    srcHash='"sha256-'$(nix-prefetch-github scipy scipy --rev v${version} --fetch-submodules | jq --raw-output .sha256)'"'
--    sed -i 's/srcHash = .*=";/srcHash = '$srcHash';/g' $fname
-+    srcHash="$(nix-prefetch-github scipy scipy --rev v${version} --fetch-submodules | jq --raw-output .hash)"
-+    sed -i -E 's#(srcHash = ").*(";)#\1'$srcHash'\2#g' $fname
- fi
- 
- for d in $datasets; do
+     ascent = "1qjp35ncrniq9rhzb14icwwykqg2208hcssznn3hz27w39615kh3";
+     ecg = "1bwbjp43b7znnwha5hv6wiz3g0bhwrpqpi75s12zidxrbwvd62pj";
