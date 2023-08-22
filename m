@@ -1,17 +1,20 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openrgb: 0.8 -> 0.9
-Date: Tue, 22 Aug 2023 20:15:22 +0000
-Message-ID: <250358.r1590260676@nixpkgs.nixlore.dev>
-In-Reply-To: <250358@nixpkgs.nixlore.dev>
-References: <250358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.11.11 -> 0.12.0
+Date: Tue, 22 Aug 2023 20:19:37 +0000
+Message-ID: <250413.c1688867296@nixpkgs.nixlore.dev>
+In-Reply-To: <250413@nixpkgs.nixlore.dev>
+References: <250413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250358#pullrequestreview-1590260676
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250413#issuecomment-1688867296
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 250413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please squash 9dc89cabff69f37572748392dc39afc64a93c5ef into 54efcebf9b65f6b6f53910ef55e897f48083e9d7
+  2 packages built:
+
+- scli
+- signal-cli
