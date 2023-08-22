@@ -1,93 +1,85 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.pixel-font-builder: init at 0.0.10
-Date: Tue, 22 Aug 2023 18:18:57 +0000
-Message-ID: <250803.patch.ca98c93050b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] ark-pixel-font: init at 2023.08.15
+Date: Tue, 22 Aug 2023 18:18:58 +0000
+Message-ID: <250803.patch.a0520c4483c6@nixpkgs.nixlore.dev>
 In-Reply-To: <250803@nixpkgs.nixlore.dev>
 References: <250803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/ca98c93050b20d92248cb49efebeee54420b39da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/a0520c4483c6b9bd3d115fd05500c9d0e2b977ec
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pixel-font-builder/default.nix            | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pixel-font-builder/default.nix
+ pkgs/by-name/ar/ark-pixel-font/package.nix | 60 ++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/ar/ark-pixel-font/package.nix
 
-diff --git a/pkgs/development/python-modules/pixel-font-builder/default.nix b/pkgs/development/python-modules/pixel-font-builder/default.nix
+diff --git a/pkgs/by-name/ar/ark-pixel-font/package.nix b/pkgs/by-name/ar/ark-pixel-font/package.nix
 new file mode 100644
-index 0000000000000..d541cd00dc5ab
+index 0000000000000..f5ffd4f9b2c6e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pixel-font-builder/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/ar/ark-pixel-font/package.nix
+@@ -0,0 +1,60 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
++, python3Packages
++, fetchFromGitHub
 +, nix-update-script
-+, hatch-vcs
-+, hatchling
-+, bdffont
-+, brotli
-+, fonttools
-+, pypng
++, ...
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pixel-font-builder";
-+  version = "0.0.10";
++python3Packages.buildPythonPackage rec {
++  pname = "ark-pixel-font";
++  version = "2023.08.15";
 +
-+  disabled = pythonOlder "3.11";
-+
-+  src = fetchPypi {
-+    pname = "pixel_font_builder";
-+    inherit version;
-+    hash = "sha256-evLsNRSC9sPZfhNc8tYbZ/bIrBxSbLuiGRD3ld7Jkbo=";
++  src = fetchFromGitHub {
++    owner = "TakWolf";
++    repo = pname;
++    rev = version;
++    hash = "sha256-Qaa3uuMCPrRG0wo2AGU0v+fonY1c/KuQYTGoyvITcio=";
 +  };
 +
-+  format = "pyproject";
++  format = "other";
 +
-+  nativeBuildInputs = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  nativeBuildInputs = with python3Packages; [
++    pixel-font-builder
++    unidata-blocks
++    character-encoding-utils
 +    pypng
++    pillow
++    beautifulsoup4
++    jinja2
++    gitpython
 +  ];
 +
-+  propagatedBuildInputs = [
-+    bdffont
-+    brotli
-+    fonttools
-+  ];
++  buildPhase = ''
++    runHook preBuild
++
++    python build.py
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 build/outputs/*.bdf -t $out/share/fonts/bdf
++    install -Dm444 build/outputs/*.otf -t $out/share/fonts/opentype
++    install -Dm444 build/outputs/*.ttf -t $out/share/fonts/truetype
++    install -Dm444 build/outputs/*.woff2 -t $out/share/fonts/woff2
++
++    runHook postInstall
++  '';
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    homepage = "https://github.com/TakWolf/pixel-font-builder";
-+    description = "A library that helps create pixel style fonts";
-+    platforms = lib.platforms.all;
-+    license = lib.licenses.mit;
++    description = "Open source pan-CJK pixel font";
++    homepage = "https://ark-pixel-font.takwolf.com/";
++    license = lib.licenses.ofl;
 +    maintainers = with lib.maintainers; [ h7x4 ];
++    platforms = lib.platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 94fa5ed4ab1bd..f92b3855070be 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9123,6 +9123,8 @@ self: super: with self; {
- 
-   pixelmatch = callPackage ../development/python-modules/pixelmatch { };
- 
-+  pixel-font-builder = callPackage ../development/python-modules/pixel-font-builder { };
-+
-   pixel-ring = callPackage ../development/python-modules/pixel-ring { };
- 
-   pjsua2 = (toPythonModule (pkgs.pjsip.override {
