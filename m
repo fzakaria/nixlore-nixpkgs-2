@@ -1,23 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.2.5 -> 0.3.1
-Date: Tue, 22 Aug 2023 21:37:16 +0000
-Message-ID: <250565.c1688964923@nixpkgs.nixlore.dev>
-In-Reply-To: <250565@nixpkgs.nixlore.dev>
-References: <250565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qradiolink: 0.8.9-1 -> 0.8.10-1
+Date: Tue, 22 Aug 2023 21:39:54 +0000
+Message-ID: <250827.c1688967552@nixpkgs.nixlore.dev>
+In-Reply-To: <250827@nixpkgs.nixlore.dev>
+References: <250827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250565#issuecomment-1688964923
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250827#issuecomment-1688967552
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @9p4 !
-It works fine now !
+Result of `nixpkgs-review pr 250827` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Only problem: it spams the following error:
-```
-(missioncenter:31136): MissionCenter::SysInfo-CRITICAL **: 23:36:16.938: Gatherer is no longer running: (Unknown, 127). Restarting...
-sh: line 1: missioncenter-gatherer: command not found
-```
-However, the data is properly displayed and updated in the application, so maybe we should not bother...
+  1 package built:
+
+- qradiolink
