@@ -1,53 +1,33 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Tue, 22 Aug 2023 16:53:13 +0000
-Message-ID: <240498.c1688579266@nixpkgs.nixlore.dev>
+Date: Tue, 22 Aug 2023 19:34:26 +0000
+Message-ID: <240498.c1688812206@nixpkgs.nixlore.dev>
 In-Reply-To: <240498@nixpkgs.nixlore.dev>
 References: <240498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#issuecomment-1688579266
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#issuecomment-1688812206
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> Personally, I'd like to see this merged sooner rather than later,
+
+☝🏻 ☝🏻 ☝🏻 
+
 > if we go through with this, part of the critical path for CUDA packaging will live outside of nixpkgs... are we ok with that?
 
-Good question!
+First of all, this is more like an automation or code-generation tool to simplify the maintenance, I wouldn't call it "critical". Sort of like poetry2nix or nix-update (also live out-of-tree) only it's nvidia2nix. Bash, for that matter, is more critical to us and isn't maintained in-tree. Once we've generated these augmented manifests, the users don't even need to know the tool was ever involved, unless maybe they look to override something. I also like that the the tool being under Connor's account it's easier to treat it as a blackbox: I was about to complain about pydantic being to heavy, but now that it's isolated I literally don't care.
 
-To me, the answer is yes -- if doing so provides us with added value which isn't outweighed by the downside.
+> unless maybe they look to override something
 
-I think that split outputs are well worth this maintenance cost, and that having the code outside Nixpkgs provides us with an opportunity to iterate more quickly than we might otherwise.
+Now that's an important use-case we may be damaging and which we maybe want to handle later. I suspect these extra jsons may make it harder to diverge (as in, using overlays and overrides) from the nixpkgs tree
 
-@Samuela @SomeoneSerge what are your thoughts on the following? Personally, I'd like to see this merged sooner rather than later, as it's hung out in review for some time (understandable given the size and scope of the PR).
+> having the source on my personal account (@ConnorBaker) instead of a company account (https://github.com/tweag) or the community account (https://github.com/nix-community)?
 
-#### Followup Questions
+If the script sticks around and evolves further maybe we can look into moving it to some organization's namespace, for better consolidation and discoverability. Otherwise, I don't a even a bit mind you having it under yours, as long as it's permissively licensed and fork-able 🤷🏻 
 
-How comfortable are we with:
+###### To conclude,
 
-1. having the source for `cuda-redist-find-features` out-of-tree?
-2. having the source on my personal account (@ConnorBaker) instead of a company account (@Tweag) or the community account (@nix-community)?
-3. introducing code to bring about more features?
-
-#### My Thoughts
-
-> 1. having the source for `cuda-redist-find-features` out-of-tree?
-
-I'm vaguely concerned by the fact that, as it is out-of-tree, it is not subject to the same review process as the rest of nixpkgs
-
-However, I think that the code is simple enough that this is not a major concern.
-
-I *am* concerned that it is not subject to the same CI as the rest of nixpkgs. I think that a combination of having CI run on the `cuda-redist-find-features` repo and including a derivation for `cuda-redist-find-features` in nixpkgs would be a good solution to this.
-
-> 2. having the source on my personal account (@ConnorBaker) instead of a company account (@Tweag) or the community account (@nix-community)?
-
-I have no issue with transferring ownership elsewhere :)
-
-> 3. introducing code to bring about more features?
-
-Without use of IFD, I don't know how else to do some of the things I've done or planned.
-
-As an example of future work, I think it'd be neat if we were able to scan the redistributable libraries to find out what overrides they'll need, ahead of time, avoiding the need for us to track the majority of them manually.
-
-This will become more important as we move towards supporting more architectures (mid-September) and a wider version of CUDA releases, given that overrides differ between relases and architectures.
+...from my point of view the only thing holding this PR back is that it touches the documentation and I'd like to see that documentation updated first, because I think it could confuse people in its current form
