@@ -1,37 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipreqs: 0.4.11 -> 0.4.13
-Date: Tue, 22 Aug 2023 19:22:39 +0000
-Message-ID: <250821.patch.c185f17807d0@nixpkgs.nixlore.dev>
-In-Reply-To: <250821@nixpkgs.nixlore.dev>
-References: <250821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.pyopencl: add missing build dependencies
+Date: Tue, 22 Aug 2023 19:24:17 +0000
+Message-ID: <250822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250821/commits/c185f17807d0accc5514a8ec3b41494f2fea7f99
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250822
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2db32b8995c5f204c0fe556cda35e75015662fd1)
----
- pkgs/tools/misc/pipreqs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/pipreqs/default.nix b/pkgs/tools/misc/pipreqs/default.nix
-index 70a5ec69ff515..b37760465c2d9 100644
---- a/pkgs/tools/misc/pipreqs/default.nix
-+++ b/pkgs/tools/misc/pipreqs/default.nix
-@@ -4,11 +4,11 @@ with python3.pkgs;
- 
- buildPythonApplication rec {
-   pname = "pipreqs";
--  version = "0.4.11";
-+  version = "0.4.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "c793b4e147ac437871b3a962c5ce467e129c859ece5ba79aca83c20f4d9c3aef";
-+    hash = "sha256-oX8WeIC2khvjdTPOTIHdxuIrRlwQeq1VfbQ7Gt1WqZs=";
-   };
- 
-   propagatedBuildInputs = [ yarg docopt ];
+I can't easily test this, because these missing dependencies only fail on staging (and now on staging-next), and I don't have a Linux machine that can build the world. However, based on the Hydra message from a previous python-updates run and perusing the pyproject.toml, these dependencies should be required.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250822
+base-commit: 6187895654d11f1ad9c1a923356d2a2f40949f78
