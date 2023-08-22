@@ -1,25 +1,37 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki: UI controls in the "preferences" pages are broken
-Date: Tue, 22 Aug 2023 16:28:42 +0000
-Message-ID: <248357.c1688544321@nixpkgs.nixlore.dev>
-In-Reply-To: <248357@nixpkgs.nixlore.dev>
-References: <248357@nixpkgs.nixlore.dev>
+Subject: Re: `nccl-2.16.5-1-cuda` build failure on x86_64-linux as of `383e4b2b`
+Date: Tue, 22 Aug 2023 17:47:48 +0000
+Message-ID: <248242.c1688648480@nixpkgs.nixlore.dev>
+In-Reply-To: <248242@nixpkgs.nixlore.dev>
+References: <248242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248357#issuecomment-1688544321
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248242#issuecomment-1688648480
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've found an even better workaround than using qt5 for this (fyi @mohe2015, since you originally reported this).
+Can't reproduce with
 
-On my machine, if I go to:
+```bash
+nix build --impure -L nixpkgs/383e4b2b#cudaPackages.nccl
+```
 
-Tools -> Preferences -> Appearance (tab) -> User Interface (section) -> Style
+Contents of `~/.config/nixpkgs/config.nix`:
 
-and select the 'Style' as 'Native' instead of 'Anki' in the dropdown, then all the other preference controls also start to work.
+```nix
+{
+  allowUnfree = true;
+  cudaSupport = true;
+  cudaCapabilities = [ "8.0" ];
+}
+```
 
-It looks like this bug impacts the 'Anki' style, which is the default.
+Build log:
 
-Changing to the 'Native' style seems like an okay workaround for now since the style doesn't even influence that much of anki.
+https://gist.github.com/ConnorBaker/c4491400dc7cb59bbde0d5090bfcb016
+
+I did see `note: build failure may have been caused by lack of free disk space` in your log, for what it's worth.
+
+If this is reproducible on your end, please re-open this!
