@@ -1,29 +1,29 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.unidata-blocks: init at 0.0.6
-Date: Tue, 22 Aug 2023 18:18:56 +0000
-Message-ID: <250803.patch.e64bc6f37f72@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.pixel-font-builder: init at 0.0.10
+Date: Tue, 22 Aug 2023 18:18:57 +0000
+Message-ID: <250803.patch.ca98c93050b2@nixpkgs.nixlore.dev>
 In-Reply-To: <250803@nixpkgs.nixlore.dev>
 References: <250803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/e64bc6f37f72fd12fa14aa667a6c1436caeab36b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/ca98c93050b20d92248cb49efebeee54420b39da
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/unidata-blocks/default.nix | 44 +++++++++++++++++++
+ .../pixel-font-builder/default.nix            | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/unidata-blocks/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pixel-font-builder/default.nix
 
-diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
+diff --git a/pkgs/development/python-modules/pixel-font-builder/default.nix b/pkgs/development/python-modules/pixel-font-builder/default.nix
 new file mode 100644
-index 0000000000000..9263c2eb89b4d
+index 0000000000000..d541cd00dc5ab
 --- /dev/null
-+++ b/pkgs/development/python-modules/unidata-blocks/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/pixel-font-builder/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
@@ -32,19 +32,22 @@ index 0000000000000..9263c2eb89b4d
 +, nix-update-script
 +, hatch-vcs
 +, hatchling
-+, langcodes
++, bdffont
++, brotli
++, fonttools
++, pypng
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "unidata-blocks";
-+  version = "0.0.6";
++  pname = "pixel-font-builder";
++  version = "0.0.10";
 +
 +  disabled = pythonOlder "3.11";
 +
 +  src = fetchPypi {
-+    pname = "unidata_blocks";
++    pname = "pixel_font_builder";
 +    inherit version;
-+    hash = "sha256-YtIqd5Z4lQdPMNHhQYIdSi741ruXJlqLHLw1pxXhjWc=";
++    hash = "sha256-evLsNRSC9sPZfhNc8tYbZ/bIrBxSbLuiGRD3ld7Jkbo=";
 +  };
 +
 +  format = "pyproject";
@@ -54,30 +57,37 @@ index 0000000000000..9263c2eb89b4d
 +    hatchling
 +  ];
 +
-+  propagatedBuildInputs = [ langcodes ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pypng
++  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [
++    bdffont
++    brotli
++    fonttools
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    homepage = "https://github.com/TakWolf/unidata-blocks";
-+    description = "A library that helps query unicode blocks by Blocks.txt";
++    homepage = "https://github.com/TakWolf/pixel-font-builder";
++    description = "A library that helps create pixel style fonts";
 +    platforms = lib.platforms.all;
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ h7x4 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33e39afafe962..94fa5ed4ab1bd 100644
+index 94fa5ed4ab1bd..f92b3855070be 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15262,6 +15262,8 @@ self: super: with self; {
+@@ -9123,6 +9123,8 @@ self: super: with self; {
  
-   unicrypto = callPackage ../development/python-modules/unicrypto { };
+   pixelmatch = callPackage ../development/python-modules/pixelmatch { };
  
-+  unidata-blocks = callPackage ../development/python-modules/unidata-blocks { };
++  pixel-font-builder = callPackage ../development/python-modules/pixel-font-builder { };
 +
-   unidecode = callPackage ../development/python-modules/unidecode { };
+   pixel-ring = callPackage ../development/python-modules/pixel-ring { };
  
-   unidic = callPackage ../development/python-modules/unidic { };
+   pjsua2 = (toPythonModule (pkgs.pjsip.override {
