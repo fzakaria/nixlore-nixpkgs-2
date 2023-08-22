@@ -1,40 +1,43 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.ppxlib:_0.28.0_=E2=86=92_0.30.0?=
-Date: Tue, 22 Aug 2023 06:02:19 +0000
-Message-ID: <250678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ocamlPackages.ppx_cstruct: minor cleaning
+Date: Tue, 22 Aug 2023 06:02:20 +0000
+Message-ID: <250678.patch.6b5f1432ad91@nixpkgs.nixlore.dev>
+In-Reply-To: <250678@nixpkgs.nixlore.dev>
+References: <250678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250678/commits/6b5f1432ad9171ae72f589155b7023e4b0ca52bb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Compatibility with latest OCaml (5.1).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250678
-base-commit: 54fa599980499747ecb1aabf67f6f24efd0d4b9d
+ pkgs/development/ocaml-modules/cstruct/ppx.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/cstruct/ppx.nix b/pkgs/development/ocaml-modules/cstruct/ppx.nix
+index f2b19355b099e..96814ebdc72ab 100644
+--- a/pkgs/development/ocaml-modules/cstruct/ppx.nix
++++ b/pkgs/development/ocaml-modules/cstruct/ppx.nix
+@@ -1,4 +1,5 @@
+-{ lib, buildDunePackage, cstruct, sexplib, ppxlib, stdlib-shims
++{ lib, buildDunePackage, cstruct, sexplib, ppxlib
++, ocaml-migrate-parsetree-2
+ , ounit, cppo, ppx_sexp_conv, cstruct-unix, cstruct-sexp
+ }:
+ 
+@@ -11,11 +12,10 @@ else
+     inherit (cstruct) version src meta;
+ 
+     minimalOCamlVersion = "4.08";
+-    duneVersion = "3";
+ 
+-    propagatedBuildInputs = [ cstruct ppxlib sexplib stdlib-shims ];
++    propagatedBuildInputs = [ cstruct ppxlib sexplib ];
+ 
+     doCheck = true;
+     nativeCheckInputs = [ cppo ];
+-    checkInputs = [ ounit ppx_sexp_conv cstruct-sexp cstruct-unix ];
++    checkInputs = [ ounit ppx_sexp_conv cstruct-sexp cstruct-unix ocaml-migrate-parsetree-2 ];
+   }
