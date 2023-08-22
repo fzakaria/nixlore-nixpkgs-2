@@ -1,15 +1,20 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kkimdev" <kkimdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Skipper: init at 3.2.25.1701
-Date: Mon, 19 Jun 2023 17:06:02 +0000
-Message-ID: <99233.c1597502180@nixpkgs.nixlore.dev>
-In-Reply-To: <99233@nixpkgs.nixlore.dev>
-References: <99233@nixpkgs.nixlore.dev>
+Subject: Re: google-cloud-sdk - install additional components: gcloud components install cloud-build-local
+Date: Tue, 22 Aug 2023 14:58:40 +0000
+Message-ID: <99280.c1688358166@nixpkgs.nixlore.dev>
+In-Reply-To: <99280@nixpkgs.nixlore.dev>
+References: <99280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99233#issuecomment-1597502180
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99280#issuecomment-1688358166
+X-GitHub-Login: kkimdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem ^^
+Hi, what would be the full install command with `nix profile install... ` ?  I tried the following and failed miserably
+
+```bash
+$ nix profile install (nixpkgs#google-cloud-sdk.withExtraComponents [pkgs.google-cloud-sdk.components.cloud-build-local])
+-bash: syntax error near unexpected token `('
+```
