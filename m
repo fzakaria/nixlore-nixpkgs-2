@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osslsigncode: 2.5 -> 2.6
-Date: Tue, 22 Aug 2023 09:22:09 +0000
-Message-ID: <250622.c1687808236@nixpkgs.nixlore.dev>
-In-Reply-To: <250622@nixpkgs.nixlore.dev>
-References: <250622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3006.1 -> 3006.2
+Date: Tue, 22 Aug 2023 09:25:02 +0000
+Message-ID: <250712.merged.1692696302@nixpkgs.nixlore.dev>
+In-Reply-To: <250712@nixpkgs.nixlore.dev>
+References: <250712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250622#issuecomment-1687808236
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250712
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI fails for Linux - see https://github.com/NixOS/nixpkgs/pull/250622/checks?check_run_id=16084720512
-
-I think we need to add `python3` to `nativeBuildInputs`?
+Merged into master as f967c5c16c6ddf8ea01e76bae38e233fe23d2efb.
