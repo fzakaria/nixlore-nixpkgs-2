@@ -1,110 +1,40 @@
-From: "XYenon" <i@xyenon.bid>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yazi: init at 0.1.3
-Date: Tue, 22 Aug 2023 07:29:57 +0000
-Message-ID: <250697.patch.80018aaa2955@nixpkgs.nixlore.dev>
-In-Reply-To: <250697@nixpkgs.nixlore.dev>
-References: <250697@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Backport 250521 to release 23.05
+Date: Tue, 22 Aug 2023 07:32:09 +0000
+Message-ID: <250698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250697/commits/80018aaa2955777edadcbed6efae5ea91a2c4776
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../file-managers/yazi/default.nix            | 73 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/applications/file-managers/yazi/default.nix
+## Description of changes
 
-diff --git a/pkgs/applications/file-managers/yazi/default.nix b/pkgs/applications/file-managers/yazi/default.nix
-new file mode 100644
-index 0000000000000..ef9c47490c0ba
---- /dev/null
-+++ b/pkgs/applications/file-managers/yazi/default.nix
-@@ -0,0 +1,73 @@
-+{ rustPlatform
-+, fetchFromGitHub
-+, lib
-+
-+, makeWrapper
-+, stdenv
-+, Foundation
-+
-+, withFile ? true
-+, file
-+, withJq ? true
-+, jq
-+, withPoppler ? true
-+, poppler_utils
-+, withUnar ? true
-+, unar
-+, withFfmpegthumbnailer ? true
-+, ffmpegthumbnailer
-+, withFd ? true
-+, fd
-+, withRipgrep ? true
-+, ripgrep
-+, withFzf ? true
-+, fzf
-+, withZoxide ? true
-+, zoxide
-+
-+, nix-update-script
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "yazi";
-+  version = "0.1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "sxyazi";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-IUE2846AltYyEefkavCJOEak9mW0wygojWsucwUEgh4=";
-+  };
-+
-+  cargoHash = "sha256-wwtdaReb+teXf+VDwqAqCbSy2qWI11IRlcygmWdaqF4=";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
-+
-+  postInstall = with lib;
-+    let
-+      runtimePaths = [ ]
-+        ++ optional withFile file
-+        ++ optional withJq jq
-+        ++ optional withPoppler poppler_utils
-+        ++ optional withUnar unar
-+        ++ optional withFfmpegthumbnailer ffmpegthumbnailer
-+        ++ optional withFd fd
-+        ++ optional withRipgrep ripgrep
-+        ++ optional withFzf fzf
-+        ++ optional withZoxide zoxide;
-+    in
-+    ''
-+      wrapProgram $out/bin/yazi \
-+         --prefix PATH : "${makeBinPath runtimePaths}"
-+    '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "Blazing fast terminal file manager written in Rust, based on async I/O";
-+    homepage = "https://github.com/sxyazi/yazi";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ xyenon matthiasbeyer ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b1857254af0d..f6562480c34fa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -42031,4 +42031,6 @@ with pkgs;
-   wttrbar = callPackage ../applications/misc/wttrbar { };
- 
-   wpm = callPackage ../applications/misc/wpm { };
-+
-+  yazi = callPackage ../applications/file-managers/yazi { inherit (darwin.apple_sdk.frameworks) Foundation; };
- }
+Backport of https://github.com/NixOS/nixpkgs/pull/250521
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250698
+base-commit: 78e91fed4a6037a41810923cccf256413a1de210
