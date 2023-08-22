@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fixes for pkgsLLVM with llvmPackages_{15,16,git}
-Date: Tue, 22 Aug 2023 16:05:17 +0000
-Message-ID: <246577.rc1301872324@nixpkgs.nixlore.dev>
-In-Reply-To: <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
-References: <246577@nixpkgs.nixlore.dev> <246577.patch.6ba1b5b0b3e5@nixpkgs.nixlore.dev>
+Date: Tue, 22 Aug 2023 16:05:33 +0000
+Message-ID: <246577.rc1301872877@nixpkgs.nixlore.dev>
+In-Reply-To: <246577.rc1301872324@nixpkgs.nixlore.dev>
+References: <246577@nixpkgs.nixlore.dev> <246577.rc1301872324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1301872324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246577#discussion_r1301872877
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # In a monorepo build you might do the following in the libcxxabi build:
 > +      #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwinder
 
-```suggestion
-      #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwind
-```
+or is it really unwinder?
