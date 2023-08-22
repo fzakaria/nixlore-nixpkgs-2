@@ -1,53 +1,38 @@
-From: =?utf-8?q?Marcel_M=C3=BCller?= <neikos@neikos.email>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] discourse: Use nodejs18
-Date: Tue, 22 Aug 2023 10:06:49 +0000
-Message-ID: <250735.patch.bbdccb8eb9a4@nixpkgs.nixlore.dev>
-In-Reply-To: <250735@nixpkgs.nixlore.dev>
-References: <250735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] knot-resolver: 5.6.0 -> 5.7.0
+Date: Tue, 22 Aug 2023 10:08:03 +0000
+Message-ID: <250736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250735/commits/bbdccb8eb9a4964f43c12e6eff8e35c714190f47
-X-GitHub-Login: TheNeikos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250736
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggested-by: talyz <kim.lindberger@gmail.com>
----
- pkgs/servers/web-apps/discourse/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+https://gitlab.nic.cz/knot/knot-resolver/-/releases/v5.7.0
 
-diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
-index b5064cd078aca..531c0c900bf4d 100644
---- a/pkgs/servers/web-apps/discourse/default.nix
-+++ b/pkgs/servers/web-apps/discourse/default.nix
-@@ -37,7 +37,7 @@
- , yarn
- , fixup_yarn_lock
- , nodePackages
--, nodejs_16
-+, nodejs_18
- , jq
- , moreutils
- 
-@@ -161,9 +161,9 @@ let
-                 cd ../..
- 
-                 mkdir -p vendor/v8/${stdenv.hostPlatform.system}/libv8/obj/
--                ln -s "${nodejs_16.libv8}/lib/libv8.a" vendor/v8/${stdenv.hostPlatform.system}/libv8/obj/libv8_monolith.a
-+                ln -s "${nodejs_18.libv8}/lib/libv8.a" vendor/v8/${stdenv.hostPlatform.system}/libv8/obj/libv8_monolith.a
- 
--                ln -s ${nodejs_16.libv8}/include vendor/v8/include
-+                ln -s ${nodejs_18.libv8}/include vendor/v8/include
- 
-                 mkdir -p ext/libv8-node
-                 echo '--- !ruby/object:Libv8::Node::Location::Vendor {}' >ext/libv8-node/.location.yml
-@@ -211,7 +211,7 @@ let
-       nodePackages.terser
-       nodePackages.patch-package
-       yarn
--      nodejs_16
-+      nodejs_18
-       jq
-       moreutils
-     ];
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250736
+base-commit: 68f95de10f17a32a15f14135edc57cb5687cc4ad
