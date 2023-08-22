@@ -1,38 +1,98 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oneshot: 1.5.1 -> 2.0.1
-Date: Tue, 22 Aug 2023 01:31:22 +0000
-Message-ID: <250646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oneshot: 1.5.1 -> 2.0.1
+Date: Tue, 22 Aug 2023 01:31:23 +0000
+Message-ID: <250646.patch.6c2f7bcfaad4@nixpkgs.nixlore.dev>
+In-Reply-To: <250646@nixpkgs.nixlore.dev>
+References: <250646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250646/commits/6c2f7bcfaad4951ea665a257f5b1e7b44da6b2fd
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250646
-base-commit: b6af8a81f74c6cdd06d13014decec066b4b95cf3
+ pkgs/tools/networking/oneshot/default.nix | 42 ++++++++++++++++++-----
+ pkgs/top-level/all-packages.nix           |  4 ++-
+ 2 files changed, 36 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
+index 006fd3b259a80..3ecca675e18c9 100644
+--- a/pkgs/tools/networking/oneshot/default.nix
++++ b/pkgs/tools/networking/oneshot/default.nix
+@@ -1,26 +1,50 @@
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ lib, fetchFromGitHub, buildGoModule, testers, oneshot }:
+ 
+ buildGoModule rec {
+   pname = "oneshot";
+-  version = "1.5.1";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "raphaelreyna";
++    owner = "forestnode-io";
+     repo = "oneshot";
+     rev = "v${version}";
+-    sha256 = "sha256-5NCGKgmioTOHGJEWMIEsZlA+072XXL9L8KbEH6+caHc=";
++    hash = "sha256-QReh8wdFeiCAv+XMz4cADNn9QcxlvewFJJuJ+OH7Lgc=";
+   };
+ 
+-  vendorSha256 = "sha256-rL/NWIIggvngTrdTDm1g1uH3vC55JF3cWllPc6Yb5jc=";
++  vendorHash = "sha256-z6eOPugSwWEK02lgRu5Oo8LzjXnJlAtQvkzdevjBTVs=";
+ 
+-  doCheck = false;
++  subPackages = [ "cmd" ];
+ 
+-  subPackages = [ "." ];
++  GOWORK = "off";
++
++  modRoot = "v2";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-extldflags=-static"
++    "-X github.com/forestnode-io/oneshot/v2/pkg/version.Version=${version}"
++    "-X github.com/forestnode-io/oneshot/v2/pkg/version.APIVersion=v1.0.0"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 555 -T $GOPATH/bin/cmd $out/bin/oneshot
++
++    runHook postInstall
++  '';
++
++  passthru.tests.version = testers.testVersion {
++    package = oneshot;
++    command = "oneshot version";
++  };
+ 
+   meta = with lib; {
+-    description = "A first-come-first-serve single-fire HTTP server";
+-    homepage = "https://github.com/raphaelreyna/oneshot";
++    description = "A first-come first-served single-fire HTTP server";
++    homepage = "https://www.oneshot.uno/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ milibopp ];
++    mainProgram = "oneshot";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b1857254af0d..6354f8d1e23c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6050,7 +6050,9 @@ with pkgs;
+ 
+   onboard = callPackage ../applications/misc/onboard { };
+ 
+-  oneshot = callPackage ../tools/networking/oneshot { };
++  oneshot = callPackage ../tools/networking/oneshot {
++    buildGoModule = buildGo121Module;
++  };
+ 
+   orjail = callPackage ../tools/security/orjail { };
+ 
