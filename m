@@ -1,15 +1,30 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xc: 0.4.1 -> 0.5.0
-Date: Tue, 22 Aug 2023 14:58:07 +0000
-Message-ID: <250772.merged.1692716287@nixpkgs.nixlore.dev>
-In-Reply-To: <250772@nixpkgs.nixlore.dev>
-References: <250772@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2023-08-22
+Date: Tue, 22 Aug 2023 14:59:20 +0000
+Message-ID: <250778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250772
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250778
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ced47bd346bc47f239cf39612b1b0e012b1ce49.
+##### Helpful links
+
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/248496
+- - - 
+##### Mass breakages
+(will be edited based on progress)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250778
+base-commit: 4525ce10b5ce3b95c0f07481e950ee5c229499fb
