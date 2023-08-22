@@ -1,73 +1,40 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-terminal: 1.0.4 -> 1.1.0
-Date: Tue, 22 Aug 2023 13:14:48 +0000
-Message-ID: <250765.patch.6d2a11d1a423@nixpkgs.nixlore.dev>
-In-Reply-To: <250765@nixpkgs.nixlore.dev>
-References: <250765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] avalanchego: 1.10.5 -> 1.10.8
+Date: Tue, 22 Aug 2023 13:20:25 +0000
+Message-ID: <250766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250765/commits/6d2a11d1a423dbffc93f706caa634484ebc57fea
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250766
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-terminal/-/compare/xfce4-terminal-1.0.4...xfce4-terminal-1.1.0
+## Description of changes
 
-- Explicitly add glib.
-- Format with nixpkgs-fmt.
-- Clean up unneeded NIX_CFLAGS_COMPILE.
+Full changelog: https://github.com/ava-labs/avalanchego/compare/v1.10.5...v1.10.8
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../applications/xfce4-terminal/default.nix   | 35 +++++++++++++++----
- 1 file changed, 28 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix b/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
-index 74b9e8797db94..5271fd6c043db 100644
---- a/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-terminal/default.nix
-@@ -1,17 +1,38 @@
--{ lib, mkXfceDerivation, gtk3, libxfce4ui, vte, xfconf, pcre2, libxslt, docbook_xml_dtd_45, docbook_xsl, nixosTests }:
-+{ lib
-+, mkXfceDerivation
-+, glib
-+, gtk3
-+, libxfce4ui
-+, vte
-+, xfconf
-+, pcre2
-+, libxslt
-+, docbook_xml_dtd_45
-+, docbook_xsl
-+, nixosTests
-+}:
- 
- mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-terminal";
--  version = "1.0.4";
-+  version = "1.1.0";
- 
--  sha256 = "sha256-eCb6KB9fFPuYzNLUm/yYrh+0D60ISzasnv/myStImEI=";
-+  sha256 = "sha256-ilxiP1Org5/uSQOzfRgODmouH0BmK3CmCJj1kutNuII=";
- 
--  nativeBuildInputs = [ libxslt docbook_xml_dtd_45 docbook_xsl ];
-+  nativeBuildInputs = [
-+    libxslt
-+    docbook_xml_dtd_45
-+    docbook_xsl
-+  ];
- 
--  buildInputs = [ gtk3 libxfce4ui vte xfconf pcre2 ];
--
--  env.NIX_CFLAGS_COMPILE = "-I${libxfce4ui.dev}/include/xfce4";
-+  buildInputs = [
-+    glib
-+    gtk3
-+    libxfce4ui
-+    vte
-+    xfconf
-+    pcre2
-+  ];
- 
-   passthru.tests.test = nixosTests.terminal-emulators.xfce4-terminal;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/250766
+base-commit: 5fff663f8f104ae08159f07ae2f4552d09592bfc
