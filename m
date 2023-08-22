@@ -1,36 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] samba: 4.18.5 -> 4.18.6
-Date: Tue, 22 Aug 2023 22:39:17 +0000
-Message-ID: <250848.patch.59c8dfbe6af3@nixpkgs.nixlore.dev>
-In-Reply-To: <250848@nixpkgs.nixlore.dev>
-References: <250848@nixpkgs.nixlore.dev>
+Subject: Quickemu - Unable to Start/Install MacOS Virtual Machine
+Date: Tue, 22 Aug 2023 22:44:55 +0000
+Message-ID: <250849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250848/commits/59c8dfbe6af3a48e1d92b060583ea9d302e24354
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250849
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/samba/4.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+As a result of a recent update, Quickemu MacOS VM's now fail to start and crash. This is a NixOS issue as everything is working properly on my other device running on Arch Linux. Quickemu nor QEMU have been updated in Nixpkgs within the last month, so it looks to be some dependency that is breaking in NixOS.
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index 9a5ebd9f63ec7..ed8744ef3c626 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -51,11 +51,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "samba";
--  version = "4.18.5";
-+  version = "4.18.6";
- 
-   src = fetchurl {
-     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
--    hash = "sha256-CVJWrDMuHZ+/m3/3gj+SoyM9PtZYzn/JszkFwiQ/RH8=";
-+    hash = "sha256-KEyKmUzpich81oCMOQ/LnQDDayGg3BqKdUdLZ8nnFec=";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+Windows VM's still work fine.
+
+### Steps To Reproduce
+1. install quickemu
+2. run the following in terminal
+```bash
+quickget macos catalina
+quickemu --vm macos-catalina.conf --display spice
+```
+4. After the QEMU window opens, use cursor keys and enter key to select the `macOS Base System`
+5. MacOS boot up will crash after a few seconds (~30)
+
+### Expected behavior
+MacOS will boot up successfully.
+
+### Screenshots
+Hangs at this step
+![2023-08-22_23-40](https://github.com/NixOS/nixpkgs/assets/112912585/870d0523-44be-465d-9278-17b71cd5d5c9)
+
+Then crashes like so
+![2023-08-22_17-39](https://github.com/NixOS/nixpkgs/assets/112912585/0cb15a90-73b6-42d5-a1c5-032a47c9c009)
+
+### Additional context
+This is using the latest version of nixos-unstable. This has broken within the last month as August 1 was the last time I updated my flake inputs.
+
+Works in rev `0368b2615773d63b96fd24947f9d4ea65d7f52ad` (nixpkgs-unstable) (August 1)
+
+### Notify maintainers
+
+@FedX-sudo (listed as maintainer of quickemu)
+
+### Metadata
+It shows my nixpkgs channel as "nixos" but I am using "nixos-unstable" in my system flake.nix.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.11, NixOS, 23.11 (Tapir), 23.11.20230821.91a22f7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+### Things I've tried (with no luck)
+- Downgrade QEMU from 8.0.3 to 8.0.2
+- Downgrade Quickemu from 4.8 to 4.7
+- Downgrade kernel from 6.4.11 (latest) to 6.1.46 (lts)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250849
