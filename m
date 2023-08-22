@@ -1,35 +1,31 @@
-From: "Alex Holder" <s2031787@ed.ac.uk>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: remove @alexeyre from maintainers-list.nix
-Date: Tue, 22 Aug 2023 12:14:05 +0000
-Message-ID: <250754.patch.8b0bd46e053b@nixpkgs.nixlore.dev>
-In-Reply-To: <250754@nixpkgs.nixlore.dev>
-References: <250754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: transform into overridable scope and extract generic interface
+Date: Tue, 22 Aug 2023 12:15:24 +0000
+Message-ID: <250626.rc1301554711@nixpkgs.nixlore.dev>
+In-Reply-To: <250626.patch.d3ffe62e7c92@nixpkgs.nixlore.dev>
+References: <250626@nixpkgs.nixlore.dev> <250626.patch.d3ffe62e7c92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250754/commits/8b0bd46e053b2917111e72fa840311963ecd1dc2
-X-GitHub-Login: ahldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250626#discussion_r1301554711
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+> @@ -154,15 +141,36 @@ in
+> [...]
+> +    scope.pkgs // # remove this line to fix cross
+> +    scope // {
+> +      bin = scope.bin // {
+> +        latexindent = lib.findFirst (p: p.tlType == "bin") scope.pkgs.latexindent.pkgs;
+> +      };
+> +    };
+> +
+> +in applyOverScope compatFixups texlive
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 780c1dbd9c48a..39fb1ca3b58d9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -710,12 +710,6 @@
-     githubId = 8316672;
-     name = "Alex Chapman";
-   };
--  alexeyre = {
--    email = "A.Eyre@sms.ed.ac.uk";
--    github = "alexeyre";
--    githubId = 38869148;
--    name = "Alex Eyre";
--  };
-   alexfmpe = {
-     email = "alexandre.fmp.esteves@gmail.com";
-     github = "alexfmpe";
+Now that I understand what is going on, I managed to verify that
+```nix
+lib.last pkgsCross.aarch64-multiplatform.__splicedPackages.texlive.pkgs.a2ping.pkgs
+```
+does not have its own splices. I assume that the binary containers need to be spliced as well, don't they? So we really need the multi-output to make this work properly.
