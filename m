@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper: unstable-2023-08-15 -> unstable-2023-08-21
-Date: Tue, 22 Aug 2023 00:40:01 +0000
-Message-ID: <250641.patch.4d6982dcedf2@nixpkgs.nixlore.dev>
-In-Reply-To: <250641@nixpkgs.nixlore.dev>
-References: <250641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vector: 0.31.0 -> 0.33.0
+Date: Tue, 22 Aug 2023 00:42:58 +0000
+Message-ID: <250588.c1687247030@nixpkgs.nixlore.dev>
+In-Reply-To: <250588@nixpkgs.nixlore.dev>
+References: <250588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250641/commits/4d6982dcedf20ff76b3e34321df32a768737c601
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250588#issuecomment-1687247030
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index 432c94fed26f9..03b3504c68e89 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "unstable-2023-08-15";
-+  version = "unstable-2023-08-21";
- 
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "01ed8096d8b53fd58f760b413533f1ef15f1b667";
--    sha256 = "sha256-vP1EmvUmxYRlBcxY7MKnBpLaSTEi5bZGaP42TsJhfjw=";
-+    rev = "5f990f93d533247d3a675e8c423280f4333ad8ce";
-+    sha256 = "sha256-jICOEzLvy2wBInW4qIbFZbhRuHjsio6UM13K9UlZi1U=";
-   };
- 
-   sourceRoot = "${src.name}/klippy";
+It looks like the patch needs to be updated.
+```
+> applying patch /nix/store/0ajg01j3d8gvicrxylkz6w2mi6cn813a-rust-1.71-unnecessary-mut.diff
+       > patching file lib/vector-core/src/tls/incoming.rs
+       > Reversed (or previously applied) patch detected!  Assume -R? [n]
+       > Apply anyway? [n]
+       > Skipping patch.
+       > 2 out of 2 hunks ignored -- saving rejects to file lib/vector-core/src/tls/incoming.rs.rej
+```
