@@ -1,41 +1,35 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] biber-ms: use new texlive package source
-Date: Tue, 22 Aug 2023 18:23:24 +0000
-Message-ID: <250805.patch.3bdd2407fb20@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] mftrace: use new tex package structure
+Date: Tue, 22 Aug 2023 18:23:25 +0000
+Message-ID: <250805.patch.33c6d50f08d3@nixpkgs.nixlore.dev>
 In-Reply-To: <250805@nixpkgs.nixlore.dev>
 References: <250805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805/commits/3bdd2407fb20eb8c35a45ecc2c68a79cdb8f266c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805/commits/33c6d50f08d3517143396eb97df31057afab1e1c
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/biber-ms/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/tools/typesetting/tex/mftrace/default.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/biber-ms/default.nix b/pkgs/tools/typesetting/biber-ms/default.nix
-index 53bd708c23bd3..f5c161fe2cbc4 100644
---- a/pkgs/tools/typesetting/biber-ms/default.nix
-+++ b/pkgs/tools/typesetting/biber-ms/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, fetchurl, perlPackages, shortenPerlShebang, texlive }:
+diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
+index 4b8a0350c8b15..7acc7c81b28f7 100644
+--- a/pkgs/tools/typesetting/tex/mftrace/default.nix
++++ b/pkgs/tools/typesetting/tex/mftrace/default.nix
+@@ -43,11 +43,7 @@ stdenv.mkDerivation (finalAttrs: rec {
  
- let
--  biberSource = lib.head (builtins.filter (p: p.tlType == "source") texlive.biber-ms.pkgs);
-+  biberSource = texlive.pkgs.biber-ms.texsource;
-   # missing test file
-   multiscriptBltxml = (fetchFromGitHub {
-     owner = "plk";
-@@ -12,8 +12,7 @@ let
- in
+   # experimental texlive.combine support
+   # (note that only the bin/ folder will be combined into texlive)
+-  passthru = {
+-    tlType = "bin";
+-    tlDeps = with texlive; [ kpathsea t1utils metafont ];
+-    pkgs = [ finalAttrs.finalPackage ];
+-  };
++  passthru.tlDeps = with texlive; [ kpathsea t1utils metafont ];
  
- perlPackages.buildPerlModule {
--  pname = "biber-ms";
--  inherit (biberSource) version;
-+  inherit (biberSource) pname version;
- 
-   src = "${biberSource}/source/bibtex/biber-ms/biblatex-biber-ms.tar.gz";
- 
+   meta = with lib; {
+     description = "Scalable PostScript Fonts for MetaFont";
