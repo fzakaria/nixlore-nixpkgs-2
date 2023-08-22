@@ -1,22 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: add canonicalize-jars-hook
-Date: Tue, 22 Aug 2023 12:43:13 +0000
-Message-ID: <250757.c1688113056@nixpkgs.nixlore.dev>
-In-Reply-To: <250757@nixpkgs.nixlore.dev>
-References: <250757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.20.2 -> 1.20.3
+Date: Tue, 22 Aug 2023 12:44:26 +0000
+Message-ID: <250569.r1589352392@nixpkgs.nixlore.dev>
+In-Reply-To: <250569@nixpkgs.nixlore.dev>
+References: <250569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250757#issuecomment-1688113056
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250569#pullrequestreview-1589352392
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- prismlauncher
-- prismlauncher-qt5
-- prismlauncher-qt5-unwrapped
-- prismlauncher-unwrapped
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
