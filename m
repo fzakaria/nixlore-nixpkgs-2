@@ -1,25 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 16.2.1 -> 16.3.0
-Date: Tue, 22 Aug 2023 07:35:43 +0000
-Message-ID: <250521.c1687635990@nixpkgs.nixlore.dev>
-In-Reply-To: <250521@nixpkgs.nixlore.dev>
-References: <250521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pip: generate and install man pages
+Date: Tue, 22 Aug 2023 07:36:34 +0000
+Message-ID: <250398.rc1301158271@nixpkgs.nixlore.dev>
+In-Reply-To: <250398@nixpkgs.nixlore.dev>
+References: <250398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250521#issuecomment-1687635990
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250398#discussion_r1301158271
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-towncrier/default.nix b/pkgs/development/python-modules/sphinxcontrib-towncrier/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "0.3.2a0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-fPGKycE1M//9t5TasnjGrYRfjIW/pWlC66B31UOIX6Y=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ sphinx towncrier tomli ];
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-250521-to-release-23.05 origin/release-23.05
-cd .worktree/backport-250521-to-release-23.05
-git checkout -b backport-250521-to-release-23.05
-ancref=$(git merge-base 77a8398ca68703565ec5e7e5dca3cc0f8e601527 fa6048027942e87ce8ddccc0e64d8e31dfe4f200)
-git cherry-pick -x $ancref..fa6048027942e87ce8ddccc0e64d8e31dfe4f200
+Nit:
+
+```suggestion
+  propagatedBuildInputs = [
+    sphinx
+    towncrier
+    tomli
+  ];
 ```
