@@ -1,57 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.jupytext: relax build dependencies
-Date: Tue, 22 Aug 2023 04:13:29 +0000
-Message-ID: <250665.patch.2e80470a1122@nixpkgs.nixlore.dev>
-In-Reply-To: <250665@nixpkgs.nixlore.dev>
-References: <250665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.openapi-core: fix sandbox darwin build
+Date: Tue, 22 Aug 2023 04:16:15 +0000
+Message-ID: <250666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250665/commits/2e80470a1122a2120be91013feba0ab1bfbef442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250666
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupytext/default.nix        | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
-index d2111b1aecef4..030035f744cf4 100644
---- a/pkgs/development/python-modules/jupytext/default.nix
-+++ b/pkgs/development/python-modules/jupytext/default.nix
-@@ -14,7 +14,9 @@
- , pytestCheckHook
- , pythonOlder
- , pyyaml
-+, setuptools
- , toml
-+, wheel
- }:
- 
- buildPythonPackage rec {
-@@ -31,9 +33,23 @@ buildPythonPackage rec {
-     hash = "sha256-M4BoST18sf1C1lwhFkp4a0B3fc0VKerwuVEIfwkD7i0=";
-   };
- 
--  buildInputs = [
-+  # Follow https://github.com/mwouts/jupytext/pull/1119 to see if the patch
-+  # relaxing jupyter_packaging version can be cleaned up.
-+  #
-+  # Follow https://github.com/mwouts/jupytext/pull/1077 to see when the patch
-+  # relaxing jupyterlab version can be cleaned up.
-+  #
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'jupyter_packaging~=' 'jupyter_packaging>=' \
-+      --replace 'jupyterlab>=3,<=4' 'jupyterlab>=3'
-+  '';
-+
-+  nativeBuildInputs = [
-     jupyter-packaging
-     jupyterlab
-+    setuptools
-+    wheel
-   ];
- 
-   propagatedBuildInputs = [
+This just lets the tests bind to localhost on macOS when run in sandbox mode.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250666
+base-commit: 07d3a71333d39a71b45530882275c2ea92fa7809
