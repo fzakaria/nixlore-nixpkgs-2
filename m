@@ -1,12 +1,12 @@
 From: "timlinux" <timlinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] QGIS 3.28 -> QGIS 3.32.2
-Date: Tue, 22 Aug 2023 23:34:21 +0000
-Message-ID: <250571.rc1302297281@nixpkgs.nixlore.dev>
-In-Reply-To: <250571.rc1301309855@nixpkgs.nixlore.dev>
-References: <250571@nixpkgs.nixlore.dev> <250571.rc1301309855@nixpkgs.nixlore.dev>
+Date: Tue, 22 Aug 2023 23:34:53 +0000
+Message-ID: <250571.rc1302297894@nixpkgs.nixlore.dev>
+In-Reply-To: <250571.rc1301312949@nixpkgs.nixlore.dev>
+References: <250571@nixpkgs.nixlore.dev> <250571.rc1301312949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250571#discussion_r1302297281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250571#discussion_r1302297894
 X-GitHub-Login: timlinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
 > @@ -120,36 +120,50 @@ in mkDerivation rec {
->      ++ lib.optional withWebKit qtwebkit
->      ++ pythonBuildInputs;
+> [...]
+>        pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
+>        qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
+>      })
+> +    ./fix-qsci.patch
+>    ];
 >  
-> -  nativeBuildInputs = [ makeWrapper wrapGAppsHook cmake flex bison ninja ];
-> +  nativeBuildInputs = [ makeWrapper wrapQtAppsHook cmake flex bison ninja ];
+> +  #QT_QPA_PLATFORM_PLUGIN_PATH="${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins/platforms";
+> +  QT_QPA_PLATFORM_PLUGIN_PATH="/nix/store/9j0acz9qqp1lygwif5jncpz8hsyfmylw-qtbase-5.15.9-bin/lib/qt-5.15.9/plugins/platforms";
 
-No I think I should probably revert this.
+This was an experiment and the whole line should have been removed.
