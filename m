@@ -1,39 +1,61 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] vulkan-loader: 1.3.254 -> 1.3.261
-Date: Tue, 22 Aug 2023 17:32:36 +0000
-Message-ID: <250795.patch.59ce99f4c29e@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] spirv-tools: 2023.3.rc1 -> 1.3.261
+Date: Tue, 22 Aug 2023 17:32:37 +0000
+Message-ID: <250795.patch.a1097a20c15b@nixpkgs.nixlore.dev>
 In-Reply-To: <250795@nixpkgs.nixlore.dev>
 References: <250795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795/commits/59ce99f4c29eecace1b41d57207264e16a6d4c71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795/commits/a1097a20c15b0b413f0492e02e060680a5f7630d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/Vulkan-Loader/compare/v1.3.254...v1.3.261
+Diff: https://github.com/KhronosGroup/SPIRV-Tools/compare/v2023.3.rc1...v2023.2
 ---
- pkgs/development/libraries/vulkan-loader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/vulkan-headers/update.sh | 2 +-
+ pkgs/development/tools/spirv-tools/default.nix      | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
-index a4cb0ae823307..6e994eaa78c62 100644
---- a/pkgs/development/libraries/vulkan-loader/default.nix
-+++ b/pkgs/development/libraries/vulkan-loader/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/development/libraries/vulkan-headers/update.sh b/pkgs/development/libraries/vulkan-headers/update.sh
+index f1cba0c123525..7f6292ed23b74 100755
+--- a/pkgs/development/libraries/vulkan-headers/update.sh
++++ b/pkgs/development/libraries/vulkan-headers/update.sh
+@@ -6,7 +6,6 @@ set -euf -o pipefail
+ V_PACKAGES=(
+     "vulkan-headers"
+     "vulkan-loader"
+-    "spirv-tools"
+     "vulkan-validation-layers"
+     "vulkan-tools"
+     "vulkan-tools-lunarg"
+@@ -17,6 +16,7 @@ V_PACKAGES=(
+ SDK_PACKAGES=(
+     "spirv-headers"
+     "spirv-cross"
++    "spirv-tools"
+ )
+ 
+ nix-update glslang --version-regex '(\d+\.\d+\.\d+)' --commit
+diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
+index 63ff07b4ce545..0a476e346ceda 100644
+--- a/pkgs/development/tools/spirv-tools/default.nix
++++ b/pkgs/development/tools/spirv-tools/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "vulkan-loader";
--  version = "1.3.254";
-+  version = "1.3.261";
+   pname = "spirv-tools";
+-  version = "2023.3.rc1";
++  version = "1.3.261.0";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-Loader";
-     rev = "v${version}";
--    hash = "sha256-bxmDhKDM+OOTsSJEoGXlWPZciBcwevv0e4gHweH46JU=";
-+    hash = "sha256-5QCVHfvjE98EnL2Dr7g9fdrJAg+np1Q6hgqcuZCWReQ=";
+     repo = "SPIRV-Tools";
+-    rev = "v${version}";
+-    hash = "sha256-HV7jNvgTRRGnhurtT5pf5f5gzUOmr3iWNcDc8TE4ICQ=";
++    rev = "sdk-${version}";
++    hash = "sha256-K7cv0mMNrXYOlJsxAPwz3rVX5FnsnBNvaU33k9hYnQc=";
    };
  
-   patches = [ ./fix-pkgconfig.patch ];
+   nativeBuildInputs = [ cmake python3 ];
