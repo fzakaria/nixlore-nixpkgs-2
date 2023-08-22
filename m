@@ -1,12 +1,12 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] tests.texlive.binaries: use new texlive package source
-Date: Tue, 22 Aug 2023 18:23:18 +0000
-Message-ID: <250805.patch.361364aba0bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] tests.texlive.shebangs: use new texlive package source
+Date: Tue, 22 Aug 2023 18:23:19 +0000
+Message-ID: <250805.patch.988124cf2063@nixpkgs.nixlore.dev>
 In-Reply-To: <250805@nixpkgs.nixlore.dev>
 References: <250805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805/commits/361364aba0bb0796ff4e17265beab04868a3d745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805/commits/988124cf206384e4ef826987d8a1158cc27ec1c2
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
-index 249b880b2213d..28986b428efb2 100644
+index 28986b428efb2..7be9f817a74f0 100644
 --- a/pkgs/test/texlive/default.nix
 +++ b/pkgs/test/texlive/default.nix
-@@ -454,8 +454,7 @@ rec {
-       '';
+@@ -564,8 +564,7 @@ rec {
  
-       # link all binaries in single derivation
+   # check that all scripts have a Nix shebang
+   shebangs = let
 -      allPackages = with lib; concatLists (catAttrs "pkgs" (filter isAttrs (attrValues texlive)));
 -      binPackages = lib.filter (p: p.tlType == "bin") allPackages;
 +      binPackages = lib.catAttrs "out" (lib.attrValues texlive.pkgs);
-       binaries = buildEnv { name = "texlive-binaries"; paths = binPackages; };
      in
-     runCommand "texlive-test-binaries"
+     runCommand "texlive-test-shebangs" { }
+       (''
