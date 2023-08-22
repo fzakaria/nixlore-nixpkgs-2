@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pontos: 23.8.2 -> 23.8.4
-Date: Tue, 22 Aug 2023 10:11:56 +0000
-Message-ID: <250724.merged.1692699116@nixpkgs.nixlore.dev>
-In-Reply-To: <250724@nixpkgs.nixlore.dev>
-References: <250724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Doppler Terraform provider
+Date: Tue, 22 Aug 2023 10:12:07 +0000
+Message-ID: <250556.rc1301418561@nixpkgs.nixlore.dev>
+In-Reply-To: <250556.rc1300706462@nixpkgs.nixlore.dev>
+References: <250556@nixpkgs.nixlore.dev> <250556.rc1300706462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250724
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250556#discussion_r1301418561
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c4d5d605012b262b4a64bbce0072260930bc1b3.
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+> @@ -353,6 +353,15 @@
+> [...]
+>    },
+> +  "doppler": {
+> +    "hash": "sha256-GhJ8wOsl696nBZwoTx7o1JzLP35CiTeUKP/d6LrzOqE",
+> +    "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
+> +    "owner": "DopplerHQ",
+> +    "repo": "terraform-provider-doppler",
+> +    "rev": "v1.2.3",
+> +    "spdx": "MPL-2.0",
+
+That's a good question. Tbh I just copied a block next to it and then changed most of the fields and assumed it too would be MPL2. I created DopplerHQ/terraform-provider-doppler#54 and hopefully some light can be shed on this.
