@@ -1,17 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pillow: pull zlib-1.3 fix pending upstream inclusion
-Date: Tue, 22 Aug 2023 05:25:40 +0000
-Message-ID: <250252.c1687453652@nixpkgs.nixlore.dev>
-In-Reply-To: <250252@nixpkgs.nixlore.dev>
-References: <250252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: fix `NIX_LDFLAGS` propagation to `ld` wrapper
+Date: Tue, 22 Aug 2023 05:26:00 +0000
+Message-ID: <250500.r1588341909@nixpkgs.nixlore.dev>
+In-Reply-To: <250500@nixpkgs.nixlore.dev>
+References: <250500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250252#issuecomment-1687453652
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250500#pullrequestreview-1588341909
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.pillow python311Packages.pillow
+Approved.
 
-Just to sanity check on CI.
+Reviewed-by: SeTSeR <SeTSeR@users.noreply.github.com>
