@@ -1,29 +1,29 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.character-encoding-utils: init at 0.0.6
-Date: Tue, 22 Aug 2023 18:18:55 +0000
-Message-ID: <250803.patch.09640dbaeb7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.unidata-blocks: init at 0.0.6
+Date: Tue, 22 Aug 2023 18:18:56 +0000
+Message-ID: <250803.patch.e64bc6f37f72@nixpkgs.nixlore.dev>
 In-Reply-To: <250803@nixpkgs.nixlore.dev>
 References: <250803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/09640dbaeb7c4535bf6aaaadbc6c3e1a5365c5bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/e64bc6f37f72fd12fa14aa667a6c1436caeab36b
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../character-encoding-utils/default.nix      | 41 +++++++++++++++++++
+ .../python-modules/unidata-blocks/default.nix | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/character-encoding-utils/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/unidata-blocks/default.nix
 
-diff --git a/pkgs/development/python-modules/character-encoding-utils/default.nix b/pkgs/development/python-modules/character-encoding-utils/default.nix
+diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
 new file mode 100644
-index 0000000000000..dd0e3b60fe1f4
+index 0000000000000..9263c2eb89b4d
 --- /dev/null
-+++ b/pkgs/development/python-modules/character-encoding-utils/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/unidata-blocks/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
@@ -32,18 +32,19 @@ index 0000000000000..dd0e3b60fe1f4
 +, nix-update-script
 +, hatch-vcs
 +, hatchling
++, langcodes
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "character-encoding-utils";
++  pname = "unidata-blocks";
 +  version = "0.0.6";
 +
 +  disabled = pythonOlder "3.11";
 +
 +  src = fetchPypi {
-+    pname = "character_encoding_utils";
++    pname = "unidata_blocks";
 +    inherit version;
-+    hash = "sha256-ugzWiSpa/xxlraVyVPTSq/uxPg11kOyePgb1cmzX3ug=";
++    hash = "sha256-YtIqd5Z4lQdPMNHhQYIdSi741ruXJlqLHLw1pxXhjWc=";
 +  };
 +
 +  format = "pyproject";
@@ -53,28 +54,30 @@ index 0000000000000..dd0e3b60fe1f4
 +    hatchling
 +  ];
 +
-+  checkInputs = [ pytestCheckHook ];
++  propagatedBuildInputs = [ langcodes ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    homepage = "https://github.com/TakWolf/character-encoding-utils";
-+    description = "Some character encoding utils";
++    homepage = "https://github.com/TakWolf/unidata-blocks";
++    description = "A library that helps query unicode blocks by Blocks.txt";
 +    platforms = lib.platforms.all;
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ h7x4 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 51b1e71a08f62..33e39afafe962 100644
+index 33e39afafe962..94fa5ed4ab1bd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1946,6 +1946,8 @@ self: super: with self; {
+@@ -15262,6 +15262,8 @@ self: super: with self; {
  
-   characteristic = callPackage ../development/python-modules/characteristic { };
+   unicrypto = callPackage ../development/python-modules/unicrypto { };
  
-+  character-encoding-utils = callPackage ../development/python-modules/character-encoding-utils { };
++  unidata-blocks = callPackage ../development/python-modules/unidata-blocks { };
 +
-   chardet = callPackage ../development/python-modules/chardet { };
+   unidecode = callPackage ../development/python-modules/unidecode { };
  
-   charset-normalizer = callPackage ../development/python-modules/charset-normalizer { };
+   unidic = callPackage ../development/python-modules/unidic { };
