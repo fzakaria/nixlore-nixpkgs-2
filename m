@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flexget: 3.9.3 -> 3.9.4
-Date: Tue, 22 Aug 2023 08:36:38 +0000
-Message-ID: <250714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexget: 3.9.3 -> 3.9.4
+Date: Tue, 22 Aug 2023 08:36:39 +0000
+Message-ID: <250714.patch.c7e063170a09@nixpkgs.nixlore.dev>
+In-Reply-To: <250714@nixpkgs.nixlore.dev>
+References: <250714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250714/commits/c7e063170a0992409919c0cb9bc9e735952721d7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.9.3...v3.9.4
 
 Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.9.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250714
-base-commit: 8c5b4290c74e8ec723867632683a6ba1daabb42b
+ pkgs/applications/networking/flexget/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index fc1c948ae495a..84827d228108b 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -6,7 +6,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "flexget";
+-  version = "3.9.3";
++  version = "3.9.4";
+   format = "pyproject";
+ 
+   # Fetch from GitHub in order to use `requirements.in`
+@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "Flexget";
+     repo = "Flexget";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-IP6rVOrhIWrEWqrA0BCthAbCD2pRNnDzvY7bP4ANTCc=";
++    hash = "sha256-cdmW0VSWjr3rm/1T0uDy1iPm3ojR5wrgRixyjIQhodU=";
+   };
+ 
+   postPatch = ''
