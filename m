@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.0.14 -> 0.0.15
-Date: Tue, 22 Aug 2023 20:12:54 +0000
-Message-ID: <250480.merged.1692735174@nixpkgs.nixlore.dev>
-In-Reply-To: <250480@nixpkgs.nixlore.dev>
-References: <250480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openrgb: 0.8 -> 0.9
+Date: Tue, 22 Aug 2023 20:15:22 +0000
+Message-ID: <250358.r1590260676@nixpkgs.nixlore.dev>
+In-Reply-To: <250358@nixpkgs.nixlore.dev>
+References: <250358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250480
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250358#pullrequestreview-1590260676
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada2228649d3020425857fb65f8eed62583c71a5.
+Changes requested.
+
+Please squash 9dc89cabff69f37572748392dc39afc64a93c5ef into 54efcebf9b65f6b6f53910ef55e897f48083e9d7
