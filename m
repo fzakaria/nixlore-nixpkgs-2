@@ -1,28 +1,31 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] texlive: create scope
-Date: Tue, 22 Aug 2023 12:07:26 +0000
-Message-ID: <250416.rc1301543502@nixpkgs.nixlore.dev>
-In-Reply-To: <250416.rc1301531712@nixpkgs.nixlore.dev>
-References: <250416@nixpkgs.nixlore.dev> <250416.rc1301531712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] maintainers: document expectations
+Date: Tue, 22 Aug 2023 13:10:30 +0000
+Message-ID: <250344.rc1301625751@nixpkgs.nixlore.dev>
+In-Reply-To: <250344.patch.14d76e5ee44e@nixpkgs.nixlore.dev>
+References: <250344@nixpkgs.nixlore.dev> <250344.patch.14d76e5ee44e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416#discussion_r1301543502
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1301625751
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -564,4 +570,18 @@ in
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -1,10 +1,49 @@
 > [...]
-> +# backward compatibility layer: expose packages directly under texlive, but not as derivations
-> +# this cannot be done from within the scope
-> +(builtins.mapAttrs
-> +  # flag if manpages are present
-> +  (n: p: let pWithMan = p // lib.optionalAttrs (p ? man) { texdoc = p.texdoc // { hasManpages = true; }; }; in {
-> +    pkgs = builtins.concatMap (n: lib.optional (p ? ${n}) p.${n})  [ "tex" "texdoc" "texsource" "tlpkg" "out" ];
-> +  })
-> +  texlive.__pkgs) // texlive
+> +
+> +Maintainers that have become inactive on a given package can be removed. This
+> +helps us keep an accurate view of what parts of nixpkgs are well maintained or
+> +not.
+> +
+> +The inactivity measure is currently not strictly enforced. We would typically
+> +look at it if we notice that the author hasn't reacted to package-related
+> +notifications for more than 3 months.
 
-...or we do @apfelkuchen6's `applyOverScope` trick:
-https://github.com/NixOS/nixpkgs/pull/250626/commits/13e78086cee9dbfb1d9dcb531cbbaf899987c52c#diff-78dd1e8609118bb30c483b837f017110017218a9b7c388887a9c0ed0aa823f36R162-R176
+I assume that "no reaction at all" is meant here, correct? I.e. this isn't done on a per-package basis (otherwise one could lose the status if a fellow maintainer is always faster and you don't have anything to add most of the time).
+
+When I first read this paragraph, I wasn't sure, so perhaps this should be rephrased a bit to make this clearer.
+
+Also, we'd to give people who are about to lose their status a heads-up, correct? I  guess this should be mentioned here as well :)
