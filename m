@@ -1,17 +1,25 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: refactor
-Date: Tue, 22 Aug 2023 06:56:09 +0000
-Message-ID: <250099.c1687583335@nixpkgs.nixlore.dev>
-In-Reply-To: <250099@nixpkgs.nixlore.dev>
-References: <250099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: 16.2.1 -> 16.3.0
+Date: Tue, 22 Aug 2023 07:35:43 +0000
+Message-ID: <250521.c1687635990@nixpkgs.nixlore.dev>
+In-Reply-To: <250521@nixpkgs.nixlore.dev>
+References: <250521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250099#issuecomment-1687583335
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250521#issuecomment-1687635990
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, I'm a bit confused about this PR. No checkbox was ticked, so I don't know the extent of the tests you did, and it was merged only a few hours later, without any other comment by someone else.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
 
-I was planning on reviewing it when I got notified, but simply did not have the time to finish work and go home before the PR was merged. I would probably have accepted, I do like the changes, but you can guess my surprise when I found out that a package that I maintain got refactored without any approval of any of the maintainers.
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-250521-to-release-23.05 origin/release-23.05
+cd .worktree/backport-250521-to-release-23.05
+git checkout -b backport-250521-to-release-23.05
+ancref=$(git merge-base 77a8398ca68703565ec5e7e5dca3cc0f8e601527 fa6048027942e87ce8ddccc0e64d8e31dfe4f200)
+git cherry-pick -x $ancref..fa6048027942e87ce8ddccc0e64d8e31dfe4f200
+```
