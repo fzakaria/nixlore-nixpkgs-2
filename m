@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.marshmallow: 3.19.0 -> 3.20.1
-Date: Tue, 22 Aug 2023 07:24:11 +0000
-Message-ID: <250696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.marshmallow: 3.19.0 -> 3.20.1
+Date: Tue, 22 Aug 2023 07:24:12 +0000
+Message-ID: <250696.patch.9cde80c59546@nixpkgs.nixlore.dev>
+In-Reply-To: <250696@nixpkgs.nixlore.dev>
+References: <250696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250696/commits/9cde80c59546ec33fb49022fc64f7316397d1f01
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/marshmallow-code/marshmallow/compare/refs/tags/3.19.0...3.20.1
 
 Changelog: https://github.com/marshmallow-code/marshmallow/blob/3.20.1/CHANGELOG.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250696
-base-commit: 78e91fed4a6037a41810923cccf256413a1de210
+ .../development/python-modules/marshmallow/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+index 5fcaf478f186b..bbe9c9bf157d8 100644
+--- a/pkgs/development/python-modules/marshmallow/default.nix
++++ b/pkgs/development/python-modules/marshmallow/default.nix
+@@ -10,16 +10,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "marshmallow";
+-  version = "3.19.0";
++  version = "3.20.1";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "marshmallow-code";
+     repo = pname;
+-    rev = version;
+-    hash = "sha256-b1brLHM48t45bwUXk7QreLLmvTzU0sX7Uoc1ZAgGkrE=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-sPYiup7ontnubtBxv+rIT0up4IHPJNCUlH9J4FlHsss=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -37,9 +37,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/marshmallow-code/marshmallow/blob/${src.rev}/CHANGELOG.rst";
+     description = "Library for converting complex objects to and from simple Python datatypes";
+     homepage = "https://github.com/marshmallow-code/marshmallow";
++    changelog = "https://github.com/marshmallow-code/marshmallow/blob/${version}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cript0nauta ];
+   };
