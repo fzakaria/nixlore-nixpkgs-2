@@ -1,38 +1,39 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python3Packages.bdffont: 0.0.14 -> 0.0.15
-Date: Tue, 22 Aug 2023 18:18:59 +0000
-Message-ID: <250803.patch.6893d1929ef1@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.unidata-blocks: 0.0.6 -> 0.0.8
+Date: Tue, 22 Aug 2023 18:19:00 +0000
+Message-ID: <250803.patch.d14d14abbb0e@nixpkgs.nixlore.dev>
 In-Reply-To: <250803@nixpkgs.nixlore.dev>
 References: <250803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/6893d1929ef162d564a241195ced487362f5b362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/d14d14abbb0e2bbf1067adb1de085f1ba3875497
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bdffont/default.nix | 4 ++--
+ pkgs/development/python-modules/unidata-blocks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bdffont/default.nix b/pkgs/development/python-modules/bdffont/default.nix
-index 42b30482ef39a..e9e0595f3f153 100644
---- a/pkgs/development/python-modules/bdffont/default.nix
-+++ b/pkgs/development/python-modules/bdffont/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/unidata-blocks/default.nix b/pkgs/development/python-modules/unidata-blocks/default.nix
+index 9263c2eb89b4d..cded041c46b84 100644
+--- a/pkgs/development/python-modules/unidata-blocks/default.nix
++++ b/pkgs/development/python-modules/unidata-blocks/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "bdffont";
--  version = "0.0.14";
-+  version = "0.0.15";
+   pname = "unidata-blocks";
+-  version = "0.0.6";
++  version = "0.0.8";
  
    disabled = pythonOlder "3.11";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kDFod0+G05yNgEiAUF0Xm1xelxp2L44LDjQ2LYed3RA=";
-+    hash = "sha256-aXK6zqLFfqLXa/JLmSSW3gtC2+wtutz3/lLdYPZZ/ys=";
+     pname = "unidata_blocks";
+     inherit version;
+-    hash = "sha256-YtIqd5Z4lQdPMNHhQYIdSi741ruXJlqLHLw1pxXhjWc=";
++    hash = "sha256-Y7OSFuPHgzNc/KtmBWwdVqH7Xy4v4w2UGHBUF9pIuSU=";
    };
  
    format = "pyproject";
