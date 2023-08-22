@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune-unwrapped: 2022.10.31 -> 2023.08.05
-Date: Tue, 22 Aug 2023 06:23:40 +0000
-Message-ID: <247388.c1687530983@nixpkgs.nixlore.dev>
-In-Reply-To: <247388@nixpkgs.nixlore.dev>
-References: <247388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchzip: cleanup and improve metrics
+Date: Tue, 22 Aug 2023 09:22:44 +0000
+Message-ID: <247527.r1588959256@nixpkgs.nixlore.dev>
+In-Reply-To: <247527@nixpkgs.nixlore.dev>
+References: <247527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247388#issuecomment-1687530983
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247527#pullrequestreview-1588959256
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1066
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
