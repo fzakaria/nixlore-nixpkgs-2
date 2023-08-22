@@ -1,20 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-privacy: 2.1.0 -> 2.3.0
-Date: Tue, 22 Aug 2023 10:42:24 +0000
-Message-ID: <250728.c1687944214@nixpkgs.nixlore.dev>
-In-Reply-To: <250728@nixpkgs.nixlore.dev>
-References: <250728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.autoAddOpenGLRunpathHook: don't skip shared libraries
+Date: Tue, 22 Aug 2023 10:44:43 +0000
+Message-ID: <250639.c1687947262@nixpkgs.nixlore.dev>
+In-Reply-To: <250639@nixpkgs.nixlore.dev>
+References: <250639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250728#issuecomment-1687944214
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250639#issuecomment-1687947262
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> My original implementation used --print-rpath
 
-  2 packages built:
-
-- git-privacy
-- git-privacy.dist
+The more silly of me... :)
