@@ -1,41 +1,101 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-frog: 1.3.0 -> 1.4.1
-Date: Tue, 22 Aug 2023 02:50:03 +0000
-Message-ID: <250656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-frog: 1.3.0 -> 1.4.1
+Date: Tue, 22 Aug 2023 02:50:04 +0000
+Message-ID: <250656.patch.cad7eda376f2@nixpkgs.nixlore.dev>
+In-Reply-To: <250656@nixpkgs.nixlore.dev>
+References: <250656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250656/commits/cad7eda376f21f2ddaf6c7827735661d507a42ad
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- https://github.com/TenderOwl/Frog/releases/tag/1.4.0
-- [1.4.1 is just a patch release updating the release notes.](https://github.com/TenderOwl/Frog/releases/tag/1.4.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250656
-base-commit: a65ec3ceae5c39ba0751a57d9ff22b7cbd25e2da
+ pkgs/applications/misc/gnome-frog/default.nix     |  7 +++++--
+ .../update-compatible-with-non-flatpak-env.patch  | 15 +++++----------
+ 2 files changed, 10 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/gnome-frog/default.nix b/pkgs/applications/misc/gnome-frog/default.nix
+index de12d97512872..75c634bab1c39 100644
+--- a/pkgs/applications/misc/gnome-frog/default.nix
++++ b/pkgs/applications/misc/gnome-frog/default.nix
+@@ -9,6 +9,7 @@
+ , pkg-config
+ , appstream-glib
+ , desktop-file-utils
++, blueprint-compiler
+ , glib
+ , gobject-introspection
+ , libnotify
+@@ -22,13 +23,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "gnome-frog";
+-  version = "1.3.0";
++  version = "1.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "TenderOwl";
+     repo = "Frog";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-ErDHrdD9UZxOIGwgN5eakY6vhNvE6D9SoRYXZhzmYX4=";
++    sha256 = "sha256-ZHBnPf3t5ohS7ChJiBntqx5F1nMHb28/ZOKhTQJjQH4=";
+   };
+ 
+   format = "other";
+@@ -52,6 +53,7 @@ python3Packages.buildPythonApplication rec {
+     glib
+     wrapGAppsHook4
+     gobject-introspection
++    blueprint-compiler
+   ];
+ 
+   buildInputs = [
+@@ -68,6 +70,7 @@ python3Packages.buildPythonApplication rec {
+     pillow
+     pytesseract
+     pyzbar
++    gtts
+   ];
+ 
+   # This is to prevent double-wrapping the package. We'll let
+diff --git a/pkgs/applications/misc/gnome-frog/update-compatible-with-non-flatpak-env.patch b/pkgs/applications/misc/gnome-frog/update-compatible-with-non-flatpak-env.patch
+index aac9b4f76fd24..38d3ecaad291e 100644
+--- a/pkgs/applications/misc/gnome-frog/update-compatible-with-non-flatpak-env.patch
++++ b/pkgs/applications/misc/gnome-frog/update-compatible-with-non-flatpak-env.patch
+@@ -1,28 +1,23 @@
+ diff --git a/frog/config.py b/frog/config.py
+-index 9837755..b73e4e3 100644
++index 1c7e6ac..907d01e 100644
+ --- a/frog/config.py
+ +++ b/frog/config.py
+-@@ -30,10 +30,14 @@ import os
++@@ -31,6 +31,10 @@ import os
+  APP_ID = "com.github.tenderowl.frog"
+  RESOURCE_PREFIX = "/com/github/tenderowl/frog"
+  
+ +# This is based from the XDG Base Directory specification.
+ +if not os.getenv('XDG_DATA_HOME'):
+-+    os.environ['XDG_DATA_HOME'] = os.path.expanduser("~/.local/share")
+++    os.environ['XDG_DATA_HOME'] = os.path.expanduser('~/.local/share')
+ +
+  if not os.path.exists(os.path.join(os.environ['XDG_DATA_HOME'], 'tessdata')):
+      os.mkdir(os.path.join(os.environ['XDG_DATA_HOME'], 'tessdata'))
+  
+- tessdata_url = "https://github.com/tesseract-ocr/tessdata/raw/main/"
+- tessdata_best_url = "https://github.com/tesseract-ocr/tessdata_best/raw/main/"
+- tessdata_dir = os.path.join(os.environ['XDG_DATA_HOME'], 'tessdata')
+--tessdata_config = f'--tessdata-dir {tessdata_dir} –psm 6'
+-+tessdata_config = f'–-psm 6 --tessdata-dir {tessdata_dir}'
+ diff --git a/frog/language_manager.py b/frog/language_manager.py
+-index 5752be6..4f6a908 100644
++index f9b6303..aef8ea5 100644
+ --- a/frog/language_manager.py
+ +++ b/frog/language_manager.py
+-@@ -156,7 +156,7 @@ class LanguageManager(GObject.GObject):
++@@ -191,7 +191,7 @@ class LanguageManager(GObject.GObject):
+              os.mkdir(tessdata_dir)
+  
+          dest_path = os.path.join(tessdata_dir, 'eng.traineddata')
