@@ -1,17 +1,19 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] markdownlint-cli2: use buildNpmPackage
-Date: Tue, 22 Aug 2023 21:06:43 +0000
-Message-ID: <250807.r1590339962@nixpkgs.nixlore.dev>
+Date: Tue, 22 Aug 2023 21:06:55 +0000
+Message-ID: <250807.c1688933368@nixpkgs.nixlore.dev>
 In-Reply-To: <250807@nixpkgs.nixlore.dev>
 References: <250807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250807#pullrequestreview-1590339962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250807#issuecomment-1688933368
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 250807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+  1 package built:
+
+- markdownlint-cli2
