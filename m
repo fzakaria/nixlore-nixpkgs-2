@@ -1,39 +1,27 @@
-From: "P. R. d. O" <d.ol.rod@tutanota.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.protonvpn-nm-lib: 3.14.0 -> 3.16.0
-Date: Tue, 22 Aug 2023 13:58:05 +0000
-Message-ID: <250773.patch.23733b59b677@nixpkgs.nixlore.dev>
-In-Reply-To: <250773@nixpkgs.nixlore.dev>
-References: <250773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] arrayfire: 3.7.3 -> 3.9.0
+Date: Tue, 22 Aug 2023 13:58:20 +0000
+Message-ID: <250753.rc1301693917@nixpkgs.nixlore.dev>
+In-Reply-To: <250753.patch.12eb3a5731af@nixpkgs.nixlore.dev>
+References: <250753@nixpkgs.nixlore.dev> <250753.patch.12eb3a5731af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250773/commits/23733b59b6771c0f1c668f632f494b958325cdbd
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250753#discussion_r1301693917
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/protonvpn-nm-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
+> @@ -1,91 +1,183 @@
+> [...]
+> +    sha256 = "sha256-AWzhsrDXyZrQN2bd0Ng/XlE8v02x7QWTiFTyaAuRXSw=";
+> +  };
+> +  cub = fetchFromGitHub {
+> +    owner = "NVIDIA";
+> +    repo = "cub";
+> +    rev = "1.10.0";
+> +    sha256 = "sha256-JyyNaTrtoSGiMP7tVUu9lFL07lyfJzRTVtx8yGy6/BI=";
+> +  };
 
-diff --git a/pkgs/development/python-modules/protonvpn-nm-lib/default.nix b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
-index 884decc2faca7..dee0b8cc6a857 100644
---- a/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
-+++ b/pkgs/development/python-modules/protonvpn-nm-lib/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "protonvpn-nm-lib";
--  version = "3.14.0";
-+  version = "3.16.0";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-xpK3l8BI6/DUt46VR8DS89hzdHUljAbrYhEyf00giGg=";
-+    hash = "sha256-n3jfBHMYqyQZgvFFJcylNbTWZ3teuqhdelTfpNrwWuA=";
-   };
- 
-   propagatedBuildInputs = [
+This, iirc, is provided by `cudaPackages.cccl` (or something like that; also used by the nvidia-thrust derivation). Is it necessary to `cp -rf` the whole tree, or is it possible to discover it properly using e.g. CMake?
