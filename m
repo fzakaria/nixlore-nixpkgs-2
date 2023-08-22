@@ -1,59 +1,38 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pop-launcher-plugin-duckduckgo-bangs: init at 1.3.0
-Date: Tue, 22 Aug 2023 03:11:06 +0000
-Message-ID: <250658.patch.a324839eeab0@nixpkgs.nixlore.dev>
-In-Reply-To: <250658@nixpkgs.nixlore.dev>
-References: <250658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash: 1.17.0 -> 1.18.0
+Date: Tue, 22 Aug 2023 03:12:45 +0000
+Message-ID: <250659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250658/commits/a324839eeab05b4bc08cf01840e3aa7a32561127
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250659
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package.nix                               | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/po/pop-launcher-plugin-duckduckgo-bangs/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/po/pop-launcher-plugin-duckduckgo-bangs/package.nix b/pkgs/by-name/po/pop-launcher-plugin-duckduckgo-bangs/package.nix
-new file mode 100644
-index 0000000000000..a7bccd49e83c4
---- /dev/null
-+++ b/pkgs/by-name/po/pop-launcher-plugin-duckduckgo-bangs/package.nix
-@@ -0,0 +1,34 @@
-+{ lib, fetchFromGitHub, rustPlatform, makeWrapper, curl }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "pop-launcher-plugin-duckduckgo-bangs";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "foo-dogsquared";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-RddxnoFKe7Ht+LICMdNi2GeOp95n1hSTIfc3/q+pyyo=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # Configuring the plugin.
-+  postInstall = ''
-+    install -Dm644 src/plugin.ron -t $out/share/pop-launcher/plugins/bangs
-+    mv $out/bin/bangs $out/share/pop-launcher/plugins/bangs
-+
-+    wrapProgram $out/share/pop-launcher/plugins/bangs/bangs \
-+      --prefix PATH : "${lib.makeBinPath [ curl ]}"
-+  '';
-+
-+  cargoSha256 = "sha256-qzlZ0dbdfZwEBuQXIUndVFye6RdX8aI39D/UCagMfZg=";
-+  meta = with lib; {
-+    description = "Pop launcher for searching with Duckduckgo bangs";
-+    homepage =
-+      "https://github.com/foo-dogsquared/pop-launcher-plugin-duckduckgo-bangs";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ foo-dogsquared ];
-+    platforms = platforms.linux;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250659
+base-commit: faa0c27293dfa1ac1ee014d519095f4a58b7700c
