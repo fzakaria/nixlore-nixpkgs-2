@@ -1,46 +1,38 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wamr: 1.2.2 -> 1.2.3
-Date: Tue, 22 Aug 2023 08:22:19 +0000
-Message-ID: <250708.patch.3b4cb1590be8@nixpkgs.nixlore.dev>
-In-Reply-To: <250708@nixpkgs.nixlore.dev>
-References: <250708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unison: M5c -> M5d
+Date: Tue, 22 Aug 2023 08:23:07 +0000
+Message-ID: <250709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250708/commits/3b4cb1590be8e2c435445bb17dbc29181a468f11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250709
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wamr/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
-index 41c688c3a4d06..08a1274ee8bdd 100644
---- a/pkgs/development/interpreters/wamr/default.nix
-+++ b/pkgs/development/interpreters/wamr/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wamr";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-micro-runtime";
-     rev = "WAMR-${finalAttrs.version}";
--    hash = "sha256-jpT42up9HAVJpo03cFrffQQk2JiHEAEepBGlU4RUfNU=";
-+    hash = "sha256-u6HFRYOdFoBrTdOs2dnuiwRtI8a8bNLR6C7p3LTrKOA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "WebAssembly Micro Runtime";
-     homepage = "https://github.com/bytecodealliance/wasm-micro-runtime";
-     license = licenses.asl20;
-+    mainProgram = "iwasm";
-     maintainers = with maintainers; [ ereslibre ];
-     # TODO (ereslibre): this derivation should be improved to support
-     # more platforms.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250709
+base-commit: edd0170251e9ed23db648e109a0b245e5d53b45d
