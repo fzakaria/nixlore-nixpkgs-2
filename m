@@ -1,15 +1,27 @@
-From: "kuznetsss" <kuznetsss@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] conan_1: init at 1.63.0
-Date: Tue, 22 Aug 2023 22:59:29 +0000
-Message-ID: <250020.c1689032264@nixpkgs.nixlore.dev>
-In-Reply-To: <250020@nixpkgs.nixlore.dev>
-References: <250020@nixpkgs.nixlore.dev>
+Date: Tue, 22 Aug 2023 23:06:09 +0000
+Message-ID: <250020.rc1302273560@nixpkgs.nixlore.dev>
+In-Reply-To: <250020.rc1300258816@nixpkgs.nixlore.dev>
+References: <250020@nixpkgs.nixlore.dev> <250020.rc1300258816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250020#issuecomment-1689032264
-X-GitHub-Login: kuznetsss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250020#discussion_r1302273560
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build -A conan_1` builds conan fine, except failing tests. I also used that custom conan to build dependencies for some C++ project and it worked fine.
+> diff --git a/pkgs/development/tools/build-managers/conan_1_xx/default.nix b/pkgs/development/tools/build-managers/conan_1_xx/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Decentralized and portable C/C++ package manager";
+> +    homepage = "https://conan.io";
+> +    changelog = "https://github.com/conan-io/conan/releases/tag/${version}";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ kuznetsss ];
+
+No, a separate commit is good enough.
