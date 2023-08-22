@@ -1,45 +1,35 @@
-From: "Misaka13514" <Misaka13514@gmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei: 2.9.11 -> 2.9.12
-Date: Tue, 22 Aug 2023 11:59:25 +0000
-Message-ID: <250752.patch.10284f01e2b3@nixpkgs.nixlore.dev>
-In-Reply-To: <250752@nixpkgs.nixlore.dev>
-References: <250752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/image/repart: Fix stripNixStorePrefix
+Date: Tue, 22 Aug 2023 12:05:49 +0000
+Message-ID: <250738.rc1301541822@nixpkgs.nixlore.dev>
+In-Reply-To: <250738.rc1301527351@nixpkgs.nixlore.dev>
+References: <250738@nixpkgs.nixlore.dev> <250738.rc1301527351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250752/commits/10284f01e2b3a236ae9766b581702457412034a5
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250738#discussion_r1301541822
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/nuclei/compare/v2.9.11...v2.9.12
+> diff --git a/nixos/modules/image/amend-repart-definitions.py b/nixos/modules/image/amend-repart-definitions.py
+> @@ -53,7 +53,7 @@ def add_closure_to_definition(
+>  
+>              source = Path(line.strip())
+>              target = str(source.relative_to("/nix/store/"))
+> -            target = f":{target}" if strip_nix_store_prefix else ""
+> +            target = f":/{target}" if strip_nix_store_prefix else ""
 
-Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v2.9.12
----
- pkgs/tools/security/nuclei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Without this I get:
 
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index 6383d0f51d7ca..f4d4a66e04ab9 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "nuclei";
--  version = "2.9.11";
-+  version = "2.9.12";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OZAHB1QmdZSARHF7Nd8SzmTGfRk4Wi/89nVYjW0Cpso=";
-+    hash = "sha256-XLSNBFblgDkGGimwx0KqgHfDOekj7GH81EaKQ106v5U=";
-   };
- 
--  vendorHash = "sha256-L8EwfyYtsnQChs0KQW2e/tU3zKua1HdDX91YX5ay9qo=";
-+  vendorHash = "sha256-/1F2aY3cRLRz06s1KXQ6bt7UgaZgiXEjS/5stGi7xIw=";
- 
-   modRoot = "./v2";
-   subPackages = [
+```
+ > /build/amended-repart.d/nixStore.conf:516: CopyFiles= path is not absolute, ignoring: zc9ryh74m3cyzzlkkm0pxsx0jq8jiqzl-tzdata-2023c
+       > /build/amended-repart.d/nixStore.conf:517: CopyFiles= path is not absolute, ignoring: zg1dmivn1fhc0n7v3ra9yr6r0d32604s-X-Restart-Triggers
+       > /build/amended-repart.d/nixStore.conf:518: CopyFiles= path is not absolute, ignoring: ziyf74lw0im3cpm8j7g9d0rswjk3y1nr-npth-1.6
+       > /build/amended-repart.d/nixStore.conf:519: CopyFiles= path is not absolute, ignoring: zj1ah6hzvgw18fnp1xkx5w1wwjxgi7if-aws-sdk-cpp-1.11.118
+       > /build/amended-repart.d/nixStore.conf:520: CopyFiles= path is not absolute, ignoring: zl4hzvv5rp9n0hr0xgf0kxl5vzwyzp33-libcap-2.69
+       > /build/amended-repart.d/nixStore.conf:521: CopyFiles= path is not absolute, ignoring: zm9jq42h6kqfbxb9mh3gk2p1x4x4s60i-mdadm-4.2
+       > /build/amended-repart.d/nixStore.conf:522: CopyFiles= path is not absolute, ignoring: zmxrj3pgfqc38jwycgdyaqs4nggm4pxd-libressl-3.7.3-man
+       > /build/amended-repart.d/nixStore.conf:523: CopyFiles= path is not absolute, ignoring: zphbsjgw5xw9lwkgl1rvh8p79jd3z530-fc-53-no-bitmaps.conf
+       > /build/amended-repart.d/nixStore.conf:524: CopyFiles= path is not absolute, ignoring: zr6pvi1b1cn5skj31wy7hi3yvfz469i9-unit-systemd-network-wait-online-.service
+```
