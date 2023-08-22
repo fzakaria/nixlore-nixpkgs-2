@@ -1,21 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: 1.2.13 -> 1.3
-Date: Tue, 22 Aug 2023 07:42:29 +0000
-Message-ID: <250131.c1687645112@nixpkgs.nixlore.dev>
-In-Reply-To: <250131@nixpkgs.nixlore.dev>
-References: <250131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.7.2212.1 -> 1.7.2308
+Date: Tue, 22 Aug 2023 07:50:36 +0000
+Message-ID: <250360.merged.1692690636@nixpkgs.nixlore.dev>
+In-Reply-To: <250360@nixpkgs.nixlore.dev>
+References: <250360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250131#issuecomment-1687645112
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250360
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both fixes reached `staging`. Rebased the branch against `staging`.
-
-I tried to build a few thousands of packages with direct `zlib` dependency and saw no failures so far.
-
-We could do one of two things:
-1. just merge it to `staging` (ready)
-2. have a hydra jobset (should wait for fixes to reach `master` and then rebase again)
+Merged into master as d97265e9ef6d619a092878db38c2954e3540a74a.
