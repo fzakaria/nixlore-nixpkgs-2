@@ -1,39 +1,65 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3.pkgs.pip: 23.0.1 -> 23.2.1
-Date: Tue, 22 Aug 2023 14:59:42 +0000
-Message-ID: <250778.patch.43c7517c80f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3.pkgs.pip-tools: 6.13.0 -> 7.2.0
+Date: Tue, 22 Aug 2023 14:59:43 +0000
+Message-ID: <250778.patch.d7fea4436982@nixpkgs.nixlore.dev>
 In-Reply-To: <250778@nixpkgs.nixlore.dev>
 References: <250778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250778/commits/43c7517c80f96c961f4f80707b9e8fe57b3bd3d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250778/commits/d7fea4436982ba8f1af72db7acfce47a874055ee
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This version update is needed to be compatible with pip 23.2.
 ---
- pkgs/development/python-modules/pip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pip-tools/default.nix            | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-index 453abf206635c..1c308697797f8 100644
---- a/pkgs/development/python-modules/pip/default.nix
-+++ b/pkgs/development/python-modules/pip/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
+index f1fcf59ce2fe1..d549822713556 100644
+--- a/pkgs/development/python-modules/pip-tools/default.nix
++++ b/pkgs/development/python-modules/pip-tools/default.nix
+@@ -11,19 +11,21 @@
+ , pythonOlder
+ , setuptools
+ , setuptools-scm
++, tomli
++, tomli-w
+ , wheel
+ }:
  
  buildPythonPackage rec {
-   pname = "pip";
--  version = "23.0.1";
-+  version = "23.2.1";
+   pname = "pip-tools";
+-  version = "6.13.0";
++  version = "7.2.0";
    format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-BSonlwKmegrlrQTTIL0avPi61/TY2M0f7kOZpSzPRQk=";
-+    hash = "sha256-mUlzfYmq1FE3X1/2o7sYJzMgwHRI4ib4EMhpg83VvrI=";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-YdRr0uuAFu1Kkk4Zbm5bCiaM07q9eeWTBIcg2yNSK7E=";
++    hash = "sha256-YWSItTnhS4qoVDbtWXozwpH0iFwdLgvsl0AKvlr/LA0=";
    };
  
-   postPatch = ''
+   patches = [ ./fix-setup-py-bad-syntax-detection.patch ];
+@@ -39,11 +41,16 @@ buildPythonPackage rec {
+     pip
+     setuptools
+     wheel
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     pytest-xdist
+     pytestCheckHook
++    tomli-w
+   ];
+ 
+   preCheck = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
