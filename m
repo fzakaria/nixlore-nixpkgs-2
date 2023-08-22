@@ -1,40 +1,47 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] nixpkgs manual: doc python: reference api coverage
-Date: Tue, 22 Aug 2023 15:44:16 +0000
-Message-ID: <250780@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] nixpkgs manual: doc python: add reference glossary
+Date: Tue, 22 Aug 2023 15:44:17 +0000
+Message-ID: <250780.patch.46cf6893e424@nixpkgs.nixlore.dev>
+In-Reply-To: <250780@nixpkgs.nixlore.dev>
+References: <250780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250780/commits/46cf6893e4241d10c9a923a94e163b8be3eb0861
 X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Implements and closes https://github.com/NixOS/nixpkgs/issues/250376
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250780
-base-commit: f5dcb2641c7fbe6ed25deaf00fd8888179472e7d
+ doc/languages-frameworks/python.section.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 78b3559ac014e..d065c3eb0919f 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -2,6 +2,24 @@
+ 
+ ## Reference {#reference}
+ 
++### Glossary {#python-glossary}
++
++pkgs
++: At root level, it corresponds with all attributes exposed by nixpkgs, e.g. `pkgs = import <nixpkgs>{}`.
++
++${python}
++: Represents a given Python interpreter attribute name. When in doubt, check for valid attribute names from:
++  - the [nixpkgs manual interpreters' table](#interpreters).
++  - <TAB>-completion of `pkgs.pythonInterpreters` in the REPL (`pkgs.pythonInterpreters.<TAB>`).
++  - evaluation of `lib.attrNames pythonInterpreters` in the REPL.
++
++${pypkg}
++: Represents a given Python package attribute name, e.g. `pandas`.
++
++ps
++: stands for nixpkgs python **p**ackage **s**et.
++
++
+ ### Interpreters {#interpreters}
+ 
+ | Package    | Aliases         | Interpreter |
