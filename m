@@ -1,23 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bthome-ble: 3.1.0 -> 3.1.1
-Date: Tue, 22 Aug 2023 16:39:35 +0000
-Message-ID: <250784.c1688559826@nixpkgs.nixlore.dev>
-In-Reply-To: <250784@nixpkgs.nixlore.dev>
-References: <250784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tailscale: 1.46.1 -> 1.48.1
+Date: Tue, 22 Aug 2023 16:40:53 +0000
+Message-ID: <250648.r1589898831@nixpkgs.nixlore.dev>
+In-Reply-To: <250648@nixpkgs.nixlore.dev>
+References: <250648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250784#issuecomment-1688559826
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250648#pullrequestreview-1589898831
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  5 packages built:
+Very nice. Welcome aboard @mfrw 
 
-- home-assistant-component-tests.bthome
-- python310Packages.bthome-ble
-- python310Packages.bthome-ble.dist
-- python311Packages.bthome-ble
-- python311Packages.bthome-ble.dist
+One nitpick is we typically swap out the go version within `all-packages.nix`
+
+I believe the benefit of doing this is it's easier to see all the packages not using default `buildGoModule` in one place when updating but I don't have much of a preference myself
+
+so the bit like this `tailscale = callPackage ../xyz { };` would become something like this
+
+```
+tailscale = callPackage ../xyz {
+  buildGoModule = buildGo121Module;
+};
+```
+
+(close approximations)
