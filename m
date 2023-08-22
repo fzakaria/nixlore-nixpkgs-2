@@ -1,40 +1,185 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beautysh, python3.pkgs.beautysh: move into python-modules
-Date: Tue, 22 Aug 2023 08:33:01 +0000
-Message-ID: <250713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beautysh, python3.pkgs.beautysh: move into python-modules
+Date: Tue, 22 Aug 2023 08:33:02 +0000
+Message-ID: <250713.patch.eab405751b36@nixpkgs.nixlore.dev>
+In-Reply-To: <250713@nixpkgs.nixlore.dev>
+References: <250713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250713/commits/eab405751b36473d1de86d952add1bfef5bcc018
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is depended upon as a Python module by `python3.pkgs.mdformat-beautysh` so it needs to be in python-modules.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250713
-base-commit: 8c5b4290c74e8ec723867632683a6ba1daabb42b
+ .../python-modules/beautysh/default.nix       | 65 +++++++++++++++++++
+ pkgs/development/tools/beautysh/default.nix   | 59 -----------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 68 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/development/python-modules/beautysh/default.nix
+ delete mode 100644 pkgs/development/tools/beautysh/default.nix
+
+diff --git a/pkgs/development/python-modules/beautysh/default.nix b/pkgs/development/python-modules/beautysh/default.nix
+new file mode 100644
+index 0000000000000..c41414075f381
+--- /dev/null
++++ b/pkgs/development/python-modules/beautysh/default.nix
+@@ -0,0 +1,65 @@
++{ lib
++, buildPythonPackage
++, colorama
++, fetchFromGitHub
++, fetchpatch
++, poetry-core
++, pytestCheckHook
++, setuptools
++, types-colorama
++, types-setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "beautysh";
++  version = "6.2.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "lovesegfault";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-rPeGRcyNK45Y7OvtzaIH93IIzexBf/jM1SzYP0phQ1o=";
++  };
++
++  patches = [
++    # https://github.com/lovesegfault/beautysh/pull/247
++    (fetchpatch {
++      name = "poetry-to-poetry-core.patch";
++      url = "https://github.com/lovesegfault/beautysh/commit/5f4fcac083fa68568a50f3c2bcee3ead0f3ca7c5.patch";
++      hash = "sha256-H/kIJKww5ouWu8rmRkaMOXcsq2daZWDdwxBqbc99x0s=";
++    })
++  ];
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'types-setuptools = "^57.4.0"' 'types-setuptools = "*"'
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    colorama
++    setuptools
++    types-colorama
++    types-setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "beautysh"
++  ];
++
++  meta = with lib; {
++    description = "Tool for beautifying Bash scripts";
++    homepage = "https://github.com/lovesegfault/beautysh";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "beautysh";
++  };
++}
+diff --git a/pkgs/development/tools/beautysh/default.nix b/pkgs/development/tools/beautysh/default.nix
+deleted file mode 100644
+index 33b8fe0520d49..0000000000000
+--- a/pkgs/development/tools/beautysh/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, fetchpatch
+-, python3
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "beautysh";
+-  version = "6.2.1";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "lovesegfault";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-rPeGRcyNK45Y7OvtzaIH93IIzexBf/jM1SzYP0phQ1o=";
+-  };
+-
+-  patches = [
+-    # https://github.com/lovesegfault/beautysh/pull/247
+-    (fetchpatch {
+-      name = "poetry-to-poetry-core.patch";
+-      url = "https://github.com/lovesegfault/beautysh/commit/5f4fcac083fa68568a50f3c2bcee3ead0f3ca7c5.patch";
+-      hash = "sha256-H/kIJKww5ouWu8rmRkaMOXcsq2daZWDdwxBqbc99x0s=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    poetry-core
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    colorama
+-    setuptools
+-    types-colorama
+-    types-setuptools
+-  ];
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'types-setuptools = "^57.4.0"' 'types-setuptools = "*"'
+-  '';
+-
+-  pythonImportsCheck = [
+-    "beautysh"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Tool for beautifying Bash scripts";
+-    homepage = "https://github.com/lovesegfault/beautysh";
+-    license = with licenses; [ asl20 ];
+-    maintainers = with maintainers; [ fab ];
+-    mainProgram = "beautysh";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c89e688e2db64..a0db974e65303 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4198,7 +4198,7 @@ with pkgs;
+     inherit (plasma5Packages) breeze-icons;
+   };
+ 
+-  beautysh = callPackage ../development/tools/beautysh { };
++  beautysh = with python3.pkgs; toPythonApplication beautysh;
+ 
+   bc = callPackage ../tools/misc/bc { };
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9e5bd99704fa9..293e68b7a07c2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1310,6 +1310,8 @@ self: super: with self; {
+ 
+   beautifultable = callPackage ../development/python-modules/beautifultable { };
+ 
++  beautysh = callPackage ../development/python-modules/beautysh { };
++
+   bech32 = callPackage ../development/python-modules/bech32 { };
+ 
+   behave = callPackage ../development/python-modules/behave { };
