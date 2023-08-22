@@ -1,31 +1,18 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coredns: fix build on darwin
-Date: Tue, 22 Aug 2023 11:54:16 +0000
-Message-ID: <250749.patch.6ecad08fd402@nixpkgs.nixlore.dev>
-In-Reply-To: <250749@nixpkgs.nixlore.dev>
-References: <250749@nixpkgs.nixlore.dev>
+Subject: Package request: zfs-replicate
+Date: Tue, 22 Aug 2023 11:55:20 +0000
+Message-ID: <250750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250749/commits/6ecad08fd402650240791b8319164fecbf6cc432
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250750
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/coredns/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+[zfs-replicate](https://github.com/alunduil/zfs-replicate) is currently at 3.0.0 but the most recent version in nixpkgs is 1.2.3.
 
-diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
-index d659dfeff74bf..bdfff1d02c9b8 100644
---- a/pkgs/servers/dns/coredns/default.nix
-+++ b/pkgs/servers/dns/coredns/default.nix
-@@ -38,6 +38,8 @@ buildGoModule rec {
-     installManPage man/*
-   '';
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     homepage = "https://coredns.io";
-     description = "A DNS server that runs middleware";
+@alunduil Could you please update the package?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250750
