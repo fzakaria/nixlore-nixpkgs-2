@@ -1,32 +1,45 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "TheNeikos" <TheNeikos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pontos: 23.8.2 -> 23.8.4
-Date: Tue, 22 Aug 2023 10:06:25 +0000
-Message-ID: <250724.c1687890383@nixpkgs.nixlore.dev>
-In-Reply-To: <250724@nixpkgs.nixlore.dev>
-References: <250724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] discourse: update 3.1.0.beta4 -> 3.1.0
+Date: Tue, 22 Aug 2023 10:06:42 +0000
+Message-ID: <250735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250724#issuecomment-1687890383
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250735
+X-GitHub-Login: TheNeikos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  14 packages built:
+Fixes #249901: "discourse Build failure"
 
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gvm-tools (python310Packages.gvm-tools)
-- gvm-tools.dist (python310Packages.gvm-tools.dist)
-- python310Packages.pontos
-- python310Packages.pontos.dist
-- python310Packages.python-gvm
-- python310Packages.python-gvm.dist
-- python311Packages.gvm-tools
-- python311Packages.gvm-tools.dist
-- python311Packages.pontos
-- python311Packages.pontos.dist
-- python311Packages.python-gvm
-- python311Packages.python-gvm.dist
+I've also built `discourseAllPlugins` without issues
+
+## Description of changes
+
+The `SASS_EMBEDDED` env variable was not visible later in the build. This patch moves it to the preBuild phase, so that it is visible when needed.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250735
+base-commit: 0987c80f48b63cfa0e9a12aafd99474079495ae5
