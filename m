@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "meebey" <meebey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] fcitx5-*: update to 5.1.0
-Date: Mon, 21 Aug 2023 23:45:57 +0000
-Message-ID: <249922.merged.1692661557@nixpkgs.nixlore.dev>
-In-Reply-To: <249922@nixpkgs.nixlore.dev>
-References: <249922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] smuxi: init at unstable-2023-07-01
+Date: Tue, 22 Aug 2023 09:00:12 +0000
+Message-ID: <249831.c1687771776@nixpkgs.nixlore.dev>
+In-Reply-To: <249831@nixpkgs.nixlore.dev>
+References: <249831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249922
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249831#issuecomment-1687771776
+X-GitHub-Login: meebey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f7b8febdd5f8d2517576ca3fc6c92af9b726ea4.
+> Replacing `gnome2.pango` with `pango` makes nix-review happy on my end, but not sure if this is the right way to go?
+
+@stigtsp looks good to me, it builds and works, so I committed and pushed the change
