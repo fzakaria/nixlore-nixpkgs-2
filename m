@@ -1,41 +1,65 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-screensaver: Unbreak xfce4-screensaver-configure
-Date: Tue, 22 Aug 2023 02:37:27 +0000
-Message-ID: <250654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-screensaver: Unbreak xfce4-screensaver-configure
+Date: Tue, 22 Aug 2023 02:37:28 +0000
+Message-ID: <250654.patch.b44f01382118@nixpkgs.nixlore.dev>
+In-Reply-To: <250654@nixpkgs.nixlore.dev>
+References: <250654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250654/commits/b44f01382118b47c9ddb161238af7ad9fb59c313
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Closes #250634
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adding missing python should be enough to fix the wrong shebangs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250654
-base-commit: 174e4f41b4079c12eac480e74d221f01ce2a455e
+ .../xfce/applications/xfce4-screensaver/default.nix   | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix b/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+index fd119592ba436..791c8ecbde523 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+@@ -1,4 +1,5 @@
+ { mkXfceDerivation
++, gobject-introspection
+ , dbus-glib
+ , garcon
+ , glib
+@@ -11,11 +12,16 @@
+ , libxfce4util
+ , libxklavier
+ , pam
++, python3
+ , systemd
+ , xfconf
+ , lib
+ }:
+ 
++let
++  # For xfce4-screensaver-configure
++  pythonEnv = python3.withPackages (pp: [ pp.pygobject3 ]);
++in
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfce4-screensaver";
+@@ -23,6 +29,10 @@ mkXfceDerivation {
+ 
+   sha256 = "sha256-j5K5i+hl/miyHste73akZL62K6YTxXmN8mmFK9BCecs=";
+ 
++  nativeBuildInputs = [
++    gobject-introspection
++  ];
++
+   buildInputs = [
+     dbus-glib
+     garcon
+@@ -36,6 +46,7 @@ mkXfceDerivation {
+     libxfce4util
+     libxklavier
+     pam
++    pythonEnv
+     systemd
+     xfconf
+   ];
