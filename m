@@ -1,40 +1,64 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] csv2svg: init at 0.1.9
-Date: Tue, 22 Aug 2023 00:49:43 +0000
-Message-ID: <250642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] csv2svg: init at 0.1.9
+Date: Tue, 22 Aug 2023 00:49:44 +0000
+Message-ID: <250642.patch.3dd5066dd323@nixpkgs.nixlore.dev>
+In-Reply-To: <250642@nixpkgs.nixlore.dev>
+References: <250642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250642/commits/3dd5066dd323c0ecb40765c7192ccf0de512bed8
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Canop/csv2svg
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250642
-base-commit: 50097d75fa0dcc6be7271bc390e612fa0363a38d
+ pkgs/tools/graphics/csv2svg/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/graphics/csv2svg/default.nix
+
+diff --git a/pkgs/tools/graphics/csv2svg/default.nix b/pkgs/tools/graphics/csv2svg/default.nix
+new file mode 100644
+index 0000000000000..e8c28cf51a614
+--- /dev/null
++++ b/pkgs/tools/graphics/csv2svg/default.nix
+@@ -0,0 +1,24 @@
++{ lib
++, rustPlatform
++, fetchCrate
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "csv2svg";
++  version = "0.1.9";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-3VebLFkeJLK97jqoPXt4Wt6QTR0Zyu+eQV9oaLBSeHE=";
++  };
++
++  cargoHash = "sha256-EIsKb9BzM+H3BO7OpoTmvIvGd578gYSq5vU18BejT0s=";
++
++  meta = with lib; {
++    description = "Take a csv as input and outputs svg";
++    homepage = "https://github.com/Canop/csv2svg";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "csv2svg";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b1857254af0d..7c9d29efe77b4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31019,6 +31019,8 @@ with pkgs;
+ 
+   csdp = callPackage ../applications/science/math/csdp { };
+ 
++  csv2svg = callPackage ../tools/graphics/csv2svg { };
++
+   ctop = callPackage ../tools/system/ctop { };
+ 
+   cubicsdr = callPackage ../applications/radio/cubicsdr {
