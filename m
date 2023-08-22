@@ -1,35 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] nodejs_20: 20.5.0 -> 20.5.1
-Date: Tue, 22 Aug 2023 07:32:15 +0000
-Message-ID: <250698.patch.ea95f863887e@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] element-{web,desktop}: 1.11.36 -> 1.11.38
+Date: Tue, 22 Aug 2023 07:32:16 +0000
+Message-ID: <250698.patch.f64b6f415f18@nixpkgs.nixlore.dev>
 In-Reply-To: <250698@nixpkgs.nixlore.dev>
 References: <250698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698/commits/ea95f863887eecadf0366f339196764888932c09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250698/commits/f64b6f415f18b66b96df5b860973a150afd66348
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v20.5.1
-(cherry picked from commit 510f1b973325c6770cf9d2bd7b4374df1341ee74)
 ---
- pkgs/development/web/nodejs/v20.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index b1b5aea5768af..cfb90879c05df 100644
---- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -9,8 +9,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "20.5.0";
--  sha256 = "sha256-yzJ1aVje8cBOBpp5txtSymHtFZDBfyz6HuOvZB9y4Fg=";
-+  version = "20.5.1";
-+  sha256 = "sha256-Q5xxqi84woYWV7+lOOmRkaVxJYBmy/1FSFhgScgTQZA=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
+index 6f3cfa8325675..8849af2cd202b 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.nix
++++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
+@@ -1,9 +1,9 @@
+ {
+-  "version" = "1.11.36";
++  "version" = "1.11.38";
+   "hashes" = {
+-    "desktopSrcHash" = "MMTuyyUXur5Fy24aXPWtZbQLAaXR2R7coEi8ZOJo1YI=";
+-    "desktopYarnHash" = "03wmdqnxzjrvdypwrb5z564liiqamwn6qmw2fww1mja8dkdkx5ng";
+-    "webSrcHash" = "u+Y/iLRlTd5RkczF6qIaer9HKFnm8LUGP8ZnB/WfiGI=";
+-    "webYarnHash" = "0s9ly1hr9jvb2asgjf6g5n5n5w6qh51wkwyl7ps891c0hv9m28zm";
++    "desktopSrcHash" = "xDeVwDQ0/ZeqA8c052WvDyhn14TgDTg+FRYQscgxXOQ=";
++    "desktopYarnHash" = "1ksj99g649kvilr850rkk8nkl55z7vz7m8159777kjikakzra2ly";
++    "webSrcHash" = "R/JyEVjQN4AYD0AqLJDYcrfGHwTMVGDBhNIK3AtGi2c=";
++    "webYarnHash" = "1znayywxzs1c4ypdv4akxy0lb7mg0i9h74wnja4d5d3vbbdgnid5";
+   };
+ }
