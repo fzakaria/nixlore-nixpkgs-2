@@ -1,87 +1,42 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.ppxlib: do not (always) depend on OMP
-Date: Tue, 22 Aug 2023 06:02:21 +0000
-Message-ID: <250678.patch.0f4fcbe60d96@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.ppxlib:_0.28.0_=E2=86=92_0.30.0?=
+Date: Tue, 22 Aug 2023 06:02:22 +0000
+Message-ID: <250678.patch.df2dcf612251@nixpkgs.nixlore.dev>
 In-Reply-To: <250678@nixpkgs.nixlore.dev>
 References: <250678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250678/commits/0f4fcbe60d9642d9c90ecc4bfa7fb6652235e7c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250678/commits/df2dcf61225128b08140e75ead7a17f314941485
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ppxlib/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/ppxlib/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/ocaml-modules/ppxlib/default.nix b/pkgs/development/ocaml-modules/ppxlib/default.nix
-index 8ec18c2eab372..75a779100a8dc 100644
+index 75a779100a8dc..f2bad712bce76 100644
 --- a/pkgs/development/ocaml-modules/ppxlib/default.nix
 +++ b/pkgs/development/ocaml-modules/ppxlib/default.nix
-@@ -13,34 +13,37 @@ let param = {
-     sha256 = "sha256-pct57oO7qAMEtlvEfymFOCvviWaLG0b5/7NzTC8vdSE=";
-     max_version = "4.10";
-     useDune2 = false;
--    useOMP2 = false;
-+    OMP = [ ocaml-migrate-parsetree ];
-   };
-   "0.13.0" = {
-     sha256 = "sha256-geHz0whQDg5/YQjVsN2iuHlkClwh7z3Eqb2QOBzuOdk=";
-     max_version = "4.11";
-     useDune2 = false;
--    useOMP2 = false;
-+    OMP = [ ocaml-migrate-parsetree ];
-   };
-   "0.15.0" = {
-     sha256 = "sha256-C2MNf410qJmlXMJxiLXOA+c1qT8H6gwt5WUy2P2TszA=";
+@@ -3,7 +3,7 @@
+   if lib.versionAtLeast ocaml.version "4.07"
+   then if lib.versionAtLeast ocaml.version "4.08"
+   then if lib.versionAtLeast ocaml.version "4.11"
+-  then "0.28.0" else "0.24.0" else "0.15.0" else "0.13.0"
++  then "0.30.0" else "0.24.0" else "0.15.0" else "0.13.0"
+ , ocaml-compiler-libs, ocaml-migrate-parsetree, ppx_derivers, stdio
+ , stdlib-shims, ocaml-migrate-parsetree-2
+ }:
+@@ -60,6 +60,10 @@ let param = {
      min_version = "4.07";
-     max_version = "4.12";
--    useOMP2 = false;
-+    OMP = [ ocaml-migrate-parsetree ];
+     max_version = "5.1";
    };
-   "0.18.0" = {
-     sha256 = "sha256-nUg8NkZ64GHHDfcWbtFGXq3MNEKu+nYPtcVDm/gEfcM=";
-     min_version = "4.07";
-     max_version = "4.12";
-+    OMP = [ ocaml-migrate-parsetree-2 ];
-   };
-   "0.22.0" = {
-     sha256 = "sha256-PuuR4DlmZiKEoyIuYS3uf0+it2N8U9lXLSp0E0u5bXo=";
-     min_version = "4.07";
-     max_version = "4.13";
-+    OMP = [ ocaml-migrate-parsetree-2 ];
-   };
-   "0.22.2" = {
-     sha256 = "sha256-0Oih69xiILFXTXqSbwCEYMURjM73m/mgzgJC80z/Ilo=";
-     min_version = "4.07";
-     max_version = "4.14";
-+    OMP = [ ocaml-migrate-parsetree-2 ];
-   };
-   "0.23.0" = {
-     sha256 = "sha256-G1g2wYa51aFqz0falPOWj08ItRm3cpzYao/TmXH+EuU=";
-@@ -50,10 +53,12 @@ let param = {
-   "0.24.0" = {
-     sha256 = "sha256-d2YCfC7ND1s7Rg6SEqcHCcZ0QngRPrkfMXxWxB56kMg=";
-     min_version = "4.07";
-+    max_version = "5.1";
-   };
-   "0.28.0" = {
-     sha256 = "sha256-2Hrl+aCBIGMIypZICbUKZq646D0lSAHouWdUSLYM83c=";
-     min_version = "4.07";
-+    max_version = "5.1";
-   };
++  "0.30.0" = {
++    sha256 = "sha256-3UpjvenSm0mBDgTXZTk3yTLxd6lByg4ZgratU6xEIRA=";
++    min_version = "4.07";
++  };
  }."${version}"; in
  
-@@ -75,9 +80,7 @@ buildDunePackage rec {
- 
-   propagatedBuildInputs = [
-     ocaml-compiler-libs
--    (if param.useOMP2 or true
--     then ocaml-migrate-parsetree-2
--     else ocaml-migrate-parsetree)
-+  ] ++ (param.OMP or []) ++ [
-     ppx_derivers
-     stdio
-     stdlib-shims
+ if param ? max_version && lib.versionAtLeast ocaml.version param.max_version
