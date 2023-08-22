@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dm-haiku: fix build
-Date: Tue, 22 Aug 2023 08:37:14 +0000
-Message-ID: <249140.merged.1692693434@nixpkgs.nixlore.dev>
-In-Reply-To: <249140@nixpkgs.nixlore.dev>
-References: <249140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatekeeper: 3.12.0 -> 3.13.0
+Date: Tue, 22 Aug 2023 09:17:59 +0000
+Message-ID: <249129.r1588949113@nixpkgs.nixlore.dev>
+In-Reply-To: <249129@nixpkgs.nixlore.dev>
+References: <249129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249140
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249129#pullrequestreview-1588949113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 199b89700d78a3ef66254723231452120284e156.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
