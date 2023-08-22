@@ -1,12 +1,12 @@
 From: "Alejandro Sanchez Medina" <alejandrosanchzmedina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] move reference/setuptoolsCheckHook to reference/API listing
-Date: Tue, 22 Aug 2023 15:44:33 +0000
-Message-ID: <250780.patch.2b790eed01fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] move reference/sphinxHook to reference/API listing
+Date: Tue, 22 Aug 2023 15:44:34 +0000
+Message-ID: <250780.patch.b11053760ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <250780@nixpkgs.nixlore.dev>
 References: <250780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250780/commits/2b790eed01faf10943cd6fc15374fb9874f22f5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250780/commits/b11053760ff0b2876bb4d42edfd1e0324d2d23d8
 X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 751c25493e5b2..9e8fc0c1e8f59 100644
+index 9e8fc0c1e8f59..e97961a75470b 100644
 --- a/doc/languages-frameworks/python.section.md
 +++ b/doc/languages-frameworks/python.section.md
-@@ -345,7 +345,7 @@ are used in `buildPythonPackage`.
- 
- #### pkgs.${python}.setupHooks.setuptoolsCheckHook {#python-pkgs-varPYTHON-setupHooks-setuptoolsCheckHook}
- 
--`TODO`
-+`setuptoolsCheckHook` to run tests with `python setup.py test`.
+@@ -349,7 +349,7 @@ are used in `buildPythonPackage`.
  
  #### pkgs.${python}.setupHooks.sphinxHook {#python-pkgs-varPYTHON-setupHooks-sphinxHook}
+ 
+-`TODO`
++`sphinxHook` to build documentation and manpages using Sphinx.
+ 
+ #### pkgs.${python}.setupHooks.unittestCheckHook {#python-pkgs-varPYTHON-setupHooks-unittestCheckHook}
  
 @@ -813,7 +813,6 @@ Python 2 namespace packages may provide `__init__.py` that collide. In that case
  
  #### Setup hooks {#setup-hooks}
  
--- `setuptoolsCheckHook` to run tests with `python setup.py test`.
- - `sphinxHook` to build documentation and manpages using Sphinx.
+-- `sphinxHook` to build documentation and manpages using Sphinx.
  - `venvShellHook` to source a Python 3 `venv` at the `venvDir` location. A
    `venv` is created if it does not yet exist. `postVenvCreation` can be used to
+   to run commands only after venv is first created.
