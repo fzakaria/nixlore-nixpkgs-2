@@ -1,29 +1,20 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-storage: 21.0.0 -> 21.1.0
-Date: Tue, 22 Aug 2023 18:55:36 +0000
-Message-ID: <250560.c1688746870@nixpkgs.nixlore.dev>
-In-Reply-To: <250560@nixpkgs.nixlore.dev>
-References: <250560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] knot-resolver: 5.6.0 -> 5.7.0
+Date: Tue, 22 Aug 2023 18:55:43 +0000
+Message-ID: <250812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250560#issuecomment-1688746870
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250812
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.05`, triggered by a label in #250736.
 
-  2 packages failed to build:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- azure-cli
-- azure-cli.dist
-
-  6 packages built:
-
-- appdaemon
-- appdaemon.dist
-- python310Packages.azure-mgmt-storage
-- python310Packages.azure-mgmt-storage.dist
-- python311Packages.azure-mgmt-storage
-- python311Packages.azure-mgmt-storage.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250812
+base-commit: a16f7eb56e88c8985fcc6eb81dabd6cade4e425a
