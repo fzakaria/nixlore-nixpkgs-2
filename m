@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pydrive2: 1.16.1 -> 1.17.0
-Date: Tue, 22 Aug 2023 03:40:21 +0000
-Message-ID: <250663.patch.2e8d7c3f646e@nixpkgs.nixlore.dev>
-In-Reply-To: <250663@nixpkgs.nixlore.dev>
-References: <250663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: add armv7 to supported platforms
+Date: Tue, 22 Aug 2023 03:41:06 +0000
+Message-ID: <250662.c1687368430@nixpkgs.nixlore.dev>
+In-Reply-To: <250662@nixpkgs.nixlore.dev>
+References: <250662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250663/commits/2e8d7c3f646e8559e352087f044a88a411fb617b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250662#issuecomment-1687368430
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydrive2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It looks like support for building armv7l was first added in https://github.com/openzfs/zfs/commit/6723d1110f6daf93be93db74d5ea9f6b64c9bce5, which was first tagged in https://github.com/openzfs/zfs/releases/tag/zfs-2.2.0-rc1.
 
-diff --git a/pkgs/development/python-modules/pydrive2/default.nix b/pkgs/development/python-modules/pydrive2/default.nix
-index 654d1887804e5..ddeb72bfbdf97 100644
---- a/pkgs/development/python-modules/pydrive2/default.nix
-+++ b/pkgs/development/python-modules/pydrive2/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydrive2";
--  version = "1.16.1";
-+  version = "1.17.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "PyDrive2";
-     inherit version;
--    hash = "sha256-chBTXoNyiWpEcCxCQKop1GELAyWyX5TN0H1P7A/ScFM=";
-+    hash = "sha256-aP6pNDR7thK3qEiBHUgUnbhAvPtfpNeothYbLSrf7HA=";
-   };
- 
-   propagatedBuildInputs = [
+But nixpkgs ships `2.1.13` as unstable
+
+https://github.com/NixOS/nixpkgs/blob/07d3a71333d39a71b45530882275c2ea92fa7809/pkgs/os-specific/linux/zfs/unstable.nix#L26
+
+and `2.1.12` as stable
+
+https://github.com/NixOS/nixpkgs/blob/07d3a71333d39a71b45530882275c2ea92fa7809/pkgs/os-specific/linux/zfs/stable.nix#L21
+
+Was support backported to `2.1.x`?
