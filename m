@@ -1,29 +1,23 @@
-From: "bashfulrobot" <bashfulrobot@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_Morgen_2.7.5_=E2=86=92_3.0.0?=
-Date: Tue, 22 Aug 2023 17:38:39 +0000
-Message-ID: <250796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.aioambient: clean up build dependency constraints
+Date: Tue, 22 Aug 2023 17:39:26 +0000
+Message-ID: <250687.rc1301983758@nixpkgs.nixlore.dev>
+In-Reply-To: <250687.rc1301868970@nixpkgs.nixlore.dev>
+References: <250687@nixpkgs.nixlore.dev> <250687.rc1301868970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250796
-X-GitHub-Login: bashfulrobot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250687#discussion_r1301983758
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: morgen (nixpkgs [link](https://search.nixos.org/packages?channel=23.05&show=morgen&from=0&size=50&sort=relevance&type=packages&query=morgen))
-- Latest released version: 3.0.0
-- Current version on the unstable channel: 2.7.5
-- Current version on the stable/release channel: 2.7.0
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-![image](https://github.com/NixOS/nixpkgs/assets/10782881/c68faf4b-051c-42b2-a3e3-0e0b6c0ee7a1)
+> diff --git a/pkgs/development/python-modules/aioambient/default.nix b/pkgs/development/python-modules/aioambient/default.nix
+> @@ -27,6 +28,15 @@ buildPythonPackage rec {
+>      hash = "sha256-ar2UGSlVukMD5EZsEn7TFfIOovaI+B3Ym+UeGo95oks=";
+>    };
+>  
+> +  patches = [
+> +    # https://github.com/bachya/aioambient/pull/295
 
-**Notify maintainers**
-
-@r-ryantm
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/250796
+Good call! I added a comment explaining the purpose of the patch.
