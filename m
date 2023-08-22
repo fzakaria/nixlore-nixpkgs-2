@@ -1,75 +1,41 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: IPv6 temporary addresses erroneously disabled in NixOS containers
-Date: Tue, 22 Aug 2023 02:42:27 +0000
-Message-ID: <250655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-frog: 1.3.0 -> 1.4.1
+Date: Tue, 22 Aug 2023 02:50:03 +0000
+Message-ID: <250656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250655
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250656
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-IPv6 temporary addresses may be erroneously disabled in a NixOS container. This happens when the sysctl setting `net.ipv6.conf.<interface>.use_tempaddr` is initialized as `0` even though `net.ipv6.conf.default.use_tempaddr` is correctly set according to `networking.tempAddresses`.
+- https://github.com/TenderOwl/Frog/releases/tag/1.4.0
+- [1.4.1 is just a patch release updating the release notes.](https://github.com/TenderOwl/Frog/releases/tag/1.4.1)
 
-### Steps To Reproduce
+## Things done
 
-1. Create a declarative NixOS container with `privateNetwork = true` and an address configured.
-2. Ensure the container config does **not** set any keys in `networking.interfaces`.
-3. `nixos-container run <container> -- sysctl -a -r use_tempaddr`:
-```
-net.ipv6.conf.all.use_tempaddr = 0
-net.ipv6.conf.default.use_tempaddr = 2
-net.ipv6.conf.eth0.use_tempaddr = 0
-net.ipv6.conf.lo.use_tempaddr = -1
-```
-`eth0` should have a value of `2` per the default, but it is `0` instead. IPv6 temporary addresses are not created for `eth0`.
-
-### Expected behavior
-
-Private interfaces created in NixOS containers should respect the `networking.tempAddresses` setting inside the container.
-
-### Additional context
-
-`use_tempaddr` is [set in `network-interfaces.nix`](https://github.com/NixOS/nixpkgs/blob/3e96fd9/nixos/modules/tasks/network-interfaces.nix#L1386) for each key in `networking.interfaces`. So, one workaround is to assign an empty attrset for each interface created inside the container. A patch to that effect:
-```patch
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -495,6 +495,11 @@ in
-                           boot.isContainer = true;
-                           networking.hostName = mkDefault name;
-                           networking.useDHCP = false;
-+
-+                          # Add empty configuration for each interface. Ensures that any modules using
-+                          # the attrNames of networking.interfaces set up the interfaces correctly.
-+                          networking.interfaces = genAttrs (optional config.privateNetwork "eth0" ++ attrNames config.extraVeths) (_: {});
-+
-                           assertions = [
-                             {
-                               assertion =
-```
-`network-interfaces.nix` also [creates udev rules to set `use_tempaddr`](https://github.com/NixOS/nixpkgs/blob/3e96fd9/nixos/modules/tasks/network-interfaces.nix#L1478-L1500), but udev is disabled in NixOS containers.
-
-The `default` value is set correctly - it's just the virtual interfaces which are overlooked.
-
-### Notify maintainers
-
-@NixOS/systemd @lheckemann
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.44, NixOS, 23.05 (Stoat), 23.05.20230810.18784aa`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(majiir): `""`
- - channels(root): `""`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/250655
+GitHub: https://github.com/NixOS/nixpkgs/pull/250656
+base-commit: a65ec3ceae5c39ba0751a57d9ff22b7cbd25e2da
