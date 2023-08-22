@@ -1,19 +1,20 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: Apply patch to fix Darwin building
-Date: Tue, 22 Aug 2023 20:23:51 +0000
-Message-ID: <250732.r1590279344@nixpkgs.nixlore.dev>
-In-Reply-To: <250732@nixpkgs.nixlore.dev>
-References: <250732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] sngrep: add patch for CVE-2023-36192
+Date: Tue, 22 Aug 2023 20:25:23 +0000
+Message-ID: <250832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250732#pullrequestreview-1590279344
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250832
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #250234.
 
-But if you prefer to merge we can do that too, so here's an approval
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250832
+base-commit: fc944919f743bb22379dddf18dcb72db6cff84aa
