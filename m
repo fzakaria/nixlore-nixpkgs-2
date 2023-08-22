@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xss-lock: meta.mainProgram
-Date: Tue, 22 Aug 2023 17:51:08 +0000
-Message-ID: <250668.c1688652700@nixpkgs.nixlore.dev>
-In-Reply-To: <250668@nixpkgs.nixlore.dev>
-References: <250668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-sql-proxy: 2.6.0 -> 2.6.1
+Date: Tue, 22 Aug 2023 17:52:15 +0000
+Message-ID: <250781.r1590015862@nixpkgs.nixlore.dev>
+In-Reply-To: <250781@nixpkgs.nixlore.dev>
+References: <250781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250668#issuecomment-1688652700
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250781#pullrequestreview-1590015862
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message suggestion: `xss-lock: meta.mainProgram` -> `xss-lock: add meta.mainProgram`.
+Approved.
+
+Builds and runs for me!
+
+Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
