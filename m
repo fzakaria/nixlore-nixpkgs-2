@@ -1,12 +1,12 @@
 From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rkvm: init at 0.5.1
-Date: Tue, 22 Aug 2023 16:55:23 +0000
-Message-ID: <250792.patch.177e36be7fde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/rkvm: init
+Date: Tue, 22 Aug 2023 16:55:24 +0000
+Message-ID: <250792.patch.f3ad4def37a2@nixpkgs.nixlore.dev>
 In-Reply-To: <250792@nixpkgs.nixlore.dev>
 References: <250792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792/commits/177e36be7fde6b81ac264521b1481af6370441d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250792/commits/f3ad4def37a26d06a3e59988c9b2fd8d63f26f0e
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,69 +14,190 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Lin Jian <me@linj.tech>
 ---
- pkgs/tools/misc/rkvm/default.nix | 42 ++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix  |  2 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/misc/rkvm/default.nix
+ nixos/modules/module-list.nix        |   1 +
+ nixos/modules/services/misc/rkvm.nix | 164 +++++++++++++++++++++++++++
+ 2 files changed, 165 insertions(+)
+ create mode 100644 nixos/modules/services/misc/rkvm.nix
 
-diff --git a/pkgs/tools/misc/rkvm/default.nix b/pkgs/tools/misc/rkvm/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 29fcabaefad51..a56400cbabfb4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -706,6 +706,7 @@
+   ./services/misc/ripple-data-api.nix
+   ./services/misc/rippled.nix
+   ./services/misc/rmfakecloud.nix
++  ./services/misc/rkvm.nix
+   ./services/misc/rshim.nix
+   ./services/misc/safeeyes.nix
+   ./services/misc/sdrplay.nix
+diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
 new file mode 100644
-index 0000000000000..073df38ed39a8
+index 0000000000000..582e8511ed96e
 --- /dev/null
-+++ b/pkgs/tools/misc/rkvm/default.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, pkg-config
-+, libevdev
-+, openssl
-+, makeWrapper
-+}:
++++ b/nixos/modules/services/misc/rkvm.nix
+@@ -0,0 +1,164 @@
++{ options, config, pkgs, lib, ... }:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "rkvm";
-+  version = "0.5.1";
++with lib;
++let
++  opt = options.services.rkvm;
++  cfg = config.services.rkvm;
++  toml = pkgs.formats.toml { };
++in
++{
++  meta.maintainers = with maintainers; [ ckie ];
 +
-+  src = fetchFromGitHub {
-+    owner = "htrefil";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-3IdwBMN+VZBrcoT5vF7pF6xoNWZBn4k/jRJqADlpM7k=";
++  options.services.rkvm = {
++    enable = mkOption {
++      default = cfg.server.enable || cfg.client.enable;
++      defaultText = literalExpression "config.${opt.server.enable} || config.${opt.client.enable}";
++      type = types.bool;
++      description = mdDoc ''
++        Whether to enable rkvm, a Virtual KVM switch for Linux machines.
++      '';
++    };
++
++    package = mkPackageOption pkgs "rkvm" { };
++
++    server = {
++      enable = mkEnableOption "the rkvm server daemon (input transmitter)";
++
++      settings = mkOption {
++        type = types.submodule
++          {
++            freeformType = toml.type;
++            options = {
++              listen = mkOption {
++                type = types.str;
++                default = "0.0.0.0:5258";
++                description = mdDoc ''
++                  An internet socket address to listen on, either IPv4 or IPv6.
++                '';
++              };
++
++              switch-keys = mkOption {
++                type = types.listOf types.str;
++                default = [ "left-alt" "left-ctrl" ];
++                description = mdDoc ''
++                  A key list specifying a host switch combination.
++
++                  _A list of key names is available in <https://github.com/htrefil/rkvm/blob/master/switch-keys.md>._
++                '';
++              };
++
++              certificate = mkOption {
++                type = types.path;
++                default = "/etc/rkvm/certificate.pem";
++                description = mdDoc ''
++                  TLS certificate path.
++
++                  ::: {.note}
++                  This should be generated with {command}`rkvm-certificate-gen`.
++                  :::
++                '';
++              };
++
++              key = mkOption {
++                type = types.path;
++                default = "/etc/rkvm/key.pem";
++                description = mdDoc ''
++                  TLS key path.
++
++                  ::: {.note}
++                  This should be generated with {command}`rkvm-certificate-gen`.
++                  :::
++                '';
++              };
++
++              password = mkOption {
++                type = types.str;
++                description = mdDoc ''
++                  Shared secret token to authenticate the client.
++                  Make sure this matches your client's config.
++                '';
++              };
++            };
++          };
++
++        default = { };
++        description = mdDoc "Structured server daemon configuration";
++      };
++    };
++
++    client = {
++      enable = mkEnableOption "the rkvm client daemon (input receiver)";
++
++      settings = mkOption {
++        type = types.submodule
++          {
++            freeformType = toml.type;
++            options = {
++              server = mkOption {
++                type = types.str;
++                example = "192.168.0.123:5258";
++                description = mdDoc ''
++                  An RKVM server's internet socket address, either IPv4 or IPv6.
++                '';
++              };
++
++              certificate = mkOption {
++                type = types.path;
++                default = "/etc/rkvm/certificate.pem";
++                description = mdDoc ''
++                  TLS ceritficate path.
++
++                  ::: {.note}
++                  This should be generated with {command}`rkvm-certificate-gen`.
++                  :::
++                '';
++              };
++
++              password = mkOption {
++                type = types.str;
++                description = mdDoc ''
++                  Shared secret token to authenticate the client.
++                  Make sure this matches your server's config.
++                '';
++              };
++            };
++          };
++
++        default = {};
++        description = mdDoc "Structured client daemon configuration";
++      };
++    };
++
 +  };
 +
-+  cargoHash = "sha256-/SZKJI4gMkike2m8UVzbwfMqj697A8zbJEKAnnbSx3s=";
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
 +
-+  nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook makeWrapper ];
-+  buildInputs = [ libevdev ];
-+
-+  postInstall = ''
-+    install -Dm444 -t "$out/lib/systemd/system" systemd/rkvm-*.service
-+    install -Dm444 example/server.toml "$out/etc/rkvm/server.example.toml"
-+    install -Dm444 example/client.toml "$out/etc/rkvm/client.example.toml"
-+
-+    wrapProgram $out/bin/rkvm-certificate-gen --prefix PATH : ${lib.makeBinPath [ openssl ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Virtual KVM switch for Linux machines";
-+    homepage = "https://github.com/htrefil/rkvm";
-+    changelog = "https://github.com/htrefil/rkvm/releases/tag/${version}";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ckie ];
++    systemd.services =
++      let
++        mkBase = component: {
++          description = "RKVM ${component}";
++          wantedBy = [ "multi-user.target" ];
++          after = {
++            server = [ "network.target" ];
++            client = [ "network-online.target" ];
++          }.${component};
++          wants = {
++            server = [ ];
++            client = [ "network-online.target" ];
++          }.${component};
++          serviceConfig = {
++            ExecStart = "${cfg.package}/bin/rkvm-${component} ${toml.generate "rkvm-${component}.toml" cfg.${component}.settings}";
++            Restart = "always";
++            RestartSec = 5;
++            Type = "simple";
++          };
++        };
++      in
++      {
++        rkvm-server = mkIf cfg.server.enable (mkBase "server");
++        rkvm-client = mkIf cfg.client.enable (mkBase "client");
++      };
 +  };
++
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23af6b6182afc..77dae268a153d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12446,6 +12446,8 @@ with pkgs;
- 
-   rkflashtool = callPackage ../tools/misc/rkflashtool { };
- 
-+  rkvm = callPackage ../tools/misc/rkvm { };
-+
-   rkrlv2 = callPackage ../applications/audio/rkrlv2 { };
- 
-   rmlint = callPackage ../tools/misc/rmlint {
