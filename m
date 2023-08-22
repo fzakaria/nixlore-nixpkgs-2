@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_telegram-desktop_4.8.4_=E2=86=92_4.9.1?=
-Date: Tue, 22 Aug 2023 06:31:25 +0000
-Message-ID: <250682.c1687543570@nixpkgs.nixlore.dev>
-In-Reply-To: <250682@nixpkgs.nixlore.dev>
-References: <250682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-rr: 0.2.0 -> 0.3.0
+Date: Tue, 22 Aug 2023 06:33:47 +0000
+Message-ID: <250582.r1588524609@nixpkgs.nixlore.dev>
+In-Reply-To: <250582@nixpkgs.nixlore.dev>
+References: <250582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250682#issuecomment-1687543570
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250582#pullrequestreview-1588524609
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/244598
+Approved.
 
-Due to telegram-desktop's use of unstable glib/glibmm which is not currently available in nixpkgs, we have to delay the update.
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
