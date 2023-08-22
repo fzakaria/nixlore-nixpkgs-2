@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero-translation-server: init at unstable-2023-07-13
-Date: Tue, 22 Aug 2023 11:50:51 +0000
-Message-ID: <248707.merged.1692705051@nixpkgs.nixlore.dev>
-In-Reply-To: <248707@nixpkgs.nixlore.dev>
-References: <248707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymdown-extensions: 9.9.2 -> 10.1.0
+Date: Tue, 22 Aug 2023 14:34:03 +0000
+Message-ID: <248700.merged.1692714843@nixpkgs.nixlore.dev>
+In-Reply-To: <248700@nixpkgs.nixlore.dev>
+References: <248700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248707
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248700
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81fc9ce2e962e48f5bde3d5261e44ba188792e52.
+Merged into staging as 7a7eb8509cdef4a14a9eac385fba11387312f5d9.
