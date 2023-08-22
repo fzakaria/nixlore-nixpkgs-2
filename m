@@ -1,42 +1,81 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ark-pixel-font: init at 2023.08.15
-Date: Tue, 22 Aug 2023 18:18:53 +0000
-Message-ID: <250803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.bdffont: init at 0.0.14
+Date: Tue, 22 Aug 2023 18:18:54 +0000
+Message-ID: <250803.patch.af75c89f483e@nixpkgs.nixlore.dev>
+In-Reply-To: <250803@nixpkgs.nixlore.dev>
+References: <250803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250803/commits/af75c89f483ef07b598e47006e5859cf8835f35f
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added ark-pixel-font, and all required dependencies to build it.
-
-This PR depends on #250611, and will stay draft until fonttools has been upgraded.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250803
-base-commit: cd5199d3bc950bc25c84817a61f8cd6307cbb604
+ .../python-modules/bdffont/default.nix        | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bdffont/default.nix
+
+diff --git a/pkgs/development/python-modules/bdffont/default.nix b/pkgs/development/python-modules/bdffont/default.nix
+new file mode 100644
+index 0000000000000..42b30482ef39a
+--- /dev/null
++++ b/pkgs/development/python-modules/bdffont/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++, pythonOlder
++, nix-update-script
++, hatch-vcs
++, hatchling
++, brotli
++, fonttools
++}:
++
++buildPythonPackage rec {
++  pname = "bdffont";
++  version = "0.0.14";
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-kDFod0+G05yNgEiAUF0Xm1xelxp2L44LDjQ2LYed3RA=";
++  };
++
++  format = "pyproject";
++
++  nativeBuildInputs = [
++    hatch-vcs
++    hatchling
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/TakWolf/bdffont";
++    description = "A library for manipulating .bdf format fonts";
++    platforms = lib.platforms.all;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ h7x4 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b743179d7018c..51b1e71a08f62 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1360,6 +1360,8 @@ self: super: with self; {
+   else
+     callPackage ../development/python-modules/bcrypt { };
+ 
++  bdffont = callPackage ../development/python-modules/bdffont { };
++
+   beaker = callPackage ../development/python-modules/beaker { };
+ 
+   before-after = callPackage ../development/python-modules/before-after { };
