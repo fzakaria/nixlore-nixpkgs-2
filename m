@@ -1,19 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter: unstable-2023-07-21 -> unstable-2023-08-08
-Date: Tue, 22 Aug 2023 19:37:15 +0000
-Message-ID: <250820.c1688815429@nixpkgs.nixlore.dev>
-In-Reply-To: <250820@nixpkgs.nixlore.dev>
-References: <250820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/klipper: don't install klipper-genconf
+Date: Tue, 22 Aug 2023 19:39:49 +0000
+Message-ID: <250685.c1688818730@nixpkgs.nixlore.dev>
+In-Reply-To: <250685@nixpkgs.nixlore.dev>
+References: <250685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250820#issuecomment-1688815429
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250685#issuecomment-1688818730
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nitter
+Oh OK, I thought those errors affected the output but I just tried and they don't. Weird. Anyway, let's just remove the dependency then.
