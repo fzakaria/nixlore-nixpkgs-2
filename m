@@ -1,25 +1,40 @@
-From: "dariof4" <dariof4@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lem
-Date: Tue, 22 Aug 2023 18:21:04 +0000
-Message-ID: <250777.c1688696862@nixpkgs.nixlore.dev>
-In-Reply-To: <250777@nixpkgs.nixlore.dev>
-References: <250777@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] texlive: overrideTeXConfig/withPackages
+Date: Tue, 22 Aug 2023 18:23:14 +0000
+Message-ID: <250805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250777#issuecomment-1688696862
-X-GitHub-Login: dariof4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just seeing this now, but I had a flake for lem that seems to work fine if it may help (loading contrib systems doesn't work, they need to be `(asdf:load-system)` in the derivation (which unfortunately causes a rebuild), in which case some work, but some other don't since they use `(ql:quickload)` within themselves (such as `calc-mode`), they'll need to be patched to use `(asdf:load-system)`).
+## Description of changes
+Full implementation of the multi-output packages for TeX Live and new `overrideTeXConfig`, `withPackages` functions to create combined environment. ~~, with a compatibility layer set up to help creating a scope later on (basically I copied @apfelkuchen6's `compatFixups`), and the most minimal implementation of `texlive.__buildEnv`, focussed on preserving `texlive.combine` down to the build output. The alias `texlive.__withPackages` is also in place.~~
 
-https://github.com/dariof4/lem-flake/
+This is now fixed to reproduce `texlive.combine` exactly, so that we have no rebuilds at this stage. What's left is to create a scope, and we'll be able to talk user visible changes.
 
-I added a `lem.withPackages` to my flake so you can have lem with some extra lisp packages able to be `(asdf:load-system)`'ed, this would probably be nicer if they were automatically loaded, but I think that would require making the executable a lisp script that loads the specified systems and then runs `(lem:main)` rather than turning lem into an executable sbcl image like I did.
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-There's a bit of a problem packaging lem into an executable binary though imo, and that is the fact that it uses it's own sbcl image for lisp-mode and the lisp repl, so if you have a flake that defines a `sbcl.withPackages` lem won't be aware of those packages, and due to not using quicklisp on nixos it can't quickload them from whatever, this means that you'd need add lem (along with any lem extension) in `sbcl.withPackages` in your lisp development shell, but that's annoying since I think most people would like to define their editor (and extension packages) not in their dev shells, but in their user/system configuration.
-
-I think there are ways to go about it though, setting `CL_SOURCE_REGISTRY` in your lisp dev shell to point to lisp packages makes them able to be loaded with `(asdf:load-system)` in lem even if it's using it's own sbcl image.
-
-I'd also like to mention that the roswell installation method works fine afaik, although it's not really a nix way to go about it :P.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250805
+base-commit: 0a617df61a72f4883ecc4bea2fdb6a9b92d62565
