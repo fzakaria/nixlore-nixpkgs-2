@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-resolver: 5.6.0 -> 5.7.0
-Date: Tue, 22 Aug 2023 10:09:30 +0000
-Message-ID: <250736.c1687895212@nixpkgs.nixlore.dev>
-In-Reply-To: <250736@nixpkgs.nixlore.dev>
-References: <250736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zig: follow up to #250532
+Date: Tue, 22 Aug 2023 10:09:56 +0000
+Message-ID: <250653.merged.1692698996@nixpkgs.nixlore.dev>
+In-Reply-To: <250653@nixpkgs.nixlore.dev>
+References: <250653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250736#issuecomment-1687895212
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250653
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't consider that security fix serious, so I'm not applying the GitHub label.  But getting this to 23.05 seems good.  I certainly want to deal with any regressions this might bring (unexpectedly).
+Merged into master as 3b6bef448e40f979f922318094971f3f18ee8be0.
