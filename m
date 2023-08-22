@@ -1,26 +1,32 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-bsblan: 0.5.11 -> 0.5.12
-Date: Tue, 22 Aug 2023 09:56:51 +0000
-Message-ID: <250725.c1687868505@nixpkgs.nixlore.dev>
-In-Reply-To: <250725@nixpkgs.nixlore.dev>
-References: <250725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pontos: 23.8.2 -> 23.8.4
+Date: Tue, 22 Aug 2023 09:56:57 +0000
+Message-ID: <250724.c1687868798@nixpkgs.nixlore.dev>
+In-Reply-To: <250724@nixpkgs.nixlore.dev>
+References: <250724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250725#issuecomment-1687868505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250724#issuecomment-1687868798
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 250724` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  14 packages built:
 
-- home-assistant-component-tests.bsblan
-
-  4 packages built:
-
-- python310Packages.python-bsblan
-- python310Packages.python-bsblan.dist
-- python311Packages.python-bsblan
-- python311Packages.python-bsblan.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- gvm-tools (python310Packages.gvm-tools)
+- gvm-tools.dist (python310Packages.gvm-tools.dist)
+- python310Packages.pontos
+- python310Packages.pontos.dist
+- python310Packages.python-gvm
+- python310Packages.python-gvm.dist
+- python311Packages.gvm-tools
+- python311Packages.gvm-tools.dist
+- python311Packages.pontos
+- python311Packages.pontos.dist
+- python311Packages.python-gvm
+- python311Packages.python-gvm.dist
