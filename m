@@ -1,21 +1,17 @@
-From: "dryya" <dryya@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zyrthm: Stuck at initial configuration
-Date: Tue, 22 Aug 2023 20:49:42 +0000
-Message-ID: <250804.c1688913483@nixpkgs.nixlore.dev>
-In-Reply-To: <250804@nixpkgs.nixlore.dev>
-References: <250804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.ruamel-base: add pythonNamespaces to remove nspkg.pth file
+Date: Tue, 22 Aug 2023 21:02:40 +0000
+Message-ID: <250830.r1590334991@nixpkgs.nixlore.dev>
+In-Reply-To: <250830@nixpkgs.nixlore.dev>
+References: <250830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250804#issuecomment-1688913483
-X-GitHub-Login: dryya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250830#pullrequestreview-1590334991
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://todo.sr.ht/~alextee/zrythm-bug/1096
+Thank you so much for doing this! I had no idea that the `pythonNamespaces` option does exactly what is needed here. Tangentially, it will make updating Sphinx so much easier.
 
-alextee:
-> your dconf backend is broken. zrythm can't connect to it to save/load settings.
-
-me:
-> Turns out it was as simple as `programs.dconf.enable = true;`.
+Only `ruamel-base` needs this, which you can verify by looking inside the `sitePackages` directory of the built derivation. `ruamel-yaml` was updated to use implicit namespaces, and `ruamel-yaml-clib` doesn't seem to have a namespace inside of its output.
