@@ -1,27 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 5.9.0 -> 5.9.2
-Date: Tue, 22 Aug 2023 16:28:25 +0000
-Message-ID: <250624.rc1301903315@nixpkgs.nixlore.dev>
-In-Reply-To: <250624.rc1301169792@nixpkgs.nixlore.dev>
-References: <250624@nixpkgs.nixlore.dev> <250624.rc1301169792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wamr: 1.2.2 -> 1.2.3
+Date: Tue, 22 Aug 2023 16:28:27 +0000
+Message-ID: <250708.c1688543934@nixpkgs.nixlore.dev>
+In-Reply-To: <250708@nixpkgs.nixlore.dev>
+References: <250708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250624#discussion_r1301903315
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250708#issuecomment-1688543934
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-> @@ -15,16 +15,18 @@ let
-> [...]
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-mF0vbKdTACGeL1NZ57kzZANxjcHX92WtRJoU2Z4iJiM=";
-> +    hash = "sha256-ZWvxi000wxjCzAe8PnzLb3z7smBc95gky0WyrkzVmEc=";
->    };
->  
-> -  cargoHash = "sha256-io0dkKDNoF+1n7D1q1JShd/Gj5Ce1Uh3dnM6uiTw0Vs=";
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
+> Can you also add mainProgram = "iwasm"; while you are at it?
 
-Ok! That makes sense! Just pushed a change to use `cargoHash` again.
+Right, done!
