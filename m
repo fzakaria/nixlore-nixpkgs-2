@@ -1,25 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] texlive: overrideTeXConfig/withPackages
-Date: Tue, 22 Aug 2023 18:25:55 +0000
-Message-ID: <250805.rc1302031130@nixpkgs.nixlore.dev>
-In-Reply-To: <250805.patch.7620b617e59c@nixpkgs.nixlore.dev>
-References: <250805@nixpkgs.nixlore.dev> <250805.patch.7620b617e59c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Vulkan 1.3.261
+Date: Tue, 22 Aug 2023 18:31:11 +0000
+Message-ID: <250795.merged.1692729071@nixpkgs.nixlore.dev>
+In-Reply-To: <250795@nixpkgs.nixlore.dev>
+References: <250795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250805#discussion_r1302031130
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -518,7 +536,7 @@ in
->  
->      combine = assert assertions; combine;
->  
-> -    # Pre-defined combined packages for TeX Live schemes,
-> +    # Pre-defined evironments packages for TeX Live schemes,
-
-```suggestion
-    # Pre-defined evironment packages for TeX Live schemes,
-```
+Merged into staging-next as a83dda99b30a0398f41c3310bfc47e4854c62a2d.
