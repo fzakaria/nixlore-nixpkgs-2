@@ -1,48 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] vulkan-extension-layer: 1.3.254 -> 1.3.261
-Date: Tue, 22 Aug 2023 17:32:41 +0000
-Message-ID: <250795.patch.331377d48e29@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] spirv-headers: 1.3.250.0 -> 1.3.261.0
+Date: Tue, 22 Aug 2023 17:32:42 +0000
+Message-ID: <250795.patch.a0c0956308fa@nixpkgs.nixlore.dev>
 In-Reply-To: <250795@nixpkgs.nixlore.dev>
 References: <250795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795/commits/331377d48e295a665d15dc63b85886da473e7bea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250795/commits/a0c0956308faf1b044e3b4c05f98c7939e9d2829
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/KhronosGroup/Vulkan-ExtensionLayer/compare/v1.3.254...v1.3.261
+Diff: https://github.com/KhronosGroup/SPIRV-Headers/compare/sdk-1.3.250.0...sdk-1.3.261.0
 ---
- pkgs/tools/graphics/vulkan-extension-layer/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/spirv-headers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vulkan-extension-layer/default.nix b/pkgs/tools/graphics/vulkan-extension-layer/default.nix
-index a80e216137dba..96edbcad83f60 100644
---- a/pkgs/tools/graphics/vulkan-extension-layer/default.nix
-+++ b/pkgs/tools/graphics/vulkan-extension-layer/default.nix
-@@ -1,19 +1,19 @@
--{ lib, stdenv, fetchFromGitHub, cmake, writeText, vulkan-headers, jq }:
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, writeText, vulkan-headers, jq, libX11, libXrandr, libxcb, wayland }:
+diff --git a/pkgs/development/libraries/spirv-headers/default.nix b/pkgs/development/libraries/spirv-headers/default.nix
+index dc85ac20bf6a4..44ad21d6a141a 100644
+--- a/pkgs/development/libraries/spirv-headers/default.nix
++++ b/pkgs/development/libraries/spirv-headers/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "vulkan-extension-layer";
--  version = "1.3.254";
-+  version = "1.3.261";
+   pname = "spirv-headers";
+-  version = "1.3.250.0";
++  version = "1.3.261.0";
  
    src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-ExtensionLayer";
-     rev = "v${version}";
--    hash = "sha256-YWJk0sAvhmfVbJ6Nv24kzFL4SltQnggNjZ+NjaUO1Io=";
-+    hash = "sha256-MeW7mmbjgqEvXEnAYzTNu4omC4fqq1fplIVjDpV2LcA=";
+     repo = "SPIRV-Headers";
+     rev = "sdk-${version}";
+-    hash = "sha256-5mVcbOAuzux/Yuo0NMwZRTsdQr46UxjrtMhT5mPHyCQ=";
++    hash = "sha256-P/ZD53Xa4Fk9+N/bW5HhsfA+LjUnCbBsQDHvXesKu5M=";
    };
  
--  nativeBuildInputs = [ cmake jq ];
-+  nativeBuildInputs = [ cmake pkg-config jq ];
- 
--  buildInputs = [ vulkan-headers ];
-+  buildInputs = [ vulkan-headers libX11 libXrandr libxcb wayland ];
- 
-   # Help vulkan-loader find the validation layers
-   setupHook = writeText "setup-hook" ''
+   nativeBuildInputs = [ cmake ];
