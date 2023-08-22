@@ -1,22 +1,26 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.datasette-publish-fly: 1.3 -> 1.3.1
-Date: Tue, 22 Aug 2023 09:56:44 +0000
-Message-ID: <250726.c1687868180@nixpkgs.nixlore.dev>
-In-Reply-To: <250726@nixpkgs.nixlore.dev>
-References: <250726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-bsblan: 0.5.11 -> 0.5.12
+Date: Tue, 22 Aug 2023 09:56:51 +0000
+Message-ID: <250725.c1687868505@nixpkgs.nixlore.dev>
+In-Reply-To: <250725@nixpkgs.nixlore.dev>
+References: <250725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250726#issuecomment-1687868180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250725#issuecomment-1687868505
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 250725` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.bsblan
 
   4 packages built:
 
-- python310Packages.datasette-publish-fly
-- python310Packages.datasette-publish-fly.dist
-- python311Packages.datasette-publish-fly
-- python311Packages.datasette-publish-fly.dist
+- python310Packages.python-bsblan
+- python310Packages.python-bsblan.dist
+- python311Packages.python-bsblan
+- python311Packages.python-bsblan.dist
