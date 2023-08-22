@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgraph: 23.0.1 -> 23.1.0
-Date: Tue, 22 Aug 2023 16:04:17 +0000
-Message-ID: <250690.merged.1692720257@nixpkgs.nixlore.dev>
-In-Reply-To: <250690@nixpkgs.nixlore.dev>
-References: <250690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tailscale: 1.46.1 -> 1.48.1
+Date: Tue, 22 Aug 2023 16:05:38 +0000
+Message-ID: <250648.r1589809164@nixpkgs.nixlore.dev>
+In-Reply-To: <250648@nixpkgs.nixlore.dev>
+References: <250648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250690
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250648#pullrequestreview-1589809164
+X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ff705ac55b1aaca6a394a706c069f5ef3124c8d.
+Approved.
+
+Reviewed-by: twitchyliquid64 <twitchyliquid64@users.noreply.github.com>
