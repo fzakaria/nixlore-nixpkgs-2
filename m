@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/emacs: start emacs service with the graphical-session
-Date: Wed, 23 Aug 2023 09:48:41 +0000
-Message-ID: <246008.c1689646416@nixpkgs.nixlore.dev>
-In-Reply-To: <246008@nixpkgs.nixlore.dev>
-References: <246008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots: set default to 0.16
+Date: Wed, 23 Aug 2023 20:46:14 +0000
+Message-ID: <245704.c1690614353@nixpkgs.nixlore.dev>
+In-Reply-To: <245704@nixpkgs.nixlore.dev>
+References: <245704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246008#issuecomment-1689646416
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245704#issuecomment-1690614353
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure whether this should be/needs to be backported. I can imagine the bug exists in stable too (could someone test?) but this is potentially breaking for people with weird setups.
+Since wlroots is such an unstable beast, shouldn't we require explicit versioning? (each expr using wlroots should use wlroots_\<ver>)
