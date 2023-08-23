@@ -1,40 +1,67 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backdown: init at 1.1.1
-Date: Wed, 23 Aug 2023 00:06:12 +0000
-Message-ID: <250857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] backdown: init at 1.1.1
+Date: Wed, 23 Aug 2023 00:06:13 +0000
+Message-ID: <250857.patch.7ed9ef75050c@nixpkgs.nixlore.dev>
+In-Reply-To: <250857@nixpkgs.nixlore.dev>
+References: <250857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250857/commits/7ed9ef75050cecbcea395bec40cfc04daf76673b
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Canop/backdown
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250857
-base-commit: edf89172b0e9af09d34a7026cba4a03c060fdf35
+ pkgs/tools/misc/backdown/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/misc/backdown/default.nix
+
+diff --git a/pkgs/tools/misc/backdown/default.nix b/pkgs/tools/misc/backdown/default.nix
+new file mode 100644
+index 0000000000000..e578b1ab4295d
+--- /dev/null
++++ b/pkgs/tools/misc/backdown/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "backdown";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "Canop";
++    repo = "backdown";
++    rev = "v${version}";
++    hash = "sha256-w9EdDSGqmHRLXwx5qFo0BngKATKtQsieMt6dPgfOrQ0=";
++  };
++
++  cargoHash = "sha256-BOwhXq/xVuk3KylL3KeIkiIG3SXVASFiYkUgKJhMzuU=";
++
++  meta = with lib; {
++    description = "A file deduplicator";
++    homepage = "https://github.com/Canop/backdown";
++    changelog = "https://github.com/Canop/backdown/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "backdown";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eb0deb3b59e56..cdd3529afb1a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36976,6 +36976,8 @@ with pkgs;
+ 
+   aperture = callPackage ../applications/blockchains/aperture { };
+ 
++  backdown = callPackage ../tools/misc/backdown { };
++
+   balanceofsatoshis = callPackage ../tools/misc/balanceofsatoshis { };
+ 
+   bitcoin  = libsForQt5.callPackage ../applications/blockchains/bitcoin {
