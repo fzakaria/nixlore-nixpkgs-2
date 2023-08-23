@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] sngrep: add patch for CVE-2023-36192
-Date: Wed, 23 Aug 2023 18:35:30 +0000
-Message-ID: <250832.c1690448487@nixpkgs.nixlore.dev>
-In-Reply-To: <250832@nixpkgs.nixlore.dev>
-References: <250832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rpi-imager: 1.7.4 -> 1.7.5
+Date: Wed, 23 Aug 2023 18:38:25 +0000
+Message-ID: <250972.c1690452176@nixpkgs.nixlore.dev>
+In-Reply-To: <250972@nixpkgs.nixlore.dev>
+References: <250972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250832#issuecomment-1690448487
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250972#issuecomment-1690452176
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed "enable tests" commit in case it breaks anyone's system in the middle of the stable stream.
+Trying to add darwin support with commit c0a09eee6c08e1f9d254469d38ef4b63f68fd3ab
+Waiting for Ofborg
+
+EDIT: Reverted commit, darwin build fails with https://pastebin.com/ZrrxNyaY
