@@ -1,36 +1,30 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Set meta.mainProgram for grimshot, pulsemixer, unzip, vlock
-Date: Wed, 23 Aug 2023 21:58:02 +0000
-Message-ID: <251049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] grimshot: Set meta.mainProgram
+Date: Wed, 23 Aug 2023 21:58:03 +0000
+Message-ID: <251049.patch.a04f68815c38@nixpkgs.nixlore.dev>
+In-Reply-To: <251049@nixpkgs.nixlore.dev>
+References: <251049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251049/commits/a04f68815c3820ace322496b2926d21c17379d6f
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `meta.mainPackage` on the following derivations: `grimshot`, `pulsemixer`, `unzip`, and `vlock`.
-
-Since recently, `lib.getExe` warns when that metadata is missing, rather than assume the derivation's main program is eponymous.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251049
-base-commit: 076493f2e2816979209c34bf1ec6c4f86ea67af5
+ pkgs/applications/window-managers/sway/contrib.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/window-managers/sway/contrib.nix b/pkgs/applications/window-managers/sway/contrib.nix
+index 2f7e20ede2291..df5ad07b1c5ab 100644
+--- a/pkgs/applications/window-managers/sway/contrib.nix
++++ b/pkgs/applications/window-managers/sway/contrib.nix
+@@ -73,6 +73,7 @@ grimshot = stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A helper for screenshots within sway";
+     maintainers = with maintainers; [ evils ];
++    mainProgram = "grimshot";
+   };
+ };
+ 
