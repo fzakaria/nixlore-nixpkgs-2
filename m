@@ -1,15 +1,15 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acme: add alternative option to set credentials
-Date: Wed, 23 Aug 2023 10:39:06 +0000
-Message-ID: <244477.c1689724402@nixpkgs.nixlore.dev>
-In-Reply-To: <244477@nixpkgs.nixlore.dev>
-References: <244477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamdeck-ui: 2.0.6 -> 2.0.15
+Date: Wed, 23 Aug 2023 12:01:06 +0000
+Message-ID: <244204.c1689835373@nixpkgs.nixlore.dev>
+In-Reply-To: <244204@nixpkgs.nixlore.dev>
+References: <244204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244477#issuecomment-1689724402
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244204#issuecomment-1689835373
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not have the permission to merge this myself. Could anyone do it?
+Could be merged after testing if https://github.com/NixOS/nixpkgs/pull/247618 takes longer for review but would vote in favor for upgrade to latest stable release :)
