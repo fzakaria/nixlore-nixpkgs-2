@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-auditable-cargo-wrapper: fix wrapper
-Date: Wed, 23 Aug 2023 14:20:30 +0000
-Message-ID: <248957.c1690055282@nixpkgs.nixlore.dev>
-In-Reply-To: <248957@nixpkgs.nixlore.dev>
-References: <248957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] narrowlink: init at 0.1.4
+Date: Wed, 23 Aug 2023 15:30:46 +0000
+Message-ID: <248723.c1690176359@nixpkgs.nixlore.dev>
+In-Reply-To: <248723@nixpkgs.nixlore.dev>
+References: <248723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248957#issuecomment-1690055282
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248723#issuecomment-1690176359
+X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2581
+Once this gets merged I'll make a nixos module for it.
