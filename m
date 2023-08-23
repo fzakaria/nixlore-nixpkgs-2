@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mdformat-beautysh: add missing input
-Date: Wed, 23 Aug 2023 06:55:13 +0000
-Message-ID: <248677.c1689384561@nixpkgs.nixlore.dev>
-In-Reply-To: <248677@nixpkgs.nixlore.dev>
-References: <248677@nixpkgs.nixlore.dev>
+Subject: Re: clickhouse: `ParquetMetadata` format is missing
+Date: Wed, 23 Aug 2023 09:01:27 +0000
+Message-ID: <248596.c1689567395@nixpkgs.nixlore.dev>
+In-Reply-To: <248596@nixpkgs.nixlore.dev>
+References: <248596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248677#issuecomment-1689384561
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248596#issuecomment-1689567395
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Buuuhhhh, now the removal of ``wheel goes into a new PR...
+It's very simple. We are packaging the "lts" releases, while the official one you downloaded is from the "stable" releases channel.
+
+You say this metadata format was added in version 22.4, but the "lts" release branch is still at 22.3.
