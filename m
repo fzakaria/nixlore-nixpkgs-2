@@ -1,118 +1,40 @@
-From: "Pavel Sobolev" <paveloom@riseup.net>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quodlibet: 4.5.0 -> 4.6.0
-Date: Wed, 23 Aug 2023 10:52:45 +0000
-Message-ID: <250955.patch.acccb8f07bd0@nixpkgs.nixlore.dev>
-In-Reply-To: <250955@nixpkgs.nixlore.dev>
-References: <250955@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] freecad: 0.20.2 -> 0.21.0
+Date: Wed, 23 Aug 2023 10:53:23 +0000
+Message-ID: <250956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250955/commits/acccb8f07bd0b98a3d4c52becd82f181ef67a860
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250956
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/quodlibet/default.nix | 25 ++++---------------
- pkgs/top-level/all-packages.nix               |  5 ++++
- 2 files changed, 10 insertions(+), 20 deletions(-)
+Fixes #249109
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index c800320c861c1..eacce636df4e9 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchFromGitHub
--, fetchpatch
- , tag ? ""
- 
-   # build time
-@@ -57,17 +56,9 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "quodlibet";
-     repo = "quodlibet";
-     rev = "refs/tags/release-${version}";
--    hash = "sha256-G6zcdnHkevbVCrMoseWoSia5ajEor8nZhee6NeZIs8Q=";
-+    hash = "sha256-dkO/CFN7Dk72xhtmcSDcwUciOPMeEjQS2mch+jSfiII=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # Fixes cover globbing under python 3.10.5+
--      url = "https://github.com/quodlibet/quodlibet/commit/5eb7c30766e1dcb30663907664855ee94a3accc0.patch";
--      hash = "sha256-bDyEOE7Vs4df4BeN4QMvt6niisVEpvc1onmX5rtoAWc=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     gettext
-     gobject-introspection
-@@ -129,15 +120,13 @@ python3.pkgs.buildPythonApplication rec {
-   ]);
- 
-   pytestFlags = [
--    # requires networking
--    "--deselect=tests/test_browsers_iradio.py::TIRFile::test_download_tags"
-     # missing translation strings in potfiles
-     "--deselect=tests/test_po.py::TPOTFILESIN::test_missing"
-+    # require networking
-+    "--deselect=tests/plugin/test_covers.py::test_live_cover_download"
-+    "--deselect=tests/test_browsers_iradio.py::TInternetRadio::test_click_add_station"
-     # upstream does actually not enforce source code linting
-     "--ignore=tests/quality"
--    # build failure on Arch Linux
--    # https://github.com/NixOS/nixpkgs/pull/77796#issuecomment-575841355
--    "--ignore=tests/test_operon.py"
-   ] ++ lib.optionals (withXineBackend || !withGstPlugins) [
-     "--ignore=tests/plugin/test_replaygain.py"
-   ];
-@@ -181,10 +170,6 @@ python3.pkgs.buildPythonApplication rec {
-     '';
-     homepage = "https://quodlibet.readthedocs.io/en/latest";
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [
--      coroa
--      paveloom
--      pbogdan
--    ];
-+    maintainers = with maintainers; [ coroa paveloom pbogdan ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 887e05b636919..792d92f141f84 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35143,14 +35143,17 @@ with pkgs;
-     keybinder3 = null;
-     libappindicator-gtk3 = null;
-     libmodplug = null;
-+    libsoup = libsoup_3;
-   };
- 
-   quodlibet-without-gst-plugins = quodlibet.override {
-+    libsoup = libsoup_3;
-     tag = "-without-gst-plugins";
-     withGstPlugins = false;
-   };
- 
-   quodlibet-xine = quodlibet.override {
-+    libsoup = libsoup_3;
-     tag = "-xine";
-     withGstreamerBackend = false;
-     withXineBackend = true;
-@@ -35162,6 +35165,7 @@ with pkgs;
-     keybinder3 = keybinder3;
-     libappindicator-gtk3 = libappindicator-gtk3;
-     libmodplug = libmodplug;
-+    libsoup = libsoup_3;
-     tag = "-full";
-     withDbusPython = true;
-     withMusicBrainzNgs = true;
-@@ -35172,6 +35176,7 @@ with pkgs;
-   };
- 
-   quodlibet-xine-full = quodlibet-full.override {
-+    libsoup = libsoup_3;
-     tag = "-xine-full";
-     withGstreamerBackend = false;
-     withXineBackend = true;
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250956
+base-commit: 628b4a1fea104bc35dca5d6da5a47d8c3010a7fa
