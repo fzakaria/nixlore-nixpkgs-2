@@ -1,50 +1,48 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] python3.pkgs.pyinsteon: relax setuptools dependency
-Date: Wed, 23 Aug 2023 21:41:14 +0000
-Message-ID: <251047.patch.480508616dbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] python3.pkgs.pypck: relax setuptools dependency
+Date: Wed, 23 Aug 2023 21:41:15 +0000
+Message-ID: <251047.patch.a25d553044e1@nixpkgs.nixlore.dev>
 In-Reply-To: <251047@nixpkgs.nixlore.dev>
 References: <251047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251047/commits/480508616dbbbf803b5e2ae02bd30d72bb48b4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251047/commits/a25d553044e1b8de35b3eb706a57ac266e8ff0a0
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pyinsteon/default.nix | 12 ++++++++++++
+ pkgs/development/python-modules/pypck/default.nix | 12 ++++++++++++
  1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyinsteon/default.nix b/pkgs/development/python-modules/pyinsteon/default.nix
-index 1747fc677398c..948c3fd29bb00 100644
---- a/pkgs/development/python-modules/pyinsteon/default.nix
-+++ b/pkgs/development/python-modules/pyinsteon/default.nix
-@@ -4,6 +4,7 @@
- , async-generator
+diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
+index 3cdd7fa4acebb..3eef4a86ce8f9 100644
+--- a/pkgs/development/python-modules/pypck/default.nix
++++ b/pkgs/development/python-modules/pypck/default.nix
+@@ -2,11 +2,13 @@
+ , stdenv
  , buildPythonPackage
  , fetchFromGitHub
 +, fetchpatch
- , pypubsub
- , pyserial
- , pyserial-asyncio
-@@ -11,6 +12,7 @@
+ , pytest-asyncio
+ , pytest-timeout
+ , pytestCheckHook
  , pythonOlder
  , setuptools
- , voluptuous
 +, wheel
  }:
  
  buildPythonPackage rec {
-@@ -27,8 +29,18 @@ buildPythonPackage rec {
-     hash = "sha256-KKF+XYQgdmLbbicyMFyZBG4ol69xAWCF2W/r15gH2Mo=";
+@@ -23,8 +25,18 @@ buildPythonPackage rec {
+     hash = "sha256-Vlt4+fRULb9mB0ceRmc7MJ50DnF9DAJPHA8iCbNVvcE=";
    };
  
 +  patches = [
-+    # https://github.com/pyinsteon/pyinsteon/pull/361
++    # https://github.com/alengwenus/pypck/pull/109
 +    (fetchpatch {
 +      name = "relax-setuptools-dependency.patch";
-+      url = "https://github.com/pyinsteon/pyinsteon/commit/676bc5fff11b73a4c3fd189a6ac6d3de9ca21ae0.patch";
++      url = "https://github.com/alengwenus/pypck/commit/17023ebe8082120b1eec086842ca809ec6e9df2b.patch";
 +      hash = "sha256-kTu1+IwDrcdqelyK/vfhxw8MQBis5I1jag7YTytKQhs=";
 +    })
 +  ];
@@ -54,4 +52,4 @@ index 1747fc677398c..948c3fd29bb00 100644
 +    wheel
    ];
  
-   propagatedBuildInputs = [
+   nativeCheckInputs = [
