@@ -1,118 +1,38 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apptainer, singularity: make LOCALSTATEDIR internal by default
-Date: Wed, 23 Aug 2023 10:27:58 +0000
-Message-ID: <250949.patch.ac776695313a@nixpkgs.nixlore.dev>
-In-Reply-To: <250949@nixpkgs.nixlore.dev>
-References: <250949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mosquitto: 2.0.15 -> 2.0.17
+Date: Wed, 23 Aug 2023 10:28:02 +0000
+Message-ID: <250950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250949/commits/ac776695313a2da0ee99ba328da474f606a7a9d9
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250950
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use "$out/var/lib" as LOCALSTATEDIR configuration value
-by default intsead of "/var/lib"
-as a way toward top-level-directory independent runtime.
+## Description of changes
 
-Add input argument externalLocalStateDir to optionally specify the
-path to external LOCALSTATEDIR if not null.
+## Things done
 
-Add NixOS module option
-programs.singularity.enableExternalLocalStateDir (default to true)
-to use "/var/lib" as LOCALSTATEDIR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../manual/release-notes/rl-2311.section.md    |  4 ++++
- nixos/modules/programs/singularity.nix         | 18 ++++++++++++++++--
- .../virtualization/singularity/generic.nix     |  5 ++++-
- 3 files changed, 24 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 825b1c5bd407a..4d34a5315ab9b 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -177,6 +177,10 @@
- 
- - A new option was added to the virtualisation module that enables specifying explicitly named network interfaces in QEMU VMs. The existing `virtualisation.vlans` is still supported for cases where the name of the network interface is irrelevant.
- 
-+- Apptainer/Singularity now defaults to using `"$out/var/lib"` for the `LOCALSTATEDIR` configuration option instead of the top-level `"/var/lib"`. This change impacts the `SESSIONDIR` (container-run-time mount point) configuration, which is set to `$LOCALSTATEDIR/<apptainer or singularity>/mnt/session`. This detaches the packages from the top-level directory, rendering the NixOS module optional.
-+
-+  The default behavior of the NixOS module `programs.singularity` stays unchanged. We add a new option `programs.singularity.enableExternalSysConfDir` (default to `true`) to specify whether to set the top-level `"/var/lib"` as `LOCALSTATEDIR` or not.
-+
- - DocBook option documentation is no longer supported, all module documentation now uses markdown.
- 
- - `buildGoModule` `go-modules` attrs have been renamed to `goModules`.
-diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
-index 2e20746547159..79695b29becae 100644
---- a/nixos/modules/programs/singularity.nix
-+++ b/nixos/modules/programs/singularity.nix
-@@ -45,6 +45,18 @@ in
-         Use `lib.mkForce` to forcefully specify the overridden package.
-       '';
-     };
-+    enableExternalLocalStateDir = mkOption {
-+      type = types.bool;
-+      default = true;
-+      example = false;
-+      description = mdDoc ''
-+        Whether to use top-level directories as LOCALSTATEDIR
-+        instead of the store path ones.
-+        This affects the SESSIONDIR of Apptainer/Singularity.
-+        If set to true, the SESSIONDIR will become
-+        `/var/lib/''${projectName}/mnt/session`.
-+      '';
-+    };
-     enableFakeroot = mkOption {
-       type = types.bool;
-       default = true;
-@@ -65,7 +77,9 @@ in
- 
-   config = mkIf cfg.enable {
-     programs.singularity.packageOverriden = (cfg.package.override (
--      optionalAttrs cfg.enableFakeroot {
-+      optionalAttrs cfg.enableExternalLocalStateDir {
-+        externalLocalStateDir = "/var/lib";
-+      } // optionalAttrs cfg.enableFakeroot {
-         newuidmapPath = "/run/wrappers/bin/newuidmap";
-         newgidmapPath = "/run/wrappers/bin/newgidmap";
-       } // optionalAttrs cfg.enableSuid {
-@@ -80,7 +94,7 @@ in
-       group = "root";
-       source = "${cfg.packageOverriden}/libexec/${cfg.packageOverriden.projectName}/bin/starter-suid.orig";
-     };
--    systemd.tmpfiles.rules = [
-+    systemd.tmpfiles.rules = mkIf cfg.enableExternalLocalStateDir [
-       "d /var/lib/${cfg.packageOverriden.projectName}/mnt/session 0770 root root -"
-     ];
-   };
-diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-index 2e4d589d158ee..7451bcf6b96f2 100644
---- a/pkgs/applications/virtualization/singularity/generic.nix
-+++ b/pkgs/applications/virtualization/singularity/generic.nix
-@@ -71,6 +71,8 @@ in
- , newuidmapPath ? null
-   # Path to SUID-ed newgidmap executable
- , newgidmapPath ? null
-+  # External LOCALSTATEDIR
-+, externalLocalStateDir ? null
-   # Remove the symlinks to `singularity*` when projectName != "singularity"
- , removeCompat ? false
-   # Workaround #86349
-@@ -106,6 +108,7 @@ in
-     inherit
-       enableSeccomp
-       enableSuid
-+      externalLocalStateDir
-       projectName
-       removeCompat
-       starterSuidPath
-@@ -141,7 +144,7 @@ in
-   configureScript = "./mconfig";
- 
-   configureFlags = [
--    "--localstatedir=/var/lib"
-+    "--localstatedir=${if externalLocalStateDir != null then externalLocalStateDir else "${placeholder "out"}/var/lib"}"
-     "--runstatedir=/var/run"
-   ]
-   ++ lib.optional (!enableSeccomp) "--without-seccomp"
+GitHub: https://github.com/NixOS/nixpkgs/pull/250950
+base-commit: 628b4a1fea104bc35dca5d6da5a47d8c3010a7fa
