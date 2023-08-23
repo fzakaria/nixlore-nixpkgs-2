@@ -1,12 +1,12 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] firefox-beta-unwrapped: 117.0b5 -> 117.0b9
-Date: Wed, 23 Aug 2023 17:49:13 +0000
-Message-ID: <251010.patch.98f73542ea1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] firefox-devedition-unwrapped: 117.0b5 -> 117.0b9
+Date: Wed, 23 Aug 2023 17:49:14 +0000
+Message-ID: <251010.patch.3d6f09ab6ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <251010@nixpkgs.nixlore.dev>
 References: <251010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251010/commits/98f73542ea1fd52c0d78acc8ca2c4d5a2a0f11f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251010/commits/3d6f09ab6ce2d813974aa9a5ca97aca2de6c2ec6
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index f8a392bd53067..942d1b0802231 100644
+index 942d1b0802231..bae86b915dddc 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -30,11 +30,11 @@
+@@ -58,12 +58,12 @@
  
-   firefox-beta = buildMozillaMach rec {
-     pname = "firefox-beta";
+   firefox-devedition = (buildMozillaMach rec {
+     pname = "firefox-devedition";
 -    version = "117.0b5";
 +    version = "117.0b9";
-     applicationName = "Mozilla Firefox Beta";
+     applicationName = "Mozilla Firefox Developer Edition";
+     branding = "browser/branding/aurora";
      src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "8cb7a96a996b5d3b4e119b4b6317eb7015f9e3d96a3c6a301effe4e5cdaf1c8295a68e57cd919b42a1bef8717ae6764edcbedd4399ca89e14e5f212b144125c1";
-+      sha512 = "95e215f4280e177c3f763c6a8ab7ff56d6e0ca4aca2ac5eec8a3be7a461257e3aba236f3d122200e031d8e75ae2486779fb89d398defeefdb52589cb98a131b4";
+       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "16f2fc0ac5d3cd76659b33b319a39367d5e37d7c2f5246f2f76a57b1455ab16af83872ec4fb74a30e127b744a06d8dc5c99a531d3bf2ff4c6465d1d5e2fcd126";
++      sha512 = "ab034e31467a7c9a57f5c32d486fb69a250d4293513babeeea8ff2042b0eac858be2c46c69469c700a7271f46a0c297ecdaa5ff651434adc8f9c157f80a97e43";
      };
  
      meta = {
