@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocserv: 1.1.7 -> 1.2.0
-Date: Wed, 23 Aug 2023 05:39:21 +0000
-Message-ID: <250896.merged.1692769161@nixpkgs.nixlore.dev>
-In-Reply-To: <250896@nixpkgs.nixlore.dev>
-References: <250896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujoco: 2.3.0 -> 2.3.7
+Date: Wed, 23 Aug 2023 05:40:52 +0000
+Message-ID: <250779.rc1302505882@nixpkgs.nixlore.dev>
+In-Reply-To: <250779.rc1302255852@nixpkgs.nixlore.dev>
+References: <250779@nixpkgs.nixlore.dev> <250779.rc1302255852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250896
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250779#discussion_r1302505882
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 087448927069d60d619aae571fdca096a3d6a35f.
+> diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+> @@ -49,24 +49,24 @@ let
+> [...]
+> +    rev = "0c8fc90d2037588024d9964515c1e684f6007ecc";
+> +    hash = "sha256-Ptzxad3ewmKJbbcmrBT+os4b4SR976zlCG9F0nq0x94=";
+>    };
+>    tinyobjloader = fetchFromGitHub {
+>      owner = "tinyobjloader";
+>      repo = "tinyobjloader";
+>      rev = "1421a10d6ed9742f5b2c1766d22faa6cfbc56248";
+> -    hash = "sha256-9z2Ne/WPCiXkQpT8Cun/pSGUwgClYH+kQ6Dx1JvW6w0=";
+
+Oh yes, my mistake !
