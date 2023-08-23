@@ -1,15 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rakudo: 2023.06 -> 2023.08
-Date: Wed, 23 Aug 2023 14:36:46 +0000
-Message-ID: <250835.merged.1692801406@nixpkgs.nixlore.dev>
-In-Reply-To: <250835@nixpkgs.nixlore.dev>
-References: <250835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] specr-transpile: 0.1.20 -> 0.1.21
+Date: Wed, 23 Aug 2023 14:39:05 +0000
+Message-ID: <250984.c1690087777@nixpkgs.nixlore.dev>
+In-Reply-To: <250984@nixpkgs.nixlore.dev>
+References: <250984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250835
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250984#issuecomment-1690087777
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da981d8eadb7e6a27fdb322386d9ea975843dc36.
+Result of `nixpkgs-review pr 250984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- specr-transpile
