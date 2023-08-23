@@ -1,42 +1,42 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] denaro: 2023.6.2 -> 2023.8.0
-Date: Wed, 23 Aug 2023 18:41:52 +0000
-Message-ID: <250883.r1592198535@nixpkgs.nixlore.dev>
-In-Reply-To: <250883@nixpkgs.nixlore.dev>
-References: <250883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildMavenPackage: inherit sourceRoot
+Date: Wed, 23 Aug 2023 18:46:02 +0000
+Message-ID: <251019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250883#pullrequestreview-1592198535
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251019
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Description of changes
 
-Crashes creating a new account and add a transaction:
-```
-Unhandled exception. System.InvalidCastException: Unable to cast object of type 'GObject.Object' to type 'GdkPixbuf.Pixbuf'.
-   at GObject.Internal.ObjectWrapper.WrapHandle[T](IntPtr handle, Boolean ownedRef)
-   at GObject.Internal.ObjectWrapper.WrapNullableHandle[T](IntPtr handle, Boolean ownedRef)
-   at GdkPixbuf.PixbufLoader.GetPixbuf()
-   at NickvisionMoney.GNOME.Views.AccountView.DrawGraph(Context ctx, GraphType type, Int32 width, Int32 height) in /build/source/NickvisionMoney.GNOME/Views/AccountView.cs:line 501
-   at NickvisionMoney.GNOME.Views.AccountView.<.ctor>b__69_34(DrawingArea area, Context ctx, Int32 width, Int32 height) in /build/source/NickvisionMoney.GNOME/Views/AccountView.cs:line 275
-   at Gtk.Internal.DrawingAreaDrawFuncNotifiedHandler.<.ctor>b__4_0(IntPtr drawingArea, IntPtr cr, Int32 width, Int32 height, IntPtr userData)
-Aborted (core dumped)
-```
-Fix:
-```patch
-diff --git a/pkgs/applications/finance/denaro/default.nix b/pkgs/applications/finance/denaro/default.nix
-index af0b4bd1546c..c2ed1248f3a6 100644
---- a/pkgs/applications/finance/denaro/default.nix
-+++ b/pkgs/applications/finance/denaro/default.nix
-@@ -54,6 +54,7 @@ buildDotnetModule rec {
-     gtk4
-     libadwaita
-     glib # Fixes "Could not retrieve parent type - is the typeid valid?"
-+    gdk-pixbuf
-   ];
- 
-   passthru.updateScript = ./update.sh;
-```
+After this PR maven-deps will also inherit the `sourceRoot` attribute. This should not affect existing packages, but will affect this PR: https://github.com/NixOS/nixpkgs/pull/251015. (This other PR currently includes these exact changes, but it will be rebased onto this when this is merged).
+
+No packages were rebuilt.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251019
+base-commit: 73a060e7ca83c41f63ab0016584c95bacb4a7aad
