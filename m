@@ -1,17 +1,22 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig: disable fortify hardening
-Date: Wed, 23 Aug 2023 21:01:02 +0000
-Message-ID: <250775.c1690632829@nixpkgs.nixlore.dev>
-In-Reply-To: <250775@nixpkgs.nixlore.dev>
-References: <250775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.4.7-zen1 -> 6.4.11-zen2; linuxKernel.kernels.linux_zen: 6.4.7-lqx1 -> 6.4.12-lqx1
+Date: Wed, 23 Aug 2023 21:05:23 +0000
+Message-ID: <251034.r1592409732@nixpkgs.nixlore.dev>
+In-Reply-To: <251034@nixpkgs.nixlore.dev>
+References: <251034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250775#issuecomment-1690632829
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251034#pullrequestreview-1592409732
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Yes.
+Please fix the commit message for the second commit:
 
-https://github.com/xmrig/xmrig/issues/3305
+```
+from:
+linuxKernel.kernels.linux_zen: 6.4.7-lqx1 -> 6.4.12-lqx1
+to:
+linuxKernel.kernels.linux_lqx: 6.4.7-lqx1 -> 6.4.12-lqx1
+```
