@@ -1,27 +1,31 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] maintainers: document expectations
-Date: Wed, 23 Aug 2023 14:51:13 +0000
-Message-ID: <250344.rc1303142443@nixpkgs.nixlore.dev>
-In-Reply-To: <250344.rc1302792109@nixpkgs.nixlore.dev>
-References: <250344@nixpkgs.nixlore.dev> <250344.rc1302792109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
+Date: Wed, 23 Aug 2023 15:09:58 +0000
+Message-ID: <250352.rc1303168875@nixpkgs.nixlore.dev>
+In-Reply-To: <250352.patch.34a465b74255@nixpkgs.nixlore.dev>
+References: <250352@nixpkgs.nixlore.dev> <250352.patch.34a465b74255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1303142443
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#discussion_r1303168875
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -1,10 +1,51 @@
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -23,7 +23,24 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
 > [...]
-> +## Definition and role of the maintainer
+>  ## Quick Start to Adding a Package
+>  
+> -To add a package to Nixpkgs:
+> +We welcome new contributors of new packages to Nixpkgs, arguably the greatest software database known. However, each new package comes with a cost for the maintainers, Continuous Integration, caching servers and users downloading Nixpkgs.
 > +
-> +The main responsibility of a maintainer is to keep the packages they maintain
-> +in a functioning state, and keep up with updates. In order to do that, they
-> +are empowered to make decisions over the packages they maintain.
+> +Before adding a new package, please consider the following questions:
 > +
-> +By default, we expect committers to wait at least a week before merging
-> +changes on packages they are not maintaining. This should leave enough time
+> +* Is the package ready for general use? We don't want to include projects that are going to be abandoned immediately. In case of doubt, check with upstream.
 
-I also realize we don't describe how conflict resolution happens in case multiple maintainers of the same package disagree.
+That being said, a better wording:
+
+```suggestion
+* Is the package ready for general use? We don't want to include projects that are too imature or are going to be abandoned immediately. In case of doubt, check with upstream.
+```
