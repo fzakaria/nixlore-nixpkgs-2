@@ -1,38 +1,54 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dendrite: 0.13.1 -> 0.13.2
-Date: Wed, 23 Aug 2023 23:49:27 +0000
-Message-ID: <251063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dendrite: 0.13.1 -> 0.13.2
+Date: Wed, 23 Aug 2023 23:49:28 +0000
+Message-ID: <251063.patch.10d22c4ddd22@nixpkgs.nixlore.dev>
+In-Reply-To: <251063@nixpkgs.nixlore.dev>
+References: <251063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251063/commits/10d22c4ddd2205f34658cff3ad5c0d051a150ff8
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://github.com/matrix-org/dendrite/releases/tag/v0.13.2
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251063
-base-commit: dfe898c8014622334a2ad541f1837b5319905b34
+ pkgs/servers/dendrite/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+index ddffa995b5cd4..a9e1b47eddbab 100644
+--- a/pkgs/servers/dendrite/default.nix
++++ b/pkgs/servers/dendrite/default.nix
+@@ -1,26 +1,18 @@
+-{ lib, buildGoModule, fetchFromGitHub, fetchpatch, nix-update-script
++{ lib, buildGoModule, fetchFromGitHub, nix-update-script
+ , nixosTests, postgresql, postgresqlTestHook }:
+ 
+ buildGoModule rec {
+   pname = "matrix-dendrite";
+-  version = "0.13.1";
++  version = "0.13.2";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "dendrite";
+     rev = "v${version}";
+-    hash = "sha256-2DqEfTXD3W6MxfBb6aHaKH+zpxLc2tHaGuWGQuncySo=";
++    hash = "sha256-I8k3E/7RXJFIaEX1Zw6oFDT6UkQvZBZuyTxUZZQYr+s=";
+   };
+ 
+-  patches = [
+-    # Fix SQLite db lockup
+-    (fetchpatch {
+-      url = "https://github.com/matrix-org/dendrite/commit/c08c7405dbe9d88c1364f6f1f2466db5045506cc.patch";
+-      hash = "sha256-gTF9jK5Ihfe1v49gPCK68BLeiUZa2Syo+7D9r62iEXQ=";
+-    })
+-  ];
+-
+-  vendorHash = "sha256-dc0zpKh7J+fi2b5GD/0BQ120UXbBvJLUF74RmYMSOMw=";
++  vendorHash = "sha256-H2wtGjGTzqN8OXAI2ksCBgTJsmJYLQu5aFu9OP03/DA=";
+ 
+   subPackages = [
+     # The server
