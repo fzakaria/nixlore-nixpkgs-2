@@ -1,19 +1,38 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki: 2.1.1 -> 2.2.0
-Date: Wed, 23 Aug 2023 02:16:42 +0000
-Message-ID: <250842.c1689159870@nixpkgs.nixlore.dev>
-In-Reply-To: <250842@nixpkgs.nixlore.dev>
-References: <250842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbt: 1.5.3 -> 1.5.5
+Date: Wed, 23 Aug 2023 02:18:27 +0000
+Message-ID: <250874.c1689160865@nixpkgs.nixlore.dev>
+In-Reply-To: <250874@nixpkgs.nixlore.dev>
+References: <250874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250842#issuecomment-1689159870
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250874#issuecomment-1689160865
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 250874` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  20 packages built:
 
-- chiaki
+- dbt (python310Packages.dbt-core)
+- dbt.dist (python310Packages.dbt-core.dist)
+- python310Packages.dbt-bigquery
+- python310Packages.dbt-bigquery.dist
+- python310Packages.dbt-postgres
+- python310Packages.dbt-postgres.dist
+- python310Packages.dbt-redshift
+- python310Packages.dbt-redshift.dist
+- python310Packages.dbt-snowflake
+- python310Packages.dbt-snowflake.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.dbt-core
+- python311Packages.dbt-core.dist
+- python311Packages.dbt-postgres
+- python311Packages.dbt-postgres.dist
+- python311Packages.dbt-redshift
+- python311Packages.dbt-redshift.dist
+- python311Packages.dbt-snowflake
+- python311Packages.dbt-snowflake.dist
