@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.1.42 -> 3.1.43
-Date: Wed, 23 Aug 2023 23:21:16 +0000
-Message-ID: <250858.c1690766852@nixpkgs.nixlore.dev>
-In-Reply-To: <250858@nixpkgs.nixlore.dev>
-References: <250858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: 4.18.5 -> 4.18.6
+Date: Wed, 23 Aug 2023 23:22:24 +0000
+Message-ID: <250848.c1690767591@nixpkgs.nixlore.dev>
+In-Reply-To: <250848@nixpkgs.nixlore.dev>
+References: <250848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250858#issuecomment-1690766852
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250848#issuecomment-1690767591
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- r2modman
+Built, macos 10.15, nixos x86_64, `passthru.tests` succeed.
