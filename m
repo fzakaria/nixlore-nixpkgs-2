@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] maintainers: document expectations
-Date: Wed, 23 Aug 2023 09:57:28 +0000
-Message-ID: <250344.rc1302782601@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 10:04:33 +0000
+Message-ID: <250344.rc1302790598@nixpkgs.nixlore.dev>
 In-Reply-To: <250344.rc1301625751@nixpkgs.nixlore.dev>
 References: <250344@nixpkgs.nixlore.dev> <250344.rc1301625751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1302782601
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1302790598
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +look at it if we notice that the author hasn't reacted to package-related
 > +notifications for more than 3 months.
 
-10e3f2c7df0c50f47bdbb3029d475642c77b1246
+Yes, pretty sure I have completely forgotten about some packages I have maintained back when I used them…
