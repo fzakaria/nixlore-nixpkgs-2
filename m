@@ -1,43 +1,59 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hal-hardware-analyzer: 3.3.0 -> 4.2.0
-Date: Wed, 23 Aug 2023 21:57:36 +0000
-Message-ID: <251048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] igraph: use finalAttrs-based self-references
+Date: Wed, 23 Aug 2023 21:57:37 +0000
+Message-ID: <251048.patch.75f5ea32fc16@nixpkgs.nixlore.dev>
+In-Reply-To: <251048@nixpkgs.nixlore.dev>
+References: <251048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251048/commits/75f5ea32fc16d8da2bc43dccc40578985db68468
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This is largely the work of @doronbehar who wrote most of the de-vendoring patch used here (attempted upstreaming @ https://github.com/emsec/hal/pull/529)
-
-I still can't get this working on x86_64 darwin - it uses `open_memstream` and I can't get `memstreamHook` from #135525 to fully solve the issues.
-
-But seeing as hal is currently totally broken on darwin, this is at least an improvement. Addresses #240729
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this allows overrideAttrs to work better
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251048
-base-commit: af32e3f251076fa1656f22d5d6eed802432cc9df
+ pkgs/development/libraries/igraph/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
+index c0e20ba7f594a..69f25fd79c83b 100644
+--- a/pkgs/development/libraries/igraph/default.nix
++++ b/pkgs/development/libraries/igraph/default.nix
+@@ -24,19 +24,19 @@ assert (blas.isILP64 == lapack.isILP64 &&
+         blas.isILP64 == arpack.isILP64 &&
+         !blas.isILP64);
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "igraph";
+   version = "0.10.6";
+ 
+   src = fetchFromGitHub {
+     owner = "igraph";
+-    repo = pname;
+-    rev = version;
++    repo = finalAttrs.pname;
++    rev = finalAttrs.version;
+     hash = "sha256-HNc+xU7Gcv9BSpb2OgyG9tCbk/dfWw5Ix1c2gvFZklE=";
+   };
+ 
+   postPatch = ''
+-    echo "${version}" > IGRAPH_VERSION
++    echo "${finalAttrs.version}" > IGRAPH_VERSION
+   '';
+ 
+   outputs = [ "out" "dev" "doc" ];
+@@ -95,9 +95,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "C library for complex network analysis and graph theory";
+     homepage = "https://igraph.org/";
+-    changelog = "https://github.com/igraph/igraph/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/igraph/igraph/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = licenses.gpl2Plus;
+     platforms = platforms.all;
+     maintainers = with maintainers; [ MostAwesomeDude dotlambda ];
+   };
+-}
++})
