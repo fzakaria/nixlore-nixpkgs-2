@@ -1,34 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.gpiozero: disable failing test
-Date: Wed, 23 Aug 2023 10:48:28 +0000
-Message-ID: <250954.patch.120fb3e40354@nixpkgs.nixlore.dev>
-In-Reply-To: <250954@nixpkgs.nixlore.dev>
-References: <250954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] quodlibet: 4.5.0 -> 4.6.0
+Date: Wed, 23 Aug 2023 10:52:43 +0000
+Message-ID: <250955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250954/commits/120fb3e40354aa7f905f174fb832a4e8cc8b2a57
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250955
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gpiozero/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/gpiozero/default.nix b/pkgs/development/python-modules/gpiozero/default.nix
-index cacf2ee361738..587f3c9e30154 100644
---- a/pkgs/development/python-modules/gpiozero/default.nix
-+++ b/pkgs/development/python-modules/gpiozero/default.nix
-@@ -47,6 +47,11 @@ buildPythonPackage rec {
-     "gpiozero.tools"
-   ];
- 
-+  disabledTests = [
-+    # https://github.com/gpiozero/gpiozero/issues/1087
-+    "test_spi_hardware_write"
-+  ];
-+
-   meta = with lib; {
-     description = "A simple interface to GPIO devices with Raspberry Pi";
-     homepage = "https://github.com/gpiozero/gpiozero";
+https://github.com/quodlibet/quodlibet/releases/tag/release-4.6.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250955
+base-commit: fc30ed07e10a509eebc71b18b8a67ae52a8ca38b
