@@ -1,38 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbt: 1.5.3 -> 1.5.5
-Date: Wed, 23 Aug 2023 02:18:27 +0000
-Message-ID: <250874.c1689160865@nixpkgs.nixlore.dev>
-In-Reply-To: <250874@nixpkgs.nixlore.dev>
-References: <250874@nixpkgs.nixlore.dev>
+Subject: Re: VSCode is missing code-tunnel binary
+Date: Wed, 23 Aug 2023 02:18:37 +0000
+Message-ID: <250794.c1689160972@nixpkgs.nixlore.dev>
+In-Reply-To: <250794@nixpkgs.nixlore.dev>
+References: <250794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250874#issuecomment-1689160865
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250794#issuecomment-1689160972
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250874` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  20 packages built:
-
-- dbt (python310Packages.dbt-core)
-- dbt.dist (python310Packages.dbt-core.dist)
-- python310Packages.dbt-bigquery
-- python310Packages.dbt-bigquery.dist
-- python310Packages.dbt-postgres
-- python310Packages.dbt-postgres.dist
-- python310Packages.dbt-redshift
-- python310Packages.dbt-redshift.dist
-- python310Packages.dbt-snowflake
-- python310Packages.dbt-snowflake.dist
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-- python311Packages.dbt-core
-- python311Packages.dbt-core.dist
-- python311Packages.dbt-postgres
-- python311Packages.dbt-postgres.dist
-- python311Packages.dbt-redshift
-- python311Packages.dbt-redshift.dist
-- python311Packages.dbt-snowflake
-- python311Packages.dbt-snowflake.dist
+Fetching an insider build I can see the `code-tunnel-insiders` binary, so by "[next stable](https://github.com/microsoft/vscode/issues/189383#issuecomment-1666680413)" it will likely be 1.82, I will keep an eye on it
