@@ -1,71 +1,41 @@
-From: "happysalada" <raphael@megzari.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.xformers: 0.0.20 -> 0.0.21
-Date: Wed, 23 Aug 2023 09:08:40 +0000
-Message-ID: <250930.patch.462c5761499d@nixpkgs.nixlore.dev>
-In-Reply-To: <250930@nixpkgs.nixlore.dev>
-References: <250930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dpkg: fix glibc issue on darwin
+Date: Wed, 23 Aug 2023 09:09:51 +0000
+Message-ID: <250931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250930/commits/462c5761499df78b15b605836af7f6ef23dce179
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250931
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/xformers/default.nix       | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
-index cd6c6aa0ebdbf..1dc11e5f01a45 100644
---- a/pkgs/development/python-modules/xformers/default.nix
-+++ b/pkgs/development/python-modules/xformers/default.nix
-@@ -20,9 +20,14 @@
- , cmake
- , openai-triton
- , networkx
-+#, apex
-+, einops
-+, transformers
-+, timm
-+#, flash-attn
- }:
- let
--  version = "0.0.20";
-+  version = "0.0.21";
- in
- buildPythonPackage {
-   pname = "xformers";
-@@ -35,7 +40,7 @@ buildPythonPackage {
-     owner = "facebookresearch";
-     repo = "xformers";
-     rev = "v${version}";
--    hash = "sha256-OFH4I3eTKw1bQEKHh1AvkpcoShKK5R5674AoJ/mY85I=";
-+    hash = "sha256-zYziynjLtqjPPHjDbruuuG9209y0Sh+wYUFHUj+QG2Y=";
-     fetchSubmodules = true;
-   };
- 
-@@ -63,6 +68,11 @@ buildPythonPackage {
- 
-   pythonImportsCheck = [ "xformers" ];
- 
-+  dontUseCmakeConfigure = true;
-+
-+  # see commented out missing packages
-+  doCheck = false;
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-cov
-@@ -73,6 +83,11 @@ buildPythonPackage {
-     cmake
-     networkx
-     openai-triton
-+    # apex
-+    einops
-+    transformers
-+    timm
-+    # flash-attn
-   ];
- 
-   meta = with lib; {
+## Description of changes
+
+An issue was introduced in #249311, there is no glibc on darwin (and the replacement isn't needed).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250931
+base-commit: 65f20da184625c5a631a4264acaf45706627cc2c
