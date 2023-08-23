@@ -1,40 +1,40 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/binfmt: use PE magic to detect Wine executables
-Date: Wed, 23 Aug 2023 13:21:43 +0000
-Message-ID: <250974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/binfmt: use PE magic to detect Wine executables
+Date: Wed, 23 Aug 2023 13:21:44 +0000
+Message-ID: <250974.patch.c6cf85b0d5db@nixpkgs.nixlore.dev>
+In-Reply-To: <250974@nixpkgs.nixlore.dev>
+References: <250974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250974/commits/c6cf85b0d5db3d4b617ba299bb2a1e09c60a1fef
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Otherwise we break every Meson build because it creates native executables named foo.exe
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250974
-base-commit: ff194085eb9d58a75906e3d5be5e66d9c2570509
+ nixos/modules/system/boot/binfmt.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index bf1688feb19e4..5172371d0afbf 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -137,14 +137,8 @@ let
+       magicOrExtension = ''\x00asm'';
+       mask = ''\xff\xff\xff\xff'';
+     };
+-    x86_64-windows = {
+-      magicOrExtension = "exe";
+-      recognitionType = "extension";
+-    };
+-    i686-windows = {
+-      magicOrExtension = "exe";
+-      recognitionType = "extension";
+-    };
++    x86_64-windows.magicOrExtension = "MZ";
++    i686-windows.magicOrExtension = "MZ";
+   };
+ 
+ in {
