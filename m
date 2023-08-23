@@ -1,10 +1,12 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kile-wl: kile-wl 2021-09-30 -> 2.0
-Date: Wed, 23 Aug 2023 11:00:08 +0000
-Message-ID: <250957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kile-wl: kile-wl 2021-09-30 -> 2.0
+Date: Wed, 23 Aug 2023 11:00:09 +0000
+Message-ID: <250957.patch.e47929ba76e0@nixpkgs.nixlore.dev>
+In-Reply-To: <250957@nixpkgs.nixlore.dev>
+References: <250957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250957/commits/e47929ba76e0957004fdf8497e52e21110a34288
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Versioning schema seems to have changed, this updates to 2.0 as indicated by @dithpri
 
 Fixes #248408
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250957
-base-commit: 799e2353c404c0d8d5fc35984a8cc29b692fe4fa
+ pkgs/applications/misc/kile-wl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/kile-wl/default.nix b/pkgs/applications/misc/kile-wl/default.nix
+index 0da4889ebdf3e..ce62acb284e81 100644
+--- a/pkgs/applications/misc/kile-wl/default.nix
++++ b/pkgs/applications/misc/kile-wl/default.nix
+@@ -2,7 +2,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kile-wl";
+-  version = "unstable-2021-09-30";
++  version = "2.0";
+ 
+   src = fetchFromGitLab {
+     owner = "snakedye";
+@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage rec {
+     url = "https://gitlab.com/snakedye/kile.git";
+   };
+ 
+-  cargoSha256 = "sha256-W7rq42Pz+l4TSsR/h2teRTbl3A1zjOcIx6wqgnwyQNA=";
++  cargoSha256 = "sha256-xXliFNm9YDGsAATpMATui7f2IcfKCrB0B7O5dSYuBVQ=";
+ 
+   nativeBuildInputs = [ scdoc ];
+ 
