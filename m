@@ -1,15 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lem
-Date: Wed, 23 Aug 2023 13:13:46 +0000
-Message-ID: <250777.c1689943125@nixpkgs.nixlore.dev>
-In-Reply-To: <250777@nixpkgs.nixlore.dev>
-References: <250777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] walk: init at 1.5.2
+Date: Wed, 23 Aug 2023 13:14:42 +0000
+Message-ID: <250847.rc1303002715@nixpkgs.nixlore.dev>
+In-Reply-To: <250847.rc1302772959@nixpkgs.nixlore.dev>
+References: <250847@nixpkgs.nixlore.dev> <250847.rc1302772959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250777#issuecomment-1689943125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250847#discussion_r1303002715
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we package the precompiled binary first, just to have something to offer and compare?
+> diff --git a/pkgs/applications/file-managers/walk/default.nix b/pkgs/applications/file-managers/walk/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  vendorHash = "sha256-EYwfoTVcgV12xF/cv9O6QgXq9Gtc9qK9EmZNjXS4kC8=";
+> +
+> +  meta = with lib; {
+> +    description = "Terminal file manager";
+> +    homepage = "https://github.com/antonmedv/walk";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ portothree surfaceflinger ];
+> +  };
+
+Do not parameterize `pname`.
