@@ -1,42 +1,70 @@
-From: "ameertaweel" <ameertaweel@users.noreply.github.com>
+From: "Ameer Taweel" <ameertaweel2002@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.todo-nvim: remove
-Date: Wed, 23 Aug 2023 13:43:13 +0000
-Message-ID: <250978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.todo-nvim: remove
+Date: Wed, 23 Aug 2023 13:43:14 +0000
+Message-ID: <250978.patch.1ee0d7545655@nixpkgs.nixlore.dev>
+In-Reply-To: <250978@nixpkgs.nixlore.dev>
+References: <250978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250978/commits/1ee0d7545655e0f1daf76271dd619035b364c16a
 X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[todo.nvim](https://github.com/AmeerTaweel/todo.nvim) is abandoned.
+This project is abandoned.
 
-## Description of changes
-
-Removed `todo-nvim` from `nixpkgs`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-by: figsoda <figsoda@pm.me>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250978
-base-commit: 932dc0d4415c919db0261eeda6bfff8827b9bf3a
+ pkgs/applications/editors/vim/plugins/aliases.nix    |  1 +
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ------------
+ .../editors/vim/plugins/vim-plugin-names             |  1 -
+ 3 files changed, 1 insertion(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+index 21850545ce885..6915198f09614 100644
+--- a/pkgs/applications/editors/vim/plugins/aliases.nix
++++ b/pkgs/applications/editors/vim/plugins/aliases.nix
+@@ -127,6 +127,7 @@ mapAliases (with prev; {
+   tlib                = tlib_vim;
+   tmux-navigator      = vim-tmux-navigator;
+   tmuxNavigator       = vim-tmux-navigator; # backwards compat, added 2014-10-18
++  todo-nvim           = throw "todo-nvim has been removed: abandoned by upstream"; # Added 2023-08-23
+   tslime              = tslime-vim;
+   unite               = unite-vim;
+   UltiSnips           = ultisnips;
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index aeef983fe0038..a5f1a1bf4a0a7 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -9977,18 +9977,6 @@ final: prev:
+     meta.homepage = "https://github.com/folke/todo-comments.nvim/";
+   };
+ 
+-  todo-nvim = buildVimPluginFrom2Nix {
+-    pname = "todo.nvim";
+-    version = "2022-02-23";
+-    src = fetchFromGitHub {
+-      owner = "AmeerTaweel";
+-      repo = "todo.nvim";
+-      rev = "6bd31dfd64b2730b33aad89423a1055c22fe276a";
+-      sha256 = "1887d1bjzixrdinr857cqq4x84760scik04r9mz9zmwdf8nfgh6b";
+-    };
+-    meta.homepage = "https://github.com/AmeerTaweel/todo.nvim/";
+-  };
+-
+   todo-txt-vim = buildVimPluginFrom2Nix {
+     pname = "todo.txt-vim";
+     version = "2021-03-20";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 7f4e97dcb323b..64c3af32f5568 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -837,7 +837,6 @@ https://github.com/wellle/tmux-complete.vim/,,
+ https://github.com/aserowy/tmux.nvim/,HEAD,
+ https://github.com/edkolev/tmuxline.vim/,,
+ https://github.com/folke/todo-comments.nvim/,,
+-https://github.com/AmeerTaweel/todo.nvim/,,
+ https://github.com/freitass/todo.txt-vim/,,
+ https://github.com/akinsho/toggleterm.nvim/,,
+ https://github.com/folke/tokyonight.nvim/,,
