@@ -1,40 +1,156 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quodlibet: 4.5.0 -> 4.6.0
-Date: Wed, 23 Aug 2023 10:52:43 +0000
-Message-ID: <250955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quodlibet: refactor
+Date: Wed, 23 Aug 2023 10:52:44 +0000
+Message-ID: <250955.patch.c373e0292213@nixpkgs.nixlore.dev>
+In-Reply-To: <250955@nixpkgs.nixlore.dev>
+References: <250955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250955/commits/c373e02922136afaba644af18c13a54ff872c359
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/quodlibet/quodlibet/releases/tag/release-4.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250955
-base-commit: fc30ed07e10a509eebc71b18b8a67ae52a8ca38b
+ pkgs/applications/audio/quodlibet/default.nix | 53 ++++++++++---------
+ 1 file changed, 27 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
+index f0dc71aa47757..c800320c861c1 100644
+--- a/pkgs/applications/audio/quodlibet/default.nix
++++ b/pkgs/applications/audio/quodlibet/default.nix
+@@ -3,12 +3,12 @@
+ , fetchpatch
+ , tag ? ""
+ 
+-# build time
++  # build time
+ , gettext
+ , gobject-introspection
+ , wrapGAppsHook
+ 
+-# runtime
++  # runtime
+ , adwaita-icon-theme
+ , gdk-pixbuf
+ , glib
+@@ -23,20 +23,22 @@
+ , libsoup
+ , webkitgtk
+ 
+-# optional features
++  # optional features
+ , withDbusPython ? false
+-, withPypresence ? false
+-, withPyInotify ? false
+ , withMusicBrainzNgs ? false
+ , withPahoMqtt ? false
++, withPyInotify ? false
++, withPypresence ? false
+ , withSoco ? false
+ 
+-# backends
+-, withGstreamerBackend ? true, gst_all_1
++  # backends
+ , withGstPlugins ? withGstreamerBackend
+-, withXineBackend ? true, xine-lib
++, withGstreamerBackend ? true
++, gst_all_1
++, withXineBackend ? true
++, xine-lib
+ 
+-# tests
++  # tests
+ , dbus
+ , glibcLocales
+ , hicolor-icon-theme
+@@ -46,9 +48,11 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "quodlibet${tag}";
+-  version = "4.5.0";
++  version = "4.6.0";
+   format = "pyproject";
+ 
++  outputs = [ "out" "doc" ];
++
+   src = fetchFromGitHub {
+     owner = "quodlibet";
+     repo = "quodlibet";
+@@ -64,18 +68,13 @@ python3.pkgs.buildPythonApplication rec {
+     })
+   ];
+ 
+-  outputs = [
+-    "out"
+-    "doc"
+-  ];
+-
+   nativeBuildInputs = [
+     gettext
+     gobject-introspection
+     wrapGAppsHook
+   ] ++ (with python3.pkgs; [
+-    sphinxHook
+     sphinx-rtd-theme
++    sphinxHook
+   ]);
+ 
+   buildInputs = [
+@@ -111,14 +110,12 @@ python3.pkgs.buildPythonApplication rec {
+     pygobject3
+   ]
+   ++ lib.optionals withDbusPython [ dbus-python ]
+-  ++ lib.optionals withPypresence [ pypresence ]
+-  ++ lib.optionals withPyInotify [ pyinotify ]
+   ++ lib.optionals withMusicBrainzNgs [ musicbrainzngs ]
+   ++ lib.optionals withPahoMqtt [ paho-mqtt ]
++  ++ lib.optionals withPyInotify [ pyinotify ]
++  ++ lib.optionals withPypresence [ pypresence ]
+   ++ lib.optionals withSoco [ soco ];
+ 
+-  LC_ALL = "en_US.UTF-8";
+-
+   nativeCheckInputs = [
+     dbus
+     gdk-pixbuf
+@@ -145,10 +142,12 @@ python3.pkgs.buildPythonApplication rec {
+     "--ignore=tests/plugin/test_replaygain.py"
+   ];
+ 
++  env.LC_ALL = "en_US.UTF-8";
++
+   preCheck = ''
+-    export XDG_DATA_DIRS="$out/share:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_ICON_DIRS:$XDG_DATA_DIRS"
+     export GDK_PIXBUF_MODULE_FILE=${librsvg}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
+     export HOME=$(mktemp -d)
++    export XDG_DATA_DIRS="$out/share:${gtk3}/share/gsettings-schemas/${gtk3.name}:$XDG_ICON_DIRS:$XDG_DATA_DIRS"
+   '';
+ 
+   checkPhase = ''
+@@ -167,8 +166,6 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   meta = with lib; {
+     description = "GTK-based audio player written in Python, using the Mutagen tagging library";
+-    license = licenses.gpl2Plus;
+-
+     longDescription = ''
+       Quod Libet is a GTK-based audio player written in Python, using
+       the Mutagen tagging library. It's designed around the idea that
+@@ -182,8 +179,12 @@ python3.pkgs.buildPythonApplication rec {
+       player, like Unicode support, tag editing, Replay Gain, podcasts
+       & internet radio, and all major audio formats.
+     '';
+-
+-    maintainers = with maintainers; [ coroa pbogdan ];
+-    homepage = "https://quodlibet.readthedocs.io/en/latest/";
++    homepage = "https://quodlibet.readthedocs.io/en/latest";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [
++      coroa
++      paveloom
++      pbogdan
++    ];
+   };
+ }
