@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/influxdb2: add provisioning and nixos tests
-Date: Wed, 23 Aug 2023 09:44:57 +0000
-Message-ID: <249502.rc1302765298@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 09:45:47 +0000
+Message-ID: <249502.rc1302766371@nixpkgs.nixlore.dev>
 In-Reply-To: <249502.rc1302718999@nixpkgs.nixlore.dev>
 References: <249502@nixpkgs.nixlore.dev> <249502.rc1302718999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502#discussion_r1302765298
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502#discussion_r1302766371
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +          # Only the restarter runs with elevated privileges
 > +          optional anyAuthDefined "+${restarterScript}"
 
-Grepped for systemctl in `nixos/modules` and found a vast number of invocations, guess that's ok. Just many of them hardcode the path to systemctl as `/run/current-system/systemd/bin/systemctl`
+And the influxdb service absorbs all signals except for SIGTERM, which I don't want to use for restarting because systemd also uses it to signal the service to exit. So if the service should be stopped, it would first be restarted and then killed after a timeout with SIGKILL. That's why I finally opted to do `systemctl restart influxdb2`, because it just was the only solution I found that doesn't mess with normal behavior.
