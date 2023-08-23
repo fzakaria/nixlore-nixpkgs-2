@@ -1,15 +1,15 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.humanize: 4.7.0 -> 4.8.0
-Date: Wed, 23 Aug 2023 14:29:56 +0000
-Message-ID: <249713.merged.1692800996@nixpkgs.nixlore.dev>
-In-Reply-To: <249713@nixpkgs.nixlore.dev>
-References: <249713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xapian, xapian-omega, python3Packages.xapian: 1.4.22 -> 1.4.24
+Date: Wed, 23 Aug 2023 14:37:14 +0000
+Message-ID: <249589.c1690084635@nixpkgs.nixlore.dev>
+In-Reply-To: <249589@nixpkgs.nixlore.dev>
+References: <249589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249589#issuecomment-1690084635
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f7e6f42d31848b9609bac3ac16f15ca512e6768.
+Noticed that the Darwin patch doesn't apply cleanly anymore.
