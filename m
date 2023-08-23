@@ -1,42 +1,38 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nccl: 2.16.5-1 -> 2.18.3-1
-Date: Wed, 23 Aug 2023 03:11:56 +0000
-Message-ID: <250888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nccl: 2.16.5-1 -> 2.18.3-1
+Date: Wed, 23 Aug 2023 03:11:57 +0000
+Message-ID: <250888.patch.109f7e09c0eb@nixpkgs.nixlore.dev>
+In-Reply-To: <250888@nixpkgs.nixlore.dev>
+References: <250888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250888/commits/109f7e09c0eb631a19090c6eaa4ca692d10dc563
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version bump.
-
-@NixOS/cuda-maintainers
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250888
-base-commit: deae49609e8cfe1dde467c48e89b75be2574b9b5
+ pkgs/development/libraries/science/math/nccl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+index 2eb391dda46bf..f82e48b46cd8f 100644
+--- a/pkgs/development/libraries/science/math/nccl/default.nix
++++ b/pkgs/development/libraries/science/math/nccl/default.nix
+@@ -15,13 +15,13 @@ let
+ in
+ backendStdenv.mkDerivation (finalAttrs: {
+   name = "nccl-${finalAttrs.version}-cuda-${cudaVersion}";
+-  version = "2.16.5-1";
++  version = "2.18.3-1";
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "nccl";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-JyhhYKSVIqUKIbC1rCJozPT1IrIyRLGrTjdPjJqsYaU=";
++    hash = "sha256-v4U4IzwiuiYFyFhxVmNOCUmkbSg/AM0QtWPve0ehVhs=";
+   };
+ 
+   outputs = [ "out" "dev" ];
