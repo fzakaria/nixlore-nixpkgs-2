@@ -1,27 +1,18 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] maintainers: document expectations
-Date: Wed, 23 Aug 2023 15:34:48 +0000
-Message-ID: <250344.rc1303201958@nixpkgs.nixlore.dev>
-In-Reply-To: <250344.rc1303179576@nixpkgs.nixlore.dev>
-References: <250344@nixpkgs.nixlore.dev> <250344.rc1303179576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing/driver: Copy cross fix from `modules/misc/nixpkgs.nix`
+Date: Wed, 23 Aug 2023 16:38:13 +0000
+Message-ID: <250318.c1690285322@nixpkgs.nixlore.dev>
+In-Reply-To: <250318@nixpkgs.nixlore.dev>
+References: <250318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1303201958
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250318#issuecomment-1690285322
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -1,10 +1,64 @@
-> [...]
-> +packages. Anybody (both bots and humans) can send PRs to bump or tweak the
-> +package.
-> +
-> +We also allow other non-maintainer committers to merge changes to the package,
-> +provided enough time and priority has been given to the maintainer.
-> +
-> +For most packages, we expect committers to wait at least a week before merging
-> +changes not endorsed by a package maintainer (which may be themselves). This should leave enough time
+> Should Nixpkgs always return spliced packages when it's cross? That _seems_ to be where this is headed, that every invocation of Nixpkgs will do this. Seems unnecessary to do this everywhere if we could do it once and for all.
 
-IMHO, conflict resolution is 2 or 3 magnitudes harder than anything those PRs are doing so far, I would +1 not going into that rabbit hole.
+Yes that will have to be investigated further.
+Created a issue https://github.com/NixOS/nixpkgs/issues/251005
