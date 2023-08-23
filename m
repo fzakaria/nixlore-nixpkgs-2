@@ -1,17 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fastfetch: 2.0.1 -> 2.0.2
-Date: Wed, 23 Aug 2023 16:05:46 +0000
-Message-ID: <251003.r1591947473@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 16:06:46 +0000
+Message-ID: <251003.c1690235943@nixpkgs.nixlore.dev>
 In-Reply-To: <251003@nixpkgs.nixlore.dev>
 References: <251003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251003#pullrequestreview-1591947473
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251003#issuecomment-1690235943
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Man the updates on this package...
+Just so many
