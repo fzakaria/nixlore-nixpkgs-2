@@ -1,51 +1,86 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] python3.pkgs.knx-frontend: relax build dependencies
-Date: Wed, 23 Aug 2023 06:31:08 +0000
-Message-ID: <250905.patch.6258bfda1346@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] python3.pkgs.laszip: fix how cmake and ninja dependencies are consumed
+Date: Wed, 23 Aug 2023 06:31:09 +0000
+Message-ID: <250905.patch.a967c0f7410d@nixpkgs.nixlore.dev>
 In-Reply-To: <250905@nixpkgs.nixlore.dev>
 References: <250905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250905/commits/6258bfda1346a61cd6d14d8bb361cd3b3086d5ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250905/commits/a967c0f7410d1e3ab4dbf32ba31afb59d03cd76c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/knx-frontend/default.nix          | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../python-modules/laszip/default.nix          | 18 +++++++++++++++---
+ pkgs/top-level/python-packages.nix             |  4 +++-
+ 2 files changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index ff8b8f587ce49..47b9fa4d83579 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -1,7 +1,9 @@
- { lib
+diff --git a/pkgs/development/python-modules/laszip/default.nix b/pkgs/development/python-modules/laszip/default.nix
+index 2c6f4196595f4..85187d08f99ff 100644
+--- a/pkgs/development/python-modules/laszip/default.nix
++++ b/pkgs/development/python-modules/laszip/default.nix
+@@ -2,17 +2,18 @@
+ , stdenv
  , buildPythonPackage
+ , fetchFromGitHub
 +, fetchpatch
- , fetchPypi
- , setuptools
-+, wheel
+ , scikit-build-core
+ , pybind11
+ , cmake
+ , LASzip
++, ninja
+ , pythonOlder
  }:
  
  buildPythonPackage rec {
-@@ -16,8 +18,18 @@ buildPythonPackage rec {
-     hash = "sha256-MeurZ6731qjeBK6HTwXYLVs6+nXF9Hf1p8/NNwxmae4=";
+   pname = "laszip-python";
+   version = "0.2.3";
+-
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -24,14 +25,25 @@ buildPythonPackage rec {
+     hash = "sha256-MiPzL9TDCf1xnCv7apwdfcpkFnBRi4PO/atTQxqL8cw=";
    };
  
 +  patches = [
-+    # https://github.com/XKNX/knx-frontend/pull/96
++    # Removes depending on the cmake and ninja PyPI packages, since we can pass
++    # in the tools directly, and scikit-build-core can use them.
++    # https://github.com/tmontaigu/laszip-python/pull/9
 +    (fetchpatch {
-+      name = "relax-setuptools-dependency.patch";
-+      url = "https://github.com/XKNX/knx-frontend/commit/72ac6dc42eeeb488992b0709ee58ea4a79287817.patch";
-+      hash = "sha256-EpfgEq4pIx7ahqJZalzo30ruj8NlZYHcKHxFXCGL98w=";
++      name = "remove-cmake-ninja-pypi-dependencies.patch";
++      url = "https://github.com/tmontaigu/laszip-python/commit/17e648d04945fa2d095d6d74d58c790a4fcde84a.patch";
++      hash = "sha256-k58sS1RqVzT1WPh2OVt/D4Y045ODtj6U3bUjegd44VY=";
 +    })
 +  ];
 +
-   nativeBuildInputs = [
-     setuptools
-+    wheel
-   ];
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-std=c++17";
  
-   pythonImportsCheck = [
+   nativeBuildInputs = [
+     cmake
++    ninja
+     pybind11
+     scikit-build-core
+-    scikit-build-core.optional-dependencies.pyproject
+-  ];
++  ] ++ scikit-build-core.optional-dependencies.pyproject;
+ 
+   dontUseCmakeConfigure = true;
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f6dc2117ac8b..65eb5f6e90caf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5790,7 +5790,9 @@ self: super: with self; {
+ 
+   laspy = callPackage ../development/python-modules/laspy { };
+ 
+-  laszip = callPackage ../development/python-modules/laszip { };
++  laszip = callPackage ../development/python-modules/laszip {
++    inherit (pkgs) cmake ninja;
++  };
+ 
+   latex2mathml = callPackage ../development/python-modules/latex2mathml { };
+ 
