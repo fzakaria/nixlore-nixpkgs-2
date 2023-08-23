@@ -1,22 +1,17 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ibis-framework: 6.0.0 -> 6.1.0
-Date: Wed, 23 Aug 2023 09:37:21 +0000
-Message-ID: <250531.c1689626497@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 09:37:37 +0000
+Message-ID: <250531.r1591180285@nixpkgs.nixlore.dev>
 In-Reply-To: <250531@nixpkgs.nixlore.dev>
 References: <250531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250531#issuecomment-1689626497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250531#pullrequestreview-1591180285
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250531` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.ibis-framework
-- python310Packages.ibis-framework.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
+Reviewed-by: tjni <tjni@users.noreply.github.com>
