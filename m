@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.401.3 -> 2.141.1
-Date: Wed, 23 Aug 2023 15:18:29 +0000
-Message-ID: <250977.merged.1692803909@nixpkgs.nixlore.dev>
-In-Reply-To: <250977@nixpkgs.nixlore.dev>
-References: <250977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-lsp: init at unstable-2023-08-08
+Date: Wed, 23 Aug 2023 15:18:45 +0000
+Message-ID: <250982.rc1303180561@nixpkgs.nixlore.dev>
+In-Reply-To: <250982.rc1303171997@nixpkgs.nixlore.dev>
+References: <250982@nixpkgs.nixlore.dev> <250982.rc1303171997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250977
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250982#discussion_r1303180561
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d0f8bb9583700952a8863232376ec3453c044bd.
+> diff --git a/pkgs/development/tools/language-servers/postgres-lsp/default.nix b/pkgs/development/tools/language-servers/postgres-lsp/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +  };
+> +
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+
+created a pull request and added a comment
