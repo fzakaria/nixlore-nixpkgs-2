@@ -1,15 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.05] prismlauncher: add some missing dependencies
-Date: Wed, 23 Aug 2023 07:01:15 +0000
-Message-ID: <249776.c1689392172@nixpkgs.nixlore.dev>
-In-Reply-To: <249776@nixpkgs.nixlore.dev>
-References: <249776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: Reload (not restart) when only .network units change
+Date: Wed, 23 Aug 2023 08:32:09 +0000
+Message-ID: <249643.rc1302675545@nixpkgs.nixlore.dev>
+In-Reply-To: <249643.patch.189b14246a19@nixpkgs.nixlore.dev>
+References: <249643@nixpkgs.nixlore.dev> <249643.patch.189b14246a19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249776#issuecomment-1689392172
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249643#discussion_r1302675545
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like https://github.com/NixOS/nixpkgs/pull/238645 wasn't merged using a merge commit. So it makes sense why they aren't there
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -2812,9 +2812,15 @@ let
+> [...]
+>        environment.etc."systemd/networkd.conf" = renderConfig cfg.config;
+>  
+> -      systemd.services.systemd-networkd = {
+> +      systemd.services.systemd-networkd = let
+> +        isReloadableUnitFileName = unitFileName: strings.hasSuffix ".network" unitFileName;
+> +        reloadableUnitFiles = attrsets.filterAttrs (k: v: isReloadableUnitFileName k) unitFiles;
+> +        nonReloadableUnitFiles = attrsets.filterAttrs (k: v: !isReloadableUnitFileName k) unitFiles;
+> +        unitFileSources = unitFiles: map (x: x.source) (attrValues unitFiles);
+
+Maybe it would be better to use [`lib.partition`](https://teu5us.github.io/nix-lib.html#lib.lists.partition) for this?
