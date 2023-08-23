@@ -1,146 +1,58 @@
-From: "pjungkamp" <pjungkamp@users.noreply.github.com>
+From: "Leixb" <Leixb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Draft: oneVPL for intel gpu
-Date: Wed, 23 Aug 2023 08:40:07 +0000
-Message-ID: <242359.c1689534630@nixpkgs.nixlore.dev>
-In-Reply-To: <242359@nixpkgs.nixlore.dev>
-References: <242359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustdesk: 1.1.9 -> 1.2.2
+Date: Wed, 23 Aug 2023 21:49:00 +0000
+Message-ID: <242484.c1690690915@nixpkgs.nixlore.dev>
+In-Reply-To: <242484@nixpkgs.nixlore.dev>
+References: <242484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242359#issuecomment-1689534630
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484#issuecomment-1690690915
+X-GitHub-Login: Leixb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are the derivations and overlays I currently use as part of my NixOS configuration. The oneVPL repos are non-flake inputs to my configuration flake.
+Sorry for the inactivity, I was working on my thesis and forgot about this PR.
 
-- The `oneVPL-intel-gpu` derivation you wrote seems pretty complete.
-- I'd like to see the tests of `oneVPL` working, but I haven't managed to have those passing yet. You're derivation, doesn't currently include the `oneVPL` test suite. Could you have a look at my derivation below and see if you can get the tests to work?
-- The change to `ffmpeg` is pretty simple.
-  1. Add a new `withVPL` switch and the `onevpl` package to the derivation inputs.
-  2. Assert that not both `withMfx` and `withVPL` are specified.
-  3. Add `onevpl` to `buildInputs` if `withVPL` is `true`.
-  4. Add `enableFeature "libvpl"` to `configureFlags` if `withVPL` is `true`.
+I have tried to package the flutter version, but I can't get `flutter.buildflutterApplication` to work.
 
-The `withVPL` flag should probably become the new default as oneVPL can still dispatch to `intel-media-sdk`, so hopefully everything keeps working.
+We should merge this with `sciter` and figure out `flutter` on a followup PR since `rustdesk` has been outdated for a while now.
 
-My `oneVPL-intel-gpu` derivation:
+I leave this here if someone wants to pick up the `flutter` side:
+
+For reference, when using `buildFlutterApplication` I get a TLS error. I am not sure if this is a problem of my network or how I am using `buildFlutterApplication`. Any insight on what may be the issue is welcome:
 ```nix
-{
-  lib,
-  stdenv,
-  cmake,
-  pkg-config,
-  gtest,
-  libdrm,
-  libva,
-  self,
-}:
-stdenv.mkDerivation rec {
-  pname = "onevpl-intel-gpu";
-  version = "custom";
-  src = self.inputs.onevpl-intel-gpu;
+flutter.buildFlutterApplication rec {
+   pname = "rustdesk";
+   version = "1.2.2";
+   src = fetchFromGitHub {
+     owner = "rustdesk";
+     repo = "rustdesk";
+     rev = version;
+     hash = "sha256-fgdhPBrC8HuuEKorzG9hY4K3KVwB8hENtE3RM5agGWk=";
+   };
 
-  nativeBuildInputs = [cmake pkg-config];
-  buildInputs = [
-    libdrm
-    libva
-  ];
-  nativeCheckInputs = [gtest];
+   sourceRoot = "${src.name}/flutter";
+   depsListFile = ./deps.json;
 
-  cmakeFlags = [
-    "-DBUILD_TESTS=${
-      if doCheck
-      then "ON"
-      else "OFF"
-    }"
-    "-DUSE_SYSTEM_GTEST=ON"
-  ];
-
-  doCheck = true;
-
-  meta = with lib; {
-    description = "Intel oneVPL GPU Runtime";
-    license = licenses.mit;
-    platforms = ["x86_64-linux"];
-  };
-}
+   vendorHash = "sha256-cdMO+tr6kYiN5xKXa+uTMAcFf2C75F3wVPrn21G4QPQ=";
+ }
 ```
-My `oneVPL` derivation:
-```nix
-{
-  self,
-  lib,
-  stdenv,
-  cmake,
-  pkg-config,
-  gtest,
-  libdrm,
-  libffi,
-  libpciaccess,
-  libva,
-  libX11,
-  libXau,
-  libXdmcp,
-  wayland,
-  wayland-protocols,
-  ...
-}:
-stdenv.mkDerivation rec {
-  pname = "onevpl";
-  version = "custom";
-  src = self.inputs.onevpl;
-
-  nativeBuildInputs = [cmake pkg-config];
-  buildInputs = [
-    libdrm
-    libffi
-    libpciaccess
-    libva
-    libX11
-    libXau
-    libXdmcp
-    wayland
-    wayland-protocols
-  ];
-  nativeCheckInputs = [gtest];
-
-  cmakeFlags = [
-    "-DBUILD_TESTS=${
-      if doCheck
-      then "ON"
-      else "OFF"
-    }"
-    "-DUSE_SYSTEM_GTEST=ON"
-    "-DINSTALL_EXAMPLE_CODE=OFF"
-  ];
-
-  doCheck = false;
-
-  meta = with lib; {
-    description = "Intel oneVPL GPU Runtime";
-    license = licenses.mit;
-    platforms = ["x86_64-linux"];
-  };
-}
 ```
-My `jellyfin-ffmpeg` overlay:
-```nix
-final: prev: {
-  jellyfin-ffmpeg = final.ffmpeg_6-full.overrideAttrs (finalAttrs: prevAttrs: {
-    src = final.fetchFromGitHub {
-      owner = "jellyfin";
-      repo = "jellyfin-ffmpeg";
-      rev = "v6.0-4";
-      sha256 = "sha256-o0D/GWbSoy5onbYG29wTbpZ8z4sZ2s1WclGCXRMSekA=";
-    };
-
-    version = "custom";
-    buildInputs = prevAttrs.buildInputs ++ [final.onevpl];
-    configureFlags = (final.lib.lists.remove "--enable-libmfx" prevAttrs.configureFlags) ++ ["--enable-libvpl"];
-  });
-  jellyfin = prev.jellyfin.override {
-    ffmpeg = final.jellyfin-ffmpeg;
-  };
-}
+these 4 derivations will be built:
+  /nix/store/nz1ammqkjwc7njsz0y26lf4hzcqgn28d-rustdesk-1.2.2-dart-deps.drv
+  /nix/store/03djg7nqfwks8r4zwwbx60kaanb5j59v-rustdesk-1.2.2-dart-deps-setup-hook.drv
+  /nix/store/wz3jl0vyw8369n7fvwhvd7f7z4m9l02r-rustdesk-1.2.2-dart-deps-list.json.drv
+  /nix/store/v180f1p8afl5qq1w0rbgbncyrf7pkjy7-rustdesk-1.2.2.drv
+building '/nix/store/nz1ammqkjwc7njsz0y26lf4hzcqgn28d-rustdesk-1.2.2-dart-deps.drv'...
+unpacking sources
+unpacking source archive /nix/store/91p4hykgfsy22gbwvzz55dg1395i9ncv-source
+source root is source/flutter
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+installing
+Generating dependency derivation...
+Resolving dependencies...
+Got TLS error trying to find package ffigen at https://pub.dev.
 ```
