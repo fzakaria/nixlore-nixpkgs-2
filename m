@@ -1,39 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.gpiozero: disable failing test
-Date: Wed, 23 Aug 2023 10:48:25 +0000
-Message-ID: <250954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.gpiozero: add changelog to meta
+Date: Wed, 23 Aug 2023 10:48:26 +0000
+Message-ID: <250954.patch.7ae055814572@nixpkgs.nixlore.dev>
+In-Reply-To: <250954@nixpkgs.nixlore.dev>
+References: <250954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250954/commits/7ae05581457249a76e5e26ba74e86d8b17293132
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/232332678)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250954
-base-commit: 628b4a1fea104bc35dca5d6da5a47d8c3010a7fa
+ pkgs/development/python-modules/gpiozero/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/gpiozero/default.nix b/pkgs/development/python-modules/gpiozero/default.nix
+index a9546df9c8444..c3df74f2f6278 100644
+--- a/pkgs/development/python-modules/gpiozero/default.nix
++++ b/pkgs/development/python-modules/gpiozero/default.nix
+@@ -44,10 +44,10 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-
+   meta = with lib; {
+     description = "A simple interface to GPIO devices with Raspberry Pi";
+     homepage = "https://github.com/gpiozero/gpiozero";
++    changelog = "https://github.com/gpiozero/gpiozero/blob/v${version}/docs/changelog.rst";
+     license = licenses.bsd3;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ hexa ];
