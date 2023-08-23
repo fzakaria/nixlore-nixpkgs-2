@@ -1,17 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ktrinh" <ktrinh@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Quickemu - Unable to Start/Install MacOS Virtual Machine
+Subject: [PATCH 1/1] nxpmicro-mfgtools: 1.5.11 -> 1.5.21
 Date: Wed, 23 Aug 2023 03:34:17 +0000
-Message-ID: <250849.c1689229838@nixpkgs.nixlore.dev>
-In-Reply-To: <250849@nixpkgs.nixlore.dev>
-References: <250849@nixpkgs.nixlore.dev>
+Message-ID: <250894.patch.ced4b684bcb1@nixpkgs.nixlore.dev>
+In-Reply-To: <250894@nixpkgs.nixlore.dev>
+References: <250894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250849#issuecomment-1689229838
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250894/commits/ced4b684bcb1ea6b604ec9b2c8873dae49718b01
+X-GitHub-Login: ktrinh-anduril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Update**: Seems to be specific to the hardware on my desktop (AMD R7-7700X, no GPU). I was not able to replicate the issue on my laptop (i7-9750H, iGPU) even with the same nixos-config flake.
+---
+ pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-This has become a lot more troublesome for me specifically.
+diff --git a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
+index 6dd504a3cf9ea..5f6113343f737 100644
+--- a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
++++ b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nxpmicro-mfgtools";
+-  version = "1.5.11";
++  version = "1.5.21";
+ 
+   src = fetchFromGitHub {
+-    owner = "NXPmicro";
++    owner = "nxp-imx";
+     repo = "mfgtools";
+     rev = "uuu_${version}";
+-    hash = "sha256-RD0haw0C89uvTlLHtvlv1VwU4Jw2U19Caiq+BSfB4hU=";
++    sha256 = "sha256-XVvGsHltlA3h9hd3C88G3s2wIZ1EVM6DmvdiwD82vTw=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
