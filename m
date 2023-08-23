@@ -1,21 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restore python dependency validation
-Date: Wed, 23 Aug 2023 19:58:23 +0000
-Message-ID: <250865.c1690555556@nixpkgs.nixlore.dev>
-In-Reply-To: <250865@nixpkgs.nixlore.dev>
-References: <250865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drawio: 21.6.1 -> 21.6.8
+Date: Wed, 23 Aug 2023 19:58:43 +0000
+Message-ID: <251031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250865#issuecomment-1690555556
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251031
+X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would much rather have something in `passthru.tests` which shows that a trivial use cases succeeds, like a more thorough version of `pythonImportsCheck`. This should catch a much broader issues besides just build issues. I think issues with python's preferences toward relative directories should be exceedingly rare, and more of an exception than the rule.
+## Description of changes
 
-However, if `pip install --dry-run` is relatively cheap (less than a second) to do, I would be for it. However, even if it's ~10 seconds, then multiply that with 5000+ packages, and the additional build times could be significant. (90+ additional minutes for every python-updates or staging run).
+Update drawio to the [latest version](https://github.com/jgraph/drawio-desktop/releases/tag/v21.6.8)
 
-> Or maybe we can parse the metadata ourselves.
+## Things done
 
- I've had issues in the past where a dependency isn't included in setup.py (or other metadata file); and the package is actually broken when you package it strictly with what was declared. The packages worked locally because they usually ran multiple commands which eventually got them into a coherent state; or, they just assumed packages like `setuptools` would just always be available also at runtime.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251031
+base-commit: ed2096f765808a6dc559fff47274a639486936d6
