@@ -1,23 +1,29 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [pre-RFC] maintainer-list: add raitobezarius supportedArchitecture
-Date: Wed, 23 Aug 2023 18:26:31 +0000
-Message-ID: <251008.rc1303392989@nixpkgs.nixlore.dev>
-In-Reply-To: <251008.rc1303385109@nixpkgs.nixlore.dev>
-References: <251008@nixpkgs.nixlore.dev> <251008.rc1303385109@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_qmplay2_23.06.17_=E2=86=92_23.08.22?=
+Date: Wed, 23 Aug 2023 18:26:37 +0000
+Message-ID: <251018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251008#discussion_r1303392989
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251018
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14099,6 +14099,8 @@
->      github = "RaitoBezarius";
->      githubId = 314564;
->      name = "Ryan Lahfa";
-> +    supportedArchitectures = [ "x86_64-linux" "riscv64-linux" ];
-> +    limitedSupportedArchitectures = [ "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+- Package name: [qmplay2](https://github.com/zaps166/QMPlay2/)
+- Latest released version: [23.08.22](https://github.com/zaps166/QMPlay2/releases/tag/23.08.22)
 
-limitedSupportedArchitectures comes from `nixos/release-*.nix`  BTW.
+- Current version on the unstable channel: [23.06.17](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/video/qmplay2/default.nix)
+- Current version on the stable/release channel: [23.02.05](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/applications/video/qmplay2/default.nix)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@AndersonTorres
+
+-----
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251018
