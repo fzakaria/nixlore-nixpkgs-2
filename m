@@ -1,16 +1,27 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_jetbrains.plugins_nixidea_0.4.0.9_=E2=86=92?= =?utf-8?q?_0.4.0.10?=
-Date: Wed, 23 Aug 2023 11:24:18 +0000
-Message-ID: <246634.c1689787066@nixpkgs.nixlore.dev>
-In-Reply-To: <246634@nixpkgs.nixlore.dev>
-References: <246634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SP800-90B_EntropyAssessment: init at 1.1.6
+Date: Wed, 23 Aug 2023 13:48:07 +0000
+Message-ID: <246568.rc1303051543@nixpkgs.nixlore.dev>
+In-Reply-To: <246568.patch.188e5aea141b@nixpkgs.nixlore.dev>
+References: <246568@nixpkgs.nixlore.dev> <246568.patch.188e5aea141b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246634#issuecomment-1689787066
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246568#discussion_r1303051543
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right @pinpox .
-Thanks.
+> diff --git a/pkgs/tools/misc/SP800-90B_EntropyAssessment/default.nix b/pkgs/tools/misc/SP800-90B_EntropyAssessment/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    hash = "sha256-KZQ7kC0PbBkjLEQZIqYakQ91OvCxruhdfUwiRHtno3w=";
+> +  };
+> +
+> +  buildInputs = [ bzip2 libdivsufsort jsoncpp openssl mpfr ];
+> +
+> +  sourceRoot = "source/cpp";
+> +
+> +  makeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [
+
+Are these needed anymore?
