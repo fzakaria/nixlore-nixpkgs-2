@@ -1,40 +1,39 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bottles: 51.6 -> 51.9
-Date: Wed, 23 Aug 2023 10:08:52 +0000
-Message-ID: <250946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bottles: 51.6 -> 51.9
+Date: Wed, 23 Aug 2023 10:08:53 +0000
+Message-ID: <250946.patch.bd3ea9f72a24@nixpkgs.nixlore.dev>
+In-Reply-To: <250946@nixpkgs.nixlore.dev>
+References: <250946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250946/commits/bd3ea9f72a245fe22c2f3b56eac5f9d4904aa89d
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/bottlesdevs/bottles/compare/51.6...51.9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250946
-base-commit: 7827fbcc129b023f2c347b2aa0c8a732ef316d6e
+ pkgs/applications/misc/bottles/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+index 64f0df2e4a7fd..eb0c6a8414251 100644
+--- a/pkgs/applications/misc/bottles/default.nix
++++ b/pkgs/applications/misc/bottles/default.nix
+@@ -28,13 +28,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "bottles-unwrapped";
+-  version = "51.6";
++  version = "51.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bottlesdevs";
+     repo = "bottles";
+     rev = version;
+-    sha256 = "sha256-9oEC+ksgHz2HP4jVwTbLzjqc8WG1+S8hmVgl2dcuPB0=";
++    sha256 = "sha256-iZUszwVcbVn6Xsqou6crSp9gJBRmm5vEqxS87h/s3PQ=";
+   };
+ 
+   patches = [
