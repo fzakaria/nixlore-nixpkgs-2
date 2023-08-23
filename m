@@ -1,43 +1,98 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pydiscovergy: init at 2.0.3
-Date: Wed, 23 Aug 2023 17:31:15 +0000
-Message-ID: <251007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pydiscovergy: init at 2.0.3
+Date: Wed, 23 Aug 2023 17:31:16 +0000
+Message-ID: <251007.patch.fb5b92dcf8f8@nixpkgs.nixlore.dev>
+In-Reply-To: <251007@nixpkgs.nixlore.dev>
+References: <251007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251007/commits/fb5b92dcf8f8d1a45bac7f44144305c6cbeae75a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Async Python 3 library for interacting with the Discovergy API
-
-https://github.com/jpbede/pydiscovergy
-
-Depends on #249606
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251007
-base-commit: 08e65c3723c36c501246f1376ae3b5bc369f6b02
+ .../python-modules/pydiscovergy/default.nix   | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydiscovergy/default.nix
+
+diff --git a/pkgs/development/python-modules/pydiscovergy/default.nix b/pkgs/development/python-modules/pydiscovergy/default.nix
+new file mode 100644
+index 0000000000000..31ef680c85c2c
+--- /dev/null
++++ b/pkgs/development/python-modules/pydiscovergy/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, authlib
++, buildPythonPackage
++, dataclasses-json
++, fetchFromGitHub
++, httpx
++, marshmallow
++, pytest-httpx
++, poetry-core
++, pytestCheckHook
++, pythonOlder
++, pytz
++, respx
++}:
++
++buildPythonPackage rec {
++  pname = "pydiscovergy";
++  version = "2.0.3";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "jpbede";
++    repo = "pydiscovergy";
++    rev = "refs/tags/${version}";
++    hash = "sha256-iE80r9xXDI01gG0S9zhWsLSdVLQo2R4A5Ktnccsetzk=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    authlib
++    dataclasses-json
++    httpx
++    marshmallow
++    pytz
++  ];
++
++  nativeCheckInputs = [
++    pytest-httpx
++    pytestCheckHook
++    respx
++  ];
++
++  pythonImportsCheck = [
++    "pydiscovergy"
++  ];
++
++  meta = with lib; {
++    description = "Async Python 3 library for interacting with the Discovergy API";
++    homepage = "https://github.com/jpbede/pydiscovergy";
++    changelog = "https://github.com/jpbede/pydiscovergy/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 22fecaea0e4ab..d7e54f7cb3ef8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9018,6 +9018,8 @@ self: super: with self; {
+ 
+   pydiscourse = callPackage ../development/python-modules/pydiscourse { };
+ 
++  pydiscovergy = callPackage ../development/python-modules/pydiscovergy { };
++
+   pydispatcher = callPackage ../development/python-modules/pydispatcher { };
+ 
+   pydmd = callPackage ../development/python-modules/pydmd { };
