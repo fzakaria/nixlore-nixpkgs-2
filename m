@@ -1,69 +1,47 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] sagetex: use new tex package structure
-Date: Wed, 23 Aug 2023 11:49:23 +0000
-Message-ID: <250963.patch.9824aa47a559@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] texlive: document new texlive.pkgs attribute
+Date: Wed, 23 Aug 2023 11:49:24 +0000
+Message-ID: <250963.patch.a06e07539eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <250963@nixpkgs.nixlore.dev>
 References: <250963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963/commits/9824aa47a55987365fe6f3f90c6bba5cde6b401b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963/commits/a06e07539eb22de353a615ac50d6ad0f5db1239b
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/sagetex/default.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ doc/languages-frameworks/texlive.section.md | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/misc/sagetex/default.nix b/pkgs/misc/sagetex/default.nix
-index 0f22158e3eb5f..f1db705afdd1b 100644
---- a/pkgs/misc/sagetex/default.nix
-+++ b/pkgs/misc/sagetex/default.nix
-@@ -1,10 +1,11 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, writeShellScript
- , texlive
- }:
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+index a4c81daa54bbb..777e94c16f18b 100644
+--- a/doc/languages-frameworks/texlive.section.md
++++ b/doc/languages-frameworks/texlive.section.md
+@@ -38,6 +38,24 @@ Since release 15.09 there is a new TeX Live packaging that lives entirely under
  
--stdenv.mkDerivation (finalAttrs: rec {
-+stdenv.mkDerivation rec {
-   pname = "sagetex";
-   version = "3.6.1";
+ - Note that the wrapper assumes that the result has a chance to be useful. For example, the core executables should be present, as well as some core data files. The supported way of ensuring this is by including some scheme, for example `scheme-basic`, into the combination.
  
-@@ -15,8 +16,14 @@ stdenv.mkDerivation (finalAttrs: rec {
-     sha256 = "sha256-OfhbXHbGI+DaDHqZCOGiSHJPHjGuT7ZqSEjKweloW38=";
-   };
- 
--  buildInputs = [
-+  outputs = [ "tex" ];
++- TeX Live packages are also available under `texlive.pkgs` as derivations with outputs `out`, `tex`, `texdoc`, `texsource`, `tlpkg`, `man`, `info`. They cannot be installed outside of `texlive.combine` but are available for other uses. To repackage a font, for instance, use
 +
-+  nativeBuildInputs = [
-     texlive.combined.scheme-basic
-+    # multiple-outputs.sh fails if $out is not defined
-+    (writeShellScript "force-tex-output.sh" ''
-+      out="''${tex-}"
-+    '')
-   ];
++  ```nix
++  stdenvNoCC.mkDerivation rec {
++    src = texlive.pkgs.iwona;
++
++    inherit (src) pname version;
++
++    installPhase = ''
++      runHook preInstall
++      install -Dm644 fonts/opentype/nowacki/iwona/*.otf -t $out/share/fonts/opentype
++      runHook postInstall
++    '';
++  }
++  ```
++
++  See `biber`, `iwona` for complete examples.
++
+ ## Custom packages {#sec-language-texlive-custom-packages}
  
-   buildPhase = ''
-@@ -29,11 +36,6 @@ stdenv.mkDerivation (finalAttrs: rec {
-     cp -va *.sty *.cfg *.def "$path/"
-   '';
- 
--  passthru = {
--    tlType = "run";
--    pkgs = [ finalAttrs.finalPackage ];
--  };
--
-   meta = with lib; {
-     description = "Embed code, results of computations, and plots from Sage into LaTeX documents";
-     homepage = "https://github.com/sagemath/sagetex";
-@@ -41,4 +43,4 @@ stdenv.mkDerivation (finalAttrs: rec {
-     maintainers = with maintainers; [ alexnortung ];
-     platforms = platforms.all;
-   };
--})
-+}
+ You may find that you need to use an external TeX package. A derivation for such package has to provide the contents of the "texmf" directory in its output and provide the appropriate `tlType` attribute (one of `"run"`, `"bin"`, `"doc"`, `"source"`). Dependencies on other TeX packages can be listed in the attribute `tlDeps`.
