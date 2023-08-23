@@ -1,40 +1,40 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update morgen
-Date: Wed, 23 Aug 2023 10:34:29 +0000
-Message-ID: <250951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] miniflux: 2.0.46 -> 2.0.47
+Date: Wed, 23 Aug 2023 10:34:30 +0000
+Message-ID: <250951.patch.16e65c30d635@nixpkgs.nixlore.dev>
+In-Reply-To: <250951@nixpkgs.nixlore.dev>
+References: <250951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250951/commits/16e65c30d63549721504d3be3001a6003400afda
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/250796
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250951
-base-commit: 628b4a1fea104bc35dca5d6da5a47d8c3010a7fa
+ pkgs/servers/miniflux/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
+index c89b4f15add1f..1ef74ea618d53 100644
+--- a/pkgs/servers/miniflux/default.nix
++++ b/pkgs/servers/miniflux/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   pname = "miniflux";
+-  version = "2.0.46";
++  version = "2.0.47";
+ 
+ in buildGoModule {
+   inherit pname version;
+@@ -11,7 +11,7 @@ in buildGoModule {
+     owner = pname;
+     repo = "v2";
+     rev = version;
+-    sha256 = "sha256-a27eKOhW2vHmPktLgqHKqiwtC9T6GRwnOeNReeMsaeM=";
++    sha256 = "sha256-SJw9C6s2JaI2AOVDazn1+N23Yp+Ul5P239tdAzXOxv4=";
+   };
+ 
+   vendorHash = "sha256-Oe7el4tE/gwI6qL/fjJgnv1jbNSKrCnq1nBq+dD7Gik=";
