@@ -1,15 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdownlint-cli2: use buildNpmPackage
-Date: Wed, 23 Aug 2023 01:15:47 +0000
-Message-ID: <250807.merged.1692753347@nixpkgs.nixlore.dev>
-In-Reply-To: <250807@nixpkgs.nixlore.dev>
-References: <250807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.openapi-core: fix sandbox darwin build
+Date: Wed, 23 Aug 2023 01:20:34 +0000
+Message-ID: <250666.r1590564165@nixpkgs.nixlore.dev>
+In-Reply-To: <250666@nixpkgs.nixlore.dev>
+References: <250666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250666#pullrequestreview-1590564165
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed3a048c565e88987977a9d7a99cb2608e8e7ce6.
+Approved.
+
+LGTM
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
