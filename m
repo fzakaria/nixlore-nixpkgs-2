@@ -1,17 +1,15 @@
-From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] furnace: 0.6pre7 -> 0.6.pre8
-Date: Tue, 22 Aug 2023 23:32:27 +0000
-Message-ID: <250293.c1689055010@nixpkgs.nixlore.dev>
-In-Reply-To: <250293@nixpkgs.nixlore.dev>
-References: <250293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphqurl: use buildNpmPackage
+Date: Wed, 23 Aug 2023 02:08:54 +0000
+Message-ID: <250208.merged.1692756534@nixpkgs.nixlore.dev>
+In-Reply-To: <250208@nixpkgs.nixlore.dev>
+References: <250208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250293#issuecomment-1689055010
-X-GitHub-Login: FavoritoHJS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250208
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i am once again asking why the hell backports aren't the default.
-
-EDIT: Since this might break c163 songs... maybe this can't be backported.
+Merged into master as d18b4cbdc39745756dd3f9f4ccad210100b60eb7.
