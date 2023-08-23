@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-terminal: 1.0.4 -> 1.1.0
-Date: Wed, 23 Aug 2023 00:41:37 +0000
-Message-ID: <250765.r1590541231@nixpkgs.nixlore.dev>
-In-Reply-To: <250765@nixpkgs.nixlore.dev>
-References: <250765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeScopeWithSplicing: fix `makeScopeWithSplicing'` call
+Date: Wed, 23 Aug 2023 00:41:52 +0000
+Message-ID: <250575.c1689099323@nixpkgs.nixlore.dev>
+In-Reply-To: <250575@nixpkgs.nixlore.dev>
+References: <250575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250765#pullrequestreview-1590541231
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250575#issuecomment-1689099323
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+👍🏽
