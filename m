@@ -1,60 +1,42 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python310Packages.flask-limiter
-Date: Wed, 23 Aug 2023 15:02:48 +0000
-Message-ID: <250994@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitleaks: 8.17.0 -> 8.18.0
+Date: Wed, 23 Aug 2023 15:04:38 +0000
+Message-ID: <250995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250994
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250995
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/zricethezav/gitleaks/compare/v8.17.0...v8.18.0
 
-Steps to reproduce the behavior:
-1. build python310Packages.flask-limiter
+Changelog: https://github.com/zricethezav/gitleaks/releases/tag/v8.18.0
 
-### Build log
+## Description of changes
 
-```
-building '/nix/store/b1fbwbfzrcwpm00nxyh92bjyvc6kijjm-source.drv'...
+## Things done
 
-trying https://github.com/alisaifee/flask-limiter/archive/refs/tags/3.3.1.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-100  306k    0  306k    0     0  84428      0 --:--:--  0:00:03 --:--:--  195k
-unpacking source archive /tmp/nix-build-source.drv-5/3.3.1.tar.gz
-error: hash mismatch in fixed-output derivation '/nix/store/b1fbwbfzrcwpm00nxyh92bjyvc6kijjm-source.drv':
-         specified: sha256-YDVZ/dD+TRJEnJRTRmGEB6EIkK5eQ5MdXh8FideoVDQ=
-            got:    sha256-UtmMd180bwFm426YevARq6r7DL182dI7dGAUPFKLWuM=
-note: keeping build directory '/tmp/nix-build-source.drv-5'
-error: 1 dependencies of derivation '/nix/store/ca00n4b21kvcxwpxw2qgbz8689v276hi-python3.10-flask-limiter-3.3.1.drv' failed to build
-```
-
-### Additional context
-
-Looks like the source file has changed. Does anyone have the previous file available in order to figure out what was changed?
-
-### Notify maintainers
-
-@fabaff 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.0-78-generic, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.6.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/250994
+GitHub: https://github.com/NixOS/nixpkgs/pull/250995
+base-commit: bfd85cd46b1707c71e3441a7f64ea90e1a991d23
