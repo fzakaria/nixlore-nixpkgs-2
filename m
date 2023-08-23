@@ -1,63 +1,57 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] python3.pkgs.python-otbr-api: relax setuptools dependency
-Date: Wed, 23 Aug 2023 21:41:18 +0000
-Message-ID: <251047.patch.b7df9ed8df3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] python3.pkgs.python-vagrant: 1.0.0 -> 1.1.0
+Date: Wed, 23 Aug 2023 21:41:19 +0000
+Message-ID: <251047.patch.5f00ddcf0bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <251047@nixpkgs.nixlore.dev>
 References: <251047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251047/commits/b7df9ed8df3b3e67098b4911ccc00a611bf4d9be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251047/commits/5f00ddcf0bcb324c66b0680b7ba9a37d57b283f5
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-otbr-api/default.nix     | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ .../python-modules/python-vagrant/default.nix  | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-otbr-api/default.nix b/pkgs/development/python-modules/python-otbr-api/default.nix
-index f11bb76057f55..d6137cf191e2e 100644
---- a/pkgs/development/python-modules/python-otbr-api/default.nix
-+++ b/pkgs/development/python-modules/python-otbr-api/default.nix
-@@ -4,10 +4,13 @@
+diff --git a/pkgs/development/python-modules/python-vagrant/default.nix b/pkgs/development/python-modules/python-vagrant/default.nix
+index a9d585c777da1..61d780809db5e 100644
+--- a/pkgs/development/python-modules/python-vagrant/default.nix
++++ b/pkgs/development/python-modules/python-vagrant/default.nix
+@@ -1,21 +1,29 @@
+ { lib
  , buildPythonPackage
- , cryptography
- , fetchFromGitHub
-+, fetchpatch
-+, pytest-asyncio
- , pytestCheckHook
- , pythonOlder
+-, fetchPypi
++, fetchFromGitHub
  , setuptools
- , voluptuous
++, setuptools-scm
 +, wheel
  }:
  
  buildPythonPackage rec {
-@@ -24,8 +27,18 @@ buildPythonPackage rec {
-     hash = "sha256-bPN2h60ypjlKpXs1xDS7bZcGRXvatA3EdlAX/HLxxTM=";
+-  version = "1.0.0";
++  version = "1.1.0";
+   pname = "python-vagrant";
+   format = "pyproject";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-qP6TzPL/N+zJXsL0nqdKkabOc6TbShapjdJtOXz9CeU=";
++  src = fetchFromGitHub {
++    owner = "pycontribs";
++    repo = "python-vagrant";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-apvYzH0IY6ZyUP/FiOVbGN3dXejgN7gn7Mq2tlEaTww=";
    };
  
-+  patches = [
-+    # https://github.com/home-assistant-libs/python-otbr-api/pull/68
-+    (fetchpatch {
-+      name = "relax-setuptools-dependency.patch";
-+      url = "https://github.com/home-assistant-libs/python-otbr-api/commit/37eb19c12d17ac7d040ded035d8401def872fbda.patch";
-+      hash = "sha256-JGsaLQNbUfz0uK/MeGnR2XTJDs4RnTOEg7BavfDPArg=";
-+    })
-+  ];
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
    nativeBuildInputs = [
      setuptools
++    setuptools-scm
 +    wheel
    ];
  
-   propagatedBuildInputs = [
-@@ -36,6 +49,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-asyncio
-     pytestCheckHook
-   ];
- 
+   # The tests try to connect to qemu
