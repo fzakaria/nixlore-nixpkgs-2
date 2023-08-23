@@ -1,58 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.flask_*: rename
-Date: Wed, 23 Aug 2023 15:19:13 +0000
-Message-ID: <250993.c1690157315@nixpkgs.nixlore.dev>
-In-Reply-To: <250993@nixpkgs.nixlore.dev>
-References: <250993@nixpkgs.nixlore.dev>
+Subject: Nixpkgs manual source improvements
+Date: Wed, 23 Aug 2023 15:20:01 +0000
+Message-ID: <250996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250993#issuecomment-1690157315
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250996
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250993` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Extracting some actionable feedback from https://github.com/NixOS/nixpkgs/pull/242039.
 
-  2 packages failed to build:
+These are potentially good first issues.
 
-- privacyidea
-- privacyidea.dist
+# TODO
 
-  35 packages built:
+- [ ] splitting out manual styles into their own derivation.
+- [ ] find a more fitting location for [doc-support](https://github.com/NixOS/nixpkgs/tree/e9ad5bd174baef4a758a978e86c73c73727c55ca/doc/doc-support) utilities.
 
-- calibre-web
-- calibre-web.dist
-- octoprint
-- octoprint.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- powerdns-admin
-- python310Packages.flask-assets
-- python310Packages.flask-assets.dist
-- python310Packages.flask-elastic
-- python310Packages.flask-elastic.dist
-- python310Packages.flask-mail
-- python310Packages.flask-mail.dist
-- python310Packages.flask-migrate
-- python310Packages.flask-migrate.dist
-- python310Packages.flask-principal
-- python310Packages.flask-principal.dist
-- python310Packages.flask-script
-- python310Packages.flask-script.dist
-- python310Packages.flask-security-too
-- python310Packages.flask-security-too.dist
-- python311Packages.flask-assets
-- python311Packages.flask-assets.dist
-- python311Packages.flask-elastic
-- python311Packages.flask-elastic.dist
-- python311Packages.flask-mail
-- python311Packages.flask-mail.dist
-- python311Packages.flask-migrate
-- python311Packages.flask-migrate.dist
-- python311Packages.flask-principal
-- python311Packages.flask-principal.dist
-- python311Packages.flask-script
-- python311Packages.flask-script.dist
+# Context
+- https://github.com/NixOS/nixpkgs/pull/242039#issuecomment-1629010986
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250996
