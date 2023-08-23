@@ -1,32 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Wed, 23 Aug 2023 21:56:35 +0000
-Message-ID: <237439.r1592470138@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 22:22:34 +0000
+Message-ID: <237439.c1690721747@nixpkgs.nixlore.dev>
 In-Reply-To: <237439@nixpkgs.nixlore.dev>
 References: <237439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#pullrequestreview-1592470138
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#issuecomment-1690721747
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From [this comment](https://github.com/NixOS/nixpkgs/pull/250885#issue-1862467201):
+@amjoseph-nixpkgs It's not just `checkReferences` anymore, but rather the `nixpkgs-check-by-name` CLI tool. I just wrote some [contributor docs in that PR](https://github.com/tweag/nixpkgs/tree/spp-1a/pkgs/test/by-name#readme) which contain some explanation and justification.
 
-> This allows [RFC 140] Simple package paths, part 1b: Enabling the directory structure #237439 to then just fetch the tool from the nixpkgs-unstable channel, without having to do any compilation, allowing it to check all PR's without any delay, even ones that would cause mass rebuilds.
+> When I first read this, it sounded like CI would always use the latest (as of the moment when CI is run) Hydra binary for `checkReferences` from the `nixpkgs-unstable` channel.
 
-When I first read this, it sounded like CI would always use the latest (as of the moment when CI is run) Hydra binary for `checkReferences` from the `nixpkgs-unstable` channel.
+Yes, that's right. CI should fetch the `nixpkgs-unstable` channel, build (but actually just substitute) `-A tests.byName` from cache.nixos.org, then run it on the PR's tree.
 
-This would be bad, because if a bug in `checkReferences` were preventing CI from passing, we would not be able to fix the bug in the same PR as the change it was incorrectly blocking.  In fact, we would need to not only submit two PRs, but wait for a channel-advance to occur between them.  That would be extremely annoying.
+> This would be bad, because if a bug in `checkReferences` were preventing CI from passing, we would not be able to fix the bug in the same PR as the change it was incorrectly blocking. In fact, we would need to not only submit two PRs, but wait for a channel-advance to occur between them. That would be extremely annoying.
 
-However after briefly skimming this PR, I can't find anything that obviously looks like "fetch the tool from the nixpkgs-unstable channel".
+I guess I haven't mentioned how I intend to implement the CI check. It should be a GitHub Action that does the above-described process. It being a GitHub Action will then allow unblocking CI immediately by just removing or turning off the respective `.github/workflows` file. Notably all Nixpkgs committers can turn off or rerun GitHub Actions workflows [here](https://github.com/NixOS/nixpkgs/actions) without even committing anything. So this shouldn't be a big concern.
 
-Could you clarify which of these is the case?
+> However after briefly skimming this PR, I can't find anything that obviously looks like "fetch the tool from the nixpkgs-unstable channel".
 
-1. `checkReferences` is always fetched from Hydra, even if Hydra is out-of-date from the perspective of the PR upon which CI is being run
-2. `checkReferences` is fetched using Hydra as a cache, just like every other package
-
-If 1 is correct then that is a serious problem.
-
-If 2 is correct then it's just a wording issue.
+This PR is not up-to-date with the latest intentions and that's why I'm still leaving it as a draft. I will mark the PR as ready to review once it's up-to-date and mergeable. I will work hard to get to that point before the scheduled date.
