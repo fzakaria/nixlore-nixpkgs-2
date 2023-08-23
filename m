@@ -1,35 +1,69 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] mftrace: use new tex package structure
-Date: Wed, 23 Aug 2023 11:49:22 +0000
-Message-ID: <250963.patch.33c6d50f08d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] sagetex: use new tex package structure
+Date: Wed, 23 Aug 2023 11:49:23 +0000
+Message-ID: <250963.patch.9824aa47a559@nixpkgs.nixlore.dev>
 In-Reply-To: <250963@nixpkgs.nixlore.dev>
 References: <250963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963/commits/33c6d50f08d3517143396eb97df31057afab1e1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963/commits/9824aa47a55987365fe6f3f90c6bba5cde6b401b
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/mftrace/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/misc/sagetex/default.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/mftrace/default.nix b/pkgs/tools/typesetting/tex/mftrace/default.nix
-index 4b8a0350c8b15..7acc7c81b28f7 100644
---- a/pkgs/tools/typesetting/tex/mftrace/default.nix
-+++ b/pkgs/tools/typesetting/tex/mftrace/default.nix
-@@ -43,11 +43,7 @@ stdenv.mkDerivation (finalAttrs: rec {
+diff --git a/pkgs/misc/sagetex/default.nix b/pkgs/misc/sagetex/default.nix
+index 0f22158e3eb5f..f1db705afdd1b 100644
+--- a/pkgs/misc/sagetex/default.nix
++++ b/pkgs/misc/sagetex/default.nix
+@@ -1,10 +1,11 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, writeShellScript
+ , texlive
+ }:
  
-   # experimental texlive.combine support
-   # (note that only the bin/ folder will be combined into texlive)
+-stdenv.mkDerivation (finalAttrs: rec {
++stdenv.mkDerivation rec {
+   pname = "sagetex";
+   version = "3.6.1";
+ 
+@@ -15,8 +16,14 @@ stdenv.mkDerivation (finalAttrs: rec {
+     sha256 = "sha256-OfhbXHbGI+DaDHqZCOGiSHJPHjGuT7ZqSEjKweloW38=";
+   };
+ 
+-  buildInputs = [
++  outputs = [ "tex" ];
++
++  nativeBuildInputs = [
+     texlive.combined.scheme-basic
++    # multiple-outputs.sh fails if $out is not defined
++    (writeShellScript "force-tex-output.sh" ''
++      out="''${tex-}"
++    '')
+   ];
+ 
+   buildPhase = ''
+@@ -29,11 +36,6 @@ stdenv.mkDerivation (finalAttrs: rec {
+     cp -va *.sty *.cfg *.def "$path/"
+   '';
+ 
 -  passthru = {
--    tlType = "bin";
--    tlDeps = with texlive; [ kpathsea t1utils metafont ];
+-    tlType = "run";
 -    pkgs = [ finalAttrs.finalPackage ];
 -  };
-+  passthru.tlDeps = with texlive; [ kpathsea t1utils metafont ];
- 
+-
    meta = with lib; {
-     description = "Scalable PostScript Fonts for MetaFont";
+     description = "Embed code, results of computations, and plots from Sage into LaTeX documents";
+     homepage = "https://github.com/sagemath/sagetex";
+@@ -41,4 +43,4 @@ stdenv.mkDerivation (finalAttrs: rec {
+     maintainers = with maintainers; [ alexnortung ];
+     platforms = platforms.all;
+   };
+-})
++}
