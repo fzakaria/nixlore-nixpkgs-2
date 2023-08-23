@@ -1,15 +1,33 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] USE_SYSTEM_PYBIND11 instead of USE_SYSTEM_BIND11 in torch
-Date: Wed, 23 Aug 2023 18:15:18 +0000
-Message-ID: <250632.c1690419721@nixpkgs.nixlore.dev>
-In-Reply-To: <250632@nixpkgs.nixlore.dev>
-References: <250632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [pre-RFC] maintainer-list: add raitobezarius supportedArchitecture
+Date: Wed, 23 Aug 2023 18:18:51 +0000
+Message-ID: <251008.rc1303385109@nixpkgs.nixlore.dev>
+In-Reply-To: <251008.patch.496ebd91945d@nixpkgs.nixlore.dev>
+References: <251008@nixpkgs.nixlore.dev> <251008.patch.496ebd91945d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250632#issuecomment-1690419721
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251008#discussion_r1303385109
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the build finishes successfully.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -14099,6 +14099,8 @@
+>      github = "RaitoBezarius";
+>      githubId = 314564;
+>      name = "Ryan Lahfa";
+> +    supportedArchitectures = [ "x86_64-linux" "riscv64-linux" ];
+> +    limitedSupportedArchitectures = [ "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+
+2 suggestions i have
+
+- `architectures` -> `platforms` to be more consistent with `meta.platforms`, also architecture is sometimes referred to only the `x86_64` and `riscv64` part, but not the kernel
+- `limitedSupportArchitectures` feels a bit arbitrary and verbose, having a list of list allows users to have more than 2 tiers of support 
+
+```suggestion
+    supportedPlatforms = [
+      [ "x86_64-linux" "riscv64-linux" ]
+      [ "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ]
+    ];
+```
