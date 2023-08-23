@@ -1,12 +1,12 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cargo-llvm-cov: 0.5.28 -> 0.5.29
-Date: Wed, 23 Aug 2023 14:29:09 +0000
-Message-ID: <250990.patch.2093f59e72bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cargo-llvm-cov: 0.5.29 -> 0.5.30
+Date: Wed, 23 Aug 2023 14:29:10 +0000
+Message-ID: <250990.patch.d986574cdbcb@nixpkgs.nixlore.dev>
 In-Reply-To: <250990@nixpkgs.nixlore.dev>
 References: <250990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250990/commits/2093f59e72bd8d67c756dcf9e71f40ce89220a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250990/commits/d986574cdbcb6476d61e35e2b437ec82399c52e7
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,23 +18,23 @@ Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index ee8bc53760264..8934d2d462c16 100644
+index 8934d2d462c16..13536298e112f 100644
 --- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
 +++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
 @@ -6,13 +6,13 @@
  
  rustPlatform.buildRustPackage rec {
    pname = "cargo-llvm-cov";
--  version = "0.5.28";
-+  version = "0.5.29";
+-  version = "0.5.29";
++  version = "0.5.30";
  
    src = fetchCrate {
      inherit pname version;
--    sha256 = "sha256-B+tyDVb/tSuxQAK8x5cEw+Y7Y5IXD+jkr0FeqiDY+g8=";
-+    sha256 = "sha256-e6v9CHT0JA4VzF0T7vDx8VTAZ2EELVgVTN9LmBWysmY=";
+-    sha256 = "sha256-e6v9CHT0JA4VzF0T7vDx8VTAZ2EELVgVTN9LmBWysmY=";
++    sha256 = "sha256-35tpMLVBLwm1aEqznUniv7J/D77CosllpgpeYsglvcs=";
    };
--  cargoSha256 = "sha256-lGaMws7Z7qIWkQlfnSnN9cqRojBuxWp81nMAlBXAWEM=";
-+  cargoSha256 = "sha256-mEX7D0VOP5dD4jKaXojQnGqvHExp3qDfwdyk6I2qiZM=";
+-  cargoSha256 = "sha256-mEX7D0VOP5dD4jKaXojQnGqvHExp3qDfwdyk6I2qiZM=";
++  cargoSha256 = "sha256-7E6Biveh+fBEtQhJW346Pakimc0tTacHcSvKSJusyFs=";
  
    # skip tests which require llvm-tools-preview
    checkFlags = [
