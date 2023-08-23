@@ -1,15 +1,23 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.4.7-zen1 -> 6.4.11-zen2; linuxKernel.kernels.linux_zen: 6.4.7-lqx1 -> 6.4.12-lqx1
-Date: Wed, 23 Aug 2023 22:35:35 +0000
-Message-ID: <251034.c1690732266@nixpkgs.nixlore.dev>
-In-Reply-To: <251034@nixpkgs.nixlore.dev>
-References: <251034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] texlive: multi-output packages (subset of #250805)
+Date: Wed, 23 Aug 2023 22:36:18 +0000
+Message-ID: <250963.rc1303604820@nixpkgs.nixlore.dev>
+In-Reply-To: <250963.rc1303543339@nixpkgs.nixlore.dev>
+References: <250963@nixpkgs.nixlore.dev> <250963.rc1303543339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251034#issuecomment-1690732266
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963#discussion_r1303604820
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed it. Didn't do anything. Cool. I'll do it later. I'm going to get help for that. My git client only works about 20 % of the time.
+> diff --git a/pkgs/tools/typesetting/tex/texlive/generate-fixed-hashes.nix b/pkgs/tools/typesetting/tex/texlive/generate-fixed-hashes.nix
+> @@ -5,7 +5,7 @@ with lib; let
+>  
+>    # ugly hack to extract combine from collection-latexextra, since it is masked by texlive.combine
+>    combine = lib.findFirst (p: (lib.head p.pkgs).pname == "combine") { pkgs = [ ]; } (lib.head texlive.collection-latexextra.pkgs).tlDeps;
+> -  all = filter (p: p ? pkgs) (attrValues (removeAttrs texlive [ "bin" "combine" "combined" "tlpdb" ])) ++ [ combine ];
+> +  all = filter (p: p ? pkgs) (attrValues (removeAttrs texlive [ "bin" "combine" "combined" "tlpdb" ])) ++ [ { inherit (combine) pkgs; } ];
+
+done!
