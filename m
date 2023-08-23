@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Vulkan 1.3.259 bullshittery
-Date: Tue, 22 Aug 2023 16:10:32 +0000
-Message-ID: <245954.c1688506941@nixpkgs.nixlore.dev>
-In-Reply-To: <245954@nixpkgs.nixlore.dev>
-References: <245954@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Linux
+Date: Wed, 23 Aug 2023 09:40:55 +0000
+Message-ID: <245874.c1689632012@nixpkgs.nixlore.dev>
+In-Reply-To: <245874@nixpkgs.nixlore.dev>
+References: <245874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245954#issuecomment-1688506941
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245874#issuecomment-1689632012
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll probably do the new SDK bump for this staging-next (since the timing is very convenient), but not the refactor.
+I am able to fix this issue by providing extra config without quotes("). I assumed it is a path of firmware so it should start with ./ as per nix convention. But when you start with ./, same is passed to Linux. In runtime, firmware loader searches the firmware name without ./ which results failure in strcmp().
+So finally when I specify space separated firmware paths without quotes and the path shouldn't start with ./ it works.
+I think Nix should follow Linux way to specify the path, "space separated path in double quotes"
