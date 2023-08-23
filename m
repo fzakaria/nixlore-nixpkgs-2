@@ -1,37 +1,22 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mstflint: 4.17.0-1 -> 4.25.0-1
-Date: Wed, 23 Aug 2023 12:06:46 +0000
-Message-ID: <250967.patch.b05657bcf766@nixpkgs.nixlore.dev>
-In-Reply-To: <250967@nixpkgs.nixlore.dev>
-References: <250967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pdf2docx init
+Date: Wed, 23 Aug 2023 12:06:53 +0000
+Message-ID: <250929.c1689843623@nixpkgs.nixlore.dev>
+In-Reply-To: <250929@nixpkgs.nixlore.dev>
+References: <250929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250967/commits/b05657bcf766805e602d9851741158ec264b7394
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250929#issuecomment-1689843623
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mellanox/mstflint/compare/None...v4.25.0-1
----
- pkgs/tools/misc/mstflint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/mstflint/default.nix b/pkgs/tools/misc/mstflint/default.nix
-index 51fd22b0c35e7..bbe0a68bc6543 100644
---- a/pkgs/tools/misc/mstflint/default.nix
-+++ b/pkgs/tools/misc/mstflint/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mstflint";
--  version = "4.17.0-1";
-+  version = "4.25.0-1";
- 
-   src = fetchurl {
-     url = "https://github.com/Mellanox/mstflint/releases/download/v${version}/mstflint-${version}.tar.gz";
--    sha256 = "030vpiv44sxmjf0dng91ziq1cggwj33yp0l4xc6cdhnrv2prjs7y";
-+    sha256 = "sha256-nYGiWfr8a3q3+bGUb1ovLrAS8/LnEJf+4inIEllW95s=";
-   };
- 
-   buildInputs = [
+After searching a bit on the internet, it looks like the icon format on linux should be xbm
+https://stackoverflow.com/questions/11176638/tkinter-tclerror-error-reading-bitmap-file
+(I looked at the error, and the path that is referenced, exists, it seems to be a problem of icon format on linux).
+I need the library for paddle_ocr.
+What would you rather have here ? 
+I'm happy to open an issue upstream, but I don't think it will get a lot of attention.
+I can add a comment that says to add a toPythonApplication link when the xbm icon has been contrbuted.
+Let me know if you have a better idea.
