@@ -1,157 +1,109 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python310Packages.pyramid-mako: rename from pyramid_mako
-Date: Wed, 23 Aug 2023 15:25:17 +0000
-Message-ID: <250999.patch.20d20c162a23@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python310Packages.pyramid-multiauth: rename from pyramid_multiauth
+Date: Wed, 23 Aug 2023 15:25:18 +0000
+Message-ID: <250999.patch.13d6bf79acf6@nixpkgs.nixlore.dev>
 In-Reply-To: <250999@nixpkgs.nixlore.dev>
 References: <250999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250999/commits/20d20c162a234c12dcfb3c5a390922fcf4d1c62d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250999/commits/13d6bf79acf6bfb94dd6d285f78d01173585582c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypugjs/default.nix        |  4 +-
- .../python-modules/pyramid-mako/default.nix   | 37 +++++++++++++++++++
- .../python-modules/pyramid_mako/default.nix   | 37 -------------------
+ .../pyramid-multiauth/default.nix             | 25 +++++++++++++++++++
+ .../pyramid_multiauth/default.nix             | 24 ------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 41 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyramid-mako/default.nix
- delete mode 100644 pkgs/development/python-modules/pyramid_mako/default.nix
+ 4 files changed, 27 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyramid-multiauth/default.nix
+ delete mode 100644 pkgs/development/python-modules/pyramid_multiauth/default.nix
 
-diff --git a/pkgs/development/python-modules/pypugjs/default.nix b/pkgs/development/python-modules/pypugjs/default.nix
-index 9590b7d07b905..cf2a413a04d25 100644
---- a/pkgs/development/python-modules/pypugjs/default.nix
-+++ b/pkgs/development/python-modules/pypugjs/default.nix
-@@ -7,7 +7,7 @@
- , mako
- , nose
- , pyramid
--, pyramid_mako
-+, pyramid-mako
- , pytestCheckHook
- , six
- , tornado
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     nose
-     tornado
-     pyramid
--    pyramid_mako
-+    pyramid-mako
-     pytestCheckHook
-   ];
- 
-diff --git a/pkgs/development/python-modules/pyramid-mako/default.nix b/pkgs/development/python-modules/pyramid-mako/default.nix
+diff --git a/pkgs/development/python-modules/pyramid-multiauth/default.nix b/pkgs/development/python-modules/pyramid-multiauth/default.nix
 new file mode 100644
-index 0000000000000..d55eee1a37f33
+index 0000000000000..f0feafaa59610
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyramid-mako/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pyramid-multiauth/default.nix
+@@ -0,0 +1,25 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, fetchpatch
-+, webtest
 +, pyramid
-+, mako
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyramid-mako";
-+  version = "1.1.0";
++  pname = "pyramid-multiauth";
++  version = "1.0.1";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0066c863441f1c3ddea60cee1ccc50d00a91a317a8052ca44131da1a12a840e2";
++    pname = "pyramid-multiauth";
++    inherit version;
++    sha256 = "6d8785558e1d0bbe0d0da43e296efc0fbe0de5071d1f9b1091e891f0e4ec9682";
 +  };
 +
-+  patches = [
-+    # Fix tests with pyramid >= 2.0
-+    # https://github.com/Pylons/pyramid_mako/pull/54
-+    (fetchpatch {
-+      url = "https://github.com/Pylons/pyramid_mako/commit/c0f9e7e0146a7f94e35a9401b1519ac8b7765f5b.patch";
-+      sha256 = "15swfm0a07bdl32s85426rmjh72jwfasjcrl849ppg035z75q9fx";
-+    })
-+  ];
-+
-+  buildInputs = [ webtest ];
-+  propagatedBuildInputs = [ pyramid mako ];
++  propagatedBuildInputs = [ pyramid ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Pylons/pyramid_mako";
-+    description = "Mako template bindings for the Pyramid web framework";
-+    license = licenses.bsd0;
++    description = "Authentication policy for Pyramid that proxies to a stack of other authentication policies";
++    homepage = "https://github.com/mozilla-services/pyramid_multiauth";
++    license = licenses.mpl20;
 +    maintainers = with maintainers; [];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/pyramid_mako/default.nix b/pkgs/development/python-modules/pyramid_mako/default.nix
+diff --git a/pkgs/development/python-modules/pyramid_multiauth/default.nix b/pkgs/development/python-modules/pyramid_multiauth/default.nix
 deleted file mode 100644
-index be9c76eeb8824..0000000000000
---- a/pkgs/development/python-modules/pyramid_mako/default.nix
+index 22e32aa4d1eea..0000000000000
+--- a/pkgs/development/python-modules/pyramid_multiauth/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,24 +0,0 @@
 -{ lib
 -, buildPythonPackage
 -, fetchPypi
--, fetchpatch
--, webtest
 -, pyramid
--, mako
 -}:
 -
 -buildPythonPackage rec {
--  pname = "pyramid_mako";
--  version = "1.1.0";
+-  pname = "pyramid_multiauth";
+-  version = "1.0.1";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "0066c863441f1c3ddea60cee1ccc50d00a91a317a8052ca44131da1a12a840e2";
+-    sha256 = "6d8785558e1d0bbe0d0da43e296efc0fbe0de5071d1f9b1091e891f0e4ec9682";
 -  };
 -
--  patches = [
--    # Fix tests with pyramid >= 2.0
--    # https://github.com/Pylons/pyramid_mako/pull/54
--    (fetchpatch {
--      url = "https://github.com/Pylons/pyramid_mako/commit/c0f9e7e0146a7f94e35a9401b1519ac8b7765f5b.patch";
--      sha256 = "15swfm0a07bdl32s85426rmjh72jwfasjcrl849ppg035z75q9fx";
--    })
--  ];
--
--  buildInputs = [ webtest ];
--  propagatedBuildInputs = [ pyramid mako ];
+-  propagatedBuildInputs = [ pyramid ];
 -
 -  meta = with lib; {
--    homepage = "https://github.com/Pylons/pyramid_mako";
--    description = "Mako template bindings for the Pyramid web framework";
--    license = licenses.bsd0;
+-    description = "Authentication policy for Pyramid that proxies to a stack of other authentication policies";
+-    homepage = "https://github.com/mozilla-services/pyramid_multiauth";
+-    license = licenses.mpl20;
 -    maintainers = with maintainers; [];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 0283dbaabd9e7..ffd6e0d786ea5 100644
+index ffd6e0d786ea5..2b534c420d7da 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -283,6 +283,7 @@ mapAliases ({
-   pyramid_exclog = pyramid-exclog; # added 2023-08-24
+@@ -284,6 +284,7 @@ mapAliases ({
    pyramid_hawkauth = throw "pyramid_hawkauth has been removed because it is no longer maintained"; # added 2023-02-2
    pyramid_jinja2 = pyramid-jinja2; # added 2023-06-06
-+  pyramid_mako = pyramid-mako; # added 2023-08-24
+   pyramid_mako = pyramid-mako; # added 2023-08-24
++  pyramid_multiauth = pyramid-multiauth; # added 2023-08-24
    pyreadability = readability-lxml; # added 2022-05-24
    pyres = throw "pyres has been removed, since it is abandoned and broken"; # added 2023-06-20
    pyroute2-core = throw "pyroute2 migrated back to a single package scheme in version 0.7.1"; # added 2022-07-16
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28971e5aa7de4..4e5383a93a004 100644
+index 4e5383a93a004..9204b1ef4f66e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10688,7 +10688,7 @@ self: super: with self; {
+@@ -10690,7 +10690,7 @@ self: super: with self; {
  
-   pyramid-jinja2 = callPackage ../development/python-modules/pyramid-jinja2 { };
+   pyramid-mako = callPackage ../development/python-modules/pyramid-mako { };
  
--  pyramid_mako = callPackage ../development/python-modules/pyramid_mako { };
-+  pyramid-mako = callPackage ../development/python-modules/pyramid-mako { };
+-  pyramid_multiauth = callPackage ../development/python-modules/pyramid_multiauth { };
++  pyramid-multiauth = callPackage ../development/python-modules/pyramid-multiauth { };
  
-   pyramid_multiauth = callPackage ../development/python-modules/pyramid_multiauth { };
+   pyrate-limiter = callPackage ../development/python-modules/pyrate-limiter { };
  
