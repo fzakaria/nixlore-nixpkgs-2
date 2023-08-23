@@ -1,38 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mdformat-beautysh: remove wheel
-Date: Wed, 23 Aug 2023 06:57:49 +0000
-Message-ID: <250913.patch.557a8f18ce33@nixpkgs.nixlore.dev>
-In-Reply-To: <250913@nixpkgs.nixlore.dev>
-References: <250913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] avalanchego: 1.10.5 -> 1.10.8
+Date: Wed, 23 Aug 2023 06:58:02 +0000
+Message-ID: <250766.rc1302566237@nixpkgs.nixlore.dev>
+In-Reply-To: <250766.rc1302428954@nixpkgs.nixlore.dev>
+References: <250766@nixpkgs.nixlore.dev> <250766.rc1302428954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250913/commits/557a8f18ce3366c4419da3f22c1482e862c3d0dd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250766#discussion_r1302566237
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mdformat-beautysh/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
+> @@ -40,6 +40,6 @@ buildGoModule rec {
+>      homepage = "https://github.com/ava-labs/avalanchego";
+>      changelog = "https://github.com/ava-labs/avalanchego/releases/tag/v${version}";
+>      license = licenses.bsd3;
+> -    maintainers = with maintainers; [ urandom ];
+> +    maintainers = with maintainers; [ urandom qjoly ];
 
-diff --git a/pkgs/development/python-modules/mdformat-beautysh/default.nix b/pkgs/development/python-modules/mdformat-beautysh/default.nix
-index 547d289f6f95a..a117fea936eb4 100644
---- a/pkgs/development/python-modules/mdformat-beautysh/default.nix
-+++ b/pkgs/development/python-modules/mdformat-beautysh/default.nix
-@@ -8,7 +8,6 @@
- , poetry-core
- , pytestCheckHook
- , pythonOlder
--, wheel
- }:
- 
- buildPythonPackage rec {
-@@ -27,7 +26,6 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     poetry-core
--    wheel
-   ];
- 
-   buildInputs = [
+I take a coffee and I update the PR
