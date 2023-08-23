@@ -1,31 +1,45 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] texlive.bin.xpdfopen: use new texlive package source
-Date: Wed, 23 Aug 2023 11:49:18 +0000
-Message-ID: <250963.patch.471ab010da10@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] iwona: use new texlive package source
+Date: Wed, 23 Aug 2023 11:49:19 +0000
+Message-ID: <250963.patch.e910132c4fb0@nixpkgs.nixlore.dev>
 In-Reply-To: <250963@nixpkgs.nixlore.dev>
 References: <250963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963/commits/471ab010da1005e5b73e3aea3e60988668821be9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963/commits/e910132c4fb09c47b734f2c6d7ec93bc94d9dac0
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/data/fonts/iwona/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 046dcbffd641c..402c0c247e958 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -436,7 +436,7 @@ xdvi = stdenv.mkDerivation {
+diff --git a/pkgs/data/fonts/iwona/default.nix b/pkgs/data/fonts/iwona/default.nix
+index 0d3944b2da106..df5569f53797a 100644
+--- a/pkgs/data/fonts/iwona/default.nix
++++ b/pkgs/data/fonts/iwona/default.nix
+@@ -1,10 +1,9 @@
+ { lib, stdenvNoCC, texlive }:
  
- xpdfopen = stdenv.mkDerivation {
-   pname = "texlive-xpdfopen.bin";
--  inherit (lib.head texlive.xpdfopen.pkgs) version;
-+  inherit (texlive.pkgs.xpdfopen) version;
+-stdenvNoCC.mkDerivation {
+-  pname = "iwona";
+-  version = "0.995b";
++stdenvNoCC.mkDerivation rec {
++  inherit (src) pname version;
  
-   inherit (common) src;
+-  src = lib.head (builtins.filter (p: p.tlType == "run") texlive.iwona.pkgs);
++  src = texlive.pkgs.iwona;
  
+   installPhase = ''
+     runHook preInstall
+@@ -20,7 +19,7 @@ stdenvNoCC.mkDerivation {
+     # "[...] GUST Font License (GFL), which is a free license, legally
+     # equivalent to the LaTeX Project Public # License (LPPL), version 1.3c or
+     # later." - GUST website
+-    license = licenses.lppl13c;
++    license = src.meta.license;
+     maintainers = with maintainers; [ siddharthist ];
+     platforms = platforms.all;
+   };
