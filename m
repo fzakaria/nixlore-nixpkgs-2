@@ -1,19 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qucs-s: 1.1.0 -> 2.0.0
-Date: Wed, 23 Aug 2023 00:38:18 +0000
-Message-ID: <250861.c1689097094@nixpkgs.nixlore.dev>
-In-Reply-To: <250861@nixpkgs.nixlore.dev>
-References: <250861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-terminal: 1.0.4 -> 1.1.0
+Date: Wed, 23 Aug 2023 00:41:37 +0000
+Message-ID: <250765.r1590541231@nixpkgs.nixlore.dev>
+In-Reply-To: <250765@nixpkgs.nixlore.dev>
+References: <250765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250861#issuecomment-1689097094
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250765#pullrequestreview-1590541231
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250861` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- qucs-s
+Reviewed-by: romildo <romildo@users.noreply.github.com>
