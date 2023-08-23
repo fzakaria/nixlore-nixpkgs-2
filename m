@@ -1,40 +1,38 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python: set also sys._base_executable as venv uses it
-Date: Wed, 23 Aug 2023 09:21:52 +0000
-Message-ID: <250935.patch.08a3497b5905@nixpkgs.nixlore.dev>
-In-Reply-To: <250935@nixpkgs.nixlore.dev>
-References: <250935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clickhouse: 23.3.8.21 -> 23.3.10.5
+Date: Wed, 23 Aug 2023 09:22:30 +0000
+Message-ID: <250936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250935/commits/08a3497b59051c2839c8ced79d39687b8485ab26
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250936
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python/cpython/blob/31b61d19abcc63aa28625a31ed75411948fc1e7e/Lib/venv/__init__.py#L130
----
- pkgs/development/interpreters/python/sitecustomize.py | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/python/sitecustomize.py b/pkgs/development/interpreters/python/sitecustomize.py
-index d79a4696d8eaa..162d348d4cc65 100644
---- a/pkgs/development/interpreters/python/sitecustomize.py
-+++ b/pkgs/development/interpreters/python/sitecustomize.py
-@@ -21,7 +21,7 @@ paths = os.environ.pop('NIX_PYTHONPATH', None)
- if paths:
-     functools.reduce(lambda k, p: site.addsitedir(p, k), paths.split(':'), site._init_pathinfo())
- 
--# Check whether we are in a venv or virtualenv. 
-+# Check whether we are in a venv or virtualenv.
- # For Python 3 we check whether our `base_prefix` is different from our current `prefix`.
- # For Python 2 we check whether the non-standard `real_prefix` is set.
- # https://stackoverflow.com/questions/1871549/determine-if-python-is-running-inside-virtualenv
-@@ -33,6 +33,7 @@ if not in_venv:
- 
-     if 'PYTHONEXECUTABLE' not in os.environ and executable is not None:
-         sys.executable = executable
-+        sys._base_executable = executable
-     if prefix is not None:
-         # Sysconfig does not like it when sys.prefix is set to None
-         sys.prefix = sys.exec_prefix = prefix
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250936
+base-commit: 06b79e335ac050fe2ce98e2d3bd63e3bc3168b37
