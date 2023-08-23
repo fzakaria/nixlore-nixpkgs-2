@@ -1,23 +1,31 @@
-From: "Foxboron" <Foxboron@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
-Date: Wed, 23 Aug 2023 09:53:21 +0000
-Message-ID: <250352.c1689653477@nixpkgs.nixlore.dev>
-In-Reply-To: <250352@nixpkgs.nixlore.dev>
-References: <250352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] maintainers: document expectations
+Date: Wed, 23 Aug 2023 09:55:44 +0000
+Message-ID: <250344.rc1302778983@nixpkgs.nixlore.dev>
+In-Reply-To: <250344.rc1301625751@nixpkgs.nixlore.dev>
+References: <250344@nixpkgs.nixlore.dev> <250344.rc1301625751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#issuecomment-1689653477
-X-GitHub-Login: Foxboron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1302778983
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no nixpkgs contributor, but speaking from my years as Arch maintainer.
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -1,10 +1,49 @@
+> [...]
+> +
+> +Maintainers that have become inactive on a given package can be removed. This
+> +helps us keep an accurate view of what parts of nixpkgs are well maintained or
+> +not.
+> +
+> +The inactivity measure is currently not strictly enforced. We would typically
+> +look at it if we notice that the author hasn't reacted to package-related
+> +notifications for more than 3 months.
 
-The tone is fine. Adding packages is "easy", it adds additional complexity for the distribution as a whole and removing them is "hard".
+Removing a maintainer requires making a PR so that that person would be notified. But I'll add a paragraph for that.
 
-The bar to include something should always be there and people adding new packages *should* ask them self "is this only for me, or is this actually useful" before including new things.
+I still think the test should be per package. Some people are active in some areas of nixpkgs, and have abandoned other parts that they don't care about anymore.
 
-If you add poorly maintained projects, someone down the line is going to be want to support newer compiler/dependency targets and be stuck on the poorly maintained project. This work requires effort that not everyone is capable of committing.
-
-Having a repository of all software in the world, with a complete dependency chain is an impossible job to maintain with an ever increasing amount of complexity.
+Worst case you can react on the removal PR.
