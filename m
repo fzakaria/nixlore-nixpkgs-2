@@ -1,43 +1,41 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] rpi-imager: disable telemetry by default
-Date: Wed, 23 Aug 2023 13:06:28 +0000
-Message-ID: <250972.patch.4fce50f63b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <250972@nixpkgs.nixlore.dev>
-References: <250972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ergoscf: 3.8 -> 3.8.2
+Date: Wed, 23 Aug 2023 13:07:25 +0000
+Message-ID: <250973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250972/commits/4fce50f63b7af54c42cab0993e084c32cac0b892
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250973
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rpi-imager/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description of changes
+Release notes:
+http://www.ergoscf.org/source/ergo_release_notes_3_8_1.txt
+http://www.ergoscf.org/source/ergo_release_notes_3_8_2.txt
 
-diff --git a/pkgs/tools/misc/rpi-imager/default.nix b/pkgs/tools/misc/rpi-imager/default.nix
-index d62c88716905b..61ca001563f59 100644
---- a/pkgs/tools/misc/rpi-imager/default.nix
-+++ b/pkgs/tools/misc/rpi-imager/default.nix
-@@ -13,6 +13,7 @@
- , qtquickcontrols2
- , qtgraphicaleffects
- , nix-update-script
-+, enableTelemetry ? false
- }:
- 
- stdenv.mkDerivation rec {
-@@ -32,6 +33,12 @@ stdenv.mkDerivation rec {
-     wrapQtAppsHook
-   ];
- 
-+  # Disable telemetry and update check.
-+  cmakeFlags = lib.optionals (!enableTelemetry) [
-+    "-DENABLE_CHECK_VERSION=OFF"
-+    "-DENABLE_TELEMETRY=OFF"
-+  ];
-+
-   buildInputs = [
-     curl
-     libarchive
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250973
+base-commit: ff194085eb9d58a75906e3d5be5e66d9c2570509
