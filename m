@@ -1,19 +1,27 @@
-From: "9p4" <9p4@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.2.5 -> 0.3.1
-Date: Wed, 23 Aug 2023 13:25:47 +0000
-Message-ID: <250565.c1689962877@nixpkgs.nixlore.dev>
-In-Reply-To: <250565@nixpkgs.nixlore.dev>
-References: <250565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] walk: init at 1.5.2
+Date: Wed, 23 Aug 2023 13:27:04 +0000
+Message-ID: <250847.rc1303020902@nixpkgs.nixlore.dev>
+In-Reply-To: <250847.rc1302339278@nixpkgs.nixlore.dev>
+References: <250847@nixpkgs.nixlore.dev> <250847.rc1302339278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250565#issuecomment-1689962877
-X-GitHub-Login: 9p4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250847#discussion_r1303020902
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, and dmidecode too (and remove the sed)
+> diff --git a/pkgs/applications/file-managers/walk/default.nix b/pkgs/applications/file-managers/walk/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  pname = "walk";
+> +  version = "1.5.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "antonmedv";
+> +    repo = "walk";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-lcXNGmDCXq73gAWFKHHsIb578b1EhznYaGC0myFQym8=";
 
-```sh
-sed -i 's|cmd.arg("dmidecode")|cmd.arg("${dmidecode}/bin/dmidecode")|g' src/sys_info_v2/mem_info.rs
-```
+done!
