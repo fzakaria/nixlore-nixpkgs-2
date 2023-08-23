@@ -1,41 +1,43 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] rpi-imager: add installCheck
-Date: Wed, 23 Aug 2023 13:06:27 +0000
-Message-ID: <250972.patch.996dbb160b80@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] rpi-imager: disable telemetry by default
+Date: Wed, 23 Aug 2023 13:06:28 +0000
+Message-ID: <250972.patch.4fce50f63b7a@nixpkgs.nixlore.dev>
 In-Reply-To: <250972@nixpkgs.nixlore.dev>
 References: <250972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250972/commits/996dbb160b80dadaf647bc5cf008c504ef5da939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250972/commits/4fce50f63b7af54c42cab0993e084c32cac0b892
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/rpi-imager/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/tools/misc/rpi-imager/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/tools/misc/rpi-imager/default.nix b/pkgs/tools/misc/rpi-imager/default.nix
-index af921b6b789a5..d62c88716905b 100644
+index d62c88716905b..61ca001563f59 100644
 --- a/pkgs/tools/misc/rpi-imager/default.nix
 +++ b/pkgs/tools/misc/rpi-imager/default.nix
-@@ -50,6 +50,18 @@ stdenv.mkDerivation rec {
-     This patch removes the check. */
-   patches = [ ./lsblkCheckFix.patch ];
+@@ -13,6 +13,7 @@
+ , qtquickcontrols2
+ , qtgraphicaleffects
+ , nix-update-script
++, enableTelemetry ? false
+ }:
  
-+  doInstallCheck = true;
+ stdenv.mkDerivation rec {
+@@ -32,6 +33,12 @@ stdenv.mkDerivation rec {
+     wrapQtAppsHook
+   ];
+ 
++  # Disable telemetry and update check.
++  cmakeFlags = lib.optionals (!enableTelemetry) [
++    "-DENABLE_CHECK_VERSION=OFF"
++    "-DENABLE_TELEMETRY=OFF"
++  ];
 +
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    # Without this, the tests fail because they cannot create the QT Window
-+    export QT_QPA_PLATFORM=offscreen
-+    $out/bin/rpi-imager --version
-+
-+    runHook postInstallCheck
-+  '';
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+   buildInputs = [
+     curl
+     libarchive
