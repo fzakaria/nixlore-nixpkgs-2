@@ -1,27 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpkg: fix paths and disable start-stop-daemon
-Date: Wed, 23 Aug 2023 09:10:56 +0000
-Message-ID: <249311.rc1302723722@nixpkgs.nixlore.dev>
-In-Reply-To: <249311.rc1302281101@nixpkgs.nixlore.dev>
-References: <249311@nixpkgs.nixlore.dev> <249311.rc1302281101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/influxdb2: add provisioning and nixos tests
+Date: Wed, 23 Aug 2023 09:20:06 +0000
+Message-ID: <249502.rc1302734746@nixpkgs.nixlore.dev>
+In-Reply-To: <249502.rc1302715441@nixpkgs.nixlore.dev>
+References: <249502@nixpkgs.nixlore.dev> <249502.rc1302715441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249311#discussion_r1302723722
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502#discussion_r1302734746
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/dpkg/default.nix b/pkgs/tools/package-management/dpkg/default.nix
-> @@ -1,5 +1,19 @@
+> diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
+> @@ -3,18 +3,125 @@
 > [...]
-> +, zstd
-> +, libmd
-> +, makeWrapper
-> +, coreutils
-> +, autoreconfHook
-> +, pkg-config
-> +, diffutils
-> +, glibc
+> +    fi
+> +  '';
+> +
+> +  restarterScript = pkgs.writeShellScript "post-start-restarter" ''
+> +    set -euo pipefail
+> +    if test -e "$STATE_DIRECTORY/.needs_restart"; then
+> +      rm -f "$STATE_DIRECTORY/.needs_restart"
+> +      systemctl restart influxdb2
 
-Fix: https://github.com/NixOS/nixpkgs/pull/250931
+I agree, but I have no other solution to the problem. Suggestions welcome.
