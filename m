@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-ffmpeg: 6.0-4 -> 6.0-5
-Date: Wed, 23 Aug 2023 19:35:50 +0000
-Message-ID: <251024.patch.ef345b63ec7d@nixpkgs.nixlore.dev>
-In-Reply-To: <251024@nixpkgs.nixlore.dev>
-References: <251024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] browsr: unbreak
+Date: Wed, 23 Aug 2023 19:36:25 +0000
+Message-ID: <251001.c1690530567@nixpkgs.nixlore.dev>
+In-Reply-To: <251001@nixpkgs.nixlore.dev>
+References: <251001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251024/commits/ef345b63ec7d3cc3560016aca7a1f4cbcf2aca99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251001#issuecomment-1690530567
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jellyfin-ffmpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-index 73bbe1782b7f0..d9064ee85d173 100644
---- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-+++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-@@ -9,13 +9,13 @@
-   nv-codec-headers-11 = nv-codec-headers-12;
- }).overrideAttrs (old: rec {
-   pname = "jellyfin-ffmpeg";
--  version = "6.0-4";
-+  version = "6.0-5";
- 
-   src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-ffmpeg";
-     rev = "v${version}";
--    sha256 = "sha256-o0D/GWbSoy5onbYG29wTbpZ8z4sZ2s1WclGCXRMSekA=";
-+    sha256 = "sha256-pKmR+IVJAaY91KiboCBkwZleMmMFToez1fW+eXyrZjs=";
-   };
- 
-   buildInputs = old.buildInputs ++ [ chromaprint ];
+Why is ofborg complaining?
