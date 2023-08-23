@@ -1,15 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xonsh: add pip to test dependency and other changes
-Date: Wed, 23 Aug 2023 03:08:14 +0000
-Message-ID: <250801.merged.1692760094@nixpkgs.nixlore.dev>
-In-Reply-To: <250801@nixpkgs.nixlore.dev>
-References: <250801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: update 2023-08-23
+Date: Wed, 23 Aug 2023 03:10:44 +0000
+Message-ID: <250887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250801
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250887
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deae49609e8cfe1dde467c48e89b75be2574b9b5.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/5946513892
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250887
+base-commit: deae49609e8cfe1dde467c48e89b75be2574b9b5
