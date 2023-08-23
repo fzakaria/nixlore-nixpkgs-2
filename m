@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libavif: add pcre2 to fix cross
-Date: Wed, 23 Aug 2023 05:33:45 +0000
-Message-ID: <250610.closed.1692768825@nixpkgs.nixlore.dev>
-In-Reply-To: <250610@nixpkgs.nixlore.dev>
-References: <250610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocserv: 1.1.7 -> 1.2.0
+Date: Wed, 23 Aug 2023 05:36:59 +0000
+Message-ID: <250896.r1590785967@nixpkgs.nixlore.dev>
+In-Reply-To: <250896@nixpkgs.nixlore.dev>
+References: <250896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250610
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250896#pullrequestreview-1590785967
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
