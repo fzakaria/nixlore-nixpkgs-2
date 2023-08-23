@@ -1,20 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdownlint-cli2: use buildNpmPackage
-Date: Wed, 23 Aug 2023 01:15:22 +0000
-Message-ID: <250807.r1590560945@nixpkgs.nixlore.dev>
-In-Reply-To: <250807@nixpkgs.nixlore.dev>
-References: <250807@nixpkgs.nixlore.dev>
+Subject: Re: VSCode is missing code-tunnel binary
+Date: Wed, 23 Aug 2023 01:15:32 +0000
+Message-ID: <250794.c1689120420@nixpkgs.nixlore.dev>
+In-Reply-To: <250794@nixpkgs.nixlore.dev>
+References: <250794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250807#pullrequestreview-1590560945
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250794#issuecomment-1689120420
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-Thanks for suggesting upstream to add npm-shrinkwrap.json!
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Well, I only updated the C++ extensions. According to the meta attributes, here's the list of maintainers: @eadwu @synthetica @maxeaubrey @bobby285271 @Enzime
