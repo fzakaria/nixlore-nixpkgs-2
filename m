@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCode is missing code-tunnel binary
-Date: Wed, 23 Aug 2023 02:09:06 +0000
-Message-ID: <250794.c1689155236@nixpkgs.nixlore.dev>
-In-Reply-To: <250794@nixpkgs.nixlore.dev>
-References: <250794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tailscale: 1.46.1 -> 1.48.1
+Date: Wed, 23 Aug 2023 02:11:18 +0000
+Message-ID: <250648.rc1302368321@nixpkgs.nixlore.dev>
+In-Reply-To: <250648.patch.4cb26e2c4784@nixpkgs.nixlore.dev>
+References: <250648@nixpkgs.nixlore.dev> <250648.patch.4cb26e2c4784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250794#issuecomment-1689155236
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250648#discussion_r1302368321
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, I am thinking of #247921, but also saw https://github.com/microsoft/vscode/issues/190274 that is on 1.81.1 (are these issues actually fixed?) :joy:
+> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+
+You also need to add yourself as a maintainer to this file.
