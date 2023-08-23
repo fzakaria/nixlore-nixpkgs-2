@@ -1,57 +1,49 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] python3.pkgs.python-vagrant: 1.0.0 -> 1.1.0
-Date: Wed, 23 Aug 2023 21:41:19 +0000
-Message-ID: <251047.patch.5f00ddcf0bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] python3.pkgs.pyvisa-sim: add missing build dependencies
+Date: Wed, 23 Aug 2023 21:41:20 +0000
+Message-ID: <251047.patch.95197fe03b0b@nixpkgs.nixlore.dev>
 In-Reply-To: <251047@nixpkgs.nixlore.dev>
 References: <251047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251047/commits/5f00ddcf0bcb324c66b0680b7ba9a37d57b283f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251047/commits/95197fe03b0be4891a4ab06368ed381ce00057cd
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-vagrant/default.nix  | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ .../development/python-modules/pyvisa-sim/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-vagrant/default.nix b/pkgs/development/python-modules/python-vagrant/default.nix
-index a9d585c777da1..61d780809db5e 100644
---- a/pkgs/development/python-modules/python-vagrant/default.nix
-+++ b/pkgs/development/python-modules/python-vagrant/default.nix
-@@ -1,21 +1,29 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , setuptools
+diff --git a/pkgs/development/python-modules/pyvisa-sim/default.nix b/pkgs/development/python-modules/pyvisa-sim/default.nix
+index 56fef67a1f9fb..55d6ff6b5db61 100644
+--- a/pkgs/development/python-modules/pyvisa-sim/default.nix
++++ b/pkgs/development/python-modules/pyvisa-sim/default.nix
+@@ -7,6 +7,9 @@
+ , stringparser
+ , typing-extensions
+ , pytestCheckHook
++, setuptools
 +, setuptools-scm
 +, wheel
  }:
  
  buildPythonPackage rec {
--  version = "1.0.0";
-+  version = "1.1.0";
-   pname = "python-vagrant";
-   format = "pyproject";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-qP6TzPL/N+zJXsL0nqdKkabOc6TbShapjdJtOXz9CeU=";
-+  src = fetchFromGitHub {
-+    owner = "pycontribs";
-+    repo = "python-vagrant";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-apvYzH0IY6ZyUP/FiOVbGN3dXejgN7gn7Mq2tlEaTww=";
+@@ -19,9 +22,15 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "PyVISA-sim";
+     inherit version;
+-    sha256 = "sha256-vWxW941/1e58pqL/Rzq+eoZJpwsvLphgIe48SuJtohY=";
++    hash = "sha256-vWxW941/1e58pqL/Rzq+eoZJpwsvLphgIe48SuJtohY=";
    };
  
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-   nativeBuildInputs = [
-     setuptools
++  nativeBuildInputs = [
++    setuptools
 +    setuptools-scm
 +    wheel
-   ];
- 
-   # The tests try to connect to qemu
++  ];
++
+   propagatedBuildInputs = [
+     pyvisa
+     pyyaml
