@@ -1,27 +1,28 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] texlive: multi-output packages (subset of #250805)
-Date: Wed, 23 Aug 2023 22:36:47 +0000
-Message-ID: <250963.rc1303605106@nixpkgs.nixlore.dev>
-In-Reply-To: <250963.rc1303547614@nixpkgs.nixlore.dev>
-References: <250963@nixpkgs.nixlore.dev> <250963.rc1303547614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] safecloset: init at 1.3.0
+Date: Wed, 23 Aug 2023 22:36:57 +0000
+Message-ID: <250860.rc1303605202@nixpkgs.nixlore.dev>
+In-Reply-To: <250860.rc1303463184@nixpkgs.nixlore.dev>
+References: <250860@nixpkgs.nixlore.dev> <250860.rc1303463184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963#discussion_r1303605106
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250860#discussion_r1303605202
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-> @@ -15,126 +15,192 @@
-> [...]
-> +    sno = snobol4;
-> +    tcl = tk;
-> +    texlua = texliveBinaries.luatex;
-> +    tlu = texliveBinaries.luatex;
-> +  };
-> +
-> +  # TODO switch to simpler "${name}" (requires a rebuild)
-> +  out = runCommand "texlive-${pname}.bin-${version}"
+> diff --git a/pkgs/applications/misc/safecloset/default.nix b/pkgs/applications/misc/safecloset/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib
+> +, rustPlatform
+> +, fetchFromGitHub
+> +, stdenv
+> +, darwin
+> +, xorg
 
-I switched back and forth on this... changed it back to `bin`. Still `out` for the outside world of course.
+cc @Artturin Maybe you would have some opinions on this?
+
+I'm still a bit hesitant to switch to `libxcb` directly since it is not available as a top-level attribute and feels a bit hacky/magic-y.
+
+Either way, I don't think it should be a blocker for this PR, but I do want to know if there is a preference and how things might go in the future, so I can style nix-init accordingly.
