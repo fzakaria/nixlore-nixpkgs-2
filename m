@@ -1,17 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mold can't find libstdc++.so.6
-Date: Wed, 23 Aug 2023 11:03:13 +0000
-Message-ID: <250898.c1689759875@nixpkgs.nixlore.dev>
-In-Reply-To: <250898@nixpkgs.nixlore.dev>
-References: <250898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pdf2docx init
+Date: Wed, 23 Aug 2023 11:03:15 +0000
+Message-ID: <250929.c1689759911@nixpkgs.nixlore.dev>
+In-Reply-To: <250929@nixpkgs.nixlore.dev>
+References: <250929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250898#issuecomment-1689759875
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250929#issuecomment-1689759911
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `nixpkgs` it's not enough using direct linker like `mold` or `ld.mold` ELF file: they never inject `RUNPATH`s on their own, which is a requirement to get binaries running. You need to wrap them into https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+Around lifting to top level, this is needed as a dependency to paddle_ocr, so most likely we should keep it here.
 
-https://github.com/NixOS/nixpkgs/issues/242816 has some hints on how to do it.
+Let me have a look at the problem on linux-x86_64 (I'm assuming you're on that platform).
