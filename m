@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conky: 1.19.3 -> 1.19.4
-Date: Wed, 23 Aug 2023 00:28:56 +0000
-Message-ID: <250866.patch.f17c50a60d3e@nixpkgs.nixlore.dev>
-In-Reply-To: <250866@nixpkgs.nixlore.dev>
-References: <250866@nixpkgs.nixlore.dev>
+Subject: Packaging request: translateLocally
+Date: Wed, 23 Aug 2023 00:29:29 +0000
+Message-ID: <250867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250866/commits/f17c50a60d3eef527b26f541a05b6c62f2daa76a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250867
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/conky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
-index 3eb05f25936ff..39425f265e9ba 100644
---- a/pkgs/os-specific/linux/conky/default.nix
-+++ b/pkgs/os-specific/linux/conky/default.nix
-@@ -67,13 +67,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "conky";
--  version = "1.19.3";
-+  version = "1.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "brndnmtthws";
-     repo = "conky";
-     rev = "v${version}";
--    hash = "sha256-Wt1g7/2PebpyxvIBihDBsl3DvM1EeRyOhD5ntlk0Oh0=";
-+    hash = "sha256-XptnokBWtBx0W2k2C9jVwIYH8pOrDUbuQLvh8JrW/w8=";
-   };
- 
-   postPatch = ''
+> Fast and secure translation on your local machine with a GUI,
+> powered by marian and Bergamot.
+
+The program includes both a CLI and GUI.
+(The GUI could probably be made optional, or split into two packages).
+
+Language model files need to be downloaded to use the application.
+Those could be packaged as Nix packages as well.
+
+**Metadata**
+
+* homepage URL: <https://translatelocally.com/>
+* source URL: <https://github.com/XapaJIaMnu/translateLocally>
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250867
