@@ -1,31 +1,17 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins.sg-nvim: fix cargoHash
-Date: Wed, 23 Aug 2023 17:50:47 +0000
-Message-ID: <251011.patch.c23abd932974@nixpkgs.nixlore.dev>
-In-Reply-To: <251011@nixpkgs.nixlore.dev>
-References: <251011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] prismlauncher: add canonicalize-jars-hook
+Date: Wed, 23 Aug 2023 17:52:12 +0000
+Message-ID: <250941.r1592123877@nixpkgs.nixlore.dev>
+In-Reply-To: <250941@nixpkgs.nixlore.dev>
+References: <250941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251011/commits/c23abd932974b7dca660001c5899e2b445df47f3
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250941#pullrequestreview-1592123877
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 68d1648bc73b9..59a912ae1b942 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -966,7 +966,7 @@ self: super: {
-         pname = "sg-nvim-rust";
-         inherit (old) version src;
- 
--        cargoHash = "sha256-f14cGAGZFs4DG8FBKYDz1NY38TOuENW9Co2fywGc74E=";
-+        cargoHash = "sha256-MUEn/OBKWVtcyaANlNdUXgWITEZaKpUStoi12Fknu38=";
- 
-         nativeBuildInputs = [ pkg-config ];
- 
+Reviewed-by: Minion3665 <Minion3665@users.noreply.github.com>
