@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Wed, 23 Aug 2023 02:56:43 +0000
-Message-ID: <237439.c1689197089@nixpkgs.nixlore.dev>
-In-Reply-To: <237439@nixpkgs.nixlore.dev>
-References: <237439@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_fontmatrix_0.6.0-qt5_=E2=86=92_0.9.100?=
+Date: Wed, 23 Aug 2023 11:49:20 +0000
+Message-ID: <237150.c1689819718@nixpkgs.nixlore.dev>
+In-Reply-To: <237150@nixpkgs.nixlore.dev>
+References: <237150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#issuecomment-1689197089
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237150#issuecomment-1689819718
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have split this PR up once more into https://github.com/NixOS/nixpkgs/pull/250885, which just adds the checking tool, without enabling it in Nixpkgs.
+https://github.com/NixOS/nixpkgs/pull/250964
