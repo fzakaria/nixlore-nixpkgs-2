@@ -1,18 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing/driver: Copy cross fix from `modules/misc/nixpkgs.nix`
-Date: Wed, 23 Aug 2023 16:38:13 +0000
-Message-ID: <250318.c1690285322@nixpkgs.nixlore.dev>
-In-Reply-To: <250318@nixpkgs.nixlore.dev>
-References: <250318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] maintainers: document expectations
+Date: Wed, 23 Aug 2023 17:33:17 +0000
+Message-ID: <250344.rc1303338837@nixpkgs.nixlore.dev>
+In-Reply-To: <250344.rc1299443711@nixpkgs.nixlore.dev>
+References: <250344@nixpkgs.nixlore.dev> <250344.rc1299443711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250318#issuecomment-1690285322
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1303338837
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should Nixpkgs always return spliced packages when it's cross? That _seems_ to be where this is headed, that every invocation of Nixpkgs will do this. Seems unnecessary to do this everywhere if we could do it once and for all.
+> diff --git a/maintainers/README.md b/maintainers/README.md
+> @@ -1,10 +1,49 @@
+> [...]
+> +
+> +## Definition and role of the maintainer
+> +
+> +The main responsibility of a maintainer is to keep the packages they maintain
+> +in a functioning state, and keep up with updates. In order to do that, they
+> +are empowered to make decisions over the packages they maintain.
+> +
+> +By default, we expect committers to wait at least a week before merging
 
-Yes that will have to be investigated further.
-Created a issue https://github.com/NixOS/nixpkgs/issues/251005
+Interesting point @ architectures they are willing to maintain.
