@@ -1,17 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-auditable-cargo-wrapper: don't wrap if cargo-auditable is meta.broken
-Date: Wed, 23 Aug 2023 22:26:59 +0000
-Message-ID: <250615.r1592496318@nixpkgs.nixlore.dev>
-In-Reply-To: <250615@nixpkgs.nixlore.dev>
-References: <250615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.4.7-zen1 -> 6.4.11-zen2; linuxKernel.kernels.linux_zen: 6.4.7-lqx1 -> 6.4.12-lqx1
+Date: Wed, 23 Aug 2023 22:35:35 +0000
+Message-ID: <251034.c1690732266@nixpkgs.nixlore.dev>
+In-Reply-To: <251034@nixpkgs.nixlore.dev>
+References: <251034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250615#pullrequestreview-1592496318
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251034#issuecomment-1690732266
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the commit message, I don't think `cargo-auditable: respect user's choices` is descriptive enough. For my suggested solution, it should probably be something like `cargo-auditable-cargo-wrapper: don't wrap if cargo-auditable is broken`.
-
-And for the rest of the commit message, it should be `cargo-auditable` instead of `cargo-audit`, and I assume you mean `buildRustPackage` instead of `buildRustCrate`?
+Pushed it. Didn't do anything. Cool. I'll do it later. I'm going to get help for that. My git client only works about 20 % of the time.
