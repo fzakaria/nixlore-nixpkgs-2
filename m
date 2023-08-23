@@ -1,67 +1,31 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] python3.pkgs.nitime: add build dependencies and relax numpy constraint
-Date: Wed, 23 Aug 2023 06:31:15 +0000
-Message-ID: <250905.patch.a2bb835e2c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/18] python3.pkgs.pipdeptree: fix propagatedBuildInputs typo
+Date: Wed, 23 Aug 2023 06:31:16 +0000
+Message-ID: <250905.patch.42926ea7d899@nixpkgs.nixlore.dev>
 In-Reply-To: <250905@nixpkgs.nixlore.dev>
 References: <250905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250905/commits/a2bb835e2c9e7d05935ad5cba73fe16e826b2dbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250905/commits/42926ea7d899ed3c389288d8c27d5e2c3f7cbe45
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nitime/default.nix         | 28 +++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pipdeptree/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nitime/default.nix b/pkgs/development/python-modules/nitime/default.nix
-index 105cecd95b10b..b0870c984911b 100644
---- a/pkgs/development/python-modules/nitime/default.nix
-+++ b/pkgs/development/python-modules/nitime/default.nix
-@@ -5,6 +5,9 @@
- , pythonOlder
- , pytestCheckHook
- , cython
-+, setuptools
-+, setuptools-scm
-+, wheel
- , numpy
- , scipy
- , matplotlib
-@@ -23,11 +26,32 @@ buildPythonPackage rec {
-     hash = "sha256-NnoVrSt6MTTcNup1e+/1v5JoHCYcycuQH4rHLzXJt+Y=";
-   };
+diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
+index d248672b170a3..250ad2f2399d2 100644
+--- a/pkgs/development/python-modules/pipdeptree/default.nix
++++ b/pkgs/development/python-modules/pipdeptree/default.nix
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     hatch-vcs
+   ];
  
--  buildInputs = [ cython ];
--  propagatedBuildInputs = [ numpy scipy matplotlib networkx nibabel ];
-+  # Upstream wants to build against the oldest version of numpy possible, but
-+  # we only want to build against the most recent version.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "numpy==" "numpy>="
-+  '';
-+
-+  nativeBuildInputs = [
-+    cython
-+    setuptools
-+    setuptools-scm
-+    wheel
-+  ];
-+
+-  propagatedBuildInput = [
 +  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    matplotlib
-+    networkx
-+    nibabel
-+  ];
+     pip
+   ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
-+
-   doCheck = !stdenv.isDarwin;  # tests hang indefinitely
-+
-   pythonImportsCheck = [ "nitime" ];
- 
-   meta = with lib; {
