@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pvlib: add missing build dependencies
+Subject: Re: [PATCH 0/1] python3.pkgs.ruamel-base: add pythonNamespaces to remove nspkg.pth file
 Date: Wed, 23 Aug 2023 05:58:27 +0000
-Message-ID: <250823.r1590806211@nixpkgs.nixlore.dev>
-In-Reply-To: <250823@nixpkgs.nixlore.dev>
-References: <250823@nixpkgs.nixlore.dev>
+Message-ID: <250830.merged.1692770307@nixpkgs.nixlore.dev>
+In-Reply-To: <250830@nixpkgs.nixlore.dev>
+References: <250830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250823#pullrequestreview-1590806211
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250830
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Merged into staging as a6294110f1dc5750083f6587d9adfd9049b654a8.
