@@ -1,40 +1,92 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stable-diffusion-cpp: init at unstable-2023-08-20
-Date: Wed, 23 Aug 2023 15:33:04 +0000
-Message-ID: <251000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stable-diffusion-cpp: init at unstable-2023-08-20
+Date: Wed, 23 Aug 2023 15:33:05 +0000
+Message-ID: <251000.patch.e27c6c0922e7@nixpkgs.nixlore.dev>
+In-Reply-To: <251000@nixpkgs.nixlore.dev>
+References: <251000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251000/commits/e27c6c0922e7f95285b936c99fca667782f62151
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/leejet/stable-diffusion.cpp
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251000
-base-commit: f3961adf6aa6ca5ceb916eec5b76e52a07a723d2
+ .../graphics/stable-diffusion-cpp/default.nix | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/tools/graphics/stable-diffusion-cpp/default.nix
+
+diff --git a/pkgs/tools/graphics/stable-diffusion-cpp/default.nix b/pkgs/tools/graphics/stable-diffusion-cpp/default.nix
+new file mode 100644
+index 0000000000000..fda579ac934a6
+--- /dev/null
++++ b/pkgs/tools/graphics/stable-diffusion-cpp/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, python3
++, makeWrapper
++, darwin
++}:
++
++let
++  pythonEnv = python3.withPackages (ps: with ps; [ numpy torch safetensors pytorch-lightning ]);
++in
++
++stdenv.mkDerivation {
++  pname = "stable-diffusion-cpp";
++  version = "unstable-2023-08-20";
++
++  src = fetchFromGitHub {
++    owner = "leejet";
++    repo = "stable-diffusion.cpp";
++    rev = "17095dddea68ec228f0ef5d113a41b5f5dd599dc";
++    hash = "sha256-kHQ6qG9tG02AiT4szji5Klkuwf4hjeYdzDoZLMy/I6g=";
++    fetchSubmodules = true;
++  };
++
++  buildInputs = lib.optionals stdenv.isDarwin [darwin.apple_sdk_11_0.frameworks.Accelerate];
++
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++  ];
++
++  postFixup = ''
++    mkdir -p $out/libexec
++    cp ../models/convert.py ../models/vocab.json $out/libexec
++
++    makeWrapper ${pythonEnv}/bin/python $out/bin/sd-convert-to-ggml --add-flags $out/libexec/convert.py
++  '';
++
++  meta = {
++    description = "Stable Diffusion in pure C/C++";
++    longDescription = ''
++      Stable Diffusion in pure C/C++.
++
++      To convert the model to GGML format, as described in the project's README,
++      use the `sd-convert-to-ggml` binary.
++    '';
++    homepage = "https://github.com/leejet/stable-diffusion.cpp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dit7ya ];
++    mainProgram = "sd";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9ead406f346d8..a4bad4b257dd2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13271,6 +13271,8 @@ with pkgs;
+ 
+   stabber = callPackage ../misc/stabber { };
+ 
++  stable-diffusion-cpp = callPackage ../tools/graphics/stable-diffusion-cpp { };
++
+   stacer = libsForQt5.callPackage ../tools/system/stacer { };
+ 
+   starcharts = callPackage ../servers/misc/starcharts { };
