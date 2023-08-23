@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 2.20.4 -> 2.20.5
-Date: Wed, 23 Aug 2023 00:08:32 +0000
-Message-ID: <250739.merged.1692749312@nixpkgs.nixlore.dev>
-In-Reply-To: <250739@nixpkgs.nixlore.dev>
-References: <250739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.9.3 -> 1.9.4
+Date: Wed, 23 Aug 2023 00:08:50 +0000
+Message-ID: <250774.r1590517689@nixpkgs.nixlore.dev>
+In-Reply-To: <250774@nixpkgs.nixlore.dev>
+References: <250774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250739
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250774#pullrequestreview-1590517689
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbec8c79b022db744729c1365dfd7cd02f3828c3.
+Approved.
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>
