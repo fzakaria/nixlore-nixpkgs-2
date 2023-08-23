@@ -1,23 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [pre-RFC] maintainer-list: add raitobezarius supportedArchitecture
-Date: Wed, 23 Aug 2023 19:42:59 +0000
-Message-ID: <251008.rc1303467769@nixpkgs.nixlore.dev>
-In-Reply-To: <251008.rc1303385109@nixpkgs.nixlore.dev>
-References: <251008@nixpkgs.nixlore.dev> <251008.rc1303385109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontmatrix: 0.6.0-qt5 -> 0.9.100
+Date: Wed, 23 Aug 2023 19:44:40 +0000
+Message-ID: <250964.c1690539991@nixpkgs.nixlore.dev>
+In-Reply-To: <250964@nixpkgs.nixlore.dev>
+References: <250964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251008#discussion_r1303467769
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250964#issuecomment-1690539991
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -14099,6 +14099,8 @@
->      github = "RaitoBezarius";
->      githubId = 314564;
->      name = "Ryan Lahfa";
-> +    supportedArchitectures = [ "x86_64-linux" "riscv64-linux" ];
-> +    limitedSupportedArchitectures = [ "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+> The `hardeningDisable` attribute may be removed.
 
-Platforms follow the tier system. We can replay them here somehow.
+Removed.
