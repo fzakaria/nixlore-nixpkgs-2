@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.xformers: 0.0.20 -> 0.0.21
-Date: Wed, 23 Aug 2023 18:58:10 +0000
-Message-ID: <250930.merged.1692817090@nixpkgs.nixlore.dev>
-In-Reply-To: <250930@nixpkgs.nixlore.dev>
-References: <250930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] sngrep: add patch for CVE-2023-36192
+Date: Wed, 23 Aug 2023 18:58:35 +0000
+Message-ID: <250832.r1592224686@nixpkgs.nixlore.dev>
+In-Reply-To: <250832@nixpkgs.nixlore.dev>
+References: <250832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250930
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250832#pullrequestreview-1592224686
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72764dfe30b7ecabaa7b5738951359ccd66ce78f.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. Built `pkgsMusl` & `pkgsCross.aarch64-multiplatform` variants.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
