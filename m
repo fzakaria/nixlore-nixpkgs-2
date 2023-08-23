@@ -1,15 +1,24 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libavif: disable thumbnailer if !build.canExecute host
-Date: Wed, 23 Aug 2023 05:12:07 +0000
-Message-ID: <250900.c1689291719@nixpkgs.nixlore.dev>
-In-Reply-To: <250900@nixpkgs.nixlore.dev>
-References: <250900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: disable gdk-pixbuf thumbnailer when cross-compiling
+Date: Wed, 23 Aug 2023 05:13:43 +0000
+Message-ID: <250813.rc1302490533@nixpkgs.nixlore.dev>
+In-Reply-To: <250813.patch.3c85be5738e0@nixpkgs.nixlore.dev>
+References: <250813@nixpkgs.nixlore.dev> <250813.patch.3c85be5738e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250900#issuecomment-1689291719
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250813#discussion_r1302490533
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is `!canExecute` correct? Building the thumbnailer is controlled by `meson.is_cross_build()`. Also, I already submitted nearly the same PR, except I didn't use `canExecute` and avoid a mass-rebuild by keeping the blank line: https://github.com/NixOS/nixpkgs/pull/250813
+> diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
+> @@ -68,6 +68,9 @@ stdenv.mkDerivation rec {
+>      GDK_PIXBUF_MODULE_FILE=${gdkPixbufModuleFile} \
+>      gdk-pixbuf-query-loaders --update-cache
+>  
+> +  ''
+> +  # Cross-compiled gdk-pixbuf doesn't support thumbnailers
+> +  + lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
+
+I think this should be `buildPlatform.canExecute hostPlatform`.
