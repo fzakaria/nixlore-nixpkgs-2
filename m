@@ -1,15 +1,15 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wasmer: not broken on darwin
-Date: Wed, 23 Aug 2023 15:26:02 +0000
-Message-ID: <249307.merged.1692804362@nixpkgs.nixlore.dev>
-In-Reply-To: <249307@nixpkgs.nixlore.dev>
-References: <249307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.aioairzone: 0.6.5 -> 0.6.6
+Date: Wed, 23 Aug 2023 15:29:47 +0000
+Message-ID: <249193.c1690174810@nixpkgs.nixlore.dev>
+In-Reply-To: <249193@nixpkgs.nixlore.dev>
+References: <249193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249193#issuecomment-1690174810
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c93faaa95184936d471d5c6d257b3662d05f42cb.
+Would you mind updating the `disabled` attribute? The latest version only supports Python 3.11.
