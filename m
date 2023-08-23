@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_kile-wl_2021-09-30_=E2=86=92_2023-07-23_(c2?= =?utf-8?q?420876)?=
-Date: Wed, 23 Aug 2023 11:35:21 +0000
-Message-ID: <248408.closed.1692790521@nixpkgs.nixlore.dev>
-In-Reply-To: <248408@nixpkgs.nixlore.dev>
-References: <248408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202308: init at 20230802.0
+Date: Wed, 23 Aug 2023 13:48:38 +0000
+Message-ID: <248064.c1690000411@nixpkgs.nixlore.dev>
+In-Reply-To: <248064@nixpkgs.nixlore.dev>
+References: <248064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248408
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248064#issuecomment-1690000411
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2580
