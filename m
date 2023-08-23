@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-bsblan: 0.5.11 -> 0.5.12
-Date: Wed, 23 Aug 2023 19:15:11 +0000
-Message-ID: <250725.c1690506011@nixpkgs.nixlore.dev>
-In-Reply-To: <250725@nixpkgs.nixlore.dev>
-References: <250725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.zeroconf: 0.80.0 -> 0.81.0
+Date: Wed, 23 Aug 2023 19:17:13 +0000
+Message-ID: <250789.merged.1692818233@nixpkgs.nixlore.dev>
+In-Reply-To: <250789@nixpkgs.nixlore.dev>
+References: <250789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250725#issuecomment-1690506011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250789
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One Home Assistant test (`home-assistant-component-tests.bsblan`) is failing. This is a new failure, thus, this PR shouldn't been merged.
+Merged into master as 31d0c773a1203361df56ee01acc9b8ca6b001afb.
