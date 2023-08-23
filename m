@@ -1,19 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: 1.19.3 -> 1.19.4
-Date: Wed, 23 Aug 2023 01:24:21 +0000
-Message-ID: <250866.c1689125835@nixpkgs.nixlore.dev>
-In-Reply-To: <250866@nixpkgs.nixlore.dev>
-References: <250866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 5.9.0 -> 5.9.2
+Date: Wed, 23 Aug 2023 01:26:19 +0000
+Message-ID: <250624.merged.1692753979@nixpkgs.nixlore.dev>
+In-Reply-To: <250624@nixpkgs.nixlore.dev>
+References: <250624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250866#issuecomment-1689125835
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250624
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- conky
+Merged into master as 452e60e285c8d51ac3cf9b920c86e56e8af639a5.
