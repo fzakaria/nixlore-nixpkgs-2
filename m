@@ -1,46 +1,47 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qucs-s: 1.1.0 -> 2.0.0
-Date: Wed, 23 Aug 2023 00:17:39 +0000
-Message-ID: <250861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qucs-s: 1.1.0 -> 2.0.0
+Date: Wed, 23 Aug 2023 00:17:40 +0000
+Message-ID: <250861.patch.55774d1ef67e@nixpkgs.nixlore.dev>
+In-Reply-To: <250861@nixpkgs.nixlore.dev>
+References: <250861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250861/commits/55774d1ef67edec9646e2b6f9f5e40df110d2c52
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/250576
-
-change log: https://github.com/ra3xdh/qucs_s/releases/tag/2.0.0
-
-diff: https://github.com/ra3xdh/qucs_s/compare/1.1.0...2.0.0
-
-added myself as a maintainer of this application
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250861
-base-commit: 58b0f33061e0ab5ab31417730e56d6607cce5509
+ pkgs/applications/science/electronics/qucs-s/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/qucs-s/default.nix b/pkgs/applications/science/electronics/qucs-s/default.nix
+index 9da94aa609be7..0ce67ec4dbb1c 100644
+--- a/pkgs/applications/science/electronics/qucs-s/default.nix
++++ b/pkgs/applications/science/electronics/qucs-s/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qucs-s";
+-  version = "1.1.0";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ra3xdh";
+     repo = "qucs_s";
+     rev = version;
+-    sha256 = "sha256-cQ9UNCTwRW61dOQYJX0mPNtCTk0qXKx8VQ6BIXl6Fa8=";
++    sha256 = "sha256-9/1sgxFqn9d9zlwrzjQosFO3m+2lC83qVcCtzfqY5XY=";
+   };
+ 
+   nativeBuildInputs = [ flex bison wrapQtAppsHook cmake ];
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://ra3xdh.github.io/";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ mazurel ];
++    maintainers = with maintainers; [ mazurel kashw2 ];
+     platforms = with platforms; linux;
+   };
+ }
