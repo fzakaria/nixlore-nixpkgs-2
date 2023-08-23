@@ -1,13 +1,13 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] avalanchego: 1.10.5 -> 1.10.8
-Date: Wed, 23 Aug 2023 06:58:02 +0000
-Message-ID: <250766.rc1302566237@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 07:00:03 +0000
+Message-ID: <250766.rc1302568183@nixpkgs.nixlore.dev>
 In-Reply-To: <250766.rc1302428954@nixpkgs.nixlore.dev>
 References: <250766@nixpkgs.nixlore.dev> <250766.rc1302428954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250766#discussion_r1302566237
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250766#discussion_r1302568183
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ urandom ];
 > +    maintainers = with maintainers; [ urandom qjoly ];
 
-I take a coffee and I update the PR
+Awesome, thanks! That reminds me that I want another cup of coffee as well! :laughing:
