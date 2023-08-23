@@ -1,42 +1,39 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3.pkgs.ipyniivue: patch out jupyterlab build dependency
-Date: Wed, 23 Aug 2023 03:00:00 +0000
-Message-ID: <250886.patch.339c0144f3ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3.pkgs.ipycanvas: relax build dependencies
+Date: Wed, 23 Aug 2023 03:00:01 +0000
+Message-ID: <250886.patch.e826184acccb@nixpkgs.nixlore.dev>
 In-Reply-To: <250886@nixpkgs.nixlore.dev>
 References: <250886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250886/commits/339c0144f3eebb2d6a52a3e1cdc5482be7f9d252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250886/commits/e826184acccbff2c58e232256e777ceabde7d04b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipyniivue/default.nix            | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/ipycanvas/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ipyniivue/default.nix b/pkgs/development/python-modules/ipyniivue/default.nix
-index a126030d0cb1f..2f711f92a087d 100644
---- a/pkgs/development/python-modules/ipyniivue/default.nix
-+++ b/pkgs/development/python-modules/ipyniivue/default.nix
-@@ -21,7 +21,18 @@ buildPythonPackage rec {
-     hash = "sha256-kym7949VI6C+62p3IOQ2QIzWnuSBcrmySb83oqUwhjI=";
+diff --git a/pkgs/development/python-modules/ipycanvas/default.nix b/pkgs/development/python-modules/ipycanvas/default.nix
+index 05fdb6e858826..85961b450ec17 100644
+--- a/pkgs/development/python-modules/ipycanvas/default.nix
++++ b/pkgs/development/python-modules/ipycanvas/default.nix
+@@ -20,6 +20,16 @@ buildPythonPackage rec {
+     hash = "sha256-+cOUBoG8ODgzkPjEbqXYRF1uEcbaZITDfYnfWuHawTE=";
    };
  
--  nativeBuildInputs = [ hatchling hatch-jupyter-builder ];
-+  # We do not need the jupyterlab build dependency, because we do not need to
-+  # build any JS components; these are present already in the PyPI artifact.
++  # We relax dependencies here instead of pulling in a patch because upstream
++  # has released a new version using hatch-jupyter-builder, but it is not yet
++  # trivial to upgrade to that.
 +  #
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace '"jupyterlab==3.*",' ""
++      --replace '"jupyterlab==3.*",' "" \
++      --replace 'jupyter_packaging~=' 'jupyter_packaging>='
 +  '';
 +
-+  nativeBuildInputs = [
-+    hatchling
-+    hatch-jupyter-builder
-+  ];
+   nativeBuildInputs = [ jupyter-packaging ];
  
-   propagatedBuildInputs = [ ipywidgets jupyter-ui-poll ];
- 
+   propagatedBuildInputs = [ ipywidgets numpy pillow ];
