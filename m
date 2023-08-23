@@ -1,27 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] pkgs: add consideration for new packages
-Date: Wed, 23 Aug 2023 13:13:17 +0000
-Message-ID: <250352.rc1303000071@nixpkgs.nixlore.dev>
-In-Reply-To: <250352.rc1302964683@nixpkgs.nixlore.dev>
-References: <250352@nixpkgs.nixlore.dev> <250352.rc1302964683@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 13:17:00 +0000
+Message-ID: <250352.c1689948954@nixpkgs.nixlore.dev>
+In-Reply-To: <250352@nixpkgs.nixlore.dev>
+References: <250352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#discussion_r1303000071
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250352#issuecomment-1689948954
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -23,7 +23,25 @@ See the [CONTRIBUTING.md](../CONTRIBUTING.md) document for more general informat
-> [...]
->  ## Quick Start to Adding a Package
->  
-> -To add a package to Nixpkgs:
-> +Each new package has a cost for the maintainers, Continuous Integration, caching servers and users downloading Nixpkgs.
-> +
-> +Before adding a new package, please consider the following questions:
-> +
-> +* Is the package ready for general use? We don't want to include projects that are going to be abandoned immediately. In case of doubt, check with upstream.
+> On the other hand, to cite a personal example, I was the only one interested in packaging _yet another clunky Mplayer fork_. Certainly `mpv` is useful for many people, indeed there are many other people that keep it along with me now. However in the start it was merely another video player, useful only for me.
 
-These points seem close enough that they can be handled by that single point. Let's keep the list as short as possible.
+This is not a big deal in the NixOS ecosystem, you can start as a NUR, have people be interested in it, promote it to nixpkgs when you figure out a lot of folks are interested in.
+
+Sure, we suck at package discovery across the whole universe with NURs…
