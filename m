@@ -1,59 +1,32 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.gpiozero: disable on unsupported Python releases
-Date: Wed, 23 Aug 2023 10:48:27 +0000
-Message-ID: <250954.patch.f8d58ba9181e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.gpiozero: disable failing test
+Date: Wed, 23 Aug 2023 10:48:28 +0000
+Message-ID: <250954.patch.120fb3e40354@nixpkgs.nixlore.dev>
 In-Reply-To: <250954@nixpkgs.nixlore.dev>
 References: <250954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250954/commits/f8d58ba9181e376d3c11b060d024b4ec9b1e7bbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250954/commits/120fb3e40354aa7f905f174fb832a4e8cc8b2a57
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/gpiozero/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/gpiozero/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/gpiozero/default.nix b/pkgs/development/python-modules/gpiozero/default.nix
-index c3df74f2f6278..cacf2ee361738 100644
+index cacf2ee361738..587f3c9e30154 100644
 --- a/pkgs/development/python-modules/gpiozero/default.nix
 +++ b/pkgs/development/python-modules/gpiozero/default.nix
-@@ -5,6 +5,7 @@
- , sphinxHook
- , colorzero
- , mock
-+, pythonOlder
- , pytestCheckHook
- }:
- 
-@@ -13,6 +14,8 @@ buildPythonPackage rec {
-   version = "1.6.2";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "gpiozero";
-     repo = pname;
-@@ -34,16 +37,16 @@ buildPythonPackage rec {
-     colorzero
+@@ -47,6 +47,11 @@ buildPythonPackage rec {
+     "gpiozero.tools"
    ];
  
--  pythonImportsCheck = [
--    "gpiozero"
--    "gpiozero.tools"
--  ];
--
-   nativeCheckInputs = [
-     mock
-     pytestCheckHook
-   ];
- 
-+  pythonImportsCheck = [
-+    "gpiozero"
-+    "gpiozero.tools"
++  disabledTests = [
++    # https://github.com/gpiozero/gpiozero/issues/1087
++    "test_spi_hardware_write"
 +  ];
 +
    meta = with lib; {
