@@ -1,13 +1,13 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/influxdb2: add provisioning and nixos tests
-Date: Wed, 23 Aug 2023 09:43:08 +0000
-Message-ID: <249502.rc1302763144@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 09:44:57 +0000
+Message-ID: <249502.rc1302765298@nixpkgs.nixlore.dev>
 In-Reply-To: <249502.rc1302718999@nixpkgs.nixlore.dev>
 References: <249502@nixpkgs.nixlore.dev> <249502.rc1302718999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502#discussion_r1302763144
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249502#discussion_r1302765298
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +          # Only the restarter runs with elevated privileges
 > +          optional anyAuthDefined "+${restarterScript}"
 
-I've already tried realizing it using systemd alone, but I've not found a working configuration. The main issue is that RestartForceExitStatus only works when the main process exits with that status, and not pre or post scripts:
-
-> Takes a list of exit status definitions that, when returned by the main service process [...]
+Grepped for systemctl in `nixos/modules` and found a vast number of invocations, guess that's ok. Just many of them hardcode the path to systemctl as `/run/current-system/systemd/bin/systemctl`
