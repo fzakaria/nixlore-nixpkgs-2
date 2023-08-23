@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'NixOS:master' into update-linux-zen
-Date: Wed, 23 Aug 2023 20:22:35 +0000
-Message-ID: <251034.patch.520a32ae87f8@nixpkgs.nixlore.dev>
-In-Reply-To: <251034@nixpkgs.nixlore.dev>
-References: <251034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-auditable-cargo-wrapper: don't wrap if cargo-auditable is meta.broken
+Date: Wed, 23 Aug 2023 20:26:13 +0000
+Message-ID: <250615.c1690590586@nixpkgs.nixlore.dev>
+In-Reply-To: <250615@nixpkgs.nixlore.dev>
+References: <250615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251034/commits/520a32ae87f866b0a7e0918aae25688f08381f6c
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250615#issuecomment-1690590586
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 520a32ae87f866b0a7e0918aae25688f08381f6c is a merge and has no patch of its own.]
+Can I ask why you would need to globally turn off cargo-auditable?
