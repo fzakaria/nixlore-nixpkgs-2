@@ -1,40 +1,32 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fontmatrix: 0.6.0-qt5 -> 0.9.100
-Date: Wed, 23 Aug 2023 11:49:14 +0000
-Message-ID: <250964@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] tests.texlive.binaries: use new texlive package source
+Date: Wed, 23 Aug 2023 11:49:15 +0000
+Message-ID: <250963.patch.361364aba0bb@nixpkgs.nixlore.dev>
+In-Reply-To: <250963@nixpkgs.nixlore.dev>
+References: <250963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250964
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250963/commits/361364aba0bb0796ff4e17265beab04868a3d745
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcoiffie/fontmatrix/compare/1ff8382d8c85c18d9962918f461341ff4fe21993...v0.6.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250964
-base-commit: f92d797d9f106580b5c96dc7a341fd7b3d867acf
+ pkgs/test/texlive/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
+index 249b880b2213d..28986b428efb2 100644
+--- a/pkgs/test/texlive/default.nix
++++ b/pkgs/test/texlive/default.nix
+@@ -454,8 +454,7 @@ rec {
+       '';
+ 
+       # link all binaries in single derivation
+-      allPackages = with lib; concatLists (catAttrs "pkgs" (filter isAttrs (attrValues texlive)));
+-      binPackages = lib.filter (p: p.tlType == "bin") allPackages;
++      binPackages = lib.catAttrs "out" (lib.attrValues texlive.pkgs);
+       binaries = buildEnv { name = "texlive-binaries"; paths = binPackages; };
+     in
+     runCommand "texlive-test-binaries"
