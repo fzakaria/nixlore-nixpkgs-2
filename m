@@ -1,25 +1,32 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] texlive: create scope
-Date: Wed, 23 Aug 2023 19:55:20 +0000
-Message-ID: <250416.rc1303478601@nixpkgs.nixlore.dev>
-In-Reply-To: <250416.rc1303401927@nixpkgs.nixlore.dev>
-References: <250416@nixpkgs.nixlore.dev> <250416.rc1303401927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetagger_cli: init at 23.8.3
+Date: Wed, 23 Aug 2023 19:57:06 +0000
+Message-ID: <250346.r1592316448@nixpkgs.nixlore.dev>
+In-Reply-To: <250346@nixpkgs.nixlore.dev>
+References: <250346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250416#discussion_r1303478601
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250346#pullrequestreview-1592316448
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -90,11 +90,12 @@ core = stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [
->      pkg-config
-> -  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-> +  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform && self.bin.core ? __spliced) [
+Approved.
 
-There are a bunch of derivations with cross self-dependenies (for example vala and guile), but I couldn't find anything that only adds itself if the derivation is spliced.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-I'd consider it a non-issue. Maybe doing nothing about it is even better as it might detect actual problems at eval time.
+Result of `nixpkgs-review pr 250346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- timetagger_cli
+- timetagger_cli.dist
+
+timetagger runs fine :heavy_check_mark:
+```console
+$ ./bin/timetagger version
+timetagger_cli v23.8.3
+```
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
