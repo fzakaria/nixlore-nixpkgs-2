@@ -1,25 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] buildFlutterApplication: Wrap buildDartApplication
-Date: Mon, 14 Aug 2023 03:48:52 +0000
-Message-ID: <231483.c1676629890@nixpkgs.nixlore.dev>
-In-Reply-To: <231483@nixpkgs.nixlore.dev>
-References: <231483@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_cdesktopenv_2.3.2_=E2=86=92_2.5.1?=
+Date: Wed, 23 Aug 2023 12:04:27 +0000
+Message-ID: <231519.c1689840212@nixpkgs.nixlore.dev>
+In-Reply-To: <231519@nixpkgs.nixlore.dev>
+References: <231519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231483#issuecomment-1676629890
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/231519#issuecomment-1689840212
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- dart-sass
-- expidus.file-manager
-- firmware-updater
-- fluffychat
-- protoc-gen-dart
-- shopware-cli
-- yubioath-flutter
+2.5.1 is in [unstable already](https://github.com/NixOS/nixpkgs/blob/91a22f76cd1716f9d0149e8a5c68424bb691de15/pkgs/desktops/cdesktopenv/default.nix#L12-L15)
