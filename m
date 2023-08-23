@@ -1,40 +1,141 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fschat: init at 0.2.28
-Date: Wed, 23 Aug 2023 07:24:59 +0000
-Message-ID: <250918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.fschat: init at 0.2.28
+Date: Wed, 23 Aug 2023 07:25:00 +0000
+Message-ID: <250918.patch.2cdff5b22459@nixpkgs.nixlore.dev>
+In-Reply-To: <250918@nixpkgs.nixlore.dev>
+References: <250918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250918/commits/2cdff5b22459fd001d94ead7ccf4ee702a8c60b2
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-initial stab at fast chat. Tensorflow is broken for now, so waiting to test.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250918
-base-commit: fe806f61369a4e5ff0386a05e609b4762d3043f5
+ .../python-modules/fschat/default.nix         | 102 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 104 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fschat/default.nix
+
+diff --git a/pkgs/development/python-modules/fschat/default.nix b/pkgs/development/python-modules/fschat/default.nix
+new file mode 100644
+index 0000000000000..26f69132ed0c4
+--- /dev/null
++++ b/pkgs/development/python-modules/fschat/default.nix
+@@ -0,0 +1,102 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, aiohttp
++, fastapi
++, httpx
++, markdown2
++, nh3
++, numpy
++, prompt-toolkit
++, pydantic
++, requests
++, rich
++, shortuuid
++, tiktoken
++, uvicorn
++, anthropic
++, openai
++, ray
++, wandb
++, einops
++, gradio
++, accelerate
++, peft
++, sentencepiece
++, torch
++, transformers
++, protobuf
++}:
++let
++  version = "0.2.28";
++in
++buildPythonPackage {
++  pname = "fschat";
++  inherit version;
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "lm-sys";
++    repo = "FastChat";
++    rev = "v${version}";
++    hash = "sha256-nTP4zY6mJykzKb6LBWosg77mwE33vq9eiYSpAlZU5NI=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    fastapi
++    httpx
++    markdown2
++    nh3
++    numpy
++    prompt-toolkit
++    pydantic
++    requests
++    rich
++    shortuuid
++    tiktoken
++    uvicorn
++  # ] ++ markdown2.optional-dependencies.all;
++  ];
++
++  passthru.optional-dependencies = {
++    llm_judge = [
++      anthropic
++      openai
++      ray
++    ];
++    train = [
++      # flash-attn
++      wandb
++      einops
++    ];
++    webui = [
++      gradio
++    ];
++    model_worker = [
++      accelerate
++      peft
++      sentencepiece
++      torch
++      transformers
++      protobuf
++    ];
++  };
++
++  pythonImportsCheck = [ "fastchat" ];
++
++  # tests require networking
++  doCheck = false;
++
++  meta = with lib; {
++    description = "An open platform for training, serving, and evaluating large language models. Release repo for Vicuna and Chatbot Arena";
++    homepage = "https://github.com/lm-sys/FastChat";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4cf1f0a21474f..8ff2fb17f4eca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4122,6 +4122,8 @@ self: super: with self; {
+ 
+   fs-s3fs = callPackage ../development/python-modules/fs-s3fs { };
+ 
++  fschat = callPackage ../development/python-modules/fschat { };
++
+   fsspec = callPackage ../development/python-modules/fsspec { };
+ 
+   fst-pso = callPackage ../development/python-modules/fst-pso { };
