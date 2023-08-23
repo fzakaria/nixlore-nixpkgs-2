@@ -1,17 +1,16 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] avalanchego: 1.10.5 -> 1.10.8
-Date: Wed, 23 Aug 2023 09:02:35 +0000
-Message-ID: <250766.r1591111093@nixpkgs.nixlore.dev>
-In-Reply-To: <250766@nixpkgs.nixlore.dev>
-References: <250766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] viennarna: rename from ViennaRNA
+Date: Wed, 23 Aug 2023 09:02:48 +0000
+Message-ID: <250922.c1689569487@nixpkgs.nixlore.dev>
+In-Reply-To: <250922@nixpkgs.nixlore.dev>
+References: <250922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250766#pullrequestreview-1591111093
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250922#issuecomment-1689569487
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+We will receive notifications of version updates and can update automatically.
+It would also make it easier to keep track of differences.
