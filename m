@@ -1,49 +1,55 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] python3.pkgs.celery-types: remove extraneous build dependencies
-Date: Wed, 23 Aug 2023 06:31:04 +0000
-Message-ID: <250905.patch.223663e8cf2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] python3.pkgs.cemm: remove setuptools dependency
+Date: Wed, 23 Aug 2023 06:31:05 +0000
+Message-ID: <250905.patch.97ce7c06aff3@nixpkgs.nixlore.dev>
 In-Reply-To: <250905@nixpkgs.nixlore.dev>
 References: <250905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250905/commits/223663e8cf2b68d968f1f149a80781604352554f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250905/commits/97ce7c06aff38c1e429769caf3a5cdf2733f2374
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/celery-types/default.nix        | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cemm/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/celery-types/default.nix b/pkgs/development/python-modules/celery-types/default.nix
-index 753d7fcc677bb..6379d041f1606 100644
---- a/pkgs/development/python-modules/celery-types/default.nix
-+++ b/pkgs/development/python-modules/celery-types/default.nix
-@@ -1,5 +1,6 @@
- { lib
+diff --git a/pkgs/development/python-modules/cemm/default.nix b/pkgs/development/python-modules/cemm/default.nix
+index 3036393344c93..9f9ae3b16be5a 100644
+--- a/pkgs/development/python-modules/cemm/default.nix
++++ b/pkgs/development/python-modules/cemm/default.nix
+@@ -3,6 +3,7 @@
+ , aresponses
  , buildPythonPackage
+ , fetchFromGitHub
 +, fetchpatch
- , fetchPypi
  , poetry-core
- , pythonOlder
-@@ -18,10 +19,15 @@ buildPythonPackage rec {
-     hash = "sha256-1OLUJxsuxG/sCKDxKiU4i7o5HyaJdIW8rPo8UofMI28=";
+ , pytest-asyncio
+ , pytestCheckHook
+@@ -24,6 +25,15 @@ buildPythonPackage rec {
+     hash = "sha256-BorgGHxoEeIGyJKqe9mFRDpcGHhi6/8IV7ubEI8yQE4=";
    };
  
--  patchPhase = ''
--    substituteInPlace pyproject.toml \
--      --replace "poetry.masonry.api" "poetry.core.masonry.api"
--  '';
 +  patches = [
-+    # remove extraneous build dependencies:
-+    # https://github.com/sbdchd/celery-types/pull/138
++    # https://github.com/klaasnicolaas/python-cemm/pull/360
 +    (fetchpatch {
-+      name = "clean-up-build-dependencies.patch";
-+      url = "https://github.com/sbdchd/celery-types/commit/ff83f06a0302084e1a690e2a5a8b25f2c0dfc6e7.patch";
-+      hash = "sha256-c68SMugg6Qk88FC842/czoxLpk0uVAVSlWsvo4NI9uo=";
++      name = "remove-setuptools-dependency.patch";
++      url = "https://github.com/klaasnicolaas/python-cemm/commit/1e373dac078f18563264e6733baf6a93962cac4b.patch";
++      hash = "sha256-DVNn4BZwi8yNpKFmzt7YSYhzzB4vaAyrd/My8TtYzj0=";
 +    })
 +  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace '"0.0.0"' '"${version}"' \
+@@ -39,6 +49,8 @@ buildPythonPackage rec {
+     yarl
+   ];
  
-   propagatedBuildInputs = [
-     typing-extensions
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aresponses
+     pytest-asyncio
