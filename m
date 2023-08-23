@@ -1,39 +1,40 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qcard: init at 0.7.1
-Date: Wed, 23 Aug 2023 23:36:27 +0000
-Message-ID: <251061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qcal: move sample config to prevent collision
+Date: Wed, 23 Aug 2023 23:36:28 +0000
+Message-ID: <251061.patch.3f4610911002@nixpkgs.nixlore.dev>
+In-Reply-To: <251061@nixpkgs.nixlore.dev>
+References: <251061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251061/commits/3f461091100229486a704765c9ff040bbe5b3817
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-`qcard` is the sibling of qcal, which was added in #246058 . While qcal is for calendars, qcard manages, shows, edits and searches contacts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+qcard has a sample config file with the same name, if using home-manager
+with both qcard and qcal would then lead to a collision
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251061
-base-commit: 9ab379753f6a7b781e025783ab77dabfb5706368
+ pkgs/tools/networking/qcal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/qcal/default.nix b/pkgs/tools/networking/qcal/default.nix
+index efb06fd1be6d7..31e8003949549 100644
+--- a/pkgs/tools/networking/qcal/default.nix
++++ b/pkgs/tools/networking/qcal/default.nix
+@@ -18,12 +18,12 @@ buildGoModule rec {
+   # to that config file in the nix store
+   preBuild = ''
+     substituteInPlace helpers.go \
+-      --replace " config-sample.json " " $out/share/config-sample.json "
++      --replace " config-sample.json " " $out/share/qcal/config-sample.json "
+   '';
+ 
+   postInstall = ''
+-    mkdir -p $out/share
+-    cp config-sample.json $out/share/
++    mkdir -p $out/share/qcal
++    cp config-sample.json $out/share/qcal/
+   '';
+ 
+   meta = with lib; {
