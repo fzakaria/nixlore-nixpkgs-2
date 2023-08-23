@@ -1,15 +1,19 @@
-From: "aloiscochard" <aloiscochard@users.noreply.github.com>
+From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zita-lrx: init at 0.1.2
-Date: Wed, 23 Aug 2023 05:52:17 +0000
-Message-ID: <250510.c1689321597@nixpkgs.nixlore.dev>
-In-Reply-To: <250510@nixpkgs.nixlore.dev>
-References: <250510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angband: 4.2.4 -> 4.2.5
+Date: Wed, 23 Aug 2023 06:36:12 +0000
+Message-ID: <250343.r1590850763@nixpkgs.nixlore.dev>
+In-Reply-To: <250343@nixpkgs.nixlore.dev>
+References: <250343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250510#issuecomment-1689321597
-X-GitHub-Login: aloiscochard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250343#pullrequestreview-1590850763
+X-GitHub-Login: kenranunderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer done, thanks for pointing me to the doc.
+Approved.
+
+I tried out the PR and the game shows the correct version and is running fine :+1:
+
+Reviewed-by: kenranunderscore <kenranunderscore@users.noreply.github.com>
