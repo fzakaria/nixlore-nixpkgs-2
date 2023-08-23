@@ -1,45 +1,40 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "sdawson" <sdawson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-frog: 1.3.0 -> 1.4.1
-Date: Wed, 23 Aug 2023 02:23:31 +0000
-Message-ID: <250656.c1689163961@nixpkgs.nixlore.dev>
-In-Reply-To: <250656@nixpkgs.nixlore.dev>
-References: <250656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lego: 4.13.2 -> 4.14.0
+Date: Wed, 23 Aug 2023 02:23:57 +0000
+Message-ID: <250880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250656#issuecomment-1689163961
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250880
+X-GitHub-Login: sdawson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Getting following error when trying to run
->
-> ```
-> Traceback (most recent call last):
->   File "/nix/store/sm3ncjvb2ymh350smql0dapi07p9x2m1-gnome-frog-1.4.1/bin/.frog-wrapped", line 60, in <module>
->     from frog import main
->   File "/nix/store/sm3ncjvb2ymh350smql0dapi07p9x2m1-gnome-frog-1.4.1/lib/python3.10/site-packages/frog/__init__.py", line 7, in <module>
->     gi.require_version('Gst', '1.0')
->   File "/nix/store/n6pisyfk7fagfhlqml69f7i39l6s9fp9-python3.10-pygobject-3.44.1/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
->     raise ValueError('Namespace %s not available' % namespace)    
-> ValueError: Namespace Gst not available
-> ```
-> Tried it in nixpkgs-review and in my native shell
+## Description of changes
 
-I swear it's working before. I've rebuilt it and now I'm also encountering this error. Strange. Anyways, I fixed this by including GStreamer and now there's a new error.
-```
-Traceback (most recent call last):
-  File "/nix/store/7b5sm04j0vvngyj8qblk8ppwd8nxmvlp-gnome-frog-1.4.1/bin/.frog-wrapped", line 60, in <module>
-    from frog import main
-  File "/nix/store/7b5sm04j0vvngyj8qblk8ppwd8nxmvlp-gnome-frog-1.4.1/lib/python3.10/site-packages/frog/main.py", line 40, in <module>
-    from frog.window import FrogWindow
-  File "/nix/store/7b5sm04j0vvngyj8qblk8ppwd8nxmvlp-gnome-frog-1.4.1/lib/python3.10/site-packages/frog/window.py", line 42, in <module>
-    from frog.widgets.extracted_page import ExtractedPage
-  File "/nix/store/7b5sm04j0vvngyj8qblk8ppwd8nxmvlp-gnome-frog-1.4.1/lib/python3.10/site-packages/frog/widgets/extracted_page.py", line 33, in <module>
-    from frog.services.tts import ttsservice, TTSService
-  File "/nix/store/7b5sm04j0vvngyj8qblk8ppwd8nxmvlp-gnome-frog-1.4.1/lib/python3.10/site-packages/frog/services/tts.py", line 71, in <module>
-    ttsservice = TTSService()
-  File "/nix/store/7b5sm04j0vvngyj8qblk8ppwd8nxmvlp-gnome-frog-1.4.1/lib/python3.10/site-packages/frog/services/tts.py", line 23, in __init__
-    Gst.init()
-TypeError: init() missing 1 required positional argument: 'argv'
-```
+https://github.com/go-acme/lego/releases/tag/v4.14.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/250880
+base-commit: 2387629af6e2e2691255bc6f506069d0453ab73d
