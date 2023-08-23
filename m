@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddns-go: 5.6.0 -> 5.6.1
-Date: Wed, 23 Aug 2023 00:26:24 +0000
-Message-ID: <250864.patch.dfecb551cf47@nixpkgs.nixlore.dev>
-In-Reply-To: <250864@nixpkgs.nixlore.dev>
-References: <250864@nixpkgs.nixlore.dev>
+Subject: Restore python dependency validation
+Date: Wed, 23 Aug 2023 00:28:17 +0000
+Message-ID: <250865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250864/commits/dfecb551cf477748f74375dfd51916e5533315d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250865
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ddns-go/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/networking/ddns-go/default.nix b/pkgs/tools/networking/ddns-go/default.nix
-index 10b9beafb7bc9..6a711adcd5d6f 100644
---- a/pkgs/tools/networking/ddns-go/default.nix
-+++ b/pkgs/tools/networking/ddns-go/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "ddns-go";
--  version = "5.6.0";
-+  version = "5.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "jeessy2";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-w9/5n5QKx+pNiA0wBTjjwllsAvsGUH53buwmx2CIZIg=";
-+    hash = "sha256-uVYTAJhTQDNknBZmE8uaX4h5lU7cb/cyzIoTV2iHGJ8=";
-   };
- 
-   vendorHash = "sha256-azsXfWa4w3wZaiy9AKy7UPOybikubcJvLsXthYedmbY=";
+I did not realize this when I was implementing installing using [installer](https://installer.pypa.io/en/stable/) instead of pip, but installer doesn't perform any dependency validation. I think we should restore this functionality. Should we use `pip install --dry-run` to do this as a pre-install step (does that even work)? Or maybe we can parse the metadata ourselves.
+
+### Notify maintainers
+
+@FRidh @mweinelt @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/250865
