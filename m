@@ -1,17 +1,44 @@
-From: "arbv" <arbv@users.noreply.github.com>
+From: "panda2134" <panda2134@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enabling `fprintd` prevents authentication with password in graphical applications
-Date: Sun, 20 Aug 2023 07:12:46 +0000
-Message-ID: <171136.c1685207303@nixpkgs.nixlore.dev>
+Date: Wed, 23 Aug 2023 19:25:17 +0000
+Message-ID: <171136.c1690517722@nixpkgs.nixlore.dev>
 In-Reply-To: <171136@nixpkgs.nixlore.dev>
 References: <171136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-1685207303
-X-GitHub-Login: arbv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/171136#issuecomment-1690517722
+X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mkohler Glad to hear that it helped you and thank you for your thorough investigation. I looked up these things on Arch and replicated the configuration as closely as I could.
+> Aaand I have found even better solution, as the one above does not allow me to log-in into the account with fingerprinting sensor (but does allow to unlock). We need to write a proper configuration for `/etc/pam.d/gdm-fingerprint` case. So:
+> 
+> ```
+> security.pam.services.login.fprintAuth = false;
+> # similarly to how other distributions handle the fingerprinting login
+> security.pam.services.gdm-fingerprint = lib.mkIf (config.services.fprintd.enable) {
+>       text = ''
+>         auth       required                    pam_shells.so
+>         auth       requisite                   pam_nologin.so
+>         auth       requisite                   pam_faillock.so      preauth
+>         auth       required                    ${pkgs.fprintd}/lib/security/pam_fprintd.so
+>         auth       optional                    pam_permit.so
+>         auth       required                    pam_env.so
+>         auth       [success=ok default=1]      ${pkgs.gnome.gdm}/lib/security/pam_gdm.so
+>         auth       optional                    ${pkgs.gnome.gnome-keyring}/lib/security/pam_gnome_keyring.so
+> 
+>         account    include                     login
+> 
+>         password   required                    pam_deny.so
+> 
+>         session    include                     login
+>         session    optional                    ${pkgs.gnome.gnome-keyring}/lib/security/pam_gnome_keyring.so auto_start
+>       '';
+>     };
+> };
+> ```
+> 
+> Hopefully, that will help somebody.
 
-In my opinion, fingerprinting auth support in NixOS is done in the most mindless way possible: basically it is implemented in the same generic way as other auth methods without giving a thought if it applies in this case or not. I can understand why it is this way, but the whole situation is still frustrating.
+This is awesome. Can you PR these code into nixpkgs?
