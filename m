@@ -1,46 +1,67 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python3.pkgs.newversion: remove setuptools dependency
-Date: Wed, 23 Aug 2023 06:31:14 +0000
-Message-ID: <250905.patch.2b83a561808d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] python3.pkgs.nitime: add build dependencies and relax numpy constraint
+Date: Wed, 23 Aug 2023 06:31:15 +0000
+Message-ID: <250905.patch.a2bb835e2c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <250905@nixpkgs.nixlore.dev>
 References: <250905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250905/commits/2b83a561808d6a079d474e3c4a6f5a400e0313aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250905/commits/a2bb835e2c9e7d05935ad5cba73fe16e826b2dbc
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/newversion/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/nitime/default.nix         | 28 +++++++++++++++++--
+ 1 file changed, 26 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/newversion/default.nix b/pkgs/development/python-modules/newversion/default.nix
-index f1643b9f21cb3..e3283a4eb9e2f 100644
---- a/pkgs/development/python-modules/newversion/default.nix
-+++ b/pkgs/development/python-modules/newversion/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , packaging
- , poetry-core
+diff --git a/pkgs/development/python-modules/nitime/default.nix b/pkgs/development/python-modules/nitime/default.nix
+index 105cecd95b10b..b0870c984911b 100644
+--- a/pkgs/development/python-modules/nitime/default.nix
++++ b/pkgs/development/python-modules/nitime/default.nix
+@@ -5,6 +5,9 @@
+ , pythonOlder
  , pytestCheckHook
-@@ -22,6 +23,15 @@ buildPythonPackage rec {
-     hash = "sha256-27HWMzSzyAbiOW7OUhlupRWIVJG6DrpXObXmxlCsmxU=";
+ , cython
++, setuptools
++, setuptools-scm
++, wheel
+ , numpy
+ , scipy
+ , matplotlib
+@@ -23,11 +26,32 @@ buildPythonPackage rec {
+     hash = "sha256-NnoVrSt6MTTcNup1e+/1v5JoHCYcycuQH4rHLzXJt+Y=";
    };
  
-+  patches = [
-+    # https://github.com/vemel/newversion/pull/9
-+    (fetchpatch {
-+      name = "remove-setuptools-dependency.patch";
-+      url = "https://github.com/vemel/newversion/commit/b50562671029dd6834bc7a8ad0dd3f9e0fbdfc1d.patch";
-+      hash = "sha256-6dXVQ9Hk0/EfSwPbW19ZV8MAFcSx+ZRO5G94kbh23GM=";
-+    })
+-  buildInputs = [ cython ];
+-  propagatedBuildInputs = [ numpy scipy matplotlib networkx nibabel ];
++  # Upstream wants to build against the oldest version of numpy possible, but
++  # we only want to build against the most recent version.
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "numpy==" "numpy>="
++  '';
++
++  nativeBuildInputs = [
++    cython
++    setuptools
++    setuptools-scm
++    wheel
 +  ];
 +
-   nativeBuildInputs = [
-     poetry-core
-   ];
++  propagatedBuildInputs = [
++    numpy
++    scipy
++    matplotlib
++    networkx
++    nibabel
++  ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
++
+   doCheck = !stdenv.isDarwin;  # tests hang indefinitely
++
+   pythonImportsCheck = [ "nitime" ];
+ 
+   meta = with lib; {
