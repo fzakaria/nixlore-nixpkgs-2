@@ -1,31 +1,30 @@
-From: "QJoly" <github@thoughtless.eu>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] habitat: add qjoly as maintainer
-Date: Wed, 23 Aug 2023 12:55:14 +0000
-Message-ID: <250971.patch.0d1afbfaf277@nixpkgs.nixlore.dev>
-In-Reply-To: <250971@nixpkgs.nixlore.dev>
-References: <250971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ultrastardx: 2023.6.0 -> 2023.6.0
+Date: Wed, 23 Aug 2023 12:55:38 +0000
+Message-ID: <250959.rc1302974221@nixpkgs.nixlore.dev>
+In-Reply-To: <250959.patch.3a47189ab8e1@nixpkgs.nixlore.dev>
+References: <250959@nixpkgs.nixlore.dev> <250959.patch.3a47189ab8e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250971/commits/0d1afbfaf2778c9bcabb2c6778b870e1ecdf9651
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250959#discussion_r1302974221
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/habitat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
+> @@ -29,14 +29,14 @@ let
+> [...]
+> -  version = "2021-04-03";
+> +  version = "2023.6.0";
+>    src = fetchFromGitHub {
+>      owner = "UltraStar-Deluxe";
+>      repo = "USDX";
+> -    rev = "d49e916705092f3d765d85d276b283b9e7e232a6";
+> -    sha256 = "0sdcz2vc8i2z50nj7zbkdpxx2mvx0m0927lfsj7d7qr0p8vkm0wa";
+> +    rev = "v2023.6.0";
 
-diff --git a/pkgs/applications/networking/cluster/habitat/default.nix b/pkgs/applications/networking/cluster/habitat/default.nix
-index ec940a000d54f..03f6d79a5387b 100644
---- a/pkgs/applications/networking/cluster/habitat/default.nix
-+++ b/pkgs/applications/networking/cluster/habitat/default.nix
-@@ -59,7 +59,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://www.habitat.sh";
-     changelog = "https://github.com/habitat-sh/habitat/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ rushmorem ];
-+    maintainers = with maintainers; [ rushmorem qjoly ];
-     mainProgram = "hab";
-     platforms = [ "x86_64-linux" ];
-   };
+```suggestion
+    rev = "v${version}";
+```
+Could you please use a variable?
