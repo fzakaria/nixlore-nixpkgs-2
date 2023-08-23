@@ -1,38 +1,40 @@
-From: "JeffLabonte" <JeffLabonte@users.noreply.github.com>
+From: "Jean-Francois Labonte" <grimsleepless@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Tailscale: 1.46.1 -> 1.48.1
-Date: Wed, 23 Aug 2023 04:33:39 +0000
-Message-ID: <250899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Tailscale: 1.46.1 -> 1.48.1
+Date: Wed, 23 Aug 2023 04:33:40 +0000
+Message-ID: <250899.patch.244ee4b3510a@nixpkgs.nixlore.dev>
+In-Reply-To: <250899@nixpkgs.nixlore.dev>
+References: <250899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250899/commits/244ee4b3510aa891807f8c12559d3c10bf33078c
 X-GitHub-Login: JeffLabonte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/250899
-base-commit: c84563d6a83f4d4a15aea75dfe2a278ce5793266
+ pkgs/servers/tailscale/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 05a6180fa9cd9..a7064ece9dc2b 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps, shadow, getent }:
+ 
+ let
+-  version = "1.46.1";
++  version = "1.48.1";
+ in
+ buildGoModule {
+   pname = "tailscale";
+@@ -11,7 +11,7 @@ buildGoModule {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    hash = "sha256-aweJys46MMnkSKJoLUFCzc6sWUP+Cv5+IFVVe9iEPGI=";
++    hash = "sha256-1liqxwd9ah36c48c4x0r37kkjqzgiq07wl7v3nry37gwwn0r677a";
+   };
+   vendorHash = "sha256-oELDIt+mRiBGAdoEUkSAs2SM6urkHm1aAtJnev8jDYM=";
+ 
