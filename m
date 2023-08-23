@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_abaddon_0.1.10_=E2=86=92_0.1.11?=
-Date: Wed, 23 Aug 2023 22:20:04 +0000
-Message-ID: <251028.c1690719607@nixpkgs.nixlore.dev>
-In-Reply-To: <251028@nixpkgs.nixlore.dev>
-References: <251028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tailscale: 1.46.1 -> 1.48.1
+Date: Wed, 23 Aug 2023 22:22:26 +0000
+Message-ID: <250648.merged.1692829346@nixpkgs.nixlore.dev>
+In-Reply-To: <250648@nixpkgs.nixlore.dev>
+References: <250648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251028#issuecomment-1690719607
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250648
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you run `nix run github:genericnerdyusername/nixpkgs/abaddon-update#abaddon` and test things out, especially voice calls?
+Merged into master as ef45c822894e52d10bc6de248966ecac0817194e.
