@@ -1,26 +1,17 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nixpkgs manual source improvements
-Date: Wed, 23 Aug 2023 15:20:01 +0000
-Message-ID: <250996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgres-lsp: init at unstable-2023-08-08
+Date: Wed, 23 Aug 2023 15:20:48 +0000
+Message-ID: <250982.r1591858818@nixpkgs.nixlore.dev>
+In-Reply-To: <250982@nixpkgs.nixlore.dev>
+References: <250982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250996
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250982#pullrequestreview-1591858818
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extracting some actionable feedback from https://github.com/NixOS/nixpkgs/pull/242039.
+Approved.
 
-These are potentially good first issues.
-
-# TODO
-
-- [ ] splitting out manual styles into their own derivation.
-- [ ] find a more fitting location for [doc-support](https://github.com/NixOS/nixpkgs/tree/e9ad5bd174baef4a758a978e86c73c73727c55ca/doc/doc-support) utilities.
-
-# Context
-- https://github.com/NixOS/nixpkgs/pull/242039#issuecomment-1629010986
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/250996
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
