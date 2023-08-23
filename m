@@ -1,77 +1,38 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qcard: init at 0.7.1
-Date: Wed, 23 Aug 2023 23:36:29 +0000
-Message-ID: <251061.patch.ac569fc83554@nixpkgs.nixlore.dev>
-In-Reply-To: <251061@nixpkgs.nixlore.dev>
-References: <251061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/restic: add wrapper scripts that set parameters for backup
+Date: Wed, 23 Aug 2023 23:39:52 +0000
+Message-ID: <251062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251061/commits/ac569fc835547af04bbb64870032984e0972852b
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251062
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/qcard/default.nix | 38 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/networking/qcard/default.nix
+## Description of changes
+For added convenience.
 
-diff --git a/pkgs/tools/networking/qcard/default.nix b/pkgs/tools/networking/qcard/default.nix
-new file mode 100644
-index 0000000000000..16ffb5d686fea
---- /dev/null
-+++ b/pkgs/tools/networking/qcard/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, buildGoModule
-+, fetchFromSourcehut
-+}:
-+
-+buildGoModule rec {
-+  pname = "qcard";
-+  version = "0.7.1";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~psic4t";
-+    repo = "qcard";
-+    rev = version;
-+    hash = "sha256-OwmJSeAOZTX7jMhoLHSIJa0jR8zCadISQF/PqFqltRY=";
-+  };
-+
-+  vendorHash = null;
-+
-+  # Replace "config-sample.json" in error message with the absolute path
-+  # to that config file in the nix store
-+  preBuild = ''
-+    substituteInPlace helpers.go \
-+      --replace " config-sample.json " " $out/share/qcard/config-sample.json "
-+  '';
-+
-+  postInstall = ''
-+    mkdir -p $out/share/qcard
-+    cp config-sample.json $out/share/qcard/
-+  '';
-+
-+  meta = {
-+    description = "CLI addressbook application for CardDAV servers written in Go";
-+    homepage = "https://git.sr.ht/~psic4t/qcard";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "qcard";
-+    maintainers = with lib.maintainers; [ antonmosich ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7d15560be11f..efa9894faaeeb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27268,6 +27268,8 @@ with pkgs;
- 
-   qcal = callPackage ../tools/networking/qcal/default.nix { };
- 
-+  qcard = callPackage ../tools/networking/qcard { };
-+
-   rake = callPackage ../development/tools/build-managers/rake { };
- 
-   rakkess = callPackage ../development/tools/rakkess { };
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251062
+base-commit: e9315ce137f5c3d17e78eae5596d8690afbd7188
