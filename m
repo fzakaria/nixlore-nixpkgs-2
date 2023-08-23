@@ -1,40 +1,67 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "surfaceflinger" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steamguard-cli: init at 0.12.0
-Date: Wed, 23 Aug 2023 22:00:44 +0000
-Message-ID: <251050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steamguard-cli: init at 0.12.0
+Date: Wed, 23 Aug 2023 22:00:45 +0000
+Message-ID: <251050.patch.e4bc74c91375@nixpkgs.nixlore.dev>
+In-Reply-To: <251050@nixpkgs.nixlore.dev>
+References: <251050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251050/commits/e4bc74c9137570807f92f231c29862b2495ecd2e
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added https://github.com/dyc3/steamguard-cli package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251050
-base-commit: 744af75424da7f145369d4808bd4f6589997d88f
+ .../tools/security/steamguard-cli/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/security/steamguard-cli/default.nix
+
+diff --git a/pkgs/tools/security/steamguard-cli/default.nix b/pkgs/tools/security/steamguard-cli/default.nix
+new file mode 100644
+index 0000000000000..b5c53ac3ee245
+--- /dev/null
++++ b/pkgs/tools/security/steamguard-cli/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "steamguard-cli";
++  version = "0.12.0";
++
++  src = fetchFromGitHub {
++    owner = "dyc3";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-WCEMZTi9/EI8JaUM5w2xJkx0x3DoaByORgVqw1TPcgI=";
++  };
++
++  cargoHash = "sha256-FVjL0tFndJNsL5oZSSqBvMtCEPqzf5xZGd8NaV5nmr4=";
++
++  meta = with lib; {
++    changelog = "https://github.com/dyc3/steamguard-cli/releases/tag/v${version}";
++    description = "A linux utility for generating 2FA codes for Steam and managing Steam trade confirmations.";
++    homepage = "https://github.com/dyc3/steamguard-cli";
++    license = with licenses; [ gpl3Only ];
++    mainProgram = "steamguard";
++    maintainers = with maintainers; [ surfaceflinger ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e3e65dcb5559b..3c82801939872 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38494,6 +38494,8 @@ with pkgs;
+ 
+   steamback = python311.pkgs.callPackage ../tools/games/steamback { };
+ 
++  steamguard-cli = callPackage ../tools/security/steamguard-cli { };
++
+   protontricks = python3Packages.callPackage ../tools/package-management/protontricks {
+     inherit winetricks steam-run yad;
+   };
