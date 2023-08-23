@@ -1,19 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-llvm-cov: 0.5.28 -> 0.5.29
-Date: Wed, 23 Aug 2023 19:17:40 +0000
-Message-ID: <250990.c1690508970@nixpkgs.nixlore.dev>
-In-Reply-To: <250990@nixpkgs.nixlore.dev>
-References: <250990@nixpkgs.nixlore.dev>
+Subject: Re: Unable to export drawio diagram using the CLI
+Date: Wed, 23 Aug 2023 19:17:44 +0000
+Message-ID: <250986.c1690509069@nixpkgs.nixlore.dev>
+In-Reply-To: <250986@nixpkgs.nixlore.dev>
+References: <250986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250990#issuecomment-1690508970
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250986#issuecomment-1690509069
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250990` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-llvm-cov
+Yep, I can reproduce with NIXOS_OZONE_WL.
