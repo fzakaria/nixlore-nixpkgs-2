@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/gear: 23.04.3 -> 23.08.0
-Date: Thu, 24 Aug 2023 15:03:39 +0000
-Message-ID: <251163.c1691856515@nixpkgs.nixlore.dev>
-In-Reply-To: <251163@nixpkgs.nixlore.dev>
-References: <251163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bentoml: 1.1.1 -> 1.1.3
+Date: Thu, 24 Aug 2023 15:19:02 +0000
+Message-ID: <251177.c1691883613@nixpkgs.nixlore.dev>
+In-Reply-To: <251177@nixpkgs.nixlore.dev>
+References: <251177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251163#issuecomment-1691856515
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251177#issuecomment-1691883613
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed now.
+Result of `nixpkgs-review pr 251177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.bentoml
+- python310Packages.bentoml.dist
+- python311Packages.bentoml
+- python311Packages.bentoml.dist
