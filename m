@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs: support unlocking in systemd-based stage1
-Date: Thu, 24 Aug 2023 00:39:35 +0000
-Message-ID: <249556.c1690819036@nixpkgs.nixlore.dev>
-In-Reply-To: <249556@nixpkgs.nixlore.dev>
-References: <249556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elpa-packages: build xeft dynamic module
+Date: Thu, 24 Aug 2023 03:27:00 +0000
+Message-ID: <249753.merged.1692847620@nixpkgs.nixlore.dev>
+In-Reply-To: <249753@nixpkgs.nixlore.dev>
+References: <249753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249556#issuecomment-1690819036
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249753
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test installer-systemd-stage-1.bcachefsEncrypted
+Merged into master as 9b3fefd37d264c7a6f560a5d932aa267c1c11b71.
