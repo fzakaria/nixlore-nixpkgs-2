@@ -1,69 +1,56 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] python310Packages.proxy-py: remove setuptools-scm-git-archive dependency
-Date: Thu, 24 Aug 2023 21:39:37 +0000
-Message-ID: <251240.patch.b4c7f18e214d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] python310Packages.pyairvisual: clean up build dependencies
+Date: Thu, 24 Aug 2023 21:39:38 +0000
+Message-ID: <251240.patch.92fff4da05c1@nixpkgs.nixlore.dev>
 In-Reply-To: <251240@nixpkgs.nixlore.dev>
 References: <251240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/b4c7f18e214d0eecdcb2f4fe690e0abec77c0170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/92fff4da05c1090e552a75b3adf9e2ac48f6f072
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/proxy-py/default.nix       | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ .../python-modules/pyairvisual/default.nix          | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/proxy-py/default.nix b/pkgs/development/python-modules/proxy-py/default.nix
-index 911637bf85055..7c88211f5d276 100644
---- a/pkgs/development/python-modules/proxy-py/default.nix
-+++ b/pkgs/development/python-modules/proxy-py/default.nix
-@@ -3,6 +3,7 @@
- , bash
+diff --git a/pkgs/development/python-modules/pyairvisual/default.nix b/pkgs/development/python-modules/pyairvisual/default.nix
+index 75525b9434453..c9563039b0a8c 100644
+--- a/pkgs/development/python-modules/pyairvisual/default.nix
++++ b/pkgs/development/python-modules/pyairvisual/default.nix
+@@ -4,6 +4,7 @@
  , buildPythonPackage
+ , certifi
  , fetchFromGitHub
 +, fetchpatch
- , gnumake
- , httpx
- , openssl
-@@ -13,6 +14,7 @@
- , pythonOlder
- , setuptools-scm
- , typing-extensions
-+, wheel
- }:
- 
- buildPythonPackage rec {
-@@ -29,6 +31,22 @@ buildPythonPackage rec {
-     hash = "sha256-dA7a9RicBFCSf6IoGX/CdvI8x/xMOFfNtyuvFn9YmHI=";
+ , numpy
+ , poetry-core
+ , pygments
+@@ -28,6 +29,15 @@ buildPythonPackage rec {
+     hash = "sha256-+yqN3q+uA/v01uCguzUSoeCJK9lRmiiYn8d272+Dd2M=";
    };
  
 +  patches = [
-+    # this patch is so that the one following it applies cleanly
-+    # https://github.com/abhinavsingh/proxy.py/pull/1209
++    # https://github.com/bachya/pyairvisual/pull/298
 +    (fetchpatch {
-+      name = "update-build-dependencies.patch";
-+      url = "https://github.com/abhinavsingh/proxy.py/commit/2e535360ce5ed9734f2c00dc6aefe5ebd281cea5.patch";
-+      hash = "sha256-eR3R4M7jwQMnY5ob0V6G71jXcrkV7YZvo1JOUG4gnrY=";
-+    })
-+    # https://github.com/abhinavsingh/proxy.py/pull/1345
-+    (fetchpatch {
-+      name = "remove-setuptools-scm-git-archive-dependency.patch";
-+      url = "https://github.com/abhinavsingh/proxy.py/commit/027bfa6b912745f588d272f1a1082f6ca416f815.patch";
-+      hash = "sha256-O2LlSrSrB3u2McAZRY+KviuU7Hv1tOuf0n+D/H4BWvI=";
++      name = "clean-up-build-dependencies.patch";
++      url = "https://github.com/bachya/pyairvisual/commit/eb32beb7229a53ff81917cc417ed66b26aae47dd.patch";
++      hash = "sha256-RLRbHmaR2A8MNc96WHx0L8ccyygoBUaOulAuRJkFuUM=";
 +    })
 +  ];
 +
    postPatch = ''
-     substituteInPlace Makefile \
-     --replace "SHELL := /bin/bash" "SHELL := ${bash}/bin/bash"
-@@ -40,6 +58,7 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     setuptools-scm
-+    wheel
+     substituteInPlace pyproject.toml --replace \
+       'certifi = ">=2023.07.22"' \
+@@ -46,6 +56,9 @@ buildPythonPackage rec {
+     pysmb
    ];
  
-   propagatedBuildInputs = [
++  # this lets tests bind to localhost in sandbox mode on macOS
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     aresponses
+     pytest-aiohttp
