@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cohere: 4.16.0 -> 4.21
-Date: Thu, 24 Aug 2023 16:43:51 +0000
-Message-ID: <251187.merged.1692895431@nixpkgs.nixlore.dev>
-In-Reply-To: <251187@nixpkgs.nixlore.dev>
-References: <251187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] electron: updates
+Date: Thu, 24 Aug 2023 16:51:15 +0000
+Message-ID: <251189.merged.1692895875@nixpkgs.nixlore.dev>
+In-Reply-To: <251189@nixpkgs.nixlore.dev>
+References: <251189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251187
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251189
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dfdbeb0fad1d63a8cae011590197ba780d45212.
+Merged into release-23.05 as 8d140c63870f617b026adbfddbd6fc210562dc79.
