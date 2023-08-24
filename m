@@ -1,32 +1,42 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] llvmPackages_git.libcxxabi: fix build on Darwin
-Date: Thu, 24 Aug 2023 22:48:53 +0000
-Message-ID: <251255.patch.db0c256417e0@nixpkgs.nixlore.dev>
-In-Reply-To: <251255@nixpkgs.nixlore.dev>
-References: <251255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] home-assistant: 2023.8.3 -> 2023.8.4
+Date: Thu, 24 Aug 2023 22:59:54 +0000
+Message-ID: <251256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251255/commits/db0c256417e051b30327ae15df4e0f1063a46054
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251256
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/git/libcxxabi/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+https://github.com/natekspencer/pylitterbot/releases/tag/v2023.4.6
+https://github.com/starkillerOG/reolink_aio/releases/tag/0.7.8
+https://github.com/home-assistant/core/releases/tag/2023.8.4
 
-diff --git a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix b/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
-index 51020fcdb0caf..b65a480117ee2 100644
---- a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
-+++ b/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
-@@ -68,8 +68,7 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-     "-DLLVM_ENABLE_LIBCXX=ON"
-     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
--  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) ||
--                      (stdenv.hostPlatform.isDarwin && enableShared)) [
-+  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) || !stdenv.hostPlatform.isDarwin) [
-     # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
-     # but that does not appear to be the case for example when building
-     # pkgsLLVM.libcxxabi (which uses clangNoCompilerRtWithLibc).
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251256
+base-commit: 35bec3501810bacbe106ab3d289b77351a2d5713
