@@ -1,19 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdvlk: 2023.Q2.3 -> 2023.Q3.1
-Date: Thu, 24 Aug 2023 04:47:25 +0000
-Message-ID: <247858.r1592771175@nixpkgs.nixlore.dev>
-In-Reply-To: <247858@nixpkgs.nixlore.dev>
-References: <247858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flatcam: 8.5 -> unstable-2022-02-02
+Date: Thu, 24 Aug 2023 06:02:59 +0000
+Message-ID: <248004.c1691053756@nixpkgs.nixlore.dev>
+In-Reply-To: <248004@nixpkgs.nixlore.dev>
+References: <248004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247858#pullrequestreview-1592771175
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248004#issuecomment-1691053756
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds & runs for me (current on NixOS unstable is failing to build, but this latest patch works)
-
-Reviewed-by: toastal <toastal@users.noreply.github.com>
+Go ahead with your PR, I am not sure what to do about the makefile issue here.
