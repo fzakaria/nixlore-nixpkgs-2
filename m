@@ -1,31 +1,17 @@
-From: "QJoly" <github@thoughtless.eu>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cloudflard: also, add qjoly as maintainer
-Date: Thu, 24 Aug 2023 07:35:19 +0000
-Message-ID: <251111.patch.1025a76f07f2@nixpkgs.nixlore.dev>
-In-Reply-To: <251111@nixpkgs.nixlore.dev>
-References: <251111@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libcxxabi on Darwin
+Date: Thu, 24 Aug 2023 07:35:31 +0000
+Message-ID: <251091.c1691163286@nixpkgs.nixlore.dev>
+In-Reply-To: <251091@nixpkgs.nixlore.dev>
+References: <251091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251111/commits/1025a76f07f206e880355bfe12d4c07578601cdf
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251091#issuecomment-1691163286
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cloudflared/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The above was at https://github.com/NixOS/nixpkgs/commit/7c137ef87f47e4e24022736a201a0d7b6460422d
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index 86816704917f0..9163b8a5d59f6 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -78,7 +78,7 @@ buildGoModule rec {
-     changelog = "https://github.com/cloudflare/cloudflared/releases/tag/${version}";
-     license = licenses.asl20;
-     platforms = platforms.unix ++ platforms.windows;
--    maintainers = with maintainers; [ bbigras enorris thoughtpolice piperswe ];
-+    maintainers = with maintainers; [ bbigras enorris thoughtpolice piperswe qjoly ];
-     mainProgram = "cloudflared";
-   };
- }
+And it does fail with https://github.com/NixOS/nixpkgs/commit/30ebda75674a127d1bed836423f612376c611c92 but work with https://github.com/NixOS/nixpkgs/commit/fa7988189f235cf07deb3ab1821a46f7688b70c1
