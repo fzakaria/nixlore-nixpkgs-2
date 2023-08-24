@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: build and embed flow mode web ui
-Date: Thu, 24 Aug 2023 15:37:43 +0000
-Message-ID: <246853.c1691923072@nixpkgs.nixlore.dev>
-In-Reply-To: <246853@nixpkgs.nixlore.dev>
-References: <246853@nixpkgs.nixlore.dev>
+Subject: Re: grafana-agent: ships without web ui
+Date: Thu, 24 Aug 2023 17:01:25 +0000
+Message-ID: <246742.c1692093526@nixpkgs.nixlore.dev>
+In-Reply-To: <246742@nixpkgs.nixlore.dev>
+References: <246742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246853#issuecomment-1691923072
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246742#issuecomment-1692093526
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilylange with the recent version bumps, does this need to be rebased / the hash updated? Any way to ensure this doesn't forget to get updated during version bumps?
+We should prefer yarn simply due to upstream having an `yarn.lock` instead of a `package-lock.json` :)
+
+> Try to respect the package manager originally used by upstream (and use the upstream lock file)
+
+^ https://nixos.org/manual/nixpkgs/stable/#javascript-upstream-package-manager
