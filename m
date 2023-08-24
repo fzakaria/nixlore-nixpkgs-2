@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron: updates
-Date: Thu, 24 Aug 2023 15:01:00 +0000
-Message-ID: <251152.merged.1692889260@nixpkgs.nixlore.dev>
-In-Reply-To: <251152@nixpkgs.nixlore.dev>
-References: <251152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde/gear: 23.04.3 -> 23.08.0
+Date: Thu, 24 Aug 2023 15:01:01 +0000
+Message-ID: <251163.c1691851306@nixpkgs.nixlore.dev>
+In-Reply-To: <251163@nixpkgs.nixlore.dev>
+References: <251163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251152
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251163#issuecomment-1691851306
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1503df6f35bcb21f7110dbfb478032413f3cd1e.
+Oh no, I forgot to remove that.
