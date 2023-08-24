@@ -1,27 +1,19 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grex: 1.4.2 -> 1.4.4
-Date: Thu, 24 Aug 2023 18:22:55 +0000
-Message-ID: <251182.rc1304707974@nixpkgs.nixlore.dev>
-In-Reply-To: <251182.patch.2ab60c5d2948@nixpkgs.nixlore.dev>
-References: <251182@nixpkgs.nixlore.dev> <251182.patch.2ab60c5d2948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.151.0 -> 0.153.0
+Date: Thu, 24 Aug 2023 18:25:54 +0000
+Message-ID: <251196.c1692206874@nixpkgs.nixlore.dev>
+In-Reply-To: <251196@nixpkgs.nixlore.dev>
+References: <251196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251182#discussion_r1304707974
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251196#issuecomment-1692206874
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/grex/default.nix b/pkgs/tools/misc/grex/default.nix
-> @@ -27,7 +27,9 @@ rustPlatform.buildRustPackage rec {
->    meta = with lib; {
->      description = "A command-line tool for generating regular expressions from user-provided test cases";
->      homepage = "https://github.com/pemistahl/grex";
-> +    changelog = "https://github.com/pemistahl/grex/releases/tag/v${version}";
->      license = licenses.asl20;
-> -    maintainers = with maintainers; [ SuperSandro2000 ];
-> +    mainProgram = "weggli";
+Result of `nixpkgs-review pr 251196` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    mainProgram = "grex";
-```
+  1 package built:
+
+- eksctl
