@@ -1,35 +1,23 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otc-auth: init at 2.0.3
-Date: Thu, 24 Aug 2023 21:53:59 +0000
-Message-ID: <251125.rc1304910555@nixpkgs.nixlore.dev>
-In-Reply-To: <251125.patch.7baec19b10da@nixpkgs.nixlore.dev>
-References: <251125@nixpkgs.nixlore.dev> <251125.patch.7baec19b10da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pylitterbot: 2023.4.5 -> 2023.4.6
+Date: Thu, 24 Aug 2023 21:54:06 +0000
+Message-ID: <251236.c1692465279@nixpkgs.nixlore.dev>
+In-Reply-To: <251236@nixpkgs.nixlore.dev>
+References: <251236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251125#discussion_r1304910555
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251236#issuecomment-1692465279
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/otc-auth/default.nix b/pkgs/tools/admin/otc-auth/default.nix
-> @@ -0,0 +1,31 @@
-> +{ pkgs, lib, buildGoModule, fetchFromGitHub }:
-> +
-> +buildGoModule rec {
-> +  pname = "otc-auth";
-> +  version = "2.0.3";
-> +
-> +  src = pkgs.fetchFromGitHub {
+Result of `nixpkgs-review pr 251236` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-{ lib, buildGoModule, fetchFromGitHub }:
+  5 packages built:
 
-buildGoModule rec {
-  pname = "otc-auth";
-  version = "2.0.3";
-
-  src = fetchFromGitHub {
-```
-
-For packages, you need to explicitly add each dependencies in the imports without referencing pkgs.
+- home-assistant-component-tests.litterrobot
+- python310Packages.pylitterbot
+- python310Packages.pylitterbot.dist
+- python311Packages.pylitterbot
+- python311Packages.pylitterbot.dist
