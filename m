@@ -1,40 +1,39 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devede: 4.16.0 -> 4.17.0
-Date: Thu, 24 Aug 2023 09:05:23 +0000
-Message-ID: <251124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devede: 4.16.0 -> 4.17.0
+Date: Thu, 24 Aug 2023 09:05:24 +0000
+Message-ID: <251124.patch.91b3c70278b8@nixpkgs.nixlore.dev>
+In-Reply-To: <251124@nixpkgs.nixlore.dev>
+References: <251124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251124/commits/91b3c70278b83fa1e412945a5196d1a6336ff4fd
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.com/rastersoft/devedeng/-/tags/4.17.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251124
-base-commit: 4fb9aeae230dab04d951a2f380b82f1e0584e6e6
+ pkgs/applications/video/devede/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/devede/default.nix b/pkgs/applications/video/devede/default.nix
+index 800edd4792cc0..22689e27d6e9a 100644
+--- a/pkgs/applications/video/devede/default.nix
++++ b/pkgs/applications/video/devede/default.nix
+@@ -5,14 +5,14 @@ let
+   inherit (python3Packages) dbus-python buildPythonApplication pygobject3 urllib3 setuptools;
+ in buildPythonApplication rec {
+   pname = "devede";
+-  version = "4.16.0";
++  version = "4.17.0";
+   namePrefix = "";
+ 
+   src = fetchFromGitLab {
+     owner = "rastersoft";
+     repo = "devedeng";
+     rev = version;
+-    sha256 = "1xb7acjphvn4ya8fgjsvag5gzi9a6c2famfl0ffr8nhb9y8ig9mg";
++    sha256 = "sha256-CdntdD5DRA/eXTBRBRszkbYFeFxj+0odb8XHkAFdobU=";
+   };
+ 
+   nativeBuildInputs = [
