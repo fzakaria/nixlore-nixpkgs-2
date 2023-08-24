@@ -1,59 +1,69 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python310Packages.mip: add missing build dependencies
-Date: Thu, 24 Aug 2023 21:39:36 +0000
-Message-ID: <251240.patch.2256a546b1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python310Packages.proxy-py: remove setuptools-scm-git-archive dependency
+Date: Thu, 24 Aug 2023 21:39:37 +0000
+Message-ID: <251240.patch.b4c7f18e214d@nixpkgs.nixlore.dev>
 In-Reply-To: <251240@nixpkgs.nixlore.dev>
 References: <251240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/2256a546b1d5146c91d01d3dc85093af94ae2f6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/b4c7f18e214d0eecdcb2f4fe690e0abec77c0170
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mip/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ .../python-modules/proxy-py/default.nix       | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mip/default.nix b/pkgs/development/python-modules/mip/default.nix
-index e7ba8740cbbfc..db2786915b568 100644
---- a/pkgs/development/python-modules/mip/default.nix
-+++ b/pkgs/development/python-modules/mip/default.nix
-@@ -8,6 +8,9 @@
- , numpy
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/proxy-py/default.nix b/pkgs/development/python-modules/proxy-py/default.nix
+index 911637bf85055..7c88211f5d276 100644
+--- a/pkgs/development/python-modules/proxy-py/default.nix
++++ b/pkgs/development/python-modules/proxy-py/default.nix
+@@ -3,6 +3,7 @@
+ , bash
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , gnumake
+ , httpx
+ , openssl
+@@ -13,6 +14,7 @@
  , pythonOlder
-+, setuptools
-+, setuptools-scm
+ , setuptools-scm
+ , typing-extensions
 +, wheel
- , gurobi
- , gurobipy
- # Enable support for the commercial Gurobi solver (requires a license)
-@@ -20,9 +23,9 @@
+ }:
+ 
  buildPythonPackage rec {
-   pname = "mip";
-   version = "1.15.0";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
--  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -30,7 +33,14 @@ buildPythonPackage rec {
+@@ -29,6 +31,22 @@ buildPythonPackage rec {
+     hash = "sha256-dA7a9RicBFCSf6IoGX/CdvI8x/xMOFfNtyuvFn9YmHI=";
    };
  
-   nativeCheckInputs = [ matplotlib networkx numpy pytestCheckHook ];
--  nativeBuildInputs = [ dos2unix ];
-+
-+  nativeBuildInputs = [
-+    dos2unix
-+    setuptools
-+    setuptools-scm
-+    wheel
++  patches = [
++    # this patch is so that the one following it applies cleanly
++    # https://github.com/abhinavsingh/proxy.py/pull/1209
++    (fetchpatch {
++      name = "update-build-dependencies.patch";
++      url = "https://github.com/abhinavsingh/proxy.py/commit/2e535360ce5ed9734f2c00dc6aefe5ebd281cea5.patch";
++      hash = "sha256-eR3R4M7jwQMnY5ob0V6G71jXcrkV7YZvo1JOUG4gnrY=";
++    })
++    # https://github.com/abhinavsingh/proxy.py/pull/1345
++    (fetchpatch {
++      name = "remove-setuptools-scm-git-archive-dependency.patch";
++      url = "https://github.com/abhinavsingh/proxy.py/commit/027bfa6b912745f588d272f1a1082f6ca416f815.patch";
++      hash = "sha256-O2LlSrSrB3u2McAZRY+KviuU7Hv1tOuf0n+D/H4BWvI=";
++    })
 +  ];
 +
+   postPatch = ''
+     substituteInPlace Makefile \
+     --replace "SHELL := /bin/bash" "SHELL := ${bash}/bin/bash"
+@@ -40,6 +58,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     setuptools-scm
++    wheel
+   ];
+ 
    propagatedBuildInputs = [
-     cffi
-   ] ++ lib.optionals gurobiSupport ([
