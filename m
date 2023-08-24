@@ -1,47 +1,34 @@
-From: "zzzsyyy" <me@zzzsy.top>
+From: "sinanmohd" <sinanmohd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dae: add confgFile option
-Date: Thu, 24 Aug 2023 13:00:01 +0000
-Message-ID: <251161.patch.3469c234d561@nixpkgs.nixlore.dev>
-In-Reply-To: <251161@nixpkgs.nixlore.dev>
-References: <251161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/seatd: init
+Date: Thu, 24 Aug 2023 13:00:59 +0000
+Message-ID: <251162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251161/commits/3469c234d561bf4ba6134fdb907362aca127d29e
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162
+X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/dae.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/dae.nix b/nixos/modules/services/networking/dae.nix
-index 231c555b33030..84189b71e34b0 100644
---- a/nixos/modules/services/networking/dae.nix
-+++ b/nixos/modules/services/networking/dae.nix
-@@ -9,12 +9,24 @@ in
-     services.dae = {
-       enable = lib.options.mkEnableOption (lib.mdDoc "the dae service");
-       package = lib.mkPackageOptionMD pkgs "dae" { };
-+      configFile = lib.mkOption {
-+        type = lib.types.path;
-+        default = "/etc/dae/config.dae";
-+        example = "/path/to/your/config.dae";
-+        description = lib.mdDoc ''
-+          The path of dae config file, end with `.dae`.
-+        '';
-+      };
-     };
-   };
- 
-   config = lib.mkIf config.services.dae.enable {
-     networking.firewall.allowedTCPPorts = [ 12345 ];
-     networking.firewall.allowedUDPPorts = [ 12345 ];
-+    environment.etc."dae/config.dae" = {
-+      mode = "0400";
-+      source = cfg.configFile;
-+    };
- 
-     systemd.services.dae = {
-       unitConfig = {
+add support for the seatd daemon, this allows wayland compositors like
+hyprland, dwl, river, and sway to be ran without root privileges and polkit
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251162
+base-commit: dc0d53b05443cd66dd242ddd972bac74a58f60ee
