@@ -1,48 +1,40 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OpenRGB systemd service conflicts with user-level configurations
-Date: Thu, 24 Aug 2023 20:40:45 +0000
-Message-ID: <251220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xml2: add install check
+Date: Thu, 24 Aug 2023 20:41:04 +0000
+Message-ID: <251221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251220
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251221
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The systemd service that is created when installing the package results in conflicts with the user-level instance of OpenRGB, notably when adding additional lights results in the system service not loading in those devices and thus, not taking any changes that the user instance of OpenRGB makes. In my case in particular, I was trying to add my LED lights that are being controlled by WLED (which supports the E1.31 protocol). What I did to get it working was running OpenRGB in sudo and adding the devices there and then restarting the systemd service.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install and run OpenRGB as a user
-2. Add a new device such as a E1.31 device
-3. Hit the rescan hardware, notice that none of the devices that were added (except for those built onto the computer) appear in the devices list.
+Add some install checks for xml2.
 
-### Expected behavior
-Any changes that I make to the user level of OpenRGB should be updated onto the systemd service side, so that it can properly detect new E1.31 devices.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context/Possible Solution
-One suggestion I think would fix this issue in particular is adding a configuration option for `hardware.openrgb` that allows the user to directly add in the devices, notably in this case, devices that use the E1.31 protocol (like WLED). Or if that doesn't work, maybe a system-link of the system-wide configurations to the relevant user configuration path.
-
-### Notify maintainers
-@jonringer
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.45, NixOS, 23.11 (Tapir), 23.11.20230813.100a155`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/h6vj301ddz8gfs48qlw4k2zcif40dssi-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/251220
+GitHub: https://github.com/NixOS/nixpkgs/pull/251221
+base-commit: 215bb5e069a00b8c64122ae4dbd3d7ad0132c4c5
