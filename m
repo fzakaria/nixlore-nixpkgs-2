@@ -1,23 +1,21 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking issue: mesa on darwin
-Date: Thu, 24 Aug 2023 22:48:26 +0000
-Message-ID: <233265.c1692512270@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2023 23:36:39 +0000
+Message-ID: <233265.c1692547513@nixpkgs.nixlore.dev>
 In-Reply-To: <233265@nixpkgs.nixlore.dev>
 References: <233265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233265#issuecomment-1692512270
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233265#issuecomment-1692547513
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to go the opposite direction and enable mesa on darwin again. There are quite a few packages that depend on this, I'm specifically looking at python packages that do rendering with libGL and rely on pyglet, moderngl or screeninfo for that. Granted those are marked broken on darwin right now as well, but I would like to fix that, and if mesa is removed from nixpkgs, that would bar me from doing that work.
+Those packages don’t require Mesa. They support Darwin upstream and should be able to link against the system OpenGL.framework. I was able to build moderngl and pyglet but not screeninfo using the patch I linked in my previous reply. See below for details.
 
-I'm uncertain if it's easily possible to build libGL for darwin separately, but that might be useful in its own right.
+Note: Darwin was added to `meta.platforms` and removed from `meta.broken` as necessary.
 
-@yu-re-ka you meantioned in the other ticket:
-
->  I even created a hack that would have made mesa 23.1 build on darwin
-
-do you still have the code for that?
+* moderngl: Make libGLX conditional on platform. Add the ApplicationsServices framework to the `buildInputs` of glcontext (a dependency) and make libGLX conditional.
+* pyglet: Modify `load_library` to be appropriate for Darwin.
+* screeninfo: Requires Cython, but it won’t build once that’s added to `buildInputs` on Darwin because it also requires pyobjc-framework-Cocoa (see #101360 and #105156).
