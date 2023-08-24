@@ -1,25 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Caddyfile gets created differently in unstable compared to 23.05
-Date: Wed, 23 Aug 2023 22:44:29 +0000
-Message-ID: <249698.c1690741045@nixpkgs.nixlore.dev>
-In-Reply-To: <249698@nixpkgs.nixlore.dev>
-References: <249698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs: support unlocking in systemd-based stage1
+Date: Thu, 24 Aug 2023 00:39:00 +0000
+Message-ID: <249556.c1690818705@nixpkgs.nixlore.dev>
+In-Reply-To: <249556@nixpkgs.nixlore.dev>
+References: <249556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249698#issuecomment-1690741045
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249556#issuecomment-1690818705
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I am not sure whether this is a general issue deep in the merging order of the nixos module system when using `disabledModules`, I at least know how to workaround it.
-
-You can simply force the order via
-```nix
-services.caddy.extraConfig = lib.mkBefore (builtins.readFile ./extra-caddy.conf);
-```
-for now.
-
-I'll probably file an PR tomorrow or so that fixes this in the caddy module itself by using `lib.mkAfter` in https://github.com/NixOS/nixpkgs/blob/49f76fea56b505da7837466b7e54ffddea9dcd06/nixos/modules/services/web-servers/caddy/default.nix#L343
-
-Very interesting issue/edge case. Thanks for reporting!
+I'm confused at how the test fails. Unlike the non-systemd initramfs encrypted bcachefs root test and all the other tests (even with systemd initramfs), waiting for `local-fs.target` doesn't seem to result in `/boot` being mounted. Adding a `wait_for_unit("boot.mount")` or `wait_for_unit("local-fs-pre.target")` fixes it for some reason.
