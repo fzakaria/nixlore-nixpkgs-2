@@ -1,23 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiobafi6: 0.8.2 -> 0.9.0
-Date: Thu, 24 Aug 2023 21:42:05 +0000
-Message-ID: <251233.c1692451139@nixpkgs.nixlore.dev>
-In-Reply-To: <251233@nixpkgs.nixlore.dev>
-References: <251233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark: init at unstable-2023-08-22
+Date: Thu, 24 Aug 2023 21:43:53 +0000
+Message-ID: <251208.rc1304901022@nixpkgs.nixlore.dev>
+In-Reply-To: <251208.patch.abefa4c7d307@nixpkgs.nixlore.dev>
+References: <251208@nixpkgs.nixlore.dev> <251208.patch.abefa4c7d307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251233#issuecomment-1692451139
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251208#discussion_r1304901022
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/audio/bark/default.nix b/pkgs/tools/audio/bark/default.nix
+> @@ -0,0 +1,29 @@
+> +{ rustPlatform
+> +, fetchFromGitHub
+> +, lib
+> +, pkg-config
+> +, alsa-lib
+> +, speexdsp
+> +}:
+> +rustPlatform.buildRustPackage {
 
-  5 packages built:
+```suggestion
+{ lib
+, rustPlatform
+, fetchFromGitHub
+, pkg-config
+, alsa-lib
+, speexdsp
+}:
 
-- home-assistant-component-tests.baf
-- python310Packages.aiobafi6
-- python310Packages.aiobafi6.dist
-- python311Packages.aiobafi6
-- python311Packages.aiobafi6.dist
+rustPlatform.buildRustPackage {
+```
+
+According to coding convention, lib should come first.
+
+> Arguments should be listed in the order they are used, with the exception of lib, which always goes first.
+
+See https://ryantm.github.io/nixpkgs/contributing/coding-conventions/
