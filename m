@@ -1,60 +1,47 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python310Packages.gpytorch: integrate setuptools-scm build dependency
-Date: Thu, 24 Aug 2023 21:39:44 +0000
-Message-ID: <251240.patch.403855076d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python310Packages.reproject: add missing build dependencies and relax constraints
+Date: Thu, 24 Aug 2023 21:39:45 +0000
+Message-ID: <251240.patch.f3cd67809a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <251240@nixpkgs.nixlore.dev>
 References: <251240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/403855076d46324af592765cbb1727fb1b37474f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/f3cd67809a2a18019f2a2a37ffd2f3fcec3a5858
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gpytorch/default.nix          | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/reproject/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/gpytorch/default.nix b/pkgs/development/python-modules/gpytorch/default.nix
-index 74d85d801f699..1fea3699d9f54 100644
---- a/pkgs/development/python-modules/gpytorch/default.nix
-+++ b/pkgs/development/python-modules/gpytorch/default.nix
-@@ -3,6 +3,9 @@
- , fetchFromGitHub
- , linear_operator
- , scikit-learn
-+, setuptools
-+, setuptools-scm
-+, wheel
- , torch
+diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
+index 3baf811140f91..00060c08bc2ed 100644
+--- a/pkgs/development/python-modules/reproject/default.nix
++++ b/pkgs/development/python-modules/reproject/default.nix
+@@ -6,6 +6,7 @@
+ , cython
+ , fetchPypi
+ , numpy
++, oldest-supported-numpy
+ , pytest-astropy
  , pytestCheckHook
- }:
-@@ -19,10 +22,13 @@ buildPythonPackage rec {
-     hash = "sha256-cpkfjx5G/4duL1Rr4nkHTHi03TDcYbcx3bKP2Ny7Ijo=";
+ , pythonOlder
+@@ -25,9 +26,16 @@ buildPythonPackage rec {
+     hash = "sha256-OKxPPKcVVrEVUGR8Zaphn7ur9HOuqQKa9gnMo2RQQME=";
    };
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'find_version("gpytorch", "version.py")' \"$version\"
--  '';
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "cython==" "cython>="
++  '';
 +
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+    wheel
-+  ];
- 
-   propagatedBuildInputs = [
-     linear_operator
-@@ -33,7 +39,9 @@ buildPythonPackage rec {
-   checkInputs = [
-     pytestCheckHook
+   nativeBuildInputs = [
+     astropy-extension-helpers
+     cython
++    numpy
++    oldest-supported-numpy
+     setuptools-scm
    ];
-+
-   pythonImportsCheck = [ "gpytorch" ];
-+
-   disabledTests = [
-     # AssertionError on number of warnings emitted
-     "test_deprecated_methods"
+ 
