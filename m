@@ -1,25 +1,23 @@
-From: "Mano-lemm" <Mano-lemm@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gosu-lang
-Date: Thu, 24 Aug 2023 07:59:17 +0000
-Message-ID: <251117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/restic: add wrapper scripts that set parameters for backup
+Date: Thu, 24 Aug 2023 08:00:17 +0000
+Message-ID: <251062.r1592975402@nixpkgs.nixlore.dev>
+In-Reply-To: <251062@nixpkgs.nixlore.dev>
+References: <251062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251117
-X-GitHub-Login: Mano-lemm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251062#pullrequestreview-1592975402
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Gosu is a JVM based programming language**
+Changes requested.
 
->Gosu is a pragmatic programming language for the JVM. It has been designed with Java developers in mind by providing a set of features that allow them to be more productive without sacrificing the benefits of Java's simple syntax and type-safety. Gosu is an object oriented language with a sprinkle of functional programming features.
+First, thanks for your work and changes!
 
-**Metadata**
+As @MinerSebas I also had to wrap my head around those changes until I understood their impact. Thus, I would also ask for some additional documentation for this feature, as it populates the environment with new custom `restic-${repository}` commands. A mention could also be placed in the changelog for the next NixOS release.
 
-* homepage URL: https://gosu-lang.github.io/
-* source URL: https://github.com/gosu-lang/gosu-lang
-* license:  Apache-2.0 license
-* platforms: JVM
+However, I welcome those commands as before I had to inspect the created systemd unit and rebuild the needed restic command for manual resitc tasks.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251117
+But for the sake of a clean `$PATH`, maybe you should consider adding an option to enable or disable this feature for each backup, `services.restic.backups.<name>.createWrapper` or some better fitting name.
