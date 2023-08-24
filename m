@@ -1,27 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grex: 1.4.2 -> 1.4.4
-Date: Thu, 24 Aug 2023 22:39:26 +0000
-Message-ID: <251182.rc1304940431@nixpkgs.nixlore.dev>
-In-Reply-To: <251182.rc1304889165@nixpkgs.nixlore.dev>
-References: <251182@nixpkgs.nixlore.dev> <251182.rc1304889165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.griffe: 0.34.0 -> 0.35.0
+Date: Thu, 24 Aug 2023 22:40:50 +0000
+Message-ID: <251226.merged.1692916850@nixpkgs.nixlore.dev>
+In-Reply-To: <251226@nixpkgs.nixlore.dev>
+References: <251226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251182#discussion_r1304940431
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251226
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/grex/default.nix b/pkgs/tools/misc/grex/default.nix
-> @@ -6,16 +6,16 @@
-> [...]
->  rustPlatform.buildRustPackage rec {
->    pname = "grex";
-> -  version = "1.4.2";
-> +  version = "1.4.4";
->  
->    src = fetchFromGitHub {
->      owner = "pemistahl";
->      repo = pname;
-
-Done.
+Merged into master as bfbefae6e702e2dae6c9da16297be1519c4c7de3.
