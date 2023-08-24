@@ -1,22 +1,17 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gpt4all: init at 2.6.1
-Date: Thu, 24 Aug 2023 07:45:16 +0000
-Message-ID: <249553.c1691177844@nixpkgs.nixlore.dev>
-In-Reply-To: <249553@nixpkgs.nixlore.dev>
-References: <249553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: 2.3.5 -> 2.3.6
+Date: Thu, 24 Aug 2023 07:46:53 +0000
+Message-ID: <249313.r1592984041@nixpkgs.nixlore.dev>
+In-Reply-To: <249313@nixpkgs.nixlore.dev>
+References: <249313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249553#issuecomment-1691177844
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249313#pullrequestreview-1592984041
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python310Packages.gpt4all
-- python310Packages.gpt4all.dist
-- python311Packages.gpt4all
-- python311Packages.gpt4all.dist
+Reviewed-by: bfortz <bfortz@users.noreply.github.com>
