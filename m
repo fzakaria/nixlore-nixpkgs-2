@@ -1,15 +1,26 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron: updates
-Date: Thu, 24 Aug 2023 12:09:14 +0000
-Message-ID: <251152.c1691556666@nixpkgs.nixlore.dev>
-In-Reply-To: <251152@nixpkgs.nixlore.dev>
-References: <251152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: enable experimental features
+Date: Thu, 24 Aug 2023 12:17:40 +0000
+Message-ID: <251115.c1691568519@nixpkgs.nixlore.dev>
+In-Reply-To: <251115@nixpkgs.nixlore.dev>
+References: <251115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251152#issuecomment-1691556666
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251115#issuecomment-1691568519
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nit: if you can, make the updates and the new electron version two separate commits.
+> I do understand your point, but it's more beneficial to allow users to benefit from the binary cache if they have to rely on rebuilds to make the program functional.
+
+An "interesting use case", you say? ◉_◉
+
+How many of them you believe are needed?
+
+- experimental
+- hyprland
+- both
+- none 
+
+I particularly prefer a fat, all-batteries-included as default.
