@@ -1,17 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Thu, 24 Aug 2023 12:10:18 +0000
-Message-ID: <247766.c1691558142@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages.hahomematic: 2023.7.3 -> 2023.8.2
+Date: Thu, 24 Aug 2023 12:17:58 +0000
+Message-ID: <247885.c1691568973@nixpkgs.nixlore.dev>
+In-Reply-To: <247885@nixpkgs.nixlore.dev>
+References: <247885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1691558142
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247885#issuecomment-1691568973
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [gnome-shell-extensions patch](https://github.com/NixOS/nixpkgs/blob/468cb5980b56d348979488a74a9b5de638400160/pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gmenu.patch) no longer applies, according to [*Port Extensions to GNOME Shell 45*](https://gjs.guide/extensions/upgrading/gnome-shell-45.html#esm) a trivial rebase won't work in theory?
+Result of `nixpkgs-review pr 247885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Edit: Pushed a seem-to-work fix.
+  2 packages built:
+
+- python311Packages.hahomematic
+- python311Packages.hahomematic.dist
