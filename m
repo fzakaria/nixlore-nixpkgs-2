@@ -1,23 +1,31 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: enable experimental features
-Date: Thu, 24 Aug 2023 11:24:17 +0000
-Message-ID: <251115.c1691496080@nixpkgs.nixlore.dev>
-In-Reply-To: <251115@nixpkgs.nixlore.dev>
-References: <251115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-for-linux: 1.3.2 -> 1.3.8
+Date: Thu, 24 Aug 2023 11:24:19 +0000
+Message-ID: <251137.rc1304182127@nixpkgs.nixlore.dev>
+In-Reply-To: <251137.patch.126992bb33f9@nixpkgs.nixlore.dev>
+References: <251137@nixpkgs.nixlore.dev> <251137.patch.126992bb33f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251115#issuecomment-1691496080
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251137#discussion_r1304182127
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Each and every user is free to use the `.override { . . . }` design pattern.
-> 
-> Also, it would be ridiculous to create a new "package" (i.e. entry on `top-level/all-packages.nix`) for each 2^19 Boolean flag combinations of this single package.
-> 
-> Just create two or at most three entries for the most common and/or interesting use cases and the rest is left as an exercise to the user.
+> diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+> @@ -81,6 +81,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/teams-for-linux --version | grep -F "${version}" >/dev/null
+> +  '';
+> +
 
-The original idea was that the removal of waybar-hyprland was irreplaceable without a custom patch phase and a rebuild for every Hyprland user whenever waybar's source got bumped. I do understand your point, but it's more beneficial to allow users to benefit from the binary cache if they have to rely on rebuilds to make the program functional.
+Should we just use `testers.testVersion` instead if we really want to add this?
 
-The implementation of waybar-experimental is more logical as *experimental* patches are something any user might want to access regardless of their compositor, so I think the experimentalPatches warranting its own package is valid.
+```suggestion
+  passthru.tests.version = testers.testVersion { package = teams-for-linux; };
+
+```
