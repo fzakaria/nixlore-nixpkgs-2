@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] terraform-providers.aiven: 4.8.0 -> 4.8.2
-Date: Thu, 24 Aug 2023 03:25:55 +0000
-Message-ID: <251084.patch.3b7e5fa49fcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] terraform-providers.buildkite: 0.25.0 -> 0.25.1
+Date: Thu, 24 Aug 2023 03:25:56 +0000
+Message-ID: <251084.patch.cefa97d30244@nixpkgs.nixlore.dev>
 In-Reply-To: <251084@nixpkgs.nixlore.dev>
 References: <251084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251084/commits/3b7e5fa49fcc4305db55a91ff0cb4c5838ec9f53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251084/commits/cefa97d3024424e1561137e0779aa3c5d2f6646c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1a2c4c7509ee1..936e34fb50651 100644
+index 936e34fb50651..8ca7306b4567c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -28,13 +28,13 @@
-     "vendorHash": "sha256-jK7JuARpoxq7hvq5+vTtUwcYot0YqlOZdtDwq4IqKvk="
+@@ -182,13 +182,13 @@
+     "vendorHash": "sha256-/dOiXO2aPkuZaFiwv/6AXJdIADgx8T7eOwvJfBBoqg8="
    },
-   "aiven": {
--    "hash": "sha256-Nm5flY+BN9PpQY+4LyohFwDfdEPxfVpT/rkfn8aLQyI=",
-+    "hash": "sha256-3agD22viTP+yntNg2nyYi5OpknXnfI2Jk/xEcvXgia8=",
-     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
-     "owner": "aiven",
-     "repo": "terraform-provider-aiven",
--    "rev": "v4.8.0",
-+    "rev": "v4.8.2",
+   "buildkite": {
+-    "hash": "sha256-nDJ4XsWvielQYqShBav7g/pZyDcU0jqgemXUqaNJHnA=",
++    "hash": "sha256-xojTeS+p9XG+wO9thmrSOWrizF56FCg+nwRBdaXqr/4=",
+     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
+     "owner": "buildkite",
+     "repo": "terraform-provider-buildkite",
+-    "rev": "v0.25.0",
++    "rev": "v0.25.1",
      "spdx": "MIT",
--    "vendorHash": "sha256-eScN0by/rnCf4+p4g3yhz2kJRyfFyqlVi+0MJXPdzKw="
-+    "vendorHash": "sha256-sVPby/MLAgU7DfBDACqxvkLWblBhisHcUaoOgR3fMaM="
+-    "vendorHash": "sha256-C/jT+vcZat8UHXgOhtj+gyl8ttCEb564byp/npI2Ei8="
++    "vendorHash": "sha256-V2BsVBhtdPOT9iseWPhPTOrUe4iMhq4YUiBWd0ne5Xg="
    },
-   "akamai": {
-     "hash": "sha256-LGgZF2/YCYpoDOSu0UeuPqK9wGXrvPQE4WUGGS0sx30=",
+   "checkly": {
+     "hash": "sha256-tOTrAi6hd4HFbHAj0p/LTYdxQl1R1WuQ9L4hzqmDVqI=",
