@@ -1,39 +1,50 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "QJoly" <github@thoughtless.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terragrunt: 0.48.6 -> 0.50.6
-Date: Thu, 24 Aug 2023 07:23:14 +0000
-Message-ID: <251106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terragrunt: 0.48.6 -> 0.50.6
+Date: Thu, 24 Aug 2023 07:23:15 +0000
+Message-ID: <251106.patch.3c199b9eb3ec@nixpkgs.nixlore.dev>
+In-Reply-To: <251106@nixpkgs.nixlore.dev>
+References: <251106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251106/commits/3c199b9eb3eca84c5d0fe6c88e8bae37b220087a
 X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Full changelog: https://github.com/gruntwork-io/terragrunt/compare/v0.48.6...v0.50.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251106
-base-commit: 7c137ef87f47e4e24022736a201a0d7b6460422d
+ .../networking/cluster/terragrunt/default.nix             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+index 940d6bf2afbe2..cfc92f26953f8 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/default.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
+@@ -5,23 +5,23 @@
+ 
+ buildGoModule rec {
+   pname = "terragrunt";
+-  version = "0.48.6";
++  version = "0.50.6";
+ 
+   src = fetchFromGitHub {
+     owner = "gruntwork-io";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pvDZfKITFrhtLnewAhRGjwu45zj2q3usNSr9U2xb52Y=";
++    hash = "sha256-h6Qz27zWAN0mxDok2dpxlE0qLP2ECwMjiCZxg+9T/dw=";
+   };
+ 
+-  vendorHash = "sha256-5Umoqi2D6iUk2Ut7YB/nmkOyA6Rx2qFhy/ZbfqoX5qA=";
++  vendorHash = "sha256-ZpLQcWi3qYTsy6BUZbHFFmhWG6CWqcb/NuzPLOUtKfs=";
+ 
+   doCheck = false;
+ 
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.VERSION=v${version}"
++    "-X github.com/gruntwork-io/go-commons/version.Version=v${version}"
+   ];
+ 
+   doInstallCheck = true;
