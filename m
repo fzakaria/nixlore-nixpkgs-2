@@ -1,27 +1,16 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libretranslate: init
-Date: Wed, 23 Aug 2023 21:59:14 +0000
-Message-ID: <243050.rc1303583349@nixpkgs.nixlore.dev>
-In-Reply-To: <243050.rc1261060450@nixpkgs.nixlore.dev>
-References: <243050@nixpkgs.nixlore.dev> <243050.rc1261060450@nixpkgs.nixlore.dev>
+Subject: Re: switch-to-configuration tries to stop .mount units and fails
+Date: Thu, 24 Aug 2023 07:36:01 +0000
+Message-ID: <242737.c1691164022@nixpkgs.nixlore.dev>
+In-Reply-To: <242737@nixpkgs.nixlore.dev>
+References: <242737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243050#discussion_r1303583349
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242737#issuecomment-1691164022
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/libretranslate.nix b/nixos/modules/services/web-apps/libretranslate.nix
-> @@ -0,0 +1,203 @@
-> [...]
-> +        ExecStart = ''
-> +          ${cfg.package}/bin/libretranslate \
-> +            --host ${cfg.host} \
-> +            --port ${toString cfg.port} \
-> +            ${lib.optionalString cfg.enableApiKeys "--api-keys"} \
-> +            ${lib.optionalString cfg.disableWebUI "--disable-web-ui"} \
-> +            ${lib.optionalString cfg.updateModels "--update-models"} \
-> +            ${lib.optionalString (cfg.threads != null) "--threads ${toString cfg.threads}"} \
-
-If this app uses GNU style arguments, maybe using [`lib.cli.toGNUCommandLineShell`](https://github.com/NixOS/nixpkgs/blob/master/lib/cli.nix) could be a viable solution? Type seems to be `with types; attrsOf str`
+Unfortunately, you are correct. I do have a fix in the pipeline though.
+#250316 improves the handling of mount units (`systemd.units.mounts`) and I plan to adapt this to fstab mounts as well (`fileSystems`). This is currently being blocked by the fstab parser not having any tests but I plan on writing them. Will keep this issue in mind.
