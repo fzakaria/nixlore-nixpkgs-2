@@ -1,42 +1,36 @@
-From: "ARizzo35" <ARizzo35@users.noreply.github.com>
+From: "Adam Rizkalla" <adam@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux-wifi-hotspot: remove TKIP usage in create_ap
-Date: Thu, 24 Aug 2023 16:20:34 +0000
-Message-ID: <251191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux-wifi-hotspot: remove TKIP usage in create_ap
+Date: Thu, 24 Aug 2023 16:20:35 +0000
+Message-ID: <251191.patch.931a0544bf5a@nixpkgs.nixlore.dev>
+In-Reply-To: <251191@nixpkgs.nixlore.dev>
+References: <251191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251191/commits/931a0544bf5ad31b5a56047fd743faf79f9e3c4f
 X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since [TKIP is now deprecated in hostapd](https://github.com/NixOS/nixpkgs/commit/4bec3f204362fa22a0740c8a572ffef3b322596d), the `create_ap` script in `linux-wifi-hotspot` needs to be updated to not use it.
-
-## Things done
-
-Changes were built and tested on aarch64-linux.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251191
-base-commit: fa08e1934440b6d934a0613f2e718de1ba96cfa8
+ pkgs/os-specific/linux/linux-wifi-hotspot/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix b/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix
+index 471882ae1b42a..d491eea46ecd1 100644
+--- a/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix
++++ b/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix
+@@ -61,6 +61,13 @@ stdenv.mkDerivation rec {
+       --replace "/usr" "$out"
+   '';
+ 
++  # Since TKIP is deprecated in hostapd, we need to modify create_ap to not use it
++  # See: https://github.com/NixOS/nixpkgs/commit/4bec3f204362fa22a0740c8a572ffef3b322596d
++  preBuild = ''
++    substituteInPlace ./src/scripts/create_ap \
++      --replace "wpa_pairwise=TKIP CCMP" "wpa_pairwise=CCMP"
++  '';
++
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
+   ];
