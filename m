@@ -1,25 +1,25 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] llvmPackages_15.libcxxabi: fix build on Darwin
-Date: Thu, 24 Aug 2023 22:48:51 +0000
-Message-ID: <251255.patch.314584b22233@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] llvmPackages_16.libcxxabi: fix build on Darwin
+Date: Thu, 24 Aug 2023 22:48:52 +0000
+Message-ID: <251255.patch.adc89508566c@nixpkgs.nixlore.dev>
 In-Reply-To: <251255@nixpkgs.nixlore.dev>
 References: <251255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251255/commits/314584b22233b75823b708474bc325d9e2051f42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251255/commits/adc89508566c013f02ede4c8b78b3df61c3eedb6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/15/libcxxabi/default.nix | 3 +--
+ pkgs/development/compilers/llvm/16/libcxxabi/default.nix | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
 index 692a0256e901a..ec61918e341ad 100644
---- a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
-+++ b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+--- a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
++++ b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
 @@ -68,8 +68,7 @@ stdenv.mkDerivation rec {
    ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
      "-DLLVM_ENABLE_LIBCXX=ON"
