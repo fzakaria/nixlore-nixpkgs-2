@@ -1,17 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] miniflux: 2.0.46 -> 2.0.47
-Date: Thu, 24 Aug 2023 13:16:12 +0000
-Message-ID: <250948.c1691656626@nixpkgs.nixlore.dev>
-In-Reply-To: <250948@nixpkgs.nixlore.dev>
-References: <250948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] retool: init at unstable-2023-08-24
+Date: Thu, 24 Aug 2023 13:27:07 +0000
+Message-ID: <251042.rc1304324196@nixpkgs.nixlore.dev>
+In-Reply-To: <251042.rc1304173200@nixpkgs.nixlore.dev>
+References: <251042@nixpkgs.nixlore.dev> <251042.rc1304173200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250948#issuecomment-1691656626
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251042#discussion_r1304324196
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash your 4 commits into a single one titled `miniflux: 2.0.46 -> 2.0.47`.
+> diff --git a/pkgs/applications/misc/retool/default.nix b/pkgs/applications/misc/retool/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    repo = "retool";
+> +    rev =  "d8acdb960d35b5a6b01d7dc66b7e40b3ec451301";
+> +    hash = "sha256-6y/7RR7O2xYKXdxaFtkRfnSlwygp/LRDUozUJo6ue7s=";
+> +  };
+> +
+> +  patches = [
+> +    # pythonRelaxDepsHook will not work in this package until
+> +    # https://github.com/NixOS/nixpkgs/pull/248516 hits master
 
-See [`CONTRIBUTING.md#commit-conventions`](https://github.com/NixOS/nixpkgs/blob/8f90b41f081c34cf0631304b9e6fb0b986bfae45/CONTRIBUTING.md#commit-conventions)
+I will merge it because I will be in vacations for 2 weeks. Once I got back I can fix this.
