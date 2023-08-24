@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] Clean up contributing documentation
-Date: Wed, 23 Aug 2023 07:38:16 +0000
-Message-ID: <245243.c1689444492@nixpkgs.nixlore.dev>
-In-Reply-To: <245243@nixpkgs.nixlore.dev>
-References: <245243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jupyter-console: expose as a tool for launching kernels
+Date: Thu, 24 Aug 2023 02:55:51 +0000
+Message-ID: <245340.c1690914656@nixpkgs.nixlore.dev>
+In-Reply-To: <245340@nixpkgs.nixlore.dev>
+References: <245340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245243#issuecomment-1689444492
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245340#issuecomment-1690914656
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-08-21-documentation-team-meeting-notes-74/32083/1
+I'll review it within a few days.
