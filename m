@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Thu, 24 Aug 2023 13:53:41 +0000
-Message-ID: <240498.rc1304371656@nixpkgs.nixlore.dev>
-In-Reply-To: <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
-References: <240498@nixpkgs.nixlore.dev> <240498.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2023 13:54:54 +0000
+Message-ID: <240498.rc1304373427@nixpkgs.nixlore.dev>
+In-Reply-To: <240498.rc1304371656@nixpkgs.nixlore.dev>
+References: <240498@nixpkgs.nixlore.dev> <240498.rc1304371656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1304371656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1304373427
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,13 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +The CUDA Toolkit is a suite of CUDA libraries and software meant to provide a development environment for CUDA-accelerated applications. Until the release of CUDA 11.4, NVIDIA had only made the CUDA Toolkit available as a multi-gigabyte runfile installer, which we provide through `cudaPackages.cudatoolkit`. From CUDA 11.4 and onwards, NVIDIA has also provided CUDA redistributables (“CUDA-redist”): individually packaged CUDA Toolkit components meant to facilitate redistribution and inclusion in downstream projects. These packages are available in the `cudaPackages` package set.
 
-What do you think about re-iterating what these paths like `cudaPackages` are?
+Oh, I know!
+
 ```diff
-- which we provide through `cudaPackages.cudatoolkit`
-+ which we provide through the `cudaPackages.cudatoolkit` attribute
-```
-or (I don't like this though)
-```diff
-- which we provide through `cudaPackages.cudatoolkit`
-+ which we provide through the `cudaPackages.cudatoolkit` attribute (e.g. `nix-build '<nixpkgs>' -A cudaPackages.cudatoolkit`)
++ which we provide as the [`cudaPackages.cudatoolkit`](https://search.nixos.org/packages?show=cudaPackages.cudatoolkit) attribute
 ```
