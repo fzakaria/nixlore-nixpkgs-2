@@ -1,29 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamguard-cli: init at 0.12.0
-Date: Thu, 24 Aug 2023 13:07:37 +0000
-Message-ID: <251050.rc1304294754@nixpkgs.nixlore.dev>
-In-Reply-To: <251050.rc1304262224@nixpkgs.nixlore.dev>
-References: <251050@nixpkgs.nixlore.dev> <251050.rc1304262224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] miniflux: 2.0.46 -> 2.0.47
+Date: Thu, 24 Aug 2023 13:16:12 +0000
+Message-ID: <250948.c1691656626@nixpkgs.nixlore.dev>
+In-Reply-To: <250948@nixpkgs.nixlore.dev>
+References: <250948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251050#discussion_r1304294754
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250948#issuecomment-1691656626
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/steamguard-cli/default.nix b/pkgs/tools/security/steamguard-cli/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A linux utility for generating 2FA codes for Steam and managing Steam trade confirmations.";
-> +    homepage = "https://github.com/dyc3/steamguard-cli";
-> +    changelog = "https://github.com/dyc3/steamguard-cli/releases/tag/v${version}";
-> +    license = with licenses; [ gpl3Only ];
-> +    maintainers = with maintainers; [ surfaceflinger ];
-> +    mainProgram = "steamguard";
+Please squash your 4 commits into a single one titled `miniflux: 2.0.46 -> 2.0.47`.
 
-I'll fix soon, replying from my phone :) I assumed that because it's a "generic" rust package then it would just work there too :(
-
-Is the proper practice to just set everything I init to linux and wait until someone eventually tests it on darwin?
+See [`CONTRIBUTING.md#commit-conventions`](https://github.com/NixOS/nixpkgs/blob/8f90b41f081c34cf0631304b9e6fb0b986bfae45/CONTRIBUTING.md#commit-conventions)
