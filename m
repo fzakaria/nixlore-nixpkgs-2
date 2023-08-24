@@ -1,68 +1,44 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.anthropic: 0.3.8 -> 0.3.10
-Date: Thu, 24 Aug 2023 14:35:55 +0000
-Message-ID: <251183.patch.48f8d976866e@nixpkgs.nixlore.dev>
-In-Reply-To: <251183@nixpkgs.nixlore.dev>
-References: <251183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hddfancontrol: license and metadata tweaks
+Date: Thu, 24 Aug 2023 14:41:10 +0000
+Message-ID: <251184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251183/commits/48f8d976866e9f2a8b81462717fe42564cb173ca
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251184
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anthropics/anthropic-sdk-python/compare/refs/tags/v0.3.8...v0.3.10
+## Description of changes
 
-Changelog: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.3.10
+Followup to https://github.com/NixOS/nixpkgs/pull/239801#pullrequestreview-1498132501
+
+- tweak license field
+- tag services.hddfancontrol.enable as markdown
+- remove redundant `enable = true` default
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/anthropic/default.nix           | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/development/python-modules/anthropic/default.nix b/pkgs/development/python-modules/anthropic/default.nix
-index a7bbb6fb2bd6a..911361f82b8ad 100644
---- a/pkgs/development/python-modules/anthropic/default.nix
-+++ b/pkgs/development/python-modules/anthropic/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , poetry-core
- , anyio
- , distro
-@@ -17,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "anthropic";
--  version = "0.3.8";
-+  version = "0.3.10";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -26,17 +25,9 @@ buildPythonPackage rec {
-     owner = "anthropics";
-     repo = "anthropic-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rNLKIZKX9AI0IKGicozllh+XGU4Ll91EfRaAfJYJtJE=";
-+    hash = "sha256-OmT8a588eprCTUnnhLF5+XSOtetiUMouaWz1hrTl1ao=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "support-pytest-asyncio-0.21.0.patch";
--      url = "https://github.com/anthropics/anthropic-sdk-python/commit/1e199aa9b38970c5b5b4492907494ac653a7f756.patch";
--      hash = "sha256-f9KldnvXuRKVgT7Xb/xdhInKOeXvi4g5OxVRD0PMhgQ=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -70,6 +61,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ natsukium ];
--    broken = lib.versionAtLeast pydantic.version "2";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/251184
+base-commit: d416a6a1b060bb7d92addb9b907f1b8ba5cad75b
