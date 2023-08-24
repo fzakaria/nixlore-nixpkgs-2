@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 3.23.4 -> 3.24.1
-Date: Thu, 24 Aug 2023 13:11:42 +0000
-Message-ID: <250487.merged.1692882702@nixpkgs.nixlore.dev>
-In-Reply-To: <250487@nixpkgs.nixlore.dev>
-References: <250487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vial: 0.6 -> 0.7
+Date: Thu, 24 Aug 2023 14:13:08 +0000
+Message-ID: <250367.closed.1692886388@nixpkgs.nixlore.dev>
+In-Reply-To: <250367@nixpkgs.nixlore.dev>
+References: <250367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250487
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250367
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5847668ee8445f884bfc180152db6a155226f776.
+Closed without merging.
