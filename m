@@ -1,56 +1,51 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grex: 1.4.2 -> 1.4.4
-Date: Thu, 24 Aug 2023 14:32:52 +0000
-Message-ID: <251182.patch.2ab60c5d2948@nixpkgs.nixlore.dev>
-In-Reply-To: <251182@nixpkgs.nixlore.dev>
-References: <251182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.anthropic: 0.3.8 -> 0.3.10
+Date: Thu, 24 Aug 2023 14:35:54 +0000
+Message-ID: <251183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251182/commits/2ab60c5d294876a32563c3cb303e82bf986d5553
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251183
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pemistahl/grex/releases/tag/v1.4.4
-Diff: https://github.com/pemistahl/grex/compare/v1.4.2...v1.4.4
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/tools/misc/grex/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Diff: https://github.com/anthropics/anthropic-sdk-python/compare/refs/tags/v0.3.8...v0.3.10
 
-diff --git a/pkgs/tools/misc/grex/default.nix b/pkgs/tools/misc/grex/default.nix
-index 4b9f3c03bf54e..2a6ca6031e3be 100644
---- a/pkgs/tools/misc/grex/default.nix
-+++ b/pkgs/tools/misc/grex/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "grex";
--  version = "1.4.2";
-+  version = "1.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "pemistahl";
--    repo = pname;
-+    repo = "grex";
-     rev = "v${version}";
--    sha256 = "sha256-kbrBnpoVeXSgmIqElpfAnoSutYwsnFaxFJpRsJPUE8k=";
-+    hash = "sha256-ef1eUxeCznIgXLoywwJmnLkTGdW1AmGwCin9DLU9kAs=";
-   };
- 
--  cargoSha256 = "sha256-WO8h5JUEiCpfsROQoRZj7I6em6REcJ2PfmoGN1zKRPg=";
-+  cargoHash = "sha256-XLH+fS3fwRcWmVOzTjUacV010N37Oofs9Tbixdka1qY=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
- 
-@@ -27,7 +27,9 @@ rustPlatform.buildRustPackage rec {
-   meta = with lib; {
-     description = "A command-line tool for generating regular expressions from user-provided test cases";
-     homepage = "https://github.com/pemistahl/grex";
-+    changelog = "https://github.com/pemistahl/grex/releases/tag/v${version}";
-     license = licenses.asl20;
-+    mainProgram = "grex";
-     maintainers = with maintainers; [ SuperSandro2000 mfrw ];
-   };
- }
+Changelog: https://github.com/anthropics/anthropic-sdk-python/releases/tag/v0.3.10
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.anthropic
+- python310Packages.anthropic.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251183
+base-commit: d416a6a1b060bb7d92addb9b907f1b8ba5cad75b
