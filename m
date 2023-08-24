@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.0.2 -> 2.0.3
-Date: Thu, 24 Aug 2023 14:18:54 +0000
-Message-ID: <251171.r1593730096@nixpkgs.nixlore.dev>
-In-Reply-To: <251171@nixpkgs.nixlore.dev>
-References: <251171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo: 23.06 -> 23.07
+Date: Thu, 24 Aug 2023 14:22:25 +0000
+Message-ID: <251135.r1593739990@nixpkgs.nixlore.dev>
+In-Reply-To: <251135@nixpkgs.nixlore.dev>
+References: <251135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251171#pullrequestreview-1593730096
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251135#pullrequestreview-1593739990
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+I can't test this currently, but LGTM. Thank you!
+
+Reviewed-by: devhell <devhell@users.noreply.github.com>
