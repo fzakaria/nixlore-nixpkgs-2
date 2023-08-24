@@ -1,34 +1,41 @@
-From: "K900" <me@0upti.me>
+From: "theotheroracle" <theotheroracle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_latest-libre: 19386 -> 19392
-Date: Thu, 24 Aug 2023 10:35:54 +0000
-Message-ID: <251139.patch.53bfb043c243@nixpkgs.nixlore.dev>
-In-Reply-To: <251139@nixpkgs.nixlore.dev>
-References: <251139@nixpkgs.nixlore.dev>
+Subject: birdfont crash
+Date: Thu, 24 Aug 2023 10:36:05 +0000
+Message-ID: <251140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251139/commits/53bfb043c2434b6bf5bbb4f1f94a55f0c58bd889
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251140
+X-GitHub-Login: theotheroracle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fdcf135074af83ff5e0d878d81aec44a00882a23)
----
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+birdfont crashes when you try to launch it
+```
+/nix/store/hmk87c07k064al4h4a65xbwqwxzhq6mz-birdfont-2.32.3/bin/birdfont: error while loading shared libraries: libbirdfont.so.36.0: cannot open shared object file: No such file or directory
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix run nixpkgs#birdfont
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index e4c8d5eaed569..ae098fb1b9482 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19386";
--    sha256 = "1byqf5ih3nissgjl22zs8ggmk1dxdsv6ks9jadcv8f0wn92ddlg0";
-+    rev = "19392";
-+    sha256 = "09d61yw3jmq1cpzp1kpnmjrnl1gxhp8p0vqnc75j05ikmibqpa4l";
-   }
- , ...
- }:
+### Expected behavior
+the software runs
+### Notify maintainers
+@dtzWill
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.11, NixOS, 23.11 (Tapir), 23.11pre517128.91a22f76cd17`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(hive): `""`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251140
