@@ -1,19 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otc-auth: init at 2.0.3
-Date: Thu, 24 Aug 2023 23:26:17 +0000
-Message-ID: <251125.r1594595207@nixpkgs.nixlore.dev>
-In-Reply-To: <251125@nixpkgs.nixlore.dev>
-References: <251125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Fix some more issues on staging-next related to Python bootstrap changes
+Date: Thu, 24 Aug 2023 23:27:47 +0000
+Message-ID: <251240.r1594585040@nixpkgs.nixlore.dev>
+In-Reply-To: <251240@nixpkgs.nixlore.dev>
+References: <251240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251125#pullrequestreview-1594595207
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240#pullrequestreview-1594585040
+X-GitHub-Login: ChrisPattison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+the changes generally look good to me. What is going on with the pyairvisual networking?
 
-👍
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Unfortunately, I didn't get time to run nixpkgs-review fully, but it seems like there are some failures in `fe25519`. Are they new?
