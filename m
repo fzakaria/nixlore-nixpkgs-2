@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "skorpy2009" <skorpy2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: 2.3.5 -> 2.3.6
-Date: Thu, 24 Aug 2023 14:09:22 +0000
-Message-ID: <249313.merged.1692886162@nixpkgs.nixlore.dev>
-In-Reply-To: <249313@nixpkgs.nixlore.dev>
-References: <249313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.15.10.6882 -> 5.15.11.7239
+Date: Thu, 24 Aug 2023 14:44:19 +0000
+Message-ID: <249328.c1691822178@nixpkgs.nixlore.dev>
+In-Reply-To: <249328@nixpkgs.nixlore.dev>
+References: <249328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249313
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249328#issuecomment-1691822178
+X-GitHub-Login: skorpy2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ed214e1cd84b2ded44168d1b1a28d6c5437587b.
+Out of date: new one: https://github.com/NixOS/nixpkgs/pull/251186
