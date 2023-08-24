@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vial: 0.6 -> 0.7
-Date: Thu, 24 Aug 2023 15:21:02 +0000
-Message-ID: <250367.c1691887235@nixpkgs.nixlore.dev>
-In-Reply-To: <250367@nixpkgs.nixlore.dev>
-References: <250367@nixpkgs.nixlore.dev>
+Subject: Re: GCC-unwrapped 11.3.0 is not present in nixos channel 22.11 on aarch64 architecture
+Date: Thu, 24 Aug 2023 15:27:47 +0000
+Message-ID: <250497.c1691898882@nixpkgs.nixlore.dev>
+In-Reply-To: <250497@nixpkgs.nixlore.dev>
+References: <250497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250367#issuecomment-1691887235
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250497#issuecomment-1691898882
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That was not my intention.
-
-I wanted to put this in draft mode but hit the wrong button.
+@ananta-code did you mean to ping someone else ?
