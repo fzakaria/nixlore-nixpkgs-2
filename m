@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.faraday-plugins: 1.12.1 -> 1.13.0
-Date: Thu, 24 Aug 2023 22:30:13 +0000
-Message-ID: <251224.merged.1692916213@nixpkgs.nixlore.dev>
-In-Reply-To: <251224@nixpkgs.nixlore.dev>
-References: <251224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otc-auth: init at 2.0.3
+Date: Thu, 24 Aug 2023 22:36:18 +0000
+Message-ID: <251125.c1692502557@nixpkgs.nixlore.dev>
+In-Reply-To: <251125@nixpkgs.nixlore.dev>
+References: <251125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251224
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251125#issuecomment-1692502557
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d508127e2b304f889a3c0cdf3471303508b45b5.
+Please make the "add yourself to maintainers" and "new package" parts into two separate commits like this:
+
+- maintainers: add fabius
+- otc-auth: init at 2.0.3
+
+Apart from that, I think you're good to go!
