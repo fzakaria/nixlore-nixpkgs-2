@@ -1,101 +1,111 @@
 From: "sinanmohd" <sinan@firemail.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/seatd: init
-Date: Thu, 24 Aug 2023 13:01:02 +0000
-Message-ID: <251162.patch.3b7626f72a83@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/tests/seatd: init
+Date: Thu, 24 Aug 2023 13:01:03 +0000
+Message-ID: <251162.patch.8e1523176509@nixpkgs.nixlore.dev>
 In-Reply-To: <251162@nixpkgs.nixlore.dev>
 References: <251162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162/commits/3b7626f72a83b069570969eaf6f8a8672e06944c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162/commits/8e1523176509b532348c9545884eed0632523a0d
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2311.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/desktops/seatd.nix     | 49 +++++++++++++++++++
- 3 files changed, 52 insertions(+)
- create mode 100644 nixos/modules/services/desktops/seatd.nix
+ nixos/tests/all-tests.nix                |  1 +
+ nixos/tests/seatd.nix                    | 51 ++++++++++++++++++++++++
+ pkgs/applications/misc/seatd/default.nix |  3 ++
+ 3 files changed, 55 insertions(+)
+ create mode 100644 nixos/tests/seatd.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 623576ce4ff28..6783c4686f533 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -22,6 +22,8 @@
- 
- - [hddfancontrol](https://github.com/desbma/hddfancontrol), a service to regulate fan speeds based on hard drive temperature. Available as [services.hddfancontrol](#opt-services.hddfancontrol.enable).
- 
-+- [seatd](https://sr.ht/~kennylevinsen/seatd/), A minimal seat management daemon. Available as [services.seatd](#opt-services.seatd.enable).
-+
- - [GoToSocial](https://gotosocial.org/), an ActivityPub social network server, written in Golang. Available as [services.gotosocial](#opt-services.gotosocial.enable).
- 
- - [Typesense](https://github.com/typesense/typesense), a fast, typo-tolerant search engine for building delightful search experiences. Available as [services.typesense](#opt-services.typesense.enable).
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 3812aa14760dd..8a6dcccf52b4d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -461,6 +461,7 @@
-   ./services/desktops/pipewire/pipewire.nix
-   ./services/desktops/pipewire/wireplumber.nix
-   ./services/desktops/profile-sync-daemon.nix
-+  ./services/desktops/seatd.nix
-   ./services/desktops/system-config-printer.nix
-   ./services/desktops/system76-scheduler.nix
-   ./services/desktops/telepathy.nix
-diff --git a/nixos/modules/services/desktops/seatd.nix b/nixos/modules/services/desktops/seatd.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 19aaac694594b..24169e2260b49 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -697,6 +697,7 @@ in {
+   sddm = handleTest ./sddm.nix {};
+   seafile = handleTest ./seafile.nix {};
+   searx = handleTest ./searx.nix {};
++  seatd = handleTest ./seatd.nix {};
+   service-runner = handleTest ./service-runner.nix {};
+   sftpgo = runTest ./sftpgo.nix;
+   sfxr-qt = handleTest ./sfxr-qt.nix {};
+diff --git a/nixos/tests/seatd.nix b/nixos/tests/seatd.nix
 new file mode 100644
-index 0000000000000..32fff587ab3c8
+index 0000000000000..138a6cb1cf44c
 --- /dev/null
-+++ b/nixos/modules/services/desktops/seatd.nix
-@@ -0,0 +1,49 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/seatd.nix
+@@ -0,0 +1,51 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }:
 +
 +let
-+  cfg = config.services.seatd;
-+  inherit (lib) mkEnableOption mkOption mdDoc types;
++  seatd-test = pkgs.writeShellApplication {
++    name = "seatd-client-pid";
++    text = ''
++      journalctl -u seatd --no-pager -b | while read -r line; do
++          case "$line" in
++          *"New client connected"*)
++              line="''${line##*pid: }"
++              pid="''${line%%,*}"
++              ;;
++          *"Opened client"*)
++              echo "$pid"
++              exit
++          esac
++      done;
++    '';
++  };
 +in
 +{
++  name = "seatd";
 +  meta.maintainers = with lib.maintainers; [ sinanmohd ];
 +
-+  options.services.seatd = {
-+    enable = mkEnableOption (mdDoc "seatd");
++  nodes.machine = { ... }: {
++    imports = [ ./common/user-account.nix ];
++    services.getty.autologinUser = "alice";
++    users.users.alice.extraGroups = [ "seat" "wheel" ];
 +
-+    user = mkOption {
-+      type = types.str;
-+      default = "root";
-+      description = mdDoc "User to own the seatd socket";
-+    };
-+    group = mkOption {
-+      type = types.str;
-+      default = "seat";
-+      description = mdDoc "Group to own the seatd socket";
-+    };
-+    logLevel = mkOption {
-+      type = types.enum [ "debug" "info" "error" "silent" ];
-+      default = "info";
-+      description = mdDoc "Logging verbosity";
-+    };
++    fonts.enableDefaultPackages = true;
++    environment.systemPackages = with pkgs; [
++      dwl
++      foot
++      seatd-test
++    ];
++
++    programs.bash.loginShellInit = ''
++      [ "$(tty)" = "/dev/tty1" ] &&
++          dwl -s 'foot touch /tmp/foot_started'
++    '';
++
++    hardware.opengl.enable = true;
++    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
++    services.seatd.enable = true;
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = with pkgs; [ seatd ];
-+    users.groups.seat = lib.mkIf (cfg.group == "seat") {};
++  testScript = ''
++    machine.wait_for_file("/tmp/foot_started")
++    machine.succeed("test $(seatd-client-pid) = $(pgrep dwl)")
++  '';
++})
+diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
+index eb214760574ef..da3dda9fc8d71 100644
+--- a/pkgs/applications/misc/seatd/default.nix
++++ b/pkgs/applications/misc/seatd/default.nix
+@@ -6,6 +6,7 @@
+ , scdoc
+ , stdenv
+ , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
++, nixosTests
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dserver=enabled"
+   ];
+ 
++  passthru.tests.basic = nixosTests.seatd;
 +
-+    systemd.services.seatd = {
-+      description = "Seat management daemon";
-+      documentation = [ "man:seatd(1)" ];
-+
-+      wantedBy = [ "multi-user.target" ];
-+      restartIfChanged = false;
-+
-+      serviceConfig = {
-+        Type = "simple";
-+        ExecStart = "${pkgs.seatd.bin}/bin/seatd -u ${cfg.user} -g ${cfg.group} -l ${cfg.logLevel}";
-+        RestartSec = 1;
-+        Restart = "always";
-+      };
-+    };
-+  };
-+}
+   meta = {
+     description = "A minimal seat management daemon, and a universal seat management library";
+     changelog = "https://git.sr.ht/~kennylevinsen/seatd/refs/${finalAttrs.version}";
