@@ -1,26 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: enable experimental features
-Date: Thu, 24 Aug 2023 12:17:40 +0000
-Message-ID: <251115.c1691568519@nixpkgs.nixlore.dev>
-In-Reply-To: <251115@nixpkgs.nixlore.dev>
-References: <251115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.devolo-plc-api: 1.3.2 -> 1.4.0
+Date: Thu, 24 Aug 2023 12:19:18 +0000
+Message-ID: <251120.merged.1692879558@nixpkgs.nixlore.dev>
+In-Reply-To: <251120@nixpkgs.nixlore.dev>
+References: <251120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251115#issuecomment-1691568519
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do understand your point, but it's more beneficial to allow users to benefit from the binary cache if they have to rely on rebuilds to make the program functional.
-
-An "interesting use case", you say? ◉_◉
-
-How many of them you believe are needed?
-
-- experimental
-- hyprland
-- both
-- none 
-
-I particularly prefer a fat, all-batteries-included as default.
+Merged into master as 5b80beb56acba046ff63a0c1a33042b1c04c0391.
