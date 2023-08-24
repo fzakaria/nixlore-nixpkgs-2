@@ -1,40 +1,53 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] python310Packages.pytrends: add missing build dependencies
-Date: Thu, 24 Aug 2023 21:39:40 +0000
-Message-ID: <251240.patch.70b193f9a150@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] python310Packages.stim: relax pybind11 and add build dependencies
+Date: Thu, 24 Aug 2023 21:39:41 +0000
+Message-ID: <251240.patch.658da3a9c530@nixpkgs.nixlore.dev>
 In-Reply-To: <251240@nixpkgs.nixlore.dev>
 References: <251240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/70b193f9a150fd8a29bc85c3e6e8258eb924c0c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/658da3a9c5301c2d80ea31ba274fc5c10859b591
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytrends/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/stim/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pytrends/default.nix b/pkgs/development/python-modules/pytrends/default.nix
-index 84a5aed8c7ad1..d52436348ad74 100644
---- a/pkgs/development/python-modules/pytrends/default.nix
-+++ b/pkgs/development/python-modules/pytrends/default.nix
-@@ -2,6 +2,8 @@
- , buildPythonPackage
- , fetchPypi
- , setuptools
-+, setuptools-scm
+diff --git a/pkgs/development/python-modules/stim/default.nix b/pkgs/development/python-modules/stim/default.nix
+index 381676047c1a9..734a3b3c9ff1c 100644
+--- a/pkgs/development/python-modules/stim/default.nix
++++ b/pkgs/development/python-modules/stim/default.nix
+@@ -11,6 +11,8 @@
+ , matplotlib
+ , networkx
+ , scipy
++, setuptools
 +, wheel
- , requests
- , lxml
  , pandas
-@@ -27,6 +29,8 @@ buildPythonPackage rec {
+ }:
  
-   nativeBuildInputs = [
-     setuptools
-+    setuptools-scm
+@@ -28,9 +30,20 @@ buildPythonPackage rec {
+     hash = "sha256-zXWdJjFkf74FCWxyVMF8dx0P8GmUkuHFxUo5wYNU2o0=";
+   };
+ 
++  postPatch = ''
++    # asked to relax this in https://github.com/quantumlib/Stim/issues/623
++    substituteInPlace pyproject.toml \
++      --replace "pybind11==" "pybind11>="
++  '';
++
++  nativeBuildInputs = [
++    pybind11
++    setuptools
 +    wheel
++  ];
++
+   propagatedBuildInputs = [
+     numpy
+-    pybind11
    ];
  
-   propagatedBuildInputs = [ requests lxml pandas ];
+   nativeCheckInputs = [
