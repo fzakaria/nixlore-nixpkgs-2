@@ -1,15 +1,25 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: enable experimental features
-Date: Thu, 24 Aug 2023 08:20:35 +0000
-Message-ID: <251115.c1691229779@nixpkgs.nixlore.dev>
-In-Reply-To: <251115@nixpkgs.nixlore.dev>
-References: <251115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.zwave-js-server-python: 0.49.0 -> 0.50.1
+Date: Thu, 24 Aug 2023 08:26:51 +0000
+Message-ID: <251107.c1691238614@nixpkgs.nixlore.dev>
+In-Reply-To: <251107@nixpkgs.nixlore.dev>
+References: <251107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251115#issuecomment-1691229779
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251107#issuecomment-1691238614
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I think this is good enough to provide a solution to the lack of experimental patches. The lack of hyprland-specific patches can (and I think should) be resolved elsewhere (once again, I think waybar-hyprland should be brought back)
+Result of `nixpkgs-review pr 251107` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.zwave_js
+
+  3 packages built:
+
+- home-assistant-component-tests.homeassistant_sky_connect
+- python311Packages.zwave-js-server-python
+- python311Packages.zwave-js-server-python.dist
