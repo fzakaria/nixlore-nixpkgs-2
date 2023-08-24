@@ -1,40 +1,53 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coqPackages.hierarchy-builder:_1.4.0_=E2=86=92_1.5.?= =?utf-8?q?0?=
-Date: Thu, 24 Aug 2023 06:31:05 +0000
-Message-ID: <251094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages_8_14.coq-elpi: fix by using old camlp5
+Date: Thu, 24 Aug 2023 06:31:06 +0000
+Message-ID: <251094.patch.6f6f4df00b4b@nixpkgs.nixlore.dev>
+In-Reply-To: <251094@nixpkgs.nixlore.dev>
+References: <251094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251094/commits/6f6f4df00b4bd29f968ea3f0dcdf14f7b538600a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/math-comp/hierarchy-builder/blob/v1.5.0/Changelog.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251094
-base-commit: 1f49f87ca8971bc2ee9e3fcc4645b163eef5a753
+ pkgs/development/ocaml-modules/elpi/default.nix | 3 +++
+ pkgs/development/tools/ocaml/camlp5/default.nix | 3 ++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+index 4467ce3de8cd7..ad3130a4ca0f9 100644
+--- a/pkgs/development/ocaml-modules/elpi/default.nix
++++ b/pkgs/development/ocaml-modules/elpi/default.nix
+@@ -12,6 +12,9 @@
+     else if lib.versionAtLeast ocaml.version "4.07" then "1.15.2" else "1.14.1"
+ }:
+ 
++let p5 = camlp5; in
++let camlp5 = p5.override { legacy = true; }; in
++
+ let fetched = coqPackages.metaFetch ({
+     release."1.16.5".sha256 = "sha256-tKX5/cVPoBeHiUe+qn7c5FIRYCwY0AAukN7vSd/Nz9A=";
+     release."1.15.2".sha256 = "sha256-XgopNP83POFbMNyl2D+gY1rmqGg03o++Ngv3zJfCn2s=";
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index a09f226b3f136..02355cb9846c6 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, ocaml, findlib, perl, makeWrapper
+ , rresult, bos, ocaml_pcre, re, camlp-streams
++, legacy ? false
+ }:
+ 
+ if lib.versionOlder ocaml.version "4.02"
+@@ -7,7 +8,7 @@ then throw "camlp5 is not available for OCaml ${ocaml.version}"
+ else
+ 
+ let params =
+-  if lib.versionAtLeast ocaml.version "4.12"
++  if lib.versionAtLeast ocaml.version "4.12" && !legacy
+   then rec {
+     version = "8.00.05";
+ 
