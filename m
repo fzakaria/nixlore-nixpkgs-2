@@ -1,38 +1,89 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "alyaeanyx" <alyaeanyx@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] {libqalculate, qalculate-gtk, qalculate-qt}: 4.7.0 -> 4.8.0
-Date: Thu, 24 Aug 2023 20:17:03 +0000
-Message-ID: <251215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {libqalculate, qalculate-gtk, qalculate-qt}: 4.7.0 -> 4.8.0
+Date: Thu, 24 Aug 2023 20:17:04 +0000
+Message-ID: <251215.patch.3d99e9b98029@nixpkgs.nixlore.dev>
+In-Reply-To: <251215@nixpkgs.nixlore.dev>
+References: <251215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251215/commits/3d99e9b98029f4657ce0ff72a2f0643e1e48c004
 X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251215
-base-commit: f3961adf6aa6ca5ceb916eec5b76e52a07a723d2
+ pkgs/applications/science/math/qalculate-gtk/default.nix | 8 ++++----
+ pkgs/applications/science/math/qalculate-qt/default.nix  | 4 ++--
+ pkgs/development/libraries/libqalculate/default.nix      | 4 ++--
+ 3 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/science/math/qalculate-gtk/default.nix b/pkgs/applications/science/math/qalculate-gtk/default.nix
+index 970f5517c21f3..405561510be0e 100644
+--- a/pkgs/applications/science/math/qalculate-gtk/default.nix
++++ b/pkgs/applications/science/math/qalculate-gtk/default.nix
+@@ -1,20 +1,20 @@
+-{ lib, stdenv, fetchFromGitHub, intltool, autoreconfHook, pkg-config, libqalculate, gtk3, wrapGAppsHook }:
++{ lib, stdenv, fetchFromGitHub, intltool, autoreconfHook, pkg-config, libqalculate, gtk3, curl, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "qalculate-gtk";
+-  version = "4.7.0";
++  version = "4.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "qalculate-gtk";
+     rev = "v${version}";
+-    sha256 = "sha256-Fbi+vZEyXhUZQjWUX01IXd6G1cthfiuztdbisNQ/VZU=";
++    sha256 = "sha256-GYy3Ot2vjXpCp89Rib3Ua0XeVGOOTejKcaqNZvPmxm0=";
+   };
+ 
+   hardeningDisable = [ "format" ];
+ 
+   nativeBuildInputs = [ intltool pkg-config autoreconfHook wrapGAppsHook ];
+-  buildInputs = [ libqalculate gtk3 ];
++  buildInputs = [ libqalculate gtk3 curl ];
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/science/math/qalculate-qt/default.nix b/pkgs/applications/science/math/qalculate-qt/default.nix
+index abe65e4136901..be9dd27695f7e 100644
+--- a/pkgs/applications/science/math/qalculate-qt/default.nix
++++ b/pkgs/applications/science/math/qalculate-qt/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qalculate-qt";
+-  version = "4.7.0";
++  version = "4.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "qalculate-qt";
+     rev = "v${version}";
+-    hash = "sha256-fMchJgxuOO2e7cOHLako26c9gsWvQY2MTRVD3JWGSAU=";
++    hash = "sha256-7VlaoiY+HgHCMZCegUdy2wpgfx3fKaViMtkdNRleHaA=";
+   };
+ 
+   nativeBuildInputs = [ qmake intltool pkg-config qttools wrapQtAppsHook ];
+diff --git a/pkgs/development/libraries/libqalculate/default.nix b/pkgs/development/libraries/libqalculate/default.nix
+index b84562850efeb..a8826e4381eb3 100644
+--- a/pkgs/development/libraries/libqalculate/default.nix
++++ b/pkgs/development/libraries/libqalculate/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libqalculate";
+-  version = "4.7.0";
++  version = "4.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "qalculate";
+     repo = "libqalculate";
+     rev = "v${version}";
+-    sha256 = "sha256-Wgy1vsr0FXRJz9BCfw2PyFkesIJ/eg2dYDY/I2TESnU=";
++    sha256 = "sha256-wONqqd8Ds10SvkUrj7Ps6BfqUNPE6hCnQrKDTEglVEQ=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ];
