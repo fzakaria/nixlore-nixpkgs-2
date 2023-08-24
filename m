@@ -1,53 +1,56 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python310Packages.stim: relax pybind11 and add build dependencies
-Date: Thu, 24 Aug 2023 21:39:41 +0000
-Message-ID: <251240.patch.658da3a9c530@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python310Packages.fe25519: relax setuptools dependency
+Date: Thu, 24 Aug 2023 21:39:42 +0000
+Message-ID: <251240.patch.c8e00c086cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <251240@nixpkgs.nixlore.dev>
 References: <251240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/658da3a9c5301c2d80ea31ba274fc5c10859b591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/c8e00c086cf624b8ac55f1d741ef47b8e466b94e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/stim/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/fe25519/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/development/python-modules/stim/default.nix b/pkgs/development/python-modules/stim/default.nix
-index 381676047c1a9..734a3b3c9ff1c 100644
---- a/pkgs/development/python-modules/stim/default.nix
-+++ b/pkgs/development/python-modules/stim/default.nix
-@@ -11,6 +11,8 @@
- , matplotlib
- , networkx
- , scipy
-+, setuptools
+diff --git a/pkgs/development/python-modules/fe25519/default.nix b/pkgs/development/python-modules/fe25519/default.nix
+index c1bc4d5f2a422..e3f0026060912 100644
+--- a/pkgs/development/python-modules/fe25519/default.nix
++++ b/pkgs/development/python-modules/fe25519/default.nix
+@@ -1,12 +1,14 @@
+ { lib
+ , bitlist
+ , buildPythonPackage
++, fetchpatch
+ , fetchPypi
+ , fountains
+ , parts
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
 +, wheel
- , pandas
  }:
  
-@@ -28,9 +30,20 @@ buildPythonPackage rec {
-     hash = "sha256-zXWdJjFkf74FCWxyVMF8dx0P8GmUkuHFxUo5wYNU2o0=";
+ buildPythonPackage rec {
+@@ -21,8 +23,18 @@ buildPythonPackage rec {
+     hash = "sha256-VwCw/sS8Pzhscoa6yCRGbB9X+CtRVn8xyBEpKfGyhhY=";
    };
  
-+  postPatch = ''
-+    # asked to relax this in https://github.com/quantumlib/Stim/issues/623
-+    substituteInPlace pyproject.toml \
-+      --replace "pybind11==" "pybind11>="
-+  '';
-+
-+  nativeBuildInputs = [
-+    pybind11
-+    setuptools
-+    wheel
++  patches = [
++    # https://github.com/nthparty/fe25519/pull/1
++    (fetchpatch {
++      name = "relax-setuptools-dependency.patch";
++      url = "https://github.com/nthparty/fe25519/commit/0565f60ddbb1aa4755c68edc85b7df12a3a7311e.patch";
++      hash = "sha256-FcqkHPdkYN6y+Pvviul2wDsmhhcycfRGqFhmX5sxo1k=";
++    })
 +  ];
 +
-   propagatedBuildInputs = [
-     numpy
--    pybind11
+   nativeBuildInputs = [
+     setuptools
++    wheel
    ];
  
-   nativeCheckInputs = [
+   propagatedBuildInputs = [
