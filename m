@@ -1,29 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djenrandom: init at 1.0
-Date: Thu, 24 Aug 2023 14:47:50 +0000
-Message-ID: <245757.rc1304454858@nixpkgs.nixlore.dev>
-In-Reply-To: <245757.patch.33c4d1eba0dc@nixpkgs.nixlore.dev>
-References: <245757@nixpkgs.nixlore.dev> <245757.patch.33c4d1eba0dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexbinhex: init at 1.1
+Date: Thu, 24 Aug 2023 14:48:59 +0000
+Message-ID: <245844.rc1304456435@nixpkgs.nixlore.dev>
+In-Reply-To: <245844@nixpkgs.nixlore.dev>
+References: <245844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245757#discussion_r1304454858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245844#discussion_r1304456435
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/djenrandom/default.nix b/pkgs/tools/misc/djenrandom/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/tools/misc/hexbinhex/default.nix b/pkgs/tools/misc/hexbinhex/default.nix
+> @@ -0,0 +1,42 @@
 > [...]
+> +    sed -i s/gcc/${stdenv.cc.targetPrefix}gcc/g Makefile
+> +    sed -i s/-m64//g Makefile
 > +  '';
 > +
-> +  meta = {
-> +    homepage = "http://www.deadhat.com/";
-> +    description = ''A C program to generate random data using several random models,
-> +      with parameterized non uniformities and flexible output formats'';
-> +    license = lib.licenses.gpl2Only;
-> +    #djenrandom uses x86 specific instructions, therefore we can only compile for the x86 architechture
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/bin
+> +    cp ./bin2hex $out/bin
 
-```suggestion
-    # djenrandom uses x86 specific instructions, therefore we can only compile for the x86 architechture
-```
+prefer `install` to `cp`, it's more idiomatic.
