@@ -1,22 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bentoml: 1.1.1 -> 1.1.3
-Date: Thu, 24 Aug 2023 15:19:02 +0000
-Message-ID: <251177.c1691883613@nixpkgs.nixlore.dev>
-In-Reply-To: <251177@nixpkgs.nixlore.dev>
-References: <251177@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wleave
+Date: Thu, 24 Aug 2023 15:20:30 +0000
+Message-ID: <251058.c1691886244@nixpkgs.nixlore.dev>
+In-Reply-To: <251058@nixpkgs.nixlore.dev>
+References: <251058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251177#issuecomment-1691883613
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251058#issuecomment-1691886244
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.bentoml
-- python310Packages.bentoml.dist
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
+It's already packaged in nixpkgs-wayland IIRC
