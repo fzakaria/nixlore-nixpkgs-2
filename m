@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencomposite: init at unstable-2023-07-02
-Date: Thu, 24 Aug 2023 12:51:29 +0000
-Message-ID: <245858.c1691616946@nixpkgs.nixlore.dev>
-In-Reply-To: <245858@nixpkgs.nixlore.dev>
-References: <245858@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lunarml:_unstable-2023-06-25_=E2=86=92_unstable?= =?utf-8?q?-2023-07-25?=
+Date: Thu, 24 Aug 2023 13:32:28 +0000
+Message-ID: <245712.r1593606418@nixpkgs.nixlore.dev>
+In-Reply-To: <245712@nixpkgs.nixlore.dev>
+References: <245712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245858#issuecomment-1691616946
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245712#pullrequestreview-1593606418
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2584
+Reviewed-by: ratsclub <ratsclub@users.noreply.github.com>
