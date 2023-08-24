@@ -1,111 +1,44 @@
 From: "sinanmohd" <sinan@firemail.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/seatd: init
-Date: Thu, 24 Aug 2023 13:01:03 +0000
-Message-ID: <251162.patch.8e1523176509@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/seatd: add readiness notification
+Date: Thu, 24 Aug 2023 13:01:04 +0000
+Message-ID: <251162.patch.e9e21be14888@nixpkgs.nixlore.dev>
 In-Reply-To: <251162@nixpkgs.nixlore.dev>
 References: <251162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162/commits/8e1523176509b532348c9545884eed0632523a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162/commits/e9e21be1488852e7032499711baf2a289f825e50
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                |  1 +
- nixos/tests/seatd.nix                    | 51 ++++++++++++++++++++++++
- pkgs/applications/misc/seatd/default.nix |  3 ++
- 3 files changed, 55 insertions(+)
- create mode 100644 nixos/tests/seatd.nix
+ nixos/modules/services/desktops/seatd.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 19aaac694594b..24169e2260b49 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -697,6 +697,7 @@ in {
-   sddm = handleTest ./sddm.nix {};
-   seafile = handleTest ./seafile.nix {};
-   searx = handleTest ./searx.nix {};
-+  seatd = handleTest ./seatd.nix {};
-   service-runner = handleTest ./service-runner.nix {};
-   sftpgo = runTest ./sftpgo.nix;
-   sfxr-qt = handleTest ./sfxr-qt.nix {};
-diff --git a/nixos/tests/seatd.nix b/nixos/tests/seatd.nix
-new file mode 100644
-index 0000000000000..138a6cb1cf44c
---- /dev/null
-+++ b/nixos/tests/seatd.nix
-@@ -0,0 +1,51 @@
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
-+
-+let
-+  seatd-test = pkgs.writeShellApplication {
-+    name = "seatd-client-pid";
-+    text = ''
-+      journalctl -u seatd --no-pager -b | while read -r line; do
-+          case "$line" in
-+          *"New client connected"*)
-+              line="''${line##*pid: }"
-+              pid="''${line%%,*}"
-+              ;;
-+          *"Opened client"*)
-+              echo "$pid"
-+              exit
-+          esac
-+      done;
-+    '';
-+  };
-+in
-+{
-+  name = "seatd";
-+  meta.maintainers = with lib.maintainers; [ sinanmohd ];
-+
-+  nodes.machine = { ... }: {
-+    imports = [ ./common/user-account.nix ];
-+    services.getty.autologinUser = "alice";
-+    users.users.alice.extraGroups = [ "seat" "wheel" ];
-+
-+    fonts.enableDefaultPackages = true;
-+    environment.systemPackages = with pkgs; [
-+      dwl
-+      foot
-+      seatd-test
-+    ];
-+
-+    programs.bash.loginShellInit = ''
-+      [ "$(tty)" = "/dev/tty1" ] &&
-+          dwl -s 'foot touch /tmp/foot_started'
-+    '';
-+
-+    hardware.opengl.enable = true;
-+    virtualisation.qemu.options = [ "-vga none -device virtio-gpu-pci" ];
-+    services.seatd.enable = true;
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_file("/tmp/foot_started")
-+    machine.succeed("test $(seatd-client-pid) = $(pgrep dwl)")
-+  '';
-+})
-diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
-index eb214760574ef..da3dda9fc8d71 100644
---- a/pkgs/applications/misc/seatd/default.nix
-+++ b/pkgs/applications/misc/seatd/default.nix
-@@ -6,6 +6,7 @@
- , scdoc
- , stdenv
- , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
-+, nixosTests
- }:
+diff --git a/nixos/modules/services/desktops/seatd.nix b/nixos/modules/services/desktops/seatd.nix
+index 32fff587ab3c8..51977dfd2153a 100644
+--- a/nixos/modules/services/desktops/seatd.nix
++++ b/nixos/modules/services/desktops/seatd.nix
+@@ -28,7 +28,7 @@ in
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dserver=enabled"
-   ];
+   config = lib.mkIf cfg.enable {
+-    environment.systemPackages = with pkgs; [ seatd ];
++    environment.systemPackages = with pkgs; [ seatd sdnotify-wrapper ];
+     users.groups.seat = lib.mkIf (cfg.group == "seat") {};
  
-+  passthru.tests.basic = nixosTests.seatd;
-+
-   meta = {
-     description = "A minimal seat management daemon, and a universal seat management library";
-     changelog = "https://git.sr.ht/~kennylevinsen/seatd/refs/${finalAttrs.version}";
+     systemd.services.seatd = {
+@@ -39,8 +39,10 @@ in
+       restartIfChanged = false;
+ 
+       serviceConfig = {
+-        Type = "simple";
+-        ExecStart = "${pkgs.seatd.bin}/bin/seatd -u ${cfg.user} -g ${cfg.group} -l ${cfg.logLevel}";
++        Type = "notify";
++        NotifyAccess = "all";
++        SyslogIdentifier = "seatd";
++        ExecStart = "${pkgs.sdnotify-wrapper}/bin/sdnotify-wrapper ${pkgs.seatd.bin}/bin/seatd -n 1 -u ${cfg.user} -g ${cfg.group} -l ${cfg.logLevel}";
+         RestartSec = 1;
+         Restart = "always";
+       };
