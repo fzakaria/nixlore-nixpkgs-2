@@ -1,19 +1,27 @@
 From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mopidy-soundcloud: 3.0.1 -> 3.0.2
-Date: Thu, 24 Aug 2023 08:02:52 +0000
-Message-ID: <250966.c1691202981@nixpkgs.nixlore.dev>
-In-Reply-To: <250966@nixpkgs.nixlore.dev>
-References: <250966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] workstyle: unstable-2021-05-09 -> unstable-2023-08-23
+Date: Thu, 24 Aug 2023 08:11:01 +0000
+Message-ID: <250962.rc1303966412@nixpkgs.nixlore.dev>
+In-Reply-To: <250962.rc1303722561@nixpkgs.nixlore.dev>
+References: <250962@nixpkgs.nixlore.dev> <250962.rc1303722561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250966#issuecomment-1691202981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250962#discussion_r1303966412
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like you need to add beautifulsoup4 to the dependency list
-> 
-> [mopidy/mopidy-soundcloud@v3.0.1...v3.0.2#diff-fa602a8a75dc9dcc92261bac5f533c2a85e34fcceaff63b3a3a81d9acde2fc52R33](https://github.com/mopidy/mopidy-soundcloud/compare/v3.0.1...v3.0.2#diff-fa602a8a75dc9dcc92261bac5f533c2a85e34fcceaff63b3a3a81d9acde2fc52R33)
+> diff --git a/pkgs/applications/window-managers/i3/workstyle.nix b/pkgs/applications/window-managers/i3/workstyle.nix
+> @@ -5,16 +5,26 @@
+> [...]
+> -    sha256 = "04xds691sw4pi2nq8xvdhn0312wwia60gkd8b1bjqy11zrqbivbx";
+> +    rev = "8bde72d9a9dd67e0fc7c0545faca53df23ed3753";
+> +    sha256 = "sha256-yhnt7edhgVy/cZ6FpF6AZWPoeMeEKTXP+87no2KeIYU=";
+>    };
+>  
+> -  cargoSha256 = "0xwv8spr96z4aimjlr15bhwl6i3zqp7jr45d9zr3sbi9d8dbdja2";
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-Fixed, it builds now without errors.
+Good idea - file is moved.
