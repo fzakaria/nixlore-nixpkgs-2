@@ -1,17 +1,21 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssl-proxy: init at 0.2.7
-Date: Thu, 24 Aug 2023 06:50:52 +0000
-Message-ID: <251060.r1592893509@nixpkgs.nixlore.dev>
-In-Reply-To: <251060@nixpkgs.nixlore.dev>
-References: <251060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 0.7.3 -> 0.8.0
+Date: Thu, 24 Aug 2023 06:57:23 +0000
+Message-ID: <251067.c1691113234@nixpkgs.nixlore.dev>
+In-Reply-To: <251067@nixpkgs.nixlore.dev>
+References: <251067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251060#pullrequestreview-1592893509
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251067#issuecomment-1691113234
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> ah! sorry - fixed!
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+How about:
+```bash
+git commit --amend
+git push --force-with-lease origin cad/update-bun
+```
