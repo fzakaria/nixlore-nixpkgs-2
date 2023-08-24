@@ -1,51 +1,59 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] python310Packages.fountains: relax setuptools dependency
-Date: Thu, 24 Aug 2023 21:39:35 +0000
-Message-ID: <251240.patch.98c78f0bfe18@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] python310Packages.mip: add missing build dependencies
+Date: Thu, 24 Aug 2023 21:39:36 +0000
+Message-ID: <251240.patch.2256a546b1d5@nixpkgs.nixlore.dev>
 In-Reply-To: <251240@nixpkgs.nixlore.dev>
 References: <251240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/98c78f0bfe183278d6120f4d961db69af5da1037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/2256a546b1d5146c91d01d3dc85093af94ae2f6e
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/fountains/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/python-modules/mip/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fountains/default.nix b/pkgs/development/python-modules/fountains/default.nix
-index 2f6b7cc941568..a322eaf0ad81f 100644
---- a/pkgs/development/python-modules/fountains/default.nix
-+++ b/pkgs/development/python-modules/fountains/default.nix
-@@ -1,7 +1,9 @@
- { lib
- , buildPythonPackage
-+, fetchpatch
- , fetchPypi
- , setuptools
-+, wheel
- , bitlist
+diff --git a/pkgs/development/python-modules/mip/default.nix b/pkgs/development/python-modules/mip/default.nix
+index e7ba8740cbbfc..db2786915b568 100644
+--- a/pkgs/development/python-modules/mip/default.nix
++++ b/pkgs/development/python-modules/mip/default.nix
+@@ -8,6 +8,9 @@
+ , numpy
+ , pytestCheckHook
  , pythonOlder
- }:
-@@ -18,8 +20,18 @@ buildPythonPackage rec {
-     hash = "sha256-gYVguXMVrXxra/xy+R4RXVk9yDGKiKE8u3qWUk8sjt4=";
++, setuptools
++, setuptools-scm
++, wheel
+ , gurobi
+ , gurobipy
+ # Enable support for the commercial Gurobi solver (requires a license)
+@@ -20,9 +23,9 @@
+ buildPythonPackage rec {
+   pname = "mip";
+   version = "1.15.0";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+-  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -30,7 +33,14 @@ buildPythonPackage rec {
    };
  
-+  patches = [
-+    # https://github.com/reity/fountains/pull/1
-+    (fetchpatch {
-+      name = "relax-setuptools-dependency.patch";
-+      url = "https://github.com/reity/fountains/commit/50a6c0e5e0484ba1724320bf82facb29d2c7166e.patch";
-+      hash = "sha256-TVWj1tRE+IJ/ukGf3PSdEhHR/oLjKbT9ExqM4iczu1Q=";
-+    })
+   nativeCheckInputs = [ matplotlib networkx numpy pytestCheckHook ];
+-  nativeBuildInputs = [ dos2unix ];
++
++  nativeBuildInputs = [
++    dos2unix
++    setuptools
++    setuptools-scm
++    wheel
 +  ];
 +
-   nativeBuildInputs = [
-     setuptools
-+    wheel
-   ];
- 
    propagatedBuildInputs = [
+     cffi
+   ] ++ lib.optionals gurobiSupport ([
