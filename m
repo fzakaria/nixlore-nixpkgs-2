@@ -1,46 +1,42 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bark: init at unstable-2023-08-22
-Date: Thu, 24 Aug 2023 22:25:46 +0000
-Message-ID: <251208.rc1304932664@nixpkgs.nixlore.dev>
-In-Reply-To: <251208.rc1304901022@nixpkgs.nixlore.dev>
-References: <251208@nixpkgs.nixlore.dev> <251208.rc1304901022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.snitun: 0.35.0 -> 0.36.1
+Date: Thu, 24 Aug 2023 22:26:10 +0000
+Message-ID: <251251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251208#discussion_r1304932664
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251251
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/bark/default.nix b/pkgs/tools/audio/bark/default.nix
-> @@ -0,0 +1,29 @@
-> +{ rustPlatform
-> +, fetchFromGitHub
-> +, lib
-> +, pkg-config
-> +, alsa-lib
-> +, speexdsp
-> +}:
-> +rustPlatform.buildRustPackage {
+Diff: https://github.com/NabuCasa/snitun/compare/refs/tags/0.35.0...0.36.1
 
-https://ryantm.github.io/nixpkgs/ hasn't been updated for 9 months[^1].
+Changelog: https://github.com/NabuCasa/snitun/releases/tag/0.36.1
 
-Please refer to the officially hosted version at <https://nixos.org/manual/nixpkgs/stable/> and <https://nixos.org/manual/nixpkgs/unstable/>.
+## Description of changes
 
-You can hotlink to a specific section there as well.
-For example, the section you are referring to:
-https://nixos.org/manual/nixpkgs/stable/#sec-syntax
+## Things done
 
-But you usually want to follow the latest ("unstable") version of the manual for nixpkgs, <https://nixos.org/manual/nixpkgs/unstable/>.
-
-However, there has been some re-structuring and moving section between documents lately.
-See #245243.
-
-Meaning, this section has since been moved to the `CONTRIBUTING.md`.
-And then, as a follow-up in #247424, the quote you are referring to, has been dropped entirely due to various reasons :)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Yeah, I know, it's all a big mess 🫠
-
-[^1]: Last "deploy" is from 2022-11-10 (https://github.com/ryantm/nixpkgs/tree/gh-pages)
+GitHub: https://github.com/NixOS/nixpkgs/pull/251251
+base-commit: 40c29aa84fefbb1e5978ca2c53335e61672140c4
