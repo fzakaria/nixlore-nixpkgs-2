@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] glibc: 2.37-39 -> 2.38-23
-Date: Thu, 24 Aug 2023 08:14:33 +0000
-Message-ID: <247401.c1691220485@nixpkgs.nixlore.dev>
-In-Reply-To: <247401@nixpkgs.nixlore.dev>
-References: <247401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune-unwrapped: 2022.10.31 -> 2023.08.05
+Date: Thu, 24 Aug 2023 08:23:46 +0000
+Message-ID: <247388.merged.1692865426@nixpkgs.nixlore.dev>
+In-Reply-To: <247388@nixpkgs.nixlore.dev>
+References: <247388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247401#issuecomment-1691220485
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247388
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 could you rebase this to latest staging?  I had the `aws-sdk-cpp` test segfault happen on two of my other `staging` PRs, but it went away after a rebase.  So it certainly isn't *caused* by this PR.
+Merged into master as 9eb597cf6ca671c51f8736db4c7b63bb31b19e3a.
