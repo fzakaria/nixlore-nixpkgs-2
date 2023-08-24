@@ -1,23 +1,21 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-music: Respect NIXOS_OZONE_WL
-Date: Thu, 24 Aug 2023 07:47:24 +0000
-Message-ID: <250182.rc1303938304@nixpkgs.nixlore.dev>
-In-Reply-To: <250182.rc1301697998@nixpkgs.nixlore.dev>
-References: <250182@nixpkgs.nixlore.dev> <250182.rc1301697998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] connman: 1.41 -> 1.42
+Date: Thu, 24 Aug 2023 07:56:52 +0000
+Message-ID: <250222.c1691194254@nixpkgs.nixlore.dev>
+In-Reply-To: <250222@nixpkgs.nixlore.dev>
+References: <250222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250182#discussion_r1303938304
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250222#issuecomment-1691194254
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-> @@ -36,4 +39,6 @@ appimageTools.wrapType2 rec {
->      maintainers = [ maintainers.aacebedo ];
->      mainProgram = "youtube-music";
->    };
-> -}
-> +}).overrideAttrs ({ nativeBuildInputs ? [ ], ... }: {
 
-Unfortunately not, as `wrapType2` eventually calls `buildFHSEnv` which does not pass `nativeBuildInputs` through to `mkDerivation`.
+> Can you write in the commit message why you're removing the existing maintainer?
+To my understanding it was because the previous maintainer is not working on the package for several versions.
+
+> Does the patch not have an upstream we can fetch from? Will it be upstreamed? These are things worth writing a comment about in the code or commit message.
+
+Upstream hecked up their dist tarball for 1.42. The fix was committed a few days ago so it will be fixed in the next release, we can just delete it after. The file is simply taken from the repo: #250307 is another approach to the same thing, by not using a dist tarball, instead just using the git tag.
