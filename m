@@ -1,43 +1,74 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usql: 0.14.10 -> 0.15.0
-Date: Thu, 24 Aug 2023 20:52:16 +0000
-Message-ID: <251223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usql: 0.14.10 -> 0.15.0
+Date: Thu, 24 Aug 2023 20:52:17 +0000
+Message-ID: <251223.patch.80c9e8ee475a@nixpkgs.nixlore.dev>
+In-Reply-To: <251223@nixpkgs.nixlore.dev>
+References: <251223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251223/commits/80c9e8ee475a76fdd0e4fb2cbce31b2f8a05c41f
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 See https://github.com/xo/usql/releases/tag/v0.15.0
-
-:warning: usql >=0.15.0 requires Go 1.21 to work
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251223
-base-commit: 6a74322a40a083a177ed5adfe4940ad33dcfe134
+ pkgs/applications/misc/usql/default.nix | 11 ++++++-----
+ pkgs/top-level/all-packages.nix         |  4 +++-
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
+index ad45adbe0a736..173e50d175182 100644
+--- a/pkgs/applications/misc/usql/default.nix
++++ b/pkgs/applications/misc/usql/default.nix
+@@ -10,28 +10,29 @@
+ 
+ buildGoModule rec {
+   pname = "usql";
+-  version = "0.14.10";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xo";
+     repo = "usql";
+     rev = "v${version}";
+-    hash = "sha256-4T8h4KPouhjGaeeThCULilzmPs2CVGBpiqXYmtSkCO4=";
++    hash = "sha256-YjRbrhJSbX1OLEc7A72ubg1KtzJSWY0KphD4d8dAKQ8=";
+   };
+ 
+   buildInputs = [ unixODBC icu ];
+ 
+-  vendorHash = "sha256-a+hcd0vQ0jt3Dp+YnMORe6yIohbmpN22sOUJ6G1i4P4=";
++  vendorHash = "sha256-OZ/eui+LR+Gn1nmu9wryGmz3jiUMuDScmTZ5G8UKWP8=";
+   proxyVendor = true;
+ 
+-  # Exclude broken impala & hive driver
++  # Exclude broken genji, hive & impala drivers (bad group)
+   # These drivers break too often and are not used.
+   #
+   # See https://github.com/xo/usql/pull/347
+   #
+   excludedPackages = [
+-    "impala"
++    "genji"
+     "hive"
++    "impala"
+   ];
+ 
+   # These tags and flags are copied from build-release.sh
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f52106e872963..d6c8c28b620a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41256,7 +41256,9 @@ with pkgs;
+ 
+   usb-reset = callPackage ../applications/misc/usb-reset { };
+ 
+-  usql = callPackage ../applications/misc/usql { };
++  usql = callPackage ../applications/misc/usql {
++    buildGoModule = buildGo121Module;
++  };
+ 
+   utf8cpp = callPackage ../development/libraries/utf8cpp { };
+ 
