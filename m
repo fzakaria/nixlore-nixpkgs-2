@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] terraform-providers.cloudflare: 4.12.0 -> 4.13.0
-Date: Thu, 24 Aug 2023 03:25:57 +0000
-Message-ID: <251084.patch.d6954b2938d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] terraform-providers.acme: 2.16.1 -> 2.17.0
+Date: Thu, 24 Aug 2023 03:25:58 +0000
+Message-ID: <251084.patch.bd424d6b443d@nixpkgs.nixlore.dev>
 In-Reply-To: <251084@nixpkgs.nixlore.dev>
 References: <251084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251084/commits/d6954b2938d1eb7ed683b0643bfded1918b33ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251084/commits/bd424d6b443df4cc97a33119cb57c35873fb455d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8ca7306b4567c..f361064e8c2b7 100644
+index f361064e8c2b7..59a4e02772324 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -218,13 +218,13 @@
-     "vendorHash": "sha256-qIgr+ynaNSfNx1iW5RJrNHvEnlr46dBzIi+5IXYn+3Q="
+@@ -9,14 +9,14 @@
+     "vendorHash": null
    },
-   "cloudflare": {
--    "hash": "sha256-ayxekJkQt/7K/qwMKvjqkyVkux5+Jw3uyepmaiy3Ptc=",
-+    "hash": "sha256-l1cTzPiOOLyvbvbt7dWR9lRgqVFiO5gRq4XNnLqvac0=",
-     "homepage": "https://registry.terraform.io/providers/cloudflare/cloudflare",
-     "owner": "cloudflare",
-     "repo": "terraform-provider-cloudflare",
--    "rev": "v4.12.0",
-+    "rev": "v4.13.0",
+   "acme": {
+-    "hash": "sha256-azNFQ4U7iGIKLingq4GItjXvdcsm0YkrQ4PRvEeDjVU=",
++    "hash": "sha256-5KR32V4sE5AkOVroLmelNBzBZpD4KfhC491X+5eo+n8=",
+     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
+     "owner": "vancluever",
+     "proxyVendor": true,
+     "repo": "terraform-provider-acme",
+-    "rev": "v2.16.1",
++    "rev": "v2.17.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-VTSbi2pDllzyKDhWs5EpWSXO5oKl+khVqLg/Ro3x8ys="
-+    "vendorHash": "sha256-uZ0zc+/RmEiqxBSZLgLPmwN29BEJitPN13HE88zPxcI="
+-    "vendorHash": "sha256-9F853+GHfwGH0JQRLawLEB8X76z/Xll1Aa4+vBRWk1o="
++    "vendorHash": "sha256-UIV0dIoRZxNiaEq1HGPIV4mFLn4pAoGPo6tx6zV3r3A="
    },
-   "cloudfoundry": {
-     "hash": "sha256-yEqsdgTSlwppt6ILRZQ6Epyh5WVN6Il3xsBOa/NfIdo=",
+   "age": {
+     "hash": "sha256-bJrzjvkrCX93bNqCA+FdRibHnAw6cb61StqtwUY5ok4=",
