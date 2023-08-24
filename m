@@ -1,31 +1,27 @@
-From: "TheSirC" <TheSirC@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vmware-horizon-client
-Date: Thu, 24 Aug 2023 06:16:21 +0000
-Message-ID: <249051.c1691066284@nixpkgs.nixlore.dev>
-In-Reply-To: <249051@nixpkgs.nixlore.dev>
-References: <249051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] narrowlink: init at 0.1.4
+Date: Thu, 24 Aug 2023 06:59:43 +0000
+Message-ID: <248723.rc1303888400@nixpkgs.nixlore.dev>
+In-Reply-To: <248723.rc1296498976@nixpkgs.nixlore.dev>
+References: <248723@nixpkgs.nixlore.dev> <248723.rc1296498976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249051#issuecomment-1691066284
-X-GitHub-Login: TheSirC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248723#discussion_r1303888400
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package built fine without hiccups : 
+> diff --git a/pkgs/tools/networking/narrowlink/default.nix b/pkgs/tools/networking/narrowlink/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +  };
+> +
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
 
-```shell
-example-unfree-package> patching sources
-example-unfree-package> updateAutotoolsGnuConfigScriptsPhase
-example-unfree-package> configuring
-example-unfree-package> no configure script, doing nothing
-example-unfree-package> building
-example-unfree-package> no Makefile or custom buildPhase, doing nothing
-example-unfree-package> installing
-example-unfree-package> post-installation fixup
-example-unfree-package> shrinking RPATHs of ELF executables and libraries in /nix/store/fpvihxhzqvzni9mkgbkwh0hxz1wnha6i-example-unfree-package-1.0
-example-unfree-package> checking for references to /build/ in /nix/store/fpvihxhzqvzni9mkgbkwh0hxz1wnha6i-example-unfree-package-1.0...
-example-unfree-package> patching script interpreter paths in /nix/store/fpvihxhzqvzni9mkgbkwh0hxz1wnha6i-example-unfree-package-1.0
-example-unfree-package> stripping (with command strip and flags -S -p) in  /nix/store/fpvihxhzqvzni9mkgbkwh0hxz1wnha6i-example-unfree-package-1.0/bin
-
-```
+Done, the Cargo.lock is still outdated but I figured using a patch (much smaller than checking in the entire lockfile) is faster than waiting for the next release.
