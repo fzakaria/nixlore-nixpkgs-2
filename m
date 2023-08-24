@@ -1,41 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.reolink-aio: 0.7.7 -> 0.7.8
-Date: Thu, 24 Aug 2023 22:59:56 +0000
-Message-ID: <251256.patch.24326d420c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] home-assistant: 2023.8.3 -> 2023.8.4
+Date: Thu, 24 Aug 2023 22:59:57 +0000
+Message-ID: <251256.patch.8be1055b4e1c@nixpkgs.nixlore.dev>
 In-Reply-To: <251256@nixpkgs.nixlore.dev>
 References: <251256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251256/commits/24326d420c9e629a1e8fb8ae74a32c94906f51fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251256/commits/8be1055b4e1cd0f19c0bb7e1d5fa428c2ba2a091
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/starkillerOG/reolink_aio/releases/tag/0.7.8
+https://github.com/home-assistant/core/releases/tag/2023.8.4
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 8fd5cb6990210..b74665e2c3423 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 80d3c1a189f72..230cc2f916819 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.7.7";
-+  version = "0.7.8";
-   format = "setuptools";
+ {
+-  version = "2023.8.3";
++  version = "2023.8.4";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 307aa6e637558..96bce463bcb22 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -295,7 +295,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     rev = "refs/tags/${version}";
--    hash = "sha256-RlnUROCCYBIgxwnORaG5pxo9Npq80LvVGhmj29tPXN8=";
-+    hash = "sha256-vbSt1rD25Bt3Qac0uO0Z63JhbU5HU0p2ox046W6xyJU=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2023.8.3";
++  hassVersion = "2023.8.4";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -311,7 +311,7 @@ in python.pkgs.buildPythonApplication rec {
+   # Primary source is the pypi sdist, because it contains translations
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-fbuNDP604G7YIL61+7LALPdD0blA4n2/meG0PnKnNQU=";
++    hash = "sha256-Mu3DyCtF/bTrTvRKPLVEGSZfWZrF7QQy/ZvBi5IIH3s=";
    };
  
-   postPatch = ''
+   # Secondary source is git for tests
+@@ -319,7 +319,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-eDA4FWFhfwlUM2skq/Yrua6RFEbmX5x1uC/QE/PhgTQ=";
++    hash = "sha256-N06e2QSt34l4T0hulndZR/czjaPcmw8YXF0iAN/XmgQ=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [
