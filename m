@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-sliding-sync: 0.99.6 -> 0.99.7
-Date: Thu, 24 Aug 2023 13:40:56 +0000
-Message-ID: <251156.merged.1692884456@nixpkgs.nixlore.dev>
-In-Reply-To: <251156@nixpkgs.nixlore.dev>
-References: <251156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: enable experimental features
+Date: Thu, 24 Aug 2023 13:41:18 +0000
+Message-ID: <251115.c1691701291@nixpkgs.nixlore.dev>
+In-Reply-To: <251115@nixpkgs.nixlore.dev>
+References: <251115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251156
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251115#issuecomment-1691701291
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 885eb7da189344b3186ecba903f6b61ed064c1ab.
+Alright, I'm going to make the changes then.
