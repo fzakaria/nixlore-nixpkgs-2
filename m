@@ -1,15 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakoune-unwrapped: 2022.10.31 -> 2023.08.05
-Date: Thu, 24 Aug 2023 08:23:46 +0000
-Message-ID: <247388.merged.1692865426@nixpkgs.nixlore.dev>
-In-Reply-To: <247388@nixpkgs.nixlore.dev>
-References: <247388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "linux-firmware: 20230625 -> unstable-2023-07-24"
+Date: Thu, 24 Aug 2023 08:27:02 +0000
+Message-ID: <247184.c1691238846@nixpkgs.nixlore.dev>
+In-Reply-To: <247184@nixpkgs.nixlore.dev>
+References: <247184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247388
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247184#issuecomment-1691238846
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eb597cf6ca671c51f8736db4c7b63bb31b19e3a.
+ok it's not as simple as I thought, my workaround doesn't even work... heisenbugs in this area are just the worst
+
+Edit: f2eb058afc57348cde66852272d6bf11da1eef8f is another commit that has to be reverted, so both fam17h and fam19h microcode updates break it
