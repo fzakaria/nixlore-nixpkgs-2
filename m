@@ -1,16 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pdf2docx init
-Date: Thu, 24 Aug 2023 12:12:12 +0000
-Message-ID: <250929.c1691560935@nixpkgs.nixlore.dev>
-In-Reply-To: <250929@nixpkgs.nixlore.dev>
-References: <250929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] citron: init at 0.15.0
+Date: Thu, 24 Aug 2023 12:38:42 +0000
+Message-ID: <250939.c1691598285@nixpkgs.nixlore.dev>
+In-Reply-To: <250939@nixpkgs.nixlore.dev>
+References: <250939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250929#issuecomment-1691560935
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250939#issuecomment-1691598285
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm that the gui now works :)
-Apart from the extraneous commit, lgtm as well.
+Result of `nixpkgs-review pr 250939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- citorn
