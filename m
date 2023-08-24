@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] citron: init at 0.15.0
-Date: Thu, 24 Aug 2023 12:50:51 +0000
-Message-ID: <250939.r1593514366@nixpkgs.nixlore.dev>
-In-Reply-To: <250939@nixpkgs.nixlore.dev>
-References: <250939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parrot: init at 1.6.0
+Date: Thu, 24 Aug 2023 12:52:10 +0000
+Message-ID: <250640.c1691618047@nixpkgs.nixlore.dev>
+In-Reply-To: <250640@nixpkgs.nixlore.dev>
+References: <250640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250939#pullrequestreview-1593514366
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250640#issuecomment-1691618047
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and ran binary. Seems to work fine. Nice!
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Borgo built, LGTM
