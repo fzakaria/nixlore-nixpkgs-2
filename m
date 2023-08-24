@@ -1,489 +1,772 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] translatelocally-models: init
-Date: Thu, 24 Aug 2023 08:17:43 +0000
-Message-ID: <251119.patch.8d101bcf31f0@nixpkgs.nixlore.dev>
-In-Reply-To: <251119@nixpkgs.nixlore.dev>
-References: <251119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.hass-nabucasa: 0.69.0 -> 0.70.0
+Date: Thu, 24 Aug 2023 08:18:39 +0000
+Message-ID: <251102.c1691226647@nixpkgs.nixlore.dev>
+In-Reply-To: <251102@nixpkgs.nixlore.dev>
+References: <251102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251119/commits/8d101bcf31f0748d2c5c4394434c69f5b14aabf0
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251102#issuecomment-1691226647
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds `pkgs.translatelocally-models.*` providing machine
-translation models which can be used with `pkgs.translatelocally`.
+Result of `nixpkgs-review pr 251102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`translatelocally-models.is-en-tiny` is marked as broken because its
-archive is missing.
----
- pkgs/misc/translatelocally-models/default.nix |  39 ++
- pkgs/misc/translatelocally-models/models.json | 382 ++++++++++++++++++
- pkgs/misc/translatelocally-models/update.sh   |   8 +
- pkgs/top-level/all-packages.nix               |   2 +
- 4 files changed, 431 insertions(+)
- create mode 100644 pkgs/misc/translatelocally-models/default.nix
- create mode 100644 pkgs/misc/translatelocally-models/models.json
- create mode 100755 pkgs/misc/translatelocally-models/update.sh
+  6 packages failed to build:
 
-diff --git a/pkgs/misc/translatelocally-models/default.nix b/pkgs/misc/translatelocally-models/default.nix
-new file mode 100644
-index 0000000000000..12227c845df9b
---- /dev/null
-+++ b/pkgs/misc/translatelocally-models/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, stdenv, fetchurl }:
-+
-+let
-+  modelSpecs = (builtins.fromJSON (builtins.readFile ./models.json)).models;
-+  withCodeAsKey = f: { code, ... }@attrs: lib.nameValuePair code (f attrs);
-+  mkModelPackage = { name, code, version, url, checksum, ... }:
-+    stdenv.mkDerivation {
-+      pname = "translatelocally-model-${code}";
-+      version = toString version;
-+
-+      src = fetchurl {
-+        inherit url;
-+        sha256 = checksum;
-+      };
-+
-+      installPhase = ''
-+        TARGET="$out/share/translateLocally/models"
-+        mkdir -p "$TARGET"
-+        tar -xzf "$src" -C "$TARGET"
-+      '';
-+
-+      meta = {
-+        description = "translateLocally model - ${name}";
-+        homepage = "https://translatelocally.com/";
-+        # https://github.com/browsermt/students/blob/master/LICENSE.md
-+        license = lib.licenses.cc-by-sa-40;
-+      };
-+    };
-+  allModelPkgs =
-+    lib.listToAttrs (map (withCodeAsKey mkModelPackage) modelSpecs);
-+
-+in allModelPkgs // {
-+  is-en-tiny = allModelPkgs.is-en-tiny.overrideAttrs (super: {
-+    # missing model https://github.com/XapaJIaMnu/translateLocally/issues/147
-+    meta = super.meta // { broken = true; };
-+  });
-+} // {
-+  passthru.updateScript = ./update.sh;
-+}
-diff --git a/pkgs/misc/translatelocally-models/models.json b/pkgs/misc/translatelocally-models/models.json
-new file mode 100644
-index 0000000000000..d2f5cd280f084
---- /dev/null
-+++ b/pkgs/misc/translatelocally-models/models.json
-@@ -0,0 +1,382 @@
-+{
-+  "models": [
-+    {
-+      "modelName": "Czech-English base",
-+      "shortName": "cs-en-base",
-+      "type": "base",
-+      "src": "Czech",
-+      "trg": "English",
-+      "srcTags": {
-+        "cs": "Czech"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "3714539160d5b4dce3ce0d829939315e3daffeaff53647249cc6336d745c09f2",
-+      "url": "https://data.statmt.org/bergamot/models/csen/csen.student.base.tar.gz",
-+      "name": "Czech-English base",
-+      "code": "cs-en-base"
-+    },
-+    {
-+      "modelName": "Czech-English tiny",
-+      "shortName": "cs-en-tiny",
-+      "type": "tiny",
-+      "src": "Czech",
-+      "trg": "English",
-+      "srcTags": {
-+        "cs": "Czech"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "693aa14ecb86275169ad4b01cbca294f3bd38d8d9bc1fad8dd89fa7e937e7d2c",
-+      "url": "https://data.statmt.org/bergamot/models/csen/csen.student.tiny11.tar.gz",
-+      "name": "Czech-English tiny",
-+      "code": "cs-en-tiny"
-+    },
-+    {
-+      "modelName": "English-Czech base",
-+      "shortName": "en-cs-base",
-+      "type": "base",
-+      "src": "English",
-+      "trg": "Czech",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "cs",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "7a57b4e3a11a2c5e03fc6855ffc2b8f61ce3f1a68aeefa4592577a9eebe25031",
-+      "url": "https://data.statmt.org/bergamot/models/csen/encs.student.base.tar.gz",
-+      "name": "English-Czech base",
-+      "code": "en-cs-base"
-+    },
-+    {
-+      "modelName": "English-Czech tiny",
-+      "shortName": "en-cs-tiny",
-+      "type": "tiny",
-+      "src": "English",
-+      "trg": "Czech",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "cs",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "f999d6511bdb4f1ff246b0563fdf9b71d836e1c3037fe5306a61836d3b5b8d19",
-+      "url": "https://data.statmt.org/bergamot/models/csen/encs.student.tiny11.tar.gz",
-+      "name": "English-Czech tiny",
-+      "code": "en-cs-tiny"
-+    },
-+    {
-+      "modelName": "German-English base",
-+      "shortName": "de-en-base",
-+      "type": "base",
-+      "src": "German",
-+      "trg": "English",
-+      "srcTags": {
-+        "de": "German"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 2,
-+      "API": 1,
-+      "checksum": "e7362faa83c4f61e552adf8fbd4bc528fe706746eb9fc1c286ec9af7566e3daf",
-+      "url": "https://data.statmt.org/bergamot/models/deen/deen.student.base.tar.gz",
-+      "name": "German-English base",
-+      "code": "de-en-base"
-+    },
-+    {
-+      "modelName": "German-English tiny",
-+      "shortName": "de-en-tiny",
-+      "type": "tiny",
-+      "src": "German",
-+      "trg": "English",
-+      "srcTags": {
-+        "de": "German"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 2,
-+      "API": 1,
-+      "checksum": "5c11b6ccfa0533fd5632b3cbccbb054972076266e2d1d989d3babb0ec0b10e28",
-+      "url": "https://data.statmt.org/bergamot/models/deen/deen.student.tiny11.tar.gz",
-+      "name": "German-English tiny",
-+      "code": "de-en-tiny"
-+    },
-+    {
-+      "modelName": "English-German base",
-+      "shortName": "en-de-base",
-+      "type": "base",
-+      "src": "English",
-+      "trg": "German",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "de",
-+      "repository": "Bergamot",
-+      "version": 2,
-+      "API": 1,
-+      "checksum": "cf9ab5a41ce359672ab47579686f9af50fc1fe040552c375ca86912f0fce7827",
-+      "url": "https://data.statmt.org/bergamot/models/deen/ende.student.base.tar.gz",
-+      "name": "English-German base",
-+      "code": "en-de-base"
-+    },
-+    {
-+      "modelName": "English-German tiny",
-+      "shortName": "en-de-tiny",
-+      "type": "tiny",
-+      "src": "English",
-+      "trg": "German",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "de",
-+      "repository": "Bergamot",
-+      "version": 2,
-+      "API": 1,
-+      "checksum": "0e85d1d7ee4f8a3ec12680696ffc11fa97d67a54d068ceafcf390a87df94877f",
-+      "url": "https://data.statmt.org/bergamot/models/deen/ende.student.tiny11.tar.gz",
-+      "name": "English-German tiny",
-+      "code": "en-de-tiny"
-+    },
-+    {
-+      "modelName": "Spanish-English tiny",
-+      "shortName": "es-en-tiny",
-+      "type": "tiny",
-+      "src": "Spanish",
-+      "trg": "English",
-+      "srcTags": {
-+        "es": "Spanish"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "adf49d0e2f21b82414bc353ae1f0904d93360caa92203ae9f2fc209a83882d81",
-+      "url": "https://data.statmt.org/bergamot/models/esen/esen.student.tiny11.tar.gz",
-+      "name": "Spanish-English tiny",
-+      "code": "es-en-tiny"
-+    },
-+    {
-+      "modelName": "English-Spanish tiny",
-+      "shortName": "en-es-tiny",
-+      "type": "tiny",
-+      "src": "English",
-+      "trg": "Spanish",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "es",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "6594dda2a4f5d333969c30f8356f4a9f3fe15a9f8a5fd018b0d85b9d9ad2abb0",
-+      "url": "https://data.statmt.org/bergamot/models/esen/enes.student.tiny11.tar.gz",
-+      "name": "English-Spanish tiny",
-+      "code": "en-es-tiny"
-+    },
-+    {
-+      "modelName": "Estonian-English tiny",
-+      "shortName": "et-en-tiny",
-+      "type": "tiny",
-+      "src": "Estonian",
-+      "trg": "English",
-+      "srcTags": {
-+        "et": "Estonian"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "05c6525549c9c621e348f8de74533764ad7696aba8245fc9a504116f8ef4053c",
-+      "url": "https://data.statmt.org/bergamot/models/eten/eten.student.tiny11.tar.gz",
-+      "name": "Estonian-English tiny",
-+      "code": "et-en-tiny"
-+    },
-+    {
-+      "modelName": "English-Estonian tiny",
-+      "shortName": "en-et-tiny",
-+      "type": "tiny",
-+      "src": "English",
-+      "trg": "Estonian",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "et",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "afce6c566270abdd4db332e8dcf4fe22057ada3b2a1171aab04d0d4817396fb5",
-+      "url": "https://data.statmt.org/bergamot/models/eten/enet.student.tiny11.tar.gz",
-+      "name": "English-Estonian tiny",
-+      "code": "en-et-tiny"
-+    },
-+    {
-+      "modelName": "Icelandic-English tiny",
-+      "shortName": "is-en-tiny",
-+      "type": "tiny",
-+      "src": "Icelandic",
-+      "trg": "English",
-+      "srcTags": {
-+        "is": "Icelandic"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "5c1696747590d1a75bef67348dce96bcd3889eb5a06a0f670c3d7232ed79f60e",
-+      "url": "https://data.statmt.org/bergamot/models/isen/isen.student.tiny11.tar.gz",
-+      "name": "Icelandic-English tiny",
-+      "code": "is-en-tiny"
-+    },
-+    {
-+      "modelName": "Norwegian (Bokmål)-English tiny",
-+      "shortName": "nb-en-tiny",
-+      "type": "tiny",
-+      "src": "Norwegian (Bokmål)",
-+      "trg": "English",
-+      "srcTags": {
-+        "nb": "Norwegian (Bokmål)"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "9f5dde2f4f87438c24c9561990636e624c53b527ddc8505f822b22b073069de8",
-+      "url": "https://data.statmt.org/bergamot/models/nben/nben.student.tiny11.tar.gz",
-+      "name": "Norwegian (Bokmål)-English tiny",
-+      "code": "nb-en-tiny"
-+    },
-+    {
-+      "modelName": "Norwegian (Nynorsk)-English tiny",
-+      "shortName": "nn-en-tiny",
-+      "type": "tiny",
-+      "src": "Norwegian (Nynorsk)",
-+      "trg": "English",
-+      "srcTags": {
-+        "nn": "Norwegian (Nynorsk)"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "0bb4b83560caaffae95940574d939999092800a7803fae4c79a97e6481887a4f",
-+      "url": "https://data.statmt.org/bergamot/models/nnen/nnen.student.tiny11.tar.gz",
-+      "name": "Norwegian (Nynorsk)-English tiny",
-+      "code": "nn-en-tiny"
-+    },
-+    {
-+      "modelName": "Bulgarian-English tiny",
-+      "shortName": "bg-en-tiny",
-+      "type": "tiny",
-+      "src": "Bulgarian",
-+      "trg": "English",
-+      "srcTags": {
-+        "bg": "Bulgarian"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "ecfe9c2b0be3406c0205ad2da58f4005893a4ae969e81dd9c523093cf5c7abc3",
-+      "url": "https://data.statmt.org/bergamot/models/bgen/bgen.student.tiny11.tar.gz",
-+      "name": "Bulgarian-English tiny",
-+      "code": "bg-en-tiny"
-+    },
-+    {
-+      "modelName": "English-Bulgarian tiny",
-+      "shortName": "en-bg-tiny",
-+      "type": "tiny",
-+      "src": "English",
-+      "trg": "Bulgarian",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "bg",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "eb9a7511ae9c89fb91ab6da1e9d5061946ad752e5801351f39c8eddca9705c74",
-+      "url": "https://data.statmt.org/bergamot/models/bgen/enbg.student.tiny11.tar.gz",
-+      "name": "English-Bulgarian tiny",
-+      "code": "en-bg-tiny"
-+    },
-+    {
-+      "modelName": "Polish-English tiny",
-+      "shortName": "pl-en-tiny",
-+      "type": "tiny",
-+      "src": "Polish",
-+      "trg": "English",
-+      "srcTags": {
-+        "pl": "Polish"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "87148203cbda28421d76fffbd7d3cd6c1fc0d6dae2843c248870274d6512a388",
-+      "url": "https://data.statmt.org/bergamot/models/plen/plen.student.tiny11.tar.gz",
-+      "name": "Polish-English tiny",
-+      "code": "pl-en-tiny"
-+    },
-+    {
-+      "modelName": "English-Polish tiny",
-+      "shortName": "en-pl-tiny",
-+      "type": "tiny",
-+      "src": "English",
-+      "trg": "Polish",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "pl",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "c33219daa12e7872cf7ac8a1b86a2f3e0592ebadd7e756bf11d16d9a7725cf9b",
-+      "url": "https://data.statmt.org/bergamot/models/plen/enpl.student.tiny11.tar.gz",
-+      "name": "English-Polish tiny",
-+      "code": "en-pl-tiny"
-+    },
-+    {
-+      "modelName": "French-English tiny",
-+      "shortName": "fr-en-tiny",
-+      "type": "tiny",
-+      "src": "French",
-+      "trg": "English",
-+      "srcTags": {
-+        "fr": "French"
-+      },
-+      "trgTag": "en",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "817a45ed9ec3228bfb797e5e14781ab7fe9f388fe1e834e280031f05089809f8",
-+      "url": "https://data.statmt.org/bergamot/models/fren/fren.student.tiny11.tar.gz",
-+      "name": "French-English tiny",
-+      "code": "fr-en-tiny"
-+    },
-+    {
-+      "modelName": "English-French tiny",
-+      "shortName": "en-fr-tiny",
-+      "type": "tiny",
-+      "src": "English",
-+      "trg": "French",
-+      "srcTags": {
-+        "en": "English"
-+      },
-+      "trgTag": "fr",
-+      "repository": "Bergamot",
-+      "version": 1,
-+      "API": 1,
-+      "checksum": "28deea86d2a02102a7fedf19391a7628386f01f1f532d430306a9728dc5ec2d6",
-+      "url": "https://data.statmt.org/bergamot/models/fren/enfr.student.tiny11.tar.gz",
-+      "name": "English-French tiny",
-+      "code": "en-fr-tiny"
-+    }
-+  ]
-+}
-diff --git a/pkgs/misc/translatelocally-models/update.sh b/pkgs/misc/translatelocally-models/update.sh
-new file mode 100755
-index 0000000000000..bf22bb39e9975
---- /dev/null
-+++ b/pkgs/misc/translatelocally-models/update.sh
-@@ -0,0 +1,8 @@
-+#!/usr/bin/env nix-shell
-+#! nix-shell -i bash -p curl -p jq
-+
-+set -eu -o pipefail
-+
-+curl https://translatelocally.com/models.json \
-+  | jq \
-+  > "$(dirname "$0")/models.json"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7450ba8357323..73ca92e3c89b0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4559,6 +4559,8 @@ with pkgs;
- 
-   traefik-certs-dumper = callPackage ../tools/misc/traefik-certs-dumper { };
- 
-+  translatelocally-models = recurseIntoAttrs (callPackages ../misc/translatelocally-models { });
-+
-   caffeine = callPackage ../tools/misc/caffeine { };
- 
-   calamares = libsForQt5.callPackage ../tools/misc/calamares {
+- home-assistant-component-tests.bsblan
+- home-assistant-component-tests.fritz
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.mqtt
+- home-assistant-component-tests.plex
+- home-assistant-component-tests.websocket_api
+
+  745 packages built:
+
+- home-assistant
+- home-assistant-component-tests.abode
+- home-assistant-component-tests.accuweather
+- home-assistant-component-tests.acmeda
+- home-assistant-component-tests.adax
+- home-assistant-component-tests.adguard
+- home-assistant-component-tests.advantage_air
+- home-assistant-component-tests.aemet
+- home-assistant-component-tests.agent_dvr
+- home-assistant-component-tests.air_quality
+- home-assistant-component-tests.airly
+- home-assistant-component-tests.airnow
+- home-assistant-component-tests.airq
+- home-assistant-component-tests.airthings
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.airtouch4
+- home-assistant-component-tests.airvisual
+- home-assistant-component-tests.airvisual_pro
+- home-assistant-component-tests.airzone
+- home-assistant-component-tests.airzone_cloud
+- home-assistant-component-tests.aladdin_connect
+- home-assistant-component-tests.alarm_control_panel
+- home-assistant-component-tests.alarmdecoder
+- home-assistant-component-tests.alert
+- home-assistant-component-tests.alexa
+- home-assistant-component-tests.amberelectric
+- home-assistant-component-tests.ambiclimate
+- home-assistant-component-tests.ambient_station
+- home-assistant-component-tests.analytics
+- home-assistant-component-tests.android_ip_webcam
+- home-assistant-component-tests.androidtv
+- home-assistant-component-tests.androidtv_remote
+- home-assistant-component-tests.apache_kafka
+- home-assistant-component-tests.apcupsd
+- home-assistant-component-tests.api
+- home-assistant-component-tests.apple_tv
+- home-assistant-component-tests.application_credentials
+- home-assistant-component-tests.apprise
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.arcam_fmj
+- home-assistant-component-tests.aseko_pool_live
+- home-assistant-component-tests.assist_pipeline
+- home-assistant-component-tests.asuswrt
+- home-assistant-component-tests.atag
+- home-assistant-component-tests.august
+- home-assistant-component-tests.aurora
+- home-assistant-component-tests.aurora_abb_powerone
+- home-assistant-component-tests.aussie_broadband
+- home-assistant-component-tests.auth
+- home-assistant-component-tests.automation
+- home-assistant-component-tests.awair
+- home-assistant-component-tests.aws
+- home-assistant-component-tests.axis
+- home-assistant-component-tests.azure_devops
+- home-assistant-component-tests.azure_event_hub
+- home-assistant-component-tests.backup
+- home-assistant-component-tests.baf
+- home-assistant-component-tests.balboa
+- home-assistant-component-tests.bayesian
+- home-assistant-component-tests.binary_sensor
+- home-assistant-component-tests.blackbird
+- home-assistant-component-tests.blebox
+- home-assistant-component-tests.blink
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.blueprint
+- home-assistant-component-tests.bluetooth
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bmw_connected_drive
+- home-assistant-component-tests.bond
+- home-assistant-component-tests.bosch_shc
+- home-assistant-component-tests.braviatv
+- home-assistant-component-tests.broadlink
+- home-assistant-component-tests.brother
+- home-assistant-component-tests.brottsplatskartan
+- home-assistant-component-tests.brunt
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.buienradar
+- home-assistant-component-tests.button
+- home-assistant-component-tests.caldav
+- home-assistant-component-tests.calendar
+- home-assistant-component-tests.camera
+- home-assistant-component-tests.canary
+- home-assistant-component-tests.cast
+- home-assistant-component-tests.cert_expiry
+- home-assistant-component-tests.clicksend_tts
+- home-assistant-component-tests.climate
+- home-assistant-component-tests.cloud
+- home-assistant-component-tests.cloudflare
+- home-assistant-component-tests.co2signal
+- home-assistant-component-tests.color_extractor
+- home-assistant-component-tests.comfoconnect
+- home-assistant-component-tests.command_line
+- home-assistant-component-tests.compensation
+- home-assistant-component-tests.config
+- home-assistant-component-tests.configurator
+- home-assistant-component-tests.control4
+- home-assistant-component-tests.conversation
+- home-assistant-component-tests.coolmaster
+- home-assistant-component-tests.counter
+- home-assistant-component-tests.cover
+- home-assistant-component-tests.cpuspeed
+- home-assistant-component-tests.crownstone
+- home-assistant-component-tests.daikin
+- home-assistant-component-tests.datadog
+- home-assistant-component-tests.date
+- home-assistant-component-tests.datetime
+- home-assistant-component-tests.deconz
+- home-assistant-component-tests.default_config
+- home-assistant-component-tests.deluge
+- home-assistant-component-tests.demo
+- home-assistant-component-tests.denonavr
+- home-assistant-component-tests.derivative
+- home-assistant-component-tests.device_automation
+- home-assistant-component-tests.device_sun_light_trigger
+- home-assistant-component-tests.device_tracker
+- home-assistant-component-tests.devolo_home_control
+- home-assistant-component-tests.devolo_home_network
+- home-assistant-component-tests.dexcom
+- home-assistant-component-tests.dhcp
+- home-assistant-component-tests.diagnostics
+- home-assistant-component-tests.dialogflow
+- home-assistant-component-tests.directv
+- home-assistant-component-tests.discord
+- home-assistant-component-tests.dlna_dmr
+- home-assistant-component-tests.dlna_dms
+- home-assistant-component-tests.dnsip
+- home-assistant-component-tests.doorbird
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.dremel_3d_printer
+- home-assistant-component-tests.dsmr
+- home-assistant-component-tests.dsmr_reader
+- home-assistant-component-tests.dte_energy_bridge
+- home-assistant-component-tests.duckdns
+- home-assistant-component-tests.dunehd
+- home-assistant-component-tests.duotecno
+- home-assistant-component-tests.dwd_weather_warnings
+- home-assistant-component-tests.eafm
+- home-assistant-component-tests.easyenergy
+- home-assistant-component-tests.ecobee
+- home-assistant-component-tests.econet
+- home-assistant-component-tests.ecowitt
+- home-assistant-component-tests.edl21
+- home-assistant-component-tests.efergy
+- home-assistant-component-tests.eight_sleep
+- home-assistant-component-tests.elgato
+- home-assistant-component-tests.elkm1
+- home-assistant-component-tests.elmax
+- home-assistant-component-tests.emonitor
+- home-assistant-component-tests.emulated_hue
+- home-assistant-component-tests.emulated_kasa
+- home-assistant-component-tests.emulated_roku
+- home-assistant-component-tests.energy
+- home-assistant-component-tests.energyzero
+- home-assistant-component-tests.enocean
+- home-assistant-component-tests.enphase_envoy
+- home-assistant-component-tests.environment_canada
+- home-assistant-component-tests.epson
+- home-assistant-component-tests.escea
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.event
+- home-assistant-component-tests.everlights
+- home-assistant-component-tests.evil_genius_labs
+- home-assistant-component-tests.ezviz
+- home-assistant-component-tests.faa_delays
+- home-assistant-component-tests.facebook
+- home-assistant-component-tests.facebox
+- home-assistant-component-tests.fail2ban
+- home-assistant-component-tests.fan
+- home-assistant-component-tests.feedreader
+- home-assistant-component-tests.ffmpeg
+- home-assistant-component-tests.fibaro
+- home-assistant-component-tests.fido
+- home-assistant-component-tests.file
+- home-assistant-component-tests.file_upload
+- home-assistant-component-tests.filesize
+- home-assistant-component-tests.filter
+- home-assistant-component-tests.fireservicerota
+- home-assistant-component-tests.firmata
+- home-assistant-component-tests.fivem
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.flic
+- home-assistant-component-tests.flick_electric
+- home-assistant-component-tests.flipr
+- home-assistant-component-tests.flo
+- home-assistant-component-tests.flume
+- home-assistant-component-tests.flux
+- home-assistant-component-tests.flux_led
+- home-assistant-component-tests.folder
+- home-assistant-component-tests.folder_watcher
+- home-assistant-component-tests.foobot
+- home-assistant-component-tests.forecast_solar
+- home-assistant-component-tests.foscam
+- home-assistant-component-tests.freebox
+- home-assistant-component-tests.freedns
+- home-assistant-component-tests.freedompro
+- home-assistant-component-tests.fritzbox
+- home-assistant-component-tests.fritzbox_callmonitor
+- home-assistant-component-tests.fronius
+- home-assistant-component-tests.frontend
+- home-assistant-component-tests.frontier_silicon
+- home-assistant-component-tests.fully_kiosk
+- home-assistant-component-tests.garages_amsterdam
+- home-assistant-component-tests.gdacs
+- home-assistant-component-tests.generic
+- home-assistant-component-tests.generic_hygrostat
+- home-assistant-component-tests.generic_thermostat
+- home-assistant-component-tests.geo_json_events
+- home-assistant-component-tests.geo_location
+- home-assistant-component-tests.geo_rss_events
+- home-assistant-component-tests.geocaching
+- home-assistant-component-tests.geofency
+- home-assistant-component-tests.geonetnz_quakes
+- home-assistant-component-tests.geonetnz_volcano
+- home-assistant-component-tests.gios
+- home-assistant-component-tests.github
+- home-assistant-component-tests.glances
+- home-assistant-component-tests.goalzero
+- home-assistant-component-tests.gogogate2
+- home-assistant-component-tests.goodwe
+- home-assistant-component-tests.google
+- home-assistant-component-tests.google_assistant
+- home-assistant-component-tests.google_assistant_sdk
+- home-assistant-component-tests.google_domains
+- home-assistant-component-tests.google_generative_ai_conversation
+- home-assistant-component-tests.google_mail
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.google_sheets
+- home-assistant-component-tests.google_translate
+- home-assistant-component-tests.google_travel_time
+- home-assistant-component-tests.google_wifi
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.gpslogger
+- home-assistant-component-tests.graphite
+- home-assistant-component-tests.gree
+- home-assistant-component-tests.greeneye_monitor
+- home-assistant-component-tests.group
+- home-assistant-component-tests.growatt_server
+- home-assistant-component-tests.guardian
+- home-assistant-component-tests.habitica
+- home-assistant-component-tests.hardkernel
+- home-assistant-component-tests.hardware
+- home-assistant-component-tests.harmony
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.hddtemp
+- home-assistant-component-tests.hdmi_cec
+- home-assistant-component-tests.heos
+- home-assistant-component-tests.here_travel_time
+- home-assistant-component-tests.hisense_aehw4a1
+- home-assistant-component-tests.history
+- home-assistant-component-tests.history_stats
+- home-assistant-component-tests.hive
+- home-assistant-component-tests.hlk_sw16
+- home-assistant-component-tests.home_connect
+- home-assistant-component-tests.home_plus_control
+- home-assistant-component-tests.homeassistant
+- home-assistant-component-tests.homeassistant_alerts
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.homekit
+- home-assistant-component-tests.homematic
+- home-assistant-component-tests.homematicip_cloud
+- home-assistant-component-tests.homewizard
+- home-assistant-component-tests.honeywell
+- home-assistant-component-tests.html5
+- home-assistant-component-tests.http
+- home-assistant-component-tests.huawei_lte
+- home-assistant-component-tests.hue
+- home-assistant-component-tests.huisbaasje
+- home-assistant-component-tests.humidifier
+- home-assistant-component-tests.hunterdouglas_powerview
+- home-assistant-component-tests.hvv_departures
+- home-assistant-component-tests.hyperion
+- home-assistant-component-tests.ialarm
+- home-assistant-component-tests.iaqualink
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.icloud
+- home-assistant-component-tests.ifttt
+- home-assistant-component-tests.ign_sismologia
+- home-assistant-component-tests.image
+- home-assistant-component-tests.image_processing
+- home-assistant-component-tests.image_upload
+- home-assistant-component-tests.imap
+- home-assistant-component-tests.imap_email_content
+- home-assistant-component-tests.influxdb
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.input_boolean
+- home-assistant-component-tests.input_button
+- home-assistant-component-tests.input_datetime
+- home-assistant-component-tests.input_number
+- home-assistant-component-tests.input_select
+- home-assistant-component-tests.input_text
+- home-assistant-component-tests.insteon
+- home-assistant-component-tests.integration
+- home-assistant-component-tests.intent
+- home-assistant-component-tests.intent_script
+- home-assistant-component-tests.ios
+- home-assistant-component-tests.ipma
+- home-assistant-component-tests.ipp
+- home-assistant-component-tests.iqvia
+- home-assistant-component-tests.islamic_prayer_times
+- home-assistant-component-tests.isy994
+- home-assistant-component-tests.izone
+- home-assistant-component-tests.jellyfin
+- home-assistant-component-tests.jewish_calendar
+- home-assistant-component-tests.juicenet
+- home-assistant-component-tests.justnimbus
+- home-assistant-component-tests.kaleidescape
+- home-assistant-component-tests.keenetic_ndms2
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.kira
+- home-assistant-component-tests.kitchen_sink
+- home-assistant-component-tests.kmtronic
+- home-assistant-component-tests.knx
+- home-assistant-component-tests.kodi
+- home-assistant-component-tests.konnected
+- home-assistant-component-tests.kostal_plenticore
+- home-assistant-component-tests.kraken
+- home-assistant-component-tests.kulersky
+- home-assistant-component-tests.lametric
+- home-assistant-component-tests.landisgyr_heat_meter
+- home-assistant-component-tests.lastfm
+- home-assistant-component-tests.launch_library
+- home-assistant-component-tests.laundrify
+- home-assistant-component-tests.lcn
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.lg_soundbar
+- home-assistant-component-tests.lidarr
+- home-assistant-component-tests.life360
+- home-assistant-component-tests.lifx
+- home-assistant-component-tests.light
+- home-assistant-component-tests.litterrobot
+- home-assistant-component-tests.livisi
+- home-assistant-component-tests.local_calendar
+- home-assistant-component-tests.local_file
+- home-assistant-component-tests.local_ip
+- home-assistant-component-tests.locative
+- home-assistant-component-tests.lock
+- home-assistant-component-tests.logbook
+- home-assistant-component-tests.logentries
+- home-assistant-component-tests.logger
+- home-assistant-component-tests.logi_circle
+- home-assistant-component-tests.london_air
+- home-assistant-component-tests.lookin
+- home-assistant-component-tests.lovelace
+- home-assistant-component-tests.luftdaten
+- home-assistant-component-tests.lutron_caseta
+- home-assistant-component-tests.lyric
+- home-assistant-component-tests.mailbox
+- home-assistant-component-tests.mailgun
+- home-assistant-component-tests.manual
+- home-assistant-component-tests.manual_mqtt
+- home-assistant-component-tests.maxcube
+- home-assistant-component-tests.mazda
+- home-assistant-component-tests.meater
+- home-assistant-component-tests.media_player
+- home-assistant-component-tests.media_source
+- home-assistant-component-tests.meraki
+- home-assistant-component-tests.met
+- home-assistant-component-tests.met_eireann
+- home-assistant-component-tests.meteo_france
+- home-assistant-component-tests.meteoclimatic
+- home-assistant-component-tests.metoffice
+- home-assistant-component-tests.microsoft_face
+- home-assistant-component-tests.microsoft_face_detect
+- home-assistant-component-tests.microsoft_face_identify
+- home-assistant-component-tests.mikrotik
+- home-assistant-component-tests.mill
+- home-assistant-component-tests.min_max
+- home-assistant-component-tests.minecraft_server
+- home-assistant-component-tests.minio
+- home-assistant-component-tests.mjpeg
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mobile_app
+- home-assistant-component-tests.modbus
+- home-assistant-component-tests.modem_callerid
+- home-assistant-component-tests.modern_forms
+- home-assistant-component-tests.mold_indicator
+- home-assistant-component-tests.moon
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.motion_blinds
+- home-assistant-component-tests.motioneye
+- home-assistant-component-tests.mqtt_eventstream
+- home-assistant-component-tests.mqtt_json
+- home-assistant-component-tests.mqtt_room
+- home-assistant-component-tests.mqtt_statestream
+- home-assistant-component-tests.mullvad
+- home-assistant-component-tests.mutesync
+- home-assistant-component-tests.my
+- home-assistant-component-tests.myq
+- home-assistant-component-tests.mysensors
+- home-assistant-component-tests.mystrom
+- home-assistant-component-tests.mythicbeastsdns
+- home-assistant-component-tests.nam
+- home-assistant-component-tests.namecheapdns
+- home-assistant-component-tests.nanoleaf
+- home-assistant-component-tests.neato
+- home-assistant-component-tests.ness_alarm
+- home-assistant-component-tests.nest
+- home-assistant-component-tests.netatmo
+- home-assistant-component-tests.netgear
+- home-assistant-component-tests.network
+- home-assistant-component-tests.nexia
+- home-assistant-component-tests.nextbus
+- home-assistant-component-tests.nextcloud
+- home-assistant-component-tests.nextdns
+- home-assistant-component-tests.nfandroidtv
+- home-assistant-component-tests.nibe_heatpump
+- home-assistant-component-tests.nightscout
+- home-assistant-component-tests.nina
+- home-assistant-component-tests.nmap_tracker
+- home-assistant-component-tests.no_ip
+- home-assistant-component-tests.nobo_hub
+- home-assistant-component-tests.notify
+- home-assistant-component-tests.notify_events
+- home-assistant-component-tests.notion
+- home-assistant-component-tests.nsw_rural_fire_service_feed
+- home-assistant-component-tests.nuheat
+- home-assistant-component-tests.nuki
+- home-assistant-component-tests.number
+- home-assistant-component-tests.nut
+- home-assistant-component-tests.nws
+- home-assistant-component-tests.nx584
+- home-assistant-component-tests.obihai
+- home-assistant-component-tests.octoprint
+- home-assistant-component-tests.omnilogic
+- home-assistant-component-tests.onboarding
+- home-assistant-component-tests.oncue
+- home-assistant-component-tests.ondilo_ico
+- home-assistant-component-tests.onewire
+- home-assistant-component-tests.onvif
+- home-assistant-component-tests.open_meteo
+- home-assistant-component-tests.openai_conversation
+- home-assistant-component-tests.openalpr_cloud
+- home-assistant-component-tests.openerz
+- home-assistant-component-tests.openexchangerates
+- home-assistant-component-tests.opengarage
+- home-assistant-component-tests.openhardwaremonitor
+- home-assistant-component-tests.openhome
+- home-assistant-component-tests.opensky
+- home-assistant-component-tests.opentherm_gw
+- home-assistant-component-tests.openuv
+- home-assistant-component-tests.openweathermap
+- home-assistant-component-tests.opnsense
+- home-assistant-component-tests.opower
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.overkiz
+- home-assistant-component-tests.ovo_energy
+- home-assistant-component-tests.owntracks
+- home-assistant-component-tests.p1_monitor
+- home-assistant-component-tests.panasonic_viera
+- home-assistant-component-tests.panel_custom
+- home-assistant-component-tests.panel_iframe
+- home-assistant-component-tests.peco
+- home-assistant-component-tests.persistent_notification
+- home-assistant-component-tests.person
+- home-assistant-component-tests.philips_js
+- home-assistant-component-tests.pi_hole
+- home-assistant-component-tests.picnic
+- home-assistant-component-tests.ping
+- home-assistant-component-tests.plaato
+- home-assistant-component-tests.plant
+- home-assistant-component-tests.plugwise
+- home-assistant-component-tests.point
+- home-assistant-component-tests.poolsense
+- home-assistant-component-tests.powerwall
+- home-assistant-component-tests.profiler
+- home-assistant-component-tests.prometheus
+- home-assistant-component-tests.prosegur
+- home-assistant-component-tests.proximity
+- home-assistant-component-tests.prusalink
+- home-assistant-component-tests.pure_energie
+- home-assistant-component-tests.purpleair
+- home-assistant-component-tests.push
+- home-assistant-component-tests.pushbullet
+- home-assistant-component-tests.pushover
+- home-assistant-component-tests.pvoutput
+- home-assistant-component-tests.pvpc_hourly_pricing
+- home-assistant-component-tests.python_script
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.qld_bushfire
+- home-assistant-component-tests.qnap
+- home-assistant-component-tests.qnap_qsw
+- home-assistant-component-tests.qwikswitch
+- home-assistant-component-tests.rachio
+- home-assistant-component-tests.radarr
+- home-assistant-component-tests.radio_browser
+- home-assistant-component-tests.radiotherm
+- home-assistant-component-tests.rainbird
+- home-assistant-component-tests.rainforest_eagle
+- home-assistant-component-tests.rainmachine
+- home-assistant-component-tests.random
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.raspberry_pi
+- home-assistant-component-tests.rdw
+- home-assistant-component-tests.recollect_waste
+- home-assistant-component-tests.recorder
+- home-assistant-component-tests.reddit
+- home-assistant-component-tests.remote
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.reolink
+- home-assistant-component-tests.repairs
+- home-assistant-component-tests.rest
+- home-assistant-component-tests.rest_command
+- home-assistant-component-tests.rflink
+- home-assistant-component-tests.rfxtrx
+- home-assistant-component-tests.rhasspy
+- home-assistant-component-tests.ridwell
+- home-assistant-component-tests.ring
+- home-assistant-component-tests.risco
+- home-assistant-component-tests.rituals_perfume_genie
+- home-assistant-component-tests.rmvtransport
+- home-assistant-component-tests.roborock
+- home-assistant-component-tests.roku
+- home-assistant-component-tests.roomba
+- home-assistant-component-tests.roon
+- home-assistant-component-tests.rpi_power
+- home-assistant-component-tests.rss_feed_template
+- home-assistant-component-tests.rtsp_to_webrtc
+- home-assistant-component-tests.ruckus_unleashed
+- home-assistant-component-tests.ruuvi_gateway
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sabnzbd
+- home-assistant-component-tests.safe_mode
+- home-assistant-component-tests.samsungtv
+- home-assistant-component-tests.scene
+- home-assistant-component-tests.schedule
+- home-assistant-component-tests.scrape
+- home-assistant-component-tests.screenlogic
+- home-assistant-component-tests.script
+- home-assistant-component-tests.search
+- home-assistant-component-tests.season
+- home-assistant-component-tests.select
+- home-assistant-component-tests.sense
+- home-assistant-component-tests.sensibo
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensor
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.sentry
+- home-assistant-component-tests.senz
+- home-assistant-component-tests.seventeentrack
+- home-assistant-component-tests.sfr_box
+- home-assistant-component-tests.sharkiq
+- home-assistant-component-tests.shell_command
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.shopping_list
+- home-assistant-component-tests.sia
+- home-assistant-component-tests.sigfox
+- home-assistant-component-tests.sighthound
+- home-assistant-component-tests.signal_messenger
+- home-assistant-component-tests.simplisafe
+- home-assistant-component-tests.simulated
+- home-assistant-component-tests.siren
+- home-assistant-component-tests.skybell
+- home-assistant-component-tests.slack
+- home-assistant-component-tests.sleepiq
+- home-assistant-component-tests.slimproto
+- home-assistant-component-tests.sma
+- home-assistant-component-tests.smappee
+- home-assistant-component-tests.smart_meter_texas
+- home-assistant-component-tests.smartthings
+- home-assistant-component-tests.smarttub
+- home-assistant-component-tests.smhi
+- home-assistant-component-tests.smtp
+- home-assistant-component-tests.snapcast
+- home-assistant-component-tests.snips
+- home-assistant-component-tests.snmp
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.solaredge
+- home-assistant-component-tests.solarlog
+- home-assistant-component-tests.solax
+- home-assistant-component-tests.soma
+- home-assistant-component-tests.somfy_mylink
+- home-assistant-component-tests.sonarr
+- home-assistant-component-tests.songpal
+- home-assistant-component-tests.sonos
+- home-assistant-component-tests.soundtouch
+- home-assistant-component-tests.spaceapi
+- home-assistant-component-tests.spc
+- home-assistant-component-tests.speedtestdotnet
+- home-assistant-component-tests.spider
+- home-assistant-component-tests.spotify
+- home-assistant-component-tests.sql
+- home-assistant-component-tests.squeezebox
+- home-assistant-component-tests.srp_energy
+- home-assistant-component-tests.ssdp
+- home-assistant-component-tests.starline
+- home-assistant-component-tests.startca
+- home-assistant-component-tests.statistics
+- home-assistant-component-tests.statsd
+- home-assistant-component-tests.steam_online
+- home-assistant-component-tests.steamist
+- home-assistant-component-tests.stookalert
+- home-assistant-component-tests.stream
+- home-assistant-component-tests.stt
+- home-assistant-component-tests.subaru
+- home-assistant-component-tests.sun
+- home-assistant-component-tests.surepetcare
+- home-assistant-component-tests.switch
+- home-assistant-component-tests.switch_as_x
+- home-assistant-component-tests.switchbee
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.switcher_kis
+- home-assistant-component-tests.syncthing
+- home-assistant-component-tests.syncthru
+- home-assistant-component-tests.synology_dsm
+- home-assistant-component-tests.system_health
+- home-assistant-component-tests.system_log
+- home-assistant-component-tests.tado
+- home-assistant-component-tests.tag
+- home-assistant-component-tests.tailscale
+- home-assistant-component-tests.tankerkoenig
+- home-assistant-component-tests.tasmota
+- home-assistant-component-tests.tautulli
+- home-assistant-component-tests.tcp
+- home-assistant-component-tests.telegram
+- home-assistant-component-tests.telegram_bot
+- home-assistant-component-tests.tellduslive
+- home-assistant-component-tests.temper
+- home-assistant-component-tests.template
+- home-assistant-component-tests.tesla_wall_connector
+- home-assistant-component-tests.text
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.thread
+- home-assistant-component-tests.threshold
+- home-assistant-component-tests.tibber
+- home-assistant-component-tests.tile
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.time
+- home-assistant-component-tests.time_date
+- home-assistant-component-tests.timer
+- home-assistant-component-tests.tod
+- home-assistant-component-tests.todoist
+- home-assistant-component-tests.tolo
+- home-assistant-component-tests.tomato
+- home-assistant-component-tests.tomorrowio
+- home-assistant-component-tests.toon
+- home-assistant-component-tests.totalconnect
+- home-assistant-component-tests.tplink_omada
+- home-assistant-component-tests.traccar
+- home-assistant-component-tests.trace
+- home-assistant-component-tests.tractive
+- home-assistant-component-tests.tradfri
+- home-assistant-component-tests.trafikverket_ferry
+- home-assistant-component-tests.trafikverket_train
+- home-assistant-component-tests.trafikverket_weatherstation
+- home-assistant-component-tests.transmission
+- home-assistant-component-tests.transport_nsw
+- home-assistant-component-tests.trend
+- home-assistant-component-tests.tts
+- home-assistant-component-tests.tuya
+- home-assistant-component-tests.twentemilieu
+- home-assistant-component-tests.twilio
+- home-assistant-component-tests.twinkly
+- home-assistant-component-tests.twitch
+- home-assistant-component-tests.uk_transport
+- home-assistant-component-tests.ukraine_alarm
+- home-assistant-component-tests.unifi
+- home-assistant-component-tests.unifi_direct
+- home-assistant-component-tests.unifiprotect
+- home-assistant-component-tests.universal
+- home-assistant-component-tests.upb
+- home-assistant-component-tests.upcloud
+- home-assistant-component-tests.update
+- home-assistant-component-tests.upnp
+- home-assistant-component-tests.uptime
+- home-assistant-component-tests.uptimerobot
+- home-assistant-component-tests.usb
+- home-assistant-component-tests.usgs_earthquakes_feed
+- home-assistant-component-tests.utility_meter
+- home-assistant-component-tests.uvc
+- home-assistant-component-tests.vacuum
+- home-assistant-component-tests.vallox
+- home-assistant-component-tests.velbus
+- home-assistant-component-tests.venstar
+- home-assistant-component-tests.vera
+- home-assistant-component-tests.verisure
+- home-assistant-component-tests.version
+- home-assistant-component-tests.vesync
+- home-assistant-component-tests.vicare
+- home-assistant-component-tests.vilfo
+- home-assistant-component-tests.vizio
+- home-assistant-component-tests.vlc_telnet
+- home-assistant-component-tests.voicerss
+- home-assistant-component-tests.volumio
+- home-assistant-component-tests.volvooncall
+- home-assistant-component-tests.vulcan
+- home-assistant-component-tests.vultr
+- home-assistant-component-tests.wake_on_lan
+- home-assistant-component-tests.wallbox
+- home-assistant-component-tests.water_heater
+- home-assistant-component-tests.watttime
+- home-assistant-component-tests.waze_travel_time
+- home-assistant-component-tests.weather
+- home-assistant-component-tests.webhook
+- home-assistant-component-tests.webostv
+- home-assistant-component-tests.wemo
+- home-assistant-component-tests.whirlpool
+- home-assistant-component-tests.whois
+- home-assistant-component-tests.wiffi
+- home-assistant-component-tests.wilight
+- home-assistant-component-tests.withings
+- home-assistant-component-tests.wiz
+- home-assistant-component-tests.wled
+- home-assistant-component-tests.workday
+- home-assistant-component-tests.worldclock
+- home-assistant-component-tests.ws66i
+- home-assistant-component-tests.wsdot
+- home-assistant-component-tests.wyoming
+- home-assistant-component-tests.xbox
+- home-assistant-component-tests.xiaomi
+- home-assistant-component-tests.xiaomi_aqara
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.xiaomi_miio
+- home-assistant-component-tests.yale_smart_alarm
+- home-assistant-component-tests.yalexs_ble
+- home-assistant-component-tests.yamaha
+- home-assistant-component-tests.yamaha_musiccast
+- home-assistant-component-tests.yandex_transport
+- home-assistant-component-tests.yandextts
+- home-assistant-component-tests.yeelight
+- home-assistant-component-tests.yolink
+- home-assistant-component-tests.youless
+- home-assistant-component-tests.zamg
+- home-assistant-component-tests.zeroconf
+- home-assistant-component-tests.zerproc
+- home-assistant-component-tests.zha
+- home-assistant-component-tests.zodiac
+- home-assistant-component-tests.zone
+- home-assistant-component-tests.zwave_js
+- home-assistant-component-tests.zwave_me
+- home-assistant.dist
+- python310Packages.hass-nabucasa
+- python310Packages.hass-nabucasa.dist
+- python311Packages.hass-nabucasa
+- python311Packages.hass-nabucasa.dist
+- python311Packages.homeassistant-stubs
+- python311Packages.homeassistant-stubs.dist
