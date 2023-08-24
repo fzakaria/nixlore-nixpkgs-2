@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mission-center: 0.2.5 -> 0.3.1
-Date: Thu, 24 Aug 2023 08:57:38 +0000
-Message-ID: <250565.c1691286768@nixpkgs.nixlore.dev>
-In-Reply-To: <250565@nixpkgs.nixlore.dev>
-References: <250565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] listmonk: 2.2.0 -> 2.5.1
+Date: Thu, 24 Aug 2023 08:59:59 +0000
+Message-ID: <250843.merged.1692867599@nixpkgs.nixlore.dev>
+In-Reply-To: <250843@nixpkgs.nixlore.dev>
+References: <250843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250565#issuecomment-1691286768
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250843
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I guess that we are now ready for a merge :)
-Anything that you would like me to change ?
+Merged into master as 4fb9aeae230dab04d951a2f380b82f1e0584e6e6.
