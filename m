@@ -1,30 +1,15 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] odoo15: remove updatescript
-Date: Thu, 24 Aug 2023 01:28:33 +0000
-Message-ID: <251071.patch.e0b74ead2d45@nixpkgs.nixlore.dev>
-In-Reply-To: <251071@nixpkgs.nixlore.dev>
-References: <251071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.monai-deploy: replace versioneer-518 with versioneer
+Date: Thu, 24 Aug 2023 01:31:26 +0000
+Message-ID: <251065.merged.1692840686@nixpkgs.nixlore.dev>
+In-Reply-To: <251065@nixpkgs.nixlore.dev>
+References: <251065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251071/commits/e0b74ead2d458e286d359639db9971a8682682c1
-X-GitHub-Login: mayl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251065
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/finance/odoo/odoo15.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/applications/finance/odoo/odoo15.nix b/pkgs/applications/finance/odoo/odoo15.nix
-index b3c66c60c6b6c..675264e42a38a 100644
---- a/pkgs/applications/finance/odoo/odoo15.nix
-+++ b/pkgs/applications/finance/odoo/odoo15.nix
-@@ -109,7 +109,6 @@ in python.pkgs.buildPythonApplication rec {
-   dontStrip = true;
- 
-   passthru = {
--    updateScript = ./update.sh;
-     tests = { inherit (nixosTests) odoo15; };
-   };
- 
+Merged into staging-next as d1ec06a49e5b6958c751a7797eac9fe8f0d41982.
