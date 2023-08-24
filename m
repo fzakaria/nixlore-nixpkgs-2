@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-toolchain: 4.20 -> 4.21
-Date: Thu, 24 Aug 2023 08:39:17 +0000
-Message-ID: <251108.rc1304000022@nixpkgs.nixlore.dev>
-In-Reply-To: <251108@nixpkgs.nixlore.dev>
-References: <251108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogebra6: fix web archive url and darwin hash
+Date: Thu, 24 Aug 2023 08:39:23 +0000
+Message-ID: <251069.merged.1692866363@nixpkgs.nixlore.dev>
+In-Reply-To: <251069@nixpkgs.nixlore.dev>
+References: <251069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251108#discussion_r1304000022
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251069
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/coreboot-toolchain/update.sh b/pkgs/development/tools/misc/coreboot-toolchain/update.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell --pure -i bash -p nix cacert git getopt
-> +#!nix-shell -I nixpkgs=./. --pure -i bash -p nix cacert git getopt
-
-Should this not be `nixpkgs=./../../../..` otherwise it's just the current directory. Or does this work because update scripts are always executed from the nixpkgs root?
+Merged into master as 7a36c21b284a0a58804c6139b8c5bdd4c851efd9.
