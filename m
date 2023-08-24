@@ -1,19 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.whitenoise: 6.4.0 -> 6.5.0
-Date: Thu, 24 Aug 2023 21:40:33 +0000
-Message-ID: <251173.r1594504017@nixpkgs.nixlore.dev>
-In-Reply-To: <251173@nixpkgs.nixlore.dev>
-References: <251173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiobafi6: 0.8.2 -> 0.9.0
+Date: Thu, 24 Aug 2023 21:42:05 +0000
+Message-ID: <251233.c1692451139@nixpkgs.nixlore.dev>
+In-Reply-To: <251233@nixpkgs.nixlore.dev>
+References: <251233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251173#pullrequestreview-1594504017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251233#issuecomment-1692451139
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 251233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  5 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- home-assistant-component-tests.baf
+- python310Packages.aiobafi6
+- python310Packages.aiobafi6.dist
+- python311Packages.aiobafi6
+- python311Packages.aiobafi6.dist
