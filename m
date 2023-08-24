@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyter-console: expose as a tool for launching kernels
-Date: Thu, 24 Aug 2023 02:55:51 +0000
-Message-ID: <245340.c1690914656@nixpkgs.nixlore.dev>
-In-Reply-To: <245340@nixpkgs.nixlore.dev>
-References: <245340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mmcv: 2.0.0 -> 2.0.1
+Date: Thu, 24 Aug 2023 12:14:29 +0000
+Message-ID: <245309.c1691564223@nixpkgs.nixlore.dev>
+In-Reply-To: <245309@nixpkgs.nixlore.dev>
+References: <245309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245340#issuecomment-1690914656
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245309#issuecomment-1691564223
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll review it within a few days.
+this will not build now, as there is a protobuf version collision.  and missing buildinputs.
