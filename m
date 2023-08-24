@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] File set combinators base: `lib.fileset.toSource`
-Date: Thu, 24 Aug 2023 08:12:40 +0000
-Message-ID: <245623.rc1303968330@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2023 08:13:17 +0000
+Message-ID: <245623.rc1303968991@nixpkgs.nixlore.dev>
 In-Reply-To: <245623.patch.465e05c0c5f6@nixpkgs.nixlore.dev>
 References: <245623@nixpkgs.nixlore.dev> <245623.patch.465e05c0c5f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#discussion_r1303968330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#discussion_r1303968991
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,174 @@
 > [...]
 > +
-> +Non-goals are:
-> +- Efficient:
-> +  If the abstraction proves itself worthwhile but too slow, it can be still be optimized further
+> +An attribute set with these values:
 > +
-> +## Tests
+> +- `_type` (constant string `"fileset"`):
+> +  Tag to indicate this value is a file set.
 > +
-> +Tests are declared in [tests.sh](./tests.sh) and can be run using
+> +- `_internalVersion` (constant string equal to the current version):
+> +  The representation version
 
 ```suggestion
-Tests are declared in [`tests.sh`](./tests.sh) and can be run using
+  Version of the representation
 ```
