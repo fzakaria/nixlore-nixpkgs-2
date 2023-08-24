@@ -1,20 +1,29 @@
 From: "dimitrijer" <dimitrijer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.janestreet: 0.15 -> 0.16
-Date: Thu, 24 Aug 2023 22:04:38 +0000
-Message-ID: <247022.c1692475373@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2023 22:58:17 +0000
+Message-ID: <247022.c1692519576@nixpkgs.nixlore.dev>
 In-Reply-To: <247022@nixpkgs.nixlore.dev>
 References: <247022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247022#issuecomment-1692475373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247022#issuecomment-1692519576
 X-GitHub-Login: dimitrijer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 247022"` on x86_64-linux:
+> 6 packages failed to build:
+> 
+>     * ocamlPackages.biocaml
+> 
+>     * ocamlPackages.bistro
+> 
+>     * ocamlPackages.cfstream
+> 
+>     * ocamlPackages.magic-trace
+> 
+>     * ocamlPackages.phylogenetics
+> 
+>     * ocamlPackages.tls-async
 
-```
-52 packages built:
-acgtk advi alt-ergo beluga coccinelle comby coqPackages.coq-elpi coqPackages.coq-lsp coqPackages.hierarchy-builder coqPackages.mathcomp-algebra-tactics coqPackages.mathcomp-analysis coqPackages.mathcomp-classical coqPackages.mathcomp-infotheo coqPackages.serapi coqPackages.trakt cvehound cvehound.dist dune-release easycrypt eff flitter flow framac fstar glsurf hol_light jackline ledit libbap liquidsoap merge-fmt ocamlformat ocamlformat_0_19_0 ocamlformat_0_20_0 ocamlformat_0_20_1 ocamlformat_0_21_0 ocamlformat_0_22_4 ocamlformat_0_23_0 ocamlformat_0_24_1 ocamlformat_0_25_1 patdiff python310Packages.bap python310Packages.bap.dist python311Packages.bap python311Packages.bap.dist reason sail-riscv-rv32 sail-riscv-rv64 satysfi soupault wayland-proxy-virtwl why3
-```
+Working on getting these to compile. `bistro` and `cfstream` were fairly easy to fix. `biocaml` is proving to be a lot of work, I'll probably just move it under `janeStreet_0_15` just like I did for `bap`.
