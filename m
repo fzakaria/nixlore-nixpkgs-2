@@ -1,27 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] arrayfire: 3.7.3 -> 3.9.0
-Date: Thu, 24 Aug 2023 16:57:59 +0000
-Message-ID: <250753.rc1304622470@nixpkgs.nixlore.dev>
-In-Reply-To: <250753.patch.12eb3a5731af@nixpkgs.nixlore.dev>
-References: <250753@nixpkgs.nixlore.dev> <250753.patch.12eb3a5731af@nixpkgs.nixlore.dev>
+Subject: Re: vmware-workstation 17 does not start under (X)Wayland
+Date: Thu, 24 Aug 2023 16:58:03 +0000
+Message-ID: <250944.c1692083038@nixpkgs.nixlore.dev>
+In-Reply-To: <250944@nixpkgs.nixlore.dev>
+References: <250944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250753#discussion_r1304622470
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250944#issuecomment-1692083038
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
-> @@ -1,91 +1,177 @@
-> [...]
-> +    rev = "a5f533d7b864a4d8f0dd7c9aaad5ff06018c4867";
-> +    sha256 = "sha256-AWzhsrDXyZrQN2bd0Ng/XlE8v02x7QWTiFTyaAuRXSw=";
-> +  };
-> +  spdlog = fetchFromGitHub {
-> +    owner = "gabime";
-> +    repo = "spdlog";
-> +    rev = "v1.9.2";
-> +    hash = "sha256-GSUdHtvV/97RyDKy8i+ticnSlQCubGGWHg4Oo+YAr8Y=";
+Hey @deinferno, thanks for replying.
+No, I did not patch anything, everything relevant is in the snippet apart from setting up Hyprland with Xwayland.
 
-A comment explaining why `cp -rf` over https://search.nixos.org/packages?show=spdlog&
+Here is the full log.
+[vmware-strace.log](https://github.com/NixOS/nixpkgs/files/12431653/vmware-strace.log)
+
+Attempting to load it now results in an interesting message in the last few system calls:
+```
+write(10, "2023-08-24T16:23:39.616Z Wa(03) vmui Gtk: cannot open display: :0\n", 66) = 66
+```
+
+Which makes no sense to me. `xterm` and other X-only applications start just fine with Xwayland.
+I unset `WAYLAND_DISPLAY ` and other variables related to wayland to ensure no partial wayland support causes these issues.
+
+So it does seem to be related to (X)wayland, though not using the native libraries might be a plausible cause?
+
+Do you know where `libnfc-types.so` and `diskLibWrapper.so` come from? And if `libvmblock-fuse.so ` and `libvmware-vmblock-fuse.so` are the same?
