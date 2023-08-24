@@ -1,31 +1,46 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssl-proxy: init at 0.2.7
-Date: Thu, 24 Aug 2023 18:48:54 +0000
-Message-ID: <251060.rc1304733012@nixpkgs.nixlore.dev>
-In-Reply-To: <251060.rc1304674472@nixpkgs.nixlore.dev>
-References: <251060@nixpkgs.nixlore.dev> <251060.rc1304674472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.libtmux: 0.22.1 -> 0.23.0post0
+Date: Thu, 24 Aug 2023 18:53:02 +0000
+Message-ID: <251205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251060#discussion_r1304733012
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251205
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ssl-proxy/default.nix b/pkgs/tools/networking/ssl-proxy/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    repo = "ssl-proxy";
-> +    rev = "v${version}";
-> +    hash = "sha256-c9BLdDlkrg1z1QrO+vEAVyPtrV/nQcYlGXFmwfAOSpQ=";
-> +  };
-> +
-> +  vendorHash = "sha256-310K9ZSxy/OQ4HYFCcHQaj4NQwzATrOZ2YkhiSkhY5I=";
-> +
-> +  doCheckPhase = true;
+## Description of changes
 
-Oh yeah, my bad. Programming by coincidence :pensive:.  
+https://github.com/tmux-python/libtmux/releases/tag/v0.22.2
+https://github.com/tmux-python/libtmux/releases/tag/v0.23.0
+https://github.com/tmux-python/libtmux/releases/tag/v0.23.0post0
 
-I found the line in the `buildGoModule` implementation: `doCheck = args.doCheck or true;` 
+tmuxp also needs to be updated to allow the new version of libtmux out of the box:
 
-Going back to my code though, should I set `doCheck = true;` to be more explicit?
+https://github.com/tmux-python/tmuxp/blob/master/CHANGES#tmuxp-1290-2023-08-20
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251205
+base-commit: 74348e1743f6070998a6dca374cc9ad3b54eec35
