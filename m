@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.flask_*: rename
-Date: Thu, 24 Aug 2023 16:22:16 +0000
-Message-ID: <250993.merged.1692894136@nixpkgs.nixlore.dev>
-In-Reply-To: <250993@nixpkgs.nixlore.dev>
-References: <250993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.fiona: relax build dependencies
+Date: Thu, 24 Aug 2023 16:24:01 +0000
+Message-ID: <250700.c1692022563@nixpkgs.nixlore.dev>
+In-Reply-To: <250700@nixpkgs.nixlore.dev>
+References: <250700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250993
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250700#issuecomment-1692022563
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dd4b0ab51123c9c11880199c5c1b6fba8bd194d.
+Thank you for the fix @tjni
