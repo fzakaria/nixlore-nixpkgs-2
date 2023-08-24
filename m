@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pip: generate and install man pages
-Date: Thu, 24 Aug 2023 12:33:33 +0000
-Message-ID: <250398.merged.1692880413@nixpkgs.nixlore.dev>
-In-Reply-To: <250398@nixpkgs.nixlore.dev>
-References: <250398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: 3.23.4 -> 3.24.1
+Date: Thu, 24 Aug 2023 12:42:37 +0000
+Message-ID: <250487.c1691603929@nixpkgs.nixlore.dev>
+In-Reply-To: <250487@nixpkgs.nixlore.dev>
+References: <250487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250398
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250487#issuecomment-1691603929
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7f48482775e2a3e3b2407abd874125118201187b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2583
