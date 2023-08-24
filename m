@@ -1,48 +1,27 @@
-From: "Jennifer Graul" <jennifer.graul@wobcom.de>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/vmagent: add extraOptions option
-Date: Thu, 24 Aug 2023 12:28:06 +0000
-Message-ID: <251157.patch.f0b76e7d10be@nixpkgs.nixlore.dev>
-In-Reply-To: <251157@nixpkgs.nixlore.dev>
-References: <251157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otc-auth: init at 2.0.3
+Date: Thu, 24 Aug 2023 12:28:14 +0000
+Message-ID: <251125.rc1304248018@nixpkgs.nixlore.dev>
+In-Reply-To: <251125.patch.7baec19b10da@nixpkgs.nixlore.dev>
+References: <251125@nixpkgs.nixlore.dev> <251125.patch.7baec19b10da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251157/commits/f0b76e7d10becb4b200939f42242d2fa5d912e7b
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251125#discussion_r1304248018
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/vmagent.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/admin/otc-auth/default.nix b/pkgs/tools/admin/otc-auth/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +        --zsh <($out/bin/otc-auth completion zsh)
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/iits-consulting/otc-auth";
+> +    description = "Open Source CLI for the Open Telekom Cloud written in go.";
+> +    license = licenses.gpl3;
+> +    maintainers = with maintainers; [ ];
 
-diff --git a/nixos/modules/services/monitoring/vmagent.nix b/nixos/modules/services/monitoring/vmagent.nix
-index c793bb073199c..0e2ffb31c57cf 100644
---- a/nixos/modules/services/monitoring/vmagent.nix
-+++ b/nixos/modules/services/monitoring/vmagent.nix
-@@ -62,6 +62,16 @@ in {
-         Whether to open the firewall for the default ports.
-       '';
-     };
-+
-+    extraArgs = mkOption {
-+      type = types.listOf types.str;
-+      default = [];
-+      description = lib.mdDoc ''
-+        Extra args to pass to `vmagent`. See the docs:
-+        <https://docs.victoriametrics.com/vmagent.html#advanced-usage>
-+        or {command}`vmagent -help` for more information.
-+      '';
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -90,7 +100,7 @@ in {
-         Type = "simple";
-         Restart = "on-failure";
-         WorkingDirectory = cfg.dataDir;
--        ExecStart = "${cfg.package}/bin/vmagent -remoteWrite.url=${cfg.remoteWriteUrl} -promscrape.config=${prometheusConfig}";
-+        ExecStart = "${cfg.package}/bin/vmagent -remoteWrite.url=${cfg.remoteWriteUrl} -promscrape.config=${prometheusConfig} ${escapeShellArgs cfg.extraArgs}";
-       };
-     };
- 
+Please add yourself as a maintainer
