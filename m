@@ -1,19 +1,27 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: 2.8.0 -> 2.8.1
-Date: Thu, 24 Aug 2023 03:27:14 +0000
-Message-ID: <251080.c1690937269@nixpkgs.nixlore.dev>
-In-Reply-To: <251080@nixpkgs.nixlore.dev>
-References: <251080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssl-proxy: init at 0.2.7
+Date: Thu, 24 Aug 2023 03:36:55 +0000
+Message-ID: <251060.rc1303747326@nixpkgs.nixlore.dev>
+In-Reply-To: <251060.rc1303694392@nixpkgs.nixlore.dev>
+References: <251060@nixpkgs.nixlore.dev> <251060.rc1303694392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251080#issuecomment-1690937269
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251060#discussion_r1303747326
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251080` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/ssl-proxy/default.nix b/pkgs/tools/networking/ssl-proxy/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    repo = "ssl-proxy";
+> +    rev = "v${version}";
+> +    hash = "sha256-c9BLdDlkrg1z1QrO+vEAVyPtrV/nQcYlGXFmwfAOSpQ=";
+> +  };
+> +
+> +  vendorHash = "sha256-310K9ZSxy/OQ4HYFCcHQaj4NQwzATrOZ2YkhiSkhY5I=";
+> +
+> +  testPhase = ''
 
-  1 package built:
-
-- unpoller
+What's the problem?
