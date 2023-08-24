@@ -1,29 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] grex: 1.4.2 -> 1.4.4
-Date: Thu, 24 Aug 2023 21:28:27 +0000
-Message-ID: <251182.rc1304889165@nixpkgs.nixlore.dev>
-In-Reply-To: <251182.patch.2ab60c5d2948@nixpkgs.nixlore.dev>
-References: <251182@nixpkgs.nixlore.dev> <251182.patch.2ab60c5d2948@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2023 21:28:50 +0000
+Message-ID: <251182.r1594490122@nixpkgs.nixlore.dev>
+In-Reply-To: <251182@nixpkgs.nixlore.dev>
+References: <251182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251182#discussion_r1304889165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251182#pullrequestreview-1594490122
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/grex/default.nix b/pkgs/tools/misc/grex/default.nix
-> @@ -6,16 +6,16 @@
-> [...]
->  rustPlatform.buildRustPackage rec {
->    pname = "grex";
-> -  version = "1.4.2";
-> +  version = "1.4.4";
->  
->    src = fetchFromGitHub {
->      owner = "pemistahl";
->      repo = pname;
-
-```suggestion
-    repo = "grex";
-```
+Changes requested.
