@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dufs: 0.35.0 -> 0.36.0
-Date: Thu, 24 Aug 2023 13:30:25 +0000
-Message-ID: <251165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dufs: 0.35.0 -> 0.36.0
+Date: Thu, 24 Aug 2023 13:30:26 +0000
+Message-ID: <251165.patch.86f63af30ac5@nixpkgs.nixlore.dev>
+In-Reply-To: <251165@nixpkgs.nixlore.dev>
+References: <251165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251165/commits/86f63af30ac5f83498a2d082d2ac762a000c7788
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,48 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sigoden/dufs/compare/v0.35.0...v0.36.0
 
 Changelog: https://github.com/sigoden/dufs/blob/v0.36.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251165
-base-commit: e733421240c96d1d742f8d7446f3ab9076993428
+ pkgs/servers/http/dufs/default.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/servers/http/dufs/default.nix b/pkgs/servers/http/dufs/default.nix
+index 65582acd9cab3..77425c08b5bac 100644
+--- a/pkgs/servers/http/dufs/default.nix
++++ b/pkgs/servers/http/dufs/default.nix
+@@ -2,31 +2,23 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , stdenv
+-, pkg-config
+-, openssl
+ , darwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dufs";
+-  version = "0.35.0";
++  version = "0.36.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigoden";
+-    repo = pname;
++    repo = "dufs";
+     rev = "v${version}";
+-    sha256 = "sha256-FrLvwXEnNEKi8FvPIs6A52WpSUT+pUCc61JBi9M/PPw=";
++    hash = "sha256-WZ+tyrx4ayFyPmDJq6dGaTRiR6bSQq5k5iOfb+ETe/I=";
+   };
+ 
+-  cargoHash = "sha256-YHFEjs8a1QJHWYVjAQxmpMIQ2aDbu6mxeuNqcvReYR0=";
++  cargoHash = "sha256-HZiWmqIh21b12DP+hnx1pWBWgSa5j71kp6GCRKGMHv0=";
+ 
+-  nativeBuildInputs = lib.optionals stdenv.isLinux [
+-    pkg-config
+-  ];
+-
+-  buildInputs = lib.optionals stdenv.isLinux [
+-    openssl
+-  ] ++ lib.optionals stdenv.isDarwin [
++  buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Security
+   ];
+ 
