@@ -1,46 +1,144 @@
-From: "robgssp" <robgssp@users.noreply.github.com>
+From: "Rob Glossop" <robgssp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: add widevine support on aarch64
-Date: Thu, 24 Aug 2023 03:27:11 +0000
-Message-ID: <251085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add arm64 widevine support to chromium
+Date: Thu, 24 Aug 2023 03:27:12 +0000
+Message-ID: <251085.patch.f2590e74cdcd@nixpkgs.nixlore.dev>
+In-Reply-To: <251085@nixpkgs.nixlore.dev>
+References: <251085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251085/commits/f2590e74cdcd8fb1aa6e8c0fcb4c9d6d5dae80db
 X-GitHub-Login: robgssp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I packaged the arm64 build of widevine for chromium. The main weirdness here is widevine is built with DT_RELR relocations, which our version of glibc *does* support, but it checks for a particular symbol GLIBC_ABI_DT_RELR as a sort of compatibility flag. This widevine build doesn't have that flag, for what I understand to be ChromeOS reasons, so chromium fails to load the lib at startup. The fix I went with was to disable that check, as boldly copied from [here](https://thebrokenrail.com/2022/12/31/xfinity-stream-on-linux.html#how-do-i-actually-do-this). Another possibility would be to hand-patch that compatibility symbol into the widevine .so's, but I'm not sure where to start with that or how we'd carry that as a patch.
-
-The main issue with this patch as it stands is by my understanding Hydra won't build/cache the patched glibc since it's not exposed anywhere, so users are stuck building glibc on their raspis or whatever. Alternatives that I know of would be to either expose the patched glibc as a package, or to just pull that patch into our glibc everywhere. My understanding is that wouldn't break anything (DT_RELR works the same way whether GLIBC_ABI_DT_RELR is present or not), but it's probably still more invasive than this warrants. I'd like to hear folks' thoughts on the best approach there.
-
-The other issue is the widevine version/hash being inline when the other downloads are updateable through upstream-info.nix. I'm open to suggestions there.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/220828
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux - confirmed derivation unchanged
-  - [x] aarch64-linux - confirmed working on netflix/hbo
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We use a patched glibc to get around an issue with DT_RELR support
+checking against the prebuilt widevine lib.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251085
-base-commit: 9b3fefd37d264c7a6f560a5d932aa267c1c11b71
+ .../networking/browsers/chromium/default.nix  | 52 ++++++++++++++-----
+ .../chromium/glibc-no-relr-check.patch        | 13 +++++
+ 2 files changed, 52 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/chromium/glibc-no-relr-check.patch
+
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 6419fa6a14fd6..6efd23aff5675 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -2,7 +2,7 @@
+ , buildPackages
+ , llvmPackages_16
+ , ed, gnugrep, coreutils, xdg-utils
+-, glib, gtk3, gtk4, gnome, gsettings-desktop-schemas, gn, fetchgit
++, glib, glibc, gtk3, gtk4, gnome, gsettings-desktop-schemas, gn, fetchgit
+ , libva, pipewire, wayland
+ , gcc, nspr, nss, runCommand
+ , lib, libkrb5
+@@ -78,7 +78,12 @@ let
+     (if channel == "ungoogled-chromium" then "stable" else channel);
+   pkgName = "google-chrome-${pkgSuffix}";
+   chromeSrc =
+-    let
++    if stdenv.hostPlatform.system == "aarch64-linux" then
++      fetchurl {
++        url = "https://archive.raspberrypi.org/debian/pool/main/w/widevine/libwidevinecdm0_4.10.2252.0+3_arm64.deb";
++        sha256 = "1122awhw8dxckjdi3c92dfvldw94bcdz27xvqfsv8k591hhvp2y8";
++      }
++    else let
+       # Use the latest stable Chrome version if necessary:
+       version = if chromium.upstream-info.sha256bin64 != null
+         then chromium.upstream-info.version
+@@ -104,7 +109,9 @@ let
+ 
+     unpackCmd = let
+       widevineCdmPath =
+-        if (channel == "stable" || channel == "ungoogled-chromium") then
++        if stdenv.hostPlatform.system == "aarch64-linux" then
++          "./opt/WidevineCdm"
++        else if (channel == "stable" || channel == "ungoogled-chromium") then
+           "./opt/google/chrome/WidevineCdm"
+         else if channel == "beta" then
+           "./opt/google/chrome-beta/WidevineCdm"
+@@ -131,9 +138,16 @@ let
+ 
+     PATCH_RPATH = mkrpath [ gcc.cc glib nspr nss ];
+ 
+-    patchPhase = ''
+-      patchelf --set-rpath "$PATCH_RPATH" _platform_specific/linux_x64/libwidevinecdm.so
+-    '';
++    patchPhase = if stdenv.hostPlatform.system == "x86_64-linux" then
++      ''
++        patchelf --set-rpath "$PATCH_RPATH" _platform_specific/linux_x64/libwidevinecdm.so
++      ''
++     else if stdenv.hostPlatform.system == "aarch64-linux" then
++      ''
++        patchelf --set-rpath "$PATCH_RPATH:\$ORIGIN" _platform_specific/linux_arm64/libwidevinecdm.so
++        patchelf --set-rpath "$PATCH_RPATH" _platform_specific/linux_arm64/libwidevinecdm_real.so
++      ''
++     else throw "Unsupported platform";
+ 
+     installPhase = ''
+       mkdir -p $out/WidevineCdm
+@@ -141,7 +155,7 @@ let
+     '';
+ 
+     meta = {
+-      platforms = [ "x86_64-linux" ];
++      platforms = [ "x86_64-linux" "aarch64-linux" ];
+       license = lib.licenses.unfree;
+     };
+   };
+@@ -150,17 +164,29 @@ let
+ 
+   sandboxExecutableName = chromium.browser.passthru.sandboxExecutableName;
+ 
++  # aarch64's prebuilt widevine includes DT_RELR relocations without
++  # the GLIBC_ABI_DT_RELR symbol glibc expects. Disable the check for
++  # chrome. See discussion at
++  # https://github.com/raspberrypi/Raspberry-Pi-OS-64bit/issues/248
++  patchedGlibc = glibc.overrideAttrs (self: super: {
++    name = "glibc-widevine-${super.version}";
++    patches = super.patches ++ [ ./glibc-no-relr-check.patch ];
++  });
++
+   # We want users to be able to enableWideVine without rebuilding all of
+   # chromium, so we have a separate derivation here that copies chromium
+   # and adds the unfree WidevineCdm.
+   chromiumWV = let browser = chromium.browser; in if enableWideVine then
+     runCommand (browser.name + "-wv") { version = browser.version; }
+-      ''
+-        mkdir -p $out
+-        cp -a ${browser}/* $out/
+-        chmod u+w $out/libexec/chromium
+-        cp -a ${widevineCdm}/WidevineCdm $out/libexec/chromium/
+-      ''
++      (''
++         mkdir -p $out
++         cp -a ${browser}/* $out/
++         chmod u+w $out/libexec/chromium
++         cp -a ${widevineCdm}/WidevineCdm $out/libexec/chromium/
++       '' + lib.optionalString (stdenv.hostPlatform.system == "aarch64-linux") ''
++         chmod u+w $out/libexec/chromium/chromium
++         patchelf --set-interpreter ${patchedGlibc}/lib/ld-linux-aarch64.so.1 $out/libexec/chromium/chromium
++       '')
+     else browser;
+ 
+ in stdenv.mkDerivation {
+diff --git a/pkgs/applications/networking/browsers/chromium/glibc-no-relr-check.patch b/pkgs/applications/networking/browsers/chromium/glibc-no-relr-check.patch
+new file mode 100644
+index 0000000000000..c85692c586502
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/chromium/glibc-no-relr-check.patch
+@@ -0,0 +1,13 @@
++diff --git a/elf/dl-version.c b/elf/dl-version.c
++index 5b8693de04..c2bb39bc57 100644
++--- a/elf/dl-version.c
+++++ b/elf/dl-version.c
++@@ -362,7 +362,7 @@ _dl_check_map_versions (struct link_map *map, int verbose, int trace_mode)
++   /* When there is a DT_VERNEED entry with libc.so on DT_NEEDED, issue
++      an error if there is a DT_RELR entry without GLIBC_ABI_DT_RELR
++      dependency.  */
++-  if (dyn != NULL
+++  if (0 && dyn != NULL
++       && map->l_info[DT_NEEDED] != NULL
++       && map->l_info[DT_RELR] != NULL
++       && __glibc_unlikely (!map->l_dt_relr_ref))
