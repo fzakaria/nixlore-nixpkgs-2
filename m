@@ -1,19 +1,19 @@
-From: "deinferno" <deinferno@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmware-workstation 17 does not start under (X)Wayland
-Date: Thu, 24 Aug 2023 06:04:52 +0000
-Message-ID: <250944.c1691055354@nixpkgs.nixlore.dev>
-In-Reply-To: <250944@nixpkgs.nixlore.dev>
-References: <250944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] denaro: 2023.6.2 -> 2023.8.0
+Date: Thu, 24 Aug 2023 06:06:46 +0000
+Message-ID: <250883.c1691057120@nixpkgs.nixlore.dev>
+In-Reply-To: <250883@nixpkgs.nixlore.dev>
+References: <250883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250944#issuecomment-1691055354
-X-GitHub-Login: deinferno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250883#issuecomment-1691057120
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce exit with code 1, as of `[AppLoader] Cannot get library dependencies. (4a)`, it's happening because some dependencies still can't be solved and after fallback kicks in vmware workstation opens just fine. 
-
-You should try `strace` with `-F -s 1000` options to provide more verbose output and hook into children processes. 
-
-Also it seems you are using 6.4 kernel, have you applied any overrides to vmware-modules to make it compile with your kernel version?
+yep it crashes if gdk-pixbuf isn't in your profiles. Adding gdk-pixbuf 
+to runtimeDeps fixes this. Unfortunately I'm not a nixpkgs committer so 
+I cannot push the fix, and the fix is needed on an unchanged line so I 
+cannot add a review suggestion to r-ryantm due to GitHub limitations. 
+Should I open another PR for that?
