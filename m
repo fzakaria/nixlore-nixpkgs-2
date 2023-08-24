@@ -1,15 +1,19 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_16.compiler-rt: fix static build on Darwin
-Date: Tue, 22 Aug 2023 02:36:50 +0000
-Message-ID: <247066.merged.1692671810@nixpkgs.nixlore.dev>
-In-Reply-To: <247066@nixpkgs.nixlore.dev>
-References: <247066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cookiecutter: 2.1.1 -> 2.3.0
+Date: Thu, 24 Aug 2023 01:42:48 +0000
+Message-ID: <247059.r1592628101@nixpkgs.nixlore.dev>
+In-Reply-To: <247059@nixpkgs.nixlore.dev>
+References: <247059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247059#pullrequestreview-1592628101
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 174e4f41b4079c12eac480e74d221f01ce2a455e.
+Approved.
+
+I only have some minor (some I would consider nitpicky) suggestions, so I think it's better we get this committed, and I'll follow up with them in a separate, optional PR.
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
