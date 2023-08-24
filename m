@@ -1,31 +1,31 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmware-workstation 17 does not start under (X)Wayland
-Date: Thu, 24 Aug 2023 16:58:03 +0000
-Message-ID: <250944.c1692083038@nixpkgs.nixlore.dev>
-In-Reply-To: <250944@nixpkgs.nixlore.dev>
-References: <250944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] arrayfire: 3.7.3 -> 3.9.0
+Date: Thu, 24 Aug 2023 17:02:46 +0000
+Message-ID: <250753.rc1304627134@nixpkgs.nixlore.dev>
+In-Reply-To: <250753.patch.12eb3a5731af@nixpkgs.nixlore.dev>
+References: <250753@nixpkgs.nixlore.dev> <250753.patch.12eb3a5731af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250944#issuecomment-1692083038
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250753#discussion_r1304627134
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @deinferno, thanks for replying.
-No, I did not patch anything, everything relevant is in the snippet apart from setting up Hyprland with Xwayland.
+> diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
+> @@ -1,91 +1,177 @@
+> [...]
+> -    doxygen
+> -  ] ++ lib.optionals stdenv.isDarwin [
+> -    darwin.apple_sdk_11_0.frameworks.Accelerate
+> +    opencl-clhpp
+> +    span-lite
+> +  ]
+> +  ++ lib.optionals withCuda [
+> +    cudaPackages.cudatoolkit
 
-Here is the full log.
-[vmware-strace.log](https://github.com/NixOS/nixpkgs/files/12431653/vmware-strace.log)
+We're trying to deprecate `cudaPackages.cudatoolkit` in favour of more granular and maintainable `cudaPackages.cuda_nvcc`, `cudaPackages.cuda_cudart`, etc.
 
-Attempting to load it now results in an interesting message in the last few system calls:
-```
-write(10, "2023-08-24T16:23:39.616Z Wa(03) vmui Gtk: cannot open display: :0\n", 66) = 66
-```
+You probably will have to keep `cudatoolkit` for now because, it'd seem, upstream uses `FindCUDA.cmake` which nvidia considers [deprecated](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/#importing-tarballs-into-cmake): https://github.com/arrayfire/arrayfire/blob/23ee0650e034e33a70015d98f71deb350238189d/CMakeLists.txt#L64
 
-Which makes no sense to me. `xterm` and other X-only applications start just fine with Xwayland.
-I unset `WAYLAND_DISPLAY ` and other variables related to wayland to ensure no partial wayland support causes these issues.
-
-So it does seem to be related to (X)wayland, though not using the native libraries might be a plausible cause?
-
-Do you know where `libnfc-types.so` and `diskLibWrapper.so` come from? And if `libvmblock-fuse.so ` and `libvmware-vmblock-fuse.so` are the same?
+Maybe we should consider opening an issue upstream concerning migration to the newer `FindCUDAToolkit.cmake`
