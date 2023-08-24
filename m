@@ -1,15 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vmagent: add extraArgs option
-Date: Thu, 24 Aug 2023 13:10:52 +0000
-Message-ID: <251157.c1691647961@nixpkgs.nixlore.dev>
-In-Reply-To: <251157@nixpkgs.nixlore.dev>
-References: <251157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudflared: 2023.7.3 -> 2023.8.0
+Date: Thu, 24 Aug 2023 13:13:36 +0000
+Message-ID: <251111.merged.1692882816@nixpkgs.nixlore.dev>
+In-Reply-To: <251111@nixpkgs.nixlore.dev>
+References: <251111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251157#issuecomment-1691647961
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251111
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed
+Merged into master as 8b12253a69d1fe54eeafbc7e056e58c40d8dc37b.
