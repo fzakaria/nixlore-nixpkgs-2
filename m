@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] heroic: enable Wayland IME support
-Date: Thu, 24 Aug 2023 21:16:31 +0000
-Message-ID: <250507.reopened.1692911791@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2023 21:16:42 +0000
+Message-ID: <250507.c1692422558@nixpkgs.nixlore.dev>
 In-Reply-To: <250507@nixpkgs.nixlore.dev>
 References: <250507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250507#issuecomment-1692422558
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Electron 26 landed and it hasn't crashed for me ... so far?
