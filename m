@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mount-zip: 1.0.8 -> 1.0.9
-Date: Thu, 24 Aug 2023 11:53:47 +0000
-Message-ID: <251153.patch.69f0781c5f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <251153@nixpkgs.nixlore.dev>
-References: <251153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: 8.0.4 -> 8.1.0
+Date: Thu, 24 Aug 2023 11:57:16 +0000
+Message-ID: <251154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251153/commits/69f0781c5f0bb9fcdda02c038ef067595a3880fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251154
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/mount-zip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/filesystems/mount-zip/default.nix b/pkgs/tools/filesystems/mount-zip/default.nix
-index 678abe4892cd2..a6577e9007338 100644
---- a/pkgs/tools/filesystems/mount-zip/default.nix
-+++ b/pkgs/tools/filesystems/mount-zip/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mount-zip";
--  version = "1.0.8";
-+  version = "1.0.9";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "mount-zip";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+slN5eedSddYKgiNLq4KZ5BXwvGQw9859sVfkcIBYeo=";
-+    hash = "sha256-dc1Cpyh4ctPPYo4cxH81mqNlomtzjiHHfkh52NPzq80=";
-   };
- 
-   nativeBuildInputs = [ boost gcc icu pandoc pkg-config ];
+All looks good, but I haven't done any Darwin testing, so that would be appreciated.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251154
+base-commit: fa511f635f7136ad9f388b0931f23981d9d74134
