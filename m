@@ -1,15 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mopidy-soundcloud_3.0.1_=E2=86=92_3.0.2?=
-Date: Wed, 23 Aug 2023 11:57:29 +0000
-Message-ID: <229523.c1689830388@nixpkgs.nixlore.dev>
-In-Reply-To: <229523@nixpkgs.nixlore.dev>
-References: <229523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headsetcontrol: 2.6.1 -> 2.7.0
+Date: Thu, 24 Aug 2023 21:35:32 +0000
+Message-ID: <229452.c1692443501@nixpkgs.nixlore.dev>
+In-Reply-To: <229452@nixpkgs.nixlore.dev>
+References: <229452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229523#issuecomment-1689830388
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229452#issuecomment-1692443501
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/250966
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2588
