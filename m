@@ -1,19 +1,17 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grex: 1.4.2 -> 1.4.4
-Date: Thu, 24 Aug 2023 17:52:26 +0000
-Message-ID: <251182.c1692164229@nixpkgs.nixlore.dev>
-In-Reply-To: <251182@nixpkgs.nixlore.dev>
-References: <251182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-cli: 1.12.0 -> 1.13.0
+Date: Thu, 24 Aug 2023 17:59:55 +0000
+Message-ID: <251194.r1594166832@nixpkgs.nixlore.dev>
+In-Reply-To: <251194@nixpkgs.nixlore.dev>
+References: <251194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251182#issuecomment-1692164229
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251194#pullrequestreview-1594166832
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251182` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- grex
+Reviewed-by: devusb <devusb@users.noreply.github.com>
