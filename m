@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-server: 9.0.6 -> 9.0.10
-Date: Thu, 24 Aug 2023 20:03:54 +0000
-Message-ID: <249348.c1692332748@nixpkgs.nixlore.dev>
-In-Reply-To: <249348@nixpkgs.nixlore.dev>
-References: <249348@nixpkgs.nixlore.dev>
+Subject: Re: NixOS hangs after shutdown/restart
+Date: Thu, 24 Aug 2023 20:10:06 +0000
+Message-ID: <249388.c1692340755@nixpkgs.nixlore.dev>
+In-Reply-To: <249388@nixpkgs.nixlore.dev>
+References: <249388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249348#issuecomment-1692332748
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249388#issuecomment-1692340755
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2587
+I have `hardware.cpu.intel.updateMicrocode` and `hardware.enableRedistributableFirmware` enabled. I should also mention that I run ZFS on root, which is why my kernel version is held back to `6.1.44`. @marvin-bitterlich Are you also running ZFS by chance?
