@@ -1,27 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexbinhex: init at 1.1
-Date: Thu, 24 Aug 2023 14:49:16 +0000
-Message-ID: <245844.rc1304456788@nixpkgs.nixlore.dev>
-In-Reply-To: <245844@nixpkgs.nixlore.dev>
-References: <245844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlroots: set default to 0.16
+Date: Thu, 24 Aug 2023 16:32:00 +0000
+Message-ID: <245704.rc1304594973@nixpkgs.nixlore.dev>
+In-Reply-To: <245704.r1594021563@nixpkgs.nixlore.dev>
+References: <245704@nixpkgs.nixlore.dev> <245704.r1594021563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245844#discussion_r1304456788
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245704#discussion_r1304594973
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hexbinhex/default.nix b/pkgs/tools/misc/hexbinhex/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/dj-on-github/hexbinhex";
-> +    description = ''Six utility programs to convert between hex, binary, ascii-binary
-> +      and the oddball NIST format for 90B testing.'';
-> +    license = lib.licenses.gpl2Only;
-> +    platforms = lib.platforms.linux;
+> diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
+> @@ -9,7 +9,7 @@
+>  , pixman
+>  , pythonOlder
+>  , udev
+> -, wlroots
+> +, wlroots_0_15
 
-what about *BSD? Darwin?
+This is inconsistent to the previous changes. I'm fine with either style but IMO it'd be best if we could either use the `wlroots = wlroots_0_x` approach in `all-packages.nix` or this approach here and not mix them. (Not a blocker but would also make reviewing a little bit easier.)
