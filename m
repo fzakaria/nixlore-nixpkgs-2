@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] knot-resolver: 5.6.0 -> 5.7.0
-Date: Thu, 24 Aug 2023 15:01:01 +0000
-Message-ID: <250812.merged.1692889261@nixpkgs.nixlore.dev>
-In-Reply-To: <250812@nixpkgs.nixlore.dev>
-References: <250812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pdf2docx init
+Date: Thu, 24 Aug 2023 15:02:08 +0000
+Message-ID: <250929.rc1304474263@nixpkgs.nixlore.dev>
+In-Reply-To: <250929.rc1303903679@nixpkgs.nixlore.dev>
+References: <250929@nixpkgs.nixlore.dev> <250929.rc1303903679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250812
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250929#discussion_r1304474263
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 73319a3238fd3c86e6501d7e9d247687e44288a6.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+
+ah, I missed that it was already included in the package itself.
+Thanks!
