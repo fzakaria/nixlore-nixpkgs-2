@@ -1,29 +1,22 @@
-From: "figsoda" <figsoda@pm.me>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wazero: set meta.mainProgram
-Date: Thu, 24 Aug 2023 13:26:10 +0000
-Message-ID: <251164.patch.5bbc8c04c7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <251164@nixpkgs.nixlore.dev>
-References: <251164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/seatd: init
+Date: Thu, 24 Aug 2023 13:26:26 +0000
+Message-ID: <251162.r1593568130@nixpkgs.nixlore.dev>
+In-Reply-To: <251162@nixpkgs.nixlore.dev>
+References: <251162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251164/commits/5bbc8c04c7ed570bc68f643688d3558826d38370
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162#pullrequestreview-1593568130
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wazero/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/development/interpreters/wazero/default.nix b/pkgs/development/interpreters/wazero/default.nix
-index 6b6af3824ac77..18fa05ccc2385 100644
---- a/pkgs/development/interpreters/wazero/default.nix
-+++ b/pkgs/development/interpreters/wazero/default.nix
-@@ -46,5 +46,6 @@ buildGoModule rec {
-     changelog = "https://github.com/tetratelabs/wazero/releases/tag/${src.rev}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "wazero";
-   };
- }
+Please split up your changes into two commits that follow the [commit message convention](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions). Something along the lines of:
+
+- seatd: update meta.description
+- nixos/seatd: init
+
+It would also be nice if you could add a small test, verifying that the module works. If you need any help creating this test, don't hesitate to reach out!
