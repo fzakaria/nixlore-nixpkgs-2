@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.apkit: init at unstable 2022-08-23
-Date: Thu, 24 Aug 2023 12:42:38 +0000
-Message-ID: <250942.c1691603951@nixpkgs.nixlore.dev>
-In-Reply-To: <250942@nixpkgs.nixlore.dev>
-References: <250942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.regex: 2022.10.31 -> 2023.8.8
+Date: Thu, 24 Aug 2023 12:42:39 +0000
+Message-ID: <250989.c1691603971@nixpkgs.nixlore.dev>
+In-Reply-To: <250989@nixpkgs.nixlore.dev>
+References: <250989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250942#issuecomment-1691603951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250989#issuecomment-1691603971
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
