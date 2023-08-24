@@ -1,34 +1,31 @@
-From: "sinanmohd" <sinanmohd@users.noreply.github.com>
+From: "sinanmohd" <sinan@firemail.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/seatd: init
-Date: Thu, 24 Aug 2023 13:00:59 +0000
-Message-ID: <251162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] seatd: update meta.description
+Date: Thu, 24 Aug 2023 13:01:00 +0000
+Message-ID: <251162.patch.65ff294bb751@nixpkgs.nixlore.dev>
+In-Reply-To: <251162@nixpkgs.nixlore.dev>
+References: <251162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251162/commits/65ff294bb75167b2f4f444f0d29bd025afcabed7
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-add support for the seatd daemon, this allows wayland compositors like
-hyprland, dwl, river, and sway to be ran without root privileges and polkit
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251162
-base-commit: dc0d53b05443cd66dd242ddd972bac74a58f60ee
+ pkgs/applications/misc/seatd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/seatd/default.nix b/pkgs/applications/misc/seatd/default.nix
+index 7cc2c967fe019..eb214760574ef 100644
+--- a/pkgs/applications/misc/seatd/default.nix
++++ b/pkgs/applications/misc/seatd/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   meta = {
+-    description = "A universal seat management library";
++    description = "A minimal seat management daemon, and a universal seat management library";
+     changelog = "https://git.sr.ht/~kennylevinsen/seatd/refs/${finalAttrs.version}";
+     homepage = "https://sr.ht/~kennylevinsen/seatd/";
+     license = lib.licenses.mit;
