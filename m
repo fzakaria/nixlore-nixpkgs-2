@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kde/gear: 23.04.3 -> 23.08.0
-Date: Thu, 24 Aug 2023 15:27:20 +0000
-Message-ID: <251163.rc1304505655@nixpkgs.nixlore.dev>
+Date: Thu, 24 Aug 2023 15:35:59 +0000
+Message-ID: <251163.rc1304516332@nixpkgs.nixlore.dev>
 In-Reply-To: <251163.rc1304503574@nixpkgs.nixlore.dev>
 References: <251163@nixpkgs.nixlore.dev> <251163.rc1304503574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251163#discussion_r1304505655
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251163#discussion_r1304516332
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    homepage = "https://apps.kde.org/kalendar/";
 > +    homepage = "https://apps.kde.org/merkuro/";
 
-Maybe we should link to https://invent.kde.org/pim/merkuro instead, since we don't split the packages?
+That should be fine as well, I mostly just noticed that link _not_ being correct :)
