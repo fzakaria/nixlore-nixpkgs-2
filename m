@@ -1,17 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_coqPackages.hierarchy-builder:_1.4.0_=E2=86=92_?= =?utf-8?q?1.5.0?=
-Date: Thu, 24 Aug 2023 12:35:37 +0000
-Message-ID: <251094.c1691593965@nixpkgs.nixlore.dev>
-In-Reply-To: <251094@nixpkgs.nixlore.dev>
-References: <251094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: enable experimental features
+Date: Thu, 24 Aug 2023 12:53:01 +0000
+Message-ID: <251115.c1691619257@nixpkgs.nixlore.dev>
+In-Reply-To: <251115@nixpkgs.nixlore.dev>
+References: <251115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251094#issuecomment-1691593965
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251115#issuecomment-1691619257
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been checked (with success) there: https://github.com/coq-community/coq-nix-toolbox/pull/156
+> Come to think of it, this is not a reliable solution as is. We need to provide the hyprland-specific workspaces patch regardless of experimental patches.
+> 
+> @khaneliman I would like to suggest reverting the removal of waybar-hyprland. It was a breaking change that we cannot quite substitute for.
 
-The first commit addresses a regression due to the recent update to `camlp5`. It is unrelated but makes the test go through ;-).
+What do you need from wlr/workspaces that isn't in hyprland/workspaces? The previous waybar-hyprland overlay being from removed from hyprland flake and the version in nixpkgs broke workspace switching to me and i switched to hyprland/workspaces and that worked again. I started upstreaming changes to https://github.com/Alexays/Waybar/pull/2429 to get back feature parity.
