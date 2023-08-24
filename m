@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.0.2 -> 2.0.3
-Date: Thu, 24 Aug 2023 14:58:05 +0000
-Message-ID: <251171.c1691846065@nixpkgs.nixlore.dev>
-In-Reply-To: <251171@nixpkgs.nixlore.dev>
-References: <251171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.detectron2: fix build
+Date: Thu, 24 Aug 2023 14:59:04 +0000
+Message-ID: <251151.c1691847755@nixpkgs.nixlore.dev>
+In-Reply-To: <251151@nixpkgs.nixlore.dev>
+References: <251151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251171#issuecomment-1691846065
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251151#issuecomment-1691847755
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Btw ofborg will auto request a review because I'm a maintainer. So no need to manually do it
-
-Yeah, just a habit over the years... lol
+I just checked and the build is working on linux-x86_64 without this change.
+@benxiao could you elaborate a little more on what was failing ?
+Did you maybe try to fix another platform than linux ?
