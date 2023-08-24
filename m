@@ -1,43 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.twilio: 8.6.0 -> 8.7.0
-Date: Thu, 24 Aug 2023 21:33:05 +0000
-Message-ID: <251237.patch.5fef40ac2844@nixpkgs.nixlore.dev>
-In-Reply-To: <251237@nixpkgs.nixlore.dev>
-References: <251237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.cloup: 3.0.0 -> 3.0.1
+Date: Thu, 24 Aug 2023 21:35:49 +0000
+Message-ID: <251207.r1594497707@nixpkgs.nixlore.dev>
+In-Reply-To: <251207@nixpkgs.nixlore.dev>
+References: <251207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251237/commits/5fef40ac2844f0149e07eddcae56fa27c02aecb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251207#pullrequestreview-1594497707
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/twilio/twilio-python/compare/refs/tags/8.6.0...8.7.0
+Approved.
 
-Changelog: https://github.com/twilio/twilio-python/blob/8.7.0/CHANGES.md
----
- pkgs/development/python-modules/twilio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change looks good to me.
 
-diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
-index fadf2ef3818cb..ef2678e88b314 100644
---- a/pkgs/development/python-modules/twilio/default.nix
-+++ b/pkgs/development/python-modules/twilio/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "twilio";
--  version = "8.6.0";
-+  version = "8.7.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "twilio";
-     repo = "twilio-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ATspn/cY9DJahcsesnzwDOCEKYoUbqSoeOR3+kLou0s=";
-+    hash = "sha256-wzsAHW0OlorLVI6nnDjv8WP1dpzyrmtE4OfwzFnZOH4=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
