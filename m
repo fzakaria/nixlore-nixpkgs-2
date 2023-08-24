@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: Add rfc42 settings option
-Date: Wed, 23 Aug 2023 18:36:46 +0000
-Message-ID: <244626.merged.1692815806@nixpkgs.nixlore.dev>
-In-Reply-To: <244626@nixpkgs.nixlore.dev>
-References: <244626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.trafilatura: init at 1.6.3
+Date: Thu, 24 Aug 2023 15:02:44 +0000
+Message-ID: <244656.c1691854869@nixpkgs.nixlore.dev>
+In-Reply-To: <244656@nixpkgs.nixlore.dev>
+References: <244656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244626
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656#issuecomment-1691854869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73a060e7ca83c41f63ab0016584c95bacb4a7aad.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2585
