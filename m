@@ -1,85 +1,39 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreboot-toolchain: 4.20 -> 4.21
-Date: Thu, 24 Aug 2023 07:32:58 +0000
-Message-ID: <251108.patch.b61ed748ea6d@nixpkgs.nixlore.dev>
-In-Reply-To: <251108@nixpkgs.nixlore.dev>
-References: <251108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdm: 2.8.0 -> 2.8.2
+Date: Thu, 24 Aug 2023 07:33:15 +0000
+Message-ID: <251109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251108/commits/b61ed748ea6d250a6f701d70d91844897845ea4f
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251109
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://doc.coreboot.org/releases/coreboot-4.21-relnotes.html#toolchain
----
- .../tools/misc/coreboot-toolchain/default.nix  |  8 ++++----
- .../tools/misc/coreboot-toolchain/stable.nix   | 18 +++++++++---------
- 2 files changed, 13 insertions(+), 13 deletions(-)
+## Description of changes
+Changelog: https://github.com/pdm-project/pdm/releases/tag/2.8.2
 
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/default.nix b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-index dc96f6e3c6cef..66eff5e2427cc 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/default.nix
-@@ -17,14 +17,14 @@ let
-     , withAda ? true
-     }:
- 
--    stdenvNoCC.mkDerivation rec {
-+    stdenvNoCC.mkDerivation {
-       pname = "coreboot-toolchain-${arch}";
--      version = "4.20";
-+      version = "4.21";
- 
-       src = fetchgit {
-         url = "https://review.coreboot.org/coreboot";
--        rev = "465fbbe93ee01b4576689a90b7ddbeec23cdace2";
--        hash = "sha256-vzXOl+Z8VYh9Iq6+AMNb3apMv185J3mODauKMinSOI4=";
-+        rev = "c1386ef6128922f49f93de5690ccd130a26eecf2";
-+        hash = "sha256-tFGyI170vbhRgJZDix69DfOD5nIY8T4chSP+qTt3kC8=";
-         fetchSubmodules = false;
-         leaveDotGit = true;
-         postFetch = ''
-diff --git a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-index a432aab59e782..d4419687ebeef 100644
---- a/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-+++ b/pkgs/development/tools/misc/coreboot-toolchain/stable.nix
-@@ -21,10 +21,10 @@
-     };
-   }
-   {
--    name = "gcc-11.3.0.tar.xz";
-+    name = "gcc-11.4.0.tar.xz";
-     archive = fetchurl {
--      sha256 = "0fdclcwf728wbq52vphfcjywzhpsjp3kifzj3pib3xcihs0z4z5l";
--      url = "mirror://gnu/gcc/gcc-11.3.0/gcc-11.3.0.tar.xz";
-+      sha256 = "1ncd7akww0hl5kkmw1dj3qgqp3phdrr5dfnm7jia9s07n0ib4b9z";
-+      url = "mirror://gnu/gcc/gcc-11.4.0/gcc-11.4.0.tar.xz";
-     };
-   }
-   {
-@@ -35,17 +35,17 @@
-     };
-   }
-   {
--    name = "R10_20_22.tar.gz";
-+    name = "R06_28_23.tar.gz";
-     archive = fetchurl {
--      sha256 = "11iv3jrz27g7bv7ffyxsrgm4cq60cld2gkkl008p3lcwfyqpx88s";
--      url = "https://github.com/acpica/acpica/archive/refs/tags/R10_20_22.tar.gz";
-+      sha256 = "0cadxihshyrjplrx01vna13r1m2f6lj1klw7mh8pg2m0gjdpjj12";
-+      url = "https://github.com/acpica/acpica/archive/refs/tags/R06_28_23.tar.gz";
-     };
-   }
-   {
--    name = "nasm-2.15.05.tar.bz2";
-+    name = "nasm-2.16.01.tar.bz2";
-     archive = fetchurl {
--      sha256 = "1l1gxs5ncdbgz91lsl4y7w5aapask3w02q9inayb2m5bwlwq6jrw";
--      url = "https://www.nasm.us/pub/nasm/releasebuilds/2.15.05/nasm-2.15.05.tar.bz2";
-+      sha256 = "0bmv8xbzck7jim7fzm6jnwiahqkprbpz6wzhg53irm28w0pavdim";
-+      url = "https://www.nasm.us/pub/nasm/releasebuilds/2.16.01/nasm-2.16.01.tar.bz2";
-     };
-   }
- ]
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251109
+base-commit: 260a0522acb073bbcdea4e8d4446edd41bb86173
