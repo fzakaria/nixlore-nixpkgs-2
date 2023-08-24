@@ -1,26 +1,30 @@
-From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Fix some more issues on staging-next related to Python bootstrap changes
-Date: Thu, 24 Aug 2023 23:11:21 +0000
-Message-ID: <251240.rc1304956237@nixpkgs.nixlore.dev>
-In-Reply-To: <251240.rc1304955761@nixpkgs.nixlore.dev>
-References: <251240@nixpkgs.nixlore.dev> <251240.rc1304955761@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_opentrack_2022.3.0_=E2=86=92_2023.2.0?=
+Date: Thu, 24 Aug 2023 23:12:43 +0000
+Message-ID: <251257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240#discussion_r1304956237
-X-GitHub-Login: ChrisPattison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251257
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/proxy-py/default.nix b/pkgs/development/python-modules/proxy-py/default.nix
-> @@ -29,6 +31,21 @@ buildPythonPackage rec {
->      hash = "sha256-dA7a9RicBFCSf6IoGX/CdvI8x/xMOFfNtyuvFn9YmHI=";
->    };
->  
-> +  patches = [
-> +    # https://github.com/abhinavsingh/proxy.py/pull/1209
-> +    (fetchpatch {
-> +      name = "update-build-dependencies.patch";
-> +      url = "https://github.com/abhinavsingh/proxy.py/commit/2e535360ce5ed9734f2c00dc6aefe5ebd281cea5.patch";
+- Package name: opentrack
+- Latest released version: 2023.2.0
+- Current version on the unstable channel: 2022.3.0
+- Current version on the stable/release channel: 2022.3.0
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Nevermind, the next patch removes the weirdness
+**Notify maintainers**  
+~@makefu~ (sorry for the incorrect ping!)
+@zaninime
+
+release: https://github.com/opentrack/opentrack/releases/tag/opentrack-2023.2.0
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251257
