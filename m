@@ -1,43 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imdshift: init at 1.0.0
-Date: Thu, 24 Aug 2023 07:56:06 +0000
-Message-ID: <251116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imdshift: init at 1.0.0
+Date: Thu, 24 Aug 2023 07:56:07 +0000
+Message-ID: <251116.patch.287a344f3668@nixpkgs.nixlore.dev>
+In-Reply-To: <251116@nixpkgs.nixlore.dev>
+References: <251116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251116/commits/287a344f366859cda0b803270a9d24b382e65ef0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Tool to migrate workloads to IMDSv2
-
-https://github.com/ayushpriya10/IMDShift
-
-Related to #81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251116
-base-commit: 1f49f87ca8971bc2ee9e3fcc4645b163eef5a753
+ pkgs/tools/security/imdshift/default.nix | 39 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/tools/security/imdshift/default.nix
+
+diff --git a/pkgs/tools/security/imdshift/default.nix b/pkgs/tools/security/imdshift/default.nix
+new file mode 100644
+index 0000000000000..c33e0878cd4dc
+--- /dev/null
++++ b/pkgs/tools/security/imdshift/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "imdshift";
++  version = "1.0.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "ayushpriya10";
++    repo = "IMDShift";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Uoa0uNOhCkT622Yy8GEg8jz9k5zmtXwGmvdb3MVTLX8=";
++  };
++
++  propagatedBuildInputs = with python3.pkgs; [
++    boto3
++    click
++    prettytable
++    tqdm
++  ];
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "IMDShift"
++  ];
++
++  meta = with lib; {
++    description = "Tool to migrate workloads to IMDSv2";
++    homepage = "https://github.com/ayushpriya10/IMDShift";
++    changelog = "https://github.com/ayushpriya10/IMDShift/releases/tag/v${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ec514346dfc3..3f153f169e8e0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32899,6 +32899,8 @@ with pkgs;
+ 
+   inherit (nodePackages) imapnotify;
+ 
++  imdshift = callPackage ../tools/security/imdshift { };
++
+   img2pdf = with python3Packages; toPythonApplication img2pdf;
+ 
+   imgbrd-grabber = qt5.callPackage ../applications/graphics/imgbrd-grabber { };
