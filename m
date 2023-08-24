@@ -1,31 +1,40 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otc-auth: init at 2.0.3
-Date: Thu, 24 Aug 2023 12:26:10 +0000
-Message-ID: <251125.rc1304245786@nixpkgs.nixlore.dev>
-In-Reply-To: <251125.patch.7baec19b10da@nixpkgs.nixlore.dev>
-References: <251125@nixpkgs.nixlore.dev> <251125.patch.7baec19b10da@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/vmagent: add extraArgs option
+Date: Thu, 24 Aug 2023 12:28:05 +0000
+Message-ID: <251157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251125#discussion_r1304245786
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251157
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/otc-auth/default.nix b/pkgs/tools/admin/otc-auth/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +        --fish <($out/bin/otc-auth completion fish) \
-> +        --zsh <($out/bin/otc-auth completion zsh)
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/iits-consulting/otc-auth";
-> +    description = "Open Source CLI for the Open Telekom Cloud written in go.";
-> +    license = licenses.gpl3;
+## Description of changes
 
-```suggestion
-    license = licenses.gpl3Only;
-```
+This PR adds a `extraArgs` option to the `vmagent` module. Based on the `extraOptions` option from the `victoriametrics` module (see [here](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/victoriametrics.nix#L28)).
 
-https://github.com/NixOS/nixpkgs/blob/ff67dad5711efe6daf0b1a0038b17093617ae502/lib/licenses.nix#L1156
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251157
+base-commit: 8f90b41f081c34cf0631304b9e6fb0b986bfae45
