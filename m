@@ -1,58 +1,179 @@
-From: "Leixb" <Leixb@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk: 1.1.9 -> 1.2.2
-Date: Wed, 23 Aug 2023 21:49:00 +0000
-Message-ID: <242484.c1690690915@nixpkgs.nixlore.dev>
-In-Reply-To: <242484@nixpkgs.nixlore.dev>
-References: <242484@nixpkgs.nixlore.dev>
+Subject: Re: Package request: RedisInsight
+Date: Thu, 24 Aug 2023 10:59:44 +0000
+Message-ID: <242438.c1691463566@nixpkgs.nixlore.dev>
+In-Reply-To: <242438@nixpkgs.nixlore.dev>
+References: <242438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484#issuecomment-1690690915
-X-GitHub-Login: Leixb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242438#issuecomment-1691463566
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the inactivity, I was working on my thesis and forgot about this PR.
+I've managed to get this far with it, but I'm having some trouble with the directory it's executing in. It's attempting to read/write the plugins directory to the electron lib path:
 
-I have tried to package the flutter version, but I can't get `flutter.buildflutterApplication` to work.
+```
+access("/nix/store/vxcdxq109bsrwhzyhs254s1ghlxf8swz-electron-25.3.1/lib/electron/resources/static/resources/plugins", F_OK) = -1 ENOENT (No such file or directory)
+mkdir("/nix/store/vxcdxq109bsrwhzyhs254s1ghlxf8swz-electron-25.3.1/lib/electron/resources/static/resources/plugins", 0777) = -1 ENOENT (No such file or directory)
+```
 
-We should merge this with `sciter` and figure out `flutter` on a followup PR since `rustdesk` has been outdated for a while now.
+Not really sure how to work around this. I've opted to build from source to easily support Darwin etc. but I might need to throw in the towel soon and use the Linux Appimage. Excuse the mess, I've been deep in trying to debug the issue and throwing solutions at the wall.
 
-I leave this here if someone wants to pick up the `flutter` side:
-
-For reference, when using `buildFlutterApplication` I get a TLS error. I am not sure if this is a problem of my network or how I am using `buildFlutterApplication`. Any insight on what may be the issue is welcome:
 ```nix
-flutter.buildFlutterApplication rec {
-   pname = "rustdesk";
-   version = "1.2.2";
-   src = fetchFromGitHub {
-     owner = "rustdesk";
-     repo = "rustdesk";
-     rev = version;
-     hash = "sha256-fgdhPBrC8HuuEKorzG9hY4K3KVwB8hENtE3RM5agGWk=";
-   };
+{ lib
+, stdenv
+, fetchFromGitHub
+, makeWrapper
+, makeDesktopItem
+, fixup_yarn_lock
+, yarn
+, nodejs_18
+, python3
+, fetchYarnDeps
+, electron
+, sqlcipher
+, callPackage
+, desktopToDarwinBundle
+, nest-cli
+, libsass
+, srcOnly
+, buildPackages
+, pkg-config
+, sqlite
+, xdg-utils
+}:
+let
+  nodejs = nodejs_18;
+in
+stdenv.mkDerivation (finalAttrs: {
+  pname = "redisinsight-electron";
+  version = "2.30.0";
 
-   sourceRoot = "${src.name}/flutter";
-   depsListFile = ./deps.json;
+  src = fetchFromGitHub {
+    owner = "RedisInsight";
+    repo = "RedisInsight";
+    rev = "${finalAttrs.version}";
+    hash = "sha256-TzqbMycKcOlUSKvfghip/KdMRiwstkFP+iJG5/9JVlA=";
+  };
 
-   vendorHash = "sha256-cdMO+tr6kYiN5xKXa+uTMAcFf2C75F3wVPrn21G4QPQ=";
- }
-```
-```
-these 4 derivations will be built:
-  /nix/store/nz1ammqkjwc7njsz0y26lf4hzcqgn28d-rustdesk-1.2.2-dart-deps.drv
-  /nix/store/03djg7nqfwks8r4zwwbx60kaanb5j59v-rustdesk-1.2.2-dart-deps-setup-hook.drv
-  /nix/store/wz3jl0vyw8369n7fvwhvd7f7z4m9l02r-rustdesk-1.2.2-dart-deps-list.json.drv
-  /nix/store/v180f1p8afl5qq1w0rbgbncyrf7pkjy7-rustdesk-1.2.2.drv
-building '/nix/store/nz1ammqkjwc7njsz0y26lf4hzcqgn28d-rustdesk-1.2.2-dart-deps.drv'...
-unpacking sources
-unpacking source archive /nix/store/91p4hykgfsy22gbwvzz55dg1395i9ncv-source
-source root is source/flutter
-patching sources
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-installing
-Generating dependency derivation...
-Resolving dependencies...
-Got TLS error trying to find package ffigen at https://pub.dev.
+  offlineCache = fetchYarnDeps {
+    yarnLock = finalAttrs.src + "/yarn.lock";
+    sha256 = "sha256-aDr5wxM/Rp3Tj09nPpLPJHSG5A73+4rAfrMCcxCr7so=";
+  };
+
+  feOfflineCache = fetchYarnDeps {
+    yarnLock = finalAttrs.src + "/redisinsight/yarn.lock";
+    sha256 = "sha256-O+8lNDrqPdxE+tgjpKbgm9Q66VlJaJgZRHlNyaFkumM=";
+  };
+
+  apiOfflineCache = fetchYarnDeps {
+    yarnLock = finalAttrs.src + "/redisinsight/api/yarn.lock";
+    sha256 = "sha256-2Tvck+9MDj6s+7jehUEyPfJiFFxbMOYDFD/Qgt2En6c=";
+  };
+  
+  nativeBuildInputs = [ yarn fixup_yarn_lock nodejs makeWrapper python3 nest-cli libsass pkg-config ]
+    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
+
+  buildInputs = [ sqlite xdg-utils ];
+  
+  configurePhase = ''
+    runHook preConfigure
+
+    export HOME=$(mktemp -d)
+    yarn config --offline set yarn-offline-mirror $offlineCache
+    fixup_yarn_lock yarn.lock
+    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+
+    yarn config --offline set yarn-offline-mirror $feOfflineCache
+    fixup_yarn_lock redisinsight/yarn.lock
+    yarn --offline --cwd redisinsight/ --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+
+    yarn config --offline set yarn-offline-mirror $apiOfflineCache
+    fixup_yarn_lock redisinsight/api/yarn.lock
+    yarn --offline --cwd redisinsight/api/ --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
+
+    patchShebangs node_modules/
+    patchShebangs redisinsight/node_modules/
+    patchShebangs redisinsight/api/node_modules/
+
+    mkdir -p "$HOME/.node-gyp/${nodejs.version}"
+    echo 9 >"$HOME/.node-gyp/${nodejs.version}/installVersion"
+    ln -sfv "${nodejs}/include" "$HOME/.node-gyp/${nodejs.version}"
+    export npm_config_nodedir=${nodejs}
+
+    pushd redisinsight
+    # Build the sqlite3 package.
+    npm_config_node_gyp="${buildPackages.nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" npm rebuild --verbose --sqlite=${sqlite.dev} sqlite3
+    popd
+
+    runHook postConfigure
+  '';
+
+  dontPatchShebangs = true;
+
+  buildPhase = ''
+    runHook preBuild
+    yarn config --offline set yarn-offline-mirror $offlineCache
+
+    pushd node_modules/node-sass
+    LIBSASS_EXT=auto yarn run build --offline
+    popd
+
+    yarn --offline build:prod
+
+    runHook postBuild
+  '';
+  
+  installPhase = ''
+    runHook preInstall
+
+    # resources
+    mkdir -p "$out/share/redisinsight"
+    mkdir -p "$out/share/redisinsight/resources/static/plugins"
+    mkdir -p "$out/share/redisinsight/resources/static/resources/plugins"
+    cp -r './redisinsight' "$out/share/redisinsight/electron"
+    cp -r './resources' "$out/share/redisinsight"
+    # rm -rf "$out/share/redisinsight/electron/node_modules"
+    cp -r './node_modules' "$out/share/redisinsight/electron"
+
+    # icons
+    for icon in $out/share/redisinsight/electron/resources/icons/*.png; do
+      mkdir -p "$out/share/icons/hicolor/$(basename $icon .png)/apps"
+      ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png)/apps/redisinsight.png"
+    done
+
+    # desktop item
+    mkdir -p "$out/share"
+    ln -s "${finalAttrs.desktopItem}/share/applications" "$out/share/applications"
+
+    makeWrapper '${electron}/bin/electron' "$out/bin/redisinsight" \
+      --add-flags "$out/share/redisinsight/electron" \
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+      --chdir "$out/share/redisinsight" \
+      --inherit-argv0
+
+    runHook postInstall
+  '';
+
+  desktopItem = makeDesktopItem {
+    name = "redisinsight";
+    exec = "redisinsight %u";
+    icon = "redisinsight";
+    desktopName = "RedisInsight";
+    genericName = "RedisInsight Redis Client";
+    comment = finalAttrs.meta.description;
+    categories = [ "Development" ];
+    startupWMClass = "redisinsight";
+  };
+  
+  meta = with lib; {
+    description = "RedisInsight Redis client powered by Electron";
+    homepage = "https://github.com/RedisInsight/RedisInsight";
+    license = licenses.sspl;
+    maintainers = [  ];
+    platforms = [ "x86_64-linux" ];
+  };
+})
 ```
