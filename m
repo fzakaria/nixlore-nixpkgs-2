@@ -1,57 +1,38 @@
-From: "figsoda" <figsoda@pm.me>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] artem: 2.0.1_2 -> 2.0.2
-Date: Thu, 24 Aug 2023 20:15:45 +0000
-Message-ID: <251214.patch.4f79cb1773be@nixpkgs.nixlore.dev>
-In-Reply-To: <251214@nixpkgs.nixlore.dev>
-References: <251214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {libqalculate, qalculate-gtk, qalculate-qt}: 4.7.0 -> 4.8.0
+Date: Thu, 24 Aug 2023 20:17:03 +0000
+Message-ID: <251215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251214/commits/4f79cb1773be59571017b96aee995f57f1b8bb70
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251215
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/finefindus/artem/compare/v2.0.1_2...v2.0.2
+## Description of changes
 
-Changelog: https://github.com/finefindus/artem/blob/v2.0.2/CHANGELOG.md
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/graphics/artem/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/graphics/artem/default.nix b/pkgs/applications/graphics/artem/default.nix
-index cd59cfb60f157..de6f593fc453e 100644
---- a/pkgs/applications/graphics/artem/default.nix
-+++ b/pkgs/applications/graphics/artem/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "artem";
--  version = "2.0.1_2";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "finefindus";
-     repo = "artem";
-     rev = "v${version}";
--    hash = "sha256-R7ouOFeLKnTZI6NbAg8SkkSo4zh9AwPiMPNqhPthpCk=";
-+    hash = "sha256-t8L1lylaacEHGg3wxVgiB2XmBHDGzql774oHrg/vUC0=";
-   };
- 
--  cargoHash = "sha256-sbIINbuIbu38NrYr87ljJJD7Y9Px0o6Qv/MGX8N54Rc=";
-+  cargoHash = "sha256-rsgl8g6AqNmdq2gJ3PHvKMb7eid8ewtheajGWSWbeBw=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -36,11 +36,6 @@ rustPlatform.buildRustPackage rec {
-     "--skip=full_file_compare_html"
-   ];
- 
--  # Cargo.lock is outdated
--  postConfigure = ''
--    cargo metadata --offline
--  '';
--
-   postInstall = ''
-     installManPage $releaseDir/build/artem-*/out/artem.1
-     installShellCompletion $releaseDir/build/artem-*/out/artem.{bash,fish} \
+GitHub: https://github.com/NixOS/nixpkgs/pull/251215
+base-commit: f3961adf6aa6ca5ceb916eec5b76e52a07a723d2
