@@ -1,44 +1,66 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lightworks: 2022.1.1 -> 2023.1
-Date: Thu, 24 Aug 2023 08:47:52 +0000
-Message-ID: <251121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lightworks: 2022.1.1 -> 2023.1
+Date: Thu, 24 Aug 2023 08:47:53 +0000
+Message-ID: <251121.patch.8c1e87bee2ad@nixpkgs.nixlore.dev>
+In-Reply-To: <251121@nixpkgs.nixlore.dev>
+References: <251121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251121/commits/8c1e87bee2adedb3c7c6424b28a78b54ca2ae4fb
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://lwks.com/blog/lightworks-2023-is-here
-
-added newly required libraries and added myself as a maintainer.
-
-tested the application by starting it, logging in, creating a new project, importing a clip and playing it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+lightworks: fix whitespace
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251121
-base-commit: e0ef2f29f1f1c2879d83fb3b0a6f9c40ffc53612
+ pkgs/applications/video/lightworks/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
+index fab7d8a443522..f08b014273c03 100644
+--- a/pkgs/applications/video/lightworks/default.nix
++++ b/pkgs/applications/video/lightworks/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchurl, dpkg, makeWrapper, buildFHSEnv
+ , gtk3, gdk-pixbuf, cairo, libjpeg_original, glib, pango, libGLU
+-, libGL, nvidia_cg_toolkit, zlib, openssl, libuuid , alsa-lib, udev, libjack2
++, libGL, nvidia_cg_toolkit, zlib, openssl, libuuid
++, alsa-lib, udev, libjack2, freetype, libva, libvdpau
+ }:
+ let
+   fullPath = lib.makeLibraryPath [
+@@ -20,18 +21,21 @@ let
+     alsa-lib
+     libjack2
+     udev
++    freetype
++    libva
++    libvdpau
+   ];
+ 
+   lightworks = stdenv.mkDerivation rec {
+-    version = "2022.1.1";
+-    rev = "132926";
++    version = "2023.1";
++    rev = "141770";
+     pname = "lightworks";
+ 
+     src =
+       if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+           url = "https://cdn.lwks.com/releases/${version}/lightworks_${version}_r${rev}.deb";
+-          sha256 = "sha256-f2lxfv0sFESpDnINDKlfVcR0pySAueMeOMbkgBWzz7Q=";
++          sha256 = "sha256-QRbghrZQbprl2wUBKNMJVBeW0Ek6nWvo4006jyPYIBg=";
+         }
+       else throw "${pname}-${version} is not supported on ${stdenv.hostPlatform.system}";
+ 
+@@ -87,7 +91,7 @@ in buildFHSEnv {
+     homepage = "https://www.lwks.com/";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ antonxy vojta001 ];
++    maintainers = with lib.maintainers; [ antonxy vojta001 kashw2 ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }
