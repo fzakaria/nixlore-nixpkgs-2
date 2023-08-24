@@ -1,67 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.peewee-migrate: 1.10.1 -> 1.12.2
-Date: Thu, 24 Aug 2023 22:01:47 +0000
-Message-ID: <251245.patch.695450797f98@nixpkgs.nixlore.dev>
-In-Reply-To: <251245@nixpkgs.nixlore.dev>
-References: <251245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.faraday-plugins: 1.12.1 -> 1.13.0
+Date: Thu, 24 Aug 2023 22:03:29 +0000
+Message-ID: <251224.c1692474406@nixpkgs.nixlore.dev>
+In-Reply-To: <251224@nixpkgs.nixlore.dev>
+References: <251224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251245/commits/695450797f9838b7b34fe93ba6232b069e22069e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251224#issuecomment-1692474406
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/peewee-migrate/default.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 251224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/peewee-migrate/default.nix b/pkgs/development/python-modules/peewee-migrate/default.nix
-index da6f60403c338..dc7cefd00c0d3 100644
---- a/pkgs/development/python-modules/peewee-migrate/default.nix
-+++ b/pkgs/development/python-modules/peewee-migrate/default.nix
-@@ -17,24 +17,26 @@
- 
- buildPythonPackage rec {
-   pname = "peewee-migrate";
--  version = "1.10.1";
-+  version = "1.12.2";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "klen";
-     repo = "peewee_migrate";
-     rev = "refs/tags/${version}";
--    hash = "sha256-SBHeXHfhYjyXr+tODryKQfxZKy7l4ez5C6eU6FjS2qI=";
-+    hash = "sha256-jxM2cvlDsoiUlVoxdS3wpUKlwMveMraiR431A8kIdgI=";
-   };
- 
--  nativeBuildInputs = [
--    poetry-core
--  ];
--
-   postPatch = ''
-     sed -i '/addopts/d' pyproject.toml
-   '';
- 
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-   propagatedBuildInputs = [
-     peewee
-     click
-@@ -49,6 +51,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    #  sqlite3.OperationalError: error in table order after drop column...
-+    "test_migrator"
-+  ];
-+
-   meta = with lib; {
-     description = "Simple migration engine for Peewee";
-     homepage = "https://github.com/klen/peewee_migrate";
+  8 packages built:
+
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- faraday-cli
+- faraday-cli.dist
+- python310Packages.faraday-plugins
+- python310Packages.faraday-plugins.dist
+- python311Packages.faraday-plugins
+- python311Packages.faraday-plugins.dist
