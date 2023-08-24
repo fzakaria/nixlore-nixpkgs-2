@@ -1,17 +1,33 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djenrandom: init at 1.0
-Date: Thu, 24 Aug 2023 13:59:56 +0000
-Message-ID: <245757.c1691740323@nixpkgs.nixlore.dev>
-In-Reply-To: <245757@nixpkgs.nixlore.dev>
-References: <245757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexbinhex: init at 1.1
+Date: Thu, 24 Aug 2023 14:04:44 +0000
+Message-ID: <245844.rc1304390328@nixpkgs.nixlore.dev>
+In-Reply-To: <245844.r1572687059@nixpkgs.nixlore.dev>
+References: <245844@nixpkgs.nixlore.dev> <245844.r1572687059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245757#issuecomment-1691740323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245844#discussion_r1304390328
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit (24.August): Also the compilation on x86-darwin did have some problems. Now `platforms` does state `x86_64-linux`.
+> diff --git a/pkgs/tools/misc/hexbinhex/default.nix b/pkgs/tools/misc/hexbinhex/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    cp ./nistoddball2bin $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/dj-on-github/hexbinhex";
+> +    description = ''Six utility programs to convert between hex, binary, ascii-binary
+> +      and the oddball NIST format for 90B testing.'';
 
-Instead of setting it to `x86_64-linux` you should set it back to  `lib.platforms.x86` and mark darwin as a bad platform: https://nixos.org/manual/nixpkgs/stable/#var-meta-badPlatforms
+It is more common to see this style of line wrapping in Nixpkgs. This is however just a nit. Don't feel obligated to change it.
+```suggestion
+    description = ''
+      Six utility programs to convert between hex, binary, ascii-binary
+      and the oddball NIST format for 90B testing.
+    '';
+```
