@@ -1,40 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.phonenumbers: 8.13.18 -> 8.13.19
-Date: Thu, 24 Aug 2023 21:55:29 +0000
-Message-ID: <251244.patch.cd894b865c9e@nixpkgs.nixlore.dev>
-In-Reply-To: <251244@nixpkgs.nixlore.dev>
-References: <251244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] otc-auth: init at 2.0.3
+Date: Thu, 24 Aug 2023 21:56:14 +0000
+Message-ID: <251125.rc1304913434@nixpkgs.nixlore.dev>
+In-Reply-To: <251125.patch.7baec19b10da@nixpkgs.nixlore.dev>
+References: <251125@nixpkgs.nixlore.dev> <251125.patch.7baec19b10da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251244/commits/cd894b865c9efe44c0aefbc9f65785eee78aa761
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251125#discussion_r1304913434
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/daviddrysdale/python-phonenumbers/blob/v8.13.19/python/HISTORY.md
----
- pkgs/development/python-modules/phonenumbers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/admin/otc-auth/default.nix b/pkgs/tools/admin/otc-auth/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  pname = "otc-auth";
+> +  version = "2.0.3";
+> +
+> +  src = pkgs.fetchFromGitHub {
+> +    rev = "v${version}";
+> +    owner = "iits-consulting";
+> +    repo = "otc-auth";
+> +    sha256 = "sha256-dKBsceTv4SW3YWuVtC7U4u0IY9VZOrJ+QM5Jq+DW4Hw=";
 
-diff --git a/pkgs/development/python-modules/phonenumbers/default.nix b/pkgs/development/python-modules/phonenumbers/default.nix
-index 976fd81f6cfd4..3fca04a27db48 100644
---- a/pkgs/development/python-modules/phonenumbers/default.nix
-+++ b/pkgs/development/python-modules/phonenumbers/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "phonenumbers";
--  version = "8.13.18";
-+  version = "8.13.19";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-s2DHViUoBdRLRHtbym0lDPa9bGm28PQljzv+Wrgb72k=";
-+    hash = "sha256-OBgCR2lyQMzt103sS/vbwiuxCLnF+ZHycMo+QTleb5Y=";
-   };
- 
-   nativeCheckInputs = [
+```suggestion
+    hash = "sha256-dKBsceTv4SW3YWuVtC7U4u0IY9VZOrJ+QM5Jq+DW4Hw=";
+```
+
+You should use hash instead of sha256 because the value is a SRI hash here.
