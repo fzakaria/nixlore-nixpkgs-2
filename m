@@ -1,56 +1,41 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.unearth: 0.9.2 -> 0.10.0
-Date: Thu, 24 Aug 2023 07:33:16 +0000
-Message-ID: <251109.patch.0a728d35995b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pdm: 2.8.0 -> 2.8.2
+Date: Thu, 24 Aug 2023 07:33:17 +0000
+Message-ID: <251109.patch.0b88c566c7ca@nixpkgs.nixlore.dev>
 In-Reply-To: <251109@nixpkgs.nixlore.dev>
 References: <251109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251109/commits/0a728d35995bed82c253ab80aed2df1085a91b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251109/commits/0b88c566c7caee655f82e5d36776d7dac3cff042
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frostming/unearth/compare/0.9.2...0.10.0
+Diff: https://github.com/pdm-project/pdm/compare/2.8.0...2.8.2
 
-Changelog: https://github.com/frostming/unearth/releases/tag/0.10.0
+Changelog: https://github.com/pdm-project/pdm/releases/tag/2.8.2
 ---
- pkgs/development/python-modules/unearth/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/package-management/pdm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
-index f1a61014e4968..bcf6f5afa788f 100644
---- a/pkgs/development/python-modules/unearth/default.nix
-+++ b/pkgs/development/python-modules/unearth/default.nix
-@@ -4,7 +4,7 @@
- , pythonOlder
- , cached-property
- , packaging
--, pdm-pep517
-+, pdm-backend
- , requests
- , flask
- , pytest-httpserver
-@@ -15,18 +15,18 @@
- 
- buildPythonPackage rec {
-   pname = "unearth";
--  version = "0.9.2";
-+  version = "0.10.0";
+diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
+index dba9d11b47296..41b79f1e0173b 100644
+--- a/pkgs/tools/package-management/pdm/default.nix
++++ b/pkgs/tools/package-management/pdm/default.nix
+@@ -30,13 +30,13 @@ in
+ with python.pkgs;
+ buildPythonApplication rec {
+   pname = "pdm";
+-  version = "2.8.0";
++  version = "2.8.2";
    format = "pyproject";
- 
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-hF9LVzOHTOO0JyEm3kluq+AKSa1nj90E1ILR533u1CU=";
-+    hash = "sha256-1bFSpasqo+UUmhHPezulxdSTF23KOPZsqJadrdWo9kU=";
+-    hash = "sha256-BgsWKP2kZfLEHgZNISyp66Yww0ajMF4RWuI6TCzwJNo=";
++    hash = "sha256-uUjQC/YgaCsKxMgNIoyzBaKwFQ5JfuaTHaMOPMMFv9w=";
    };
  
    nativeBuildInputs = [
--    pdm-pep517
-+    pdm-backend
-   ];
- 
-   propagatedBuildInputs = [
