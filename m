@@ -1,40 +1,51 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] Fix some more issues on staging-next related to Python bootstrap changes
-Date: Thu, 24 Aug 2023 21:39:34 +0000
-Message-ID: <251240@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] python310Packages.fountains: relax setuptools dependency
+Date: Thu, 24 Aug 2023 21:39:35 +0000
+Message-ID: <251240.patch.98c78f0bfe18@nixpkgs.nixlore.dev>
+In-Reply-To: <251240@nixpkgs.nixlore.dev>
+References: <251240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240/commits/98c78f0bfe183278d6120f4d961db69af5da1037
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-More fixes related to https://github.com/NixOS/nixpkgs/pull/248866 targeting staging-next (https://github.com/NixOS/nixpkgs/pull/250778).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251240
-base-commit: d4c8d05cac85d183790aa8df6cd5c8e02f96a597
+ .../development/python-modules/fountains/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/python-modules/fountains/default.nix b/pkgs/development/python-modules/fountains/default.nix
+index 2f6b7cc941568..a322eaf0ad81f 100644
+--- a/pkgs/development/python-modules/fountains/default.nix
++++ b/pkgs/development/python-modules/fountains/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , buildPythonPackage
++, fetchpatch
+ , fetchPypi
+ , setuptools
++, wheel
+ , bitlist
+ , pythonOlder
+ }:
+@@ -18,8 +20,18 @@ buildPythonPackage rec {
+     hash = "sha256-gYVguXMVrXxra/xy+R4RXVk9yDGKiKE8u3qWUk8sjt4=";
+   };
+ 
++  patches = [
++    # https://github.com/reity/fountains/pull/1
++    (fetchpatch {
++      name = "relax-setuptools-dependency.patch";
++      url = "https://github.com/reity/fountains/commit/50a6c0e5e0484ba1724320bf82facb29d2c7166e.patch";
++      hash = "sha256-TVWj1tRE+IJ/ukGf3PSdEhHR/oLjKbT9ExqM4iczu1Q=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     setuptools
++    wheel
+   ];
+ 
+   propagatedBuildInputs = [
