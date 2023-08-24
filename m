@@ -1,24 +1,40 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: enable experimental features
-Date: Thu, 24 Aug 2023 12:59:52 +0000
-Message-ID: <251115.c1691629745@nixpkgs.nixlore.dev>
-In-Reply-To: <251115@nixpkgs.nixlore.dev>
-References: <251115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dae: add configFile option
+Date: Thu, 24 Aug 2023 13:00:00 +0000
+Message-ID: <251161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251115#issuecomment-1691629745
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251161
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > ~I'm more in favor of reverting #250551, since Hyprland does not support `wlr/workspaces` properly at the moment, and, as @NotAShelf said, `hyprland/workspaces` is not as complete as `wlr/workspaces`.~ I'm in favor of this PR. Hyprland should fully support `wlr/workspaces` soon.
-> > No offense, but the PR should've been tested by a few more people before being merged.
-> 
-> Is the idea that Hyprland will just support straight wlr/workspaces, then and deprecate hyprland/workspaces?
+## Description of changes
 
-ideally I would like hyprland/workspaces to be a 1:1 replica of wlr/workspaces with the only difference being the usage of IPC. I depend on wlr/workspaces, yknow, *working* so that I may share my waybar configuration between sway and hyprland.
+add option to set config file
 
-> Is the idea that Hyprland will just support straight wlr/workspaces, then and deprecate hyprland/workspaces?
+## Things done
 
-We have no control over hyprland/workspaces, and I don't even know what it's supposed to achieve over the usage of IPC. Currently it's just a feature incomplete version of wlr/workspaces.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251161
+base-commit: 428d8f40d895777d06953e80000236ba4cb9635a
