@@ -1,15 +1,29 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixBufferBuilders fixes
-Date: Thu, 24 Aug 2023 12:53:56 +0000
-Message-ID: <250577.merged.1692881636@nixpkgs.nixlore.dev>
-In-Reply-To: <250577@nixpkgs.nixlore.dev>
-References: <250577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamguard-cli: init at 0.12.0
+Date: Thu, 24 Aug 2023 13:07:37 +0000
+Message-ID: <251050.rc1304294754@nixpkgs.nixlore.dev>
+In-Reply-To: <251050.rc1304262224@nixpkgs.nixlore.dev>
+References: <251050@nixpkgs.nixlore.dev> <251050.rc1304262224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250577
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251050#discussion_r1304294754
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7417f5a3c533657b495163a565d094615023b63.
+> diff --git a/pkgs/tools/security/steamguard-cli/default.nix b/pkgs/tools/security/steamguard-cli/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "A linux utility for generating 2FA codes for Steam and managing Steam trade confirmations.";
+> +    homepage = "https://github.com/dyc3/steamguard-cli";
+> +    changelog = "https://github.com/dyc3/steamguard-cli/releases/tag/v${version}";
+> +    license = with licenses; [ gpl3Only ];
+> +    maintainers = with maintainers; [ surfaceflinger ];
+> +    mainProgram = "steamguard";
+
+I'll fix soon, replying from my phone :) I assumed that because it's a "generic" rust package then it would just work there too :(
+
+Is the proper practice to just set everything I init to linux and wait until someone eventually tests it on darwin?
