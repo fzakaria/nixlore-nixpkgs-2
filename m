@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] terraform-providers.datadog: 3.28.0 -> 3.29.0
-Date: Thu, 24 Aug 2023 03:26:00 +0000
-Message-ID: <251084.patch.716ab8cb4636@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] terraform-providers.oci: 5.9.0 -> 5.10.0
+Date: Thu, 24 Aug 2023 03:26:01 +0000
+Message-ID: <251084.patch.518e85559545@nixpkgs.nixlore.dev>
 In-Reply-To: <251084@nixpkgs.nixlore.dev>
 References: <251084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251084/commits/716ab8cb4636b30e48b614625d2c107c1abd1b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251084/commits/518e85559545d13fff5187f779e3f54d58ff4232
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 575cae66f0ba8..cf8acf1649fd4 100644
+index cf8acf1649fd4..bccc854b49a8d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -282,13 +282,13 @@
-     "vendorHash": "sha256-ZCMSmOCPEMxCSpl3DjIUGPj1W/KNJgyjtHpmQ19JquA="
+@@ -827,11 +827,11 @@
+     "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
    },
-   "datadog": {
--    "hash": "sha256-sytQJgrfgtJ761mGo0KUTxAukqvmPYyLM8+vsYGtoZc=",
-+    "hash": "sha256-FAqtbze6Lw6SCU84R6aB0oY+pcWyDBdTZRBZhM2pjyc=",
-     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
-     "owner": "DataDog",
-     "repo": "terraform-provider-datadog",
--    "rev": "v3.28.0",
-+    "rev": "v3.29.0",
+   "oci": {
+-    "hash": "sha256-sxhykS4pXF00VJVtVd7kO2GasAqBUUMqPDPLE3BzUFI=",
++    "hash": "sha256-S+gHfQsqnOlegd5JcuBOUKO7fynWQAWCZGrlqjY03e0=",
+     "homepage": "https://registry.terraform.io/providers/oracle/oci",
+     "owner": "oracle",
+     "repo": "terraform-provider-oci",
+-    "rev": "v5.9.0",
++    "rev": "v5.10.0",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-foS7GyRUdhF/M8uTPf2I4WQo7qEg4Z/3FXjagoeSRkU="
-+    "vendorHash": "sha256-UJRuj5qmWWjkqMBGf0500//83ky0Dxx04IQETPwwSsw="
+     "vendorHash": null
    },
-   "dexidp": {
-     "hash": "sha256-69r3m3lIKftZQ8NXBD5KEHbsNUwCGpFgn/CYO+921M4=",
