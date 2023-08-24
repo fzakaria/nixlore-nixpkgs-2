@@ -1,17 +1,30 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: 2.8.0 -> 2.8.1
-Date: Thu, 24 Aug 2023 03:18:50 +0000
-Message-ID: <251080.r1592695769@nixpkgs.nixlore.dev>
-In-Reply-To: <251080@nixpkgs.nixlore.dev>
-References: <251080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] terraform-providers: update 2023-08-24
+Date: Thu, 24 Aug 2023 03:25:54 +0000
+Message-ID: <251084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251080#pullrequestreview-1592695769
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251084
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-Reviewed-by: Frostman <Frostman@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/actions/runs/5958957743
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251084
+base-commit: 73bbe4bbcf66cdc7cb0291bb570b2e23f0caaf92
