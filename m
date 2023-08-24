@@ -1,38 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.peewee: 3.16.2 -> 3.16.3, python311Packages.peewee-migrate: 1.10.1 -> 1.12.2
-Date: Thu, 24 Aug 2023 22:01:45 +0000
-Message-ID: <251245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.peewee: 3.16.2 -> 3.16.3
+Date: Thu, 24 Aug 2023 22:01:46 +0000
+Message-ID: <251245.patch.0bc99da9f431@nixpkgs.nixlore.dev>
+In-Reply-To: <251245@nixpkgs.nixlore.dev>
+References: <251245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251245/commits/0bc99da9f43164db6fbfe0c1fea6b97d8cb34194
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/coleifer/peewee/compare/refs/tags/3.16.2...3.16.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251245
-base-commit: 2fbe8a5f0569209b36d56116bdb6ba44391bea86
+ pkgs/development/python-modules/peewee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/peewee/default.nix b/pkgs/development/python-modules/peewee/default.nix
+index 7f494813a19a1..ca5d4f45677c6 100644
+--- a/pkgs/development/python-modules/peewee/default.nix
++++ b/pkgs/development/python-modules/peewee/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "peewee";
+-  version = "3.16.2";
++  version = "3.16.3";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "coleifer";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-eHTbVhgVqxMR3ZuaC6FPyYbxRpRBi53EfDqERpPBjVQ=";
++    hash = "sha256-QeJaGTKZHmzN+J8uUGXQJXCTINX7iP30u+s+GDP/kpQ=";
+   };
+ 
+   buildInputs = [
