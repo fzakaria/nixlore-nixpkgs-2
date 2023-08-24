@@ -1,40 +1,76 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu_kvm.tests: use finalPackage
-Date: Thu, 24 Aug 2023 07:53:04 +0000
-Message-ID: <251114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu_kvm.tests: use finalPackage
+Date: Thu, 24 Aug 2023 07:53:05 +0000
+Message-ID: <251114.patch.6e980e645823@nixpkgs.nixlore.dev>
+In-Reply-To: <251114@nixpkgs.nixlore.dev>
+References: <251114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251114/commits/6e980e645823095c83c12eea43691e7a407bd6b4
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This makes qemu_kvm.tests do the right thing — building qemu_kvm with tests enabled.  Previously, it would always build qemu, so all targets would be enabled, even if accessed through qemu_kvm.tests.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This makes qemu_kvm.tests do the right thing — building qemu_kvm with
+tests enabled.  Previously, it would always build qemu, so all targets
+would be enabled, even if accessed through qemu_kvm.tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251114
-base-commit: 1f49f87ca8971bc2ee9e3fcc4645b163eef5a753
+ pkgs/applications/virtualization/qemu/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 16f9d1a2499b5..8da8d12cb5f9d 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -35,8 +35,6 @@
+                           ++ ["${stdenv.hostPlatform.qemuArch}-softmmu"])
+                     else null)
+ , nixosTestRunner ? false
+-, doCheck ? false
+-, qemu  # for passthru.tests
+ , gitUpdater
+ }:
+ 
+@@ -44,7 +42,7 @@ let
+   hexagonSupport = hostCpuTargets == null || lib.elem "hexagon" hostCpuTargets;
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "qemu"
+     + lib.optionalString xenSupport "-xen"
+     + lib.optionalString hostCpuOnly "-host-cpu-only"
+@@ -52,7 +50,7 @@ stdenv.mkDerivation rec {
+   version = "8.0.4";
+ 
+   src = fetchurl {
+-    url = "https://download.qemu.org/qemu-${version}.tar.xz";
++    url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
+     hash = "sha256-gcgX3aOK+Vi+W+8abPVbZYuy0/uHwealcd5reyxEUWw=";
+   };
+ 
+@@ -207,7 +205,7 @@ stdenv.mkDerivation rec {
+   preBuild = "cd build";
+ 
+   # tests can still timeout on slower systems
+-  inherit doCheck;
++  doCheck = false;
+   nativeCheckInputs = [ socat ];
+   preCheck = ''
+     # time limits are a little meagre for a build machine that's
+@@ -248,7 +246,7 @@ stdenv.mkDerivation rec {
+   passthru = {
+     qemu-system-i386 = "bin/qemu-system-i386";
+     tests = {
+-      qemu-tests = qemu.override { doCheck = true; };
++      qemu-tests = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
+     };
+     updateScript = gitUpdater {
+       # No nicer place to find latest release.
+@@ -269,4 +267,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ eelco qyliss ];
+     platforms = platforms.unix;
+   };
+-}
++})
