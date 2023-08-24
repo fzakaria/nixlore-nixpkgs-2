@@ -1,42 +1,40 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_testing: 6.5-rc5 -> 6.5-rc7
-Date: Thu, 24 Aug 2023 10:02:08 +0000
-Message-ID: <251130.patch.655d72d49ad5@nixpkgs.nixlore.dev>
-In-Reply-To: <251130@nixpkgs.nixlore.dev>
-References: <251130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wf-recorder: 0.3.0 -> 0.4.0
+Date: Thu, 24 Aug 2023 10:05:18 +0000
+Message-ID: <251131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251130/commits/655d72d49ad57300ea00dd9709a516d0d5d4d62e
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251131
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rc7: https://lwn.net/Articles/942249/
-rc6: https://lwn.net/Articles/941403/
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/ammen99/wf-recorder/releases/tag/v0.4.0
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index ab57c908581e8..1f03029d90288 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.5-rc5";
-+  version = "6.5-rc7";
-   extraMeta.branch = lib.versions.majorMinor version;
- 
-   # modDirVersion needs to be x.y.z, will always add .0
-@@ -11,7 +11,7 @@ buildLinux (args // rec {
- 
-   src = fetchzip {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    hash = "sha256-7QNXBuk1jMCdUFWeu5P0j1nwL5PQgBFhlFYbKzj/k6E=";
-+    hash = "sha256-5rIcyXN54o9P+RxHZkI/BTO2Ox6uJ0Fi9NVcrN1HczQ=";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251131
+base-commit: 9ab379753f6a7b781e025783ab77dabfb5706368
