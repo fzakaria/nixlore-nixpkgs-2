@@ -1,40 +1,45 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conmon: 2.1.7 -> 2.1.8
-Date: Thu, 24 Aug 2023 14:29:38 +0000
-Message-ID: <251181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conmon: 2.1.7 -> 2.1.8
+Date: Thu, 24 Aug 2023 14:29:39 +0000
+Message-ID: <251181.patch.7b89c04b4fe7@nixpkgs.nixlore.dev>
+In-Reply-To: <251181@nixpkgs.nixlore.dev>
+References: <251181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251181/commits/7b89c04b4fe767014394c5b7badd325bdb00e261
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-cc @NixOS/podman
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251181
-base-commit: d416a6a1b060bb7d92addb9b907f1b8ba5cad75b
+ pkgs/applications/virtualization/conmon/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/conmon/default.nix b/pkgs/applications/virtualization/conmon/default.nix
+index a27930fcb4ac4..d0eceae70525a 100644
+--- a/pkgs/applications/virtualization/conmon/default.nix
++++ b/pkgs/applications/virtualization/conmon/default.nix
+@@ -11,18 +11,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "conmon";
+-  version = "2.1.7";
++  version = "2.1.8";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-W6nqhSEoP2mDp7fCoXqwYAafjfESxymYXAdC3BnJJno=";
++    hash = "sha256-gdMNAU+w4u+9DZL9x96OAZihShkQdvSiqPCA+eNf600=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ glib libseccomp systemd ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc glibc.static ];
++    ++ lib.optionals (!stdenv.hostPlatform.isMusl) [ glibc glibc.static ];
+ 
+   # manpage requires building the vendored go-md2man
+   makeFlags = [ "bin/conmon" ];
