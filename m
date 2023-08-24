@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.regex: 2022.10.31 -> 2023.8.8
-Date: Thu, 24 Aug 2023 12:42:39 +0000
-Message-ID: <250989.c1691603971@nixpkgs.nixlore.dev>
-In-Reply-To: <250989@nixpkgs.nixlore.dev>
-References: <250989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] citron: init at 0.15.0
+Date: Thu, 24 Aug 2023 12:50:51 +0000
+Message-ID: <250939.r1593514366@nixpkgs.nixlore.dev>
+In-Reply-To: <250939@nixpkgs.nixlore.dev>
+References: <250939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250989#issuecomment-1691603971
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250939#pullrequestreview-1593514366
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2583
+Built and ran binary. Seems to work fine. Nice!
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
