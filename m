@@ -1,33 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/adguardhome: update config to match new schema, update package and fix update script
-Date: Wed, 23 Aug 2023 21:19:52 +0000
-Message-ID: <247828.rc1303552799@nixpkgs.nixlore.dev>
-In-Reply-To: <247828.patch.c60dd90d1f04@nixpkgs.nixlore.dev>
-References: <247828@nixpkgs.nixlore.dev> <247828.patch.c60dd90d1f04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python311Packages.hahomematic: 2023.7.3 -> 2023.8.2
+Date: Thu, 24 Aug 2023 00:33:54 +0000
+Message-ID: <247885.c1690815385@nixpkgs.nixlore.dev>
+In-Reply-To: <247885@nixpkgs.nixlore.dev>
+References: <247885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247828#discussion_r1303552799
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247885#issuecomment-1690815385
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-> @@ -12,23 +13,18 @@ let
-> [...]
-> +    then cfg.settings // {
-> +      http.address = "${cfg.host}:${toString cfg.port}";
-> +    } else null;
-> +
-> +  configFile = pkgs.writeTextFile rec {
->      name = "AdGuardHome.yaml";
-> -    text = builtins.toJSON cfg.settings;
-> +    text = builtins.readFile (settingsFormat.generate name settings);
-
-I believe this leads to IFD. Maybe you could do something like this instead?
-
-```nix
-configFile = (settingsFormat.generate name settings).overrideAttrs (oldAttrs: {
-  checkPhase = "${pkgs.adguardhome}/bin/adguardhome -c $out --check-config";
-});
-```
+1. The latest version requires Python 3.11; can the `disabled` property be added?
+2. Would it be possible to update to the latest version? It will fix the build on staging-next, since it updates setuptools and wheel in pyproject.toml.
+3. As a favor, can you also add wheel to nativeBuildInputs?
