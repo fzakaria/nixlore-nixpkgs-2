@@ -1,45 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argc: 1.8.0 -> 1.9.0
-Date: Fri, 25 Aug 2023 14:08:21 +0000
-Message-ID: <251379.patch.4949e17854f1@nixpkgs.nixlore.dev>
-In-Reply-To: <251379@nixpkgs.nixlore.dev>
-References: <251379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haruna: 0.11.1 -> 0.12.0
+Date: Fri, 25 Aug 2023 14:14:33 +0000
+Message-ID: <251380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251379/commits/4949e17854f10002df47ce47f592b186d04ff7f0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251380
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sigoden/argc/compare/v1.8.0...v1.9.0
+Diff: https://invent.kde.org/multimedia/haruna/-/compare/v0.11.1...v0.12.0
 
-Changelog: https://github.com/sigoden/argc/releases/tag/v1.9.0
+## Description of changes
+
+https://haruna.kde.org/blog/2023-05-17-haruna-0.12.0/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/argc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/argc/default.nix b/pkgs/development/tools/argc/default.nix
-index 0dca25bc27293..84d9332ade14d 100644
---- a/pkgs/development/tools/argc/default.nix
-+++ b/pkgs/development/tools/argc/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "argc";
--  version = "1.8.0";
-+  version = "1.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigoden";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-xuSoTTtULVdG1LZFiEPYYuwJxG7FdN9vY+7K7OmfWZI=";
-+    hash = "sha256-BM9MXokVXA5EJwr8F7Wg5LTE1xhmj9ttVXOMNJx0RRw=";
-   };
- 
--  cargoHash = "sha256-BJaVaOBCLH5c7/DrsOq6uVN02wEfLA7k+FgxCBmOUTA=";
-+  cargoHash = "sha256-SScCPBERXScYJ9LlPcbIhwCikRum0F1tU3gZYaQRFTo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/251380
+base-commit: 63ad63874330a6cb946837a545e207183411891a
