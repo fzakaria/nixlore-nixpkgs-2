@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.canals: 0.2.2 -> 0.6.0
-Date: Fri, 25 Aug 2023 19:46:14 +0000
-Message-ID: <251442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.canals: 0.2.2 -> 0.6.0
+Date: Fri, 25 Aug 2023 19:46:15 +0000
+Message-ID: <251442.patch.6422a7b1bb33@nixpkgs.nixlore.dev>
+In-Reply-To: <251442@nixpkgs.nixlore.dev>
+References: <251442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251442/commits/6422a7b1bb33c0edda9c0a4b735c1482525433f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,110 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/deepset-ai/canals/compare/refs/tags/v0.2.2...v0.6.0
 
 Changelog: https://github.com/deepset-ai/canals/releases/tag/v0.6.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251442
-base-commit: 94d494b2f667a9c910582e1ba9648babd63550bf
+ .../python-modules/canals/default.nix         | 64 ++++++++++---------
+ 1 file changed, 35 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/development/python-modules/canals/default.nix b/pkgs/development/python-modules/canals/default.nix
+index 6832a3626132b..ae4d8615c7579 100644
+--- a/pkgs/development/python-modules/canals/default.nix
++++ b/pkgs/development/python-modules/canals/default.nix
+@@ -1,44 +1,31 @@
+ { lib
+ , buildPythonPackage
+-, pythonOlder
+-, pythonAtLeast
+ , fetchFromGitHub
+-# native build inputs
+ , hatchling
+-# build input
+-, networkx
+-# check inputs
+-, pytestCheckHook
+-# optional dependencies
+-, pygraphviz
+-, requests
+ , mkdocs-material
+ , mkdocs-mermaid2-plugin
+ , mkdocstrings
++, networkx
++, pygraphviz
++, pytestCheckHook
++, pythonOlder
++, requests
+ }:
+-let
++
++buildPythonPackage rec {
+   pname = "canals";
+-  version = "0.2.2";
+-  optional-dependencies = {
+-    graphviz = [ pygraphviz ];
+-    mermaid = [ requests ];
+-    docs = [ mkdocs-material mkdocs-mermaid2-plugin mkdocstrings ];
+-  };
+-in
+-buildPythonPackage {
+-  inherit version pname;
++  version = "0.6.0";
+   format = "pyproject";
+ 
+-  # Pypi source package doesn't contain tests
++  disabled = pythonOlder "3.8";
++
+   src = fetchFromGitHub {
+     owner = "deepset-ai";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-dF0bkY4DFJIovaseNiOLgF8lmha+njTTTzr2/4LzZEc=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-s4nKPywfRn2hNhn/coWGqShv7D+MCEHblVzfweQJlnM=";
+   };
+ 
+-  disabled = pythonOlder "3.8";
+-
+   nativeBuildInputs = [
+     hatchling
+   ];
+@@ -47,18 +34,37 @@ buildPythonPackage {
+     networkx
+   ];
+ 
+-  passthru = { inherit optional-dependencies; };
++  passthru.optional-dependencies = {
++    graphviz = [
++      pygraphviz
++    ];
++    mermaid = [
++      requests
++    ];
++    docs = [
++      mkdocs-material
++      mkdocs-mermaid2-plugin
++      mkdocstrings
++    ];
++  };
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-  ] ++ optional-dependencies.mermaid;
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   disabledTestPaths = [
+-    # requires internet connection to mermaid.ink
++    # Test requires internet connection to mermaid.ink
+     "test/pipelines/integration"
+   ];
+ 
+-  pythonImportsCheck = [ "canals" ];
++  disabledTests = [
++    # Path issue
++    "test_draw_pygraphviz"
++  ];
++
++  pythonImportsCheck = [
++    "canals"
++  ];
+ 
+   meta = with lib; {
+     description = "A component orchestration engine";
