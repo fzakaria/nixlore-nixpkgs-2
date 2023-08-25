@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-html5lib: init at 1.1.11.15, python311Packages.types-beautifulsoup4: init at 4.12.0.6
-Date: Fri, 25 Aug 2023 16:54:25 +0000
-Message-ID: <251403.c1693666514@nixpkgs.nixlore.dev>
-In-Reply-To: <251403@nixpkgs.nixlore.dev>
-References: <251403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.11.0 -> 0.11.1
+Date: Fri, 25 Aug 2023 16:54:53 +0000
+Message-ID: <251309.r1596141524@nixpkgs.nixlore.dev>
+In-Reply-To: <251309@nixpkgs.nixlore.dev>
+References: <251309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251403#issuecomment-1693666514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251309#pullrequestreview-1596141524
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
-
-- python310Packages.types-beautifulsoup4
-- python310Packages.types-beautifulsoup4.dist
-- python310Packages.types-html5lib
-- python310Packages.types-html5lib.dist
-- python311Packages.types-beautifulsoup4
-- python311Packages.types-beautifulsoup4.dist
-- python311Packages.types-html5lib
-- python311Packages.types-html5lib.dist
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
