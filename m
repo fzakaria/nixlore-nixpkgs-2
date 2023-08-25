@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fonttools: 4.38.0 -> 4.43.1
-Date: Fri, 25 Aug 2023 11:16:36 +0000
-Message-ID: <251054.c1693198297@nixpkgs.nixlore.dev>
-In-Reply-To: <251054@nixpkgs.nixlore.dev>
-References: <251054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgourou: 0.8.1 -> 0.8.2
+Date: Fri, 25 Aug 2023 11:26:14 +0000
+Message-ID: <250933.r1595496297@nixpkgs.nixlore.dev>
+In-Reply-To: <250933@nixpkgs.nixlore.dev>
+References: <250933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251054#issuecomment-1693198297
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250933#pullrequestreview-1595496297
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build noto-fonts-emoji
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
