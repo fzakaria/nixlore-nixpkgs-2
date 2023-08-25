@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kaniko: 1.13.0 -> 1.14.0
-Date: Fri, 25 Aug 2023 22:44:50 +0000
-Message-ID: <251467.patch.c99f6eae3f97@nixpkgs.nixlore.dev>
-In-Reply-To: <251467@nixpkgs.nixlore.dev>
-References: <251467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
+Date: Fri, 25 Aug 2023 22:45:32 +0000
+Message-ID: <251465.rc1306198946@nixpkgs.nixlore.dev>
+In-Reply-To: <251465@nixpkgs.nixlore.dev>
+References: <251465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251467/commits/c99f6eae3f973461c7da2a6c79e0e3722ca9b63c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#discussion_r1306198946
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kaniko/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+> @@ -66,6 +66,11 @@ in
+>      sha256 = "sha256-rP6ymyRc7LnKxUXwPpzhHOQvpJkpnRFOt2ctvUNlYI0=";
+>    };
+>  
+> +  fmt_10_0 = generic {
+> +    version = "10.0.0";
+> +    sha256 = "sha256-sVY2TVPS/Zx32p5XIYR6ghqN4kOZexzH7Cr+y8sZXK8=";
+> +  };
+> +
 
-diff --git a/pkgs/applications/networking/cluster/kaniko/default.nix b/pkgs/applications/networking/cluster/kaniko/default.nix
-index 427bc8868e739..089176d7446e0 100644
---- a/pkgs/applications/networking/cluster/kaniko/default.nix
-+++ b/pkgs/applications/networking/cluster/kaniko/default.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "kaniko";
--  version = "1.13.0";
-+  version = "1.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleContainerTools";
-     repo = "kaniko";
-     rev = "v${version}";
--    hash = "sha256-bzMhK60BwJ7A1sGV0rutLOfgvbH/deDQNFZ8BB1hREc=";
-+    hash = "sha256-sDZg2eKTwy3Y7Uaky4rz7EuU1EKY/S4VAEaj7GMN6Uo=";
-   };
- 
-   vendorHash = null;
+This might not be required as I opened a PR to fix vcpkg upstream: https://github.com/microsoft/vcpkg-tool/pull/1168
