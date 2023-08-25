@@ -1,17 +1,27 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] genemichaels: init
-Date: Fri, 25 Aug 2023 16:05:38 +0000
-Message-ID: <251393.r1596034354@nixpkgs.nixlore.dev>
-In-Reply-To: <251393@nixpkgs.nixlore.dev>
-References: <251393@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 16:06:27 +0000
+Message-ID: <251393.rc1305854304@nixpkgs.nixlore.dev>
+In-Reply-To: <251393.rc1305851610@nixpkgs.nixlore.dev>
+References: <251393@nixpkgs.nixlore.dev> <251393.rc1305851610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251393#pullrequestreview-1596034354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251393#discussion_r1305854304
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/rust/genemichaels/default.nix b/pkgs/development/tools/rust/genemichaels/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    repo = pname;
+> +    rev = "158bb8eb705b073d84562554c1a6a63eedd44c6b";
+> +    hash = "sha256-rAJYukxptasexZzwWgtGlUbHhyyI6OJvSzVxGLBO9vM=";
+> +  };
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +    outputHashes."markdown-1.0.0-alpha.5" = "sha256-pjIKzXvRKoMfFVIyIXdm+29vvUzCHiJ0rrZgr4K+Ih8=";
+> +  };
 
-Please change your commit message to match the [conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+Ah, the cargo lockfile contains git dependencies, now I understand.
