@@ -1,17 +1,17 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vals: 0.26.2 -> 0.27.0
-Date: Fri, 25 Aug 2023 00:33:52 +0000
-Message-ID: <251218.r1594640860@nixpkgs.nixlore.dev>
-In-Reply-To: <251218@nixpkgs.nixlore.dev>
-References: <251218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grex: 1.4.2 -> 1.4.4
+Date: Fri, 25 Aug 2023 00:37:28 +0000
+Message-ID: <251182.r1594642610@nixpkgs.nixlore.dev>
+In-Reply-To: <251182@nixpkgs.nixlore.dev>
+References: <251182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251218#pullrequestreview-1594640860
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251182#pullrequestreview-1594642610
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: stehessel <stehessel@users.noreply.github.com>
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
