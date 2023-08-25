@@ -1,19 +1,19 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.pkgs.ninja-python: replace with a stub implementation
-Date: Fri, 25 Aug 2023 15:53:52 +0000
-Message-ID: <246963.c1693575359@nixpkgs.nixlore.dev>
-In-Reply-To: <246963@nixpkgs.nixlore.dev>
-References: <246963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] add mpiCheckPhaseHook
+Date: Fri, 25 Aug 2023 16:05:35 +0000
+Message-ID: <246867.r1596037220@nixpkgs.nixlore.dev>
+In-Reply-To: <246867@nixpkgs.nixlore.dev>
+References: <246867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246963#issuecomment-1693575359
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246867#pullrequestreview-1596037220
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I believe python2 is broken by this PR; it lands on master via #248496, and I can get python2 to build on [its parent](https://github.com/NixOS/nixpkgs/commit/bceafd3a3ad0494c87922993a271606acabccf3d) but afterward, not anymore. Maybe it's time to give up python2 and mark it as broken...
-> 
-> It builds fine on both master and staging-next.
+Approved.
 
-Ah my bad, it should be `python2.7-flit-core` which is a dependency of `python-2.7.18.6-env`, I missed the `-env` part... Sorry for the misleading information... Now it seems to me that the culprit lies somewhere else; sorry for the inconvenience.
+LGTM
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
