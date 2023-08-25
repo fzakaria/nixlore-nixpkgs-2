@@ -1,17 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripdrag: 0.4.2 -> 0.4.3
-Date: Fri, 25 Aug 2023 21:22:01 +0000
-Message-ID: <251445.r1596523029@nixpkgs.nixlore.dev>
-In-Reply-To: <251445@nixpkgs.nixlore.dev>
-References: <251445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-testinfra:_8.1.0_?= =?utf-8?q?=E2=86=92_9.0.0?=
+Date: Fri, 25 Aug 2023 21:24:31 +0000
+Message-ID: <251438.rc1306161306@nixpkgs.nixlore.dev>
+In-Reply-To: <251438.rc1306131183@nixpkgs.nixlore.dev>
+References: <251438@nixpkgs.nixlore.dev> <251438.rc1306131183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251445#pullrequestreview-1596523029
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251438#discussion_r1306161306
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pytest-testinfra/default.nix b/pkgs/development/python-modules/pytest-testinfra/default.nix
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Done
