@@ -1,41 +1,88 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.keyrings-cryptfile: 1.3.4 -> 1.3.9
-Date: Fri, 25 Aug 2023 06:53:49 +0000
-Message-ID: <251308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.keyrings-cryptfile: 1.3.4 -> 1.3.9
+Date: Fri, 25 Aug 2023 06:53:50 +0000
+Message-ID: <251308.patch.06c2814ae891@nixpkgs.nixlore.dev>
+In-Reply-To: <251308@nixpkgs.nixlore.dev>
+References: <251308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251308/commits/06c2814ae891ce84956d75ebce73b9eea16552ca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/frispete/keyrings.cryptfile/blob/v1.3.9/CHANGES.md
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/232275749)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251308
-base-commit: d229a55e501f36c4b8465d1c403a56ce1741c9ba
+ .../keyrings-cryptfile/default.nix            | 34 ++++++++-----------
+ 1 file changed, 15 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/python-modules/keyrings-cryptfile/default.nix b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
+index a31a5a3c957df..4a640d7b1b7c4 100644
+--- a/pkgs/development/python-modules/keyrings-cryptfile/default.nix
++++ b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
+@@ -1,8 +1,7 @@
+ { lib
++, argon2-cffi
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+-, argon2-cffi
+ , keyring
+ , pycryptodome
+ , pytestCheckHook
+@@ -10,26 +9,22 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "keyrings.cryptfile";
+-  # NOTE: newer releases are bugged/incompatible
+-  # https://github.com/frispete/keyrings.cryptfile/issues/15
+-  version = "1.3.4";
++  pname = "keyrings-cryptfile";
++  version = "1.3.9";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-jW+cKMm+xef8C+fl0CGe+6SEkYBHDjFX2/kLCZ62j6c=";
++    pname = "keyrings.cryptfile";
++    inherit version;
++    hash = "sha256-fCpFPKuZhUJrjCH3rVSlfkn/joGboY4INAvYgBrPAJE=";
+   };
+ 
+-  patches = [
+-    # upstream setup.cfg has an option that is not supported
+-    ./fix-testsuite.patch
+-    # change of API in keyrings.testing
+-    (fetchpatch {
+-      url = "https://github.com/frispete/keyrings.cryptfile/commit/6fb9e45f559b8b69f7a0a519c0bece6324471d79.patch";
+-      hash = "sha256-1878pMO9Ed1zs1pl+7gMjwx77HbDHdE1CryN8TPfPdU=";
+-    })
+-  ];
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "-s --cov=keyrings/cryptfile" ""
++  '';
+ 
+   propagatedBuildInputs = [
+     argon2-cffi
+@@ -46,13 +41,14 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    "test_set_properties"
+-    "UncryptedFileKeyringTestCase"
++    # FileNotFoundError: [Errno 2] No such file or directory: '/build/...
++    "test_versions"
+   ];
+ 
+   meta = with lib; {
+     description = "Encrypted file keyring backend";
+     homepage = "https://github.com/frispete/keyrings.cryptfile";
++    changelog = "https://github.com/frispete/keyrings.cryptfile/blob/v${version}/CHANGES.md";
+     license = licenses.mit;
+     maintainers = teams.chia.members;
+   };
