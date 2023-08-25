@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] terraform-providers.github: 5.33.0 -> 5.34.0
-Date: Fri, 25 Aug 2023 03:47:10 +0000
-Message-ID: <251286.patch.a261d4004028@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] terraform-providers.aws: 5.13.1 -> 5.14.0
+Date: Fri, 25 Aug 2023 03:47:11 +0000
+Message-ID: <251286.patch.4f36278c5a9d@nixpkgs.nixlore.dev>
 In-Reply-To: <251286@nixpkgs.nixlore.dev>
 References: <251286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251286/commits/a261d4004028379c4c47a376a8d9b689dbf9517e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251286/commits/4f36278c5a9d7374330104dc92425b1940f8a3ec
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 454f625e8fecd..5bebe04cd0958 100644
+index 5bebe04cd0958..707fc101175a9 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -436,11 +436,11 @@
-     "vendorHash": "sha256-uWTY8cFztXFrQQ7GW6/R+x9M6vHmsb934ldq+oeW5vk="
-   },
-   "github": {
--    "hash": "sha256-9U3vF8xunpTKbOTytUEscMeS3ya6u+PVkNVJjufhpZ0=",
-+    "hash": "sha256-I1FOJitXPJo/mlJCTXsJ1i+UCTImbtkJtEWAvV8wUP0=",
-     "homepage": "https://registry.terraform.io/providers/integrations/github",
-     "owner": "integrations",
-     "repo": "terraform-provider-github",
--    "rev": "v5.33.0",
-+    "rev": "v5.34.0",
-     "spdx": "MIT",
+@@ -110,13 +110,13 @@
      "vendorHash": null
    },
+   "aws": {
+-    "hash": "sha256-25CTfFwj/RxsFE6gpUxS1X3TbsuRhTZP89WqhsaRp8w=",
++    "hash": "sha256-Wt6rcHCxn1RPIxblL/Y6JWfsmOcloMZ8DMWvoVz/xrI=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-aws",
+-    "rev": "v5.13.1",
++    "rev": "v5.14.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-Oir+zn8UNbO3vbl3+QUIlis4K2watmWokaYdD7xGYzI="
++    "vendorHash": "sha256-wF4dsQItVSXpJWBiOmdt/5ZaZeROmIxNW66Ec80PudU="
+   },
+   "azuread": {
+     "hash": "sha256-aLckXkWxMsDS1ddPucAmjFS6+mkwHeAO1+BlPNaF6cI=",
