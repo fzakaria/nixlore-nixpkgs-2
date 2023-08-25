@@ -1,58 +1,40 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] emacsWithPackages: fix logic of adding EMACSNATIVELOADPATH
-Date: Fri, 25 Aug 2023 03:30:22 +0000
-Message-ID: <251285.patch.a3a144232d78@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] emacsWithPackages: remove redundant colons
+Date: Fri, 25 Aug 2023 03:30:23 +0000
+Message-ID: <251285.patch.266c1b61eea3@nixpkgs.nixlore.dev>
 In-Reply-To: <251285@nixpkgs.nixlore.dev>
 References: <251285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251285/commits/a3a144232d78831dbb170cf999206d7f071961f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251285/commits/266c1b61eea398a7e529bf604a15d2ebaa9d5c59
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change, EMACSNATIVELOADPATH will not be added if
-EMACSLOADPATH is added.
 ---
- pkgs/build-support/emacs/wrapper.sh | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/build-support/emacs/wrapper.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/emacs/wrapper.sh b/pkgs/build-support/emacs/wrapper.sh
-index e8eecb8c86966..c18960c06fc3c 100644
---- a/pkgs/build-support/emacs/wrapper.sh
-+++ b/pkgs/build-support/emacs/wrapper.sh
-@@ -4,16 +4,17 @@ IFS=:
- 
- newLoadPath=()
- newNativeLoadPath=()
--added=
-+addedNewLoadPath=
-+addedNewNativeLoadPath=
- 
- if [[ -n $EMACSLOADPATH ]]
- then
-     while read -rd: entry
-     do
--        if [[ -z $entry && -z $added ]]
-+        if [[ -z $entry && -z $addedNewLoadPath ]]
-         then
-             newLoadPath+=(@wrapperSiteLisp@)
--            added=1
-+            addedNewLoadPath=1
-         fi
-         newLoadPath+=("$entry")
-     done <<< "$EMACSLOADPATH:"
-@@ -26,10 +27,10 @@ if [[ -n $EMACSNATIVELOADPATH ]]
- then
-     while read -rd: entry
-     do
--        if [[ -z $entry && -z $added ]]
-+        if [[ -z $entry && -z $addedNewNativeLoadPath ]]
-         then
-             newNativeLoadPath+=(@wrapperSiteLispNative@)
--            added=1
-+            addedNewNativeLoadPath=1
-         fi
-         newNativeLoadPath+=("$entry")
-     done <<< "$EMACSNATIVELOADPATH:"
+diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
+index ecfcc0cd52c5f..e3c67d03dfa11 100644
+--- a/pkgs/build-support/emacs/wrapper.nix
++++ b/pkgs/build-support/emacs/wrapper.nix
+@@ -200,7 +200,7 @@ runCommand
+       substitute ${./wrapper.sh} $out/bin/$progname \
+         --subst-var-by bash ${emacs.stdenv.shell} \
+         --subst-var-by wrapperSiteLisp "$deps/share/emacs/site-lisp" \
+-        --subst-var-by wrapperSiteLispNative "$deps/share/emacs/native-lisp:" \
++        --subst-var-by wrapperSiteLispNative "$deps/share/emacs/native-lisp" \
+         --subst-var prog
+       chmod +x $out/bin/$progname
+     done
+@@ -219,7 +219,7 @@ runCommand
+       substitute ${./wrapper.sh} $out/Applications/Emacs.app/Contents/MacOS/Emacs \
+         --subst-var-by bash ${emacs.stdenv.shell} \
+         --subst-var-by wrapperSiteLisp "$deps/share/emacs/site-lisp" \
+-        --subst-var-by wrapperSiteLispNative "$deps/share/emacs/native-lisp:" \
++        --subst-var-by wrapperSiteLispNative "$deps/share/emacs/native-lisp" \
+         --subst-var-by prog "$emacs/Applications/Emacs.app/Contents/MacOS/Emacs"
+       chmod +x $out/Applications/Emacs.app/Contents/MacOS/Emacs
+     fi
