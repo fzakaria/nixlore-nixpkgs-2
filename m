@@ -1,17 +1,15 @@
-From: "MatrixManAtYrService" <MatrixManAtYrService@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: fixing import bug for built-in hooks
-Date: Fri, 25 Aug 2023 17:53:18 +0000
-Message-ID: <251418.c1693733926@nixpkgs.nixlore.dev>
-In-Reply-To: <251418@nixpkgs.nixlore.dev>
-References: <251418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: 2023.8.3 -> 2023.8.4
+Date: Fri, 25 Aug 2023 17:54:08 +0000
+Message-ID: <251256.merged.1692986048@nixpkgs.nixlore.dev>
+In-Reply-To: <251256@nixpkgs.nixlore.dev>
+References: <251256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251418#issuecomment-1693733926
-X-GitHub-Login: MatrixManAtYrService
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251256
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where I broke this: https://github.com/NixOS/nixpkgs/pull/235123
-A previous attempt to fix it: https://github.com/NixOS/nixpkgs/pull/241698
-Fixes: https://github.com/NixOS/nixpkgs/issues/238345
+Merged into master as 18c66967d6f7bdc6f3365f140b95ccd71bf8b7db.
