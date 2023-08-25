@@ -1,34 +1,57 @@
 From: "Guillaume Racicot" <gracicot42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] maintainers: add guekka
-Date: Fri, 25 Aug 2023 22:35:34 +0000
-Message-ID: <251465.patch.7dd0fd6dc650@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] cmakerc: init at 2.0.1
+Date: Fri, 25 Aug 2023 22:35:35 +0000
+Message-ID: <251465.patch.84ab279895d8@nixpkgs.nixlore.dev>
 In-Reply-To: <251465@nixpkgs.nixlore.dev>
 References: <251465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465/commits/7dd0fd6dc650e76b58c83ab2f1356bc9a7e61abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465/commits/84ab279895d8ffa6be3a436e4548c0f0da132cfe
 X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/cm/cmakerc/package.nix | 32 +++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/cm/cmakerc/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cb4c01341c655..9bdd4e4f97d40 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6939,6 +6939,11 @@
-     githubId = 21156405;
-     name = "GuangTao Zhang";
-   };
-+  guekka = {
-+    github = "Guekka";
-+    githubId = 39066502;
-+    name = "Guekka";
+diff --git a/pkgs/by-name/cm/cmakerc/package.nix b/pkgs/by-name/cm/cmakerc/package.nix
+new file mode 100644
+index 0000000000000..cf96ae46db5e1
+--- /dev/null
++++ b/pkgs/by-name/cm/cmakerc/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "cmrc";
++  version = "2.0.1";
++
++  src = fetchFromGitHub {
++    owner = "vector-of-bool";
++    repo = "cmrc";
++    rev = finalAttrs.version;
++    hash = "sha256-++16WAs2K9BKk8384yaSI/YD1CdtdyXVBIjGhqi4JIk=";
 +  };
-   guibert = {
-     email = "david.guibert@gmail.com";
-     github = "dguibert";
++
++  installPhase = ''
++    runHook preInstall
++
++    install CMakeRC.cmake -DT $out/share/cmakerc/cmakerc-config.cmake
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A Resource Compiler in a Single CMake Script";
++    homepage = "https://github.com/vector-of-bool/cmrc";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ guekka ];
++    platforms = lib.platforms.all;
++  };
++})
