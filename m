@@ -1,41 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.adax: 0.2.0 -> 0.3.0
-Date: Fri, 25 Aug 2023 17:43:52 +0000
-Message-ID: <251417.patch.75213da35d92@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.adax: add changelog to meta
+Date: Fri, 25 Aug 2023 17:43:53 +0000
+Message-ID: <251417.patch.2d4cda191f48@nixpkgs.nixlore.dev>
 In-Reply-To: <251417@nixpkgs.nixlore.dev>
 References: <251417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251417/commits/75213da35d92ad30d6482414c9bb8a9cdfd6472c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251417/commits/2d4cda191f481e43914997f0c767380cf089e9b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Danielhiversen/pyadax/compare/0.2.0...0.3.0
 ---
- pkgs/development/python-modules/adax/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/adax/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/adax/default.nix b/pkgs/development/python-modules/adax/default.nix
-index e4240028638b6..7e601b364bad2 100644
+index 7e601b364bad2..40d6e404bf5fb 100644
 --- a/pkgs/development/python-modules/adax/default.nix
 +++ b/pkgs/development/python-modules/adax/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "adax";
--  version = "0.2.0";
-+  version = "0.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Danielhiversen";
      repo = "pyadax";
-     rev = version;
--    hash = "sha256-EMSX2acklwWOYiEeLHYG5mwdiGnWAUo5dGMiHCmZrko=";
-+    hash = "sha256-y4c1RBy/UxmKP7+mHXi86XJ2/RXGrqkj94I2Q699EJU=";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-y4c1RBy/UxmKP7+mHXi86XJ2/RXGrqkj94I2Q699EJU=";
    };
  
-   propagatedBuildInputs = [
+@@ -28,11 +28,14 @@ buildPythonPackage rec {
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "adax" ];
++  pythonImportsCheck = [
++    "adax"
++  ];
+ 
+   meta = with lib; {
+     description = "Python module to communicate with Adax";
+     homepage = "https://github.com/Danielhiversen/pyAdax";
++    changelog = "https://github.com/Danielhiversen/pyAdax/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };
