@@ -1,12 +1,12 @@
 From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] citron: init at 0.15.0
-Date: Fri, 25 Aug 2023 12:00:35 +0000
-Message-ID: <250939.rc1305573192@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 12:09:37 +0000
+Message-ID: <250939.rc1305580817@nixpkgs.nixlore.dev>
 In-Reply-To: <250939.rc1305547169@nixpkgs.nixlore.dev>
 References: <250939@nixpkgs.nixlore.dev> <250939.rc1305547169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250939#discussion_r1305573192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250939#discussion_r1305580817
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +}:
 > +
 
-Thanks!
+Should this be added to https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#code-conventions or am I just overlooking it?
