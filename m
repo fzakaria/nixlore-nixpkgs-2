@@ -1,28 +1,41 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Fix some more issues on staging-next related to Python bootstrap changes
-Date: Fri, 25 Aug 2023 01:46:04 +0000
-Message-ID: <251240.c1692636252@nixpkgs.nixlore.dev>
-In-Reply-To: <251240@nixpkgs.nixlore.dev>
-References: <251240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idasen: 0.9.6 -> 0.10.0
+Date: Fri, 25 Aug 2023 01:50:12 +0000
+Message-ID: <251274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251240#issuecomment-1692636252
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251274
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.fountains python311Packages.fountains
-@ofborg build python310Packages.mip python311Packages.mip
-@ofborg build python310Packages.proxy-py python311Packages.proxy-py
-@ofborg build python310Packages.pyairvisual python311Packages.pyairvisual
-@ofborg build python310Packages.pypandoc python311Packages.pypandoc
-@ofborg build python310Packages.pytrends python311Packages.pytrends
-@ofborg build python310Packages.stim python311Packages.stim
-@ofborg build python310Packages.fe25519 python311Packages.fe25519
-@ofborg build python310Packages.ge25519 python311Packages.ge25519
-@ofborg build python310Packages.gpytorch python311Packages.gpytorch
-@ofborg build python310Packages.reproject python311Packages.reproject
-@ofborg build python310Packages.pymilvus python311Packages.pymilvus
-@ofborg build python310Packages.pint-pandas python311Packages.pint-pandas
-@ofborg build python310Packages.drms python311Packages.drms
+## Description of changes
+
+Release notes: https://github.com/newAM/idasen/releases/tag/v0.10.0
+diff: https://github.com/newAM/idasen/compare/v0.9.6...v0.10.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin (Linux only package)
+  - [ ] aarch64-darwin (Linux only package)
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251274
+base-commit: 01e190c6d0b7403114c1284ea864166c86823362
