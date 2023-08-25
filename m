@@ -1,19 +1,18 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usql: 0.14.10 -> 0.15.0
-Date: Fri, 25 Aug 2023 04:00:16 +0000
-Message-ID: <251223.c1692721645@nixpkgs.nixlore.dev>
-In-Reply-To: <251223@nixpkgs.nixlore.dev>
-References: <251223@nixpkgs.nixlore.dev>
+Subject: cudaPackages: support overriding manifests
+Date: Fri, 25 Aug 2023 04:00:43 +0000
+Message-ID: <251288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251223#issuecomment-1692721645
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251288
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> ... what happens if a user got their own manifest (say a year from now they're trying to use an older nixpkgs revision for some reproduction purposes, but nvidia had substituted the binaries so the hashes differ from those in the manifests checked in the old nixpkgs) and wants to instantiate a whole new `cudaPackages` from that?  What do they `.override`?
 
-  1 package built:
+_Originally posted by @SomeoneSerge in https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1304393650_
 
-- usql
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251288
