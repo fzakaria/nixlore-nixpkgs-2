@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunar-client: adapt and update to 3.0.7
-Date: Fri, 25 Aug 2023 17:53:18 +0000
-Message-ID: <243779.rc1305972920@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 17:59:53 +0000
+Message-ID: <243779.rc1305982823@nixpkgs.nixlore.dev>
 In-Reply-To: <243779.rc1305942478@nixpkgs.nixlore.dev>
 References: <243779@nixpkgs.nixlore.dev> <243779.rc1305942478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243779#discussion_r1305972920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243779#discussion_r1305982823
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}' \
 > +      --replace 'Icon=launcher' 'Icon=${pname}'
 
-yeah
+done!
