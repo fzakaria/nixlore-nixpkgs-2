@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.mdformat: 0.7.16 -> 0.7.17
-Date: Fri, 25 Aug 2023 21:28:58 +0000
-Message-ID: <251420.merged.1692998938@nixpkgs.nixlore.dev>
-In-Reply-To: <251420@nixpkgs.nixlore.dev>
-References: <251420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark: init at unstable-2023-08-22
+Date: Fri, 25 Aug 2023 21:31:58 +0000
+Message-ID: <251208.rc1306165195@nixpkgs.nixlore.dev>
+In-Reply-To: <251208.rc1304901022@nixpkgs.nixlore.dev>
+References: <251208@nixpkgs.nixlore.dev> <251208.rc1304901022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251420
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251208#discussion_r1306165195
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 280efb96760af1a8b756c9a4449855e43aef9e85.
+> diff --git a/pkgs/tools/audio/bark/default.nix b/pkgs/tools/audio/bark/default.nix
+> @@ -0,0 +1,29 @@
+> +{ rustPlatform
+> +, fetchFromGitHub
+> +, lib
+> +, pkg-config
+> +, alsa-lib
+> +, speexdsp
+> +}:
+> +rustPlatform.buildRustPackage {
+
+Both done!
