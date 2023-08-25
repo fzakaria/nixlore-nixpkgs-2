@@ -1,40 +1,78 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sketchybar: 2.15.2 -> 2.16.1
-Date: Fri, 25 Aug 2023 13:11:59 +0000
-Message-ID: <251366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sketchybar: 2.15.2 -> 2.16.1
+Date: Fri, 25 Aug 2023 13:12:00 +0000
+Message-ID: <251366.patch.a1751d29ee78@nixpkgs.nixlore.dev>
+In-Reply-To: <251366@nixpkgs.nixlore.dev>
+References: <251366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251366/commits/a1751d29ee782860290a273910f8fc7688366f7e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/FelixKratz/SketchyBar/releases/tag/v2.16.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251366
-base-commit: 5690c4271f2998c304a45c91a0aeb8fb69feaea7
+ pkgs/os-specific/darwin/sketchybar/default.nix | 16 ++++++++++------
+ pkgs/top-level/all-packages.nix                |  2 +-
+ 2 files changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
+index b27390608a28a..e44d74b8ea87a 100644
+--- a/pkgs/os-specific/darwin/sketchybar/default.nix
++++ b/pkgs/os-specific/darwin/sketchybar/default.nix
+@@ -1,10 +1,12 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, Carbon
+-, Cocoa
++, AppKit
++, CoreAudio
+ , CoreWLAN
++, CoreVideo
+ , DisplayServices
++, IOKit
+ , MediaRemote
+ , SkyLight
+ }:
+@@ -18,20 +20,22 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sketchybar";
+-  version = "2.15.2";
++  version = "2.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FelixKratz";
+     repo = "SketchyBar";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-13wc+1IgplB+L0j1AbBr/MUjEo4W38ZgJwrAhbdOroE=";
++    hash = "sha256-H+bR5ZhUTrN2KAEdY/hnq6c3TEb1NQvPQ9uPo09gSM8=";
+   };
+ 
+   buildInputs = [
+-    Carbon
+-    Cocoa
++    AppKit
++    CoreAudio
+     CoreWLAN
++    CoreVideo
+     DisplayServices
++    IOKit
+     MediaRemote
+     SkyLight
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ab613c3366c6..ece295039cabb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13100,7 +13100,7 @@ with pkgs;
+   sixpair = callPackage ../tools/misc/sixpair { };
+ 
+   sketchybar = darwin.apple_sdk_11_0.callPackage ../os-specific/darwin/sketchybar {
+-    inherit (darwin.apple_sdk_11_0.frameworks) Carbon Cocoa CoreWLAN DisplayServices MediaRemote SkyLight;
++    inherit (darwin.apple_sdk_11_0.frameworks) AppKit CoreAudio CoreWLAN CoreVideo DisplayServices IOKit MediaRemote SkyLight;
+   };
+ 
+   sketchybar-app-font = callPackage ../data/fonts/sketchybar-app-font { };
