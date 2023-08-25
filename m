@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon: 2.1.7 -> 2.1.8
-Date: Fri, 25 Aug 2023 09:21:19 +0000
-Message-ID: <251181.merged.1692955279@nixpkgs.nixlore.dev>
-In-Reply-To: <251181@nixpkgs.nixlore.dev>
-References: <251181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add maintainer hansfbaier
+Date: Fri, 25 Aug 2023 09:23:28 +0000
+Message-ID: <251334.c1693055523@nixpkgs.nixlore.dev>
+In-Reply-To: <251334@nixpkgs.nixlore.dev>
+References: <251334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251181
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251334#issuecomment-1693055523
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e58a67edbaf71252afd6d11f59e8d35e1399ce8.
+[0c5c324](https://github.com/NixOS/nixpkgs/pull/251334/commits/0c5c324761d19ea04bea04a621653b1d3c77509f) should be part of #251333.
