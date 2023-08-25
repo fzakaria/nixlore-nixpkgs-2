@@ -1,30 +1,31 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vimPlugins.rainbow-delimiters-nvim: init at 2023-08-25
-Date: Fri, 25 Aug 2023 07:42:11 +0000
-Message-ID: <251317.patch.d764a59fc79f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vimPlugins.nvim-treesitter-context: update URL
+Date: Fri, 25 Aug 2023 07:42:12 +0000
+Message-ID: <251317.patch.dc157dc2ee57@nixpkgs.nixlore.dev>
 In-Reply-To: <251317@nixpkgs.nixlore.dev>
 References: <251317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251317/commits/d764a59fc79f57cdb1941e7cff9213066f611c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251317/commits/dc157dc2ee575ae472e8566a59a03e4540f31f5b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index cd397e5d84713..f35d148fb84fa 100644
+index f35d148fb84fa..63bbf18f2fa59 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -701,6 +701,7 @@ https://github.com/stefandtw/quickfix-reflector.vim/,,
- https://github.com/dannyob/quickfixstatus/,,
- https://github.com/jbyuki/quickmath.nvim/,HEAD,
- https://github.com/luochen1990/rainbow/,,
-+https://gitlab.com/HiPhish/rainbow-delimiters.nvim,HEAD,
- https://github.com/kien/rainbow_parentheses.vim/,,
- https://github.com/vim-scripts/random.vim/,,
- https://github.com/winston0410/range-highlight.nvim/,,
+@@ -628,7 +628,7 @@ https://github.com/norcalli/nvim-terminal.lua/,,
+ https://github.com/klen/nvim-test/,,
+ https://github.com/kyazdani42/nvim-tree.lua/,,
+ https://github.com/nvim-treesitter/nvim-treesitter/,,
+-https://github.com/romgrk/nvim-treesitter-context/,,
++https://github.com/nvim-treesitter/nvim-treesitter-context/,,
+ https://github.com/RRethy/nvim-treesitter-endwise/,HEAD,
+ https://github.com/eddiebergman/nvim-treesitter-pyfold/,,
+ https://github.com/nvim-treesitter/nvim-treesitter-refactor/,,
