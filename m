@@ -1,15 +1,22 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Refactor remnote
-Date: Fri, 25 Aug 2023 22:01:25 +0000
-Message-ID: <251459.closed.1693000885@nixpkgs.nixlore.dev>
-In-Reply-To: <251459@nixpkgs.nixlore.dev>
-References: <251459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.canals: 0.2.2 -> 0.6.0
+Date: Fri, 25 Aug 2023 22:03:19 +0000
+Message-ID: <251442.c1693980223@nixpkgs.nixlore.dev>
+In-Reply-To: <251442@nixpkgs.nixlore.dev>
+References: <251442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251459
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251442#issuecomment-1693980223
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 251442` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.canals
+- python310Packages.canals.dist
+- python311Packages.canals
+- python311Packages.canals.dist
