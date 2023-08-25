@@ -1,38 +1,29 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trealla: 2.24.21 -> 2.25.2
-Date: Fri, 25 Aug 2023 23:43:21 +0000
-Message-ID: <251476.patch.291048697237@nixpkgs.nixlore.dev>
-In-Reply-To: <251476@nixpkgs.nixlore.dev>
-References: <251476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neosay: init at 1.0.0
+Date: Fri, 25 Aug 2023 23:47:26 +0000
+Message-ID: <251455.rc1306219168@nixpkgs.nixlore.dev>
+In-Reply-To: <251455.rc1306215273@nixpkgs.nixlore.dev>
+References: <251455@nixpkgs.nixlore.dev> <251455.rc1306215273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251476/commits/291048697237755bb5bd9b6af7374084f7d3d3e3
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251455#discussion_r1306219168
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/trealla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/neosay/default.nix b/pkgs/applications/networking/instant-messengers/neosay/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  vendorHash = "sha256-w0aZnel5Obq73UXcG9wmO9t/7qQTE8ru656u349cvzQ=";
+> +
+> +  ldflags = [ "-s" "-w" ];
+> +
+> +  meta = with lib; {
+> +    description = "Pipe stdin to matrix";
+> +    homepage = "https://github.com/donuts-are-good/neosay";
+> +    license = licenses.unfree;
 
-diff --git a/pkgs/development/interpreters/trealla/default.nix b/pkgs/development/interpreters/trealla/default.nix
-index 4c04940470e05..34b722d9dcf9a 100644
---- a/pkgs/development/interpreters/trealla/default.nix
-+++ b/pkgs/development/interpreters/trealla/default.nix
-@@ -17,13 +17,13 @@
- assert lib.elem lineEditingLibrary [ "isocline" "readline" ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "trealla";
--  version = "2.24.21";
-+  version = "2.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "trealla-prolog";
-     repo = "trealla";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-zpHdZiDtNcQko+gn92fiGWSvYT4aQ4t6nYFwf6zu0cA=";
-+    hash = "sha256-3NBrJFSTcjftvTYn26SMeU2HtR81J2qlDAwAZRdis4M=";
-   };
- 
-   postPatch = ''
+> `neosay` is licensed under the MIT license. Check out the LICENSE file for more info. If you dont get it don't worry about it.
+
+lol
