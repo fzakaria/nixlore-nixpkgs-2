@@ -1,30 +1,23 @@
-From: "Ludovico Piero" <ludovicopiero@pm.me>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wl-screenrec: add meta.mainProgram
-Date: Fri, 25 Aug 2023 10:08:42 +0000
-Message-ID: <251340.patch.c23080ca364e@nixpkgs.nixlore.dev>
-In-Reply-To: <251340@nixpkgs.nixlore.dev>
-References: <251340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: use overridePythonAttrs for overrides
+Date: Fri, 25 Aug 2023 10:10:42 +0000
+Message-ID: <251144.r1595393415@nixpkgs.nixlore.dev>
+In-Reply-To: <251144@nixpkgs.nixlore.dev>
+References: <251144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251340/commits/c23080ca364e55970987c75883491c1744db0615
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251144#pullrequestreview-1595393415
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wl-screenrec/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/tools/wayland/wl-screenrec/default.nix b/pkgs/tools/wayland/wl-screenrec/default.nix
-index 8f09b806f6af8..c7f42cba64300 100644
---- a/pkgs/tools/wayland/wl-screenrec/default.nix
-+++ b/pkgs/tools/wayland/wl-screenrec/default.nix
-@@ -34,6 +34,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/russelltg/wl-screenrec";
-     license = licenses.asl20;
-     platforms = platforms.linux;
-+    mainProgram = "wl-screenrec";
-     maintainers = with maintainers; [ colemickens ];
-   };
- }
+LGTM, thanks @lilyinstarlight, I had seen that builds were failing on Hydra due to an archive format being not recognized but was a bit surprised as to why exactly.
+
+Thanks as well for explaining this fix, I will try to make sure to keep this in mind for other package, I maintain.
+
+Mentioning #248187 for reference.
+
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
