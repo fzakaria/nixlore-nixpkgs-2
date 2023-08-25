@@ -1,40 +1,97 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/network-interfaces-systemd: support `vlans`, `bridges` in systemd-initrd
-Date: Fri, 25 Aug 2023 04:01:42 +0000
-Message-ID: <251290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests/systemd-initrd-vlan: init
+Date: Fri, 25 Aug 2023 04:01:43 +0000
+Message-ID: <251290.patch.1f845ebc3433@nixpkgs.nixlore.dev>
+In-Reply-To: <251290@nixpkgs.nixlore.dev>
+References: <251290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251290/commits/1f845ebc343350c18e9d292c6999174b9c63fad2
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Support `networking.vlans` and `networking.bridges` in systemd-initrd. Partially implements https://github.com/NixOS/nixpkgs/issues/251388.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251290
-base-commit: 9be946f3129e3aec29ff84d3b0230cf6014cdd9c
+ nixos/tests/all-tests.nix           |  1 +
+ nixos/tests/systemd-initrd-vlan.nix | 59 +++++++++++++++++++++++++++++
+ 2 files changed, 60 insertions(+)
+ create mode 100644 nixos/tests/systemd-initrd-vlan.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 19aaac694594b..f5fbba20483a7 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -766,6 +766,7 @@ in {
+   systemd-initrd-networkd = handleTest ./systemd-initrd-networkd.nix {};
+   systemd-initrd-networkd-ssh = handleTest ./systemd-initrd-networkd-ssh.nix {};
+   systemd-initrd-networkd-openvpn = handleTest ./initrd-network-openvpn { systemdStage1 = true; };
++  systemd-initrd-vlan = handleTest ./systemd-initrd-vlan.nix {};
+   systemd-journal = handleTest ./systemd-journal.nix {};
+   systemd-machinectl = handleTest ./systemd-machinectl.nix {};
+   systemd-networkd = handleTest ./systemd-networkd.nix {};
+diff --git a/nixos/tests/systemd-initrd-vlan.nix b/nixos/tests/systemd-initrd-vlan.nix
+new file mode 100644
+index 0000000000000..5060163a047d2
+--- /dev/null
++++ b/nixos/tests/systemd-initrd-vlan.nix
+@@ -0,0 +1,59 @@
++import ./make-test-python.nix ({ lib, ... }: {
++  name = "systemd-initrd-vlan";
++  meta.maintainers = [ lib.maintainers.majiir ];
++
++  # Tests VLAN interface configuration in systemd-initrd.
++  #
++  # Two nodes are configured for a tagged VLAN. (Note that they also still have
++  # their ordinary eth0 and eth1 interfaces, which are not VLAN-tagged.)
++  #
++  # The 'server' node waits forever in initrd (stage 1) with networking
++  # enabled. The 'client' node pings it to test network connectivity.
++
++  nodes = let
++    network = id: {
++      networking = {
++        vlans."eth1.10" = {
++          id = 10;
++          interface = "eth1";
++        };
++        interfaces."eth1.10" = {
++          ipv4.addresses = [{
++            address = "192.168.10.${id}";
++            prefixLength = 24;
++          }];
++        };
++      };
++    };
++  in {
++    # Node that will use initrd networking.
++    server = network "1" // {
++      boot.initrd.systemd.enable = true;
++      boot.initrd.network.enable = true;
++      boot.initrd.systemd.services.boot-blocker = {
++        before = [ "initrd.target" ];
++        wantedBy = [ "initrd.target" ];
++        script = "sleep infinity";
++        serviceConfig.Type = "oneshot";
++      };
++    };
++
++    # Node that will ping the server.
++    client = network "2";
++  };
++
++  testScript = ''
++    start_all()
++    client.wait_for_unit("network.target")
++
++    # Wait for the regular (untagged) interface to be up.
++    def server_is_up(_) -> bool:
++        status, _ = client.execute("ping -n -c 1 server >&2")
++        return status == 0
++    with client.nested("waiting for server to come up"):
++        retry(server_is_up)
++
++    # Try to ping the (tagged) VLAN interface.
++    client.succeed("ping -n -w 10 -c 1 192.168.10.1 >&2")
++  '';
++})
