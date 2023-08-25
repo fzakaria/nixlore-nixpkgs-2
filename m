@@ -1,56 +1,41 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Elliot Speck (Arcayr)" <git@elliot.pro>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] burpsuite: name cleanup now that buildFHSEnv works with pname and version
-Date: Fri, 25 Aug 2023 15:55:28 +0000
-Message-ID: <251397.patch.152086d88c6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] burpsuite: 2023.10.1.1 -> 2023.10.2.4
+Date: Fri, 25 Aug 2023 15:55:29 +0000
+Message-ID: <251397.patch.6ce7f671dd1c@nixpkgs.nixlore.dev>
 In-Reply-To: <251397@nixpkgs.nixlore.dev>
 References: <251397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251397/commits/152086d88c6d2e78f800ce153d78b61c7f3ba5ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251397/commits/6ce7f671dd1c9ef644e0dd82d027d7791d20fab6
 X-GitHub-Login: arcayr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/burpsuite/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/burpsuite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
-index 9433a8f78d7d4..d442f70ac184e 100644
+index d442f70ac184e..416d2877e2015 100644
 --- a/pkgs/tools/networking/burpsuite/default.nix
 +++ b/pkgs/tools/networking/burpsuite/default.nix
-@@ -22,12 +22,12 @@ let
-     hash = product.hash;
+@@ -1,15 +1,15 @@
+ { lib, fetchurl, jdk, buildFHSEnv, unzip, makeDesktopItem, proEdition ? false }:
+ let
+-  version = "2023.10.1.1";
++  version = "2023.10.2.4";
+ 
+   product = if proEdition then {
+     productName = "pro";
+     productDesktop = "Burp Suite Professional Edition";
+-    hash = "sha256-xyEQVrfI9CS6div7vZuluKkIm36B9XqKZ9rH+1DjeD4=";
++    hash = "sha256-H5/nxVvAoGzRIAOchv9tAYyFgrodh7XugCTn2oUV9Tw=";
+   } else {
+     productName = "community";
+     productDesktop = "Burp Suite Community Edition";
+-    hash = "sha256-lV1V92sxCiZ7AGjUNJHO9fkh3aUgt0+oISh7efBaOUA=";
++    hash = "sha256-en+eay+XL09Vk6H011fYvxGluMAndedtqCo4dQZvbBM=";
    };
  
--  name = "burpsuite-${version}";
-+  pname = "burpsuite";
-   description = "An integrated platform for performing security testing of web applications";
--  desktopItem = makeDesktopItem rec {
-+  desktopItem = makeDesktopItem {
-     name = "burpsuite";
--    exec = name;
--    icon = name;
-+    exec = pname;
-+    icon = pname;
-     desktopName = product.productDesktop;
-     comment = description;
-     categories = [ "Development" "Security" "System" ];
-@@ -35,7 +35,7 @@ let
- 
- in
- buildFHSEnv {
--  inherit name;
-+  inherit pname version;
- 
-   runScript = "${jdk}/bin/java -jar ${src}";
- 
-@@ -65,7 +65,6 @@ buildFHSEnv {
-   ];
- 
-   extraInstallCommands = ''
--    mv "$out/bin/${name}" "$out/bin/burpsuite" # name includes the version number
-     mkdir -p "$out/share/pixmaps"
-     ${lib.getBin unzip}/bin/unzip -p ${src} resources/Media/icon64${product.productName}.png > "$out/share/pixmaps/burpsuite.png"
-     cp -r ${desktopItem}/share/applications $out/share
+   src = fetchurl {
