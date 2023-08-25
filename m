@@ -1,17 +1,29 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgis: 3.28.3 -> 3.32.2
-Date: Fri, 25 Aug 2023 12:24:36 +0000
-Message-ID: <250717.c1693275663@nixpkgs.nixlore.dev>
-In-Reply-To: <250717@nixpkgs.nixlore.dev>
-References: <250717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] citron: init at 0.15.0
+Date: Fri, 25 Aug 2023 12:24:59 +0000
+Message-ID: <250939.rc1305594972@nixpkgs.nixlore.dev>
+In-Reply-To: <250939.patch.aba1c995d4b1@nixpkgs.nixlore.dev>
+References: <250939@nixpkgs.nixlore.dev> <250939.patch.aba1c995d4b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250717#issuecomment-1693275663
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250939#discussion_r1305594972
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shall I merge?
+> diff --git a/pkgs/tools/misc/citron/default.nix b/pkgs/tools/misc/citron/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  postInstall = ''
+> +    installManPage doc/citron.1
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://git.sr.ht/~grtcdr/citron";
+> +    description = "system data via on-demand notifications";
 
-@matthiasbeyer , please wait for more testing from @timlinux.
+```suggestion
+    description = "System data via on-demand notifications";
+```
