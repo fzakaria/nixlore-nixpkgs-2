@@ -1,64 +1,40 @@
-From: "hacker1024" <hacker1024@users.sourceforge.net>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] buildDartApplication: Supply CA bundle to Dart in FOD
-Date: Fri, 25 Aug 2023 17:13:10 +0000
-Message-ID: <251409.patch.1dcba055e58c@nixpkgs.nixlore.dev>
-In-Reply-To: <251409@nixpkgs.nixlore.dev>
-References: <251409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] create_ap: add dynamicConfigScripts option
+Date: Fri, 25 Aug 2023 17:14:48 +0000
+Message-ID: <251410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251409/commits/1dcba055e58c5d37e90adc70a26ba7dc3931567f
-X-GitHub-Login: algorithmiker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251410
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DART_VM_OPTIONS is not effective.
----
- .../dart/build-dart-application/default.nix            | 10 ++++++++--
- pkgs/build-support/dart/fetch-dart-deps/default.nix    |  8 +-------
- 2 files changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
-index 7e9c3f842b80f..be1fd72776711 100644
---- a/pkgs/build-support/dart/build-dart-application/default.nix
-+++ b/pkgs/build-support/dart/build-dart-application/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchDartDeps, writeText, dartHooks, makeWrapper, dart, nodejs, darwin }:
-+{ lib, stdenv, fetchDartDeps, runCommand, writeText, dartHooks, makeWrapper, dart, cacert, nodejs, darwin }:
- 
- { pubGetScript ? "dart pub get"
- 
-@@ -30,7 +30,13 @@
- }@args:
- 
- let
--  dartDeps = fetchDartDeps {
-+  dartDeps = (fetchDartDeps.override {
-+    dart = runCommand "dart-fod" { nativeBuildInputs = [ makeWrapper ]; } ''
-+      mkdir -p "$out/bin"
-+      makeWrapper "${dart}/bin/dart" "$out/bin/dart" \
-+        --add-flags "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
-+    '';
-+  }) {
-     buildDrvArgs = args;
-     inherit pubGetScript vendorHash pubspecLockFile;
-   };
-diff --git a/pkgs/build-support/dart/fetch-dart-deps/default.nix b/pkgs/build-support/dart/fetch-dart-deps/default.nix
-index d6920a35e2046..e523b60797eb1 100644
---- a/pkgs/build-support/dart/fetch-dart-deps/default.nix
-+++ b/pkgs/build-support/dart/fetch-dart-deps/default.nix
-@@ -79,13 +79,7 @@ let
- 
-       installPhase = ''
-         _pub_get() {
--          (
--            # Dart does not respect SSL_CERT_FILE.
--            # https://github.com/dart-lang/sdk/issues/48506
--            export DART_VM_OPTIONS="--root-certs-file=$SSL_CERT_FILE"
--
--            ${pubGetScript}
--          )
-+          ${pubGetScript}
-         }
- 
-         # so we can use lock, diff yaml
+In the same spirit as the [`hostapd` service dynamic configuration files option](https://github.com/NixOS/nixpkgs/blob/697d1792311b1389836a94e7b466577fa11d241f/nixos/modules/services/networking/hostapd.nix#L265), this adds a new option to the `create_ap` service to allow dynamic customization of the `create_ap.conf` file.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251410
+base-commit: 697d1792311b1389836a94e7b466577fa11d241f
