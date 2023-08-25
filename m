@@ -1,35 +1,27 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yash: 2.54 -> 2.55
-Date: Fri, 25 Aug 2023 17:24:58 +0000
-Message-ID: <251361.rc1305944118@nixpkgs.nixlore.dev>
-In-Reply-To: <251361.rc1305915482@nixpkgs.nixlore.dev>
-References: <251361@nixpkgs.nixlore.dev> <251361.rc1305915482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] healthchecks: add DB, DB_NAME and support for several _FILE options
+Date: Fri, 25 Aug 2023 17:25:44 +0000
+Message-ID: <251323.rc1305944970@nixpkgs.nixlore.dev>
+In-Reply-To: <251323.patch.7f5e8a01137b@nixpkgs.nixlore.dev>
+References: <251323@nixpkgs.nixlore.dev> <251323.patch.7f5e8a01137b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251361#discussion_r1305944118
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251323#discussion_r1305944970
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/yash/default.nix b/pkgs/shells/yash/default.nix
-> @@ -2,11 +2,11 @@
+> diff --git a/pkgs/servers/web-apps/healthchecks/default.nix b/pkgs/servers/web-apps/healthchecks/default.nix
+> @@ -41,11 +41,18 @@ py.pkgs.buildPythonApplication rec {
 > [...]
-> +  version = "2.55";
->  
->    src = fetchurl {
-> -    url = "https://osdn.net/dl/yash/yash-${version}.tar.xz";
-> -    hash = "sha256-RKCsHM98Os7PvqAn2MDJMPE6goBlvjGAVc4RMBU5GDk=";
-> +    url = "https://github.com/magicant/yash/releases/download/${version}/yash-${version}.tar.xz";
-> +    hash = "sha256-l82AnV4hazxK+uQjefG9T1CCt8FtUeKC1gpQFPvJ4fY=";
->    };
+>      if SECRET_KEY_FILE:
+>          with open(SECRET_KEY_FILE, "r") as file:
+>              SECRET_KEY = file.readline()
+> +
+> +    EMAIL_HOST_PASSWORD_FILE = os.getenv("EMAIL_HOST_PASSWORD_FILE")
+> +    if EMAIL_HOST_PASSWORD_FILE:
+> +        with open(EMAIL_HOST_PASSWORD_FILE, "r") as file:
+> +            EMAIL_HOST_PASSWORD = file.readline()
 
-Tried switching to it, but for some reason it can't find `xgettext`:
-
-```
-xgettext -d yash -D .. -cTRANSLATORS: -f - -F --no-wrap \
-        --package-name=yash --package-version=2.55 \
-        --msgid-bugs-address=http://osdn.jp/projects/yash/forums/ \
-        --copyright-holder='Magicant' -kgt -kNgt -kngt:1,2 --flag=sb_vprintf:1:c-format --flag=sb_printf:1:c-format --flag=malloc_vprintf:1:c-format --flag=malloc_printf:1:c-format --flag=xerror:1:c-format --flag=serror:1:c-format --flag=le_compdebug:1:c-format
-/nix/store/9b4skch97sv02rwmczbxp1pwg382hv84-bash-5.2-p15/bin/bash: line 2: xgettext: command not found
-```
+Can we combine this without copying or would that complicate the code more than it saves?
