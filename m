@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parrot: init at 1.6.0
-Date: Thu, 24 Aug 2023 23:46:19 +0000
-Message-ID: <250640.r1594614018@nixpkgs.nixlore.dev>
-In-Reply-To: <250640@nixpkgs.nixlore.dev>
-References: <250640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujoco: 2.3.0 -> 2.3.7
+Date: Fri, 25 Aug 2023 00:20:35 +0000
+Message-ID: <250779.merged.1692922835@nixpkgs.nixlore.dev>
+In-Reply-To: <250779@nixpkgs.nixlore.dev>
+References: <250779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250640#pullrequestreview-1594614018
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250779
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Merged into master as c41b4c955eea648f9837a22be80cfbea8576f509.
