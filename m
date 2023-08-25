@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neosay: init at 1.0.0
-Date: Fri, 25 Aug 2023 22:51:33 +0000
-Message-ID: <251455.r1596583115@nixpkgs.nixlore.dev>
-In-Reply-To: <251455@nixpkgs.nixlore.dev>
-References: <251455@nixpkgs.nixlore.dev>
+Subject: Re: wl-clipboard: Missing dependency xdg-mime, provided by xdg-utils
+Date: Fri, 25 Aug 2023 22:56:11 +0000
+Message-ID: <251261.c1694014173@nixpkgs.nixlore.dev>
+In-Reply-To: <251261@nixpkgs.nixlore.dev>
+References: <251261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251455#pullrequestreview-1596583115
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251261#issuecomment-1694014173
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+I'll take a look at this if no one else gets to it
