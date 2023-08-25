@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monkeysAudio: 10.17 -> 10.19
-Date: Fri, 25 Aug 2023 07:35:57 +0000
-Message-ID: <251314.patch.de9fdcfaa886@nixpkgs.nixlore.dev>
-In-Reply-To: <251314@nixpkgs.nixlore.dev>
-References: <251314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tts: fix error messages read before text
+Date: Fri, 25 Aug 2023 07:39:12 +0000
+Message-ID: <251315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251314/commits/de9fdcfaa8862c9962ca98412896cbafaec4c44f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251315
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/monkeys-audio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/monkeys-audio/default.nix b/pkgs/applications/audio/monkeys-audio/default.nix
-index 4a70f96994a08..ac9d4f2e26a15 100644
---- a/pkgs/applications/audio/monkeys-audio/default.nix
-+++ b/pkgs/applications/audio/monkeys-audio/default.nix
-@@ -5,13 +5,13 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "10.17";
-+  version = "10.19";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${
-       builtins.concatStringsSep "" (lib.strings.splitString "." version)}_SDK.zip";
--    sha256 = "sha256-yWoYeOGELXub/3kLC51SNPMC91u1aWAtdRsU6fRuX98=";
-+    sha256 = "sha256-kuK6Uok5PAK66OtY+Uu1R7g8T7geA9edn2Sv6LN2pXc=";
-     stripRoot = false;
-   };
-   nativeBuildInputs = [
+with a config like this :
+```
+services.tts = {
+  servers = {
+    english = {
+      enable = true;
+      port = 5300;
+      model = "tts_models/en/ljspeech/vits"
+    };
+  };
+};
+```
+You the WAVs tts creates contain an error message which will be read to you before the text you typed in will be read to you.
+This patch fixes that.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251315
+base-commit: e11ab30361cb7b3d8030e0e609234aa73f443ff0
