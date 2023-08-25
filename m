@@ -1,17 +1,17 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
-Date: Fri, 25 Aug 2023 13:30:46 +0000
-Message-ID: <251365.c1693366444@nixpkgs.nixlore.dev>
-In-Reply-To: <251365@nixpkgs.nixlore.dev>
-References: <251365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediainfo: 23.06 -> 23.07
+Date: Fri, 25 Aug 2023 13:31:54 +0000
+Message-ID: <251135.r1595739920@nixpkgs.nixlore.dev>
+In-Reply-To: <251135@nixpkgs.nixlore.dev>
+References: <251135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#issuecomment-1693366444
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251135#pullrequestreview-1595739920
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> because running it on NixOS is not my use case
+Approved.
 
-Out of curiosity: What's your use case then?
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
