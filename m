@@ -1,17 +1,25 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "arunim-io" <arunim-io@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: allow systemd services to read ca-certificates
-Date: Fri, 25 Aug 2023 14:33:35 +0000
-Message-ID: <251370.r1595864837@nixpkgs.nixlore.dev>
-In-Reply-To: <251370@nixpkgs.nixlore.dev>
-References: <251370@nixpkgs.nixlore.dev>
+Subject: Package request: djlint
+Date: Fri, 25 Aug 2023 14:34:14 +0000
+Message-ID: <251382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251370#pullrequestreview-1595864837
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251382
+X-GitHub-Login: arunim-io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+**Project description**
 
-Great fix, thank you! Can you move it up one line, next to the other `/etc` entries?
+✨ HTML Template Linter and Formatter. Django - Jinja - Nunjucks - Handlebars - GoLang 
+
+**Metadata**
+
+* homepage URL: https://djlint.com/
+* source URL: https://github.com/Riverside-Healthcare/djLint
+* license: gpl3
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251382
