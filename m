@@ -1,48 +1,42 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
-Date: Fri, 25 Aug 2023 14:00:23 +0000
-Message-ID: <251365.c1693406907@nixpkgs.nixlore.dev>
-In-Reply-To: <251365@nixpkgs.nixlore.dev>
-References: <251365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-binstall: 1.2.1 -> 1.3.0
+Date: Fri, 25 Aug 2023 14:01:10 +0000
+Message-ID: <251374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#issuecomment-1693406907
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251374
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Tested multiple binaries without success because I am running X11/i3, so it obviously fails, but binaries do not crash for wrong reasons.
->
-> It has an X11 backend — I think you should be able to run cosmic-comp. What errors?
->
-> EDIT: alternatively, you can of course try running cosmic-comp in its own VT.
+Diff: https://github.com/cargo-bins/cargo-binstall/compare/v1.2.1...v1.3.0
 
-I do not have DRM on my X11 server I believe.
-```
-2023-08-25T13:53:34.095630Z ERROR smithay::backend::egl::ffi: [EGL] 0x3002 (BAD_ACCESS) eglInitialize: EGL_BAD_ACCESS error: In eglInitialize: EGLDisplay (0x55ba11929660): Backend failed to allocate context
+Changelog: https://github.com/cargo-bins/cargo-binstall/releases/tag/v1.3.0
 
-2023-08-25T13:53:34.095657Z  WARN smithay::backend::x11: Failed to init X11 surface via egl, falling back to dri3: Failed to initialize EGL. Err: EGL cannot access a requested resource (for example a context is bound in another thread).
-2023-08-25T13:53:34.095686Z ERROR smithay::backend::x11: error=The X server is not capable of direct rendering
-2023-08-25T13:53:34.095739Z  WARN cosmic_comp::backend: Initializing X11 Backend failed. err=Could not get DRM node used by X server
+## Description of changes
 
-Caused by:
-    The X server is not capable of direct rendering
-2023-08-25T13:53:34.096950Z ERROR panic: thread 'main' panicked at 'Failed to initialize any backend! Wayland status: NoCompositorListening X11 status: LibraryOpenError(OpenError { kind: Library, detail: "opening library failed (libXcursor.so.1: cannot open shared object file: No such file or directory); opening library failed (libXcursor.so: cannot open shared object file: No such file or directory)" })': /build/cargo-vendor-dir/winit-0.28.6/src/platform_impl/linux/mod.rs:757
-   0: <backtrace::capture::Backtrace as core::default::Default>::default
-   1: log_panics::Config::install_panic_hook::{{closure}}
-   2: std::panicking::rust_panic_with_hook
-   3: std::panicking::begin_panic_handler::{{closure}}
-   4: std::sys_common::backtrace::__rust_end_short_backtrace
-   5: rust_begin_unwind
-   6: core::panicking::panic_fmt
-   7: smithay::backend::winit::init
-   8: cosmic_comp::backend::winit::init_backend
-   9: cosmic_comp::backend::init_backend_auto
-  10: cosmic_comp::main
-  11: std::sys_common::backtrace::__rust_begin_short_backtrace
-  12: main
-  13: __libc_start_call_main
-  14: __libc_start_main@@GLIBC_2.34
-  15: _start
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251374
+base-commit: f91bdefdc425567347e4024ebdfa4303498fb868
