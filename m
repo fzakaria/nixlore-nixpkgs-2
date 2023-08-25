@@ -1,21 +1,16 @@
-From: "siph" <siph@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
-Date: Fri, 25 Aug 2023 17:02:59 +0000
-Message-ID: <251365.r1596154838@nixpkgs.nixlore.dev>
-In-Reply-To: <251365@nixpkgs.nixlore.dev>
-References: <251365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unstructured api init
+Date: Fri, 25 Aug 2023 17:03:43 +0000
+Message-ID: <251318.c1693676746@nixpkgs.nixlore.dev>
+In-Reply-To: <251318@nixpkgs.nixlore.dev>
+References: <251318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#pullrequestreview-1596154838
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251318#issuecomment-1693676746
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I was able to get `cosmic-comp` running with wayland.
-
-I couldn't figure out how to run anything from `cosmic` so I tested the `cosmic-applets` with `Hyprland` and everything that didn't depend on anything `cosmic` specific works like expected.
-
-Reviewed-by: siph <siph@users.noreply.github.com>
+The last error I get is `ModuleNotFoundError: No module named 'prepline_general'`
+most likely the way I'm copying the python files is wrong.
