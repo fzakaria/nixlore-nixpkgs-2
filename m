@@ -1,15 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "hansfbaier" <hansfbaier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_breitbandmessung_3.1.0_=E2=86=92_3.3.0?=
-Date: Wed, 23 Aug 2023 11:52:03 +0000
-Message-ID: <224524.closed.1692791523@nixpkgs.nixlore.dev>
-In-Reply-To: <224524@nixpkgs.nixlore.dev>
-References: <224524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] WIP add maintainer hansfbaier and fasm python package
+Date: Fri, 25 Aug 2023 09:06:07 +0000
+Message-ID: <224448.closed.1692954367@nixpkgs.nixlore.dev>
+In-Reply-To: <224448@nixpkgs.nixlore.dev>
+References: <224448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224524
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224448
+X-GitHub-Login: hansfbaier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
