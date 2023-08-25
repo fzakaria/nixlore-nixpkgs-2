@@ -1,137 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.0.285 -> 0.0.286
-Date: Fri, 25 Aug 2023 20:06:24 +0000
-Message-ID: <251444.patch.b266f74e55e5@nixpkgs.nixlore.dev>
-In-Reply-To: <251444@nixpkgs.nixlore.dev>
-References: <251444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripdrag: 0.4.2 -> 0.4.3
+Date: Fri, 25 Aug 2023 20:10:21 +0000
+Message-ID: <251445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251444/commits/b266f74e55e5631fea686a379d51b5ba2031173f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251445
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/v0.0.285...v0.0.286
+Diff: https://github.com/nik012003/ripdrag/compare/v0.4.2...v0.4.3
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.0.286
+Changelog: https://github.com/nik012003/ripdrag/releases/tag/v0.4.3
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/ruff/Cargo.lock  | 32 +++++++++++++++++++++----
- pkgs/development/tools/ruff/default.nix |  4 ++--
- 2 files changed, 29 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/tools/ruff/Cargo.lock b/pkgs/development/tools/ruff/Cargo.lock
-index 67c2d0db0b846..261438324222e 100644
---- a/pkgs/development/tools/ruff/Cargo.lock
-+++ b/pkgs/development/tools/ruff/Cargo.lock
-@@ -812,7 +812,7 @@ checksum = "0ce7134b9999ecaf8bcd65542e436736ef32ddca1b3e06094cb6ec5755203b80"
- 
- [[package]]
- name = "flake8-to-ruff"
--version = "0.0.285"
-+version = "0.0.286"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -876,8 +876,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "be4136b2a15dd319360be1c07d9933517ccf0be8f16bf62a3bee4f0d618df427"
- dependencies = [
-  "cfg-if",
-+ "js-sys",
-  "libc",
-  "wasi 0.11.0+wasi-snapshot-preview1",
-+ "wasm-bindgen",
- ]
- 
- [[package]]
-@@ -2064,7 +2066,7 @@ dependencies = [
- 
- [[package]]
- name = "ruff"
--version = "0.0.285"
-+version = "0.0.286"
- dependencies = [
-  "annotate-snippets 0.9.1",
-  "anyhow",
-@@ -2128,6 +2130,7 @@ dependencies = [
-  "typed-arena",
-  "unicode-width",
-  "unicode_names2",
-+ "uuid",
-  "wsl",
- ]
- 
-@@ -2164,7 +2167,7 @@ dependencies = [
- 
- [[package]]
- name = "ruff_cli"
--version = "0.0.285"
-+version = "0.0.286"
- dependencies = [
-  "annotate-snippets 0.9.1",
-  "anyhow",
-@@ -2340,6 +2343,7 @@ dependencies = [
-  "insta",
-  "is-macro",
-  "itertools",
-+ "memchr",
-  "once_cell",
-  "ruff_formatter",
-  "ruff_python_ast",
-@@ -2399,6 +2403,7 @@ dependencies = [
-  "ruff_text_size",
-  "rustc-hash",
-  "static_assertions",
-+ "test-case",
-  "tiny-keccak",
-  "unic-emoji-char",
-  "unic-ucd-ident",
-@@ -3344,9 +3349,26 @@ checksum = "711b9620af191e0cdc7468a8d14e709c3dcdb115b36f838e601583af800a370a"
- 
- [[package]]
- name = "uuid"
--version = "1.4.0"
-+version = "1.4.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d023da39d1fde5a8a3fe1f3e01ca9632ada0a63e9797de55a879d6e2236277be"
-+checksum = "79daa5ed5740825c40b389c5e50312b9c86df53fccd33f281df655642b43869d"
-+dependencies = [
-+ "getrandom",
-+ "rand",
-+ "uuid-macro-internal",
-+ "wasm-bindgen",
-+]
-+
-+[[package]]
-+name = "uuid-macro-internal"
-+version = "1.4.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "f7e1ba1f333bd65ce3c9f27de592fcbc256dafe3af2717f56d7c87761fbaccf4"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 2.0.23",
-+]
- 
- [[package]]
- name = "valuable"
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index e1e39f1bfbdbc..fc5520be15b85 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.285";
-+  version = "0.0.286";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-n5FjzngdVSHHnBpVGFXzPlUAEMx96JqjYqgKwymTMzA=";
-+    hash = "sha256-5bMfOju1uJV4+a4UTzaanpzU6PjCSK9HHMdhvKVaNcg=";
-   };
- 
-   cargoLock = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/251445
+base-commit: 94d494b2f667a9c910582e1ba9648babd63550bf
