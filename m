@@ -1,45 +1,58 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pass: stop installing password-store.el
-Date: Fri, 25 Aug 2023 04:35:03 +0000
-Message-ID: <251293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pass: stop installing password-store.el
+Date: Fri, 25 Aug 2023 04:35:04 +0000
+Message-ID: <251293.patch.85217382d640@nixpkgs.nixlore.dev>
+In-Reply-To: <251293@nixpkgs.nixlore.dev>
+References: <251293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251293/commits/85217382d640022f7d2374b0da78d5f2b8b4521b
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-password-store.el is on MELPA so it is available in Nixpkgs as emacs.pkgs.password-store.
+password-store.el is on MELPA so it is available in Nixpkgs as
+emacs.pkgs.password-store.
 
-Using emacs.pkgs.password-store is preferred because of better package quality:
+Using emacs.pkgs.password-store is preferred because of better package
+quality:
 - Emacs lisp package dependencies are automatically installed
 - byte-compilation is done
 - native-compilation is done
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251293
-base-commit: 346dd7dce6154d18f83df44d07d2dfeb677b96b8
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ pkgs/tools/security/pass/default.nix              | 7 +------
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 623576ce4ff28..0b293835f150b 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -66,6 +66,8 @@
+ 
+ - `python3.pkgs.fetchPypi` (and `python3Packages.fetchPypi`) has been deprecated in favor of top-level `fetchPypi`.
+ 
++- `pass` now does not contain `password-store.el`.  Users should get `password-store.el` from Emacs lisp package set `emacs.pkgs.password-store`.
++
+ - `mariadb` now defaults to `mariadb_1011` instead of `mariadb_106`, meaning the default version was upgraded from 10.6.x to 10.11.x. See the [upgrade notes](https://mariadb.com/kb/en/upgrading-from-mariadb-10-6-to-mariadb-10-11/) for potential issues.
+ 
+ - `getent` has been moved from `glibc`'s `bin` output to its own dedicated output, reducing closure size for many dependents. Dependents using the `getent` alias should not be affected; others should move from using `glibc.bin` or `getBin glibc` to `getent` (which also improves compatibility with non-glibc platforms).
+diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
+index 3437b19e3a30b..735d025e2ea68 100644
+--- a/pkgs/tools/security/pass/default.nix
++++ b/pkgs/tools/security/pass/default.nix
+@@ -72,12 +72,7 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "PREFIX=$(out)" "WITH_ALLCOMP=yes" ];
+ 
+-  postInstall = ''
+-    # Install Emacs Mode. NOTE: We can't install the necessary
+-    # dependencies (s.el) here. The user has to do this themselves.
+-    mkdir -p "$out/share/emacs/site-lisp"
+-    cp "contrib/emacs/password-store.el" "$out/share/emacs/site-lisp/"
+-  '' + lib.optionalString dmenuSupport ''
++  postInstall = lib.optionalString dmenuSupport ''
+     cp "contrib/dmenu/passmenu" "$out/bin/"
+   '';
+ 
