@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-testinfra:_8.1.0_?= =?utf-8?q?=E2=86=92_9.0.0?=
-Date: Fri, 25 Aug 2023 21:24:31 +0000
-Message-ID: <251438.rc1306161306@nixpkgs.nixlore.dev>
-In-Reply-To: <251438.rc1306131183@nixpkgs.nixlore.dev>
-References: <251438@nixpkgs.nixlore.dev> <251438.rc1306131183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioaseko: 0.0.2 -> 0.1.0
+Date: Fri, 25 Aug 2023 21:27:06 +0000
+Message-ID: <251428.merged.1692998826@nixpkgs.nixlore.dev>
+In-Reply-To: <251428@nixpkgs.nixlore.dev>
+References: <251428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251438#discussion_r1306161306
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251428
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-testinfra/default.nix b/pkgs/development/python-modules/pytest-testinfra/default.nix
-
-Done
+Merged into master as 1a8113c2acb5c49fb0cea8cd8847f24ef0f91d14.
