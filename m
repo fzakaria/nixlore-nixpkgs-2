@@ -1,25 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "PowerUser64" <PowerUser64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bespokesynth: update to latest commit
-Date: Fri, 25 Aug 2023 15:07:17 +0000
-Message-ID: <242698.r1595923384@nixpkgs.nixlore.dev>
-In-Reply-To: <242698@nixpkgs.nixlore.dev>
-References: <242698@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 22:25:04 +0000
+Message-ID: <242698.rc1306190475@nixpkgs.nixlore.dev>
+In-Reply-To: <242698.rc1305782033@nixpkgs.nixlore.dev>
+References: <242698@nixpkgs.nixlore.dev> <242698.rc1305782033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242698#pullrequestreview-1595923384
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242698#discussion_r1306190475
+X-GitHub-Login: PowerUser64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/bespokesynth/default.nix b/pkgs/applications/audio/bespokesynth/default.nix
+> @@ -58,28 +59,24 @@ let
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "BespokeSynth";
+>      repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "sha256-PN0Q6/gI1PeMaF/8EZFGJdLR8JVHQZfWunAhOIQxkHw=";
+> +    rev = "71134ce432dd15ae773cd49ac7c6e436d37e8a46";
+> +    hash = "sha256-pEifqbzJYI0EnGRQL0a0hzNkUw4+ZE6mrMGUVngzTZY=";
 
-Ah sorry, seems I didn't review this too well…
-
-In addition to the suggestion, can you make the commit title follow the [commit conventions](https://github.com/NixOS/nixpkgs/blob/63ad63874330a6cb946837a545e207183411891a/CONTRIBUTING.md#commit-conventions)? It should be:
-
-`bespokesynth: 1.1.0 -> 1.2.0`
-
-…if you still only want to bump to the next stable version, instead of an unstable commit.
-
-Once it LGTM this time, I'll try to find someone with merge permissions to get this in.
+Sorry, I should have left a comment saying I did so. I updated to the latest commit because I learned the stable version had broken jedi functionality (python autocomplete) on MacOS. Since I don't know how long it was going to be until the next release (or opportunity to update this package), I went ahead and updated to the latest commit (which fixed this). I skipped updating the version number because I saw it as basically being a hotfix to v1.2.0, but I should probably mark it as unstable. Should I mark it as `v1.2.0-unstable` or would the date of the commit be better?
