@@ -1,27 +1,33 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gokrazy: init at unstable-2023-08-12
-Date: Fri, 25 Aug 2023 08:12:41 +0000
-Message-ID: <251277.rc1305340929@nixpkgs.nixlore.dev>
-In-Reply-To: <251277@nixpkgs.nixlore.dev>
-References: <251277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ical: 5.0.0 -> 5.0.1
+Date: Fri, 25 Aug 2023 08:14:54 +0000
+Message-ID: <251322.c1692954978@nixpkgs.nixlore.dev>
+In-Reply-To: <251322@nixpkgs.nixlore.dev>
+References: <251322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251277#discussion_r1305340929
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251322#issuecomment-1692954978
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/gok/default.nix b/pkgs/development/misc/gok/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
-> +
-> +  subPackages = [ "cmd/gok" ];
-> +
-> +  meta = with lib; {
-> +    description = "Turn your Go program(s) into an appliance running on the Raspberry Pi 3, Pi 4, Pi Zero 2 W, or amd64 PCs!";
-> +    homepage = "https://github.com/gokrazy/gokrazy";
-> +    license = licenses.bsd3;
+Result of `nixpkgs-review pr 251322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-can you add yourself as maintainer?
+  15 packages built:
+
+- home-assistant-component-tests.google
+- home-assistant-component-tests.local_calendar
+- home-assistant-component-tests.rainbird
+- python310Packages.gcal-sync
+- python310Packages.gcal-sync.dist
+- python310Packages.ical
+- python310Packages.ical.dist
+- python310Packages.pyrainbird
+- python310Packages.pyrainbird.dist
+- python311Packages.gcal-sync
+- python311Packages.gcal-sync.dist
+- python311Packages.ical
+- python311Packages.ical.dist
+- python311Packages.pyrainbird
+- python311Packages.pyrainbird.dist
