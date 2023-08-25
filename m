@@ -1,40 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.mdformat: 0.7.16 -> 0.7.17
-Date: Fri, 25 Aug 2023 18:08:13 +0000
-Message-ID: <251420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.mdformat: 0.7.16 -> 0.7.17
+Date: Fri, 25 Aug 2023 18:08:14 +0000
+Message-ID: <251420.patch.3d37de3cc9bc@nixpkgs.nixlore.dev>
+In-Reply-To: <251420@nixpkgs.nixlore.dev>
+References: <251420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251420/commits/3d37de3cc9bc6009c1abc14bffcc543f27829701
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/executablebooks/mdformat/compare/0.7.16...0.7.17
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251420
-base-commit: 9bd52fd1bf528effd602639175e52e0602e672f9
+ pkgs/development/python-modules/mdformat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mdformat/default.nix b/pkgs/development/python-modules/mdformat/default.nix
+index 3ac61c1a1888a..fc202e65efcc8 100644
+--- a/pkgs/development/python-modules/mdformat/default.nix
++++ b/pkgs/development/python-modules/mdformat/default.nix
+@@ -47,7 +47,7 @@ let
+ 
+   package = buildPythonPackage rec {
+     pname = "mdformat";
+-    version = "0.7.16";
++    version = "0.7.17";
+     format = "pyproject";
+ 
+     disabled = pythonOlder "3.7";
+@@ -56,7 +56,7 @@ let
+       owner = "executablebooks";
+       repo = pname;
+       rev = version;
+-      hash = "sha256-6MWUkvZp5CYUWsbMGXM2gudjn5075j5FIuaNnCrgRNs=";
++      hash = "sha256-umtfbhN6sDR/rFr1LwmJ21Ph9bK1Qq43bmMVzGCPD5s=";
+     };
+ 
+     nativeBuildInputs = [
