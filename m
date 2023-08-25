@@ -1,45 +1,64 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] yubioath-flutter: Remove reference removal
-Date: Fri, 25 Aug 2023 17:13:09 +0000
-Message-ID: <251409.patch.0606fd67326f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] buildDartApplication: Supply CA bundle to Dart in FOD
+Date: Fri, 25 Aug 2023 17:13:10 +0000
+Message-ID: <251409.patch.1dcba055e58c@nixpkgs.nixlore.dev>
 In-Reply-To: <251409@nixpkgs.nixlore.dev>
 References: <251409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251409/commits/0606fd67326ff8684c7e88a8d44ace1d968ceba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251409/commits/1dcba055e58c5d37e90adc70a26ba7dc3931567f
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The shader in question no longer contains references to the SDK, and the derivation's debug output has valid references.
+DART_VM_OPTIONS is not effective.
 ---
- pkgs/applications/misc/yubioath-flutter/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ .../dart/build-dart-application/default.nix            | 10 ++++++++--
+ pkgs/build-support/dart/fetch-dart-deps/default.nix    |  8 +-------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
-index 6deefeae1a5a7..9082fb11785bb 100644
---- a/pkgs/applications/misc/yubioath-flutter/default.nix
-+++ b/pkgs/applications/misc/yubioath-flutter/default.nix
-@@ -70,9 +70,6 @@ flutter.buildFlutterApplication rec {
-     substituteInPlace "$out/share/applications/com.yubico.authenticator.desktop" \
-       --replace "@EXEC_PATH/authenticator" "$out/bin/yubioath-flutter" \
-       --replace "@EXEC_PATH/linux_support/com.yubico.yubioath.png" "$out/share/icons/com.yubico.yubioath.png"
--
--    # Remove unnecessary references to Flutter.
--    remove-references-to -t ${flutter37.unwrapped} $out/app/data/flutter_assets/shaders/ink_sparkle.frag
-   '';
+diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
+index 7e9c3f842b80f..be1fd72776711 100644
+--- a/pkgs/build-support/dart/build-dart-application/default.nix
++++ b/pkgs/build-support/dart/build-dart-application/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchDartDeps, writeText, dartHooks, makeWrapper, dart, nodejs, darwin }:
++{ lib, stdenv, fetchDartDeps, runCommand, writeText, dartHooks, makeWrapper, dart, cacert, nodejs, darwin }:
  
-   nativeBuildInputs = [
-@@ -87,11 +84,6 @@ flutter.buildFlutterApplication rec {
-     libappindicator
-   ];
+ { pubGetScript ? "dart pub get"
  
--  disallowedReferences = [
--    flutter37
--    flutter37.unwrapped
--  ];
+@@ -30,7 +30,13 @@
+ }@args:
+ 
+ let
+-  dartDeps = fetchDartDeps {
++  dartDeps = (fetchDartDeps.override {
++    dart = runCommand "dart-fod" { nativeBuildInputs = [ makeWrapper ]; } ''
++      mkdir -p "$out/bin"
++      makeWrapper "${dart}/bin/dart" "$out/bin/dart" \
++        --add-flags "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
++    '';
++  }) {
+     buildDrvArgs = args;
+     inherit pubGetScript vendorHash pubspecLockFile;
+   };
+diff --git a/pkgs/build-support/dart/fetch-dart-deps/default.nix b/pkgs/build-support/dart/fetch-dart-deps/default.nix
+index d6920a35e2046..e523b60797eb1 100644
+--- a/pkgs/build-support/dart/fetch-dart-deps/default.nix
++++ b/pkgs/build-support/dart/fetch-dart-deps/default.nix
+@@ -79,13 +79,7 @@ let
+ 
+       installPhase = ''
+         _pub_get() {
+-          (
+-            # Dart does not respect SSL_CERT_FILE.
+-            # https://github.com/dart-lang/sdk/issues/48506
+-            export DART_VM_OPTIONS="--root-certs-file=$SSL_CERT_FILE"
 -
-   meta = with lib; {
-     description = "Yubico Authenticator for Desktop";
-     homepage = "https://github.com/Yubico/yubioath-flutter";
+-            ${pubGetScript}
+-          )
++          ${pubGetScript}
+         }
+ 
+         # so we can use lock, diff yaml
