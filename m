@@ -1,15 +1,24 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libhelium
-Date: Fri, 25 Aug 2023 07:55:19 +0000
-Message-ID: <250997.c1692931312@nixpkgs.nixlore.dev>
-In-Reply-To: <250997@nixpkgs.nixlore.dev>
-References: <250997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: 0.2.4.1999 -> 0.3.3.2171
+Date: Fri, 25 Aug 2023 08:16:21 +0000
+Message-ID: <250943.c1692956703@nixpkgs.nixlore.dev>
+In-Reply-To: <250943@nixpkgs.nixlore.dev>
+References: <250943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250997#issuecomment-1692931312
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250943#issuecomment-1692956703
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far, that fixes the build issue with libbismuth, and the demo app works just fine. But now there's another roadblock, @bobby285271. It's about the theming. I've added the tau-helium-gtk-theme in the `buildInputs` in libhelium, and I was expecting that `gappsWrapperArgs` would work the fine if I add libhelium as a `buildInputs` dependency for `skiff-desktop`. But I'm forced to use `tau-helium-gtk-theme` again?
+Someone will merge it once they have time, it usually does not take more than a week :)
+
+-------- Message d'origine --------
+Le 25 août 2023, 09:44, Wietse de Vries a écrit :
+
+> Thanks! Could someone merge this?
+>
+> —
+> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/pull/250943#issuecomment-1692917298), or [unsubscribe](https://github.com/notifications/unsubscribe-auth/AA6ISUGW6ZZPUFUBDCBAPQDXXBJUNANCNFSM6AAAAAA33GRPYM).
+> You are receiving this because your review was requested.Message ID: ***@***.***>
