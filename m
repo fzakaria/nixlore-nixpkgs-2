@@ -1,64 +1,20 @@
-From: "peacememories" <peacememories@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsCross.gnu64.llvm_16 on aarch64-darwin
-Date: Fri, 25 Aug 2023 01:37:10 +0000
-Message-ID: <251271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phog: init at 0.1.3
+Date: Fri, 25 Aug 2023 01:39:14 +0000
+Message-ID: <251249.c1692631281@nixpkgs.nixlore.dev>
+In-Reply-To: <251249@nixpkgs.nixlore.dev>
+References: <251249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251271
-X-GitHub-Login: peacememories
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251249#issuecomment-1692631281
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. use an `aarch64-darwin` machine
-2. Run `nix-build pkgsCross.gnu64.llvm_16`
-
-### Build log
-
-[nix log /nix/store/s4cgqgzjd289wfnmkfgcwb01vwx04w4r-llvm-x86_64-unknown-linux-gnu-16.0.6.drv](https://gist.github.com/peacememories/e8ed47f5209742af40d7f15ec9584b30)
-
-### Additional context
-
-#### Tested environments
-
-Tested on `23.05`, `23.11-pre` and master.
-Also tested with `llvm_15`.
-
-#### How I found this
-I stumbled across this while trying to get `pkgsCross.gnu64.buildPackages.rustc` to work. The `rustc` derivation apparently depends on a crosscompiled `llvm_16` for *something* (see [here](https://github.com/NixOS/nixpkgs/blob/73982ef92af4add85a2f7d90cc235c3d985ad49d/pkgs/development/compilers/rust/1_71.nix#L33)).
-
-#### My tries to fix this
-
-I noticed that the llvm derivations conditionally add `--build-id=sha1`, but they use `!stdenv.isDarwin` as a switch.
-I tried changing the conditional to use `!stdenv.buildPlatform.isDarwin`.
-This results in the [following log](https://gist.github.com/peacememories/3e8bea634d1198fe200a35220c9feca2). I'm not entirely sure if I made a step forward or broke something.
-
-### Notify maintainers
-
-@dtzWill
-@Ericson2314
-@lovek323
-@primeos
-@alyssais
-@RaitoBezarius
-@rrbutani
-@sternenseemann
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.6.0, macOS 13.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.5`
- - channels(gabriel): `"darwin, home-manager-23.05.tar.gz"`
- - channels(root): `"nixpkgs-23.05-darwin"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+got access to a log:
+```
+phog: GLib-GIO-ERROR **: Setting schema 'org.mobian.phog' is not installed
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251271
+compiling the schemas isn't enough. phog still needs to be told how to find them. maybe as easy as adding `wrapGAppsHook` to `nativeBuildInputs`, but probably needs the same external schemas that phosh uses too.
