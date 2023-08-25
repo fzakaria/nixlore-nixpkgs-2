@@ -1,23 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: use overridePythonAttrs for overrides
-Date: Fri, 25 Aug 2023 10:10:42 +0000
-Message-ID: <251144.r1595393415@nixpkgs.nixlore.dev>
-In-Reply-To: <251144@nixpkgs.nixlore.dev>
-References: <251144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobble: init at 1.3
+Date: Fri, 25 Aug 2023 10:15:31 +0000
+Message-ID: <251335.c1693128118@nixpkgs.nixlore.dev>
+In-Reply-To: <251335@nixpkgs.nixlore.dev>
+References: <251335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251144#pullrequestreview-1595393415
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251335#issuecomment-1693128118
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> #250939 MUST be merged before this, code looks good thou 👍
 
-LGTM, thanks @lilyinstarlight, I had seen that builds were failing on Hydra due to an archive format being not recognized but was a bit surprised as to why exactly.
-
-Thanks as well for explaining this fix, I will try to make sure to keep this in mind for other package, I maintain.
-
-Mentioning #248187 for reference.
-
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+Thanks for the review!
