@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mujoco: 2.3.0 -> 2.3.7
-Date: Fri, 25 Aug 2023 00:20:35 +0000
-Message-ID: <250779.merged.1692922835@nixpkgs.nixlore.dev>
-In-Reply-To: <250779@nixpkgs.nixlore.dev>
-References: <250779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-08-22
+Date: Fri, 25 Aug 2023 00:34:14 +0000
+Message-ID: <250778.c1692588756@nixpkgs.nixlore.dev>
+In-Reply-To: <250778@nixpkgs.nixlore.dev>
+References: <250778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250779
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250778#issuecomment-1692588756
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c41b4c955eea648f9837a22be80cfbea8576f509.
+Fix for the Nixpkgs Manual build https://github.com/NixOS/nixpkgs/pull/251264
