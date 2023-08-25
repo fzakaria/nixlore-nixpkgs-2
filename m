@@ -1,42 +1,68 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildDotnetModule: actually use installPath
-Date: Fri, 25 Aug 2023 00:23:24 +0000
-Message-ID: <251267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildDotnetModule: actually use installPath
+Date: Fri, 25 Aug 2023 00:23:25 +0000
+Message-ID: <251267.patch.20e1dd2d1e29@nixpkgs.nixlore.dev>
+In-Reply-To: <251267@nixpkgs.nixlore.dev>
+References: <251267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251267/commits/20e1dd2d1e29c8a771fe0f73ce8c13cc952265fb
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-So, uh, it turns out `installPath` was added as a flag in #155257, but the code to actually use it must have been accidentally refactored out or missed or something
-
-Since I guess no one has really needed it all this time, we could probably just remove the flag entirely but since I happened to notice this while working on a dotnet package, I figured I'd submit a fix
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251267
-base-commit: c41b4c955eea648f9837a22be80cfbea8576f509
+ pkgs/build-support/dotnet/build-dotnet-module/default.nix     | 2 +-
+ .../dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh     | 4 ++--
+ .../dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh   | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index 686d89f8c11cb..398a4b8534f7c 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -37,7 +37,7 @@
+ 
+   # The path to publish the project to. When unset, the directory "$out/lib/$pname" is used.
+ , installPath ? null
+-  # The binaries that should get installed to `$out/bin`, relative to `$out/lib/$pname/`. These get wrapped accordingly.
++  # The binaries that should get installed to `$out/bin`, relative to `$installPath/`. These get wrapped accordingly.
+   # Unfortunately, dotnet has no method for doing this automatically.
+   # If unset, all executables in the projects root will get installed. This may cause bloat!
+ , executables ? null
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh
+index 70728e4321ede..573f9a9331bb5 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh
+@@ -32,7 +32,7 @@ dotnetFixupHook() {
+ 
+     if [ "${executables-}" ]; then
+         for executable in ${executables[@]}; do
+-            path="$out/lib/$pname/$executable"
++            path="${installPath-$out/lib/$pname}/$executable"
+ 
+             if test -x "$path"; then
+                 wrapDotnetProgram "$path" "$out/bin/$(basename "$executable")"
+@@ -45,7 +45,7 @@ dotnetFixupHook() {
+     else
+         while IFS= read -d '' executable; do
+             wrapDotnetProgram "$executable" "$out/bin/$(basename "$executable")" \;
+-        done < <(find "$out/lib/$pname" ! -name "*.dll" -executable -type f -print0)
++        done < <(find "${installPath-$out/lib/$pname}" ! -name "*.dll" -executable -type f -print0)
+     fi
+ 
+     echo "Finished dotnetFixupPhase"
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
+index 3f2a89c414044..d832eac288096 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-install-hook.sh
+@@ -30,7 +30,7 @@ dotnetInstallHook() {
+         env dotnet publish ${project-} \
+             -p:ContinuousIntegrationBuild=true \
+             -p:Deterministic=true \
+-            --output "$out/lib/${pname}" \
++            --output "${installPath-$out/lib/$pname}" \
+             --configuration "@buildType@" \
+             --no-build \
+             ${runtimeIdFlags[@]} \
