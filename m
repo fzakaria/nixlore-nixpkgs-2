@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] terraform-providers.buildkite: 0.25.1 -> 0.26.0
-Date: Fri, 25 Aug 2023 03:47:09 +0000
-Message-ID: <251286.patch.c1b8c371cdba@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] terraform-providers.github: 5.33.0 -> 5.34.0
+Date: Fri, 25 Aug 2023 03:47:10 +0000
+Message-ID: <251286.patch.a261d4004028@nixpkgs.nixlore.dev>
 In-Reply-To: <251286@nixpkgs.nixlore.dev>
 References: <251286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251286/commits/c1b8c371cdba20541bf1b10bd444c12b9fbda1fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251286/commits/a261d4004028379c4c47a376a8d9b689dbf9517e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d2e6e07dbe1dc..454f625e8fecd 100644
+index 454f625e8fecd..5bebe04cd0958 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -182,13 +182,13 @@
-     "vendorHash": "sha256-/dOiXO2aPkuZaFiwv/6AXJdIADgx8T7eOwvJfBBoqg8="
+@@ -436,11 +436,11 @@
+     "vendorHash": "sha256-uWTY8cFztXFrQQ7GW6/R+x9M6vHmsb934ldq+oeW5vk="
    },
-   "buildkite": {
--    "hash": "sha256-xojTeS+p9XG+wO9thmrSOWrizF56FCg+nwRBdaXqr/4=",
-+    "hash": "sha256-LZyfyiPyGToJMMue9049CnMnioJblko/WXt2PSNv4WE=",
-     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
-     "owner": "buildkite",
-     "repo": "terraform-provider-buildkite",
--    "rev": "v0.25.1",
-+    "rev": "v0.26.0",
+   "github": {
+-    "hash": "sha256-9U3vF8xunpTKbOTytUEscMeS3ya6u+PVkNVJjufhpZ0=",
++    "hash": "sha256-I1FOJitXPJo/mlJCTXsJ1i+UCTImbtkJtEWAvV8wUP0=",
+     "homepage": "https://registry.terraform.io/providers/integrations/github",
+     "owner": "integrations",
+     "repo": "terraform-provider-github",
+-    "rev": "v5.33.0",
++    "rev": "v5.34.0",
      "spdx": "MIT",
--    "vendorHash": "sha256-V2BsVBhtdPOT9iseWPhPTOrUe4iMhq4YUiBWd0ne5Xg="
-+    "vendorHash": "sha256-G4aKekEqEZVMxXDjPgnzvXidv0u1WydZqxSPj5d+WKg="
+     "vendorHash": null
    },
-   "checkly": {
-     "hash": "sha256-tOTrAi6hd4HFbHAj0p/LTYdxQl1R1WuQ9L4hzqmDVqI=",
