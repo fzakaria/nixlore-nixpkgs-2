@@ -1,22 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 2.5.4 -> 3.0.0
-Date: Fri, 25 Aug 2023 07:49:40 +0000
-Message-ID: <250171.rc1305315463@nixpkgs.nixlore.dev>
-In-Reply-To: <250171.rc1305113687@nixpkgs.nixlore.dev>
-References: <250171@nixpkgs.nixlore.dev> <250171.rc1305113687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stm32cubemx: 6.8.1 -> 6.9.1
+Date: Fri, 25 Aug 2023 07:57:23 +0000
+Message-ID: <250527.c1692933854@nixpkgs.nixlore.dev>
+In-Reply-To: <250527@nixpkgs.nixlore.dev>
+References: <250527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250171#discussion_r1305315463
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250527#issuecomment-1692933854
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1473,6 +1473,7 @@ mapAliases ({
->    quake3game = throw "'quake3game' has been renamed to/replaced by 'ioquake3'"; # Converted to throw 2022-02-22
->    quaternion-git = throw "quaternion-git has been removed in favor of the stable version 'quaternion'"; # Added 2020-04-09
->    quilter = throw "quilter has been removed from nixpkgs, as it was unmaintained"; # Added 2021-08-03
-> +  qutebrowser-qt6 = throw "'qutebrowser-qt6' has been replaced by 'qutebrowser', since the the qt5 version has been removed"; # Added 2023-08-19
+> If you are updating the `maintainers` file, this update must be done first, in a separate **commit** (no need for a separated pull request).
+> 
+> Google "how to split a git commit into multiple ones".
 
-I followed other Qt applications that did a similar migration.
+Can you please show me where it says this has to be committed separately? Because I don't see it mentioned, and I see a lot of recent commits to the maintainers file with other files changed in the same commit. So I'm a bit confused right now.
