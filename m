@@ -1,17 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf: enable `perf stat` evens supported by `libpfm`
-Date: Fri, 25 Aug 2023 05:35:03 +0000
-Message-ID: <250180.r1594889716@nixpkgs.nixlore.dev>
-In-Reply-To: <250180@nixpkgs.nixlore.dev>
-References: <250180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: unpin go1.18
+Date: Fri, 25 Aug 2023 06:06:26 +0000
+Message-ID: <250517.c1692815524@nixpkgs.nixlore.dev>
+In-Reply-To: <250517@nixpkgs.nixlore.dev>
+References: <250517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250180#pullrequestreview-1594889716
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250517#issuecomment-1692815524
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2590
