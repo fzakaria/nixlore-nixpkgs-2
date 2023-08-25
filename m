@@ -1,66 +1,38 @@
-From: "shayne" <79330+shayne@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gokrazy: init at unstable-2023-08-12
-Date: Fri, 25 Aug 2023 02:21:46 +0000
-Message-ID: <251277.patch.f08fa3871309@nixpkgs.nixlore.dev>
-In-Reply-To: <251277@nixpkgs.nixlore.dev>
-References: <251277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] julia_19: 1.9.2 -> 1.9.3
+Date: Fri, 25 Aug 2023 02:35:56 +0000
+Message-ID: <251278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251277/commits/f08fa38713094f81921f8ba1659250b1d3db4827
-X-GitHub-Login: shayne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251278
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/gokrazy/default.nix | 27 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/misc/gokrazy/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/misc/gokrazy/default.nix b/pkgs/development/misc/gokrazy/default.nix
-new file mode 100644
-index 0000000000000..dfc29a0af08e5
---- /dev/null
-+++ b/pkgs/development/misc/gokrazy/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "gokrazy";
-+  version = "unstable-2023-08-12";
-+
-+  src = fetchFromGitHub {
-+    owner = "gokrazy";
-+    repo = "tools";
-+    rev = "23cde3b0d858497a63c21e93ad30859bf197995f";
-+    hash = "sha256-oqtkC04TaOkcXkGAZzATCBA0XnFsx7bSGP9ODyhgAxQ=";
-+  };
-+
-+  vendorHash = "sha256-rIIMqYMgLNCMYEH+44v79i8yGbHDmUY21X3h1E2jP9Q=";
-+
-+  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
-+
-+  subPackages = [ "cmd/gok" ];
-+
-+  meta = with lib; {
-+    description = "Turn your Go program(s) into an appliance running on the Raspberry Pi 3, Pi 4, Pi Zero 2 W, or amd64 PCs!";
-+    homepage = "https://github.com/gokrazy/gokrazy";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ shayne ];
-+    mainProgram = "gok";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 771f9a19eed68..f858e89b797fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -674,6 +674,8 @@ with pkgs;
- 
-   goda = callPackage ../development/tools/goda { };
- 
-+  gokrazy = callPackage ../development/misc/gokrazy { };
-+
-   gojq = callPackage ../development/tools/gojq { };
- 
-   govulncheck = callPackage ../tools/security/govulncheck { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251278
+base-commit: 5aee96dd64d14edd19317ed9dfd8055afad5a75d
