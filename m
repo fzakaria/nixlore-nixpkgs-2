@@ -1,32 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "hexop" <hexop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] nixos/prometheus-exporters: fix smartctl test
-Date: Fri, 25 Aug 2023 21:03:58 +0000
-Message-ID: <251450.patch.37b404769343@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] Merge pull request #249342 from NixOS/backport-249308-to-release-23.05
+Date: Fri, 25 Aug 2023 21:03:59 +0000
+Message-ID: <251450.patch.6bd56dd3c88a@nixpkgs.nixlore.dev>
 In-Reply-To: <251450@nixpkgs.nixlore.dev>
 References: <251450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251450/commits/37b4047693439455a4a2adfa4978c67afb5fb6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251450/commits/6bd56dd3c88ab7524c66c8442b347bb40253dfc8
 X-GitHub-Login: hexop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2b42b842edcdb0772a4e1566f6bf3e5abf154617)
----
- nixos/tests/prometheus-exporters.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 9e9e3b0fa14c4..49ba475b30e9a 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -1103,7 +1103,7 @@ let
-       };
-       exporterTest = ''
-         wait_until_succeeds(
--            'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "Device unavailable"'
-+            'journalctl -eu prometheus-smartctl-exporter.service -o cat | grep "Unable to detect device type"'
-         )
-       '';
-     };
+[nixlore: commit 6bd56dd3c88ab7524c66c8442b347bb40253dfc8 is a merge and has no patch of its own.]
