@@ -1,30 +1,17 @@
-From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lief, python3Packages.lief: add genericnerdyusername as maintainer
-Date: Fri, 25 Aug 2023 17:22:52 +0000
-Message-ID: <251414.patch.940264dc4cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <251414@nixpkgs.nixlore.dev>
-References: <251414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-run-bin: init at 1.1.5
+Date: Fri, 25 Aug 2023 17:22:57 +0000
+Message-ID: <251407.r1596182990@nixpkgs.nixlore.dev>
+In-Reply-To: <251407@nixpkgs.nixlore.dev>
+References: <251407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251414/commits/940264dc4cc795db53976850bf90ce1bbd79f350
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251407#pullrequestreview-1596182990
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lief/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
-index b5e0ac251f0c1..44f82f15852a5 100644
---- a/pkgs/development/libraries/lief/default.nix
-+++ b/pkgs/development/libraries/lief/default.nix
-@@ -50,6 +50,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://lief.quarkslab.com/";
-     license = [ licenses.asl20 ];
-     platforms = with platforms; linux ++ darwin;
--    maintainers = [ maintainers.lassulus ];
-+    maintainers = with maintainers; [ lassulus genericnerdyusername ];
-   };
- }
+Besides the two nits, I'm fine here! :smile:
