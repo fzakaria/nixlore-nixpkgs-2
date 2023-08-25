@@ -1,52 +1,42 @@
-From: "Tom Hall" <tahall256@protonmail.ch>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] valhalla, osmscout-server: fix build
-Date: Fri, 25 Aug 2023 08:53:21 +0000
-Message-ID: <251331.patch.e7fb26513b84@nixpkgs.nixlore.dev>
-In-Reply-To: <251331@nixpkgs.nixlore.dev>
-References: <251331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] millet: 0.12.9 -> 0.13.0
+Date: Fri, 25 Aug 2023 08:53:28 +0000
+Message-ID: <251332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251331/commits/e7fb26513b8489efe94afd63f330dcb1568c1b77
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251332
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To avoid linker errors, they need an older version of protobuf, both
-with abseil-cpp built using the same C++17 standard as valhalla and
-osmscout-server.
----
- pkgs/top-level/all-packages.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Diff: https://github.com/azdavis/millet/compare/v0.12.9...v0.13.0
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e00fbc33de82f..f1928ea269f3a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25474,6 +25474,11 @@ with pkgs;
- 
-   valhalla = callPackage ../development/libraries/valhalla {
-     boost = boost.override { enablePython = true; python = python38; };
-+    protobuf = protobuf3_21.override {
-+      abseil-cpp = abseil-cpp_202103.override {
-+        cxxStandard = "17";
-+      };
-+    };
-   };
- 
-   vamp-plugin-sdk = callPackage ../development/libraries/audio/vamp-plugin-sdk { };
-@@ -34633,7 +34638,13 @@ with pkgs;
- 
-   osmo-sip-connector = callPackage ../servers/osmocom/osmo-sip-connector { };
- 
--  osmscout-server = libsForQt5.callPackage ../applications/misc/osmscout-server { };
-+  osmscout-server = libsForQt5.callPackage ../applications/misc/osmscout-server {
-+    protobuf = protobuf3_21.override {
-+      abseil-cpp = abseil-cpp_202103.override {
-+        cxxStandard = "17";
-+      };
-+    };
-+  };
- 
-   palemoon-bin = callPackage ../applications/networking/browsers/palemoon/bin.nix { };
- 
+Changelog: https://github.com/azdavis/millet/blob/v0.13.0/docs/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251332
+base-commit: 212e90ce913e183707362867873516225fd62d23
