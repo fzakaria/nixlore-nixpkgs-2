@@ -1,27 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genemichaels: init
-Date: Fri, 25 Aug 2023 16:06:27 +0000
-Message-ID: <251393.rc1305854304@nixpkgs.nixlore.dev>
-In-Reply-To: <251393.rc1305851610@nixpkgs.nixlore.dev>
-References: <251393@nixpkgs.nixlore.dev> <251393.rc1305851610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-wifi-hotspot: remove TKIP usage in create_ap
+Date: Fri, 25 Aug 2023 16:10:25 +0000
+Message-ID: <251191.c1693600130@nixpkgs.nixlore.dev>
+In-Reply-To: <251191@nixpkgs.nixlore.dev>
+References: <251191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251393#discussion_r1305854304
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251191#issuecomment-1693600130
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/genemichaels/default.nix b/pkgs/development/tools/rust/genemichaels/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    repo = pname;
-> +    rev = "158bb8eb705b073d84562554c1a6a63eedd44c6b";
-> +    hash = "sha256-rAJYukxptasexZzwWgtGlUbHhyyI6OJvSzVxGLBO9vM=";
-> +  };
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes."markdown-1.0.0-alpha.5" = "sha256-pjIKzXvRKoMfFVIyIXdm+29vvUzCHiJ0rrZgr4K+Ih8=";
-> +  };
+> > What breaks when this patch isn't applied?
+> 
+> Most likely hostapd will not start. Since this is generally an issue with linux-wifi-hotspot I've opened [lakinduakash/linux-wifi-hotspot#342](https://github.com/lakinduakash/linux-wifi-hotspot/pull/342) to track this upstream.
+> 
+> @ARizzo35 can you update this to use `patches = [(fetchpatch {...})]` to pull this in?
 
-Ah, the cargo lockfile contains git dependencies, now I understand.
+Yes, hostapd fails to start stating `invalid cipher name 'TKIP CCMP'`. I'll update this to use the upstream patch.
