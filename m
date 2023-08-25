@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: init quarto-nvim at 2023-07-17
-Date: Fri, 25 Aug 2023 21:19:48 +0000
-Message-ID: <251446.merged.1692998388@nixpkgs.nixlore.dev>
-In-Reply-To: <251446@nixpkgs.nixlore.dev>
-References: <251446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripdrag: 0.4.2 -> 0.4.3
+Date: Fri, 25 Aug 2023 21:22:01 +0000
+Message-ID: <251445.r1596523029@nixpkgs.nixlore.dev>
+In-Reply-To: <251445@nixpkgs.nixlore.dev>
+References: <251445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251446
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251445#pullrequestreview-1596523029
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0c3f1752aa9bba49f4e7c753df9bb1be2fa705.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
