@@ -1,25 +1,17 @@
-From: "ARizzo35" <ARizzo35@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-wifi-hotspot: remove TKIP usage in create_ap
-Date: Fri, 25 Aug 2023 16:51:17 +0000
-Message-ID: <251191.c1693662941@nixpkgs.nixlore.dev>
-In-Reply-To: <251191@nixpkgs.nixlore.dev>
-References: <251191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yash: 2.54 -> 2.55
+Date: Fri, 25 Aug 2023 16:53:52 +0000
+Message-ID: <251361.c1693665886@nixpkgs.nixlore.dev>
+In-Reply-To: <251361@nixpkgs.nixlore.dev>
+References: <251361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251191#issuecomment-1693662941
-X-GitHub-Login: ARizzo35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251361#issuecomment-1693665886
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-       error: URL literals are disabled
+The test suite for getoptions against yash has been broken since the last update of yash already. I wrote something about that here: https://github.com/NixOS/nixpkgs/pull/218264#pullrequestreview-1434402054. I filed an issue with shellspec, since I think the issue is coming from there, but nothing was done about it yet. I'd say we should just disable the tests of getoptions against yash for now.
 
-       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-1/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix:58:13:
-
-           57|     (fetchpatch {
-           58|       url = https://github.com/lakinduakash/linux-wifi-hotspot/commit/32fdb2bf2d3a34847270598682dec57cc3caf424.patch;
-             |             ^
-           59|       hash = "sha256-HUuJLOk7luQQ6xU5XKfGlV+YtLfYnFx2P6ZJF/1M7VE=";
-```
-@oddlama it looks like URL literals are disabled...should I add the patch as a file instead?
+Edit: PR to disable the test suite against yash is in #251408
