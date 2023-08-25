@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aiofiles: 23.1.0 -> 23.2.1
-Date: Fri, 25 Aug 2023 08:45:47 +0000
-Message-ID: <251326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aiofiles: 23.1.0 -> 23.2.1
+Date: Fri, 25 Aug 2023 08:45:48 +0000
+Message-ID: <251326.patch.19a6d626d2c5@nixpkgs.nixlore.dev>
+In-Reply-To: <251326@nixpkgs.nixlore.dev>
+References: <251326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251326/commits/19a6d626d2c59f1a0a27650e7716a7fcd261f665
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,54 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Tinche/aiofiles/compare/refs/tags/v23.1.0...v23.2.1
 
 Changelog: https://github.com/Tinche/aiofiles/releases/tag/v23.2.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251326
-base-commit: fad6722244d7c53cb6b91814bfc025fd56237cfb
+ .../development/python-modules/aiofiles/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiofiles/default.nix b/pkgs/development/python-modules/aiofiles/default.nix
+index 28d4f5f368dc8..d732c56b3730b 100644
+--- a/pkgs/development/python-modules/aiofiles/default.nix
++++ b/pkgs/development/python-modules/aiofiles/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+-, poetry-core
++, hatchling
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiofiles";
+-  version = "23.1.0";
++  version = "23.2.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -19,11 +19,11 @@ buildPythonPackage rec {
+     owner = "Tinche";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ouBqqt0CJYxxQqbG9jn4p8zO+nKjqZgPjZpiZic67ss=";
++    hash = "sha256-EbRQD/AoTMWAlPOMWmD0UdFjRyjt5MUBkJtcydUCdHM=";
+   };
+ 
+   nativeBuildInputs = [
+-    poetry-core
++    hatchling
+   ];
+ 
+   nativeCheckInputs = [
+@@ -48,6 +48,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "File support for asyncio";
+     homepage = "https://github.com/Tinche/aiofiles";
++    changelog = "https://github.com/Tinche/aiofiles/releases/tag/v${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fridh ];
+   };
