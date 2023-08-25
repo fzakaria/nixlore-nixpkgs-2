@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-public-api: 0.31.3 -> 0.32.0
-Date: Fri, 25 Aug 2023 09:14:48 +0000
-Message-ID: <251306.merged.1692954888@nixpkgs.nixlore.dev>
-In-Reply-To: <251306@nixpkgs.nixlore.dev>
-References: <251306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.asyncsleepiq: 1.3.5 -> 1.3.6
+Date: Fri, 25 Aug 2023 09:15:53 +0000
+Message-ID: <251328.c1693044627@nixpkgs.nixlore.dev>
+In-Reply-To: <251328@nixpkgs.nixlore.dev>
+References: <251328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251306
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251328#issuecomment-1693044627
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4abb45390d6a50278f49f8ef5f8bbdb644307ef3.
+Result of `nixpkgs-review pr 251328` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.sleepiq
+- python310Packages.asyncsleepiq
+- python310Packages.asyncsleepiq.dist
+- python311Packages.asyncsleepiq
+- python311Packages.asyncsleepiq.dist
