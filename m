@@ -1,15 +1,19 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catdvi: init at 0.14
-Date: Mon, 14 Aug 2023 19:19:40 +0000
-Message-ID: <236518.r1577488138@nixpkgs.nixlore.dev>
-In-Reply-To: <236518@nixpkgs.nixlore.dev>
-References: <236518@nixpkgs.nixlore.dev>
+Subject: Re: Lutris: Fails to start since 23.05
+Date: Fri, 25 Aug 2023 13:55:59 +0000
+Message-ID: <236231.c1693400524@nixpkgs.nixlore.dev>
+In-Reply-To: <236231@nixpkgs.nixlore.dev>
+References: <236231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236518#pullrequestreview-1577488138
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236231#issuecomment-1693400524
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I think I've figured out what's going on.
+$ ls -lad ~/.cache
+lrwxrwxrwx 1 myuser users 22 10. Jul 2022  /home/myuser/.cache -> /var/tmp/myuser/.cache
+Since the update to 23.05 Lutris apparently wants to use ~/.cache/lutris. Which breaks, because the Lutris-wrapper remounts pretty much everything read-only.
+So /var/tmp should be added to the writeable mounts
