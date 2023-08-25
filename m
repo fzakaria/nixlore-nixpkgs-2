@@ -1,22 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Philipp-M" <Philipp-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediainfo: 23.06 -> 23.07
-Date: Fri, 25 Aug 2023 13:30:40 +0000
-Message-ID: <251135.c1693366300@nixpkgs.nixlore.dev>
-In-Reply-To: <251135@nixpkgs.nixlore.dev>
-References: <251135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
+Date: Fri, 25 Aug 2023 13:30:46 +0000
+Message-ID: <251365.c1693366444@nixpkgs.nixlore.dev>
+In-Reply-To: <251365@nixpkgs.nixlore.dev>
+References: <251365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251135#issuecomment-1693366300
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#issuecomment-1693366444
+X-GitHub-Login: Philipp-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> because running it on NixOS is not my use case
 
-  4 packages built:
-
-- aaxtomp3
-- deepin.dde-file-manager
-- deepin.dde-gsettings-schemas
-- mediainfo
+Out of curiosity: What's your use case then?
