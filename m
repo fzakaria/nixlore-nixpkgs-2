@@ -1,73 +1,29 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins: resolve github repository redirects
-Date: Fri, 25 Aug 2023 20:37:13 +0000
-Message-ID: <251446.patch.94bd8489e9e7@nixpkgs.nixlore.dev>
-In-Reply-To: <251446@nixpkgs.nixlore.dev>
-References: <251446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] texlive: make packages and schemes work as build inputs
+Date: Fri, 25 Aug 2023 20:39:22 +0000
+Message-ID: <251434.rc1306130654@nixpkgs.nixlore.dev>
+In-Reply-To: <251434.patch.0d615e5bcd35@nixpkgs.nixlore.dev>
+References: <251434@nixpkgs.nixlore.dev> <251434.patch.0d615e5bcd35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251446/commits/94bd8489e9e772614903855ee6be3966487c920c
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251434#discussion_r1306130654
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/generated.nix         | 24 +++++++++----------
- .../editors/vim/plugins/vim-plugin-names      |  1 +
- 2 files changed, 13 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+> @@ -202,5 +219,51 @@ let
+> [...]
+> +  # for clarity, emit error also if the package itself provides formats
+> +  disallowedAsBuildInput = hasEnabledFormats args
+> +    || lib.any (p: ! p.allowedAsBuildInput or true || p.hasHyphens or false) transitiveDeps;
+> +
+> +  # add tex folders to TEXMFAUXTREES, OSFONTDIR (for luaotfload)
+> +  dev = let container =
+> +    if disallowedAsBuildInput then
+> +      builtins.throw "The TeX Live package '${pname}' and/or its dependencies cannot be used as a build input. Please add '${pname}' to texlive.combine instead."
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 0a37596c4e4c3..fe42b61f1a6ed 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -8304,6 +8304,18 @@ final: prev:
-     meta.homepage = "https://github.com/AlphaTechnolog/pywal.nvim/";
-   };
- 
-+  quarto-nvim = buildVimPluginFrom2Nix {
-+    pname = "quarto-nvim";
-+    version = "2023-07-17";
-+    src = fetchFromGitHub {
-+      owner = "quarto-dev";
-+      repo = "quarto-nvim";
-+      rev = "35f86035e7b3846dbf168267ffe0021c3d312259";
-+      sha256 = "0a46bqca0f8rqd71kym07nn3vq4qfasw20fhi6s8gywmd658hx9k";
-+    };
-+    meta.homepage = "https://github.com/quarto-dev/quarto-nvim/";
-+  };
-+
-   quick-scope = buildVimPluginFrom2Nix {
-     pname = "quick-scope";
-     version = "2023-08-08";
-@@ -15816,18 +15828,6 @@ final: prev:
-     meta.homepage = "https://github.com/nanotee/zoxide.vim/";
-   };
- 
--  quarto-nvim = buildVimPluginFrom2Nix {
--    pname = "quarto-nvim";
--    version = "2023-07-17";
--    src = fetchFromGitHub {
--      owner = "quarto-dev";
--      repo = "quarto-nvim";
--      rev = "35f86035e7b3846dbf168267ffe0021c3d312259";
--      sha256 = "0a46bqca0f8rqd71kym07nn3vq4qfasw20fhi6s8gywmd658hx9k";
--    };
--    meta.homepage = "https://github.com/quarto-dev/quarto-nvim/";
--  };
--
-   catppuccin-nvim = buildVimPluginFrom2Nix {
-     pname = "catppuccin-nvim";
-     version = "2023-08-25";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 63bbf18f2fa59..638f22515c0fe 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -696,6 +696,7 @@ https://github.com/purescript-contrib/purescript-vim/,,
- https://github.com/python-mode/python-mode/,,
- https://github.com/vim-python/python-syntax/,,
- https://github.com/AlphaTechnolog/pywal.nvim/,,
-+https://github.com/quarto-dev/quarto-nvim/,,
- https://github.com/unblevable/quick-scope/,,
- https://github.com/stefandtw/quickfix-reflector.vim/,,
- https://github.com/dannyob/quickfixstatus/,,
+There might be valid reasons to use one of the disallowed packages as a build input, for example if one wants to use a tex engine (without a preloaded format), so failing eval for this might be a little harsh? 
+
+On the other side, such valid uses should be extremele rare, and the restriction could still be removed once such a use case emerges.
