@@ -1,77 +1,40 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fcitx5: Incorrect tray icons
-Date: Fri, 25 Aug 2023 07:41:31 +0000
-Message-ID: <251316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins.rainbow-delimiters-nvim: init at 2023-08-25
+Date: Fri, 25 Aug 2023 07:42:10 +0000
+Message-ID: <251317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251316
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251317
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Fcitx5 is displaying incorrect tray icons. 
+## Description of changes
 
-On the first startup (e.g. after restarting the `fcitx5` daemon), it will display a blank icon.
+Add vim plugin [rainbow-delimiters.nvim](https://gitlab.com/HiPhish/rainbow-delimiters.nvim).
 
-After focusing on an input field, it will display the current input method's icons, but not the one set for my system. I'm not really sure where the icons come from, but they don't even match with the default ones supplied by the repository: https://github.com/fcitx/mozc/tree/fcitx/src/data/images/unix
+## Things done
 
-### Steps To Reproduce
-With a home-manager configuration:
-```nix
-i18n.inputMethod = {
-  enabled = "fcitx5";
-  fcitx5.addons = with pkgs; [ fcitx5-mozc ];
-};
-```
-This will install `with pkgs; fcitx5-with-addons.override { addons = [ fcitx5-mozc ] }`.
-
-
-### Expected behavior
-The correct icons should be displayed.
-
-### Screenshots
-
-On the first startup (blank icon):
-
-![image](https://github.com/NixOS/nixpkgs/assets/72612857/4f4ed205-336a-4108-9c58-6619b5114c44)
-
-After focusing on an input field (non-matching icon):
-
-![image](https://github.com/NixOS/nixpkgs/assets/72612857/6a5718f1-0e78-425f-879e-35592bc80adc)
-
-
-### Additional context
-I tried putting additional `XDG_DATA_DIRS` paths in the wrapper:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/inputmethods/fcitx5/with-addons.nix
-
-Like this:
-
-```nix
-wrapProgram $out/bin/fcitx5 \
-  --prefix FCITX_ADDON_DIRS : "$out/lib/fcitx5" \
-  --suffix XDG_DATA_DIRS : "${papirus-icon-theme}/share:$out/share" \
-```
-
-But it didn't work.
-
-### Notify maintainers
-@poscat0x04 @berberman @govanify
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.45, NixOS, 23.11 (Tapir), 23.11.20230812.31a86dc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/nix/store/19baybfi9l7bgvpl2zbp6ivngmakc4h3-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/251316
+GitHub: https://github.com/NixOS/nixpkgs/pull/251317
+base-commit: ee0e020788aabb75f5fbd0d8fdce58de69e43aef
