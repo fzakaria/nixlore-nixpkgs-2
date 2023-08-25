@@ -1,40 +1,68 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffoci: init at 0.1.1
-Date: Fri, 25 Aug 2023 13:52:12 +0000
-Message-ID: <251372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoci: init at 0.1.1
+Date: Fri, 25 Aug 2023 13:52:13 +0000
+Message-ID: <251372.patch.a7502f315b9b@nixpkgs.nixlore.dev>
+In-Reply-To: <251372@nixpkgs.nixlore.dev>
+References: <251372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251372/commits/a7502f315b9bea13e42708016c7b3770ec6199d3
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package diffoci at 0.1.1
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [X] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251372
-base-commit: f91bdefdc425567347e4024ebdfa4303498fb868
+ pkgs/tools/misc/diffoci/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  4 ++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/tools/misc/diffoci/default.nix
+
+diff --git a/pkgs/tools/misc/diffoci/default.nix b/pkgs/tools/misc/diffoci/default.nix
+new file mode 100644
+index 0000000000000..5d1678a017d39
+--- /dev/null
++++ b/pkgs/tools/misc/diffoci/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "diffoci";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "reproducible-containers";
++    repo = "diffoci";
++    rev = "v${version}";
++    hash = "sha256-xmsfqlp/bosCjT83MXkA7uNlPgGYlKXOdnxVhm648zo=";
++  };
++
++  vendorHash = "sha256-w3/Je8iIT6CEusfIfGv9TAWkePY5TtOQS0rQYH92sAs=";
++
++  ldflags = [ "-s" "-w" ];
++
++  meta = with lib; {
++    description = "Diff for Docker and OCI container images";
++    homepage = "https://github.com/reproducible-containers/diffoci/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2ab613c3366c6..46c281874e0b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7374,6 +7374,10 @@ with pkgs;
+ 
+   diction = callPackage ../tools/text/diction { };
+ 
++  diffoci = callPackage ../tools/misc/diffoci {
++    buildGoModule = buildGo121Module;
++  };
++
+   diffoscope = callPackage ../tools/misc/diffoscope {
+     jdk = jdk8;
+   };
