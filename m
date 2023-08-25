@@ -1,40 +1,40 @@
-From: "hexop" <hexop@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] [Backport release-23.05] dendrite: 0.12.0 -> 0.13.2
-Date: Fri, 25 Aug 2023 21:02:42 +0000
-Message-ID: <251450@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux: 6.1.44 -> 6.1.45
+Date: Fri, 25 Aug 2023 21:02:43 +0000
+Message-ID: <251450.patch.057f623d35f7@nixpkgs.nixlore.dev>
+In-Reply-To: <251450@nixpkgs.nixlore.dev>
+References: <251450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251450/commits/057f623d35f79341df8d36d2adc657b2812d8d22
 X-GitHub-Login: hexop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update the version of dendrite in 23.05 because the last version exhibits some problems to maintain room state. Backport the changes in #251063
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 40fc15bbf7b1d0b3e3a0739d0bfe639ae993bfd5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251450
-base-commit: 237ea988eb4957beb9c43f30f0505362147a1d09
+ pkgs/os-specific/linux/kernel/linux-6.1.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-6.1.nix b/pkgs/os-specific/linux/kernel/linux-6.1.nix
+index 92692d57af03d..3b796e510a817 100644
+--- a/pkgs/os-specific/linux/kernel/linux-6.1.nix
++++ b/pkgs/os-specific/linux/kernel/linux-6.1.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "6.1.44";
++  version = "6.1.45";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = versions.pad 3 version;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
+-    sha256 = "19d1fdvdp8lc5mvlcawd8hcpzjh7pdr5gq6fczhjl20xw4gx8l9f";
++    sha256 = "14piy4cwv18a0yqp4gkrvr51z4zccyhab29n9ybxinkxdqwl68xx";
+   };
+ } // (args.argsOverride or { }))
