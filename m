@@ -1,17 +1,27 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] awscurl: init at unstable-2023-07-10
-Date: Thu, 24 Aug 2023 22:29:39 +0000
-Message-ID: <243718.r1594556679@nixpkgs.nixlore.dev>
-In-Reply-To: <243718@nixpkgs.nixlore.dev>
-References: <243718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: adapt and update to 3.0.7
+Date: Fri, 25 Aug 2023 17:22:40 +0000
+Message-ID: <243779.rc1305942025@nixpkgs.nixlore.dev>
+In-Reply-To: <243779.patch.75ce7214f11b@nixpkgs.nixlore.dev>
+References: <243779@nixpkgs.nixlore.dev> <243779.patch.75ce7214f11b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243718#pullrequestreview-1594556679
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243779#discussion_r1305942025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/games/lunar-client/default.nix b/pkgs/games/lunar-client/default.nix
+> @@ -1,45 +1,37 @@
+> [...]
+> -  };
+> -
+> -  appimageContents = appimageTools.extract {
+> -    inherit name src;
+> -  };
+> +  pname = "lunar-client";
+> +  version = "3.0.6";
+> +  name = "${pname}-${version}";
 
-Can you split your addition to the maintainer list into a separate commit?
+We should drop name as it isn't really required anymore
