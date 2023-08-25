@@ -1,19 +1,17 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-wifi-hotspot: remove TKIP usage in create_ap
-Date: Fri, 25 Aug 2023 15:10:42 +0000
-Message-ID: <251191.c1693519563@nixpkgs.nixlore.dev>
-In-Reply-To: <251191@nixpkgs.nixlore.dev>
-References: <251191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.wee-slack: 2.9.1 -> 2.10.0
+Date: Fri, 25 Aug 2023 15:13:42 +0000
+Message-ID: <251312.r1595939624@nixpkgs.nixlore.dev>
+In-Reply-To: <251312@nixpkgs.nixlore.dev>
+References: <251312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251191#issuecomment-1693519563
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251312#pullrequestreview-1595939624
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What breaks when this patch isn't applied?
+Approved.
 
-Most likely hostapd will not start. Since this is generally an issue with linux-wifi-hotspot I've opened https://github.com/lakinduakash/linux-wifi-hotspot/pull/342 to track this upstream.
-
-@ARizzo35 can you update this to use `patches = [(fetchpatch {...})]` to pull this in?
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
