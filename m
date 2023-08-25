@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fonttools: 4.38.0 -> 4.43.1
-Date: Fri, 25 Aug 2023 14:38:06 +0000
-Message-ID: <251054.c1693467487@nixpkgs.nixlore.dev>
-In-Reply-To: <251054@nixpkgs.nixlore.dev>
-References: <251054@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ethernet:_3.0.0_=E2=86=92_3.2.0?=
+Date: Fri, 25 Aug 2023 14:48:04 +0000
+Message-ID: <251022.r1595894810@nixpkgs.nixlore.dev>
+In-Reply-To: <251022@nixpkgs.nixlore.dev>
+References: <251022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251054#issuecomment-1693467487
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251022#pullrequestreview-1595894810
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I had a look into it. They seem to have updated a lot of their tests when they last bumped fonttools from 4.39 to 4.42
+Approved.
+
+Reviewed-by: asymmetric <asymmetric@users.noreply.github.com>
