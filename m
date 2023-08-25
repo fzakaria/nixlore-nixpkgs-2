@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.exchangelib: 5.0.3 -> 5.1.0
-Date: Fri, 25 Aug 2023 11:32:11 +0000
-Message-ID: <251330.merged.1692963131@nixpkgs.nixlore.dev>
-In-Reply-To: <251330@nixpkgs.nixlore.dev>
-References: <251330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.8.0 -> 23.8.1
+Date: Fri, 25 Aug 2023 11:36:06 +0000
+Message-ID: <251343.r1595508857@nixpkgs.nixlore.dev>
+In-Reply-To: <251343@nixpkgs.nixlore.dev>
+References: <251343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251330
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251343#pullrequestreview-1595508857
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30006c19f0fc02cfcde1530ea6f428ccedf7b1e9.
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
