@@ -1,43 +1,48 @@
 From: "Hans Baier" <hansfbaier@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.fasm: init at 0.0.2.post100
-Date: Fri, 25 Aug 2023 09:00:08 +0000
-Message-ID: <251333.patch.46979f197bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] apply review notes by Fabian Affolter
+Date: Fri, 25 Aug 2023 09:00:09 +0000
+Message-ID: <251333.patch.7053e334d26a@nixpkgs.nixlore.dev>
 In-Reply-To: <251333@nixpkgs.nixlore.dev>
 References: <251333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251333/commits/46979f197bd8e55f8f8852b82f9545aa47ae0014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251333/commits/7053e334d26a4791e1eac73eec835819996232b2
 X-GitHub-Login: hansfbaier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
 ---
- .../python-modules/fasm/default.nix            | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
- create mode 100644 pkgs/development/python-modules/fasm/default.nix
+ pkgs/development/python-modules/fasm/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fasm/default.nix b/pkgs/development/python-modules/fasm/default.nix
-new file mode 100644
-index 0000000000000..9c49a2f45e567
---- /dev/null
+index 9c49a2f45e567..bdf7a3dc2ad75 100644
+--- a/pkgs/development/python-modules/fasm/default.nix
 +++ b/pkgs/development/python-modules/fasm/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, buildPythonPackage, fetchPypi }:
+@@ -1,8 +1,14 @@
+-{ lib, buildPythonPackage, fetchPypi }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
+ 
+ buildPythonPackage rec {
+   pname = "fasm";
+   version = "0.0.2.post100";
++  format = "setuptools";
 +
-+buildPythonPackage rec {
-+  pname = "fasm";
-+  version = "0.0.2.post100";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "3b840a6b1184b5f1568635b1adab28147947522707d41ceba02d5ed0a0877279";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/chipsalliance/fasm/";
-+    description = "FPGA Assembly (FASM) Parser and Generator ";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ hansfbaier ];
-+  };
-+}
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -11,7 +17,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/chipsalliance/fasm/";
+-    description = "FPGA Assembly (FASM) Parser and Generator ";
++    description = "FPGA Assembly (FASM) Parser and Generator";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ hansfbaier ];
+   };
