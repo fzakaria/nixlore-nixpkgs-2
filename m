@@ -1,43 +1,27 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fish does not include `config.environment.variables` in non-login shells
-Date: Fri, 25 Aug 2023 13:00:51 +0000
-Message-ID: <251362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarr: 2.3 -> 2.4
+Date: Fri, 25 Aug 2023 13:01:54 +0000
+Message-ID: <251350.rc1305631847@nixpkgs.nixlore.dev>
+In-Reply-To: <251350.rc1305609367@nixpkgs.nixlore.dev>
+References: <251350@nixpkgs.nixlore.dev> <251350.rc1305609367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251362
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251350#discussion_r1305631847
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When spawning a non-login shell `fish -c "status"` AND `programs.fish.useBabelfish = false;` (the default), attributes in `config.environment.variables` are not set. I discovered this with `nix-ld`, but any environment variables work.
+> diff --git a/pkgs/applications/networking/feedreaders/yarr/default.nix b/pkgs/applications/networking/feedreaders/yarr/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+>      repo = "yarr";
+>      rev = "v${version}";
+> -    hash = "sha256-LW0crWdxS6zcY5rxR0F2FLDYy9Ph2ZKyB/5VFVss+tA=";
+> +    hash = "sha256-ZMQ+IX8dZuxyxQhD/eWAe4bGGCVcaCeVgF+Wqs79G+k=";
+>    };
+>  
+> -  vendorHash = "sha256-yXnoibqa0+lHhX3I687thGgasaVeNiHpGFmtEnH7oWY=";
+> +  vendorHash = null;
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set environment variables with `config.environment.variables = { FOO = "bar"; };`
-2. Print the values from a new non-login shell with `fish -c "echo \$FOO"`
-
-### Expected behavior
-Environment variables should be added to all shells, login or not, regardless of whether `babelfish` is used.
-
-### Notify maintainers
-
-Maintainers: @cole-h @rapenne-s @winterqt 
-Possibly relevant change: @kevingriffin 
-
-### Metadata
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.11, NixOS, 23.11 (Tapir), 23.11pre517472.b85ed9dcbf18`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251362
+Okay, then I'll merge this!
