@@ -1,68 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.types-html5lib: init at 1.1.11.15
-Date: Fri, 25 Aug 2023 16:34:26 +0000
-Message-ID: <251403.patch.019f208adadf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.types-beautifulsoup4: init at 4.12.0.6
+Date: Fri, 25 Aug 2023 16:34:27 +0000
+Message-ID: <251403.patch.32b62b08e9b9@nixpkgs.nixlore.dev>
 In-Reply-To: <251403@nixpkgs.nixlore.dev>
 References: <251403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251403/commits/019f208adadf47e23c57e50d0de4c07d6f804369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251403/commits/32b62b08e9b9d15c78c09c63299141c9116460e0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-html5lib/default.nix | 29 +++++++++++++++++++
+ .../types-beautifulsoup4/default.nix          | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-html5lib/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-beautifulsoup4/default.nix
 
-diff --git a/pkgs/development/python-modules/types-html5lib/default.nix b/pkgs/development/python-modules/types-html5lib/default.nix
+diff --git a/pkgs/development/python-modules/types-beautifulsoup4/default.nix b/pkgs/development/python-modules/types-beautifulsoup4/default.nix
 new file mode 100644
-index 0000000000000..843b1a108c851
+index 0000000000000..00ebb5123e3ce
 --- /dev/null
-+++ b/pkgs/development/python-modules/types-html5lib/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/types-beautifulsoup4/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, types-html5lib
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "types-html5lib";
-+  version = "1.1.11.15";
++  pname = "types-beautifulsoup4";
++  version = "4.12.0.6";
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-gOGiBi0io6/+XCjZfaML/786B205PID8bxZxIWwb1JI=";
++    hash = "sha256-BFqyhdPlQBhuFhM2EvQ/Z+MfkQ5tdXiQa0OgrY+BE0c=";
 +  };
++
++  propagatedBuildInputs = [
++    types-html5lib
++  ];
 +
 +  # Module has no tests
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "html5lib-stubs"
++    "bs4-stubs"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Typing stubs for html5lib";
-+    homepage = "https://pypi.org/project/types-html5lib/";
++    description = "Typing stubs for beautifulsoup4";
++    homepage = "https://pypi.org/project/types-beautifulsoup4/";
 +    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36c7f74c66142..85dc72eb0fb70 100644
+index 85dc72eb0fb70..09bdb2475da6e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13134,6 +13134,8 @@ self: super: with self; {
+@@ -13118,6 +13118,8 @@ self: super: with self; {
  
-   types-futures = callPackage ../development/python-modules/types-futures { };
+   types-appdirs = callPackage ../development/python-modules/types-appdirs { };
  
-+  types-html5lib = callPackage ../development/python-modules/types-html5lib { };
++  types-beautifulsoup4 = callPackage ../development/python-modules/types-beautifulsoup4 { };
 +
-   types-ipaddress = callPackage ../development/python-modules/types-ipaddress { };
+   types-colorama = callPackage ../development/python-modules/types-colorama { };
  
-   types-mock = callPackage ../development/python-modules/types-mock { };
+   types-dateutil = callPackage ../development/python-modules/types-dateutil { };
