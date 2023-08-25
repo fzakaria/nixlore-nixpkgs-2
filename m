@@ -1,30 +1,19 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobble: init at 1.3
-Date: Fri, 25 Aug 2023 09:32:17 +0000
-Message-ID: <251335.rc1305429025@nixpkgs.nixlore.dev>
-In-Reply-To: <251335.patch.77f65ff563d2@nixpkgs.nixlore.dev>
-References: <251335@nixpkgs.nixlore.dev> <251335.patch.77f65ff563d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.2.0 -> 1.2.1
+Date: Fri, 25 Aug 2023 09:32:39 +0000
+Message-ID: <251213.c1693069718@nixpkgs.nixlore.dev>
+In-Reply-To: <251213@nixpkgs.nixlore.dev>
+References: <251213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251335#discussion_r1305429025
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251213#issuecomment-1693069718
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/gobble/default.nix b/pkgs/tools/X11/gobble/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  pname = "gobble";
-> +  version = "1.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "EmperorPenguin18";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-g4154Axvjp9jbE0lvMeNGM+v2UxkAsZqt9kPv5bhVK8=";
+Result of `nixpkgs-review pr 251213` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is preferred now AFAIK, but not a blocking concern.
-```suggestion
-    hash = "sha256-g4154Axvjp9jbE0lvMeNGM+v2UxkAsZqt9kPv5bhVK8=";
-```
+  1 package built:
+
+- xournalpp
