@@ -1,19 +1,15 @@
-From: "matrss" <matrss@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yash: 2.54 -> 2.55
-Date: Fri, 25 Aug 2023 17:42:19 +0000
-Message-ID: <251361.r1596216276@nixpkgs.nixlore.dev>
-In-Reply-To: <251361@nixpkgs.nixlore.dev>
-References: <251361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacsWithPackages: fix logic of adding EMACSNATIVELOADPATH
+Date: Fri, 25 Aug 2023 17:42:21 +0000
+Message-ID: <251285.merged.1692985341@nixpkgs.nixlore.dev>
+In-Reply-To: <251285@nixpkgs.nixlore.dev>
+References: <251285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251361#pullrequestreview-1596216276
-X-GitHub-Login: matrss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251285
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Build works (x86_64-linux) and the binary starts fine.
-
-Reviewed-by: matrss <matrss@users.noreply.github.com>
+Merged into master as 3e025f13938264d3e9ba1ae443485100a674985a.
