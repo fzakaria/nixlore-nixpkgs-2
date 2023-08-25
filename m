@@ -1,74 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.events: 0.4 -> 0.5
-Date: Fri, 25 Aug 2023 07:09:43 +0000
-Message-ID: <251310.patch.183d3269e857@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.pysnooz: add changelog to meta
+Date: Fri, 25 Aug 2023 07:09:44 +0000
+Message-ID: <251310.patch.de5fe4bdb635@nixpkgs.nixlore.dev>
 In-Reply-To: <251310@nixpkgs.nixlore.dev>
 References: <251310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251310/commits/183d3269e8575f84c3cc7c6e928c5bc0c17df49c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251310/commits/de5fe4bdb635d9616a3bdbc2fd924735443a6420
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyeve/events/compare/refs/tags/v0.4...v0.5
-
-Changelog: https://github.com/pyeve/events/blob/v0.5/CHANGES
 ---
- .../python-modules/events/default.nix         | 38 +++++++++++++++----
- 1 file changed, 31 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/pysnooz/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/events/default.nix b/pkgs/development/python-modules/events/default.nix
-index 6fe355d9c4d8f..f4e9dcd250f0f 100644
---- a/pkgs/development/python-modules/events/default.nix
-+++ b/pkgs/development/python-modules/events/default.nix
-@@ -1,17 +1,41 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
--  pname = "Events";
--  version = "0.4";
-+  pname = "events";
-+  version = "0.5";
-+  format = "setuptools";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "01d9dd2a061f908d74a89fa5c8f07baa694f02a2a5974983663faaf7a97180f5";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "pyeve";
-+    repo = "events";
+diff --git a/pkgs/development/python-modules/pysnooz/default.nix b/pkgs/development/python-modules/pysnooz/default.nix
+index 24868e7a6b623..b3b358adb00f9 100644
+--- a/pkgs/development/python-modules/pysnooz/default.nix
++++ b/pkgs/development/python-modules/pysnooz/default.nix
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "AustinBrunkhorst";
+     repo = pname;
+-    rev = "v${version}";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-GGhIKHbJ31IN0Uoe689X9V/MZvtseE47qx2CmM4MYUs=";
+     hash = "sha256-X7RjI4KytJI9raHAJHLygV3J4zHKuHk8Kq+3JfktPeg=";
    };
  
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "events"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "events/tests/tests.py"
-+  ];
-+
+@@ -62,6 +62,7 @@ buildPythonPackage rec {
    meta = with lib; {
--    homepage = "https://events.readthedocs.org";
-     description = "Bringing the elegance of C# EventHanlder to Python";
-+    homepage = "https://events.readthedocs.org";
-+    changelog = "https://github.com/pyeve/events/blob/v0.5/CHANGES";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
+     description = "Library to control SNOOZ white noise machines";
+     homepage = "https://github.com/AustinBrunkhorst/pysnooz";
++    changelog = "https://github.com/AustinBrunkhorst/pysnooz/blob/v${version}/CHANGELOG.md";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
    };
- }
