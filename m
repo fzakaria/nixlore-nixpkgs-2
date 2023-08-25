@@ -1,21 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: remove assumption of exactly two cross stages
-Date: Fri, 25 Aug 2023 18:56:17 +0000
-Message-ID: <251299.c1693800739@nixpkgs.nixlore.dev>
-In-Reply-To: <251299@nixpkgs.nixlore.dev>
-References: <251299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioaseko: 0.0.2 -> 0.1.0
+Date: Fri, 25 Aug 2023 18:57:01 +0000
+Message-ID: <251428.c1693801474@nixpkgs.nixlore.dev>
+In-Reply-To: <251428@nixpkgs.nixlore.dev>
+References: <251428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251299#issuecomment-1693800739
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251428#issuecomment-1693801474
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- `nix-diff $(nix eval --raw ".?rev=$(git merge-base master HEAD)#pkgsCross.aarch64-multiplatform.sway.drvPath") $(nix eval --raw ".#pkgsCross.aarch64-multiplatform.sway.drvPath")`
- 
-`nix-diff $(nix eval --raw ".?rev=$(git merge-base master HEAD)#pkgsCross.aarch64-multiplatform.python3Packages.cryptography.drvPath") $(nix eval --raw ".#pkgsCross.aarch64-multiplatform.python3Packages.cryptography.drvPath")`
+Result of `nixpkgs-review pr 251428` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nix-diff $(nix eval --raw ".?rev=$(git merge-base master HEAD)#pkgsCross.aarch64-multiplatform.rmlint.drvPath") $(nix eval --raw ".#pkgsCross.aarch64-multiplatform.rmlint.drvPath")`
+  6 packages built:
 
-no eval changes, gobject-introspection not broken.
+- home-assistant-component-tests.aseko_pool_live
+- home-assistant-component-tests.version
+- python310Packages.aioaseko
+- python310Packages.aioaseko.dist
+- python311Packages.aioaseko
+- python311Packages.aioaseko.dist
