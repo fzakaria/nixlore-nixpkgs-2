@@ -1,29 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [RFC 140] Simple package paths, part 1a: Checking tool
-Date: Fri, 25 Aug 2023 14:24:41 +0000
-Message-ID: <250885.rc1305732114@nixpkgs.nixlore.dev>
-In-Reply-To: <250885.rc1305523163@nixpkgs.nixlore.dev>
-References: <250885@nixpkgs.nixlore.dev> <250885.rc1305523163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [pre-RFC] maintainer-list: add raitobezarius supportedArchitecture
+Date: Fri, 25 Aug 2023 14:37:28 +0000
+Message-ID: <251008.c1693466575@nixpkgs.nixlore.dev>
+In-Reply-To: <251008@nixpkgs.nixlore.dev>
+References: <251008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250885#discussion_r1305732114
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251008#issuecomment-1693466575
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/by-name/src/eval.rs b/pkgs/test/by-name/src/eval.rs
-> @@ -0,0 +1,114 @@
-> [...]
-> +                if let Some(call_package_file) = &attribute_info.call_package_file {
-> +                    &absolute_package_file == call_package_file
-> +                } else {
-> +                    false
-> +                };
-> +
-> +            if !is_expected_file {
-> +                writer.write(&format!(
+Now that we kind of agree on the intents and goals, I think, we need to discuss how to enrich the existing data.
 
-This could be a future goal, but for now I'd like to keep it internal without a stable API, as [indicated in the RFC](https://github.com/NixOS/rfcs/blob/master/rfcs/0140-simple-package-paths.md#pr-1-the-directory-structure).
+My idea is that we will have folks who won't be able to declare their "primary/available" architectures, therefore, we will have a period of incomplete metadata. Though, we need to coordinate pinging everyone to add their metadata somehow.
 
-Note that I do describe the current API of the tool in [the readme](https://github.com/tweag/nixpkgs/tree/spp-1a/pkgs/test/by-name#api) (intended for CI), while mentioning that it may change over time.
+I believe we only need to design the way to add yourself in the lists, I don't know if we want to have denormalized or normalized lists for that, e.g. a list of maintainers per platform primary/available, a maintainer that contains a list of architectures. Open to ideas here.
+
+Once we get the design right, fix the type checking, add a script to know who is missing for the metadata (i.e. a maintainer with no primary platform), we can have a mergeable prototype IMHO?
+
+Then, I would suggest we can open up work on exploiting the metadata, be it for ZHF, or our own PR automation, etc.
+
+Would this plan make sense to you, folks?
