@@ -1,21 +1,18 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tracking issue: mesa on darwin
-Date: Thu, 24 Aug 2023 23:36:39 +0000
-Message-ID: <233265.c1692547513@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 06:03:46 +0000
+Message-ID: <233265.c1692813146@nixpkgs.nixlore.dev>
 In-Reply-To: <233265@nixpkgs.nixlore.dev>
 References: <233265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233265#issuecomment-1692547513
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233265#issuecomment-1692813146
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those packages don’t require Mesa. They support Darwin upstream and should be able to link against the system OpenGL.framework. I was able to build moderngl and pyglet but not screeninfo using the patch I linked in my previous reply. See below for details.
+I see, thank you for the explanation. I'd be willing to try and turn this into a less hacky solution that is fit to be merged.
+My approach would be to split libGL into two platform-specific packages and one meta-package that automatically chooses the correct version depending on host-platform, and mention that in the description of the meta-package. I think that would prevent confusion about different versions when searching on search.nixos.org.
 
-Note: Darwin was added to `meta.platforms` and removed from `meta.broken` as necessary.
-
-* moderngl: Make libGLX conditional on platform. Add the ApplicationsServices framework to the `buildInputs` of glcontext (a dependency) and make libGLX conditional.
-* pyglet: Modify `load_library` to be appropriate for Darwin.
-* screeninfo: Requires Cython, but it won’t build once that’s added to `buildInputs` on Darwin because it also requires pyobjc-framework-Cocoa (see #101360 and #105156).
+If you'd rather make these changes yourself (which honestly might be quicker), I'd be happy to review and test them.
