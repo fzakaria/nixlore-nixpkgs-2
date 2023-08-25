@@ -1,17 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password: 2.19.0 -> 2.20.0
-Date: Fri, 25 Aug 2023 13:23:50 +0000
-Message-ID: <251266.r1595725718@nixpkgs.nixlore.dev>
-In-Reply-To: <251266@nixpkgs.nixlore.dev>
-References: <251266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark: init at unstable-2023-08-22
+Date: Fri, 25 Aug 2023 13:25:02 +0000
+Message-ID: <251208.rc1305657667@nixpkgs.nixlore.dev>
+In-Reply-To: <251208.rc1304901022@nixpkgs.nixlore.dev>
+References: <251208@nixpkgs.nixlore.dev> <251208.rc1304901022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251266#pullrequestreview-1595725718
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251208#discussion_r1305657667
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/audio/bark/default.nix b/pkgs/tools/audio/bark/default.nix
+> @@ -0,0 +1,29 @@
+> +{ rustPlatform
+> +, fetchFromGitHub
+> +, lib
+> +, pkg-config
+> +, alsa-lib
+> +, speexdsp
+> +}:
+> +rustPlatform.buildRustPackage {
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Heh. 
+
+So am I changing this or not? :-)
+
+It passes `nixpkgs-fmt` ;)
