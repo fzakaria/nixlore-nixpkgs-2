@@ -1,40 +1,45 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] emacs: improve doc
-Date: Fri, 25 Aug 2023 03:24:41 +0000
-Message-ID: <251284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/emacs: replace emacs with Emacs in the doc
+Date: Fri, 25 Aug 2023 03:24:42 +0000
+Message-ID: <251284.patch.2d763ef5c4aa@nixpkgs.nixlore.dev>
+In-Reply-To: <251284@nixpkgs.nixlore.dev>
+References: <251284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251284/commits/2d763ef5c4aa945df97dcef3299ed92856c68017
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See the commit messages for more information.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251284
-base-commit: 49f27ea2ca246ac91dbb83139fa6b4e24cb37469
+ nixos/modules/services/editors/emacs.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/editors/emacs.md b/nixos/modules/services/editors/emacs.md
+index 72364b295144a..2fe25f5e3f43c 100644
+--- a/nixos/modules/services/editors/emacs.md
++++ b/nixos/modules/services/editors/emacs.md
+@@ -286,11 +286,11 @@ The server should now be ready to serve Emacs clients.
+ 
+ ### Starting the client {#module-services-emacs-starting-client}
+ 
+-Ensure that the emacs server is enabled, either by customizing the
++Ensure that the Emacs server is enabled, either by customizing the
+ {var}`server-mode` variable, or by adding
+ `(server-start)` to {file}`~/.emacs`.
+ 
+-To connect to the emacs daemon, run one of the following:
++To connect to the Emacs daemon, run one of the following:
+ ```
+ emacsclient FILENAME
+ emacsclient --create-frame  # opens a new frame (window)
+@@ -356,7 +356,7 @@ startup:
+ ```
+ :::
+ 
+-After the declarative emacs package configuration has been tested,
++After the declarative Emacs package configuration has been tested,
+ previously downloaded packages can be cleaned up by removing
+ {file}`~/.emacs.d/elpa` (do make a backup first, in case you
+ forgot a package).
