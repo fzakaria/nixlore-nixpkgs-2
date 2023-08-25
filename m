@@ -1,23 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
-Date: Fri, 25 Aug 2023 17:34:14 +0000
-Message-ID: <244694.rc1305953133@nixpkgs.nixlore.dev>
-In-Reply-To: <244694.rc1275546236@nixpkgs.nixlore.dev>
-References: <244694@nixpkgs.nixlore.dev> <244694.rc1275546236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hedgedoc: refactor to reduce option count
+Date: Fri, 25 Aug 2023 17:49:13 +0000
+Message-ID: <244941.rc1305969510@nixpkgs.nixlore.dev>
+In-Reply-To: <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
+References: <244941@nixpkgs.nixlore.dev> <244941.patch.abe468822f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#discussion_r1305953133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244941#discussion_r1305969510
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/knxd/default.nix b/pkgs/servers/knxd/default.nix
-> @@ -0,0 +1,49 @@
-> +{ lib, stdenv, fetchFromGitHub, buildPackages
-> +, autoreconfHook, pkg-config, indent, perl
-> +, argp-standalone, fmt, libev
-> +, withSystemd ? stdenv.isLinux, systemd
-> +, withUsb ? stdenv.isLinux, libusb1
+> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+> @@ -1,998 +1,197 @@
+> [...]
+> +  inherit (lib) mkOption types mdDoc literalExpression;
+>  
+>    cfg = config.services.hedgedoc;
+>  
+>    # 21.03 will not be an official release - it was instead 21.05.  This
+>    # versionAtLeast statement remains set to 21.03 for backwards compatibility.
+>    # See https://github.com/NixOS/nixpkgs/pull/108899 and
+>    # https://github.com/NixOS/rfcs/blob/master/rfcs/0080-nixos-release-schedule.md.
 
-not sure if we should just make depended on linux
+We should drop this compatibility to make sure we don't need to support it after the migration
