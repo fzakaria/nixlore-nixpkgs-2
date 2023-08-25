@@ -1,15 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openxray: 1144-december-2021-rc1 -> 2188-november-2023-rc1
-Date: Fri, 25 Aug 2023 13:11:45 +0000
-Message-ID: <244426.c1693341673@nixpkgs.nixlore.dev>
-In-Reply-To: <244426@nixpkgs.nixlore.dev>
-References: <244426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: Add VM image and server support for QEMU VMs
+Date: Fri, 25 Aug 2023 13:56:23 +0000
+Message-ID: <244093.r1595790047@nixpkgs.nixlore.dev>
+In-Reply-To: <244093@nixpkgs.nixlore.dev>
+References: <244093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244426#issuecomment-1693341673
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244093#pullrequestreview-1595790047
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Xottab-DUTY Thanks for the notice! I'll try bumping to that.
+Approved.
+
+LGTM
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
