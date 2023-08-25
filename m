@@ -1,17 +1,15 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ethernet:_3.0.0_=E2=86=92_3.2.0?=
-Date: Fri, 25 Aug 2023 14:50:23 +0000
-Message-ID: <251022.r1595899406@nixpkgs.nixlore.dev>
-In-Reply-To: <251022@nixpkgs.nixlore.dev>
-References: <251022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nccl: 2.16.5-1 -> 2.18.3-1
+Date: Fri, 25 Aug 2023 14:53:56 +0000
+Message-ID: <250888.c1693496208@nixpkgs.nixlore.dev>
+In-Reply-To: <250888@nixpkgs.nixlore.dev>
+References: <250888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251022#pullrequestreview-1595899406
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250888#issuecomment-1693496208
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The `→` is what caused the change not to be picked up by OfBorg. Would you mind editing the commit message?
+I’m going to merge this and then make a separate PR for the other version bump. Hopefully also make an update script so a bot will pick it up.
