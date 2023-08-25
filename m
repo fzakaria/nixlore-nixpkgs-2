@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] terraform-providers.helm: 2.10.1 -> 2.11.0
-Date: Fri, 25 Aug 2023 03:47:12 +0000
-Message-ID: <251286.patch.8c3319d9afef@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] terraform-providers.lxd: 1.10.1 -> 1.10.2
+Date: Fri, 25 Aug 2023 03:47:13 +0000
+Message-ID: <251286.patch.05bcd579680d@nixpkgs.nixlore.dev>
 In-Reply-To: <251286@nixpkgs.nixlore.dev>
 References: <251286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251286/commits/8c3319d9afefa7da284f0835a084fd4212c6d226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251286/commits/05bcd579680d48379a64920f9a3b27cb6d665408
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 707fc101175a9..cbb8fd06bc464 100644
+index cbb8fd06bc464..abf561ed1b87e 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -510,11 +510,11 @@
-     "vendorHash": "sha256-r8njRjQGYESeHuD8pF6rRUe1j2VVMwoDITFi2StC5bk="
+@@ -709,13 +709,13 @@
+     "vendorHash": "sha256-ZjS40Xc8y2UBPn4rX3EgRoSapRvMEeVMGZE6z9tpsAQ="
    },
-   "helm": {
--    "hash": "sha256-mGrQ5YKNsv1+Vkan5ohMXnTYofhCQPuTFjemXF/g+tA=",
-+    "hash": "sha256-pgV1xXhg8WIyF4RhJwAenTI6eAmtINveO8zqrKzLajQ=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/helm",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-helm",
--    "rev": "v2.10.1",
-+    "rev": "v2.11.0",
+   "lxd": {
+-    "hash": "sha256-mZ2ptpgpyNXZAS19MVxOq3cfmSjTJvTP60fbpEgk6kE=",
++    "hash": "sha256-0/nIdfCsmPaUkGkSkmWWioc6RZGTb0XWtvprjuDg2gU=",
+     "homepage": "https://registry.terraform.io/providers/terraform-lxd/lxd",
+     "owner": "terraform-lxd",
+     "repo": "terraform-provider-lxd",
+-    "rev": "v1.10.1",
++    "rev": "v1.10.2",
      "spdx": "MPL-2.0",
-     "vendorHash": "sha256-a80+gjjoFOKI96pUMvTMyM90F5oCb1Ime8hPQcFedFE="
+-    "vendorHash": "sha256-zGVatrMqYsbGahEGJ/Gt9ub76R49m7RbLLs2XeKwQJw="
++    "vendorHash": "sha256-DMOyP8BX1502a+Hd7rwhpV2/nT0ECFKmKDPtWE6o0IM="
    },
+   "mailgun": {
+     "hash": "sha256-r1E2Y5JRu77T29ebUNTXUEypnrsfYYbBhvpKZGt5T9w=",
