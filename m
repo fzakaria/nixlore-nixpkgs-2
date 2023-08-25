@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [RFC 140] Simple package paths, part 1a: Checking tool
-Date: Fri, 25 Aug 2023 16:48:31 +0000
-Message-ID: <250885.rc1305908215@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 16:48:59 +0000
+Message-ID: <250885.rc1305908863@nixpkgs.nixlore.dev>
 In-Reply-To: <250885.rc1305521718@nixpkgs.nixlore.dev>
 References: <250885@nixpkgs.nixlore.dev> <250885.rc1305521718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250885#discussion_r1305908215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250885#discussion_r1305908863
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                if let Some(call_package_file) = &attribute_info.call_package_file {
 > +                    &absolute_package_file == call_package_file
 
-if you have autoderef, it's comparing `X` in the end, but better safe than sorry in expressing what you really intend for
+(also it's useless to have `*&X == *Y` rather than `X == *Y` :P)
