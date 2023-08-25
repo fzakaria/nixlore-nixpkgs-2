@@ -1,23 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stm32cubemx: 6.8.1 -> 6.9.1
-Date: Fri, 25 Aug 2023 14:40:08 +0000
-Message-ID: <250527.c1693470467@nixpkgs.nixlore.dev>
-In-Reply-To: <250527@nixpkgs.nixlore.dev>
-References: <250527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdiff-backup: 2.0.5 -> 2.2.5
+Date: Fri, 25 Aug 2023 16:13:29 +0000
+Message-ID: <250370.rc1305871654@nixpkgs.nixlore.dev>
+In-Reply-To: <250370.patch.200009610a4a@nixpkgs.nixlore.dev>
+References: <250370@nixpkgs.nixlore.dev> <250370.patch.200009610a4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250527#issuecomment-1693470467
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250370#discussion_r1305871654
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here's a few commits I found quickly
+> diff --git a/pkgs/tools/backup/rdiff-backup/default.nix b/pkgs/tools/backup/rdiff-backup/default.nix
+> @@ -1,36 +1,34 @@
+> [...]
+> -  postPatch = ''
+> -    substituteInPlace src/rdiff_backup/Globals.py \
+> -      --replace 'version = "DEV"' 'version = "${version}"'
+> -  '';
+> +    buildInputs = [librsync];
+>  
+> -  buildInputs = [ librsync ];
+> +    nativeBuildInputs = with pypkgs; [setuptools-scm pyyaml];
 
-Based on this sample, I think they were small slips. Usually people look at the code more than to the commit history.
-
-> I didn't know this existed.
-
-No problem. The [Contributing Guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) file was rewritten very recently, and some sections were reworked. Maybe the section linking to `meta` attrs was removed.
-
-I will take care of this.
+`pyyaml` is only needed in `propagatedBuildInputs`.
+```suggestion
+    nativeBuildInputs = with pypkgs; [setuptools-scm];
+```
