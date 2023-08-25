@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-runner: 2.307.1 -> 2.308.0
-Date: Fri, 25 Aug 2023 01:54:39 +0000
-Message-ID: <249103.r1594698625@nixpkgs.nixlore.dev>
-In-Reply-To: <249103@nixpkgs.nixlore.dev>
-References: <249103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 1.12.1 -> 1.13.0
+Date: Fri, 25 Aug 2023 02:17:39 +0000
+Message-ID: <249056.c1692659589@nixpkgs.nixlore.dev>
+In-Reply-To: <249056@nixpkgs.nixlore.dev>
+References: <249056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249103#pullrequestreview-1594698625
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249056#issuecomment-1692659589
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+ping @gilice for another review.
