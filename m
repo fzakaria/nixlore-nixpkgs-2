@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mainsail: 2.6.2 -> 2.7.1
-Date: Fri, 25 Aug 2023 09:44:12 +0000
-Message-ID: <251216.merged.1692956652@nixpkgs.nixlore.dev>
-In-Reply-To: <251216@nixpkgs.nixlore.dev>
-References: <251216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobble: init at 1.3
+Date: Fri, 25 Aug 2023 09:54:54 +0000
+Message-ID: <251335.rc1305455029@nixpkgs.nixlore.dev>
+In-Reply-To: <251335.rc1305429025@nixpkgs.nixlore.dev>
+References: <251335@nixpkgs.nixlore.dev> <251335.rc1305429025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251216
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251335#discussion_r1305455029
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 051a788d7ca709803e77f4d292efa186714fd7c8.
+> diff --git a/pkgs/tools/X11/gobble/default.nix b/pkgs/tools/X11/gobble/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  pname = "gobble";
+> +  version = "1.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "EmperorPenguin18";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-g4154Axvjp9jbE0lvMeNGM+v2UxkAsZqt9kPv5bhVK8=";
+
+how about `cargoHash` vs. `cargoSha256`?
