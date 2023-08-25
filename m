@@ -1,21 +1,46 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: fix build
-Date: Fri, 25 Aug 2023 06:22:46 +0000
-Message-ID: <251132.c1692830099@nixpkgs.nixlore.dev>
-In-Reply-To: <251132@nixpkgs.nixlore.dev>
-References: <251132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] act: 0.2.45 -> 0.2.49
+Date: Fri, 25 Aug 2023 06:23:46 +0000
+Message-ID: <251303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251132#issuecomment-1692830099
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251303
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After that latest merge of staging-next, got it. I wasn't on the latest commit.
+(cherry picked from commit cc9aeeb518c246f1afff9af986ac34900003eea8)
 
-I've looked a bit at the build process of onnxruntime and it's intense.
-They are on protobuf 21, and the compilation will fail trying any tricks to get a different version.
-I'd love to be proven wrong here, but I'm guessing we have to wait until onnxruntime updates their dependencies.
+## Description of changes
 
-I think we can merge the pybind11 addition in the meantime. It doesn't fix the build completely, but it will be required in the future no matter what.
+original pr: https://github.com/NixOS/nixpkgs/pull/247467
+
+rationale:
+
+act on nixos-23.05 right now for many if not all users would be broken due to https://github.com/nektos/act/issues/1908. https://github.com/nektos/act/releases/tag/v0.2.49 fixed this.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251303
+base-commit: 0e60379120bcabc5dcfa943eed4bd2cb74376c59
