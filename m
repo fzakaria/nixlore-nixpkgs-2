@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grpc: fix build on darwin-x86_64
-Date: Fri, 25 Aug 2023 01:03:33 +0000
-Message-ID: <249249.closed.1692925413@nixpkgs.nixlore.dev>
-In-Reply-To: <249249@nixpkgs.nixlore.dev>
-References: <249249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-runner: 2.307.1 -> 2.308.0
+Date: Fri, 25 Aug 2023 01:54:39 +0000
+Message-ID: <249103.r1594698625@nixpkgs.nixlore.dev>
+In-Reply-To: <249103@nixpkgs.nixlore.dev>
+References: <249103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249249
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249103#pullrequestreview-1594698625
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>
