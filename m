@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarr: 2.3 -> 2.4
-Date: Fri, 25 Aug 2023 12:58:05 +0000
-Message-ID: <251350.rc1305626732@nixpkgs.nixlore.dev>
-In-Reply-To: <251350.rc1305609367@nixpkgs.nixlore.dev>
-References: <251350@nixpkgs.nixlore.dev> <251350.rc1305609367@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxml2:_2.11.4_=E2=86=92_2.11.5?=
+Date: Fri, 25 Aug 2023 12:58:49 +0000
+Message-ID: <251358.c1693320367@nixpkgs.nixlore.dev>
+In-Reply-To: <251358@nixpkgs.nixlore.dev>
+References: <251358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251350#discussion_r1305626732
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251358#issuecomment-1693320367
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/yarr/default.nix b/pkgs/applications/networking/feedreaders/yarr/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
->      repo = "yarr";
->      rev = "v${version}";
-> -    hash = "sha256-LW0crWdxS6zcY5rxR0F2FLDYy9Ph2ZKyB/5VFVss+tA=";
-> +    hash = "sha256-ZMQ+IX8dZuxyxQhD/eWAe4bGGCVcaCeVgF+Wqs79G+k=";
->    };
->  
-> -  vendorHash = "sha256-yXnoibqa0+lHhX3I687thGgasaVeNiHpGFmtEnH7oWY=";
-> +  vendorHash = null;
-
-That's OK, since upstream vendored dependencies, see https://github.com/nkanaev/yarr/commit/5e46f1480e6e8eb2e776ea85d64adef13cd8fb4f
+@ofborg eval
