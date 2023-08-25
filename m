@@ -1,40 +1,61 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.saturn:_0.3.0_(lockfree)_=E2=86=92_0.?= =?utf-8?q?4.0?=
-Date: Fri, 25 Aug 2023 06:33:10 +0000
-Message-ID: <251305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.domain_shims: init at 0.1.0
+Date: Fri, 25 Aug 2023 06:33:11 +0000
+Message-ID: <251305.patch.06831bc1717b@nixpkgs.nixlore.dev>
+In-Reply-To: <251305@nixpkgs.nixlore.dev>
+References: <251305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251305/commits/06831bc1717b7afdfb3b1772143c685418318d73
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ocaml-multicore/saturn/blob/0.4.0/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251305
-base-commit: 1db5ef68695e0b9b85176ea8ce6ca862291c8e6b
+ .../ocaml-modules/domain_shims/default.nix    | 22 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/domain_shims/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/domain_shims/default.nix b/pkgs/development/ocaml-modules/domain_shims/default.nix
+new file mode 100644
+index 0000000000000..5846d068ae541
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/domain_shims/default.nix
+@@ -0,0 +1,22 @@
++{ lib, fetchFromGitLab, buildDunePackage }:
++
++buildDunePackage rec {
++  pname = "domain_shims";
++  version = "0.1.0";
++
++  src = fetchFromGitLab {
++    owner = "gasche";
++    repo = "domain-shims";
++    rev = version;
++    hash = "sha256-/5Cw+M0A1rnT7gFqzryd4Z0tylN0kZgSBXtn9jr8u1c=";
++  };
++
++  minimalOCamlVersion = "4.12";
++
++  meta = {
++    homepage = "https://gitlab.com/gasche/domain-shims/";
++    description = "A non-parallel implementation of Domains compatible with OCaml 4";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b50358e4f2ecc..4be304dd02e6c 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -347,6 +347,8 @@ let
+ 
+     domain-name = callPackage ../development/ocaml-modules/domain-name { };
+ 
++    domain_shims = callPackage ../development/ocaml-modules/domain_shims { };
++
+     domainslib = callPackage ../development/ocaml-modules/domainslib { };
+ 
+     dose3 = callPackage ../development/ocaml-modules/dose3 { };
