@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-wikitext: Add myself as maintainer
-Date: Fri, 25 Aug 2023 14:04:13 +0000
-Message-ID: <248307.merged.1692972253@nixpkgs.nixlore.dev>
-In-Reply-To: <248307@nixpkgs.nixlore.dev>
-References: <248307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadd-notification-center: 2.0.4 -> 2.1.1
+Date: Fri, 25 Aug 2023 18:02:44 +0000
+Message-ID: <248486.merged.1692986564@nixpkgs.nixlore.dev>
+In-Reply-To: <248486@nixpkgs.nixlore.dev>
+References: <248486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248307
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248486
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0744ce79804aca45b125886de50d279436b8809f.
+Merged into master as 4df994d359852c7e596707ea67c9a37fc6850ad5.
