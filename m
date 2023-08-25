@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tally: 1.0.28 -> 1.0.29
-Date: Fri, 25 Aug 2023 15:21:47 +0000
-Message-ID: <251373.merged.1692976907@nixpkgs.nixlore.dev>
-In-Reply-To: <251373@nixpkgs.nixlore.dev>
-References: <251373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.afdko: 3.9.3 -> 3.9.7
+Date: Fri, 25 Aug 2023 15:26:52 +0000
+Message-ID: <251389.c1693541358@nixpkgs.nixlore.dev>
+In-Reply-To: <251389@nixpkgs.nixlore.dev>
+References: <251389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251373
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251389#issuecomment-1693541358
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee0e020788aabb75f5fbd0d8fdce58de69e43aef.
+> Depends on #249201
+
+Then I'd suggest making both changes part of the same PR.
