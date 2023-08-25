@@ -1,15 +1,41 @@
-From: "hexop" <hexop@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] Merge pull request #249122 from NixOS/backport-249087-to-release-23.05
-Date: Fri, 25 Aug 2023 21:03:42 +0000
-Message-ID: <251450.patch.09a137528c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] tshark: 4.0.5 -> 4.0.6
+Date: Fri, 25 Aug 2023 21:03:43 +0000
+Message-ID: <251450.patch.c17e718988ee@nixpkgs.nixlore.dev>
 In-Reply-To: <251450@nixpkgs.nixlore.dev>
 References: <251450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251450/commits/09a137528c3aea3780720d19f99cd706f52c3823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251450/commits/c17e718988ee8a42fbb18235a9e2d23f5895261b
 X-GitHub-Login: hexop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 09a137528c3aea3780720d19f99cd706f52c3823 is a merge and has no patch of its own.]
+(cherry picked from commit bd4871d9d17d79b15d4823c03951a32434d7dd3e)
+---
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index ff794e0588b99..50ef0bab79828 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -49,7 +49,7 @@
+ assert withQt -> qt6 != null;
+ 
+ let
+-  version = "4.0.5";
++  version = "4.0.6";
+   variant = if withQt then "qt" else "cli";
+ in
+ stdenv.mkDerivation {
+@@ -61,7 +61,7 @@ stdenv.mkDerivation {
+     repo = "wireshark";
+     owner = "wireshark";
+     rev = "v${version}";
+-    hash = "sha256-9U0V2oLVyzq+3HxvOuD8Uzj1tjoMtYBws43fn5RfGhQ=";
++    hash = "sha256-hQpnD1BWOdb1YuG2BaQI+q1EkkTF1Du/HezrYr/Fl7w=";
+   };
+ 
+   cmakeFlags = [
