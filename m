@@ -1,47 +1,20 @@
-From: "Ingolf Wagner" <contact@ingolf-wagner.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tts: fix error messages read before text
-Date: Fri, 25 Aug 2023 07:39:13 +0000
-Message-ID: <251315.patch.7f2b86956038@nixpkgs.nixlore.dev>
-In-Reply-To: <251315@nixpkgs.nixlore.dev>
-References: <251315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-appfinder: 4.18.0 -> 4.18.1
+Date: Fri, 25 Aug 2023 07:39:25 +0000
+Message-ID: <251287.c1692911852@nixpkgs.nixlore.dev>
+In-Reply-To: <251287@nixpkgs.nixlore.dev>
+References: <251287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251315/commits/7f2b8695603896819b09570a255d8c4f42274c47
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251287#issuecomment-1692911852
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with a config like this :
+Result of `nixpkgs-review pr 251287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-services.tts = {
-  servers = {
-    english = {
-      enable = true;
-      port = 5300;
-      model = "tts_models/en/ljspeech/vits"
-    };
-  };
-};
-```
+  2 packages built:
 
-You the WAVs tts creates contain an error message which will be read to
-you before the text you typed in will be read to you.
-This patch fixes that.
----
- nixos/modules/services/audio/tts.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/audio/tts.nix b/nixos/modules/services/audio/tts.nix
-index 1a355c8ee39f5..0d93224ec0306 100644
---- a/nixos/modules/services/audio/tts.nix
-+++ b/nixos/modules/services/audio/tts.nix
-@@ -134,6 +134,7 @@ in
-           ProtectProc = "invisible";
-           ProcSubset = "pid";
-           RestrictAddressFamilies = [
-+            "AF_UNIX"
-             "AF_INET"
-             "AF_INET6"
-           ];
+- xfce.xfce4-appfinder
+- xfce.xfce4-appfinder.dev
