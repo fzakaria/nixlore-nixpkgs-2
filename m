@@ -1,46 +1,18 @@
-From: "networkException" <git@nwex.de>
+From: "mobsenpai" <mobsenpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 116.0.5845.96 -> 116.0.5845.110
-Date: Fri, 25 Aug 2023 16:19:15 +0000
-Message-ID: <251401.patch.562f87433b94@nixpkgs.nixlore.dev>
-In-Reply-To: <251401@nixpkgs.nixlore.dev>
-References: <251401@nixpkgs.nixlore.dev>
+Subject: Re: Package request: lua-pam
+Date: Fri, 25 Aug 2023 16:19:56 +0000
+Message-ID: <251375.c1693613096@nixpkgs.nixlore.dev>
+In-Reply-To: <251375@nixpkgs.nixlore.dev>
+References: <251375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251401/commits/562f87433b94ac0d103d32b79380f91e5ca96883
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251375#issuecomment-1693613096
+X-GitHub-Login: mobsenpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/08/chrome-desktop-stable-update.html
+> since it's not in luarocks one should add it at the bottom of pkgs/top-level/lua-packages.nix
 
-This update includes 5 security fixes.
-
-CVEs:
-CVE-2023-4430 CVE-2023-4429 CVE-2023-4428 CVE-2023-4427 CVE-2023-4431
----
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 9083103561220..9e90f424e8867 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -54,12 +54,12 @@
-         version = "2023-06-09";
-       };
-       ungoogled-patches = {
--        rev = "116.0.5845.96-1";
--        sha256 = "14smm0vmqzn2664qdbv7asm8n2gg88zcvwrjpsn54qwk0njv7zlr";
-+        rev = "116.0.5845.110-1";
-+        sha256 = "1dj8zjnd105lmrfb033hgcvw3a2jaxlp97aqnj0wzx6jw7q9y4p1";
-       };
-     };
--    sha256 = "108wrm64pig0v24n44zd52jfzsy2kda84r5k8abfvg4sjlm0bh8y";
--    sha256bin64 = "1sr7wfssayw94x8bfn7bk03040221npj7612ccxgzdgr4x5i4adl";
--    version = "116.0.5845.96";
-+    sha256 = "1afr0shzsxfi72xypr33r9y4rps1yfx9qf1f9pyjz5x4l5wz8pp8";
-+    sha256bin64 = "08hqymyzah1wiyag56iivvydy1zph4jzicjjjyh6br07lpfps7nk";
-+    version = "116.0.5845.110";
-   };
- }
+Ah I didn't think of this. Could you check if I can install using this type of config : https://github.com/rxyhn/yuki/blob/main/modules/nixos/awesome.nix.
+Also is this the best you can do?
