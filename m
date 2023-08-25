@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackvoxel: init at 2.5
-Date: Fri, 25 Aug 2023 17:38:27 +0000
-Message-ID: <242445.rc1305958214@nixpkgs.nixlore.dev>
-In-Reply-To: <242445.patch.2e47793acbf4@nixpkgs.nixlore.dev>
-References: <242445@nixpkgs.nixlore.dev> <242445.patch.2e47793acbf4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] services/prometheus/exporters: add mysqld
+Date: Fri, 25 Aug 2023 18:00:15 +0000
+Message-ID: <242365.rc1305983218@nixpkgs.nixlore.dev>
+In-Reply-To: <242365.patch.8981783b6071@nixpkgs.nixlore.dev>
+References: <242365@nixpkgs.nixlore.dev> <242365.patch.8981783b6071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445#discussion_r1305958214
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242365#discussion_r1305983218
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/blackvoxel/default.nix b/pkgs/games/blackvoxel/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mysqld.nix b/nixos/modules/services/monitoring/prometheus/exporters/mysqld.nix
+> @@ -0,0 +1,60 @@
 > [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "blackvoxel";
-> +  version = "2.50";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Blackvoxel";
-> +    repo = "Blackvoxel";
-> +    rev = "2.5";
+> +        "--web.listen-address=${cfg.listenAddress}:${toString cfg.port}"
+> +        "--web.telemetry-path=${cfg.telemetryPath}"
+> +        (optionalString (cfg.configFile != null) ''--config.my-cnf=''${CREDENTIALS_DIRECTORY}/config'')
+> +        (escapeShellArgs cfg.extraFlags)
+> +      ];
+> +      RestrictAddressFamilies = [
+> +        # The exporter can be configured to talk to a local mysql server via a unix socket.
+> +        "AF_UNIX"
 
-```suggestion
-    rev = version;
-```
+I think this might be too strict since one may want to connect to a remote mysqld.
