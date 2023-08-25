@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swtpm: 0.8.0 -> 0.8.1
-Date: Fri, 25 Aug 2023 04:16:20 +0000
-Message-ID: <251292.patch.008ce73e1d74@nixpkgs.nixlore.dev>
-In-Reply-To: <251292@nixpkgs.nixlore.dev>
-References: <251292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: fix build
+Date: Fri, 25 Aug 2023 04:28:42 +0000
+Message-ID: <251132.c1692739447@nixpkgs.nixlore.dev>
+In-Reply-To: <251132@nixpkgs.nixlore.dev>
+References: <251132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251292/commits/008ce73e1d7430d2113313f820a4f0993520b58e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251132#issuecomment-1692739447
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/swtpm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There are two things broken
+one is similiar to https://github.com/NixOS/nixpkgs/pull/251151#issuecomment-1692485096
 
-diff --git a/pkgs/tools/security/swtpm/default.nix b/pkgs/tools/security/swtpm/default.nix
-index e71b88c8c3b9a..d132e27a8059c 100644
---- a/pkgs/tools/security/swtpm/default.nix
-+++ b/pkgs/tools/security/swtpm/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swtpm";
--  version = "0.8.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "stefanberger";
-     repo = "swtpm";
-     rev = "v${version}";
--    sha256 = "sha256-O+sHkmQ47FbqsgWpaqAc/j2AJ5xzsvpBj/p0Zea1nSI=";
-+    sha256 = "sha256-QKR5S7FlMFDw4+VpyRdqixMWyzLpQkf3QCUceQvsliU=";
-   };
- 
-   nativeBuildInputs = [
+the other one there is a collision of dependency for protobuf. one from torch and another from onnxruntime.  torch uses v4, and onnxruntime uses v3. and the torch ci currently uses v3. thinking we should downgrade torch to use v3 because of that but that might cause other packages to break.  not sure what is the best way to fix it. any advice is welcome. @happysalada
