@@ -1,17 +1,23 @@
-From: "jokatzke" <jokatzke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.trafilatura: init at 1.6.3
-Date: Fri, 25 Aug 2023 11:49:30 +0000
-Message-ID: <244656.c1693234787@nixpkgs.nixlore.dev>
-In-Reply-To: <244656@nixpkgs.nixlore.dev>
-References: <244656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
+Date: Fri, 25 Aug 2023 17:34:14 +0000
+Message-ID: <244694.rc1305953133@nixpkgs.nixlore.dev>
+In-Reply-To: <244694.rc1275546236@nixpkgs.nixlore.dev>
+References: <244694@nixpkgs.nixlore.dev> <244694.rc1275546236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244656#issuecomment-1693234787
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#discussion_r1305953133
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit message for `charset-normalizer` needs fixing.
+> diff --git a/pkgs/servers/knxd/default.nix b/pkgs/servers/knxd/default.nix
+> @@ -0,0 +1,49 @@
+> +{ lib, stdenv, fetchFromGitHub, buildPackages
+> +, autoreconfHook, pkg-config, indent, perl
+> +, argp-standalone, fmt, libev
+> +, withSystemd ? stdenv.isLinux, systemd
+> +, withUsb ? stdenv.isLinux, libusb1
 
-Ah, sorry about that! I copied the format from one of your pull requests, I hope that fixed it .
+not sure if we should just make depended on linux
