@@ -1,15 +1,17 @@
-From: "skorpy2009" <skorpy2009@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 5.15.5.5603 -> 5.15.10.6882
-Date: Fri, 25 Aug 2023 12:52:42 +0000
-Message-ID: <251186.c1693311956@nixpkgs.nixlore.dev>
-In-Reply-To: <251186@nixpkgs.nixlore.dev>
-References: <251186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] debootstrap: 1.0.128 -> 1.0.131
+Date: Fri, 25 Aug 2023 12:52:45 +0000
+Message-ID: <251235.r1595669665@nixpkgs.nixlore.dev>
+In-Reply-To: <251235@nixpkgs.nixlore.dev>
+References: <251235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251186#issuecomment-1693311956
-X-GitHub-Login: skorpy2009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251235#pullrequestreview-1595669665
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank @drupol or @fpletz can you please have a look?
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
