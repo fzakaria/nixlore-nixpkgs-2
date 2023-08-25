@@ -1,51 +1,43 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vial: cosmetic modifications
-Date: Fri, 25 Aug 2023 03:06:25 +0000
-Message-ID: <251279.patch.5a43ed114f59@nixpkgs.nixlore.dev>
-In-Reply-To: <251279@nixpkgs.nixlore.dev>
-References: <251279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tlp: 1.5.0 -> 1.6.0
+Date: Fri, 25 Aug 2023 03:06:35 +0000
+Message-ID: <251280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251279/commits/5a43ed114f59dcbe2067321b68e1f38526b78602
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251280
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use hash instead of sha256
-- set meta.mainProgram and meta.sourceProvenance
----
- pkgs/tools/misc/vial/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/vial/default.nix b/pkgs/tools/misc/vial/default.nix
-index 827a27cb5feac..40d3a7c3322da 100644
---- a/pkgs/tools/misc/vial/default.nix
-+++ b/pkgs/tools/misc/vial/default.nix
-@@ -6,7 +6,7 @@ let
- 
-   src = fetchurl {
-     url = "https://github.com/vial-kb/vial-gui/releases/download/v${version}/${pname}-v${version}-x86_64.AppImage";
--    sha256 = "sha256-IvOjwboxc3KRKUMXW3dWoHMy8Oh7NGsu0GIJcLZ6WR8=";
-+    hash = "sha256-IvOjwboxc3KRKUMXW3dWoHMy8Oh7NGsu0GIJcLZ6WR8=";
-   };
- 
-   appimageContents = appimageTools.extractType2 { inherit name src; };
-@@ -23,11 +23,13 @@ appimageTools.wrapType2 {
-     echo 'KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0666", TAG+="uaccess", TAG+="udev-acl"' > $out/etc/udev/rules.d/92-viia.rules
-   '';
- 
--  meta = with lib; {
--    description = "An Open-source QMK GUI fork for configuring your keyboard in real time";
-+  meta = {
-+    description = "An Open-source GUI and QMK fork for configuring your keyboard in real time";
-     homepage = "https://get.vial.today";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ kranzes ];
-+    license = lib.licenses.gpl2Plus;
-+    mainProgram = "vial";
-+    maintainers = with lib.maintainers; [ kranzes ];
-     platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+## Description of changes
+Slightly modify the patches to apply cleanly.
+
+Changelog: https://github.com/linrunner/TLP/releases/tag/1.6.0
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251280
+base-commit: e609061e129f296001123695d4a80adb8c367efe
