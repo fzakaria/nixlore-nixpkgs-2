@@ -1,15 +1,22 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_slskd:_0.17.8_=E2=86=92_0.18.1?=
-Date: Fri, 25 Aug 2023 05:36:29 +0000
-Message-ID: <250001.merged.1692941789@nixpkgs.nixlore.dev>
-In-Reply-To: <250001@nixpkgs.nixlore.dev>
-References: <250001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwg-displays: added missing dependency
+Date: Fri, 25 Aug 2023 05:37:23 +0000
+Message-ID: <249909.rc1305161330@nixpkgs.nixlore.dev>
+In-Reply-To: <249909.patch.aeb2939227a7@nixpkgs.nixlore.dev>
+References: <249909@nixpkgs.nixlore.dev> <249909.patch.aeb2939227a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249909#discussion_r1305161330
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64aa0d2907021c1cf92dafbee97ad11d34073879.
+> diff --git a/pkgs/applications/misc/nwg-displays/default.nix b/pkgs/applications/misc/nwg-displays/default.nix
+> @@ -31,6 +32,7 @@ python310Packages.buildPythonApplication rec {
+>    ];
+>  
+>    propagatedBuildInputs = [
+> +    wlr-randr
+
+The rest seems alphabetically sorted, so adhere to that
