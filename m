@@ -1,27 +1,27 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] texlive: make packages and schemes work as build inputs
-Date: Fri, 25 Aug 2023 20:50:17 +0000
-Message-ID: <251434.rc1306141166@nixpkgs.nixlore.dev>
-In-Reply-To: <251434.rc1306135083@nixpkgs.nixlore.dev>
-References: <251434@nixpkgs.nixlore.dev> <251434.rc1306135083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: remove assumption of exactly two cross stages
+Date: Fri, 25 Aug 2023 20:50:27 +0000
+Message-ID: <251299.rc1306141331@nixpkgs.nixlore.dev>
+In-Reply-To: <251299.rc1306031856@nixpkgs.nixlore.dev>
+References: <251299@nixpkgs.nixlore.dev> <251299.rc1306031856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251434#discussion_r1306141166
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251299#discussion_r1306141331
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-> @@ -202,5 +219,51 @@ let
-> [...]
->        ln -s {"$texdoc"/doc,"$out"/share}/info
->      '';
-> +
-> +  # most packages can be used as build inputs by adding their path to TEXMFAUXTREES
-> +  # exceptions are:
-> +  # - format binaries, which must be provided by a combined build input
-> +  # - hyphenation patterns, which cause formats to be rebuilt
-> +  # - occasional packages that look up in TEXMFROOT or similar
+> diff --git a/pkgs/stdenv/booter.nix b/pkgs/stdenv/booter.nix
+> @@ -98,8 +98,8 @@ stageFuns: let
+>      thisStage =
+>        if args.__raw or false
+>        then args'
+> -      else allPackages ((builtins.removeAttrs args' ["selfBuild"]) // {
+> -        actuallySplice = !(args.selfBuild or true);
+> +      else allPackages (args' // {
+> +        actuallySplice = thisStage.stdenv.buildPlatform != thisStage.stdenv.targetPlatform;
 
-arrgh, this wouldn't allow the paper size customization. Except if we also revert to fmtutil in that case,
+Nixpkgs doesn't allow both `build!=host` and `host!=target` at the same time.  So if `build==target` then it must be true that `build==host==target`.
+
+But I guess that might not be true in the future so I have pushed bfc7413cfe6ec
