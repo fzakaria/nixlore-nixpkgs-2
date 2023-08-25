@@ -1,26 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ORichterSec" <ORichterSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.liquidctl: 1.12.1 -> 1.13.0
-Date: Fri, 25 Aug 2023 05:25:41 +0000
-Message-ID: <246334.c1692779373@nixpkgs.nixlore.dev>
-In-Reply-To: <246334@nixpkgs.nixlore.dev>
-References: <246334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkcapi: init at 1.4.0
+Date: Fri, 25 Aug 2023 09:37:01 +0000
+Message-ID: <246336.rc1305434095@nixpkgs.nixlore.dev>
+In-Reply-To: <246336.rc1304400863@nixpkgs.nixlore.dev>
+References: <246336@nixpkgs.nixlore.dev> <246336.rc1304400863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246334#issuecomment-1692779373
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246336#discussion_r1305434095
+X-GitHub-Login: ORichterSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 246334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/libkcapi/default.nix b/pkgs/development/libraries/libkcapi/default.nix
+> @@ -0,0 +1,52 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, autoreconfHook
+> +, buildPackages
+> +  # libkcapi offers more tools one can choose to disable them
+> +  # for minimalization
 
-  8 packages built:
-
-- gkraken
-- gnomeExtensions.freon
-- liquidctl (python310Packages.liquidctl)
-- liquidctl.dist (python310Packages.liquidctl.dist)
-- liquidctl.man (python310Packages.liquidctl.man)
-- python311Packages.liquidctl
-- python311Packages.liquidctl.dist
-- python311Packages.liquidctl.man
+I have changed the comment to what you suggested. Also `enableParallelBuilding` is now also set.
