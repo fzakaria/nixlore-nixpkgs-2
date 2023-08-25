@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erg: 0.6.18 -> 0.6.19
-Date: Fri, 25 Aug 2023 04:33:18 +0000
-Message-ID: <251170.merged.1692937998@nixpkgs.nixlore.dev>
-In-Reply-To: <251170@nixpkgs.nixlore.dev>
-References: <251170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mavproxy, python3Packages.pymavlink: update
+Date: Fri, 25 Aug 2023 04:34:17 +0000
+Message-ID: <251193.c1692743160@nixpkgs.nixlore.dev>
+In-Reply-To: <251193@nixpkgs.nixlore.dev>
+References: <251193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251193#issuecomment-1692743160
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 346dd7dce6154d18f83df44d07d2dfeb677b96b8.
+@ofborg build python310Packages.pymavlink
