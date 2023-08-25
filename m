@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/kubernetes: freeform options
-Date: Fri, 25 Aug 2023 09:28:48 +0000
-Message-ID: <250538.rc1305425340@nixpkgs.nixlore.dev>
-In-Reply-To: <250538.patch.b07ce6f8994f@nixpkgs.nixlore.dev>
-References: <250538@nixpkgs.nixlore.dev> <250538.patch.b07ce6f8994f@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 10:09:59 +0000
+Message-ID: <250538.rc1305470153@nixpkgs.nixlore.dev>
+In-Reply-To: <250538.rc1305425340@nixpkgs.nixlore.dev>
+References: <250538@nixpkgs.nixlore.dev> <250538.rc1305425340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250538#discussion_r1305425340
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250538#discussion_r1305470153
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      type = types.submodule {
 > +        freeformType = attrsOf (oneOf [
 
-Before that we had a typed API for a lot of stuff with validation on eval time for free for that. Wouldn't it make sense to add what existed before in here and work with `mkRenamedOptionModule`? This has two advantages: first, we keep the nice properties of validation from the module system and second it'd be way easier for folks to migrate their configuration (right now this will be rather painful).
+While I agree that the eval time checks are nice, it isn't exactly for free - the cost is maintenance in nixpkgs, which should be balanced. And the sad truth is that all the many options in here didn't get maintained. For this reason, there were options here which had been completely removed by upstream (we didn't see it because our tests weren't touching them), and option defaults which differed from upstream defaults. I know I'm co-maintainer of this package/module, so that's partly my fault.
+
+Unicorns and Rainbows: What I would like to work for with Kubernetes upstream instead, is to get `--config-check` flags on all binaries, which we can use for config validation rather than implementing it ourselves in nixpkgs.
+
+Until we get unicorns: Can we perhaps add _some_ of the pre-existing options without re-adding _all_ of them? (to make the maintenance burden easier). E.g. Particularly those with enum types and stricter type checks than just strings are most valuable, I guess?
