@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cudaPackages: multiple outputs for redistributables
-Date: Fri, 25 Aug 2023 03:57:45 +0000
-Message-ID: <240498.rc1305105232@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 04:01:39 +0000
+Message-ID: <240498.rc1305106811@nixpkgs.nixlore.dev>
 In-Reply-To: <240498.rc1304393650@nixpkgs.nixlore.dev>
 References: <240498@nixpkgs.nixlore.dev> <240498.rc1304393650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1305105232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240498#discussion_r1305106811
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # manifest : Attr Set (String PackageAttrs)
 > +      manifest = processManifest ./manifests/redistrib_${fullCudaVersion}.json;
 
-Oof, yeah I'm not sure. I haven't considered that case, but I think it's worth tracking in an issue.
+https://github.com/NixOS/nixpkgs/issues/251288
