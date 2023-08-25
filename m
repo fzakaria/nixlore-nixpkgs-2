@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update/fix several python packages
-Date: Fri, 25 Aug 2023 20:10:35 +0000
-Message-ID: <250349.rc1306110747@nixpkgs.nixlore.dev>
-In-Reply-To: <250349@nixpkgs.nixlore.dev>
-References: <250349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] maintainers: document expectations
+Date: Fri, 25 Aug 2023 20:35:55 +0000
+Message-ID: <250344.c1693900914@nixpkgs.nixlore.dev>
+In-Reply-To: <250344@nixpkgs.nixlore.dev>
+References: <250344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#discussion_r1306110747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#issuecomment-1693900914
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-> @@ -34,20 +42,29 @@ buildPythonPackage rec {
-> [...]
-> +    pytest-cov
-> +    pytest-xdist
-> +    pytestCheckHook
->    ];
->  
->    disabledTestPaths = [
->      "tests-cuda"
-> +    "tests-cuda-kernels"
+I'm sorry, but this last review is expanding the scope of the PR. This is exactly how PRs die; because reviewers keep asking for more stuff until the contributor gets exhausted.
 
-A comment would be nice
+Before submitting reviews please ask yourself; Is this a unit of work that is consistent and that improves on the existing situation? If yes then let's merge this and start gathering real-world data from it. I'm sure more PRs will follow afterwards.
