@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 2.0.1 -> 2.1.0
-Date: Fri, 25 Aug 2023 02:51:11 +0000
-Message-ID: <251259.r1594747497@nixpkgs.nixlore.dev>
-In-Reply-To: <251259@nixpkgs.nixlore.dev>
-References: <251259@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tg=5Fowt:_unstable-2023-05-01_=E2=86=92_unstabl?= =?utf-8?q?e-2023-08-15?=
+Date: Fri, 25 Aug 2023 02:54:06 +0000
+Message-ID: <251248.merged.1692932046@nixpkgs.nixlore.dev>
+In-Reply-To: <251248@nixpkgs.nixlore.dev>
+References: <251248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251259#pullrequestreview-1594747497
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251248
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff and ofborg LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Merged into master as 1dad6fc57a39c0088dfbdf1d71daf559a955de11.
