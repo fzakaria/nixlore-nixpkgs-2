@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 4.0.7 -> 4.0.8
-Date: Fri, 25 Aug 2023 10:43:04 +0000
-Message-ID: <251123.merged.1692960184@nixpkgs.nixlore.dev>
-In-Reply-To: <251123@nixpkgs.nixlore.dev>
-References: <251123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] wireshark: 4.0.7 -> 4.0.8
+Date: Fri, 25 Aug 2023 10:43:37 +0000
+Message-ID: <251345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251123
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251345
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd628443142d2cc1c689ebe0b37d9822e7451023.
+Bot-based backport to `release-23.05`, triggered by a label in #251123.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251345
+base-commit: 40a4688496773b115ce5f667e04837d9291bd762
