@@ -1,67 +1,40 @@
-From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-run-bin: init at 1.1.5
-Date: Fri, 25 Aug 2023 17:11:44 +0000
-Message-ID: <251407.patch.fcb7d7e878c6@nixpkgs.nixlore.dev>
-In-Reply-To: <251407@nixpkgs.nixlore.dev>
-References: <251407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] getoptions: disable tests against yash
+Date: Fri, 25 Aug 2023 17:11:55 +0000
+Message-ID: <251408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251407/commits/fcb7d7e878c67ba11c6196d902c44d34d5dd351a
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251408
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Matthias Beyer <mail@beyermatthias.de>
----
- .../tools/rust/cargo-run-bin/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/rust/cargo-run-bin/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/tools/rust/cargo-run-bin/default.nix b/pkgs/development/tools/rust/cargo-run-bin/default.nix
-new file mode 100644
-index 0000000000000..dca10dc1c42ad
---- /dev/null
-+++ b/pkgs/development/tools/rust/cargo-run-bin/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, rustPlatform
-+, fetchCrate
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-run-bin";
-+  version = "1.1.5";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-YCWjdY8feiqU4/bOn19qbY8YiKa3SvFImvH0wDKXOhI=";
-+  };
-+
-+  cargoSha256 = "sha256-mNJZjEkuUwo/aqyotqjNj+P50dFFGaJnLQ2CyCYg/1Y=";
-+
-+  # multiple impurities in tests
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Build, cache, and run binaries scoped in Cargo.toml rather than installing globally. This acts similarly to npm run and gomodrun, and allows your teams to always be running the same tooling versions";
-+    homepage = "https://github.com/dustinblackman/cargo-run-bin";
-+    changelog = "https://github.com/dustinblackman/cargo-run-bin/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ mightyiam matthiasbeyer ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ab613c3366c6..cf894e06b5b43 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17219,6 +17219,7 @@ with pkgs;
-   };
-   cargo-readme = callPackage ../development/tools/rust/cargo-readme { };
-   cargo-risczero = callPackage ../development/tools/rust/cargo-risczero { };
-+  cargo-run-bin = callPackage ../development/tools/rust/cargo-run-bin {};
-   cargo-semver-checks = callPackage ../development/tools/rust/cargo-semver-checks { };
- 
-   cargo-show-asm = callPackage ../development/tools/rust/cargo-show-asm { };
+Disables the test suite of getoptions against yash, since shellspec does not work with yash anymore (ATM). See: https://github.com/NixOS/nixpkgs/pull/218264#pullrequestreview-1434402054
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251408
+base-commit: 697d1792311b1389836a94e7b466577fa11d241f
