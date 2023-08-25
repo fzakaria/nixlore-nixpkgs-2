@@ -1,20 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "skorpy2009" <skorpy2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debootstrap: 1.0.128 -> 1.0.131
-Date: Fri, 25 Aug 2023 12:52:13 +0000
-Message-ID: <251235.c1693311100@nixpkgs.nixlore.dev>
-In-Reply-To: <251235@nixpkgs.nixlore.dev>
-References: <251235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.15.5.5603 -> 5.15.10.6882
+Date: Fri, 25 Aug 2023 12:52:42 +0000
+Message-ID: <251186.c1693311956@nixpkgs.nixlore.dev>
+In-Reply-To: <251186@nixpkgs.nixlore.dev>
+References: <251186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251235#issuecomment-1693311100
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251186#issuecomment-1693311956
+X-GitHub-Login: skorpy2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- debootstrap
-- distrobuilder
+@wegank @drupol or @fpletz can you please have a look?
