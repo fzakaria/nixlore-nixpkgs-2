@@ -1,119 +1,247 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] flutter: Supply CA bundle in sandbox
-Date: Fri, 25 Aug 2023 17:13:02 +0000
-Message-ID: <251409.patch.41bbc2c311f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] fluffychat: Resolve dependencies for Flutter 3.13.0
+Date: Fri, 25 Aug 2023 17:13:03 +0000
+Message-ID: <251409.patch.bbc7ae0b8f4c@nixpkgs.nixlore.dev>
 In-Reply-To: <251409@nixpkgs.nixlore.dev>
 References: <251409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251409/commits/41bbc2c311f10086fcb9f149d06eb300ab7e2a7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251409/commits/bbc7ae0b8f4c5899a23eeae5e431c04f7e2c4e9c
 X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dart/fetch-dart-deps/default.nix          |  8 ++++-
- pkgs/build-support/flutter/default.nix        | 21 ++++++++++++
- .../flutter3/flutter-pub-dart-override.patch  | 34 +++++++++++++++++++
- 3 files changed, 62 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/compilers/flutter/patches/flutter3/flutter-pub-dart-override.patch
+ .../instant-messengers/fluffychat/default.nix |  2 +-
+ .../instant-messengers/fluffychat/deps.json   | 60 +++++++++++--------
+ 2 files changed, 35 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/build-support/dart/fetch-dart-deps/default.nix b/pkgs/build-support/dart/fetch-dart-deps/default.nix
-index e523b60797eb1..d6920a35e2046 100644
---- a/pkgs/build-support/dart/fetch-dart-deps/default.nix
-+++ b/pkgs/build-support/dart/fetch-dart-deps/default.nix
-@@ -79,7 +79,13 @@ let
+diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+index f6ab1a5d17fe0..66ba7d3ae41ec 100644
+--- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
+@@ -24,7 +24,7 @@ flutter.buildFlutterApplication rec {
+   };
  
-       installPhase = ''
-         _pub_get() {
--          ${pubGetScript}
-+          (
-+            # Dart does not respect SSL_CERT_FILE.
-+            # https://github.com/dart-lang/sdk/issues/48506
-+            export DART_VM_OPTIONS="--root-certs-file=$SSL_CERT_FILE"
-+
-+            ${pubGetScript}
-+          )
-         }
+   depsListFile = ./deps.json;
+-  vendorHash = "sha256-Ot96+EF8PgYQmXn0hvIWzN8StuzTgQzakRO3yf7PJAU=";
++  vendorHash = "sha256-dkH+iI1KLsAJtSt6ndc3ZRBllZ9n21RNONqeeUzNQCE=";
  
-         # so we can use lock, diff yaml
-diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index 8d31482900a87..06f6e2770be9f 100644
---- a/pkgs/build-support/flutter/default.nix
-+++ b/pkgs/build-support/flutter/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , callPackage
- , stdenvNoCC
-+, runCommand
- , makeWrapper
- , llvmPackages_13
- , cacert
-@@ -26,6 +27,26 @@
- }@args:
- let
-   flutterSetupScript = ''
-+    # Pub needs SSL certificates. Dart normally looks in a hardcoded path.
-+    # https://github.com/dart-lang/sdk/blob/3.1.0/runtime/bin/security_context_linux.cc#L48
-+    #
-+    # Dart does not respect SSL_CERT_FILE...
-+    # https://github.com/dart-lang/sdk/issues/48506
-+    # ...and Flutter does not support --root-certs-file, so the path cannot be manually set.
-+    # https://github.com/flutter/flutter/issues/56607
-+    # https://github.com/flutter/flutter/issues/113594
-+    #
-+    # libredirect is of no use either, as Flutter does not pass any
-+    # environment variables (including LD_PRELOAD) to the Pub process.
-+    #
-+    # Instead, Flutter is patched to allow the path to the Dart binary used for
-+    # Pub commands to be overriden.
-+    export NIX_FLUTTER_PUB_DART="${runCommand "dart-with-certs" { nativeBuildInputs = [ makeWrapper ]; } ''
-+      mkdir -p "$out/bin"
-+      makeWrapper ${flutter.dart}/bin/dart "$out/bin/dart" \
-+        --add-flags "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
-+    ''}/bin/dart"
-+
-     export HOME="$NIX_BUILD_TOP"
-     flutter config --no-analytics &>/dev/null # mute first-run
-     flutter config --enable-linux-desktop >/dev/null
-diff --git a/pkgs/development/compilers/flutter/patches/flutter3/flutter-pub-dart-override.patch b/pkgs/development/compilers/flutter/patches/flutter3/flutter-pub-dart-override.patch
-new file mode 100644
-index 0000000000000..9d1de65c320da
---- /dev/null
-+++ b/pkgs/development/compilers/flutter/patches/flutter3/flutter-pub-dart-override.patch
-@@ -0,0 +1,34 @@
-+From ddb81649092776ecac635af7040685588798b5a5 Mon Sep 17 00:00:00 2001
-+From: hacker1024 <hacker1024@users.sourceforge.net>
-+Date: Sun, 27 Aug 2023 22:47:24 +1000
-+Subject: [PATCH] Allow replacing the Dart binary used for Pub commands with
-+ NIX_FLUTTER_PUB_DART
-+
-+---
-+ packages/flutter_tools/lib/src/dart/pub.dart | 3 ++-
-+ 1 file changed, 2 insertions(+), 1 deletion(-)
-+
-+diff --git a/packages/flutter_tools/lib/src/dart/pub.dart b/packages/flutter_tools/lib/src/dart/pub.dart
-+index 40e60f9005..22fd3cebc7 100644
-+--- a/packages/flutter_tools/lib/src/dart/pub.dart
-++++ b/packages/flutter_tools/lib/src/dart/pub.dart
-+@@ -3,6 +3,7 @@
-+ // found in the LICENSE file.
-+ 
-+ import 'dart:async';
-++import 'dart:io' as io;
-+ 
-+ import 'package:meta/meta.dart';
-+ import 'package:package_config/package_config.dart';
-+@@ -544,7 +545,7 @@ class _DefaultPub implements Pub {
-+ 
-+   List<String> _computePubCommand() {
-+     // TODO(zanderso): refactor to use artifacts.
-+-    final String sdkPath = _fileSystem.path.joinAll(<String>[
-++    final String sdkPath = io.Platform.environment['NIX_FLUTTER_PUB_DART'] ?? _fileSystem.path.joinAll(<String>[
-+       Cache.flutterRoot!,
-+       'bin',
-+       'cache',
-+-- 
-+2.41.0
-+
+   desktopItem = makeDesktopItem {
+     name = "Fluffychat";
+diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/deps.json b/pkgs/applications/networking/instant-messengers/fluffychat/deps.json
+index 3261bffda293f..80e26e4883ba1 100644
+--- a/pkgs/applications/networking/instant-messengers/fluffychat/deps.json
++++ b/pkgs/applications/networking/instant-messengers/fluffychat/deps.json
+@@ -152,10 +152,10 @@
+     "dependencies": [
+       "characters",
+       "collection",
+-      "js",
+       "material_color_utilities",
+       "meta",
+       "vector_math",
++      "web",
+       "sky_engine"
+     ]
+   },
+@@ -167,31 +167,31 @@
+     "dependencies": []
+   },
+   {
+-    "name": "vector_math",
+-    "version": "2.1.4",
++    "name": "web",
++    "version": "0.1.4-beta",
+     "kind": "transitive",
+     "source": "hosted",
+     "dependencies": []
+   },
+   {
+-    "name": "material_color_utilities",
+-    "version": "0.2.0",
++    "name": "vector_math",
++    "version": "2.1.4",
+     "kind": "transitive",
+     "source": "hosted",
+     "dependencies": []
+   },
+   {
+-    "name": "js",
+-    "version": "0.6.7",
++    "name": "material_color_utilities",
++    "version": "0.5.0",
+     "kind": "transitive",
+     "source": "hosted",
+     "dependencies": [
+-      "meta"
++      "collection"
+     ]
+   },
+   {
+     "name": "collection",
+-    "version": "1.17.1",
++    "version": "1.17.2",
+     "kind": "direct",
+     "source": "hosted",
+     "dependencies": []
+@@ -268,7 +268,7 @@
+   },
+   {
+     "name": "source_span",
+-    "version": "1.9.1",
++    "version": "1.10.0",
+     "kind": "transitive",
+     "source": "hosted",
+     "dependencies": [
+@@ -417,6 +417,15 @@
+       "js"
+     ]
+   },
++  {
++    "name": "js",
++    "version": "0.6.7",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "meta"
++    ]
++  },
+   {
+     "name": "convert",
+     "version": "3.1.1",
+@@ -492,7 +501,6 @@
+       "collection",
+       "fake_async",
+       "file",
+-      "js",
+       "matcher",
+       "material_color_utilities",
+       "meta",
+@@ -504,6 +512,7 @@
+       "term_glyph",
+       "test_api",
+       "vector_math",
++      "web",
+       "webdriver"
+     ]
+   },
+@@ -537,7 +546,7 @@
+   },
+   {
+     "name": "matcher",
+-    "version": "0.12.15",
++    "version": "0.12.16",
+     "kind": "transitive",
+     "source": "hosted",
+     "dependencies": [
+@@ -550,7 +559,7 @@
+   },
+   {
+     "name": "test_api",
+-    "version": "0.5.1",
++    "version": "0.6.0",
+     "kind": "transitive",
+     "source": "hosted",
+     "dependencies": [
+@@ -562,8 +571,7 @@
+       "stack_trace",
+       "stream_channel",
+       "string_scanner",
+-      "term_glyph",
+-      "matcher"
++      "term_glyph"
+     ]
+   },
+   {
+@@ -604,7 +612,7 @@
+   },
+   {
+     "name": "vm_service",
+-    "version": "11.3.0",
++    "version": "11.7.1",
+     "kind": "transitive",
+     "source": "hosted",
+     "dependencies": []
+@@ -617,6 +625,7 @@
+     "dependencies": [
+       "flutter",
+       "test_api",
++      "matcher",
+       "path",
+       "fake_async",
+       "clock",
+@@ -626,14 +635,13 @@
+       "boolean_selector",
+       "characters",
+       "collection",
+-      "js",
+-      "matcher",
+       "material_color_utilities",
+       "meta",
+       "source_span",
+       "stream_channel",
+       "string_scanner",
+-      "term_glyph"
++      "term_glyph",
++      "web"
+     ]
+   },
+   {
+@@ -655,7 +663,6 @@
+       "characters",
+       "clock",
+       "collection",
+-      "js",
+       "matcher",
+       "material_color_utilities",
+       "platform",
+@@ -667,7 +674,8 @@
+       "sync_http",
+       "term_glyph",
+       "test_api",
+-      "vector_math"
++      "vector_math",
++      "web"
+     ]
+   },
+   {
+@@ -776,12 +784,12 @@
+     "source": "sdk",
+     "dependencies": [
+       "flutter",
+-      "js",
+       "characters",
+       "collection",
+       "material_color_utilities",
+       "meta",
+-      "vector_math"
++      "vector_math",
++      "web"
+     ]
+   },
+   {
+@@ -1983,7 +1991,7 @@
+   },
+   {
+     "name": "intl",
+-    "version": "0.18.0",
++    "version": "0.18.1",
+     "kind": "direct",
+     "source": "hosted",
+     "dependencies": [
+@@ -2720,11 +2728,11 @@
+       "characters",
+       "clock",
+       "collection",
+-      "js",
+       "material_color_utilities",
+       "meta",
+       "path",
+-      "vector_math"
++      "vector_math",
++      "web"
+     ]
+   },
+   {
