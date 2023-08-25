@@ -1,29 +1,22 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "hulr" <hulr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] texlive: make packages and schemes work as build inputs
-Date: Fri, 25 Aug 2023 20:39:22 +0000
-Message-ID: <251434.rc1306130654@nixpkgs.nixlore.dev>
-In-Reply-To: <251434.patch.0d615e5bcd35@nixpkgs.nixlore.dev>
-References: <251434@nixpkgs.nixlore.dev> <251434.patch.0d615e5bcd35@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-testinfra:_8.1.0_?= =?utf-8?q?=E2=86=92_9.0.0?=
+Date: Fri, 25 Aug 2023 20:40:13 +0000
+Message-ID: <251438.rc1306131183@nixpkgs.nixlore.dev>
+In-Reply-To: <251438.patch.dd495f4261ad@nixpkgs.nixlore.dev>
+References: <251438@nixpkgs.nixlore.dev> <251438.patch.dd495f4261ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251434#discussion_r1306130654
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251438#discussion_r1306131183
+X-GitHub-Login: hulr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-> @@ -202,5 +219,51 @@ let
-> [...]
-> +  # for clarity, emit error also if the package itself provides formats
-> +  disallowedAsBuildInput = hasEnabledFormats args
-> +    || lib.any (p: ! p.allowedAsBuildInput or true || p.hasHyphens or false) transitiveDeps;
-> +
-> +  # add tex folders to TEXMFAUXTREES, OSFONTDIR (for luaotfload)
-> +  dev = let container =
-> +    if disallowedAsBuildInput then
-> +      builtins.throw "The TeX Live package '${pname}' and/or its dependencies cannot be used as a build input. Please add '${pname}' to texlive.combine instead."
+> diff --git a/pkgs/development/python-modules/pytest-testinfra/default.nix b/pkgs/development/python-modules/pytest-testinfra/default.nix
 
-There might be valid reasons to use one of the disallowed packages as a build input, for example if one wants to use a tex engine (without a preloaded format), so failing eval for this might be a little harsh? 
-
-On the other side, such valid uses should be extremele rare, and the restriction could still be removed once such a use case emerges.
+Hi @sikmir 
+Thanks for updating pytest-testinfra. Looks good to me.
+Can you please also update the comment on line 37 from 
+- `https://github.com/pytest-dev/pytest-testinfra/blob/8.1.0/test/conftest.py#L228` 
+to 
+- `https://github.com/pytest-dev/pytest-testinfra/blob/9.0.0/test/conftest.py#L223`
