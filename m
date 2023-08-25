@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox gets wrong timezone on NixOS
-Date: Fri, 25 Aug 2023 17:51:39 +0000
-Message-ID: <238025.c1693732273@nixpkgs.nixlore.dev>
-In-Reply-To: <238025@nixpkgs.nixlore.dev>
-References: <238025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: add `upgradeFrom` option
+Date: Fri, 25 Aug 2023 20:25:31 +0000
+Message-ID: <237838.rc1306121659@nixpkgs.nixlore.dev>
+In-Reply-To: <237838.rc1270942603@nixpkgs.nixlore.dev>
+References: <237838@nixpkgs.nixlore.dev> <237838.rc1270942603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238025#issuecomment-1693732273
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237838#discussion_r1306121659
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://bugzilla.mozilla.org/show_bug.cgi?id=1848615
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -437,6 +556,13 @@ in
+> [...]
+>  
+>    config = mkIf cfg.enable {
+> +    assertions = [{
+> +      assertion = null != cfg.upgradeFrom
+> +        -> cfg.upgradeFrom.settings.new-bindir == "${cfg.package}/bin"
+> +        -> cfg.upgradeFrom.settings.old-bindir == "${cfg.upgradeFrom.package}/bin"
+> +        -> lib.versionOlder cfg.upgradeFrom.package.version cfg.package.version;
+> +      message = "Refusing to downgrade postgresql data from ${cfg.package.version} to ${cfg.upgradeFrom.package.version}";
 
-wontfix in 116, affected for 117/118, so an upstream fix will likely arrive in a 117 point release. Firefox 117.0 is due early next week.
+These are grouped together because the only assertion that matters is the last (but it depends on the former two to be true).
