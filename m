@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src-cli: 5.1.1 -> 5.1.2
-Date: Fri, 25 Aug 2023 02:00:35 +0000
-Message-ID: <251192.merged.1692928835@nixpkgs.nixlore.dev>
-In-Reply-To: <251192@nixpkgs.nixlore.dev>
-References: <251192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 1.7.2 -> 1.7.3
+Date: Fri, 25 Aug 2023 02:01:26 +0000
+Message-ID: <251172.r1594703140@nixpkgs.nixlore.dev>
+In-Reply-To: <251172@nixpkgs.nixlore.dev>
+References: <251172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251172#pullrequestreview-1594703140
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed8e790bc590007439eb05de59b0e9c1014c2ba5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
