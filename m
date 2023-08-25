@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "benxiao" <benxiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] katriawm: 23.04 -> 23.06
-Date: Fri, 25 Aug 2023 06:48:35 +0000
-Message-ID: <251301.c1692855384@nixpkgs.nixlore.dev>
-In-Reply-To: <251301@nixpkgs.nixlore.dev>
-References: <251301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mmcv: fix build
+Date: Fri, 25 Aug 2023 06:48:59 +0000
+Message-ID: <251132.c1692855792@nixpkgs.nixlore.dev>
+In-Reply-To: <251132@nixpkgs.nixlore.dev>
+References: <251132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251301#issuecomment-1692855384
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251132#issuecomment-1692855792
+X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- katriawm
+what about downgrading torch to use protobuf3_21, as it is the version used in their CI.
