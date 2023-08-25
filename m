@@ -1,31 +1,30 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailmanPackages.web.meta.homepage: add
-Date: Fri, 25 Aug 2023 18:49:40 +0000
-Message-ID: <251429.patch.7ca3513f3e86@nixpkgs.nixlore.dev>
-In-Reply-To: <251429@nixpkgs.nixlore.dev>
-References: <251429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bark: init at unstable-2023-08-22
+Date: Fri, 25 Aug 2023 18:54:38 +0000
+Message-ID: <251208.rc1306040250@nixpkgs.nixlore.dev>
+In-Reply-To: <251208.rc1304901022@nixpkgs.nixlore.dev>
+References: <251208@nixpkgs.nixlore.dev> <251208.rc1304901022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251429/commits/7ca3513f3e86d1d08e7a4fc9c80d27a794d20605
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251208#discussion_r1306040250
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the URL listed as "Project home" in the README.
----
- pkgs/servers/mail/mailman/web.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/audio/bark/default.nix b/pkgs/tools/audio/bark/default.nix
+> @@ -0,0 +1,29 @@
+> +{ rustPlatform
+> +, fetchFromGitHub
+> +, lib
+> +, pkg-config
+> +, alsa-lib
+> +, speexdsp
+> +}:
+> +rustPlatform.buildRustPackage {
 
-diff --git a/pkgs/servers/mail/mailman/web.nix b/pkgs/servers/mail/mailman/web.nix
-index b63fa8c655053..ed5c267ad0c2d 100644
---- a/pkgs/servers/mail/mailman/web.nix
-+++ b/pkgs/servers/mail/mailman/web.nix
-@@ -39,6 +39,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
-+    homepage = "https://gitlab.com/mailman/mailman-web";
-     description = "Django project for Mailman 3 web interface";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ qyliss m1cr0man ];
+Feel free to dismiss this if you want :)
+
+But you will still have to fix the ~`vendorHash`~ `cargoHash` and update your commit message from
+`bark: init at 2023-08-24` to
+`bark: init at unstable-2023-08-22`
