@@ -1,17 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] maintainers: document expectations
-Date: Fri, 25 Aug 2023 19:54:42 +0000
-Message-ID: <250344.r1596417343@nixpkgs.nixlore.dev>
-In-Reply-To: <250344@nixpkgs.nixlore.dev>
-References: <250344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update/fix several python packages
+Date: Fri, 25 Aug 2023 20:10:27 +0000
+Message-ID: <250349.rc1306110649@nixpkgs.nixlore.dev>
+In-Reply-To: <250349@nixpkgs.nixlore.dev>
+References: <250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#pullrequestreview-1596417343
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#discussion_r1306110649
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+> @@ -34,20 +42,29 @@ buildPythonPackage rec {
+> [...]
+> +    jax
+> +    jaxlib
+>      numba
+> -    setuptools
+> +    numexpr
+> +    pandas
+> +    pyarrow
+> +    pytest-cov
 
-Also, I suggest something about reading the manuals.
+```suggestion
+```
