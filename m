@@ -1,29 +1,23 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
-Date: Fri, 25 Aug 2023 08:35:59 +0000
-Message-ID: <225904.rc1305368530@nixpkgs.nixlore.dev>
-In-Reply-To: <225904.rc1200731679@nixpkgs.nixlore.dev>
-References: <225904@nixpkgs.nixlore.dev> <225904.rc1200731679@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 08:37:25 +0000
+Message-ID: <225904.c1692987472@nixpkgs.nixlore.dev>
+In-Reply-To: <225904@nixpkgs.nixlore.dev>
+References: <225904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#discussion_r1305368530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#issuecomment-1692987472
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xtensor-python/default.nix b/pkgs/development/python-modules/xtensor-python/default.nix
-> @@ -10,26 +10,37 @@
-> [...]
-> -    gtest
-> -  ];
-> +  # NOTE: buildPythonPackage only accounts for preInstallCheck, not for
-> +  # preCheck
-> +  checkTarget = "xtest";
-> +  preInstallCheck = ''
-> +    make $checkTarget
-> +  '';
+> @doronbehar do you mind if I downgrade xsimd [11](https://github.com/NixOS/nixpkgs/pull/246200) to 10? Both xtensor and xtensor-python are failing for me with this message: [xtensor-stack/xtensor@`a948772`/CMakeLists.txt#L61-L75](https://github.com/xtensor-stack/xtensor/blob/a948772beafe18aa01835748ca4859cc643d7211/CMakeLists.txt#L61-L75)
 
-> This hook runs the C++ tests/doctest, not pytest. But you're right they seem to also have python tests, which this derivation currently doesn't seem to run. I should look into this
+You can create something like:
 
-Yes I agree.
+```
+xsimd10 = xsimd.overrideAttrs(old: {
+  version = "10.0";
+  src = ...
+};
