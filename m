@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustdesk: 1.1.9 -> 1.2.2
-Date: Thu, 24 Aug 2023 21:35:31 +0000
-Message-ID: <242484.c1692443488@nixpkgs.nixlore.dev>
-In-Reply-To: <242484@nixpkgs.nixlore.dev>
-References: <242484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackvoxel: init at 2.5
+Date: Fri, 25 Aug 2023 17:38:21 +0000
+Message-ID: <242445.rc1305958114@nixpkgs.nixlore.dev>
+In-Reply-To: <242445.patch.2e47793acbf4@nixpkgs.nixlore.dev>
+References: <242445@nixpkgs.nixlore.dev> <242445.patch.2e47793acbf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242484#issuecomment-1692443488
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445#discussion_r1305958114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/games/blackvoxel/default.nix b/pkgs/games/blackvoxel/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +, imagemagick # for icon for desktop item
+> +, glew110
+> +, SDL
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "blackvoxel";
+> +  version = "2.50";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2588
+```suggestion
+  version = "2.5";
+```
+if the tag is without an extra 0 then we should reflect that
