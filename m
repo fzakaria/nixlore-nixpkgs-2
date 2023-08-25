@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-bar: Fix display of svg icons
-Date: Fri, 25 Aug 2023 09:37:43 +0000
-Message-ID: <251337.c1693076183@nixpkgs.nixlore.dev>
-In-Reply-To: <251337@nixpkgs.nixlore.dev>
-References: <251337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobble: init at 1.3
+Date: Fri, 25 Aug 2023 09:38:21 +0000
+Message-ID: <251335.r1595323889@nixpkgs.nixlore.dev>
+In-Reply-To: <251335@nixpkgs.nixlore.dev>
+References: <251335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251337#issuecomment-1693076183
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251335#pullrequestreview-1595323889
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Changes requested.
 
-https://discourse.nixos.org/t/svg-icons-not-shown/32173/3
+https://github.com/NixOS/nixpkgs/pull/250939 MUST be merged before this, code looks good thou :+1:
