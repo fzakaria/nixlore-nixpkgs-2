@@ -1,17 +1,17 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nxpmicro-mfgtools: 1.5.11 -> 1.5.21
-Date: Fri, 25 Aug 2023 12:23:29 +0000
-Message-ID: <250894.r1595584041@nixpkgs.nixlore.dev>
-In-Reply-To: <250894@nixpkgs.nixlore.dev>
-References: <250894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis: 3.28.3 -> 3.32.2
+Date: Fri, 25 Aug 2023 12:24:36 +0000
+Message-ID: <250717.c1693275663@nixpkgs.nixlore.dev>
+In-Reply-To: <250717@nixpkgs.nixlore.dev>
+References: <250717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250894#pullrequestreview-1595584041
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250717#issuecomment-1693275663
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Shall I merge?
 
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+@matthiasbeyer , please wait for more testing from @timlinux.
