@@ -1,40 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.strawberry-graphql: 0.185.1 -> 0.205.0
-Date: Fri, 25 Aug 2023 07:18:00 +0000
-Message-ID: <251311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.strawberry-graphql: 0.185.1 -> 0.205.0
+Date: Fri, 25 Aug 2023 07:18:01 +0000
+Message-ID: <251311.patch.629c8da168da@nixpkgs.nixlore.dev>
+In-Reply-To: <251311@nixpkgs.nixlore.dev>
+References: <251311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251311/commits/629c8da168da3f13ed01787ad5475b7eaaecfd4d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/strawberry-graphql/strawberry/blob/0.205.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251311
-base-commit: fa511f635f7136ad9f388b0931f23981d9d74134
+ .../python-modules/strawberry-graphql/default.nix        | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index 98bd27072d16f..761a14fbfd03f 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -42,20 +42,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "strawberry-graphql";
+-  version = "0.185.1";
++  version = "0.205.0";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "strawberry-graphql";
+     repo = "strawberry";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-PwhTD1k2GOVf6ACNDY1atLLP1jjAF6eTDCE3eLUIpJA=";
++    hash = "sha256-58pBsTQM3t5rj4AywhMqmCUzUQB4BH9FAF7J3p6Qkok=";
+   };
+ 
+   patches = [
+     (fetchpatch {
++      # https://github.com/strawberry-graphql/strawberry/pull/2199
+       name = "switch-to-poetry-core.patch";
+       url = "https://github.com/strawberry-graphql/strawberry/commit/710bb96f47c244e78fc54c921802bcdb48f5f421.patch";
+       hash = "sha256-ekUZ2hDPCqwXp9n0YjBikwSkhCmVKUzQk7LrPECcD7Y=";
+@@ -64,7 +65,7 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace " --emoji --mypy-ini-file=mypy.ini --benchmark-disable" "" \
++      --replace "--emoji --mypy-ini-file=mypy.ini" "" \
+   '';
+ 
+   nativeBuildInputs = [
