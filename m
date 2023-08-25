@@ -1,19 +1,15 @@
-From: "luispedro" <luispedro@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stockfish: 15 -> 16
-Date: Fri, 25 Aug 2023 17:15:14 +0000
-Message-ID: <241092.r1596170588@nixpkgs.nixlore.dev>
-In-Reply-To: <241092@nixpkgs.nixlore.dev>
-References: <241092@nixpkgs.nixlore.dev>
+Subject: Re: Nixops 1.7: failed build
+Date: Fri, 25 Aug 2023 20:50:06 +0000
+Message-ID: <241492.c1693915045@nixpkgs.nixlore.dev>
+In-Reply-To: <241492@nixpkgs.nixlore.dev>
+References: <241492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241092#pullrequestreview-1596170588
-X-GitHub-Login: luispedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241492#issuecomment-1693915045
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: luispedro <luispedro@users.noreply.github.com>
+After this PR 240439 I have no nixops building.
