@@ -1,15 +1,17 @@
-From: "wietsedv" <wietsedv@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: 0.2.4.1999 -> 0.3.3.2171
-Date: Fri, 25 Aug 2023 07:43:55 +0000
-Message-ID: <250943.c1692917298@nixpkgs.nixlore.dev>
-In-Reply-To: <250943@nixpkgs.nixlore.dev>
-References: <250943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RFC 140] Simple package paths, part 1a: Checking tool
+Date: Fri, 25 Aug 2023 07:44:42 +0000
+Message-ID: <250885.r1595087574@nixpkgs.nixlore.dev>
+In-Reply-To: <250885@nixpkgs.nixlore.dev>
+References: <250885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250943#issuecomment-1692917298
-X-GitHub-Login: wietsedv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250885#pullrequestreview-1595087574
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Could someone merge this?
+Changes requested.
+
+Generally code is high quality, these suggestions are mostly superficial, so feel free to resolve them if you disagree with anything. (I didn't look at nix code, only rust and markdown)
