@@ -1,19 +1,36 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoci: init at 0.1.1
-Date: Fri, 25 Aug 2023 15:40:41 +0000
-Message-ID: <251372.c1693559048@nixpkgs.nixlore.dev>
-In-Reply-To: <251372@nixpkgs.nixlore.dev>
-References: <251372@nixpkgs.nixlore.dev>
+Subject: Tracking issue: `nixos-enter` critical usability issues
+Date: Fri, 25 Aug 2023 15:42:13 +0000
+Message-ID: <251395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251372#issuecomment-1693559048
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251395
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251372` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is an issue to track `nixos-enter` critical usability issues as `nixos-enter` is the "critical recovery" porcelain tool we do have now.
 
-  1 package built:
+### Interacting with the nix-daemon
 
-- diffoci
+This is not possible as a user because the socket will refuse any connection in the Nix store.
+
+### Running `nix-shell` as root
+
+This can fail with an error that it is not possible to run `/nix/store/$hash-bash-interactive-blabla/bin/bash` with a ENOENT perror.
+
+### `/etc/resolv.conf` is broken if the underlying system uses `systemd-resolved`
+
+Well, self-descriptive, the static setup of `/etc`, will set a symlink to `/run/systemd/resolved` something, making the whole
+thing impossible to use.
+
+
+(Personal) Wishlist:
+
+- `nixos-recovery --root /mnt --add-generation $system_closure`: would run `nix-env -p ... --set` + `$system_closure/bin/stc boot`
+- `wormhole receive | nixos-recovery --root /mnt --add-generation -` (would receive a NAR serialization?)
+- `nixos-recovery verify-bootability --root /mnt`, extracts hardware-configuration, compares UUIDs, checks things like LUKS unlocking or not for rootfs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251395
