@@ -1,21 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.50.0 -> 0.51.1
-Date: Fri, 25 Aug 2023 17:36:32 +0000
-Message-ID: <251402.r1596204559@nixpkgs.nixlore.dev>
-In-Reply-To: <251402@nixpkgs.nixlore.dev>
-References: <251402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: 2023.8.3 -> 2023.8.4
+Date: Fri, 25 Aug 2023 17:36:38 +0000
+Message-ID: <251256.c1693714546@nixpkgs.nixlore.dev>
+In-Reply-To: <251256@nixpkgs.nixlore.dev>
+References: <251256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251402#pullrequestreview-1596204559
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251256#issuecomment-1693714546
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested locally on `x86_64`
-- `difft --version`
-- `difft file1 file2`
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Seems the builds are highly volatile.
