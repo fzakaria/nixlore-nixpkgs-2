@@ -1,28 +1,27 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2023.2 -> 2023.2.1
-Date: Fri, 25 Aug 2023 10:44:00 +0000
-Message-ID: <251037.c1693161842@nixpkgs.nixlore.dev>
-In-Reply-To: <251037@nixpkgs.nixlore.dev>
-References: <251037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [RFC 140] Simple package paths, part 1a: Checking tool
+Date: Fri, 25 Aug 2023 11:05:32 +0000
+Message-ID: <250885.rc1305520463@nixpkgs.nixlore.dev>
+In-Reply-To: <250885@nixpkgs.nixlore.dev>
+References: <250885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251037#issuecomment-1693161842
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250885#discussion_r1305520463
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/test/by-name/src/eval.rs b/pkgs/test/by-name/src/eval.rs
+> @@ -0,0 +1,114 @@
+> [...]
+> +    let attrs_file = NamedTempFile::new().context("Failed to create a temporary file")?;
+> +    serde_json::to_writer(&attrs_file, &nixpkgs.package_names).context(format!(
+> +        "Failed to serialise the package names to the temporary path {}",
+> +        attrs_file.path().display()
+> +    ))?;
+> +
+> +    let mut nix_path = OsString::new();
+> +    nix_path.push(attrs_file.path());
 
-  10 packages built:
-
-- jetbrains.clion
-- jetbrains.datagrip
-- jetbrains.dataspell
-- jetbrains.gateway
-- jetbrains.idea-community
-- jetbrains.idea-ultimate
-- jetbrains.pycharm-community
-- jetbrains.pycharm-professional
-- jetbrains.rider
-- jetbrains.webstorm
+Please make it clear you are constructing a search path separated by `:`.
