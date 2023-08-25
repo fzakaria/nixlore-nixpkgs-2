@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] denaro: 2023.6.2 -> 2023.8.1
-Date: Fri, 25 Aug 2023 20:13:47 +0000
-Message-ID: <251416.c1693880879@nixpkgs.nixlore.dev>
-In-Reply-To: <251416@nixpkgs.nixlore.dev>
-References: <251416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lief, python3Packages.lief: 0.12.3 -> 0.13.2
+Date: Fri, 25 Aug 2023 20:17:07 +0000
+Message-ID: <251414.merged.1692994627@nixpkgs.nixlore.dev>
+In-Reply-To: <251414@nixpkgs.nixlore.dev>
+References: <251414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251416#issuecomment-1693880879
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251414
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251416` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- denaro
+Merged into master as 237ea988eb4957beb9c43f30f0505362147a1d09.
