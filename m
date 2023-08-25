@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio: 2023-08-09T23-30-22Z -> 2023-08-16T20-17-30Z
-Date: Fri, 25 Aug 2023 16:48:23 +0000
-Message-ID: <251405.patch.1a293f46a599@nixpkgs.nixlore.dev>
-In-Reply-To: <251405@nixpkgs.nixlore.dev>
-References: <251405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-wifi-hotspot: remove TKIP usage in create_ap
+Date: Fri, 25 Aug 2023 16:51:17 +0000
+Message-ID: <251191.c1693662941@nixpkgs.nixlore.dev>
+In-Reply-To: <251191@nixpkgs.nixlore.dev>
+References: <251191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251405/commits/1a293f46a59954edb82f0cf300abf7fcb9e00369
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251191#issuecomment-1693662941
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/minio/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+       error: URL literals are disabled
 
-diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-index 236e90b57dda0..e9c9c15c35e63 100644
---- a/pkgs/servers/minio/default.nix
-+++ b/pkgs/servers/minio/default.nix
-@@ -15,16 +15,16 @@ let
- in
- buildGoModule rec {
-   pname = "minio";
--  version = "2023-08-09T23-30-22Z";
-+  version = "2023-08-16T20-17-30Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "minio";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-veuqbXJxz7tyj4nZ0sr/kl/m/q2GcLwQBp0AkyvMpQ4=";
-+    sha256 = "sha256-VY07ITsR2ISM0V4NgwpayDLakU425JCIjxEJ6YKEzXY=";
-   };
- 
--  vendorHash = "sha256-12JdaDUIfUpFSxhQuF3ib5bQV3s4qO7MRzQCO2+eQZE=";
-+  vendorHash = "sha256-KYbfHYls77OH8IWCnO9dSevrJ+2fZmpRQPCKfKCyXME=";
- 
-   doCheck = false;
- 
+       at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-1/pkgs/os-specific/linux/linux-wifi-hotspot/default.nix:58:13:
+
+           57|     (fetchpatch {
+           58|       url = https://github.com/lakinduakash/linux-wifi-hotspot/commit/32fdb2bf2d3a34847270598682dec57cc3caf424.patch;
+             |             ^
+           59|       hash = "sha256-HUuJLOk7luQQ6xU5XKfGlV+YtLfYnFx2P6ZJF/1M7VE=";
+```
+@oddlama it looks like URL literals are disabled...should I add the patch as a file instead?
