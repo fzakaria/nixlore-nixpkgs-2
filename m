@@ -1,26 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-awscrt: init at 0.19.0, python311Packages.botocore-stubs: init at 1.31.34
-Date: Fri, 25 Aug 2023 15:21:34 +0000
-Message-ID: <251387.c1693534144@nixpkgs.nixlore.dev>
-In-Reply-To: <251387@nixpkgs.nixlore.dev>
-References: <251387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rnote: 0.7.1 -> 0.8.0
+Date: Fri, 25 Aug 2023 15:21:36 +0000
+Message-ID: <251391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251387#issuecomment-1693534144
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251391
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  8 packages built:
+Update to Rnote [0.8.0](https://github.com/flxzt/rnote/releases/tag/v0.8.0).
 
-- python310Packages.botocore-stubs
-- python310Packages.botocore-stubs.dist
-- python310Packages.types-awscrt
-- python310Packages.types-awscrt.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-awscrt
-- python311Packages.types-awscrt.dist
+This currently depends on #247766 for [cairo 1.17](https://github.com/NixOS/nixpkgs/pull/247766/files#diff-c1b6675856a14491b8c610758d37ad4372e04a3f25a6049926c738f21121e5b0).
+
+cc @dotlambda
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux **(rebased onto the `gnome` branch)**
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251391
+base-commit: 9ce6dcf311dfdb3ce2d8181e9e0bd0c7db71148b
