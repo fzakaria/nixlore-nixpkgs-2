@@ -1,27 +1,15 @@
-From: "ORichterSec" <ORichterSec@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexbinhex: init at 1.1
-Date: Fri, 25 Aug 2023 14:45:30 +0000
-Message-ID: <245844.rc1305759873@nixpkgs.nixlore.dev>
-In-Reply-To: <245844.rc1290652060@nixpkgs.nixlore.dev>
-References: <245844@nixpkgs.nixlore.dev> <245844.rc1290652060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiledb: don't require AVX2 instructions
+Date: Fri, 25 Aug 2023 18:29:17 +0000
+Message-ID: <245884.c1693772767@nixpkgs.nixlore.dev>
+In-Reply-To: <245884@nixpkgs.nixlore.dev>
+References: <245884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245844#discussion_r1305759873
-X-GitHub-Login: ORichterSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245884#issuecomment-1693772767
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hexbinhex/default.nix b/pkgs/tools/misc/hexbinhex/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  pname = "hexbinhex";
-> +  version = "unstable-2023-03-31";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "dj-on-github";
-> +    repo = "hexbinhex";
-> +    rev = "41802864f4d281a852a5dc83d377a83013264485";
-> +    sha256 = "sha256-ODHaVG0mEQ7yY0iNJOudU08ElxqEiyr4oHAHRrlpd28=";
-
-Done
+@svniemeijer can you integrate @ius feedback? It should be ready to merge after that.
