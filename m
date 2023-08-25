@@ -1,29 +1,29 @@
 From: "saserr" <saserr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] healthchecks: add DB, DB_NAME and support for several _FILE options
-Date: Fri, 25 Aug 2023 17:49:57 +0000
-Message-ID: <251323.rc1305970159@nixpkgs.nixlore.dev>
-In-Reply-To: <251323.rc1305948205@nixpkgs.nixlore.dev>
-References: <251323@nixpkgs.nixlore.dev> <251323.rc1305948205@nixpkgs.nixlore.dev>
+Date: Fri, 25 Aug 2023 17:50:04 +0000
+Message-ID: <251323.rc1305970262@nixpkgs.nixlore.dev>
+In-Reply-To: <251323.rc1305947588@nixpkgs.nixlore.dev>
+References: <251323@nixpkgs.nixlore.dev> <251323.rc1305947588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251323#discussion_r1305970159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251323#discussion_r1305970262
 X-GitHub-Login: saserr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-> @@ -143,8 +151,34 @@ in
+> @@ -118,6 +117,15 @@ in
 > [...]
-> +          };
-> +
-> +          DB_NAME = mkOption {
+> +          STATIC_ROOT = mkOption {
 > +            type = types.str;
-> +            default =
-> +              if settings.config.DB == "sqlite"
-> +              then "${cfg.dataDir}/healthchecks.sqlite"
-> +              else "hc";
+> +            default = cfg.dataDir + "/static";
+> +            defaultText = lib.literalExpression ''
+> +              config.${opt.dataDir} + "/static"
+> +            '';
+> +            description = lib.mdDoc "State directory for dynamically generated static files.";
+> +          };
 
-No, there was no default because sqlite path was used as the default value even if DB was postgres / mysql. I took this default from Healthchecks documentation (see https://healthchecks.io/docs/self_hosted_configuration/#DB_NAME).
+This was already overridable through `healthchecks.settings` because it is being read from environment in `local_setting.py` and the default path was defined in the environment above. I just moved it here and documented it. Note that it was already mentioned in description for `healthchecks.settings` too.
 
-What is the convention in nixpkgs: to use a better default value or to use the package's defaults?
+I am happy to remove this change if you think it creates unnecessary confusion. I actually don't need it and only wanted to clean things up a bit.
