@@ -1,27 +1,27 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "twesterhout" <twesterhout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] citron: init at 0.15.0
-Date: Fri, 25 Aug 2023 11:48:30 +0000
-Message-ID: <250939.rc1305560857@nixpkgs.nixlore.dev>
-In-Reply-To: <250939.rc1305547169@nixpkgs.nixlore.dev>
-References: <250939@nixpkgs.nixlore.dev> <250939.rc1305547169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] arrayfire: 3.7.3 -> 3.9.0
+Date: Fri, 25 Aug 2023 11:52:07 +0000
+Message-ID: <250753.rc1305565480@nixpkgs.nixlore.dev>
+In-Reply-To: <250753.rc1304636227@nixpkgs.nixlore.dev>
+References: <250753@nixpkgs.nixlore.dev> <250753.rc1304636227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250939#discussion_r1305560857
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250753#discussion_r1305565480
+X-GitHub-Login: twesterhout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/citron/default.nix b/pkgs/tools/misc/citron/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/libraries/arrayfire/default.nix b/pkgs/development/libraries/arrayfire/default.nix
+> @@ -1,91 +1,177 @@
 > [...]
-> +  dbus
-> +, fetchCrate
-> +, installShellFiles
-> +, lib
-> +, pkg-config
-> +, rustPlatform
-> +}:
+> +  };
 > +
+> +  assets = fetchFromGitHub {
+> +    owner = pname;
+> +    repo = "assets";
+> +    rev = "cd08d749611b324012555ad6f23fd76c5465bd6c";
+> +    sha256 = "sha256-v4uhqPz1P1g1430FTmMp22xJS50bb5hZTeEX49GgMWg=";
+> +  };
 
-I don't mind to change that, but what is the actual preference here? In my first PR #247425 the reviewer reordered explicitly alphabeticaly.
+I managed to get rid of these altogether.
