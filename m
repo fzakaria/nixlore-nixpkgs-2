@@ -1,38 +1,49 @@
 From: "laura" <118690640+LAURAilway@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] harsh: init at 0.8.28
-Date: Sat, 26 Aug 2023 06:09:11 +0000
-Message-ID: <251521.patch.17dc84f1e485@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] harsh: init at 0.8.28
+Date: Sat, 26 Aug 2023 06:09:12 +0000
+Message-ID: <251521.patch.b4f10786b6a8@nixpkgs.nixlore.dev>
 In-Reply-To: <251521@nixpkgs.nixlore.dev>
 References: <251521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251521/commits/17dc84f1e485bc63b44f3c7c6fbaded95c219744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251521/commits/b4f10786b6a8aa50cb778944cd6cf72e5008237b
 X-GitHub-Login: LAURAilway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/harsh/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix          | 6 ++++++
+ pkgs/applications/misc/harsh/default.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 15cd47f6cc02d..1b257f7ca8382 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9489,6 +9489,12 @@
+     githubId = 621759;
+     name = "Lassulus";
+   };
++  laurailway = {
++    email = "laurailway.git@posteo.net";
++    github = "LAURAilway";
++    githubId = 118690640;
++    name = "Laura";
++  };
+   laurent-f1z1 = {
+     email = "laurent.nixpkgs@fainsin.bzh";
+     github = "Laurent2916";
 diff --git a/pkgs/applications/misc/harsh/default.nix b/pkgs/applications/misc/harsh/default.nix
-index 67bea9145b787..2f20fa9be8e88 100644
+index 2f20fa9be8e88..43fc567e6725e 100644
 --- a/pkgs/applications/misc/harsh/default.nix
 +++ b/pkgs/applications/misc/harsh/default.nix
-@@ -9,12 +9,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0ydz8srxyca1g2wrbvskx69s874rksn2nh4rj54s4xvd5pblyiqq";
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/wakatara/harsh";
+     description = "CLI habit tracking for geeks";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ LAURAilway ];
+     platforms = platforms.linux;
+     mainProgram = "harsh";
    };
- 
--  dontUnpack = true;
--  dontConfigure = true;
--  dontBuild = true;
-+  unpackPhase = ''
-+    tar -xf ${src}
-+  '';
- 
-   installPhase = ''
--    tar -xf ${src} -C ./
-     mkdir -p $out/bin/
-     cp harsh $out/bin/
-   '';
