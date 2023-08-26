@@ -1,20 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcov: 41 -> 42
-Date: Sat, 26 Aug 2023 19:57:17 +0000
-Message-ID: <251531.c1694491379@nixpkgs.nixlore.dev>
-In-Reply-To: <251531@nixpkgs.nixlore.dev>
-References: <251531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Fix more staging-next Python failures
+Date: Sat, 26 Aug 2023 19:58:32 +0000
+Message-ID: <251533.merged.1693079912@nixpkgs.nixlore.dev>
+In-Reply-To: <251533@nixpkgs.nixlore.dev>
+References: <251533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251531#issuecomment-1694491379
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251533
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251531` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- cargo-kcov
-- kcov
+Merged into staging-next as d3b4a08e6e25755b0a6dc4bd831b7d5d49d3d004.
