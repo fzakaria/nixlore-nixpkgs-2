@@ -1,52 +1,40 @@
-From: "Jason Odoom" <jasonodoom@gmail.com>
+From: "Jack77793" <Jack77793@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lcrq: 0.1.1 -> 0.1.2
-Date: Sat, 26 Aug 2023 16:00:04 +0000
-Message-ID: <251628.patch.72a282bbd93a@nixpkgs.nixlore.dev>
-In-Reply-To: <251628@nixpkgs.nixlore.dev>
-References: <251628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.nvim-lilypond-suite: init at 2023-08-18
+Date: Sat, 26 Aug 2023 16:00:50 +0000
+Message-ID: <251629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251628/commits/72a282bbd93ac4c5ddf3c20f677a621c636fecf1
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251629
+X-GitHub-Login: Jack77793
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Jason Odoom <jasonodoom@gmail.com>
-Co-authored-by: Anish Lakhwara <anish+git@lakhwara.com>
-Co-authored-by: Dominic Mills <dominic.millz27@gmail.com>
-Co-authored-by: Albert Chae <albertchae@users.noreply.github.com>
-Co-authored-by: Jack Leightcap <jack@leightcap.com>
----
- pkgs/development/libraries/lcrq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/lcrq/default.nix b/pkgs/development/libraries/lcrq/default.nix
-index 91a8e2e30f5be..865ec4697326f 100644
---- a/pkgs/development/libraries/lcrq/default.nix
-+++ b/pkgs/development/libraries/lcrq/default.nix
-@@ -5,14 +5,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   name = "lcrq";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "librecast";
-     repo = "lcrq";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-GvfmHST53qwVrztnmCzUVbVkgNGtAl5adqdNWOHItiU=";
-+    hash = "sha256-r4UiZ9oNDxF3rHMqg+1NLLjm6LPZtzgtZOs7pRe5SdQ=";
-   };
- 
-   installFlags = [ "PREFIX=$(out)" ];
-@@ -23,6 +23,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://librecast.net/lcrq.html";
-     license = [ lib.licenses.gpl2 lib.licenses.gpl3 ];
-     maintainers = with lib.maintainers; [ albertchae aynish DMills27 jasonodoom jleightcap ];
--    platforms = lib.platforms.gnu;
-+    platforms = lib.platforms.unix;
-   };
- })
+Add the [nvim-lilypond-suite](https://github.com/martineausimon/nvim-lilypond-suite) neovim plugin
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251629
+base-commit: 4a46de78fbea00e459d62d33df09e243f733232d
