@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_{15,16,git}.libcxxabi: fix build on Darwin
-Date: Sat, 26 Aug 2023 05:18:40 +0000
-Message-ID: <251255.c1694169386@nixpkgs.nixlore.dev>
-In-Reply-To: <251255@nixpkgs.nixlore.dev>
-References: <251255@nixpkgs.nixlore.dev>
+Subject: Package request: tau-helium
+Date: Sat, 26 Aug 2023 05:26:38 +0000
+Message-ID: <251513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251255#issuecomment-1694169386
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251513
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest you watch ofBorg.  You'd know in advance that this breaks build on `*-linux`.  On Hydra now: https://hydra.nixos.org/eval/1798783#tabs-now-fail
+**Project description**
+The GTK/GNOME Shell theme for tauOS.
+
+**Metadata**
+
+* homepage URL: https://github.com/tau-OS/tau-helium
+* source URL: https://github.com/tau-OS/tau-helium
+* license: gpl3
+* platforms: unix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251513
