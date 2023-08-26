@@ -1,27 +1,26 @@
-From: "pschmitt" <pschmitt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-freeze-filter: init at 0.3.3
-Date: Sat, 26 Aug 2023 18:27:14 +0000
-Message-ID: <251613.rc1306522024@nixpkgs.nixlore.dev>
-In-Reply-To: <251613.rc1306501646@nixpkgs.nixlore.dev>
-References: <251613@nixpkgs.nixlore.dev> <251613.rc1306501646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fe25519: 1.4.2 -> 1.5.0
+Date: Sat, 26 Aug 2023 18:28:36 +0000
+Message-ID: <251649.c1694448371@nixpkgs.nixlore.dev>
+In-Reply-To: <251649@nixpkgs.nixlore.dev>
+References: <251649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251613#discussion_r1306522024
-X-GitHub-Login: pschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251649#issuecomment-1694448371
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -13873,6 +13873,16 @@
-> [...]
-> +    github = "pschmitt";
-> +    githubId = 37886;
-> +    name = "Philipp Schmitt";
-> +    matrix = "@pschmitt:one.ems.host";
-> +    keys = [{
-> +      fingerprint = "9FBF 2ABF FB37 F7F3 F502  44E5 DC43 9C47 EACB 17F9";
-> +    }];
-> +  };
+Result of `nixpkgs-review pr 251649` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can do. Will do.
+  8 packages built:
+
+- python310Packages.fe25519
+- python310Packages.fe25519.dist
+- python310Packages.ge25519
+- python310Packages.ge25519.dist
+- python311Packages.fe25519
+- python311Packages.fe25519.dist
+- python311Packages.ge25519
+- python311Packages.ge25519.dist
