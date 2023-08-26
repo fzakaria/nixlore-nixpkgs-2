@@ -1,23 +1,17 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: libbismuth
-Date: Sat, 26 Aug 2023 05:50:13 +0000
-Message-ID: <251518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: 1.17.0 -> 1.18.0
+Date: Sat, 26 Aug 2023 05:50:38 +0000
+Message-ID: <251483.r1596760916@nixpkgs.nixlore.dev>
+In-Reply-To: <251483@nixpkgs.nixlore.dev>
+References: <251483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251518
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251483#pullrequestreview-1596760916
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Based on libadwaita responsive widgets, without all the baggage.
+Approved.
 
-**Metadata**
-* homepage URL: https://github.com/tau-OS/libbismuth
-* source URL: https://github.com/tau-OS/libbismuth
-* license: gpl21
-* platforms: unix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251518
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
