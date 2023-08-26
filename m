@@ -1,12 +1,12 @@
 From: "laura" <118690640+LAURAilway@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] harsh: init at 0.8.28
-Date: Sat, 26 Aug 2023 06:09:12 +0000
-Message-ID: <251521.patch.b4f10786b6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] Added "LAURAilway" to maintainers list
+Date: Sat, 26 Aug 2023 06:09:13 +0000
+Message-ID: <251521.patch.ce2e1dbc8cf6@nixpkgs.nixlore.dev>
 In-Reply-To: <251521@nixpkgs.nixlore.dev>
 References: <251521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251521/commits/b4f10786b6a8aa50cb778944cd6cf72e5008237b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251521/commits/ce2e1dbc8cf65ae1ae6197d9c85be0aed1e70c17
 X-GitHub-Login: LAURAilway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
