@@ -1,31 +1,15 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hack-font: unify output directory with other fonts
-Date: Sat, 26 Aug 2023 08:06:10 +0000
-Message-ID: <251540.patch.fbf2a55563ef@nixpkgs.nixlore.dev>
-In-Reply-To: <251540@nixpkgs.nixlore.dev>
-References: <251540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haruna: 0.11.1 -> 0.12.0
+Date: Sat, 26 Aug 2023 08:07:21 +0000
+Message-ID: <251380.merged.1693037241@nixpkgs.nixlore.dev>
+In-Reply-To: <251380@nixpkgs.nixlore.dev>
+References: <251380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251540/commits/fbf2a55563efa85c8a98386a87130dfdc7dbe2a5
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251380
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/hack/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/data/fonts/hack/default.nix b/pkgs/data/fonts/hack/default.nix
-index 6c6bd1918dbf8..e39815a2e1538 100644
---- a/pkgs/data/fonts/hack/default.nix
-+++ b/pkgs/data/fonts/hack/default.nix
-@@ -12,7 +12,7 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm644 *.ttf -t $out/share/fonts/hack
-+    install -Dm644 *.ttf -t $out/share/fonts/truetype
- 
-     runHook postInstall
-   '';
+Merged into master as 2184fbdba517a251584b7e653c6b0828c37e953a.
