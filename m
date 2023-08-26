@@ -1,28 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "n3oney" <n3oney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.aws-lambda-builders: 1.34.0 -> 1.36.0
-Date: Sat, 26 Aug 2023 14:18:51 +0000
-Message-ID: <250553.c1694351069@nixpkgs.nixlore.dev>
-In-Reply-To: <250553@nixpkgs.nixlore.dev>
-References: <250553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmy: fix ui commit hash
+Date: Sat, 26 Aug 2023 14:18:54 +0000
+Message-ID: <250396.c1694351086@nixpkgs.nixlore.dev>
+In-Reply-To: <250396@nixpkgs.nixlore.dev>
+References: <250396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250553#issuecomment-1694351069
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250396#issuecomment-1694351086
+X-GitHub-Login: n3oney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I think you should be able to use something like this in place of the `./package.json` on line 52:
 
-  10 packages built:
+```nix
+pkgs.stdenvNoCC.mkDerivation {
+  src = ./package.json;
+  name = "package.json";
+  preferLocalBuild = true;
+  allowSubstitutes = false;
+  builder = pkgs.writeShellScript "substitute" ''
+    source $stdenv/setup
+    substitute "$src" "$out" --replace '$(git rev-parse --short HEAD)' "${src.rev}"
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python310Packages.aws-lambda-builders
-- python310Packages.aws-lambda-builders.dist
-- python310Packages.dsnap
-- python310Packages.dsnap.dist
-- python311Packages.aws-lambda-builders
-- python311Packages.aws-lambda-builders.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
+    eval "$postInstall"
+  '';
+}
+```
