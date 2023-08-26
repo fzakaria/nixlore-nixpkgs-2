@@ -1,27 +1,17 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.zephyr-python-api: init at 0.0.3
-Date: Fri, 25 Aug 2023 22:21:24 +0000
-Message-ID: <244551.rc1306186823@nixpkgs.nixlore.dev>
-In-Reply-To: <244551.rc1290289751@nixpkgs.nixlore.dev>
-References: <244551@nixpkgs.nixlore.dev> <244551.rc1290289751@nixpkgs.nixlore.dev>
+Date: Sat, 26 Aug 2023 01:55:15 +0000
+Message-ID: <244551.rc1306286461@nixpkgs.nixlore.dev>
+In-Reply-To: <244551.rc1290280999@nixpkgs.nixlore.dev>
+References: <244551@nixpkgs.nixlore.dev> <244551.rc1290280999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244551#discussion_r1306186823
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244551#discussion_r1306286461
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zephyr-python-api/default.nix b/pkgs/development/python-modules/zephyr-python-api/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ setuptools ];
-> +
-> +  pythonImportsCheck = [ "zephyr" ];
-> +
-> +  meta = {
-> +    homepage = "https://github.com/nassauwinter/zephyr-python-api";
-> +    description = "This is a set of wrappers for Zephyr Scale (TM4J) REST API.";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Fixed.
+Could you please check this?
