@@ -1,15 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_15.libcxxabi: fix build on Linux and Darwin
-Date: Sat, 26 Aug 2023 14:53:22 +0000
-Message-ID: <251566.merged.1693061602@nixpkgs.nixlore.dev>
-In-Reply-To: <251566@nixpkgs.nixlore.dev>
-References: <251566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.filedepot: add patch for Pillow 10 support
+Date: Sat, 26 Aug 2023 14:57:11 +0000
+Message-ID: <251614.c1694377375@nixpkgs.nixlore.dev>
+In-Reply-To: <251614@nixpkgs.nixlore.dev>
+References: <251614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251566
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251614#issuecomment-1694377375
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe1b0ffed4ba186c28cefcf594c978f96b3f157d.
+Result of `nixpkgs-review pr 251614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.filedepot
+- python310Packages.filedepot.dist
+- python311Packages.filedepot
+- python311Packages.filedepot.dist
