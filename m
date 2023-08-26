@@ -1,35 +1,56 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.ekg-core: 0.1.1.7-r2 -> 0.1.1.7-r3
-Date: Sat, 26 Aug 2023 02:27:03 +0000
-Message-ID: <251501.patch.977e0e42f5bf@nixpkgs.nixlore.dev>
-In-Reply-To: <251501@nixpkgs.nixlore.dev>
-References: <251501@nixpkgs.nixlore.dev>
+Subject: `security.acme` security hardening breaks IPv6 resolvers
+Date: Sat, 26 Aug 2023 02:36:28 +0000
+Message-ID: <251502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251501/commits/977e0e42f5bf4528597ff0ff743159be5bd079a2
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251502
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/hackage-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index b2ca017da4986..c1eca43b3a8aa 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -91255,9 +91255,9 @@ self: {
-      mkDerivation {
-        pname = "ekg-core";
-        version = "0.1.1.7";
--       sha256 = "04nv6iwzrb63fs97ixb0amj8p6zhabg3ggbrg4nbkq7xjhmkz0a5";
--       revision = "2";
--       editedCabalFile = "05h0jz42s1d3bjcvzbp3dv5rvil4ar244mdqdvzbf60z848ppygl";
-+       sha256 = "RYE/K5T94LkseXm9N95S8JuLZFVg9XiSdsOs/Hk02xI=";
-+       revision = "3";
-+       editedCabalFile = "sv13k6RGswa7qv0btUuLW3H49jiHlTe6ok6GxgyDufw=";
-        libraryHaskellDepends = [
-          base containers ghc-prim text unordered-containers
-        ];
+The `security.acme` module cannot be used with an IPv6 DNS resolver. The `acme-<domain>.service` unit fails with a log like this:
+```
+Could not create client: get directory at 'https://acme-v02.api.letsencrypt.org/directory': Get "https://acme-v02.api.letsencrypt.org/directory": dial tcp: lookup acme-v02.api.letsencrypt.org: Temporary failure in name resolution
+```### Steps To Reproduce
+
+1. Set up a system such that it has an IPv6 resolver (and no IPv4 resolver) in `/etc/resolv.conf`.
+2. Use the `security.acme` module to create certificates for a domain. Use a clean ACME state directory.
+3. The service unit fails.
+
+### Expected behavior
+
+`security.acme` should work just as well with IPv6 as with IPv4.
+
+### Additional context
+
+The problem is related to the [security hardening on the systemd services](https://github.com/NixOS/nixpkgs/blob/1476c13422db64b12ee879e4f8715ccac3240285/nixos/modules/security/acme/default.nix#L55-L59) in the module. Commenting out these two properties fixes the problem:
+```
+RestrictAddressFamilies = [
+  "AF_INET"
+  "AF_INET6"
+];
+RestrictNamespaces = true;
+```
+### Notify maintainers
+
+@NixOS/acme
+
+### Metadata
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.44, NixOS, 23.05 (Stoat), 23.05.20230810.18784aa`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `""`
+ - channels(majiir): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251502
