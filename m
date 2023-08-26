@@ -1,21 +1,24 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper: add fortify flags after invocation args, not before
-Date: Sat, 26 Aug 2023 12:13:54 +0000
-Message-ID: <246244.c1694328158@nixpkgs.nixlore.dev>
+Date: Sat, 26 Aug 2023 22:18:08 +0000
+Message-ID: <246244.c1694512020@nixpkgs.nixlore.dev>
 In-Reply-To: <246244@nixpkgs.nixlore.dev>
 References: <246244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246244#issuecomment-1694328158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246244#issuecomment-1694512020
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://clang.llvm.org/docs/UsersManual.html#gcc-extensions-not-implemented-yet
+Ok I think I have a fix, it moves the compilation of `pkgsMusl.thunderbird-unwrapped` forward to an error stating:
 
-> clang does not support `__builtin_va_arg_pack`/`__builtin_va_arg_pack_len`.
+```
+/nix/store/jmrg5dkmya3nrgscl291pwfhnrwwzi28-gcc-12.3.0/include/c++/12.3.0/stdlib.h:59:7: error: no member named 'moz_xcalloc' in namespace 'std'; did you mean '::moz_xcalloc'?
+using std::calloc;
+      ^~~~~
+/build/thunderbird-115.1.1/mozobj/dist/include/mozilla/mozalloc.h:80:16: note: '::moz_xcalloc' declared here
+```
 
-Having tested this, it's actually #219421 that's the culprit. The build fails in a similar way if the cc-wrapper makes no attempt to alter `_FORTIFY_SOURCE`.
-
-Suggest we disable the fortify-headers for musl/clang until we figure out how best to selectively omit the `sprintf`/`snprintf` hardening that causes the problem.
+Was this a pre-existing error?
