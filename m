@@ -1,17 +1,17 @@
-From: "n3oney" <n3oney@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lemmy: fix ui commit hash
-Date: Sat, 26 Aug 2023 14:27:25 +0000
-Message-ID: <250396.c1694355287@nixpkgs.nixlore.dev>
-In-Reply-To: <250396@nixpkgs.nixlore.dev>
-References: <250396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.aws-lambda-builders: 1.34.0 -> 1.36.0
+Date: Sat, 26 Aug 2023 14:33:01 +0000
+Message-ID: <250553.r1596904607@nixpkgs.nixlore.dev>
+In-Reply-To: <250553@nixpkgs.nixlore.dev>
+References: <250553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250396#issuecomment-1694355287
-X-GitHub-Login: n3oney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250553#pullrequestreview-1596904607
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you should be able to use something like this in place of the `./package.json` on line 52:
+Approved.
 
-This doesn't seem to change anything and lemmy still builds without the commit hash... so I guess your `substituteInPlace` was more correct.
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
