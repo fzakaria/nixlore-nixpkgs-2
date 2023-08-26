@@ -1,39 +1,61 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ytmusicapi: 1.1.1 -> 1.2.1
-Date: Sat, 26 Aug 2023 20:57:26 +0000
-Message-ID: <251670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ytmusicapi: 1.1.1 -> 1.2.1
+Date: Sat, 26 Aug 2023 20:57:27 +0000
+Message-ID: <251670.patch.7beff147aea3@nixpkgs.nixlore.dev>
+In-Reply-To: <251670@nixpkgs.nixlore.dev>
+References: <251670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251670/commits/7beff147aea303296111272c7f59b61acb25f050
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Changelog: https://github.com/sigma67/ytmusicapi/releases/tag/1.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251670
-base-commit: 0ddbdf5cdfc486090835e712790799670da6e3b0
+ .../python-modules/ytmusicapi/default.nix          | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
+index 72d5e40355191..8334fba45ffbd 100644
+--- a/pkgs/development/python-modules/ytmusicapi/default.nix
++++ b/pkgs/development/python-modules/ytmusicapi/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , pythonOlder
+ , requests
+ , setuptools
+@@ -9,14 +9,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "ytmusicapi";
+-  version = "1.1.1";
++  version = "1.2.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-UCWNub0FErdmF3kGSIJlpIcKdPZdPzJ5y8yx9ZPBUlw=";
++  src = fetchFromGitHub {
++    owner = "sigma67";
++    repo = "ytmusicapi";
++    rev = "refs/tags/${version}";
++    hash = "sha256-YgV3kCvCOLNXb3cWBVXRuzH4guuvPpXVojOnSnrXj20=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -24,6 +26,8 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
+   propagatedBuildInputs = [
+     requests
+   ];
