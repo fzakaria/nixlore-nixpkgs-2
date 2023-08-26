@@ -1,48 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python311Packages.pathos: 0.3.0 -> 0.3.1
-Date: Sat, 26 Aug 2023 11:35:54 +0000
-Message-ID: <251584.patch.bccf22cecad2@nixpkgs.nixlore.dev>
-In-Reply-To: <251584@nixpkgs.nixlore.dev>
-References: <251584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.pathvalidate: 2.5.2 -> 3.1.0
+Date: Sat, 26 Aug 2023 11:36:03 +0000
+Message-ID: <251572.c1694301868@nixpkgs.nixlore.dev>
+In-Reply-To: <251572@nixpkgs.nixlore.dev>
+References: <251572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251584/commits/bccf22cecad252f2273d1604c399b1c4aed56669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251572#issuecomment-1694301868
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pathos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 251572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pathos/default.nix b/pkgs/development/python-modules/pathos/default.nix
-index 8439aa841f3ca..f1c1b3ac2c96f 100644
---- a/pkgs/development/python-modules/pathos/default.nix
-+++ b/pkgs/development/python-modules/pathos/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pathos";
--  version = "0.3.0";
-+  version = "0.3.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,14 +19,14 @@ buildPythonPackage rec {
-     owner = "uqfoundation";
-     repo = pname;
-     rev = "refs/tags/pathos-${version}";
--    hash = "sha256-Jc7pMVjOUSaZydRh87FsHivEAXpX9v6EbZNkHwPeq/Q=";
-+    hash = "sha256-uQv1t3TRbvoQv86wNOdc5k0cgKt9kvnw5/DGbbbE46w=";
-   };
- 
-   propagatedBuildInputs = [
-     dill
-+    multiprocess
-     pox
-     ppft
--    multiprocess
-   ];
- 
-   # Require network
+  18 packages failed to build:
+
+- octoprint
+- octoprint.dist
+- python310Packages.pytablewriter
+- python310Packages.pytablewriter.dist
+- python310Packages.pytest-md-report
+- python310Packages.pytest-md-report.dist
+- python310Packages.riscof
+- python310Packages.riscof.dist
+- python310Packages.riscv-isac
+- python310Packages.riscv-isac.dist
+- python311Packages.pytablewriter
+- python311Packages.pytablewriter.dist
+- python311Packages.pytest-md-report
+- python311Packages.pytest-md-report.dist
+- python311Packages.riscof
+- python311Packages.riscof.dist
+- python311Packages.riscv-isac
+- python311Packages.riscv-isac.dist
+
+  21 packages built:
+
+- bottles
+- bottles-unwrapped
+- electron-cash
+- electron-cash.dist
+- gam
+- home-assistant-component-tests.abode
+- paperless-ngx
+- python310Packages.jaraco-abode
+- python310Packages.jaraco-abode.dist
+- python310Packages.jaraco-net
+- python310Packages.jaraco-net.dist
+- python310Packages.pathvalidate
+- python310Packages.pathvalidate.dist
+- python311Packages.jaraco-abode
+- python311Packages.jaraco-abode.dist
+- python311Packages.jaraco-net
+- python311Packages.jaraco-net.dist
+- python311Packages.pathvalidate
+- python311Packages.pathvalidate.dist
+- scdl
+- scdl.dist
