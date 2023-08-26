@@ -1,13 +1,13 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amazon-ec2-utils: 2.0 -> 2.1.0
-Date: Sat, 26 Aug 2023 19:54:10 +0000
-Message-ID: <249764.rc1306559294@nixpkgs.nixlore.dev>
-In-Reply-To: <249764.patch.da11d3550792@nixpkgs.nixlore.dev>
-References: <249764@nixpkgs.nixlore.dev> <249764.patch.da11d3550792@nixpkgs.nixlore.dev>
+Date: Sat, 26 Aug 2023 20:01:19 +0000
+Message-ID: <249764.rc1306559931@nixpkgs.nixlore.dev>
+In-Reply-To: <249764.rc1306559294@nixpkgs.nixlore.dev>
+References: <249764@nixpkgs.nixlore.dev> <249764.rc1306559294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249764#discussion_r1306559294
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249764#discussion_r1306559931
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    src = fetchFromGitHub {
 >      owner = "aws";
 
-```suggestion
-    owner = "amazonlinux";
-```
+Fixed, thanks for the review
