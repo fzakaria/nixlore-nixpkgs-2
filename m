@@ -1,38 +1,49 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "Vanilla" <osu_Vanilla@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] auditbeat7: init
-Date: Sat, 26 Aug 2023 05:30:45 +0000
-Message-ID: <251515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] auditbeat7: init
+Date: Sat, 26 Aug 2023 05:30:46 +0000
+Message-ID: <251515.patch.13fe5cbd8f7b@nixpkgs.nixlore.dev>
+In-Reply-To: <251515@nixpkgs.nixlore.dev>
+References: <251515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251515/commits/13fe5cbd8f7be2458a9e1f71d40ff6ae59c5df68
 X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-rebase from #137661
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251515
-base-commit: 8a390e0210770ca386ed49a251a13b9e52776b79
+ pkgs/misc/logging/beats/7.x.nix | 1 +
+ pkgs/top-level/all-packages.nix | 2 ++
+ 2 files changed, 3 insertions(+)
+
+diff --git a/pkgs/misc/logging/beats/7.x.nix b/pkgs/misc/logging/beats/7.x.nix
+index 77ac0bd3b59d6..ad4d00a8149e1 100644
+--- a/pkgs/misc/logging/beats/7.x.nix
++++ b/pkgs/misc/logging/beats/7.x.nix
+@@ -24,6 +24,7 @@ let beat = package: extraArgs: buildGoModule (rec {
+ } // extraArgs);
+ in
+ rec {
++  auditbeat7 = beat "auditbeat" { meta.description = "Lightweight shipper for audit data"; };
+   filebeat7 = beat "filebeat" {
+     meta.description = "Lightweight shipper for logfiles";
+     buildInputs = [ systemd ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e451ba0c98d8..84af5d6bfbb7b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4241,11 +4241,13 @@ with pkgs;
+   bchunk = callPackage ../tools/cd-dvd/bchunk { };
+ 
+   inherit (callPackages ../misc/logging/beats/7.x.nix { })
++    auditbeat7
+     filebeat7
+     heartbeat7
+     metricbeat7
+     packetbeat7;
+ 
++  auditbeat = auditbeat7;
+   filebeat = filebeat7;
+   heartbeat = heartbeat7;
+   metricbeat = metricbeat7;
