@@ -1,40 +1,44 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.anytree: 2.8.0 -> 2.9.0
-Date: Sat, 26 Aug 2023 10:32:55 +0000
-Message-ID: <251552.c1694253152@nixpkgs.nixlore.dev>
-In-Reply-To: <251552@nixpkgs.nixlore.dev>
-References: <251552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
+Date: Sat, 26 Aug 2023 10:38:25 +0000
+Message-ID: <251365.rc1306396418@nixpkgs.nixlore.dev>
+In-Reply-To: <251365.rc1306379578@nixpkgs.nixlore.dev>
+References: <251365@nixpkgs.nixlore.dev> <251365.rc1306379578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251552#issuecomment-1694253152
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#discussion_r1306396418
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31055,6 +31055,12 @@ with pkgs;
+>  
+>    cordless = callPackage ../applications/networking/instant-messengers/cordless { };
+>  
+> +  cosmic-comp = callPackage ../applications/window-managers/cosmic/comp { };
+> +
+> +  cosmic-applets = callPackage ../applications/window-managers/cosmic/applets { };
+> +
+> +  cosmic-panel = callPackage ../applications/window-managers/cosmic/panel { };
 
-  2 packages failed to build:
+> `buildRustPackage` and other wrappers around `mkDerivation` are horrible and should go away (because they don't compose and overriding them doesn't work)
 
-- catcli
-- catcli.dist
+I agree, but we need a `rustc-wrapper` in order to do that.
 
-  17 packages built:
+Using `just` for the `installPhase` totally makes sense.
 
-- caerbannog
-- dpt-rp1-py
-- dpt-rp1-py.dist
-- python310Packages.anytree
-- python310Packages.anytree.dist
-- python310Packages.devito
-- python310Packages.devito.dist
-- python310Packages.pyebus
-- python310Packages.pyebus.dist
-- python310Packages.stytra
-- python310Packages.stytra.dist
-- python311Packages.anytree
-- python311Packages.anytree.dist
-- python311Packages.devito
-- python311Packages.devito.dist
-- python311Packages.pyebus
-- python311Packages.pyebus.dist
+> Is there still important logic you think we'd be missing out on if I fixed the justfile to understand cross targets?
+
+Yeah, the stuff in `cargo-build-hook`:
+
+https://github.com/NixOS/nixpkgs/blob/8c9fc0efefedf6e4a262ccf4d9eba9df7e5ef743/pkgs/build-support/rust/hooks/cargo-build-hook.sh#L31-L45
+
+... which falls into two categories:
+
+1. The environment variables
+2. The flags
+
+The other issue is that because we don't have a `NIX_RUSTC_FLAGS_{COMPILE,LINK}`, 
+there isn't (currently) a way for you to reference this set of environment variables and flags (https://github.com/NixOS/nixpkgs/pull/247442 fixes this for env vars but not for flags) other than by letting `buildRustPackage` drive the build.
