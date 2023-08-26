@@ -1,27 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox: 3.5.7 -> 3.5.8
-Date: Sat, 26 Aug 2023 14:12:03 +0000
-Message-ID: <251579.r1596897910@nixpkgs.nixlore.dev>
-In-Reply-To: <251579@nixpkgs.nixlore.dev>
-References: <251579@nixpkgs.nixlore.dev>
+Subject: Re: lib/modules: how can we find the line number of the declaration of an option
+Date: Sat, 26 Aug 2023 14:12:16 +0000
+Message-ID: <251556.c1694349901@nixpkgs.nixlore.dev>
+In-Reply-To: <251556@nixpkgs.nixlore.dev>
+References: <251556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251579#pullrequestreview-1596897910
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251556#issuecomment-1694349901
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` pass, test pass, looks good. Thanks!
-
----
-
-Result of `nixpkgs-review pr 251579` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- netbox
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+We might be able to take advantage of `builtins.getUnsafeAttrPos` on the right attributes within `options`, or perhaps even the `mkOption` parameters such as `type` or `description`.
+That could give a more accurate position including a line number.
+The current solution attaches a file name to the whole module, which is more predictable than `getUnsafeAttrPos`, but also less valuable, and unreliable in its own way: no file info at all for modules that aren't imported by file. The current solution also doesn't understand `import`, although using `import` is questionable anyway.
