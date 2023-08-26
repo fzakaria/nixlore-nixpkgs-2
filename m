@@ -1,40 +1,39 @@
-From: "pschmitt" <pschmitt@users.noreply.github.com>
+From: "Philipp Schmitt" <philipp@schmitt.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] obs-studio-plugins.obs-freeze-filter: init at 0.3.3
-Date: Sat, 26 Aug 2023 14:47:50 +0000
-Message-ID: <251613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pschmitt
+Date: Sat, 26 Aug 2023 14:47:51 +0000
+Message-ID: <251613.patch.c8aef93daea3@nixpkgs.nixlore.dev>
+In-Reply-To: <251613@nixpkgs.nixlore.dev>
+References: <251613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251613/commits/c8aef93daea3d1f5e7edd2399a80da3b507e87a6
 X-GitHub-Login: pschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add package for https://github.com/exeldro/obs-freeze-filter, an OBS Studio plugin to freeze a source.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251613
-base-commit: 38e7c600ad528469a84a006a064788ed7fd88469
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 15cd47f6cc02d..5c17bdf2af5a6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13873,6 +13873,16 @@
+     githubId = 33375;
+     name = "Peter Sanford";
+   };
++  pschmitt = {
++    email = "philipp@schmitt.co";
++    github = "pschmitt";
++    githubId = 37886;
++    name = "Philipp Schmitt";
++    matrix = "@pschmitt:one.ems.host";
++    keys = [{
++      fingerprint = "9FBF 2ABF FB37 F7F3 F502  44E5 DC43 9C47 EACB 17F9";
++    }];
++  };
+   pshirshov = {
+     email = "pshirshov@eml.cc";
+     github = "pshirshov";
