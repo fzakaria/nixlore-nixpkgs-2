@@ -1,40 +1,54 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/kanidm: add basic provisioning
-Date: Sat, 26 Aug 2023 13:42:25 +0000
-Message-ID: <251598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kanidm-provision: init at 1.1.0
+Date: Sat, 26 Aug 2023 13:42:26 +0000
+Message-ID: <251598.patch.f67d395af8b7@nixpkgs.nixlore.dev>
+In-Reply-To: <251598@nixpkgs.nixlore.dev>
+References: <251598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251598/commits/f67d395af8b7e5f3293a5d4e0aed73c13d0ab850
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds provisioning of persons, groups and oauth2 systems to kanidm, and allows declarative provisioning of oauth2 basic secrets and admin/idm_admin account credentials.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251598
-base-commit: efe6068854ece1f202c816c619a0d66d6a2acdac
+ pkgs/by-name/ka/kanidm-provision/package.nix | 29 ++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/ka/kanidm-provision/package.nix
+
+diff --git a/pkgs/by-name/ka/kanidm-provision/package.nix b/pkgs/by-name/ka/kanidm-provision/package.nix
+new file mode 100644
+index 0000000000000..47ccb70f86f66
+--- /dev/null
++++ b/pkgs/by-name/ka/kanidm-provision/package.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "kanidm-provision";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "oddlama";
++    repo = "kanidm-provision";
++    rev = "v${version}";
++    hash = "sha256-tX24cszmWu7kB5Eoa3OrPqU1bayD62OpAV12U0ayoEo=";
++  };
++
++  cargoHash = "sha256-Ok8A47z5Z3QW4teql/4RyDlox/nrhkdA6IN/qJm13bM=";
++
++  meta = with lib; {
++    description = "A small utility to help with kanidm provisioning";
++    homepage = "https://github.com/oddlama/kanidm-provision";
++    license = with licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with maintainers; [ oddlama ];
++    mainProgram = "kanidm-provision";
++  };
++}
