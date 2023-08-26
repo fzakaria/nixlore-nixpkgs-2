@@ -1,25 +1,32 @@
-From: "bangzek" <bangzek@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Universal Android Debloater GUI
-Date: Sat, 26 Aug 2023 09:25:10 +0000
-Message-ID: <251561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] azure-cli: fix build
+Date: Sat, 26 Aug 2023 09:40:10 +0000
+Message-ID: <251560.c1694243817@nixpkgs.nixlore.dev>
+In-Reply-To: <251560@nixpkgs.nixlore.dev>
+References: <251560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251561
-X-GitHub-Login: bangzek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251560#issuecomment-1694243817
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 251560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Cross-platform GUI written in Rust using ADB to debloat non-rooted android devices. Improve your privacy, the security and battery life of your device. 
+  14 packages built:
 
-**Metadata**
-
-* homepage URL:
-* source URL: https://github.com/0x192/universal-android-debloater
-* license: gpl-3
-* platforms: linux, macos, windows
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251561
+- azure-cli
+- azure-cli.dist
+- python310Packages.azure-mgmt-appcontainers
+- python310Packages.azure-mgmt-appcontainers.dist
+- python310Packages.azure-mgmt-monitor
+- python310Packages.azure-mgmt-monitor.dist
+- python310Packages.azure-mgmt-network
+- python310Packages.azure-mgmt-network.dist
+- python311Packages.azure-mgmt-appcontainers
+- python311Packages.azure-mgmt-appcontainers.dist
+- python311Packages.azure-mgmt-monitor
+- python311Packages.azure-mgmt-monitor.dist
+- python311Packages.azure-mgmt-network
+- python311Packages.azure-mgmt-network.dist
