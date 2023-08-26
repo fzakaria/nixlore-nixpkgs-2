@@ -1,66 +1,40 @@
-From: "Red Star Over Earth" <rs0vere@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcp: init at 1.7
-Date: Sat, 26 Aug 2023 09:40:47 +0000
-Message-ID: <251562.patch.5000fb7c4791@nixpkgs.nixlore.dev>
-In-Reply-To: <251562@nixpkgs.nixlore.dev>
-References: <251562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.mdformat-mkdocs: 1.0.2 -> 1.0.4
+Date: Sat, 26 Aug 2023 10:00:10 +0000
+Message-ID: <251563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251562/commits/5000fb7c4791b4948b41ce906e5a5db0e4ecb62c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251563
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kcp/default.nix | 27 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/libraries/kcp/default.nix
+Diff: https://github.com/KyleKing/mdformat-mkdocs/compare/refs/tags/v1.0.2...v1.0.4
 
-diff --git a/pkgs/development/libraries/kcp/default.nix b/pkgs/development/libraries/kcp/default.nix
-new file mode 100644
-index 0000000000000..69a2b91553e4a
---- /dev/null
-+++ b/pkgs/development/libraries/kcp/default.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "kcp";
-+  version = "1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "skywind3000";
-+    repo = "kcp";
-+    rev = version;
-+    hash = "sha256-yW40x4T++4rB7hoabGN8qiSN7octyoUYEfE9oDlLxjU=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with lib; {
-+    description = "A Fast and Reliable ARQ Protocol";
-+    homepage = "https://github.com/skywind3000/kcp";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rs0vere ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 202f1e65bafd4..1ba33eafffdd4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22328,6 +22328,8 @@ with pkgs;
- 
-   judy = callPackage ../development/libraries/judy { };
- 
-+  kcp = callPackage ../development/libraries/kcp { };
-+
-   kddockwidgets = libsForQt5.callPackage ../development/libraries/kddockwidgets { };
- 
-   keybinder = callPackage ../development/libraries/keybinder {
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251563
+base-commit: d308c7c211b19ae503fd4d471b5cc03b818a9b11
