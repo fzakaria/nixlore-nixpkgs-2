@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sketchybar: 2.15.2 -> 2.16.1
-Date: Sat, 26 Aug 2023 21:03:09 +0000
-Message-ID: <251366.r1597046166@nixpkgs.nixlore.dev>
-In-Reply-To: <251366@nixpkgs.nixlore.dev>
-References: <251366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gokrazy: init at unstable-2023-08-12
+Date: Sat, 26 Aug 2023 21:05:06 +0000
+Message-ID: <251277.r1597046311@nixpkgs.nixlore.dev>
+In-Reply-To: <251277@nixpkgs.nixlore.dev>
+References: <251277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251366#pullrequestreview-1597046166
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251277#pullrequestreview-1597046311
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't possibly test Darwin things.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
