@@ -1,37 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpgme: 1.21.0 -> 1.22.0
-Date: Sat, 26 Aug 2023 17:47:40 +0000
-Message-ID: <251644.patch.c52e31c8b896@nixpkgs.nixlore.dev>
-In-Reply-To: <251644@nixpkgs.nixlore.dev>
-References: <251644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-component: unstable-2023-08-19 -> unstable-2023-08-24
+Date: Sat, 26 Aug 2023 17:49:07 +0000
+Message-ID: <251625.c1694421946@nixpkgs.nixlore.dev>
+In-Reply-To: <251625@nixpkgs.nixlore.dev>
+References: <251625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251644/commits/c52e31c8b8964e0d1122f852b68a662952ce4ac5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251625#issuecomment-1694421946
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://dev.gnupg.org/T6668
----
- pkgs/development/libraries/gpgme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 251625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-index 6af608995c2f5..b223f249f83c6 100644
---- a/pkgs/development/libraries/gpgme/default.nix
-+++ b/pkgs/development/libraries/gpgme/default.nix
-@@ -26,11 +26,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "gpgme";
--  version = "1.21.0";
-+  version = "1.22.0";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gpgme/${pname}-${version}.tar.bz2";
--    hash = "sha256-QW4XThZXNNhIBiU/jJa9opk/0H8ljDqtXwU6bv1GPog=";
-+    hash = "sha256-lVHjcIGtO96BAYoNJPJFw/ggaZBUlZj7Mal6aDgKe3E=";
-   };
- 
-   patches = [
+  1 package built:
+
+- cargo-component
