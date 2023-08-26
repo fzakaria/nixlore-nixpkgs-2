@@ -1,15 +1,17 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.airthings-ble: 0.5.6-2 -> 0.5.6-4
-Date: Sat, 26 Aug 2023 19:35:36 +0000
-Message-ID: <251616.merged.1693078536@nixpkgs.nixlore.dev>
-In-Reply-To: <251616@nixpkgs.nixlore.dev>
-References: <251616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtree: 1.9.5 -> 1.9.6
+Date: Sat, 26 Aug 2023 19:36:07 +0000
+Message-ID: <251601.r1597039815@nixpkgs.nixlore.dev>
+In-Reply-To: <251601@nixpkgs.nixlore.dev>
+References: <251601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251601#pullrequestreview-1597039815
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14f3f63e8f69799762105b47f08ad661daa06982.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
