@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "qutebrowser: 2.5.4 -> 3.0.0"
-Date: Sat, 26 Aug 2023 20:39:34 +0000
-Message-ID: <251660.c1694497709@nixpkgs.nixlore.dev>
-In-Reply-To: <251660@nixpkgs.nixlore.dev>
-References: <251660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.recordlinkage: 0.15 -> 0.16
+Date: Sat, 26 Aug 2023 20:42:49 +0000
+Message-ID: <251576.c1694498275@nixpkgs.nixlore.dev>
+In-Reply-To: <251576@nixpkgs.nixlore.dev>
+References: <251576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251660#issuecomment-1694497709
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251576#issuecomment-1694498275
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 3.0.0 still supports Qt 5.15. Can we add a `qutebrowser-qt5` variant instead?
+Result of `nixpkgs-review pr 251576` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.recordlinkage
+- python310Packages.recordlinkage.dist
+- python311Packages.recordlinkage
+- python311Packages.recordlinkage.dist
