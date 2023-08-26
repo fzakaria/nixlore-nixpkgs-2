@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "shayne" <shayne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.awacs: 2.3.0 -> 2.4.0
-Date: Sat, 26 Aug 2023 14:52:10 +0000
-Message-ID: <251553.merged.1693061530@nixpkgs.nixlore.dev>
-In-Reply-To: <251553@nixpkgs.nixlore.dev>
-References: <251553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gokrazy: init at unstable-2023-08-12
+Date: Sat, 26 Aug 2023 14:59:42 +0000
+Message-ID: <251277.c1694377945@nixpkgs.nixlore.dev>
+In-Reply-To: <251277@nixpkgs.nixlore.dev>
+References: <251277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251553
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251277#issuecomment-1694377945
+X-GitHub-Login: shayne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c43ba123dcc200d23527899787d6f5daa7e23d1.
+OK. Split it up with the maintainers' commit being first.
