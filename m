@@ -1,15 +1,27 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
-Date: Sat, 26 Aug 2023 08:21:31 +0000
-Message-ID: <243288.c1694225429@nixpkgs.nixlore.dev>
-In-Reply-To: <243288@nixpkgs.nixlore.dev>
-References: <243288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: make it compatible with bcachefs
+Date: Sat, 26 Aug 2023 11:43:45 +0000
+Message-ID: <243075.rc1306417689@nixpkgs.nixlore.dev>
+In-Reply-To: <243075.rc1261428542@nixpkgs.nixlore.dev>
+References: <243075@nixpkgs.nixlore.dev> <243075.rc1261428542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#issuecomment-1694225429
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243075#discussion_r1306417689
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@CorbanR Thanks for the feedback, unfortunately I am not able to troubleshoot anything because I don't have an Apple device. What errors did you get, It might be interesting to post them here so OSX users can trace that it was initially not working ?
+> diff --git a/pkgs/os-specific/linux/zfs/bcachefs-compat.patch b/pkgs/os-specific/linux/zfs/bcachefs-compat.patch
+> @@ -0,0 +1,16 @@
+> [...]
+> ++++ i/include/os/linux/spl/sys/kmem_cache.h
+> +@@ -198,7 +198,11 @@ extern uint64_t spl_kmem_cache_entry_size(kmem_cache_t *cache);
+> +     spl_kmem_cache_create(name, size, align, ctor, dtor, rclm, priv, vmp, fl)
+> + #define	kmem_cache_set_move(skc, move)	spl_kmem_cache_set_move(skc, move)
+> + #define	kmem_cache_destroy(skc)		spl_kmem_cache_destroy(skc)
+> ++
+> ++/* This is necessary to be compatible with bcachefs for example. */
+> ++#undef  kmem_cache_alloc
+
+This is upstreamed in 2.1.13 and 2.2.x.
