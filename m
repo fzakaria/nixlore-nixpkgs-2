@@ -1,15 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.meshtastic: 2.2.1 -> 2.2.2
-Date: Sat, 26 Aug 2023 09:36:56 +0000
-Message-ID: <251544.merged.1693042616@nixpkgs.nixlore.dev>
-In-Reply-To: <251544@nixpkgs.nixlore.dev>
-References: <251544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
+Date: Sat, 26 Aug 2023 09:38:10 +0000
+Message-ID: <251365.rc1306390121@nixpkgs.nixlore.dev>
+In-Reply-To: <251365.rc1306321037@nixpkgs.nixlore.dev>
+References: <251365@nixpkgs.nixlore.dev> <251365.rc1306321037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251544
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#discussion_r1306390121
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f84a4a1dff11b70ae7b88fdadbf4827de6f6d75.
+> diff --git a/pkgs/applications/window-managers/cosmic/applets/default.nix b/pkgs/applications/window-managers/cosmic/applets/default.nix
+> @@ -0,0 +1,58 @@
+> +{ lib, stdenv, fetchFromGitHub, cargo, just, pkg-config, rustPlatform
+> +, dbus, glib, libxkbcommon, pulseaudio, wayland
+
+I really wish each applet was it's own package.
