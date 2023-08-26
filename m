@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.gnome-maps:_44.3_=E2=86=92_44.4?=
-Date: Sat, 26 Aug 2023 15:01:50 +0000
-Message-ID: <251593.merged.1693062110@nixpkgs.nixlore.dev>
-In-Reply-To: <251593@nixpkgs.nixlore.dev>
-References: <251593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.591 -> 0.592
+Date: Sat, 26 Aug 2023 15:04:42 +0000
+Message-ID: <251602.r1596930088@nixpkgs.nixlore.dev>
+In-Reply-To: <251602@nixpkgs.nixlore.dev>
+References: <251602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251593
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251602#pullrequestreview-1596930088
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9aa8c555fb257bf53d12810ea6f4b36e7020b2e.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
