@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-dash: 3.10.0 -> 3.11.0
-Date: Sat, 26 Aug 2023 10:49:55 +0000
-Message-ID: <251571.patch.8a418f166f9a@nixpkgs.nixlore.dev>
-In-Reply-To: <251571@nixpkgs.nixlore.dev>
-References: <251571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.mdformat-mkdocs: 1.0.2 -> 1.0.4
+Date: Sat, 26 Aug 2023 10:51:22 +0000
+Message-ID: <251563.c1694256400@nixpkgs.nixlore.dev>
+In-Reply-To: <251563@nixpkgs.nixlore.dev>
+References: <251563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251571/commits/8a418f166f9a8d2da58ff205d6348d4f3d997e08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251563#issuecomment-1694256400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gh-dash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 251563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/gh-dash/default.nix b/pkgs/tools/misc/gh-dash/default.nix
-index 6f0d3d77ce5ba..1fc865feef822 100644
---- a/pkgs/tools/misc/gh-dash/default.nix
-+++ b/pkgs/tools/misc/gh-dash/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gh-dash";
--  version = "3.10.0";
-+  version = "3.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "dlvhdr";
-     repo = "gh-dash";
-     rev = "v${version}";
--    hash = "sha256-ypYM/FXp+BObR2fjVCV8nDJhRuuu2Y7213haAJnzRIE=";
-+    hash = "sha256-XvNc68pVwqBLthkr3jb578Avpnr1NKT1XWUD4aazBHw=";
-   };
- 
--  vendorHash = "sha256-lOIONv+7cUUC0mGCwYkOkDn3zHreYpFeqmTbp2Ob3yM=";
-+  vendorHash = "sha256-COPEgRqogRkGuJm56n9Cqljr7H8QT0RSKAdnXbHm+nw=";
- 
-   ldflags = [
-     "-s"
+  4 packages built:
+
+- python310Packages.mdformat-mkdocs
+- python310Packages.mdformat-mkdocs.dist
+- python311Packages.mdformat-mkdocs
+- python311Packages.mdformat-mkdocs.dist
