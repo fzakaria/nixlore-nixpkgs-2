@@ -1,44 +1,52 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] budgie.magpie: 0.9.2 -> 0.9.3
-Date: Sat, 26 Aug 2023 03:48:26 +0000
-Message-ID: <251508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] budgie.magpie: 0.9.2 -> 0.9.3
+Date: Sat, 26 Aug 2023 03:48:27 +0000
+Message-ID: <251508.patch.512644190bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <251508@nixpkgs.nixlore.dev>
+References: <251508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251508/commits/512644190bc1ea645a03ebb856ed960f17b66945
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/BuddiesOfBudgie/magpie/releases/tag/v0.9.3
-
-![image](https://github.com/NixOS/nixpkgs/assets/62166915/a9e95f28-b659-4968-a935-4fc23663c300)
-
-(Yes, it still calls itself Mutter in some places)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251508
-base-commit: 3aadd2daf2d4431b8460c8cc03ec4ec9dc5e1375
+ pkgs/desktops/budgie/magpie/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/budgie/magpie/default.nix b/pkgs/desktops/budgie/magpie/default.nix
+index 15e59f801a235..79c13454eba07 100644
+--- a/pkgs/desktops/budgie/magpie/default.nix
++++ b/pkgs/desktops/budgie/magpie/default.nix
+@@ -46,7 +46,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "magpie";
+-  version = "0.9.2";
++  version = "0.9.3";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+ 
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "BuddiesOfBudgie";
+     repo = "magpie";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-GoilHdESFgpwt8+Uqzrnf8jBpeaSak1uHTlkNcQdgtk=";
++    hash = "sha256-A8FmW2o2p5B5pxTZ6twwufyhfppuMXjnMKopZRD+XdE=";
+   };
+ 
+   patches = [
+@@ -124,8 +124,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs src/backends/native/gen-default-modes.py
+-    # Magpie doesn't install any .desktop files
+-    substituteInPlace meson/meson-postinstall.sh --replace "update-desktop-database" "# update-desktop-database"
++    # Magpie does not install any .desktop files
++    substituteInPlace scripts/mesonPostInstall.sh --replace "update-desktop-database" "# update-desktop-database"
+   '';
+ 
+   postFixup = ''
