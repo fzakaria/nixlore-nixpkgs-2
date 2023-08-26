@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typescript: 5.1.6 -> 5.2.2
-Date: Sat, 26 Aug 2023 01:09:36 +0000
-Message-ID: <251491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typescript: 5.1.6 -> 5.2.2
+Date: Sat, 26 Aug 2023 01:09:37 +0000
+Message-ID: <251491.patch.1bb708350a0b@nixpkgs.nixlore.dev>
+In-Reply-To: <251491@nixpkgs.nixlore.dev>
+References: <251491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251491/commits/1bb708350a0bdf19bf6cfffe67151d484d79a839
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,31 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/microsoft/TypeScript/compare/v5.1.6...v5.2.2
 
 Changelog: https://github.com/microsoft/TypeScript/releases/tag/v5.2.2
-
-## Description of changes
-
-https://devblogs.microsoft.com/typescript/announcing-typescript-5-2/
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251491
-base-commit: 29797963cc0a049e26d8028535eeb3030ea1102c
+ pkgs/development/compilers/typescript/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/typescript/default.nix b/pkgs/development/compilers/typescript/default.nix
+index d63fe8651a1be..af60548c32e02 100644
+--- a/pkgs/development/compilers/typescript/default.nix
++++ b/pkgs/development/compilers/typescript/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "typescript";
+-  version = "5.1.6";
++  version = "5.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "TypeScript";
+     rev = "v${version}";
+-    hash = "sha256-YBAAiO7MBJ41VK6A9zeExB7ZSbbrQ23sVTHAqo+/H/w=";
++    hash = "sha256-wjoqDmCudN5+9C3GrP1viiXBvsWgU0UIYWaFeK/TJEY=";
+   };
+ 
+-  npmDepsHash = "sha256-RHiUhhkzkr2Ra3wc1d13gE2WIZL49w7IEFEAZuBDTDI=";
++  npmDepsHash = "sha256-7Wm6nlpqZRNqBU0mYFZRVWQkO4uqvrKrp2h2aEmZtow=";
+ 
+   meta = with lib; {
+     description = "A superset of JavaScript that compiles to clean JavaScript output";
