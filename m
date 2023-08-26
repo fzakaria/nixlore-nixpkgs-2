@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx-sso: 0.26.0 -> 0.27.1
-Date: Sat, 26 Aug 2023 22:43:56 +0000
-Message-ID: <251676.patch.6623889d4aa8@nixpkgs.nixlore.dev>
-In-Reply-To: <251676@nixpkgs.nixlore.dev>
-References: <251676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "qutebrowser: 2.5.4 -> 3.0.0"
+Date: Sat, 26 Aug 2023 22:45:23 +0000
+Message-ID: <251660.c1694515934@nixpkgs.nixlore.dev>
+In-Reply-To: <251660@nixpkgs.nixlore.dev>
+References: <251660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251676/commits/6623889d4aa8854b458f2dcd99ac6796018c8968
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251660#issuecomment-1694515934
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nginx-sso/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+#250171 was a package update. It was done pretty much as it should have been *by one of its package maintainer*.
 
-diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
-index 3b3dd52be6eff..25b58d88b3c70 100644
---- a/pkgs/servers/nginx-sso/default.nix
-+++ b/pkgs/servers/nginx-sso/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "nginx-sso";
--  version = "0.26.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "Luzifer";
-     repo = "nginx-sso";
-     rev = "v${version}";
--    hash = "sha256-vtbomeezW8PMv2lCR6PJqYw+PCFJ3M1SAQPGaIWouXY=";
-+    hash = "sha256-mJwUAMjFUSbJZ8o096o2ntfd7c7dNU+LbgbL/l8aDGc=";
-   };
- 
--  vendorHash = "sha256-THTQhUgIfDDTgnR4qZxWFoGQzvqr3xrrz5ZxnV9ipBM=";
-+  vendorHash = "sha256-nyzcFYnUm2xxAdiy16vVyeF57zRI9D+P+/58pP6evDs=";
- 
-   postInstall = ''
-     mkdir -p $out/share
+Though maybe a day before merging wasn't much warning, I'm also not sure it warranted such warning. I'm not the one who will judge that fact.
+
+Nixpkgs is not a hoard of old package versions.
+
+Upstream moved to 3.0.0, thus the maintainers updated to 3.0.0. Upstream also now *supports* Qt 6, thus we follow upstream's supported use-case.
+
+This self-merged revert done without giving ample time for the maintainers to chime-in is not the way to go. 52 minutes is not an appropriate amount of time for this situation. This is not a highly critical package, this is not a security issue.
