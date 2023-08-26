@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.05] python3Packages.pymdown-extensions: add patch for CVE-2023-32309
-Date: Sat, 26 Aug 2023 17:51:57 +0000
-Message-ID: <248911.merged.1693072317@nixpkgs.nixlore.dev>
-In-Reply-To: <248911@nixpkgs.nixlore.dev>
-References: <248911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-material: 9.1.13 -> 9.1.20
+Date: Sat, 26 Aug 2023 17:53:42 +0000
+Message-ID: <248959.c1694422872@nixpkgs.nixlore.dev>
+In-Reply-To: <248959@nixpkgs.nixlore.dev>
+References: <248959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248911
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248959#issuecomment-1694422872
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.05 as 0247331b044306df84e772f4aef5956f518a6341.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2594
