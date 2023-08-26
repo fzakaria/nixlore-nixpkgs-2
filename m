@@ -1,65 +1,57 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] systemd-boot-builder: always do syncfs, even after a failure
-Date: Sat, 26 Aug 2023 16:49:21 +0000
-Message-ID: <251637.patch.7e743152c1f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] systemd-boot-builder: replace mkdir_p function with stdlib equivalent
+Date: Sat, 26 Aug 2023 16:49:22 +0000
+Message-ID: <251637.patch.d0c487e368a0@nixpkgs.nixlore.dev>
 In-Reply-To: <251637@nixpkgs.nixlore.dev>
 References: <251637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251637/commits/7e743152c1f86a4d6e560a2cf2e0e73a94491e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251637/commits/d0c487e368a0aafb9f79f4c4f9bd485f58ef551d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../systemd-boot/systemd-boot-builder.py      | 29 +++++++++++--------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ .../loader/systemd-boot/systemd-boot-builder.py    | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
 diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 88f873723565c..4a31495dc9c4f 100755
+index 4a31495dc9c4f..b500e0fa64b58 100755
 --- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
 +++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -218,11 +218,7 @@ def get_profiles() -> List[str]:
-     else:
-         return []
+@@ -148,14 +148,6 @@ def write_entry(profile: Optional[str], generation: int, specialisation: Optiona
+     os.rename(tmp_path, entry_file)
  
--def main() -> None:
--    parser = argparse.ArgumentParser(description='Update @distroName@-related systemd-boot files')
--    parser.add_argument('default_config', metavar='DEFAULT-CONFIG', help='The default @distroName@ config to boot')
--    args = parser.parse_args()
+ 
+-def mkdir_p(path: str) -> None:
+-    try:
+-        os.makedirs(path)
+-    except OSError as e:
+-        if e.errno != errno.EEXIST or not os.path.isdir(path):
+-            raise
 -
-+def install_bootloader(args: argparse.Namespace) -> None:
-     try:
-         with open("/etc/machine-id") as machine_file:
-             machine_id = machine_file.readlines()[0]
-@@ -328,13 +324,22 @@ def main() -> None:
+-
+ def get_generations(profile: Optional[str] = None) -> List[SystemIdentifier]:
+     gen_list = subprocess.check_output([
+         "@nix@/bin/nix-env",
+@@ -282,8 +274,8 @@ def install_bootloader(args: argparse.Namespace) -> None:
+                 print("updating systemd-boot from %s to %s" % (installed_version, available_version))
+                 subprocess.check_call(["@systemd@/bin/bootctl", "--esp-path=@efiSysMountPoint@"] + bootctl_flags + ["update"])
+ 
+-    mkdir_p("@efiSysMountPoint@/efi/nixos")
+-    mkdir_p("@efiSysMountPoint@/loader/entries")
++    os.makedirs("@efiSysMountPoint@/efi/nixos", exist_ok=True)
++    os.makedirs("@efiSysMountPoint@/loader/entries", exist_ok=True)
+ 
+     gens = get_generations()
+     for profile in get_profiles():
+@@ -320,7 +312,7 @@ def install_bootloader(args: argparse.Namespace) -> None:
+             os.rmdir(actual_root)
+         os.rmdir(root)
+ 
+-    mkdir_p("@efiSysMountPoint@/efi/nixos/.extra-files")
++    os.makedirs("@efiSysMountPoint@/efi/nixos/.extra-files", exist_ok=True)
  
      subprocess.check_call("@copyExtraFiles@")
  
--    # Since fat32 provides little recovery facilities after a crash,
--    # it can leave the system in an unbootable state, when a crash/outage
--    # happens shortly after an update. To decrease the likelihood of this
--    # event sync the efi filesystem after each update.
--    rc = libc.syncfs(os.open("@efiSysMountPoint@", os.O_RDONLY))
--    if rc != 0:
--        print("could not sync @efiSysMountPoint@: {}".format(os.strerror(rc)), file=sys.stderr)
-+
-+def main() -> None:
-+    parser = argparse.ArgumentParser(description='Update @distroName@-related systemd-boot files')
-+    parser.add_argument('default_config', metavar='DEFAULT-CONFIG', help='The default @distroName@ config to boot')
-+    args = parser.parse_args()
-+
-+    try:
-+        install_bootloader(args)
-+    finally:
-+        # Since fat32 provides little recovery facilities after a crash,
-+        # it can leave the system in an unbootable state, when a crash/outage
-+        # happens shortly after an update. To decrease the likelihood of this
-+        # event sync the efi filesystem after each update.
-+        rc = libc.syncfs(os.open("@efiSysMountPoint@", os.O_RDONLY))
-+        if rc != 0:
-+            print("could not sync @efiSysMountPoint@: {}".format(os.strerror(rc)), file=sys.stderr)
- 
- 
- if __name__ == '__main__':
