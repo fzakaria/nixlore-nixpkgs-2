@@ -1,40 +1,36 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gnome.gnome-maps:_44.3_=E2=86=92_44.4?=
-Date: Sat, 26 Aug 2023 13:18:53 +0000
-Message-ID: <251593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gnome.gnome-maps:_44.3_=E2=86=92_44.4?=
+Date: Sat, 26 Aug 2023 13:18:54 +0000
+Message-ID: <251593.patch.4c79193be9b1@nixpkgs.nixlore.dev>
+In-Reply-To: <251593@nixpkgs.nixlore.dev>
+References: <251593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251593/commits/4c79193be9b1262984d389bc111857665c3f9d76
 X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[44.4 changes](https://gitlab.gnome.org/GNOME/gnome-maps/-/blob/v44.4/NEWS)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251593
-base-commit: b32ca859ebe152c759b2381b12ef2757e28a9d8e
+ pkgs/desktops/gnome/apps/gnome-maps/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/apps/gnome-maps/default.nix b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
+index 5555baa92c3b9..7c70759d0d5a6 100644
+--- a/pkgs/desktops/gnome/apps/gnome-maps/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-maps/default.nix
+@@ -27,11 +27,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-maps";
+-  version = "44.3";
++  version = "44.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-O+E7Ie66mp2jDmnfFtcYvrEw7b+9QG649AK/6hdBJgI=";
++    hash = "sha256-3admgmWnCVKWDElRnPv7+jV2gyb8W4CyYX8U/7LJuHM=";
+   };
+ 
+   doCheck = true;
