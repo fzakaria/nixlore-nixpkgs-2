@@ -1,20 +1,29 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.05] prismlauncher: add some missing dependencies
-Date: Sat, 26 Aug 2023 16:55:46 +0000
-Message-ID: <249776.c1694409325@nixpkgs.nixlore.dev>
-In-Reply-To: <249776@nixpkgs.nixlore.dev>
-References: <249776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amazon-ec2-utils: 2.0 -> 2.1.0
+Date: Sat, 26 Aug 2023 19:54:10 +0000
+Message-ID: <249764.rc1306559294@nixpkgs.nixlore.dev>
+In-Reply-To: <249764.patch.da11d3550792@nixpkgs.nixlore.dev>
+References: <249764@nixpkgs.nixlore.dev> <249764.patch.da11d3550792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249776#issuecomment-1694409325
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249764#discussion_r1306559294
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 249776` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/admin/amazon-ec2-utils/default.nix b/pkgs/tools/admin/amazon-ec2-utils/default.nix
+> @@ -1,30 +1,33 @@
+> [...]
+> +
+>  stdenv.mkDerivation rec {
+>    pname = "amazon-ec2-utils";
+> -  version = "2.0";
+> +  version = "2.1.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "aws";
 
-  2 packages built:
-
-- prismlauncher
-- prismlauncher-qt5
+```suggestion
+    owner = "amazonlinux";
+```
