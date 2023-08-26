@@ -1,15 +1,17 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Allow changing the patch command
-Date: Sat, 26 Aug 2023 19:35:15 +0000
-Message-ID: <251622.closed.1693078515@nixpkgs.nixlore.dev>
-In-Reply-To: <251622@nixpkgs.nixlore.dev>
-References: <251622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.airthings-ble: 0.5.6-2 -> 0.5.6-4
+Date: Sat, 26 Aug 2023 19:35:30 +0000
+Message-ID: <251616.r1597039760@nixpkgs.nixlore.dev>
+In-Reply-To: <251616@nixpkgs.nixlore.dev>
+References: <251616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251622
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251616#pullrequestreview-1597039760
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
