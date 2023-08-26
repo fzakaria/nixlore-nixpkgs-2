@@ -1,40 +1,67 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slingshot: init at 0.2.3
-Date: Sat, 26 Aug 2023 03:08:20 +0000
-Message-ID: <251505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slingshot: init at 0.2.3
+Date: Sat, 26 Aug 2023 03:08:21 +0000
+Message-ID: <251505.patch.c67a5478b6fd@nixpkgs.nixlore.dev>
+In-Reply-To: <251505@nixpkgs.nixlore.dev>
+References: <251505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251505/commits/c67a5478b6fd1db096706782bd27d945b2ff19ef
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/caio-ishikawa/slingshot
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251505
-base-commit: 3aadd2daf2d4431b8460c8cc03ec4ec9dc5e1375
+ pkgs/tools/misc/slingshot/default.nix | 27 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/tools/misc/slingshot/default.nix
+
+diff --git a/pkgs/tools/misc/slingshot/default.nix b/pkgs/tools/misc/slingshot/default.nix
+new file mode 100644
+index 0000000000000..48ea7f24c040d
+--- /dev/null
++++ b/pkgs/tools/misc/slingshot/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "slingshot";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "caio-ishikawa";
++    repo = "slingshot";
++    rev = "v${version}";
++    hash = "sha256-PbcpvSBYoRs8TMkbbQjG284BWr+PSaTStPOg4a1GIrw=";
++  };
++
++  cargoHash = "sha256-Y0H88paBe2yyUyTdwxXO58YFDdH04kK+nHvi1qyYVF0=";
++
++  meta = with lib; {
++    description = "Lightweight command line tool to quickly navigate across folders";
++    homepage = "https://github.com/caio-ishikawa/slingshot";
++    changelog = "https://github.com/caio-ishikawa/slingshot/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "slingshot";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e451ba0c98d8..5ef9aa2c6e728 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35367,6 +35367,8 @@ with pkgs;
+ 
+   SkypeExport = callPackage ../applications/networking/instant-messengers/SkypeExport { };
+ 
++  slingshot = callPackage ../tools/misc/slingshot { };
++
+   slop = callPackage ../tools/misc/slop { };
+ 
+   slowhttptest = callPackage ../tools/security/slowhttptest { };
