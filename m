@@ -1,19 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: fix srcStatic hash
-Date: Sat, 26 Aug 2023 00:32:03 +0000
-Message-ID: <251479.r1596635602@nixpkgs.nixlore.dev>
-In-Reply-To: <251479@nixpkgs.nixlore.dev>
-References: <251479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.285 -> 0.0.286
+Date: Sat, 26 Aug 2023 00:33:02 +0000
+Message-ID: <251444.r1596635781@nixpkgs.nixlore.dev>
+In-Reply-To: <251444@nixpkgs.nixlore.dev>
+References: <251444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251479#pullrequestreview-1596635602
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251444#pullrequestreview-1596635781
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Also fails for me. The tarball seems to have been modified.
+LGTM
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+streamlit will fix in https://github.com/NixOS/nixpkgs/pull/251461
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
