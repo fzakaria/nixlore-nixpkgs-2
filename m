@@ -1,15 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.Connector: 1.35 -> 1.47, fix test
-Date: Fri, 25 Aug 2023 23:49:22 +0000
-Message-ID: <246984.merged.1693007362@nixpkgs.nixlore.dev>
-In-Reply-To: <246984@nixpkgs.nixlore.dev>
-References: <246984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/update-users-groups: add support for account expiry
+Date: Sat, 26 Aug 2023 00:41:01 +0000
+Message-ID: <246772.r1596653422@nixpkgs.nixlore.dev>
+In-Reply-To: <246772@nixpkgs.nixlore.dev>
+References: <246772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246984
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246772#pullrequestreview-1596653422
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b5a68c21701d6b57cded6add3d0f22b31693fbb.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
