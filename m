@@ -1,59 +1,40 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.jellyfish: 0.9.0 -> 1.0.0
-Date: Sat, 26 Aug 2023 11:16:17 +0000
-Message-ID: <251575.patch.81ec72df0404@nixpkgs.nixlore.dev>
-In-Reply-To: <251575@nixpkgs.nixlore.dev>
-References: <251575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.recordlinkage: 0.15 -> 0.16
+Date: Sat, 26 Aug 2023 11:18:01 +0000
+Message-ID: <251576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251575/commits/81ec72df04046579b1328d0b51ab63efc1e6bd42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251576
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream moved to pyproject.toml with a maturin build system at 0.11.x.
+## Description of changes
 
-https://github.com/jamesturk/jellyfish/commit/bebc84b8c61861584fc0574931cf66f0ff9326a7
+https://github.com/J535D165/recordlinkage/releases/tag/v0.16 Upstream moved to a pyproject format.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/jellyfish/default.nix       | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jellyfish/default.nix b/pkgs/development/python-modules/jellyfish/default.nix
-index 65f385db922f8..26f34fd5f13aa 100644
---- a/pkgs/development/python-modules/jellyfish/default.nix
-+++ b/pkgs/development/python-modules/jellyfish/default.nix
-@@ -4,17 +4,31 @@
- , isPy3k
- , pytest
- , unicodecsv
-+, rustPlatform
- }:
- 
- buildPythonPackage rec {
-   pname = "jellyfish";
--  version = "0.9.0";
-+  version = "1.0.0";
- 
-   disabled = !isPy3k;
- 
-+  format = "pyproject";
-+
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "40c9a2ffd8bd3016f7611d424120442f627f56d518a106847dc93f0ead6ad79a";
-+    hash = "sha256-iBquNnGZm7B85QwnaW8pyn6ELz4SOswNtlJcmZmIG9Q=";
-+  };
-+
-+  nativeBuildInputs = with rustPlatform; [
-+    maturinBuildHook
-+    cargoSetupHook
-+  ];
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}-rust-dependencies";
-+    hash = "sha256-Grk+n4VCPjirafcRWWI51jHw/IFUYkBtbXY739j0MFI=";
-   };
- 
-   nativeCheckInputs = [ pytest unicodecsv ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/251576
+base-commit: b883cdad125fcb117d9252fba8e320d8d4c2734d
