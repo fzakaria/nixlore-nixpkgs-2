@@ -1,15 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vmware-workstation 17 does not start under (X)Wayland
-Date: Sat, 26 Aug 2023 18:53:16 +0000
-Message-ID: <250944.closed.1693075996@nixpkgs.nixlore.dev>
-In-Reply-To: <250944@nixpkgs.nixlore.dev>
-References: <250944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corsix-th: 0.66 -> 0.67
+Date: Sat, 26 Aug 2023 19:34:48 +0000
+Message-ID: <250674.merged.1693078488@nixpkgs.nixlore.dev>
+In-Reply-To: <250674@nixpkgs.nixlore.dev>
+References: <250674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250944
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250674
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as baa293a1e62cfeef14195825e57123f7b2abe651.
