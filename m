@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.mdformat-mkdocs: 1.0.2 -> 1.0.4
-Date: Sat, 26 Aug 2023 11:37:46 +0000
-Message-ID: <251563.merged.1693049866@nixpkgs.nixlore.dev>
-In-Reply-To: <251563@nixpkgs.nixlore.dev>
-References: <251563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages_15.libcxxabi: fix build on Linux and Darwin
+Date: Sat, 26 Aug 2023 11:46:40 +0000
+Message-ID: <251566.c1694311933@nixpkgs.nixlore.dev>
+In-Reply-To: <251566@nixpkgs.nixlore.dev>
+References: <251566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251563
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251566#issuecomment-1694311933
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0906b86c399bc4e7bd364c5531e87d6186d62cb1.
+Ah, damn. Yeah. That was the fix I should have made in #251255 I ended up accidentally setting `-nostdlib` on Linux outside of `useLLVM`, which obviously wasn’t right. I can confirm Darwin still builds after this PR.
