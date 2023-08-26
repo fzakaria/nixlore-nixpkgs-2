@@ -1,27 +1,42 @@
-From: "shayne" <shayne@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gokrazy: init at unstable-2023-08-12
-Date: Sat, 26 Aug 2023 00:22:07 +0000
-Message-ID: <251277.rc1306241155@nixpkgs.nixlore.dev>
-In-Reply-To: <251277.rc1305340001@nixpkgs.nixlore.dev>
-References: <251277@nixpkgs.nixlore.dev> <251277.rc1305340001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel-buildtools: 6.3.2 -> 6.3.3
+Date: Sat, 26 Aug 2023 00:23:55 +0000
+Message-ID: <251482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251277#discussion_r1306241155
-X-GitHub-Login: shayne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251482
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/gok/default.nix b/pkgs/development/misc/gok/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  pname = "gok";
-> +  version = "unstable-2023-08-12";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gokrazy";
-> +    repo = "tools";
-> +    rev = "23cde3b0d858497a63c21e93ad30859bf197995f";
-> +    sha256 = "sha256-oqtkC04TaOkcXkGAZzATCBA0XnFsx7bSGP9ODyhgAxQ=";
+Diff: https://github.com/bazelbuild/buildtools/compare/v6.3.2...v6.3.3
 
-Done.
+Changelog: https://github.com/bazelbuild/buildtools/releases/tag/v6.3.3
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251482
+base-commit: e7b9a1cbb95a5d4b5979528a97cd08e0732d9ccc
