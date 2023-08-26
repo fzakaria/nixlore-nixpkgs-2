@@ -1,15 +1,20 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: add missing setuptools dependency
-Date: Sat, 26 Aug 2023 18:41:58 +0000
-Message-ID: <251648.c1694469763@nixpkgs.nixlore.dev>
-In-Reply-To: <251648@nixpkgs.nixlore.dev>
-References: <251648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] syncthingtray: Fix Nix wrapped path in autostart desktop generation
+Date: Sat, 26 Aug 2023 18:42:46 +0000
+Message-ID: <251652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251648#issuecomment-1694469763
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251652
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I took a closer look at the error, and I don't think it's broken. This program takes in an argument `--config` that specifies a configuration directory, and from inspecting its source it expects it to be writable. It looks like the bazarr module does set this configuration directory properly.
+Bot-based backport to `release-23.05`, triggered by a label in #200524.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251652
+base-commit: 9977d6e3dd3bcd105dff6cdc8627cb50eb03999f
