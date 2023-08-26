@@ -1,31 +1,42 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] llvmPackages_git.libcxxabi: fix build on Linux and Darwin
-Date: Sat, 26 Aug 2023 10:20:16 +0000
-Message-ID: <251566.patch.6d6210ee9b9e@nixpkgs.nixlore.dev>
-In-Reply-To: <251566@nixpkgs.nixlore.dev>
-References: <251566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CODEOWNERS: remove matthewbauer
+Date: Sat, 26 Aug 2023 10:23:32 +0000
+Message-ID: <251567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251566/commits/6d6210ee9b9e8c9ecf47421675fb6396c992e467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251567
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous fix in db0c2564 broke *-linux.
----
- pkgs/development/compilers/llvm/git/libcxxabi/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix b/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
-index b65a480117ee2..362de957886d2 100644
---- a/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
-+++ b/pkgs/development/compilers/llvm/git/libcxxabi/default.nix
-@@ -68,7 +68,6 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-     "-DLLVM_ENABLE_LIBCXX=ON"
-     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
--  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) || !stdenv.hostPlatform.isDarwin) [
-     # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
-     # but that does not appear to be the case for example when building
-     # pkgsLLVM.libcxxabi (which uses clangNoCompilerRtWithLibc).
+matthewbauer has been missing for almost a year now, it does not seem reasonable to keep them and spam their GitHub notifications further.
+
+Please take up the mantle if you are interested in those things.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251567
+base-commit: a6158328acd40be9cd0d2e6b858003bc3a4b7df6
