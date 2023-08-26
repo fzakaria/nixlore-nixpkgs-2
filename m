@@ -1,59 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-bsblan: 0.5.13 -> 0.5.14
-Date: Sat, 26 Aug 2023 15:11:07 +0000
-Message-ID: <251615.patch.d22022e15463@nixpkgs.nixlore.dev>
-In-Reply-To: <251615@nixpkgs.nixlore.dev>
-References: <251615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.airthings-ble: 0.5.6-2 -> 0.5.6-4
+Date: Sat, 26 Aug 2023 15:11:19 +0000
+Message-ID: <251616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251615/commits/d22022e15463ba25c3e10d1964a5633937fcf178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251616
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/liudger/python-bsblan/compare/refs/tags/v0.5.13...v0.5.14
+Diff: https://github.com/vincegio/airthings-ble/compare/refs/tags/v0.5.6-2...v0.5.6-4
 
-Changelog: https://github.com/liudger/python-bsblan/releases/tag/v0.5.14
+Changelog: https://github.com/vincegio/airthings-ble/releases/tag/v0.5.6-4
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/python-bsblan/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index 647906511a17e..16353b15ce4aa 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , aiohttp
- , aresponses
-+, backoff
- , buildPythonPackage
- , fetchFromGitHub
- , packaging
-@@ -15,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-bsblan";
--  version = "0.5.12";
-+  version = "0.5.14";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +25,7 @@ buildPythonPackage rec {
-     owner = "liudger";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ftu79SnVa7wOMx/RiRBDPmmG7Mmw84r30G4yDzBea2k=";
-+    hash = "sha256-UCl5M9UbsUcroNF2iYzTLD9uIJF7PdxwrVt3PNI3iRc=";
-   };
- 
-   postPatch = ''
-@@ -41,6 +42,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     aiohttp
-+    backoff
-     packaging
-     pydantic
-     yarl
+GitHub: https://github.com/NixOS/nixpkgs/pull/251616
+base-commit: cecbbb26a348917dc8a030cc8f6b3703c3d2a5dc
