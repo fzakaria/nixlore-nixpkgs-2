@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] url-parser: 1.0.4 -> 1.0.5
-Date: Sat, 26 Aug 2023 11:08:54 +0000
-Message-ID: <251573.patch.bc06fc0671bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] url-parser: add changelog to meta
+Date: Sat, 26 Aug 2023 11:08:55 +0000
+Message-ID: <251573.patch.6e58abafa018@nixpkgs.nixlore.dev>
 In-Reply-To: <251573@nixpkgs.nixlore.dev>
 References: <251573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251573/commits/bc06fc0671bd5c5abd07b8cb7eb418606228911e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251573/commits/6e58abafa0188fc27254757487484100724dac94
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/url-parser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/url-parser/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/url-parser/default.nix b/pkgs/tools/misc/url-parser/default.nix
-index d5655324a0a52..601a484757ea4 100644
+index 601a484757ea4..27df534d8756c 100644
 --- a/pkgs/tools/misc/url-parser/default.nix
 +++ b/pkgs/tools/misc/url-parser/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "url-parser";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
+@@ -10,7 +10,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "thegeeklab";
      repo = "url-parser";
-     rev = "v${version}";
--    hash = "sha256-rOL6merwQ6CQkdsYGOpFttkJIy2EXCKMGIbAqqmYdvM=";
-+    hash = "sha256-A+uoxwPdWdy12Avl2Ci+zd9TFmQFA22pMbsxtWpNPpc=";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-A+uoxwPdWdy12Avl2Ci+zd9TFmQFA22pMbsxtWpNPpc=";
    };
  
--  vendorHash = "sha256-ZaZlIGk44eX0ER2sdLdSvN2qdKVyEPsXjfCuJzJGspE=";
-+  vendorHash = "sha256-8doDVHyhQKsBeN1H73KV/rxhpumDLIzjahdjtW79Bek=";
- 
-   ldflags = [
-     "-s"
+@@ -26,6 +26,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Simple command-line URL parser";
+     homepage = "https://github.com/thegeeklab/url-parser";
++    changelog = "https://github.com/thegeeklab/url-parser/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ doronbehar ];
+   };
