@@ -1,34 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.approvaltests: 8.3.1 -> 8.4.1
-Date: Sat, 26 Aug 2023 08:45:29 +0000
-Message-ID: <251549.c1694231090@nixpkgs.nixlore.dev>
-In-Reply-To: <251549@nixpkgs.nixlore.dev>
-References: <251549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
+Date: Sat, 26 Aug 2023 08:46:40 +0000
+Message-ID: <251365.r1596738913@nixpkgs.nixlore.dev>
+In-Reply-To: <251365@nixpkgs.nixlore.dev>
+References: <251365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251549#issuecomment-1694231090
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#pullrequestreview-1596738913
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  16 packages built:
+LGTM but the changes below are needed in order for cross compilation to work.  Up to you whether to apply them here, or else leave them to a follow-up PR:
 
-- python310Packages.approval-utilities
-- python310Packages.approval-utilities.dist
-- python310Packages.approvaltests
-- python310Packages.approvaltests.dist
-- python310Packages.robotframework-selenium2library
-- python310Packages.robotframework-selenium2library.dist
-- python310Packages.robotframework-seleniumlibrary
-- python310Packages.robotframework-seleniumlibrary.dist
-- python311Packages.approval-utilities
-- python311Packages.approval-utilities.dist
-- python311Packages.approvaltests
-- python311Packages.approvaltests.dist
-- python311Packages.robotframework-selenium2library
-- python311Packages.robotframework-selenium2library.dist
-- python311Packages.robotframework-seleniumlibrary
-- python311Packages.robotframework-seleniumlibrary.dist
+- https://github.com/NixOS/nixpkgs/pull/251555
+
+Only major question/concern: I think using `patchelf` instead of `RUSTFLAGS` will be less of a headache in the long run -- unless there's some reason why we can't use `patchelf --add-needed`?
+
+With the changes below:
+
+Built successfully on:
+- [x]  `x86_64-linux`
+- [x] `aarch64-linux` (cross from `x86_64-linux`)
+
+These require setting the `use_bindgen` feature flag on `drm-sys`, which `cargo` can't do (but `crate2nix` can!) because it is an **in**direct dependency:  
+- [ ] `powerpc64le-linux` 
+- [ ] `mips64el-linux` mixed `n32`/`64`  (cross from `x86_64-linux`)
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>
