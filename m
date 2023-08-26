@@ -1,17 +1,29 @@
-From: "LAURAilway" <LAURAilway@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] harsh: init at 0.8.28
-Date: Sat, 26 Aug 2023 22:36:05 +0000
-Message-ID: <251521.c1694514632@nixpkgs.nixlore.dev>
-In-Reply-To: <251521@nixpkgs.nixlore.dev>
-References: <251521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] healthchecks: add DB, DB_NAME and support for several _FILE options
+Date: Sat, 26 Aug 2023 22:44:01 +0000
+Message-ID: <251323.rc1306573430@nixpkgs.nixlore.dev>
+In-Reply-To: <251323.rc1305948205@nixpkgs.nixlore.dev>
+References: <251323@nixpkgs.nixlore.dev> <251323.rc1305948205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251521#issuecomment-1694514632
-X-GitHub-Login: LAURAilway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251323#discussion_r1306573430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please rebase your changes into two commits, one for adding yourself to the maintainer list and one for the package.
+> diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
+> @@ -143,8 +151,34 @@ in
+> [...]
+> +          };
+> +
+> +          DB_NAME = mkOption {
+> +            type = types.str;
+> +            default =
+> +              if settings.config.DB == "sqlite"
+> +              then "${cfg.dataDir}/healthchecks.sqlite"
+> +              else "hc";
 
-Since I am pretty new to git and my commit history is a mess rn, I will create new pull request with the commits split
+> What is the convention in nixpkgs: to use a better default value or to use the package's defaults?
+
+usually we stick to upstream unless there are good reasons not to. Both are probably fine here. We can stick to upstreams default I think.
