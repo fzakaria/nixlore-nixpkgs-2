@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `security.acme` security hardening breaks IPv6 resolvers
-Date: Sat, 26 Aug 2023 09:04:29 +0000
-Message-ID: <251502.c1694235825@nixpkgs.nixlore.dev>
-In-Reply-To: <251502@nixpkgs.nixlore.dev>
-References: <251502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-run-bin: init at 1.1.5
+Date: Sat, 26 Aug 2023 09:14:26 +0000
+Message-ID: <251407.merged.1693041266@nixpkgs.nixlore.dev>
+In-Reply-To: <251407@nixpkgs.nixlore.dev>
+References: <251407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251502#issuecomment-1694235825
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251407
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What local resolver are you running?
+Merged into master as eb0af25a291bcc0a91ceedefb3867b7821cff733.
