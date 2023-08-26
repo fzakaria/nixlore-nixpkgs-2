@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kuma,kuma-cp,kuma-dp,kuma-experimental,kumactl:?= =?utf-8?q?_1.8.1_=E2=86=92_2.3.1?=
-Date: Sat, 26 Aug 2023 18:49:46 +0000
-Message-ID: <246651.merged.1693075786@nixpkgs.nixlore.dev>
-In-Reply-To: <246651@nixpkgs.nixlore.dev>
-References: <246651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Init Blackmagic Decklink driver at 12.5
+Date: Sat, 26 Aug 2023 18:50:14 +0000
+Message-ID: <247042.rc1306553253@nixpkgs.nixlore.dev>
+In-Reply-To: <247042.patch.9a1b7da56973@nixpkgs.nixlore.dev>
+References: <247042@nixpkgs.nixlore.dev> <247042.patch.9a1b7da56973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246651
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247042#discussion_r1306553253
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b2d91f5488c0b9f919ca5d2def642063793701f.
+> diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  # and desktop service, since the version of the two have to match anyways.
+> +  # See pkgs/tools/video/blackmagic-desktop-video/default.nix for more.
+> +  inherit (blackmagicDesktopVideo) src version;
+> +
+> +  KERNELDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+> +  INSTALL_MOD_PATH = placeholder "out";
+> +
+> +  nativeBuildInputs =  kernel.moduleBuildDependencies;
+
+To be honest I'm don't know too much about kernel stuff in nix{os,pkgs} so I can't really say if this is the right way to to this.
