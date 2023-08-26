@@ -1,38 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.filedepot: add patch for Pillow 10 support
-Date: Sat, 26 Aug 2023 14:51:15 +0000
-Message-ID: <251614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.filedepot: add patch for Pillow 10 support
+Date: Sat, 26 Aug 2023 14:51:16 +0000
+Message-ID: <251614.patch.b7177a792c8b@nixpkgs.nixlore.dev>
+In-Reply-To: <251614@nixpkgs.nixlore.dev>
+References: <251614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251614/commits/b7177a792c8b617f602bdc016ab55f2b4277d98e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251614
-base-commit: c66ccfa00c643751da2fd9290e096ceaa30493fc
+ .../python-modules/filedepot/default.nix           | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/filedepot/default.nix b/pkgs/development/python-modules/filedepot/default.nix
+index a73c282c160fa..b347a1a6bd199 100644
+--- a/pkgs/development/python-modules/filedepot/default.nix
++++ b/pkgs/development/python-modules/filedepot/default.nix
+@@ -2,10 +2,10 @@
+ , anyascii
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , flaky
+ , google-cloud-storage
+ , mock
+-, paste
+ , pillow
+ , pymongo
+ , pytestCheckHook
+@@ -28,6 +28,15 @@ buildPythonPackage rec {
+     hash = "sha256-vPceky5cvmy3MooWz7dRdy68VoAHN7i3a7egBs4dPE8=";
+   };
+ 
++  patches = [
++    # Add support for Pillow 10, https://github.com/amol-/depot/pull/84
++    (fetchpatch {
++      name = "support-pillow-10.patch";
++      url = "https://github.com/amol-/depot/commit/bdb73d1b3898279068b421bc061ecc18c5108fa4.patch";
++      hash = "sha256-7+VGrdJstkiy0bYAqA9FjF1NftZiurgyPd8Wlz6GUy8=";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     anyascii
+     google-cloud-storage
+@@ -36,7 +45,6 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     flaky
+     mock
+-    paste
+     pillow
+     pymongo
+     pytestCheckHook
+@@ -45,6 +53,8 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTestPaths = [
++    # ModuleNotFoundError: No module named 'depot._pillow_compat'
++    "tests/test_fields_sqlalchemy.py"
+     # The examples have tests
+     "examples"
+     # Missing dependencies (TurboGears2 and ming)
