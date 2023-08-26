@@ -1,17 +1,28 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_ffmpeg:_ffmpeg=5F5_=E2=86=92_ffmpeg?= =?utf-8?q?=5F6?=
-Date: Sat, 26 Aug 2023 20:14:37 +0000
-Message-ID: <251494.c1694494044@nixpkgs.nixlore.dev>
-In-Reply-To: <251494@nixpkgs.nixlore.dev>
-References: <251494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
+Date: Sat, 26 Aug 2023 20:28:16 +0000
+Message-ID: <251465.rc1306562333@nixpkgs.nixlore.dev>
+In-Reply-To: <251465.r1597043562@nixpkgs.nixlore.dev>
+References: <251465@nixpkgs.nixlore.dev> <251465.r1597043562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251494#issuecomment-1694494044
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#discussion_r1306562333
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages with ffmpeg_4 that might work with newer major version would be hard to detect. I feel the burden on that specific situation would be on package maintainers and community at large.
+> diff --git a/pkgs/development/libraries/cmakerc/default.nix b/pkgs/development/libraries/cmakerc/default.nix
+> @@ -0,0 +1,29 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +,
+> +}:
+> +stdenv.mkDerivation rec {
 
-On the other concern (breakage) I am willing and active during staging-next cycles and could help pin back breakages. (Though the comment on the aliases + previous bump I hope that it would be a lower amount than last time)
+```suggestion
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+```
