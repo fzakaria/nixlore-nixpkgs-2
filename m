@@ -1,27 +1,31 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
-Date: Sat, 26 Aug 2023 08:35:02 +0000
-Message-ID: <251383.rc1306378994@nixpkgs.nixlore.dev>
-In-Reply-To: <251383.rc1306271070@nixpkgs.nixlore.dev>
-References: <251383@nixpkgs.nixlore.dev> <251383.rc1306271070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
+Date: Sat, 26 Aug 2023 08:35:06 +0000
+Message-ID: <251365.rc1306378999@nixpkgs.nixlore.dev>
+In-Reply-To: <251365.patch.d339e621cc3a@nixpkgs.nixlore.dev>
+References: <251365@nixpkgs.nixlore.dev> <251365.patch.d339e621cc3a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1306378994
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#discussion_r1306378999
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
-> @@ -42,12 +43,13 @@ buildPythonPackage rec {
+> diff --git a/pkgs/applications/window-managers/cosmic/applets/default.nix b/pkgs/applications/window-managers/cosmic/applets/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> -    ipfshttpclient
->      jsonschema
->      lru-dict
->      protobuf
->      requests
->      websockets
-> +  ] ++ lib.optionals (!stdenv.isDarwin) [
-> +    ipfshttpclient # ipfshttpclient is broken on darwin
+> +    };
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace justfile --replace '#!/usr/bin/env' "#!$(command -v env)"
+> +  '';
+> +
+> +  nativeBuildInputs = [ cargo just pkg-config rustPlatform.cargoSetupHook ];
 
-I just read what's https://ryantm.github.io/nixpkgs/stdenv/stdenv/#var-stdenv-passthru about, it seems quite fitting. Since the ipfshttpclient is more like a runtime plugin, instead of a build-time dependency.
+```suggestion
+  nativeBuildInputs = [ cargo just pkg-config ];
+```
+
+Unfortunately `foo.bar` references (still) don't splice correctly, so you can't use `rustPlatform.cargoSetupHook` in `nativeBuildInputs`.  But you should get the hook automatically from `cargo`.
