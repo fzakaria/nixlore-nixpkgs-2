@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.PyLaTeX: init at 1.4.2
-Date: Fri, 11 Aug 2023 05:33:12 +0000
-Message-ID: <203093.rc1290910700@nixpkgs.nixlore.dev>
-In-Reply-To: <203093.patch.20172d624ead@nixpkgs.nixlore.dev>
-References: <203093@nixpkgs.nixlore.dev> <203093.patch.20172d624ead@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
+Date: Sat, 26 Aug 2023 22:45:57 +0000
+Message-ID: <203433.c1694516015@nixpkgs.nixlore.dev>
+In-Reply-To: <203433@nixpkgs.nixlore.dev>
+References: <203433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203093#discussion_r1290910700
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#issuecomment-1694516015
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pylatex/default.nix b/pkgs/development/python-modules/pylatex/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +
-> +  passthru.optional-dependencies = {
-> +    matplotlib = [ matplotlib ];
-> +    matrices = [ numpy ];
-> +    quantities = [ numpy quantities ];
-> +  };
-> +
-> +  propagatedBuildInputs = [ ordered-set ] ++
+> Here is a diff again mailcap if anybody is interested:
 
-Please avoid adding optional dependencies by default. Users can easily add packages to an environment, but removing packages is non-trivial.
+that should be piped into `sort` and ignore whitespace changes which would reduce the diff by a lot.
