@@ -1,56 +1,44 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: 1.17.0 -> 1.17.2
-Date: Sat, 26 Aug 2023 01:22:58 +0000
-Message-ID: <251493.patch.5858f2abc4b8@nixpkgs.nixlore.dev>
-In-Reply-To: <251493@nixpkgs.nixlore.dev>
-References: <251493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_[staging]_ffmpeg:_ffmpeg=5F5_=E2=86=92_ffmpeg=5F6?=
+Date: Sat, 26 Aug 2023 01:23:04 +0000
+Message-ID: <251494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251493/commits/5858f2abc4b8645a0c0298c7b85fb9a12c8fe5a5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251494
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 75e7ecdb37c91190b4e0dcd925d4b7ae3bce24ba)
----
- pkgs/applications/office/paperless-ngx/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index e100a12202e05..e828f77ed89da 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -17,13 +17,13 @@
- }:
- 
- let
--  version = "1.17.0";
-+  version = "1.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Zv+5DMviBGyc24R+qcAlvjko7wH+Gturvw5nzFJlIfk=";
-+    hash = "sha256-/0Ml3NRTghqNykB1RZfqDW9TtENnSRM7wqG7Vn4Kl04=";
-   };
- 
-   # Use specific package versions required by paperless-ngx
-@@ -49,7 +49,7 @@ let
-     pname = "paperless-ngx-frontend";
-     inherit version src;
- 
--    npmDepsHash = "sha256-J8oUDvcJ0fawTv9L1B9hw8l47UZvOCj16jUF+83W8W8=";
-+    npmDepsHash = "sha256-6EvC9Ka8gl0eRgJtHooB3yQNVGYzuH/WRga4AtzQ0EY=";
- 
-     nativeBuildInputs = [
-       python3
-@@ -244,6 +244,7 @@ python.pkgs.buildPythonApplication rec {
-     pytest-django
-     pytest-env
-     pytest-httpx
-+    pytest-rerunfailures
-     pytest-xdist
-     pytestCheckHook
-     reportlab
+Previous bump: https://github.com/NixOS/nixpkgs/pull/218309
+
+Closes https://github.com/NixOS/nixpkgs/issues/219190
+
+## Things done
+
+Built some dependents on staging-next
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251494
+base-commit: ac293236bf2b4e948945c3c26b1df06522c5c491
