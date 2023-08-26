@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] google-guest-agent: 20230726.00 -> 20230821.00
-Date: Sat, 26 Aug 2023 05:51:17 +0000
-Message-ID: <251519.patch.140b6ebdccd9@nixpkgs.nixlore.dev>
-In-Reply-To: <251519@nixpkgs.nixlore.dev>
-References: <251519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dj-database-url: 2.0.0 -> 2.1.0
+Date: Sat, 26 Aug 2023 05:51:18 +0000
+Message-ID: <251480.r1596761903@nixpkgs.nixlore.dev>
+In-Reply-To: <251480@nixpkgs.nixlore.dev>
+References: <251480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251519/commits/140b6ebdccd99e665629e4be9ba51d21cbc4be3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251480#pullrequestreview-1596761903
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/google-guest-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/virtualization/google-guest-agent/default.nix b/pkgs/tools/virtualization/google-guest-agent/default.nix
-index bf53f43a5731b..9dc89901ef255 100644
---- a/pkgs/tools/virtualization/google-guest-agent/default.nix
-+++ b/pkgs/tools/virtualization/google-guest-agent/default.nix
-@@ -4,16 +4,16 @@
- 
- buildGoModule rec {
-   pname = "guest-agent";
--  version = "20230726.00";
-+  version = "20230821.00";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-p+gjiaUaBBGhCVkbXrubfV/xZWvanC8ktlfIfjyUQSA=";
-+    sha256 = "sha256-DP15KDnD09edBxOQDwP0cjVIFxjMzE1hu1Sbu6Faj9Y=";
-   };
- 
--  vendorHash = "sha256-Xw/5yHW9DRtZFC6cECLI0RncgzSGB5/Y0yjW7hz247s=";
-+  vendorHash = "sha256-PGvyDjhLwIKhR6NmwzbzjfkBK+FqsziAdsybQmCbtCc=";
- 
-   patches = [ ./disable-etc-mutation.patch ];
- 
+Diff: https://github.com/jazzband/dj-database-url/compare/v2.0.0...v2.1.0
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
