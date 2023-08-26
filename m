@@ -1,15 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.typst-mode: replace program
-Date: Sat, 26 Aug 2023 10:29:19 +0000
-Message-ID: <251201.c1694252565@nixpkgs.nixlore.dev>
-In-Reply-To: <251201@nixpkgs.nixlore.dev>
-References: <251201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.anytree: 2.8.0 -> 2.9.0
+Date: Sat, 26 Aug 2023 10:32:55 +0000
+Message-ID: <251552.c1694253152@nixpkgs.nixlore.dev>
+In-Reply-To: <251552@nixpkgs.nixlore.dev>
+References: <251552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251201#issuecomment-1694252565
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251552#issuecomment-1694253152
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Result of `nixpkgs-review pr 251552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- catcli
+- catcli.dist
+
+  17 packages built:
+
+- caerbannog
+- dpt-rp1-py
+- dpt-rp1-py.dist
+- python310Packages.anytree
+- python310Packages.anytree.dist
+- python310Packages.devito
+- python310Packages.devito.dist
+- python310Packages.pyebus
+- python310Packages.pyebus.dist
+- python310Packages.stytra
+- python310Packages.stytra.dist
+- python311Packages.anytree
+- python311Packages.anytree.dist
+- python311Packages.devito
+- python311Packages.devito.dist
+- python311Packages.pyebus
+- python311Packages.pyebus.dist
