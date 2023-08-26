@@ -1,57 +1,35 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacs-nox: some desktop files and missing and some do not work
-Date: Sat, 26 Aug 2023 23:38:03 +0000
-Message-ID: <251682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "qt5.qtbase: fix cross"
+Date: Sat, 26 Aug 2023 23:44:42 +0000
+Message-ID: <251681.c1694524099@nixpkgs.nixlore.dev>
+In-Reply-To: <251681@nixpkgs.nixlore.dev>
+References: <251681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251682
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251681#issuecomment-1694524099
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On installing emacs-nox, it creates four desktop files:
-- emacs.desktop
-- emacsclient.desktop
-- emacs-mail.desktop
-- emacsclient-main.desktop
-of which only two are shown in the GNOME shell (emacs.desktop and emacsclient.desktop). Both these desktop files won't launch the emacs app (via terminal).
+I have cancel permissions if needed. Don't hesitate to ping me or the folks
+in the Staging room or the NixOS org infrastructure room on Matrix.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install emacs-nox
-2. Open application menu in your respective desktop
-3. Try launching both options
+Le dim. 27 août 2023 à 01:22, ckie ***@***.***> a écrit :
 
-### Expected behavior
-If done properly, the expected desktop files should work similar to how Helix's desktop file works - it launches on a select few terminal apps [mentioned here](https://gitlab.gnome.org/GNOME/glib/-/blob/main/gio/gdesktopappinfo.c#L2702-L2713) or the one set by xdg-terminal-exec (not added to NixOS yet, I believe).
-
-### Screenshots
-Not applicable
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@AndersonTorres
-@adisbladis
-@Atemu
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.46, NixOS, 23.05 (Stoat), 23.05.3023.74e5bdc5478e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(ashvith): `""`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251682
+> ***@***.**** approved this pull request.
+>
+> Given the massive (10251) amount of rebuilds (ofborg-eval
+> <https://gist.githubusercontent.com/GrahamcOfBorg/a1613fe75648d23f540c6759ef0a75fd/raw/570f3dd073bc228442aa97bb042beee74ac9605b/Changed%2520Paths>)
+> in the original PR, it's important we revert it before the next hydra eval
+> (~9h i think?)
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/251681#pullrequestreview-1597054245>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AACMZRGPVRWNCVW6MLNF5F3XXKAJTANCNFSM6AAAAAA374GCYM>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>
