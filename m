@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.285 -> 0.0.286
-Date: Sat, 26 Aug 2023 00:33:31 +0000
-Message-ID: <251444.merged.1693010011@nixpkgs.nixlore.dev>
-In-Reply-To: <251444@nixpkgs.nixlore.dev>
-References: <251444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.djangorestframework-dataclasses: 1.2.0 -> 1.3.0
+Date: Sat, 26 Aug 2023 00:35:43 +0000
+Message-ID: <251426.r1596636229@nixpkgs.nixlore.dev>
+In-Reply-To: <251426@nixpkgs.nixlore.dev>
+References: <251426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251426#pullrequestreview-1596636229
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b55e18d10f951b9c167126294a7d1c5dcc7ca258.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
