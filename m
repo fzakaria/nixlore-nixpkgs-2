@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o: 1.27.1 -> 1.28.0
-Date: Sat, 26 Aug 2023 19:39:41 +0000
-Message-ID: <251103.merged.1693078781@nixpkgs.nixlore.dev>
-In-Reply-To: <251103@nixpkgs.nixlore.dev>
-References: <251103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcov: 41 -> 42
+Date: Sat, 26 Aug 2023 19:57:17 +0000
+Message-ID: <251531.c1694491379@nixpkgs.nixlore.dev>
+In-Reply-To: <251531@nixpkgs.nixlore.dev>
+References: <251531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251103
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251531#issuecomment-1694491379
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28dd7c5848807f5d3e2242b0430b63eec5900356.
+Result of `nixpkgs-review pr 251531` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- cargo-kcov
+- kcov
