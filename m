@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloudPackages.apps don't expose licensing information
-Date: Sat, 26 Aug 2023 11:38:23 +0000
-Message-ID: <238402.closed.1693049903@nixpkgs.nixlore.dev>
-In-Reply-To: <238402@nixpkgs.nixlore.dev>
-References: <238402@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sile
+Date: Sat, 26 Aug 2023 15:39:53 +0000
+Message-ID: <238482.closed.1693064393@nixpkgs.nixlore.dev>
+In-Reply-To: <238482@nixpkgs.nixlore.dev>
+References: <238482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238402
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238482
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
