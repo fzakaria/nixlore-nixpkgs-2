@@ -1,40 +1,45 @@
-From: "danielrolls" <danielrolls@users.noreply.github.com>
+From: "Daniel Rolls" <daniel.rolls.27@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shellify: init at 0.10.0.3
-Date: Sat, 26 Aug 2023 15:55:48 +0000
-Message-ID: <251626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shellify: init at 0.10.0.3
+Date: Sat, 26 Aug 2023 15:55:49 +0000
+Message-ID: <251626.patch.cf6f6b2b0044@nixpkgs.nixlore.dev>
+In-Reply-To: <251626@nixpkgs.nixlore.dev>
+References: <251626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251626/commits/cf6f6b2b00446e1ee21d7ec2df381bc404a16cc3
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add new package shellify.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251626
-base-commit: 6f15050c0ed312a50d85e41123fa0af22f637c8f
+ pkgs/development/haskell-modules/configuration-nix.nix | 2 ++
+ pkgs/top-level/all-packages.nix                        | 2 ++
+ 2 files changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index e426ea4be07c2..19a1913948175 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -452,6 +452,8 @@ self: super: builtins.intersectAttrs super {
+   wxc = (addBuildDepend self.split super.wxc).override { wxGTK = pkgs.wxGTK32; };
+   wxcore = super.wxcore.override { wxGTK = pkgs.wxGTK32; };
+ 
++  shellify = enableSeparateBinOutput super.shellify;
++
+   # Test suite wants to connect to $DISPLAY.
+   bindings-GLFW = dontCheck super.bindings-GLFW;
+   gi-gtk-declarative = dontCheck super.gi-gtk-declarative;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9e451ba0c98d8..308748a7c73c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13000,6 +13000,8 @@ with pkgs;
+ 
+   shelldap = callPackage ../tools/misc/shelldap { };
+ 
++  shellify = haskellPackages.shellify.bin;
++
+   shellspec = callPackage ../tools/misc/shellspec { };
+ 
+   schema2ldif = callPackage ../tools/text/schema2ldif { };
