@@ -1,40 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.trustme: 0.9.0 -> 1.1.0
-Date: Sat, 26 Aug 2023 20:34:45 +0000
-Message-ID: <251665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.trustme: 0.9.0 -> 1.1.0
+Date: Sat, 26 Aug 2023 20:34:46 +0000
+Message-ID: <251665.patch.ceae7b4e0707@nixpkgs.nixlore.dev>
+In-Reply-To: <251665@nixpkgs.nixlore.dev>
+References: <251665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251665/commits/ceae7b4e07070b3ffe67d05ce646766f28800e95
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://trustme.readthedocs.io/en/latest/#change-history
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251665
-base-commit: 4b0e375dc9392a69f7158162914e615ddc751633
+ .../python-modules/trustme/default.nix        | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trustme/default.nix b/pkgs/development/python-modules/trustme/default.nix
+index 4deb72308fdf1..4648dd75a26e1 100644
+--- a/pkgs/development/python-modules/trustme/default.nix
++++ b/pkgs/development/python-modules/trustme/default.nix
+@@ -1,45 +1,48 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, isPy3k
+ , cryptography
+-, futures ? null
++, fetchPypi
++, idna
+ , pyopenssl
+-, service-identity
+ , pytestCheckHook
+-, idna
++, pythonOlder
++, service-identity
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "trustme";
+-  version = "0.9.0";
++  version = "1.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-XgeyPXDO7WTzuzauS5q8UjVMFsmNRasDe+4rX7/+WGw=";
++    hash = "sha256-U3Wtf7QnB0vslWWS4NTuKkz02miTThukvPQhcSa8ReY=";
+   };
+ 
++  propagatedBuildInputs = [
++    cryptography
++    idna
++  ];
++
+   nativeCheckInputs = [
+     pyopenssl
+     pytestCheckHook
+     service-identity
+   ];
+ 
+-  propagatedBuildInputs = [
+-    cryptography
+-    idna
+-  ] ++ lib.optionals (!isPy3k) [
+-    futures
+-  ];
+-
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
+ 
+-  pythonImportsCheck = [ "trustme" ];
++  pythonImportsCheck = [
++    "trustme"
++  ];
+ 
+   meta = with lib; {
+     description = "High quality TLS certs while you wait, for the discerning tester";
+     homepage = "https://github.com/python-trio/trustme";
++    changelog = "https://trustme.readthedocs.io/en/latest/#change-history";
+     license = with licenses; [ mit asl20 ];
+     maintainers = with maintainers; [ catern ];
+   };
