@@ -1,13 +1,13 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] azmq: init at unstable-2023-03-23
-Date: Sat, 26 Aug 2023 20:48:15 +0000
-Message-ID: <250002.rc1306564120@nixpkgs.nixlore.dev>
+Date: Sat, 26 Aug 2023 22:00:37 +0000
+Message-ID: <250002.rc1306570310@nixpkgs.nixlore.dev>
 In-Reply-To: <250002.rc1306497966@nixpkgs.nixlore.dev>
 References: <250002@nixpkgs.nixlore.dev> <250002.rc1306497966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250002#discussion_r1306564120
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250002#discussion_r1306570310
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [
 > +    catch2
 
-catch2 is used to compile tests regardless of them being enabled or not with `doCheck`. Moving it to `checkInputs` will break building on aarch64 Linux.
+Then it should be in `buildInputs`.
