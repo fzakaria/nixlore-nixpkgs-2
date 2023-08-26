@@ -1,24 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioaseko: 0.1.0 -> 0.1.1
-Date: Sat, 26 Aug 2023 21:41:26 +0000
-Message-ID: <251674.c1694506940@nixpkgs.nixlore.dev>
-In-Reply-To: <251674@nixpkgs.nixlore.dev>
-References: <251674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] azure-cli: fix build
+Date: Sat, 26 Aug 2023 21:58:32 +0000
+Message-ID: <251560.rc1306570172@nixpkgs.nixlore.dev>
+In-Reply-To: <251560@nixpkgs.nixlore.dev>
+References: <251560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251674#issuecomment-1694506940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251560#discussion_r1306570172
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix b/pkgs/development/python-modules/azure-mgmt-appcontainers/default.nix
+> @@ -5,6 +5,7 @@
+>  , azure-common
+>  , azure-mgmt-core
+>  , isodate
+> +, msrest
 
-  6 packages built:
+I'm wondering where `msrest` is coming from as there is no mentioning in [`setup.py`](https://github.com/Azure/azure-sdk-for-python/blob/main/sdk/appcontainers/azure-mgmt-appcontainers/setup.py#L76-L80) for 3.0.0. Also, 3.0.0 seems to build on [Hydra](https://hydra.nixos.org/eval/1798815?filter=azure-mgmt-appcontainers&compare=1798809&full=).
 
-- home-assistant-component-tests.aseko_pool_live
-- home-assistant-component-tests.version
-- python310Packages.aioaseko
-- python310Packages.aioaseko.dist
-- python311Packages.aioaseko
-- python311Packages.aioaseko.dist
+I guess that the overrides in `pkgs/tools/admin/azure-cli/python-packages.nix` should be adjusted. E.g., `azure-mgmt-appcontainers-2.0.0` need `msrest`.
