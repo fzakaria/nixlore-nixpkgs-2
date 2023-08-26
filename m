@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.anytree: 2.8.0 -> 2.9.0
-Date: Sat, 26 Aug 2023 08:43:44 +0000
-Message-ID: <251552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.anytree: 2.8.0 -> 2.9.0
+Date: Sat, 26 Aug 2023 08:43:45 +0000
+Message-ID: <251552.patch.49d00dd6d646@nixpkgs.nixlore.dev>
+In-Reply-To: <251552@nixpkgs.nixlore.dev>
+References: <251552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251552/commits/49d00dd6d6461587f51bbf2fae4c233b0e092634
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,96 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/c0fec0de/anytree/compare/refs/tags/2.8.0...2.9.0
 
 Changelog: https://github.com/c0fec0de/anytree/releases/tag/2.9.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251552
-base-commit: 8cc533303353553bd869007b0bbb20b4ce790692
+ .../python-modules/anytree/default.nix        | 49 +++++++++++--------
+ 1 file changed, 29 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/python-modules/anytree/default.nix b/pkgs/development/python-modules/anytree/default.nix
+index d49b223496396..a83d8748d477e 100644
+--- a/pkgs/development/python-modules/anytree/default.nix
++++ b/pkgs/development/python-modules/anytree/default.nix
+@@ -1,24 +1,28 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
++, fontconfig
++, graphviz
++, poetry-core
++, pytestCheckHook
+ , pythonOlder
+-, substituteAll
+ , six
++, substituteAll
+ , withGraphviz ? true
+-, graphviz
+-, fontconfig
+-# Tests
+-, pytestCheckHook
+-, nose
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "anytree";
+-  version = "2.8.0";
++  version = "2.9.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "3f0f93f355a91bc3e6245319bf4c1d50e3416cc7a35cc1133c1ff38306bbccab";
++  src = fetchFromGitHub {
++    owner = "c0fec0de";
++    repo = "anytree";
++    rev = "refs/tags/${version}";
++    hash = "sha256-e7mmOOvrZuMCcyUg74YLLXGzkb5nCtuYmhNzAbY65gg=";
+   };
+ 
+   patches = lib.optionals withGraphviz [
+@@ -28,30 +32,35 @@ buildPythonPackage rec {
+     })
+   ];
+ 
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
+   propagatedBuildInputs = [
+     six
+   ];
+ 
+-  # tests print “Fontconfig error: Cannot load default config file”
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  # Tests print “Fontconfig error: Cannot load default config file”
+   preCheck = lib.optionalString withGraphviz ''
+     export FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf
+   '';
+ 
+-  # circular dependency anytree → graphviz → pango → glib → gtk-doc → anytree
++  # Circular dependency anytree → graphviz → pango → glib → gtk-doc → anytree
+   doCheck = withGraphviz;
+ 
+-  nativeCheckInputs = [ pytestCheckHook nose ];
+-
+-  pytestFlagsArray = lib.optionals (pythonOlder "3.4") [
+-    # Use enums, which aren't available pre-python3.4
+-    "--ignore=tests/test_resolver.py"
+-    "--ignore=tests/test_search.py"
++  pythonImportsCheck = [
++    "anytree"
+   ];
+ 
+   meta = with lib; {
+     description = "Powerful and Lightweight Python Tree Data Structure";
+     homepage = "https://github.com/c0fec0de/anytree";
++    changelog = "https://github.com/c0fec0de/anytree/releases/tag/${version}";
+     license = licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with maitnainers; [ ];
+   };
+ }
