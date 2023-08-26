@@ -1,25 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/modules: Add declarationPositions
-Date: Sat, 26 Aug 2023 15:35:59 +0000
-Message-ID: <249243.c1694387102@nixpkgs.nixlore.dev>
-In-Reply-To: <249243@nixpkgs.nixlore.dev>
-References: <249243@nixpkgs.nixlore.dev>
+Date: Sat, 26 Aug 2023 17:04:55 +0000
+Message-ID: <249243.rc1306489753@nixpkgs.nixlore.dev>
+In-Reply-To: <249243.rc1306471664@nixpkgs.nixlore.dev>
+References: <249243@nixpkgs.nixlore.dev> <249243.rc1306471664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249243#issuecomment-1694387102
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249243#discussion_r1306489753
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it would be great to have a `mkOption` argument
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -730,9 +730,16 @@ let
+>              else res.options;
+>          in opt.options // res //
+>            { declarations = res.declarations ++ [opt._file];
+> +            # In the case of modules that are generated dynamically, we won't
+> +            # have exact declaration lines; fall back to just the file being
+> +            # evaluated.
+> +            declarationsWithLocations = res.declarationsWithLocations
 
-+1
+This is mirroring definitionsWithLocations. I'm open to changing it, but it would make these inconsistent with each other. Although to be fair that one is only file granularity... like declarations (unlike definitions which is just defined values I think). 
 
-Something along the lines of
-
-`{ pos ? unsafeGetAttrPos args "description", /*...*/ }: { inherit pos; /* ... */ }` could do the job in `mkOption` I suppose.
-
-It could be set explicitly in `mkRe*` and `mkEnableOption`.
-
-I'd expect that to cover almost everything. I don't find enforcement of positions particularly important. Might even be unproductive for module authors, if it's even relevant at all.
+This API could really go either way.
