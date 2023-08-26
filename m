@@ -1,54 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.multiprocess: 0.70.14 -> 0.70.15
-Date: Sat, 26 Aug 2023 11:35:53 +0000
-Message-ID: <251584.patch.ed76b5462c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.pathos: 0.3.0 -> 0.3.1
+Date: Sat, 26 Aug 2023 11:35:54 +0000
+Message-ID: <251584.patch.bccf22cecad2@nixpkgs.nixlore.dev>
 In-Reply-To: <251584@nixpkgs.nixlore.dev>
 References: <251584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251584/commits/ed76b5462c8545e0889df5beb4cfc52ab42f808b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251584/commits/bccf22cecad252f2273d1604c399b1c4aed56669
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/multiprocess/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pathos/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/multiprocess/default.nix b/pkgs/development/python-modules/multiprocess/default.nix
-index 962a70726adb9..4add2d618633b 100644
---- a/pkgs/development/python-modules/multiprocess/default.nix
-+++ b/pkgs/development/python-modules/multiprocess/default.nix
-@@ -2,18 +2,21 @@
- , buildPythonPackage
- , dill
- , fetchFromGitHub
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/pathos/default.nix b/pkgs/development/python-modules/pathos/default.nix
+index 8439aa841f3ca..f1c1b3ac2c96f 100644
+--- a/pkgs/development/python-modules/pathos/default.nix
++++ b/pkgs/development/python-modules/pathos/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "multiprocess";
--  version = "0.70.14";
-+  version = "0.70.15";
+   pname = "pathos";
+-  version = "0.3.0";
++  version = "0.3.1";
    format = "setuptools";
  
-+  disabled = pythonOlder "3.6";
-+
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -19,14 +19,14 @@ buildPythonPackage rec {
      owner = "uqfoundation";
      repo = pname;
-     rev = "refs/tags/multiprocess-${version}";
--    hash = "sha256-pjYOEOI5No9gT0XchmH6FSJ9uDqEnaLj/PyHT2a90jo=";
-+    hash = "sha256-fpyFBrQXy5TwbHmce3qg1RiM8JnH3J5skl3es1IQPiw=";
+     rev = "refs/tags/pathos-${version}";
+-    hash = "sha256-Jc7pMVjOUSaZydRh87FsHivEAXpX9v6EbZNkHwPeq/Q=";
++    hash = "sha256-uQv1t3TRbvoQv86wNOdc5k0cgKt9kvnw5/DGbbbE46w=";
    };
  
    propagatedBuildInputs = [
-@@ -30,6 +33,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Multiprocessing and multithreading in Python";
-     homepage = "https://github.com/uqfoundation/multiprocess";
-+    changelog = "https://github.com/uqfoundation/multiprocess/releases/tag/multiprocess-${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
-   };
+     dill
++    multiprocess
+     pox
+     ppft
+-    multiprocess
+   ];
+ 
+   # Require network
