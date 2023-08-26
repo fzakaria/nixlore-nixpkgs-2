@@ -1,23 +1,27 @@
-From: "albertchae" <albertchae@users.noreply.github.com>
+From: "pschmitt" <pschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lcrq: 0.1.1 -> 0.1.2
-Date: Sat, 26 Aug 2023 18:33:04 +0000
-Message-ID: <251628.rc1306531041@nixpkgs.nixlore.dev>
-In-Reply-To: <251628.patch.72a282bbd93a@nixpkgs.nixlore.dev>
-References: <251628@nixpkgs.nixlore.dev> <251628.patch.72a282bbd93a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-freeze-filter: init at 0.3.3
+Date: Sat, 26 Aug 2023 18:34:38 +0000
+Message-ID: <251613.rc1306532944@nixpkgs.nixlore.dev>
+In-Reply-To: <251613.rc1306501646@nixpkgs.nixlore.dev>
+References: <251613@nixpkgs.nixlore.dev> <251613.rc1306501646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251628#discussion_r1306531041
-X-GitHub-Login: albertchae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251613#discussion_r1306532944
+X-GitHub-Login: pschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/lcrq/default.nix b/pkgs/development/libraries/lcrq/default.nix
-> @@ -23,6 +23,6 @@ stdenv.mkDerivation (finalAttrs: {
->      homepage = "https://librecast.net/lcrq.html";
->      license = [ lib.licenses.gpl2 lib.licenses.gpl3 ];
->      maintainers = with lib.maintainers; [ albertchae aynish DMills27 jasonodoom jleightcap ];
-> -    platforms = lib.platforms.gnu;
-> +    platforms = lib.platforms.unix;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13873,6 +13873,16 @@
+> [...]
+> +    github = "pschmitt";
+> +    githubId = 37886;
+> +    name = "Philipp Schmitt";
+> +    matrix = "@pschmitt:one.ems.host";
+> +    keys = [{
+> +      fingerprint = "9FBF 2ABF FB37 F7F3 F502  44E5 DC43 9C47 EACB 17F9";
+> +    }];
+> +  };
 
-Just calling out that the bump to `0.1.2` fixes darwin support, so we can change the platform now.
+Done: 13192814b87ccce470a264f6c7a379fedfaf1a7b
