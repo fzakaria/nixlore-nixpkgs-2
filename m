@@ -1,43 +1,35 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] gphotos-sync: relax build dependencies
-Date: Sat, 26 Aug 2023 07:48:39 +0000
-Message-ID: <251533.patch.30a4bbc89619@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] apachetomcatscanner: remove duplicate script
+Date: Sat, 26 Aug 2023 07:48:40 +0000
+Message-ID: <251533.patch.5d4857bc3ba8@nixpkgs.nixlore.dev>
 In-Reply-To: <251533@nixpkgs.nixlore.dev>
 References: <251533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251533/commits/30a4bbc896199a15089a0710b647336a0917f72f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251533/commits/5d4857bc3ba8fb4d1586493cda98ab19ef0bfdc3
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/gphotos-sync/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/tools/security/apachetomcatscanner/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/backup/gphotos-sync/default.nix b/pkgs/tools/backup/gphotos-sync/default.nix
-index 707828fae7138..27caf6df4db00 100644
---- a/pkgs/tools/backup/gphotos-sync/default.nix
-+++ b/pkgs/tools/backup/gphotos-sync/default.nix
-@@ -21,7 +21,19 @@ python3.pkgs.buildPythonApplication rec {
-     ./skip-network-tests.patch
-   ];
+diff --git a/pkgs/tools/security/apachetomcatscanner/default.nix b/pkgs/tools/security/apachetomcatscanner/default.nix
+index 13a11808b7dd5..41c68aa797928 100644
+--- a/pkgs/tools/security/apachetomcatscanner/default.nix
++++ b/pkgs/tools/security/apachetomcatscanner/default.nix
+@@ -15,6 +15,12 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-ChVVXUjm6y71iRs64Kv63oiOG1GSqmx6J0YiGtEI0ao=";
+   };
  
--  nativeBuildInputs = [ python3.pkgs.pythonRelaxDepsHook ];
-+  # Consider fixing this upstream by following up on:
-+  # https://github.com/gilesknap/gphotos-sync/issues/441
++  # Posted a PR for discussion upstream that can be followed:
++  # https://github.com/p0dalirius/ApacheTomcatScanner/pull/32
 +  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "setuptools<57" "setuptools" \
-+      --replace "wheel==0.33.1" "wheel"
++    sed -i '/apachetomcatscanner=apachetomcatscanner\.__main__:main/d' setup.py
 +  '';
 +
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+    setuptools
-+    wheel
-+  ];
- 
-   pythonRelaxDeps = [
-     "psutil"
+   propagatedBuildInputs = with python3.pkgs; [
+     requests
+     sectools
