@@ -1,44 +1,19 @@
-From: "nathanscully" <nathanscully@users.noreply.github.com>
+From: "sielicki" <sielicki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: emacsMacport: build fails on aarch64-darwin
-Date: Sat, 26 Aug 2023 02:58:54 +0000
-Message-ID: <127902.c1694132564@nixpkgs.nixlore.dev>
+Date: Sat, 26 Aug 2023 19:09:04 +0000
+Message-ID: <127902.c1694483771@nixpkgs.nixlore.dev>
 In-Reply-To: <127902@nixpkgs.nixlore.dev>
 References: <127902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127902#issuecomment-1694132564
-X-GitHub-Login: nathanscully
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127902#issuecomment-1694483771
+X-GitHub-Login: sielicki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone had any success building the recently merged in [emacs29-macport](https://github.com/NixOS/nixpkgs/blob/18324978d632ffc55ef1d928e81630c620f4f447/pkgs/applications/editors/emacs/sources.nix#L94) from #246203?
-I am getting the same error as OP:
-```
-error: builder for '/nix/store/38g7vlx4xam4jfjbdi00bacg4l74bng1-compiler-rt-6.0.1.drv' failed with exit code 2;
-       last 10 log lines:
-       > [ 68%] Building C object lib/builtins/CMakeFiles/clang_rt.cc_kext_arm64_osx.dir/atomic_thread_fence.c.o
-       > [ 68%] Building C object lib/builtins/CMakeFiles/clang_rt.cc_kext_arm64_osx.dir/gcc_personality_v0.c.o
-       > [ 68%] Building C object lib/builtins/CMakeFiles/clang_rt.cc_kext_arm64_osx.dir/__/profile/InstrProfiling.c.o
-       > [ 68%] Building C object lib/builtins/CMakeFiles/clang_rt.cc_kext_arm64_osx.dir/clear_cache.c.o
-       > [ 68%] Building C object lib/builtins/CMakeFiles/clang_rt.cc_kext_arm64_osx.dir/__/profile/InstrProfilingBuffer.c.o
-       > [ 69%] Building C object lib/builtins/CMakeFiles/clang_rt.cc_kext_arm64_osx.dir/__/profile/InstrProfilingPlatformDarwin.c.o
-       > [ 69%] Building C object lib/builtins/CMakeFiles/clang_rt.cc_kext_arm64_osx.dir/__/profile/InstrProfilingWriter.c.o
-       > [ 69%] Linking C static library libclang_rt.cc_kext_arm64_osx.a
-       > [ 69%] Built target clang_rt.cc_kext_arm64_osx
-       > make: *** [Makefile:136: all] Error 2
-       For full logs, run 'nix log /nix/store/38g7vlx4xam4jfjbdi00bacg4l74bng1-compiler-rt-6.0.1.drv'.
-```
+@nathanscully I have confirmed that the same crash is present with the current 29.1 derivation, but am looking to test against https://github.com/NixOS/nixpkgs/pull/241692 and potentially https://github.com/NixOS/nixpkgs/pull/229210 when I can.
 
-Like others I've enabled Homebrew and using the railwaycat formula with success. I tried to review the overlays and patches posted but as a Nix begineer its not clear how I am meant to leverage them. If someone can point me to a guide or list out some steps I'm happy to try it out. 
+I am skeptical of the above patch; there's nothing nix-specific about it and given the extent to which apple freely contributes patches in llvm upstream (per git log grep, 5307 commits with apple email addresses since 2020), I don't think it would make sense that they've been internally maintaining a patch for fixes to core objective-c language features like autorelease. More likely IMO is that some component in the dependency chain of this package is omitting a barrier that goes unnoticed under other platforms because of how weakly-ordered armv8a is, and we're just using a super old toolchain here. See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65697 for an example.
 
-```
-nix-info -m                                                       
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.5.0, macOS 13.4.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+As for testing, you can just clone nixpkgs, hack on `pkgs/applications/editors/emacs/generic.nix`, then run `nix-build -A emacs29-macport` to build it and run it directly from `./result`.
