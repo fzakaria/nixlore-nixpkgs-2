@@ -1,47 +1,61 @@
 From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] box64: Fetch patch to fix SDL1 support regression
-Date: Sat, 26 Aug 2023 20:05:58 +0000
-Message-ID: <251662.patch.ca743c970bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] box64: Migrate to finalAttrs pattern
+Date: Sat, 26 Aug 2023 20:05:59 +0000
+Message-ID: <251662.patch.1b572d52b73b@nixpkgs.nixlore.dev>
 In-Reply-To: <251662@nixpkgs.nixlore.dev>
 References: <251662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251662/commits/ca743c970bd8e5348284174e17bd5b4a114f063f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251662/commits/1b572d52b73b1c51cd78e47cc12c80696128faae
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/box64/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/applications/emulators/box64/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/emulators/box64/default.nix b/pkgs/applications/emulators/box64/default.nix
-index 35ed421469a9b..923bf3cbb2dfb 100644
+index 923bf3cbb2dfb..850441a568974 100644
 --- a/pkgs/applications/emulators/box64/default.nix
 +++ b/pkgs/applications/emulators/box64/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , gitUpdater
- , cmake
- , python3
-@@ -24,6 +25,16 @@ stdenv.mkDerivation rec {
+@@ -8,20 +8,19 @@
+ , withDynarec ? stdenv.hostPlatform.isAarch64
+ , runCommand
+ , hello-x86_64
+-, box64
+ }:
+ 
+ # Currently only supported on ARM
+ assert withDynarec -> stdenv.hostPlatform.isAarch64;
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "box64";
+   version = "0.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "ptitSeb";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "box64";
++    rev = "v${finalAttrs.version}";
      hash = "sha256-iCZv/WvqZkH6i23fSLA/p0nG5/CgzjyU5glVgje4c3w=";
    };
  
-+  patches = [
-+    # Fix crash due to regression in SDL1 AudioCallback signature in 0.2.4
-+    # Remove when version > 0.2.4
-+    (fetchpatch {
-+      name = "0001-box64-Fixed_signature_of_SDL1_AudioCallback.patch";
-+      url = "https://github.com/ptitSeb/box64/commit/5fabd602aea1937e3c5ce58843504c2492b8c0ec.patch";
-+      hash = "sha256-dBdKijTljCFtSJ2smHrbjH/ok0puGw4YEy/kluLl4AQ=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     python3
+@@ -79,7 +78,7 @@ stdenv.mkDerivation rec {
+       rev-prefix = "v";
+     };
+     tests.hello = runCommand "box64-test-hello" {
+-      nativeBuildInputs = [ box64 hello-x86_64 ];
++      nativeBuildInputs = [ finalAttrs.finalPackage ];
+     } ''
+       # There is no actual "Hello, world!" with any of the logging enabled, and with all logging disabled it's hard to
+       # tell what problems the emulator has run into.
+@@ -94,4 +93,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ gador OPNA2608 ];
+     platforms = [ "x86_64-linux" "aarch64-linux" "riscv64-linux" "powerpc64le-linux" ];
+   };
+-}
++})
