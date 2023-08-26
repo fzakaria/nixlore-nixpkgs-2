@@ -1,26 +1,26 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] llvmPackages_15.libcxxabi: fix build on Linux and Darwin
-Date: Sat, 26 Aug 2023 10:20:14 +0000
-Message-ID: <251566.patch.56bb8b73a62b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] llvmPackages_16.libcxxabi: fix build on Linux and Darwin
+Date: Sat, 26 Aug 2023 10:20:15 +0000
+Message-ID: <251566.patch.e5e3e6e4d6a6@nixpkgs.nixlore.dev>
 In-Reply-To: <251566@nixpkgs.nixlore.dev>
 References: <251566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251566/commits/56bb8b73a62b5c3684f48225fe54b2c95cd6a884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251566/commits/e5e3e6e4d6a643d89ddaa156786eb2cb2fd3c7ea
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous fix in 314584b2 broke *-linux.
+The previous fix in adc89508 broke *-linux.
 ---
- pkgs/development/compilers/llvm/15/libcxxabi/default.nix | 1 -
+ pkgs/development/compilers/llvm/16/libcxxabi/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
 index ec61918e341ad..77ba2d2d008a7 100644
---- a/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
-+++ b/pkgs/development/compilers/llvm/15/libcxxabi/default.nix
+--- a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
++++ b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
 @@ -68,7 +68,6 @@ stdenv.mkDerivation rec {
    ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
      "-DLLVM_ENABLE_LIBCXX=ON"
