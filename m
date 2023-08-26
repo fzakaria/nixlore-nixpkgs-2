@@ -1,34 +1,40 @@
-From: "Fred Alger" <fred@chocolate.software>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discount: fix up dylib paths on darwin
-Date: Sat, 26 Aug 2023 00:04:58 +0000
-Message-ID: <251478.patch.c81ba0d29cc2@nixpkgs.nixlore.dev>
-In-Reply-To: <251478@nixpkgs.nixlore.dev>
-References: <251478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: fix srcStatic hash
+Date: Sat, 26 Aug 2023 00:07:04 +0000
+Message-ID: <251479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251478/commits/c81ba0d29cc2317663a11bf5df693d6279d29fa1
-X-GitHub-Login: phred
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251479
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/discount/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/tools/text/discount/default.nix b/pkgs/tools/text/discount/default.nix
-index 7422b445d818d..7cfdb018ef751 100644
---- a/pkgs/tools/text/discount/default.nix
-+++ b/pkgs/tools/text/discount/default.nix
-@@ -26,7 +26,10 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   postFixup = lib.optionalString stdenv.isDarwin ''
--    install_name_tool -id $out/lib/libmarkdown.dylib $out/lib/libmarkdown.dylib
-+    install_name_tool -id "$out/lib/libmarkdown.dylib" "$out/lib/libmarkdown.dylib"
-+    for exe in $out/bin/*; do
-+      install_name_tool -change libmarkdown.dylib "$out/lib/libmarkdown.dylib" "$exe"
-+    done
-   '';
- 
-   meta = with lib; {
+Fix `grafana` hash so it can build https://github.com/NixOS/nixpkgs/pull/251138
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251479
+base-commit: 5b5a68c21701d6b57cded6add3d0f22b31693fbb
