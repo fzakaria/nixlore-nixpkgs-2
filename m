@@ -1,67 +1,38 @@
-From: "icyrockcom" <icyrockcom@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: spago
-Date: Sat, 26 Aug 2023 01:40:13 +0000
-Message-ID: <251496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nbtscanner: 0.0.1 -> 0.0.2
+Date: Sat, 26 Aug 2023 01:42:44 +0000
+Message-ID: <251497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251496
-X-GitHub-Login: icyrockcom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251497
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-It's not building in hydra, e.g.:
+## Things done
 
-https://hydra.nixos.org/job/nixpkgs/staging-next/spago.x86_64-linux
-
-Last successful build on 2023-08-14, first failed build 2023-08-19.
-
-Same thing on my system as well.
-
-### Build log
-
-https://hydra.nixos.org/build/232499930/nixlog/256
-
-### Additional context
-
-I looked at the definition:
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/configuration-nix.nix#L807
-
-and it looks like it's specifically hardcoded to use GHC 9.0. I'm not sure if the rest of overrides are needed.
-
-It seems a 0.21.0 has been released a few months back:
-
-https://github.com/purescript/spago/releases/tag/0.21.0
-
-which among other things fixes aeson 2 compatibility:
-
-https://github.com/purescript/spago/issues/887
-
-for which there's a tracking issue in nixpkgs:
-
-https://github.com/NixOS/nixpkgs/issues/167859
-
-### Notify maintainers
-
-@cdepillabout
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.46, NixOS, 23.11 (Tapir), 23.11.20230824.1832497`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos, nixpkgs"`
- - channels(izi): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/251496
+GitHub: https://github.com/NixOS/nixpkgs/pull/251497
+base-commit: 1476c13422db64b12ee879e4f8715ccac3240285
