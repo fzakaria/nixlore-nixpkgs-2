@@ -1,19 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tests.texlive: several new tests
-Date: Sat, 26 Aug 2023 12:42:03 +0000
-Message-ID: <248960.c1694332885@nixpkgs.nixlore.dev>
-In-Reply-To: <248960@nixpkgs.nixlore.dev>
-References: <248960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.05] python3Packages.pymdown-extensions: add patch for CVE-2023-32309
+Date: Sat, 26 Aug 2023 17:51:57 +0000
+Message-ID: <248911.merged.1693072317@nixpkgs.nixlore.dev>
+In-Reply-To: <248911@nixpkgs.nixlore.dev>
+References: <248911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248960#issuecomment-1694332885
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248911
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a warning, while renaming `tex` to `text`, I have changed the scheme of the opentype tests to `scheme-small`. Always check:
-
-@GrahamcOfBorg build tests.texlive
-
-@veprbl these new tests are quite handy, best if you merge the test-related patches (this one, and the fixed hashes test) before the other big things.
+Merged into staging-23.05 as 0247331b044306df84e772f4aef5956f518a6341.
