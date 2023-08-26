@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdiff-backup: 2.0.5 -> 2.2.5
-Date: Sat, 26 Aug 2023 16:01:00 +0000
-Message-ID: <250370.merged.1693065660@nixpkgs.nixlore.dev>
-In-Reply-To: <250370@nixpkgs.nixlore.dev>
-References: <250370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.05] avahi: add patch for CVE-2023-1981
+Date: Sat, 26 Aug 2023 19:21:45 +0000
+Message-ID: <250303.merged.1693077705@nixpkgs.nixlore.dev>
+In-Reply-To: <250303@nixpkgs.nixlore.dev>
+References: <250303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250370
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250303
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e05a78c8816da877126e8add928d604a22543005.
+Merged into staging-23.05 as f4329a17f2baf7c6020a3a7cf235d4c4f8136fc3.
