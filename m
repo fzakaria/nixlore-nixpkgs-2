@@ -1,79 +1,38 @@
-From: "Philipp Schmitt" <philipp@schmitt.co>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] obs-studio-plugins.obs-freeze-filter: init at 0.3.3
-Date: Sat, 26 Aug 2023 14:47:52 +0000
-Message-ID: <251613.patch.fc0e6da3781a@nixpkgs.nixlore.dev>
-In-Reply-To: <251613@nixpkgs.nixlore.dev>
-References: <251613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.filedepot: add patch for Pillow 10 support
+Date: Sat, 26 Aug 2023 14:51:15 +0000
+Message-ID: <251614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251613/commits/fc0e6da3781a8eabf960339dffff849d6c3cf508
-X-GitHub-Login: pschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251614
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/default.nix      |  2 +
- .../obs-studio/plugins/obs-freeze-filter.nix  | 40 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix
+## Description of changes
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
-index 086f6285a5ed2..63bad0fe64591 100644
---- a/pkgs/applications/video/obs-studio/plugins/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/default.nix
-@@ -20,6 +20,8 @@
- 
-   obs-command-source = callPackage ./obs-command-source.nix { };
- 
-+  obs-freeze-filter = qt6Packages.callPackage ./obs-freeze-filter.nix { };
-+
-   obs-gradient-source = callPackage ./obs-gradient-source.nix { };
- 
-   obs-gstreamer = callPackage ./obs-gstreamer.nix { };
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix b/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix
-new file mode 100644
-index 0000000000000..1460e77fbf86c
---- /dev/null
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix
-@@ -0,0 +1,40 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, obs-studio
-+, qtbase
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "obs-freeze-filter";
-+  version = "0.3.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "exeldro";
-+    repo = "obs-freeze-filter";
-+    rev = finalAttrs.version;
-+    sha256 = "sha256-CaHBTfdk8VFjmiclG61elj35glQafgz5B4ENo+7J35o=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ obs-studio qtbase ];
-+
-+  postInstall = ''
-+    rm -rf "$out/share"
-+    mkdir -p "$out/share/obs"
-+    mv "$out/data/obs-plugins" "$out/share/obs"
-+    rm -rf "$out/obs-plugins" "$out/data"
-+  '';
-+
-+  dontWrapQtApps = true;
-+
-+  meta = with lib; {
-+    description = "Plugin for OBS Studio to freeze a source using a filter";
-+    homepage = "https://github.com/exeldro/obs-freeze-filter";
-+    license = licenses.gpl2Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ pschmitt ];
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251614
+base-commit: c66ccfa00c643751da2fd9290e096ceaa30493fc
