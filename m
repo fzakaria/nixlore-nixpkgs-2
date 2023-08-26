@@ -1,68 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.types-docopt: init at 0.6.11.4
-Date: Sat, 26 Aug 2023 08:43:46 +0000
-Message-ID: <251552.patch.f036cc78a5dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] catcli: 0.8.7 -> 0.9.6
+Date: Sat, 26 Aug 2023 08:43:47 +0000
+Message-ID: <251552.patch.c1bb32ee723b@nixpkgs.nixlore.dev>
 In-Reply-To: <251552@nixpkgs.nixlore.dev>
 References: <251552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251552/commits/f036cc78a5dcf1e4f312b17aadc7953a146cadc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251552/commits/c1bb32ee723b7dfe84d643cb93cb0c62092b6cc1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/types-docopt/default.nix   | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-docopt/default.nix
+Diff: https://github.com/deadc0de6/catcli/compare/refs/tags/v0.8.7...v0.9.6
 
-diff --git a/pkgs/development/python-modules/types-docopt/default.nix b/pkgs/development/python-modules/types-docopt/default.nix
-new file mode 100644
-index 0000000000000..7c1128efb840c
---- /dev/null
-+++ b/pkgs/development/python-modules/types-docopt/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "types-docopt";
-+  version = "0.6.11.4";
+Changelog: https://github.com/deadc0de6/catcli/releases/tag/v0.9.6
+---
+ pkgs/tools/filesystems/catcli/default.nix | 26 ++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/catcli/default.nix b/pkgs/tools/filesystems/catcli/default.nix
+index eedbdcc222852..a2f5402dca25a 100644
+--- a/pkgs/tools/filesystems/catcli/default.nix
++++ b/pkgs/tools/filesystems/catcli/default.nix
+@@ -1,28 +1,38 @@
+ { lib
+ , fetchFromGitHub
+-, buildPythonApplication
+-, docopt, anytree
++, python3
+ }:
+ 
+-buildPythonApplication rec {
+-
++python3.pkgs.buildPythonApplication rec {
+   pname = "catcli";
+-  version = "0.8.7";
++  version = "0.9.6";
 +  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-mRpkwVaTEMIkCuc0/SwQYnq7ikr6875axvTv+aYB8xo=";
-+  };
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "docopt-stubs"
+ 
+   src = fetchFromGitHub {
+     owner = "deadc0de6";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-hVunxgc/aUapQYe6k3hKdkC+2Jw0x1HjI/kl/fJdWUo=";
++    hash = "sha256-+/kd7oPT6msojPj25bzG9HwVqPj47gIUg9LngbDc3y8=";
+   };
+ 
+-  propagatedBuildInputs = [ docopt anytree ];
+-
+   postPatch = "patchShebangs . ";
+ 
++  propagatedBuildInputs = with python3.pkgs; [
++    anytree
++    docopt
++    fusepy
++    pyfzf
++    types-docopt
 +  ];
 +
-+  meta = with lib; {
-+    description = "Typing stubs for docopt";
-+    homepage = "https://pypi.org/project/types-docopt/";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2e3225440d0e6..4ac1ee10eb6c3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13132,6 +13132,8 @@ self: super: with self; {
- 
-   types-deprecated = callPackage ../development/python-modules/types-deprecated { };
- 
-+  types-docopt = callPackage ../development/python-modules/types-docopt { };
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
 +
-   types-docutils = callPackage ../development/python-modules/types-docutils { };
- 
-   types-enum34 = callPackage ../development/python-modules/types-enum34 { };
+   meta = with lib; {
+     description = "The command line catalog tool for your offline data";
+     homepage = "https://github.com/deadc0de6/catcli";
++    changelog = "https://github.com/deadc0de6/catcli/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ petersjt014 ];
+     platforms = platforms.all;
