@@ -1,17 +1,15 @@
-From: "psanford" <psanford@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wormhole-william: 1.0.6 -> 1.0.7
-Date: Sat, 26 Aug 2023 01:18:19 +0000
-Message-ID: <251475.r1596685801@nixpkgs.nixlore.dev>
-In-Reply-To: <251475@nixpkgs.nixlore.dev>
-References: <251475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: 1.31.1 -> 1.31.2
+Date: Sat, 26 Aug 2023 01:19:19 +0000
+Message-ID: <251228.merged.1693012759@nixpkgs.nixlore.dev>
+In-Reply-To: <251228@nixpkgs.nixlore.dev>
+References: <251228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251475#pullrequestreview-1596685801
-X-GitHub-Login: psanford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251228
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: psanford <psanford@users.noreply.github.com>
+Merged into master as 3da74f784ab6305ffeed35a9ec3a0e89e45152cf.
