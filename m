@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: 1.1.2 -> 1.1.3
-Date: Sat, 26 Aug 2023 10:33:55 +0000
-Message-ID: <251017.merged.1693046035@nixpkgs.nixlore.dev>
-In-Reply-To: <251017@nixpkgs.nixlore.dev>
-References: <251017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mission-center: 0.2.5 -> 0.3.1
+Date: Sat, 26 Aug 2023 10:35:01 +0000
+Message-ID: <250565.r1596833310@nixpkgs.nixlore.dev>
+In-Reply-To: <250565@nixpkgs.nixlore.dev>
+References: <250565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251017
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250565#pullrequestreview-1596833310
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f864e06fe80272e6f3a14b9d835c2d04c2a282dd.
+Approved.
+
+Tested.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
