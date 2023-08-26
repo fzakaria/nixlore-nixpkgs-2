@@ -1,73 +1,23 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Valgrind package still `availableOn` AVX-512 platforms
-Date: Sat, 26 Aug 2023 21:12:55 +0000
-Message-ID: <251673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "qutebrowser: 2.5.4 -> 3.0.0""
+Date: Sat, 26 Aug 2023 21:16:47 +0000
+Message-ID: <251668.c1694503137@nixpkgs.nixlore.dev>
+In-Reply-To: <251668@nixpkgs.nixlore.dev>
+References: <251668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251673
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251668#issuecomment-1694503137
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Checking `lib.meta.availableOn stdenv.hostPlatform valgrind` does not return `false` when the platform is using AVX-512 instructions (which Valgrind currently does not support: https://bugs.kde.org/show_bug.cgi?id=383010).
+> If anything, the silent data loss occured when #250171 silently caused an irreversible upgrade to peoples' cookies. The longer we leave that on `master` the more people will experience this.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set up a `<nixpkgs>` with `localSystem.gcc.arch == "skylake-avx512"`
-2. Build `libpsl` using AVX-512 instructions
-3. Observe `valgrind` runs and fails with `unhandled instruction bytes: 0x62 0xF1 0x7F 0x28 0x7F 0x84 0x24 0xA8 0xFF 0xFF` somewhere inside of `glibc`(?)
+The sad news is that #250171 has already made it to nixos-unstable. I think it shouldn't have been merged this fast but we can't do anything about that now.
+I'm not saying that having data loss for some people is the worst tradeoff but we should discuss it before taking action.
+I'd like to hear your opinion on https://github.com/NixOS/nixpkgs/pull/251671 for example.
 
-### Expected behavior
-Valgrind should be disabled in an AVX-512 `pkgs` environment.
+> Frankly it smells like stalling as a negotiating tactic while claiming that time is on your side. That's pretty dishonest.
 
-### Additional context
-`libpsl` tests Valgrind support here: https://github.com/NixOS/nixpkgs/blob/5690c4271f2998c304a45c91a0aeb8fb69feaea7/pkgs/development/libraries/libpsl/default.nix#L18C45-L18C94
-
-I fixed this in my own configs with this overlay:
-```nix
-final: prev: {
-  valgrind = prev.valgrind.overrideAttrs (finalAttrs: prevAttrs: {
-    meta = prevAttrs.meta // {
-      badPlatforms = [
-        {
-          parsed = { };
-          avx512Support = true;
-        }
-      ];
-    };
-  });
-}
-```
-The `parsed = { };` line is needed to pass a check in `lib.meta.platformMatch` and also match any set, but it seems a little cruft-y?
-
-I built `libpsl` like this:
-```nix
-(import <nixpkgs> {
-  localSystem = {
-    system = "x86_64-linux";
-    gcc.arch = "skylake-avx512";
-    gcc.tune = "skylake-avx512";
-  };
-}).libpsl
-```
-### Notify maintainers
-
-- @alyssais previously worked on Valgrind supported/broken platforms
-- @edolstra is the maintainer
-
-### Metadata
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.11, NixOS, 23.11 (Tapir), 23.11pre518598.5690c4271f29`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251673
+It's not. I just want to have a discussion first.
