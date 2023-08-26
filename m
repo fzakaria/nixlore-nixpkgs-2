@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_{15,16,git}.libcxxabi: fix build on Darwin
-Date: Sat, 26 Aug 2023 10:20:38 +0000
-Message-ID: <251255.c1694251120@nixpkgs.nixlore.dev>
-In-Reply-To: <251255@nixpkgs.nixlore.dev>
-References: <251255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongosh: 1.10.5 -> 1.10.6
+Date: Sat, 26 Aug 2023 10:21:32 +0000
+Message-ID: <251377.merged.1693045292@nixpkgs.nixlore.dev>
+In-Reply-To: <251377@nixpkgs.nixlore.dev>
+References: <251377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251255#issuecomment-1694251120
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251377
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up fix in https://github.com/NixOS/nixpkgs/pull/251566 as, with enough rest, I can determine the cause quite fast.
+Merged into master as 3ddc7ef0d6fb5efc7d464de8cef3096cae553f47.
