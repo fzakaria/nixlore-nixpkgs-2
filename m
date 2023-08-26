@@ -1,19 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
-Date: Sat, 26 Aug 2023 04:31:29 +0000
-Message-ID: <251365.c1694156220@nixpkgs.nixlore.dev>
-In-Reply-To: <251365@nixpkgs.nixlore.dev>
-References: <251365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.ekg-core: 0.1.1.7-r2 -> 0.1.1.7-r3
+Date: Sat, 26 Aug 2023 04:36:39 +0000
+Message-ID: <251501.c1694157166@nixpkgs.nixlore.dev>
+In-Reply-To: <251501@nixpkgs.nixlore.dev>
+References: <251501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#issuecomment-1694156220
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251501#issuecomment-1694157166
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > because running it on NixOS is not my use case
+@h7x4 Thanks for taking the time to try to fix this.
 
-> Out of curiosity: What's your use case then?
+This file is automatically updated and re-generated in PRs like https://github.com/NixOS/nixpkgs/pull/249708, so shouldn't be edited manually.
 
-I too run a nixpkgs-based, non-NixOS system and am very interested in this package.
+`ekg-core` will be updated either in that PR, or the subsequent PR (which happen about once every two weeks).
+
+Also, if you're interested in keeping `pg-client` building, please feel free to add yourself as a maintainer!
