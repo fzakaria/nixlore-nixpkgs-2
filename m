@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellify: init at 0.10.0.3
-Date: Sat, 26 Aug 2023 16:05:49 +0000
-Message-ID: <251626.r1596941689@nixpkgs.nixlore.dev>
-In-Reply-To: <251626@nixpkgs.nixlore.dev>
-References: <251626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Allow changing the patch command
+Date: Sat, 26 Aug 2023 16:09:29 +0000
+Message-ID: <251622.c1694398519@nixpkgs.nixlore.dev>
+In-Reply-To: <251622@nixpkgs.nixlore.dev>
+References: <251622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251626#pullrequestreview-1596941689
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251622#issuecomment-1694398519
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please change your commit message(s) to match the [commit message conventions of nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)! 
-
-Also, someone from the haskellers has to look over this. I am not confident in this being a valid nixpkgs package :laughing:
+The commit message should provide a motivation and this addition needs to be documented.
