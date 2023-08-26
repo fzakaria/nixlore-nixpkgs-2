@@ -1,43 +1,43 @@
-From: "deinferno" <deinferno@users.noreply.github.com>
+From: "deinferno" <14363193+deinferno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.vmware: w17.0.0 -> workstation-17.0.2-2023-08-12
-Date: Sat, 26 Aug 2023 18:25:38 +0000
-Message-ID: <251651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.vmware: w17.0.0 -> workstation-17.0.2-2023-08-12
+Date: Sat, 26 Aug 2023 18:25:39 +0000
+Message-ID: <251651.patch.ff8e878f09a6@nixpkgs.nixlore.dev>
+In-Reply-To: <251651@nixpkgs.nixlore.dev>
+References: <251651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251651/commits/ff8e878f09a6c7d276ef8b2381c1999319056988
 X-GitHub-Login: deinferno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update kernel module to use branch pinned via commit hash.
-Because tags are now used only to keep track of original VMware provided code.
-
-Works fine with any 17.x.x version of VMware workstation.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251651
-base-commit: 1f0c32573994636aa670b487970d6031d852fc9d
+ pkgs/os-specific/linux/vmware/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
+index 73c579288bca0..aeb6afec24af1 100644
+--- a/pkgs/os-specific/linux/vmware/default.nix
++++ b/pkgs/os-specific/linux/vmware/default.nix
+@@ -1,14 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, kernel, kmod, gnugrep, vmware-workstation }:
++{ lib, stdenv, fetchFromGitHub, kernel, kmod, gnugrep }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vmware-modules";
+-  version = "${vmware-workstation.version}-${kernel.version}";
++  version = "workstation-17.0.2-2023-08-12-${kernel.version}";
+ 
+   src = fetchFromGitHub {
+     owner = "mkubecek";
+     repo = "vmware-host-modules";
+-    rev = "w${vmware-workstation.version}";
+-    sha256 = "sha256-EHMiSmljpUjYuZH6r/0Vk5OVGeyQyNngy0AVJO/48a0=";
++    # Developer no longer provides tags for kernel compatibility fixes
++    # Commit hash for branch workstation-17.0.2 as of 2023-08-12
++    rev = "8b2d31498a8df9b1215f407c989b065953b73455";
++    sha256 = "sha256-R0nY4O3ASQkOop+ddU4k72HiIJU/aJz0l3lkJN/kuHc=";
+   };
+ 
+   hardeningDisable = [ "pic" ];
