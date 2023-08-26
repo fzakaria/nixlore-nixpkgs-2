@@ -1,21 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs creates native-lisp directories unconditionally
-Date: Sat, 26 Aug 2023 07:05:42 +0000
-Message-ID: <247804.c1694205124@nixpkgs.nixlore.dev>
-In-Reply-To: <247804@nixpkgs.nixlore.dev>
-References: <247804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-kde: init at unstable-2023-08-15
+Date: Sat, 26 Aug 2023 10:27:39 +0000
+Message-ID: <247601.merged.1693045659@nixpkgs.nixlore.dev>
+In-Reply-To: <247601@nixpkgs.nixlore.dev>
+References: <247601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247804#issuecomment-1694205124
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247601
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW, the value of native-comp-eln-load-path is ("/tmp/init-dir/eln-cache/" "/nix/store/hash-emacs-29.1-rc1/lib/emacs/29.1/native-lisp/"), which indicates another bug: adding NIX_PROFILES to native-comp-eln-load-path in [site-start.el](https://github.com/NixOS/nixpkgs/blob/8a390e0210770ca386ed49a251a13b9e52776b79/pkgs/applications/editors/emacs/site-start.el#L39-L46) does not take effect.
-
-The bug I mention only happens in Emacs 29.
-
-I can reproduce your issue in Emacs 28.
-
-https://github.com/NixOS/nixpkgs/pull/251529 fixes this issue.
+Merged into master as 8c9fc0efefedf6e4a262ccf4d9eba9df7e5ef743.
