@@ -1,42 +1,51 @@
-From: "Babeuh" <babeuh@rlglr.fr>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] multiviewer-for-f1: 1.24.2 -> 1.26.1
-Date: Sat, 26 Aug 2023 12:00:46 +0000
-Message-ID: <251587.patch.2a274f32de13@nixpkgs.nixlore.dev>
-In-Reply-To: <251587@nixpkgs.nixlore.dev>
-References: <251587@nixpkgs.nixlore.dev>
+Subject: Bazarr doesn't start: no module named 'pkgs_resources'
+Date: Sat, 26 Aug 2023 12:24:18 +0000
+Message-ID: <251588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251587/commits/2a274f32de138ae4dd3936d008b9dcb50fa01181
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251588
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 99c0be37f6750f8b59206440667f3044bc888e5e)
----
- pkgs/applications/video/multiviewer-for-f1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/video/multiviewer-for-f1/default.nix b/pkgs/applications/video/multiviewer-for-f1/default.nix
-index 0c6dbe8e7a95a..f888d77057fea 100644
---- a/pkgs/applications/video/multiviewer-for-f1/default.nix
-+++ b/pkgs/applications/video/multiviewer-for-f1/default.nix
-@@ -24,15 +24,15 @@
- }:
- 
- let
--  id = "118976581";
-+  id = "123097753";
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "multiviewer-for-f1";
--  version = "1.24.2";
-+  version = "1.26.1";
- 
-   src = fetchurl {
-     url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
--    sha256 = "sha256-zll639fQFdrNvIj/4ECqEGxQw4VgfERGlti7opSmSi0=";
-+    sha256 = "sha256-VS1oDqib0XCEVDVt72GGz1ikwZJYnn6enAylh54PrDI=";
-   };
- 
-   nativeBuildInputs = [
+Bazarr doesn't start.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix run 'nixpkgs/nixos-unstable#bazarr'
+
+### Expected behavior
+
+Bazarr starts and work
+
+### Stacktrace
+```
+Bazarr starting...
+Traceback (most recent call last):
+  File "/nix/store/70bbkyb1lm2sgqaz3b2r6wwz6ny4h619-bazarr-1.2.4/share/bazarr/bazarr/main.py", line 20, in <module>
+    from app.check_update import apply_update, check_releases, check_if_new_update  # noqa E402
+  File "/nix/store/70bbkyb1lm2sgqaz3b2r6wwz6ny4h619-bazarr-1.2.4/share/bazarr/bazarr/app/check_update.py", line 14, in <module>
+    from .config import settings
+  File "/nix/store/70bbkyb1lm2sgqaz3b2r6wwz6ny4h619-bazarr-1.2.4/share/bazarr/bazarr/app/config.py", line 8, in <module>
+    from subliminal.cache import region
+  File "/nix/store/70bbkyb1lm2sgqaz3b2r6wwz6ny4h619-bazarr-1.2.4/share/bazarr/bazarr/../libs/subliminal/__init__.py", line 12, in <module>
+    from .core import (AsyncProviderPool, ProviderPool, check_video, download_best_subtitles, download_subtitles,
+  File "/nix/store/70bbkyb1lm2sgqaz3b2r6wwz6ny4h619-bazarr-1.2.4/share/bazarr/bazarr/../libs/subliminal/core.py", line 29, in <module>
+    from babelfish import Language, LanguageReverseError
+  File "/nix/store/70bbkyb1lm2sgqaz3b2r6wwz6ny4h619-bazarr-1.2.4/share/bazarr/bazarr/../libs/babelfish/__init__.py", line 14, in <module>
+    from .converters import (LanguageConverter, LanguageReverseConverter, LanguageEquivalenceConverter, CountryConverter,
+  File "/nix/store/70bbkyb1lm2sgqaz3b2r6wwz6ny4h619-bazarr-1.2.4/share/bazarr/bazarr/../libs/babelfish/converters/__init__.py", line 5, in <module>
+    from pkg_resources import iter_entry_points, EntryPoint
+ModuleNotFoundError: No module named 'pkg_resources'
+Bazarr exited.
+```
+### Notify maintainers
+
+@d-xo
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251588
