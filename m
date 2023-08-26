@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-binstall: 1.2.1 -> 1.3.0
-Date: Sat, 26 Aug 2023 01:16:43 +0000
-Message-ID: <251374.merged.1693012603@nixpkgs.nixlore.dev>
-In-Reply-To: <251374@nixpkgs.nixlore.dev>
-References: <251374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: 0.5.30 -> 0.5.31
+Date: Sat, 26 Aug 2023 01:17:43 +0000
+Message-ID: <251307.merged.1693012663@nixpkgs.nixlore.dev>
+In-Reply-To: <251307@nixpkgs.nixlore.dev>
+References: <251307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251307
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73a7deef938d53a86835b74ba91e0ceaa86c1daf.
+Merged into master as 8f1d66f80eb712b22ce812ba9cf62921c1c9c207.
