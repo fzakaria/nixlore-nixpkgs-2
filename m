@@ -1,43 +1,32 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qgis: disable building tests
-Date: Sat, 26 Aug 2023 13:16:33 +0000
-Message-ID: <251592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qgis: disable building tests
+Date: Sat, 26 Aug 2023 13:16:34 +0000
+Message-ID: <251592.patch.b2a14fc0e4af@nixpkgs.nixlore.dev>
+In-Reply-To: <251592@nixpkgs.nixlore.dev>
+References: <251592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251592/commits/b2a14fc0e4afe6b9b781bfa25d77b3600e8202dc
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* No tests are currently executed during the build process. Disable
+No tests are currently executed during the build process. Disable
 building them to save significant amount of time and resources.
-
-* Alphabetical re-ordering of dependencies
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251592
-base-commit: b32ca859ebe152c759b2381b12ef2757e28a9d8e
+ pkgs/applications/gis/qgis/unwrapped.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index f388284240bf0..46fe2e333e653 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -152,6 +152,7 @@ in mkDerivation rec {
+   cmakeFlags = [
+     "-DWITH_3D=True"
+     "-DWITH_PDAL=TRUE"
++    "-DENABLE_TESTS=False"
+   ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+     ++ lib.optional withGrass (let
+         gmajor = lib.versions.major grass.version;
