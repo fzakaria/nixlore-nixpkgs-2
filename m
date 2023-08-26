@@ -1,23 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.trimesh: 3.23.3 -> 3.23.5
-Date: Sat, 26 Aug 2023 18:05:05 +0000
-Message-ID: <251621.c1694425206@nixpkgs.nixlore.dev>
-In-Reply-To: <251621@nixpkgs.nixlore.dev>
-References: <251621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.django-widget-tweaks: 1.4.12 -> 1.5.0
+Date: Sat, 26 Aug 2023 18:05:13 +0000
+Message-ID: <251645.r1596969216@nixpkgs.nixlore.dev>
+In-Reply-To: <251645@nixpkgs.nixlore.dev>
+References: <251645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251621#issuecomment-1694425206
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251645#pullrequestreview-1596969216
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
+Change looks good to me.
 
-- cura
-- python310Packages.trimesh
-- python310Packages.trimesh.dist
-- python311Packages.trimesh
-- python311Packages.trimesh.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
