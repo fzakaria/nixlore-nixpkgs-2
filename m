@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 247 -> 248
-Date: Sat, 26 Aug 2023 00:15:43 +0000
-Message-ID: <251481.patch.b5a2c6b5a7d3@nixpkgs.nixlore.dev>
-In-Reply-To: <251481@nixpkgs.nixlore.dev>
-References: <251481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.streamlit: 1.24.1 -> 1.26.0
+Date: Sat, 26 Aug 2023 00:20:29 +0000
+Message-ID: <251461.r1596632690@nixpkgs.nixlore.dev>
+In-Reply-To: <251461@nixpkgs.nixlore.dev>
+References: <251461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251481/commits/b5a2c6b5a7d3f0fd620ec5beca9297ecff4972db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251461#pullrequestreview-1596632690
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 2845706170323..85e148049fa97 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -78,11 +78,11 @@
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python3.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "247";
-+  version = "248";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-sbLny1eK/eyCQKeSUyQc3DTvlHeCp8rAgrx681KjvNQ=";
-+    hash = "sha256-Lub+SIr0EyY4YmPsoLXWavXJhcpmK5VRb6eEnozZ0XQ=";
-   };
- 
-   outputs = [
+I ran a simple sample, and it seemed fine.
+Please let me know if you find any errors about the pillow version.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
