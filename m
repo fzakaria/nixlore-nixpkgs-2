@@ -1,15 +1,24 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "cillynder" <cillynder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] services/prometheus/exporters: add mysqld
-Date: Fri, 25 Aug 2023 21:56:22 +0000
-Message-ID: <242365.merged.1693000582@nixpkgs.nixlore.dev>
-In-Reply-To: <242365@nixpkgs.nixlore.dev>
-References: <242365@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernel cannot be linked with the wrapped lld
+Date: Sat, 26 Aug 2023 09:02:35 +0000
+Message-ID: <242244.c1694235345@nixpkgs.nixlore.dev>
+In-Reply-To: <242244@nixpkgs.nixlore.dev>
+References: <242244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242365
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242244#issuecomment-1694235345
+X-GitHub-Login: cillynder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe907aa37e182a5abaf0bb2549b5a40b6c45cce0.
+It appears that the wrapper [sets the dynamic linker](https://github.com/NixOS/nixpkgs/blob/8cc533303353553bd869007b0bbb20b4ce790692/pkgs/build-support/bintools-wrapper/ld-wrapper.sh#L89) and causes the linking to fail.
+A workaround I [found](https://github.com/NixOS/nixpkgs/blob/8cc533303353553bd869007b0bbb20b4ce790692/pkgs/build-support/bintools-wrapper/default.nix#L75) is to set `sharedLibraryLoader` to null in bintools like so:
+```nix
+stdenv = overrideCC llvmPackages.stdenv (llvmPackages.stdenv.cc.override {
+  bintools = llvmPackages.bintools.override {
+    sharedLibraryLoader = null;
+  };
+});
+```
+I'm not sure what the implications of this are, if any, but my kernel seems to boot and work fine :D
