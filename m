@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xdg-open does not work in steam-run
-Date: Thu, 10 Aug 2023 11:52:23 +0000
-Message-ID: <237581.c1673074752@nixpkgs.nixlore.dev>
-In-Reply-To: <237581@nixpkgs.nixlore.dev>
-References: <237581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-rapyd-modernauth: init at 0.0.4
+Date: Sat, 26 Aug 2023 23:33:28 +0000
+Message-ID: <237640.r1597054742@nixpkgs.nixlore.dev>
+In-Reply-To: <237640@nixpkgs.nixlore.dev>
+References: <237640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/237581#issuecomment-1673074752
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237640#pullrequestreview-1597054742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobiasBora is this still an issue ?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
