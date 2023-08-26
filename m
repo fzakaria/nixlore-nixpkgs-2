@@ -1,25 +1,29 @@
-From: "tmuehlbacher" <tmuehlbacher@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Emacs creates native-lisp directories unconditionally
-Date: Sat, 26 Aug 2023 11:17:50 +0000
-Message-ID: <247804.c1694268208@nixpkgs.nixlore.dev>
-In-Reply-To: <247804@nixpkgs.nixlore.dev>
-References: <247804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] onlyoffice-documentserver: added aarch64-linux support
+Date: Sat, 26 Aug 2023 22:53:28 +0000
+Message-ID: <247769.rc1306574070@nixpkgs.nixlore.dev>
+In-Reply-To: <247769.patch.7a570116181f@nixpkgs.nixlore.dev>
+References: <247769@nixpkgs.nixlore.dev> <247769.patch.7a570116181f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247804#issuecomment-1694268208
-X-GitHub-Login: tmuehlbacher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247769#discussion_r1306574070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I cannot reproduce it.
+> diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
+> @@ -12,27 +12,27 @@
+> [...]
+> -    x86_64-linux = rec {
+> -      archSuffix = "amd64";
+> -      url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${tag}/onlyoffice-documentserver_${archSuffix}.deb";
+> -      hash = "sha256-60S8M1Y9BxuMxXGxEaxW82Va5lSnZZPfQnPq2ivTXdU=";
+> +  lookup = {
+> +    x86_64-linux = {
+> +      fileSuffix = "amd64.deb";
+> +      fileHash = "sha256-60S8M1Y9BxuMxXGxEaxW82Va5lSnZZPfQnPq2ivTXdU=";
 
-I'm sorry, I should have done more testing to isolate the issue. I tested out which of my packages is the culprit and the issue goes away if i remove this from my `init.el`:
-
-```elisp
-(use-package ido-completing-read+
-  :config
-  (ido-ubiquitous-mode))
+```suggestion
+      hash = "sha256-60S8M1Y9BxuMxXGxEaxW82Va5lSnZZPfQnPq2ivTXdU=";
 ```
-
-Maybe it has something to do with the `ido-completing-read+` dependency `memoize`? (I am unfortunately not proficient enough with elisp to really be able to figure it out.)
