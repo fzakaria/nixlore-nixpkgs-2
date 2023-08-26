@@ -1,30 +1,30 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] thunar: add meta.mainProgram
-Date: Sat, 26 Aug 2023 00:45:26 +0000
-Message-ID: <251487.patch.8a1c77f38516@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] looking-glass-client: add meta.mainProgram
+Date: Sat, 26 Aug 2023 00:45:27 +0000
+Message-ID: <251487.patch.358b4057c068@nixpkgs.nixlore.dev>
 In-Reply-To: <251487@nixpkgs.nixlore.dev>
 References: <251487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251487/commits/8a1c77f385166f8853c8048951fe47b26c3ad2cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251487/commits/358b4057c068b7331d861890e37f6c64137a46ce
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/xfce/core/thunar/default.nix | 1 +
+ .../applications/virtualization/looking-glass-client/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/desktops/xfce/core/thunar/default.nix b/pkgs/desktops/xfce/core/thunar/default.nix
-index f9e8c86b6310b..0d80c6bd451e0 100644
---- a/pkgs/desktops/xfce/core/thunar/default.nix
-+++ b/pkgs/desktops/xfce/core/thunar/default.nix
-@@ -58,6 +58,7 @@ let unwrapped = mkXfceDerivation {
- 
-   meta = with lib; {
-     description = "Xfce file manager";
-+    mainProgram = "thunar";
-     maintainers = with maintainers; [ ] ++ teams.xfce.members;
+diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+index 60808705e8dd0..67baa3ab91bd2 100644
+--- a/pkgs/applications/virtualization/looking-glass-client/default.nix
++++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
+@@ -95,6 +95,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://looking-glass.io/";
+     license = licenses.gpl2Plus;
++    mainProgram = "looking-glass-client";
+     maintainers = with maintainers; [ alexbakker babbaj j-brn ];
+     platforms = [ "x86_64-linux" ];
    };
- };
