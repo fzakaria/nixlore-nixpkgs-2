@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vscode-remote.remote-containers: init at 0.305.0
-Date: Sat, 26 Aug 2023 19:54:37 +0000
-Message-ID: <249465.merged.1693079677@nixpkgs.nixlore.dev>
-In-Reply-To: <249465@nixpkgs.nixlore.dev>
-References: <249465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.prisma: 5.0.0 -> 5.2.0
+Date: Sat, 26 Aug 2023 20:49:10 +0000
+Message-ID: <249148.c1694499196@nixpkgs.nixlore.dev>
+In-Reply-To: <249148@nixpkgs.nixlore.dev>
+References: <249148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249465
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249148#issuecomment-1694499196
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2d134fd8e85ffea3e84ef95c5afdd6cf682830c.
+> [v5.2](https://github.com/prisma/prisma/releases) was released a couple of days ago. Should we just skip right to it?
+
+I was getting ready to make a PR for that, but it sounds like I should defer to you all.
