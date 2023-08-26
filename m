@@ -1,27 +1,18 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odoo15: init at 15.0-20230720
-Date: Sat, 26 Aug 2023 08:49:19 +0000
-Message-ID: <251413.rc1306381830@nixpkgs.nixlore.dev>
-In-Reply-To: <251413.patch.4eee509d25d5@nixpkgs.nixlore.dev>
-References: <251413@nixpkgs.nixlore.dev> <251413.patch.4eee509d25d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Unstructured api init
+Date: Sat, 26 Aug 2023 08:50:17 +0000
+Message-ID: <251318.c1694232561@nixpkgs.nixlore.dev>
+In-Reply-To: <251318@nixpkgs.nixlore.dev>
+References: <251318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251413#discussion_r1306381830
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251318#issuecomment-1694232561
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/finance/odoo/odoo15.nix b/pkgs/applications/finance/odoo/odoo15.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +  ];
-> +
-> +  # takes 5+ minutes and there are not files to strip
-> +  dontStrip = true;
-> +
-> +  passthru = {
-> +    updateScript = ./update.sh;
-> +    tests = { inherit (nixosTests) odoo; };
-
-this uses odoo, not odoo15. needs to be adjusted or removed.
+This looks like it's ready, the web server starts
+(you can pass --host or --port to change the default host or port).
+The NLTK_DATA trick looks like it's working.
+I'm going to wait a couple more days on this, but this is ready to merge IMO.
