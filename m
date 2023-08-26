@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.zed: 3.2.0 -> 3.2.3
-Date: Sat, 26 Aug 2023 20:22:07 +0000
-Message-ID: <251664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.zed: 3.2.0 -> 3.2.3
+Date: Sat, 26 Aug 2023 20:22:08 +0000
+Message-ID: <251664.patch.324b98f7c286@nixpkgs.nixlore.dev>
+In-Reply-To: <251664@nixpkgs.nixlore.dev>
+References: <251664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251664/commits/324b98f7c28650f201f09bc0f42aeb72845bd988
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ocaml-community/zed/compare/3.2.0...3.2.3
 
 Changelog: https://github.com/ocaml-community/zed/blob/3.2.3/CHANGES.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251664
-base-commit: c34a05e86ff8c0c7e5c1521f8f1651b86634ee9b
+ pkgs/development/ocaml-modules/zed/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/zed/default.nix b/pkgs/development/ocaml-modules/zed/default.nix
+index 2922a57244b98..882dfb23996e8 100644
+--- a/pkgs/development/ocaml-modules/zed/default.nix
++++ b/pkgs/development/ocaml-modules/zed/default.nix
+@@ -5,8 +5,8 @@ let
+     if lib.versionAtLeast ocaml.version "4.08"
+     then
+       {
+-        version = "3.2.0";
+-        sha256 = "sha256-6yKHE30nVFXo8hGdCx+GO4VYYGbi802aMdN2XuYMJ7w=";
++        version = "3.2.3";
++        sha256 = "sha256-lbhqjZxeUqHdd+yahRO+B6L2mc+h+4T2+qKVgWC2HY8=";
+         propagatedBuildInputs = [ react result uchar uutf uucp uuseg ];
+       }
+     else
+@@ -40,7 +40,8 @@ buildDunePackage rec {
+ 
+     To support efficient text edition capabilities, Zed provides macro recording and cursor management facilities.
+     '';
+-    inherit (src.meta) homepage;
++    homepage = "https://github.com/ocaml-community/zed";
++    changelog = "https://github.com/ocaml-community/zed/blob/${version}/CHANGES.md";
+     license = lib.licenses.bsd3;
+     maintainers = [
+       lib.maintainers.gal_bolle
