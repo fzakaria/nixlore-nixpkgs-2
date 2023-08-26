@@ -1,70 +1,43 @@
-From: "Marius Kimmina" <mar.kimmina@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cnquery: init at 9.11.0
-Date: Sat, 26 Aug 2023 08:57:16 +0000
-Message-ID: <251554.patch.90a828703274@nixpkgs.nixlore.dev>
-In-Reply-To: <251554@nixpkgs.nixlore.dev>
-References: <251554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] cosmic-comp: fix cross compilation
+Date: Sat, 26 Aug 2023 08:58:02 +0000
+Message-ID: <251555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251554/commits/90a828703274b39217b1d0c2327f85778fd28e3f
-X-GitHub-Login: mariuskimmina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251555
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cnquery/default.nix | 31 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/security/cnquery/default.nix
+## Description of changes
 
-diff --git a/pkgs/tools/security/cnquery/default.nix b/pkgs/tools/security/cnquery/default.nix
-new file mode 100644
-index 0000000000000..12a0ed8fb09a9
---- /dev/null
-+++ b/pkgs/tools/security/cnquery/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "cnquery";
-+  version = "9.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mondoohq";
-+    repo = "cnquery";
-+    rev = "v${version}";
-+    hash = "sha256-3fyX6vz3lqnV07gu/H7qeIrLyNSbqhLpICJWqPTv7T0=";
-+  };
-+
-+  subPackages = [ "apps/cnquery" ];
-+
-+  vendorHash = "sha256-7zZRX0LWDmO7LA0fIjAh8+5kK2dcAV/4HQmKdn9I3Mg=";
-+
-+  meta = with lib; {
-+    description = "cloud-native, graph-based asset inventory";
-+    longDescription = ''
-+    cnquery is a cloud-native tool for querying your entire fleet. It answers thousands of questions about your infrastructure and integrates with over 300 resources across cloud accounts, Kubernetes, containers, services, VMs, APIs, and more.
-+      '';
-+    homepage = "https://mondoo.com/cnquery";
-+    changelog = "https://github.com/mondoohq/cnquery/releases/tag/v${version}";
-+    license = licenses.bsl11;
-+    maintainers = with maintainers; [ mariuskimmina ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 14e01dbed6197..ca389993be968 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -517,6 +517,8 @@ with pkgs;
- 
-   cm256cc = callPackage ../development/libraries/cm256cc {  };
- 
-+  cnquery = callPackage ../tools/security/cnquery { };
-+
-   cocogitto = callPackage ../development/tools/cocogitto {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+This PR includes these two PRs, plus the changes from [my review](https://github.com/NixOS/nixpkgs/pull/251365#pullrequestreview-1596738913) needed to make `cosmic-*` cross compile.
+
+- https://github.com/NixOS/nixpkgs/pull/251539
+- https://github.com/NixOS/nixpkgs/pull/251365
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251555
+base-commit: 8c9fc0efefedf6e4a262ccf4d9eba9df7e5ef743
