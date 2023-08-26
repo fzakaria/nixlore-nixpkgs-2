@@ -1,35 +1,32 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: OBS is missing virtual camera functionality
-Date: Sat, 26 Aug 2023 19:13:42 +0000
-Message-ID: <251655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Allow changing the patch command
+Date: Sat, 26 Aug 2023 19:14:52 +0000
+Message-ID: <251622.c1694484786@nixpkgs.nixlore.dev>
+In-Reply-To: <251622@nixpkgs.nixlore.dev>
+References: <251622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251655
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251622#issuecomment-1694484786
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On other distros OBS has a "Start Virtual Camera" button below the "Start Recording" button, but on NixOS it is missing. AFAIK this is based on v4l2loopback.
+> Sure, the PR that made me realize this was #250565 , when trying to apply https://github.com/NixOS/nixpkgs/pull/250565.patch , the file `gatherer-Cargo.lock` would not be created.
 
-### Notify maintainers
-
-@jb55  @MP2E 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.11, NixOS, 23.11 (Tapir), 23.11.git.91a22f76cd17M`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Why should a patch for `nixpkgs` itself be applied in `stdenv`?
+The patch linked to applies fine for me:
+```
+> curl https://patch-diff.githubusercontent.com/raw/NixOS/nixpkgs/pull/250565.patch | 
+patch -p1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 37372    0 37372    0     0  92274      0 --:--:-- --:--:-- --:--:-- 92276
+patching file pkgs/applications/misc/mission-center/Cargo.lock
+patching file pkgs/applications/misc/mission-center/default.nix
+patching file pkgs/applications/misc/mission-center/gatherer-Cargo.lock (renamed from pkgs/applications/misc/mission-center/proxy-Cargo.lock)
+> ls pkgs/applications/misc/mission-center/gatherer-Cargo.lock                        
+pkgs/applications/misc/mission-center/gatherer-Cargo.lock
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251655
+Is it possible that the `patch` in your PATH is not GNU patch?
