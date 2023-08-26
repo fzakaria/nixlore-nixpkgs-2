@@ -1,15 +1,27 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vcpkg: init at 2023.10.19
-Date: Sat, 26 Aug 2023 19:04:48 +0000
-Message-ID: <251465.c1694482958@nixpkgs.nixlore.dev>
-In-Reply-To: <251465@nixpkgs.nixlore.dev>
-References: <251465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] harsh: init at 0.8.28
+Date: Sat, 26 Aug 2023 19:12:11 +0000
+Message-ID: <251521.rc1306555291@nixpkgs.nixlore.dev>
+In-Reply-To: <251521.patch.ce2e1dbc8cf6@nixpkgs.nixlore.dev>
+References: <251521@nixpkgs.nixlore.dev> <251521.patch.ce2e1dbc8cf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251465#issuecomment-1694482958
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251521#discussion_r1306555291
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @AndersonTorres ! I updated my PR. I now ensured it also works on linux, and I cleaned up the code a bit, I think it follows the contributing guidelines. I was wondering what would be required to make the PR not a draft anymore. Thank you!
+> diff --git a/pkgs/applications/misc/harsh/default.nix b/pkgs/applications/misc/harsh/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  };
+> +
+> +  dontUnpack = true;
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    tar -xf ${src} -C ./
+
+This could probably be handled by `unpackPhase`
