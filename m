@@ -1,31 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
-Date: Sat, 26 Aug 2023 08:34:34 +0000
-Message-ID: <251365.rc1306378919@nixpkgs.nixlore.dev>
-In-Reply-To: <251365.patch.8ff7982c8a9b@nixpkgs.nixlore.dev>
-References: <251365@nixpkgs.nixlore.dev> <251365.patch.8ff7982c8a9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
+Date: Sat, 26 Aug 2023 08:35:02 +0000
+Message-ID: <251383.rc1306378994@nixpkgs.nixlore.dev>
+In-Reply-To: <251383.rc1306271070@nixpkgs.nixlore.dev>
+References: <251383@nixpkgs.nixlore.dev> <251383.rc1306271070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#discussion_r1306378919
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1306378994
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/cosmic/panel/default.nix b/pkgs/applications/window-managers/cosmic/panel/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
+> @@ -42,12 +43,13 @@ buildPythonPackage rec {
 > [...]
-> +      "launch-pad-0.1.0" = "sha256-gFtUtrD/cUVpLxPvg6iLxxAK97LTlvI4uLxo06UYIU4=";
-> +      "smithay-0.3.0" = "sha256-qjnpDRzRL0FZ+QYjtD5JeITIY+sfY/yqETNtVT88Ge0=";
-> +      "smithay-client-toolkit-0.17.0" = "sha256-v3FxzDypxSfbEU50+oDoqrGWPm+S+kDZQq//3Q4DDRU=";
-> +      "xdg-shell-wrapper-0.1.0" = "sha256-Otxp8D5dNZl70K1ZIBswGj6K5soGVbVim7gutUHkBvw=";
-> +    };
-> +  };
-> +
-> +  nativeBuildInputs = [ cargo just pkg-config rustPlatform.cargoSetupHook ];
+> -    ipfshttpclient
+>      jsonschema
+>      lru-dict
+>      protobuf
+>      requests
+>      websockets
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
+> +    ipfshttpclient # ipfshttpclient is broken on darwin
 
-```suggestion
-  nativeBuildInputs = [ cargo just pkg-config ];
-```
-
-Unfortunately `foo.bar` references (still) don't splice correctly, so you can't use `rustPlatform.cargoSetupHook` in `nativeBuildInputs`.  But you should get the hook automatically from `cargo`.
+I just read what's https://ryantm.github.io/nixpkgs/stdenv/stdenv/#var-stdenv-passthru about, it seems quite fitting. Since the ipfshttpclient is more like a runtime plugin, instead of a build-time dependency.
