@@ -1,48 +1,33 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python310Packages.bqplot: relax jupyter build dependencies
-Date: Sat, 26 Aug 2023 07:48:33 +0000
-Message-ID: <251533.patch.06e603c610c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python310Packages.django-scim2: fully move to poetry-core
+Date: Sat, 26 Aug 2023 07:48:34 +0000
+Message-ID: <251533.patch.39c8049f0645@nixpkgs.nixlore.dev>
 In-Reply-To: <251533@nixpkgs.nixlore.dev>
 References: <251533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251533/commits/06e603c610c51e59f42afdd1dcd69cc40ef66c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251533/commits/39c8049f064511cd48c2037463292eb9c62ee378
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bqplot/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/django-scim2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/bqplot/default.nix b/pkgs/development/python-modules/bqplot/default.nix
-index 074c75fffb7aa..5695be669bbc7 100644
---- a/pkgs/development/python-modules/bqplot/default.nix
-+++ b/pkgs/development/python-modules/bqplot/default.nix
-@@ -3,6 +3,7 @@
- , pythonOlder
- , fetchPypi
- , jupyter-packaging
-+, jupyterlab
- , bqscales
- , ipywidgets
- , numpy
-@@ -23,8 +24,17 @@ buildPythonPackage rec {
-     hash = "sha256-FNjeb5pNGUW76mwTIOpNHJMlb3JoN3T24AINzFefPdI=";
+diff --git a/pkgs/development/python-modules/django-scim2/default.nix b/pkgs/development/python-modules/django-scim2/default.nix
+index 536d851a4099f..d4eab102d719c 100644
+--- a/pkgs/development/python-modules/django-scim2/default.nix
++++ b/pkgs/development/python-modules/django-scim2/default.nix
+@@ -27,8 +27,10 @@ buildPythonPackage rec {
+     hash = "sha256-larDh4f9/xVr11/n/WfkJ2Tx45DMQqyK3ZzkWAvzeig=";
    };
  
-+  # upstream seems in flux for 0.13 release. they seem to want to migrate from
-+  # jupyter_packaging to hatch, so let's patch instead of fixing upstream
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "jupyter_packaging~=" "jupyter_packaging>=" \
-+      --replace "jupyterlab~=" "jupyterlab>="
-+  '';
-+
-   nativeBuildInputs = [
-     jupyter-packaging
-+    jupyterlab
-   ];
++  # remove this when upstream releases a new version > 0.19.0
+   postPatch = ''
+     substituteInPlace pyproject.toml \
++      --replace "poetry>=0.12" "poetry-core>=1.5.2" \
+       --replace "poetry.masonry.api" "poetry.core.masonry.api"
+   '';
  
-   propagatedBuildInputs = [
