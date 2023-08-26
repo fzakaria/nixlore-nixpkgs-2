@@ -1,48 +1,36 @@
-From: "Anund" <anundm@gmail.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] noson: fix pulse audio streaming support
-Date: Sat, 26 Aug 2023 08:14:40 +0000
-Message-ID: <251546.patch.5fd5479705b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] remnote: 1.12.9 -> 1.12.18
+Date: Sat, 26 Aug 2023 08:14:41 +0000
+Message-ID: <251546.patch.8e1d5a673f54@nixpkgs.nixlore.dev>
 In-Reply-To: <251546@nixpkgs.nixlore.dev>
 References: <251546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251546/commits/5fd5479705b5ad7059719bbfb3122302dc42f918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251546/commits/8e1d5a673f54d5ee82801ed7a0b1a5530d9a8718
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/noson/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/misc/remnote/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/noson/default.nix b/pkgs/applications/audio/noson/default.nix
-index f1b932013a6e2..1bcd06eec4250 100644
---- a/pkgs/applications/audio/noson/default.nix
-+++ b/pkgs/applications/audio/noson/default.nix
-@@ -8,6 +8,7 @@
- , qtgraphicaleffects
- , qtquickcontrols2
- , wrapQtAppsHook
-+, makeWrapper
- }:
+diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
+index 75804968f57d3..2abd38beabc5e 100644
+--- a/pkgs/applications/misc/remnote/default.nix
++++ b/pkgs/applications/misc/remnote/default.nix
+@@ -2,11 +2,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     wrapQtAppsHook
-+    makeWrapper
-   ];
+ appimageTools.wrapType2 rec {
+   pname = "remnote";
+-  version = "1.12.9";
++  version = "1.12.18";
  
-   buildInputs = [
-@@ -36,7 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchurl {
+     url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
+-    sha256 = "sha256-ZBo7yxbTS+2pWecbPGxp0UMy16HRMwuuUUejb6DUHic=";
++    sha256 = "sha256-z/LTsX65rN+AJbpCTzIabpgUadFe6SnRRDKOkexZyjQ=";
+   };
  
-   # wrapQtAppsHook doesn't automatically find noson-gui
-   dontWrapQtApps = true;
-+
-   preFixup = ''
-+    wrapProgram "$out/bin/noson-app" --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio ]}
-     wrapQtApp "$out/lib/noson/noson-gui"
-   '';
- 
+   meta = with lib; {
