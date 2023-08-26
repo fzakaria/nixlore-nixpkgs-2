@@ -1,91 +1,40 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] remnote: Refactor code to install desktop and icon files
-Date: Sat, 26 Aug 2023 08:14:44 +0000
-Message-ID: <251546.patch.d09003c93aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <251546@nixpkgs.nixlore.dev>
-References: <251546@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpExtensions.opentelemetry: init at 1.0.0beta6
+Date: Sat, 26 Aug 2023 08:15:24 +0000
+Message-ID: <251547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251546/commits/d09003c93aa599c9ca354b5cb10664e14ffb1f36
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251547
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/remnote/default.nix | 64 ++++++++++++++--------
- 1 file changed, 41 insertions(+), 23 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-index d146e7613ae90..c842053ba29b7 100644
---- a/pkgs/applications/misc/remnote/default.nix
-+++ b/pkgs/applications/misc/remnote/default.nix
-@@ -1,27 +1,45 @@
--{ lib, fetchurl, appimageTools, makeDesktopItem }:
--
--appimageTools.wrapType2 rec {
--  pname = "remnote";
--  version = "1.12.18";
--  src = fetchurl {
--    url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
--    sha256 = "sha256-z/LTsX65rN+AJbpCTzIabpgUadFe6SnRRDKOkexZyjQ=";
--  };
--  icon = fetchurl {
--    url = "https://www.remnote.io/icon.png";
--    sha256 = "sha256-r5D7fNefKPdjtmV7f/88Gn3tqeEG8LGuD4nHI/sCk94=";
--  };
--  desktopItem = makeDesktopItem {
--    type = "Application";
--    name = "remnote";
--    desktopName = "RemNote";
--    comment = "Spaced Repetition";
--    icon = "remnote";
--    exec = "remnote %u";
--    categories = [ "Office" ];
--    mimeTypes = [ "x-scheme-handler/remnote" "x-scheme-handler/rn" ];
--  };
-+{ lib, fetchurl, appimageTools, stdenv, makeDesktopItem }:
- 
-+let
-+pname = "remnote";
-+version = "1.12.18";
-+src = fetchurl {
-+  url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
-+  sha256 = "sha256-z/LTsX65rN+AJbpCTzIabpgUadFe6SnRRDKOkexZyjQ=";
-+};
-+icon = fetchurl {
-+  url = "https://www.remnote.io/icon.png";
-+  sha256 = "sha256-r5D7fNefKPdjtmV7f/88Gn3tqeEG8LGuD4nHI/sCk94=";
-+};
-+appexec = appimageTools.wrapType2 {
-+  inherit pname version src;
-+};
-+desktopItem = makeDesktopItem {
-+  type = "Application";
-+  name = "remnote";
-+  desktopName = "RemNote";
-+  comment = "Spaced Repetition";
-+  icon = "remnote";
-+  exec = "remnote %u";
-+  categories = [ "Office" ];
-+  mimeTypes = [ "x-scheme-handler/remnote" "x-scheme-handler/rn" ];
-+};
-+in
-+stdenv.mkDerivation {
-+  inherit pname version src;
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    install ${appexec}/bin/remnote-${version} $out/bin/remnote
-+    mkdir -p $out/share/applications
-+    install -D "${desktopItem}/share/applications/"* -t $out/share/applications/
-+    mkdir -p $out/share/pixmaps
-+    install ${icon} $out/share/pixmaps/remnote.png
-+    runHook postInstall
-+  '';
-   meta = with lib; {
-     description = "A note-taking application focused on learning and productivity";
-     homepage = "https://remnote.com/";
+This PR adds Opentelemetry as a PECL extension for PHP: https://github.com/open-telemetry/opentelemetry-php-instrumentation
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251547
+base-commit: 2e2d3d108066adbc75a8e4e55d6c2eed9e270cb5
