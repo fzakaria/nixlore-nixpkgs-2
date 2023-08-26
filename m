@@ -1,31 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qutebrowser: use spliced qt6Packages
-Date: Sat, 26 Aug 2023 21:00:30 +0000
-Message-ID: <251671.patch.4bd758c9634e@nixpkgs.nixlore.dev>
-In-Reply-To: <251671@nixpkgs.nixlore.dev>
-References: <251671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "Revert "qutebrowser: 2.5.4 -> 3.0.0""
+Date: Sat, 26 Aug 2023 21:01:43 +0000
+Message-ID: <251668.c1694500809@nixpkgs.nixlore.dev>
+In-Reply-To: <251668@nixpkgs.nixlore.dev>
+References: <251668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251671/commits/4bd758c9634eef2d58822b4aaa424051f613da0d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251668#issuecomment-1694500809
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Downgrading from pyqt6-webengine to pyqtwebengine leads to data loss afaik.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d8b4db08f592..81ce11b98df35 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35044,7 +35044,7 @@ with pkgs;
-   };
- 
-   qutebrowser = callPackage ../applications/networking/browsers/qutebrowser {
--    inherit (qt6Packages) qtbase qtwebengine wrapQtAppsHook qtwayland;
-+    inherit (__splicedPackages.qt6Packages) qtbase qtwebengine wrapQtAppsHook qtwayland;
-   };
- 
-   qutebrowser-qt5 = callPackage ../applications/networking/browsers/qutebrowser {
+No
+
+> If you end up accidentally downgrading from running Qt 6 to Qt 5,
+> the underlying Chromium will discard your browsing data (such as
+> cookies). **qutebrowser will warn about this while starting**
+
+You get a warning, and even if you ignore it it's just the cookies.
+
+
+> Hence I'm merging this now and ask you to wait for comments before making changes, just like @rnhmjoj should have waited before merging #250171.
+
+Rules for thee but not for me....
