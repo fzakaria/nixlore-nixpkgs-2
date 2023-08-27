@@ -1,80 +1,219 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.patool: fix tests to be compatible with file 5.45
-Date: Sun, 27 Aug 2023 06:53:05 +0000
-Message-ID: <251721.patch.3bae1670eef3@nixpkgs.nixlore.dev>
-In-Reply-To: <251721@nixpkgs.nixlore.dev>
-References: <251721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.json5: 0.9.9 -> 0.9.14
+Date: Sun, 27 Aug 2023 07:00:08 +0000
+Message-ID: <251639.c1694588962@nixpkgs.nixlore.dev>
+In-Reply-To: <251639@nixpkgs.nixlore.dev>
+References: <251639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251721/commits/3bae1670eef3b0a0e3e522d9071573541629ce93
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251639#issuecomment-1694588962
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/patool/default.nix         | 39 +++++++++++++++++--
- 1 file changed, 35 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 251639` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
-index f23521ea21407..7d22c167a356d 100644
---- a/pkgs/development/python-modules/patool/default.nix
-+++ b/pkgs/development/python-modules/patool/default.nix
-@@ -1,6 +1,21 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook, p7zip,
--  cabextract, zip, lzip, zpaq, gnutar, gnugrep, diffutils, file,
--  gzip, bzip2, xz}:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, fetchpatch
-+, pytestCheckHook
-+, p7zip
-+, cabextract
-+, zip
-+, lzip
-+, zpaq
-+, gnutar
-+, gnugrep
-+, diffutils
-+, file
-+, gzip
-+, bzip2
-+, xz
-+}:
- 
- # unrar is unfree, as well as 7z with unrar support, not including it (patool doesn't support unar)
- # it will still use unrar if present in the path
-@@ -24,15 +39,31 @@ in
- buildPythonPackage rec {
-   pname = "patool";
-   version = "1.12";
-+  format = "setuptools";
- 
-   #pypi doesn't have test data
-   src = fetchFromGitHub {
-     owner = "wummel";
-     repo = pname;
-     rev = "upstream/${version}";
--    sha256 = "0v4r77sm3yzh7y1whfwxmp01cchd82jbhvbg9zsyd2yb944imzjy";
-+    hash = "sha256-Xv4aCUnLi+b1T29tuKRADTIWwK2dO8iDP/D7UfU5mWw=";
-   };
- 
-+  patches = [
-+    # https://github.com/wummel/patool/pull/63
-+    (fetchpatch {
-+      name = "apk-sometimes-has-mime-jar.patch";
-+      url = "https://github.com/wummel/patool/commit/a9f3ee3d639a1065be024001e89c0b153511b16b.patch";
-+      hash = "sha256-a4aWqHHc/cBs5T2QKZ08ky1K1tqKZEgqVmTmV11aTVE=";
-+    })
-+    # https://github.com/wummel/patool/pull/130
-+    (fetchpatch {
-+      name = "apk-sometimes-has-mime-android-package.patch";
-+      url = "https://github.com/wummel/patool/commit/e8a1eea1d273b278a1b6f5029d2e21cb18bc9ffd.patch";
-+      hash = "sha256-AVooVdU4FNIixUfwyrn39N2SDFHNs4CUYzS5Eey+DrU=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace patoolib/util.py \
-       --replace "path = None" 'path = os.environ["PATH"] + ":${lib.makeBinPath compression-utilities}"'
+  10 packages marked as broken and skipped:
+
+- manim
+- manim.dist
+- python310Packages.jupyter-contrib-nbextensions
+- python310Packages.jupyter-contrib-nbextensions.dist
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab-lsp.dist
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.jupyter-contrib-nbextensions.dist
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-lsp.dist
+
+  5 packages failed to build:
+
+- streamlit (python310Packages.streamlit)
+- streamlit.dist (python310Packages.streamlit.dist)
+- python311Packages.streamlit
+- python311Packages.streamlit.dist
+- wolfram-notebook
+
+  180 packages built:
+
+- cantor
+- fortls
+- fortls.dist
+- heroic
+- heroic-unwrapped
+- ihaskell
+- jupyter
+- jupyter.dist
+- labplot
+- nbqa
+- nbqa.dist
+- nile
+- nile.dist
+- python310Packages.altair
+- python310Packages.altair.dist
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.anywidget
+- python310Packages.anywidget.dist
+- python310Packages.augmax
+- python310Packages.augmax.dist
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.einops
+- python310Packages.einops.dist
+- python310Packages.encodec
+- python310Packages.encodec.dist
+- python310Packages.experiment-utilities
+- python310Packages.experiment-utilities.dist
+- python310Packages.graphtage
+- python310Packages.graphtage.dist
+- python310Packages.ipytablewidgets
+- python310Packages.ipytablewidgets.dist
+- python310Packages.json5
+- python310Packages.json5.dist
+- python310Packages.jupyter
+- python310Packages.jupyter-contrib-core
+- python310Packages.jupyter-contrib-core.dist
+- python310Packages.jupyter-nbextensions-configurator
+- python310Packages.jupyter-nbextensions-configurator.dist
+- python310Packages.jupyter.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-git.dist
+- python310Packages.jupyterlab.dist
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_launcher.dist
+- python310Packages.jupyterlab_server
+- python310Packages.jupyterlab_server.dist
+- python310Packages.jupytext
+- python310Packages.jupytext.dist
+- python310Packages.layoutparser
+- python310Packages.layoutparser.dist
+- python310Packages.mkdocs-jupyter
+- python310Packages.mkdocs-jupyter.dist
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python310Packages.nbdime
+- python310Packages.nbdime.dist
+- python310Packages.nikola
+- python310Packages.nikola.dist
+- python310Packages.nix-kernel
+- python310Packages.nix-kernel.dist
+- python310Packages.notebook
+- python310Packages.notebook.dist
+- python310Packages.notedown
+- python310Packages.notedown.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python310Packages.pdfplumber
+- python310Packages.pdfplumber.dist
+- python310Packages.phik
+- python310Packages.phik.dist
+- python310Packages.pymoo
+- python310Packages.pymoo.dist
+- python310Packages.qgrid
+- python310Packages.qgrid.dist
+- python310Packages.unstructured-inference
+- python310Packages.unstructured-inference.dist
+- python310Packages.vector
+- python310Packages.vector.dist
+- python310Packages.vega
+- python310Packages.vega.dist
+- python310Packages.webdav4
+- python310Packages.webdav4.dist
+- python310Packages.wsgidav
+- python310Packages.wsgidav.dist
+- python310Packages.xarray-einstats
+- python310Packages.xarray-einstats.dist
+- python311Packages.altair
+- python311Packages.altair.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.anywidget
+- python311Packages.anywidget.dist
+- python311Packages.augmax
+- python311Packages.augmax.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.einops
+- python311Packages.einops.dist
+- python311Packages.encodec
+- python311Packages.encodec.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.graphtage
+- python311Packages.graphtage.dist
+- python311Packages.ipytablewidgets
+- python311Packages.ipytablewidgets.dist
+- python311Packages.json5
+- python311Packages.json5.dist
+- python311Packages.jupyter
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-contrib-core.dist
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-nbextensions-configurator.dist
+- python311Packages.jupyter.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-git.dist
+- python311Packages.jupyterlab.dist
+- python311Packages.jupyterlab_launcher
+- python311Packages.jupyterlab_launcher.dist
+- python311Packages.jupyterlab_server
+- python311Packages.jupyterlab_server.dist
+- python311Packages.jupytext
+- python311Packages.jupytext.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.mkdocs-jupyter
+- python311Packages.mkdocs-jupyter.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python311Packages.nbdime
+- python311Packages.nbdime.dist
+- python311Packages.nikola
+- python311Packages.nikola.dist
+- python311Packages.nix-kernel
+- python311Packages.nix-kernel.dist
+- python311Packages.notebook
+- python311Packages.notebook.dist
+- python311Packages.notedown
+- python311Packages.notedown.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist
+- python311Packages.qgrid
+- python311Packages.qgrid.dist
+- python311Packages.unstructured-inference
+- python311Packages.unstructured-inference.dist
+- python311Packages.vega
+- python311Packages.vega.dist
+- python311Packages.webdav4
+- python311Packages.webdav4.dist
+- python311Packages.wsgidav
+- python311Packages.wsgidav.dist
+- quarto
+- sage
+- sageWithDoc
