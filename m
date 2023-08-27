@@ -1,62 +1,27 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqldef: 0.12.7 -> 0.16.4
-Date: Sun, 27 Aug 2023 20:06:33 +0000
-Message-ID: <251848.patch.7619eb3b4429@nixpkgs.nixlore.dev>
-In-Reply-To: <251848@nixpkgs.nixlore.dev>
-References: <251848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modern-cpp-kafka: init at 2023.03.07
+Date: Sun, 27 Aug 2023 20:07:16 +0000
+Message-ID: <251825.rc1306715390@nixpkgs.nixlore.dev>
+In-Reply-To: <251825.r1597182612@nixpkgs.nixlore.dev>
+References: <251825@nixpkgs.nixlore.dev> <251825.r1597182612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251848/commits/7619eb3b44297b75239d8b7b3f1885d359f705ce
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251825#discussion_r1306715390
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/k0kubun/sqldef/compare/v0.12.7...v0.16.4
+> diff --git a/pkgs/development/libraries/modern-cpp-kafka/default.nix b/pkgs/development/libraries/modern-cpp-kafka/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    # owner = "morganstanley";
+> +    # rev = version;
+> +    # hash = "sha256-7hkwM1YbveQpDRqwMZ3MXM88LTwlAT7uB8NL0t409To=";
+> +    #
+> +    # Patch build to avoid overwriting include path
+> +    # PR: https://github.com/morganstanley/modern-cpp-kafka/pull/221
+> +    owner = "ditsuke";
+> +    rev = "build/avoid-overwriting-include-path";
 
-Changelog: https://github.com/k0kubun/sqldef/blob/v0.16.4/CHANGELOG.md
----
- pkgs/development/tools/sqldef/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/tools/sqldef/default.nix b/pkgs/development/tools/sqldef/default.nix
-index fd188891ab3b9..6ce1d02e9f856 100644
---- a/pkgs/development/tools/sqldef/default.nix
-+++ b/pkgs/development/tools/sqldef/default.nix
-@@ -1,25 +1,30 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, libpg_query, xxHash, postgresql }:
- 
- buildGoModule rec {
-   pname = "sqldef";
--  version = "0.12.7";
-+  version = "0.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "k0kubun";
--    repo = pname;
-+    repo = "sqldef";
-     rev = "v${version}";
--    sha256 = "sha256-HyM2HTdQgH+2vFe+1q02zmaD/A1M5h6Z56Wff9qxaHM=";
-+    hash = "sha256-HQ6WyeKYRd+pY/P2Bsu7W2eMjgpjUhbwEFE7bADrxDY=";
-   };
- 
--  vendorSha256 = "sha256-T1Kdtpm90fy93mYWQz13k552wWGB96BOeN8NtTuuj0c=";
-+  proxyVendor = true;
-+
-+  vendorHash = "sha256-YdZo2XN+425s0K/3COqQx3g1Bpus4uWiwnzrYJ8qdOM=";
-+
-+  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
- 
-   # The test requires a running database
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "Idempotent SQL schema management tool";
--    license = with licenses; [ mit /* for everythnig except parser */  asl20 /* for parser */ ];
-+    license = with licenses; [ mit /* for everything except parser */  asl20 /* for parser */ ];
-     homepage = "https://github.com/k0kubun/sqldef";
-+    changelog = "https://github.com/k0kubun/sqldef/blob/v${version}/CHANGELOG.md";
-     maintainers = with maintainers; [ kgtkr ];
-   };
- }
+Can you use the upstream version of this project anyway and add your patches via the `patches` ? Or, since your PR is still very young, maybe just wait a bit and see if they accept it.
