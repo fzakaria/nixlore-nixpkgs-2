@@ -1,43 +1,43 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thermald: allow ignoring cpuid check
-Date: Sun, 27 Aug 2023 14:26:51 +0000
-Message-ID: <251782.patch.7c9a7925b967@nixpkgs.nixlore.dev>
-In-Reply-To: <251782@nixpkgs.nixlore.dev>
-References: <251782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pantheon updates 2023-08-28
+Date: Sun, 27 Aug 2023 14:28:11 +0000
+Message-ID: <251783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251782/commits/7c9a7925b9674a05d0d4279eadf8123e615f8836
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251783
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/thermald.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+https://github.com/elementary/wingpanel-indicator-power/releases/tag/6.2.1
+https://github.com/elementary/switchboard-plug-applications/releases/tag/7.0.1
 
-diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
-index 6b694ede58856..04a05e70c39dc 100644
---- a/nixos/modules/services/hardware/thermald.nix
-+++ b/nixos/modules/services/hardware/thermald.nix
-@@ -19,6 +19,12 @@ in
-         '';
-       };
- 
-+     ignoreCpuidCheck = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = lib.mdDoc "Whether to ignore the cpuid check to allow running on unsupported platforms";
-+      };
-+
-       configFile = mkOption {
-         type = types.nullOr types.path;
-         default = null;
-@@ -47,6 +53,7 @@ in
-           ${cfg.package}/sbin/thermald \
-             --no-daemon \
-             ${optionalString cfg.debug "--loglevel=debug"} \
-+            ${optionalString cfg.ignoreCpuidCheck "--ignore-cpuid-check"} \
-             ${optionalString (cfg.configFile != null) "--config-file ${cfg.configFile}"} \
-             --dbus-enable \
-             --adaptive
+(Ugh, this is more than "Updated translations", probably read https://github.com/elementary/wingpanel-indicator-power/compare/6.2.0...6.2.1 + https://github.com/elementary/switchboard-plug-applications/compare/7.0.0...7.0.1 instead)
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251783
+base-commit: 842f85514f2e289c1709f99880ad4ed939662208
