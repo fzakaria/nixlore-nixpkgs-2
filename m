@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bimmer-connected: 0.13.10 -> 0.14.0
-Date: Sun, 27 Aug 2023 19:56:22 +0000
-Message-ID: <251845.c1694747942@nixpkgs.nixlore.dev>
-In-Reply-To: <251845@nixpkgs.nixlore.dev>
-References: <251845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyssim: unbreak after recent pillow bump
+Date: Sun, 27 Aug 2023 20:01:41 +0000
+Message-ID: <251787.c1694748886@nixpkgs.nixlore.dev>
+In-Reply-To: <251787@nixpkgs.nixlore.dev>
+References: <251787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251845#issuecomment-1694747942
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251787#issuecomment-1694748886
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks for raising a PR upstream!
 
-  5 packages built:
-
-- home-assistant-component-tests.bmw_connected_drive
-- python310Packages.bimmer-connected
-- python310Packages.bimmer-connected.dist
-- python311Packages.bimmer-connected
-- python311Packages.bimmer-connected.dist
+@ofborg build python3Packages.pyssim sitespeed-io
