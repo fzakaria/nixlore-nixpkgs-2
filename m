@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] maintainers: document expectations
-Date: Sun, 27 Aug 2023 22:41:28 +0000
-Message-ID: <250344.rc1306736276@nixpkgs.nixlore.dev>
+Date: Sun, 27 Aug 2023 22:48:29 +0000
+Message-ID: <250344.rc1306739285@nixpkgs.nixlore.dev>
 In-Reply-To: <250344.rc1306700884@nixpkgs.nixlore.dev>
 References: <250344@nixpkgs.nixlore.dev> <250344.rc1306700884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1306736276
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1306739285
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +changes not endorsed by a package maintainer (which may be themselves). This should leave enough time
 > +for the maintainers to provide feedback.
 
-BTW,
+The python ecosystem only ever carries one* specific version for each package, so we often have to touch many packages, to keep everything working. I would guess that only 10% of all 6000+ python packages have active maintainers, so bulk updates have become a requirement for a healthy package set. Ultimately this situation led to a few very active maintainers essentially co-maintaining most of the package set.
 
-> Can this be described as «python team considers selves as comaintainers of all the packages inside python-packages.nix»?
-
-Yes, it would be good to ask the opinion of the Python team before writing something they may not agree about. :)
-
-cc @FRidh @jonringer @tjni
+* yes, there are exceptions, but they're exactly that
