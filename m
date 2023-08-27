@@ -1,40 +1,42 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] mkPulumiPackage: remove Python version test
-Date: Sun, 27 Aug 2023 09:28:24 +0000
-Message-ID: <251745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkPulumiPackage: remove Python version test
+Date: Sun, 27 Aug 2023 09:28:25 +0000
+Message-ID: <251745.patch.8f83f3a4fc20@nixpkgs.nixlore.dev>
+In-Reply-To: <251745@nixpkgs.nixlore.dev>
+References: <251745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251745/commits/8f83f3a4fc20e71eabb4d67e4a7e27c57ad2ba85
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't have pip in the sandbox anymore and this should be covered by the build tools anyway.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We don't have pip in the sandbox anymore and this should be covered
+by the build tools anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251745
-base-commit: 86beecc0a8b4bd17183dbacac7297799fefdb6f5
+ pkgs/tools/admin/pulumi-packages/base.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
+
+diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
+index 001a247379bc3..035c3e2976da4 100644
+--- a/pkgs/tools/admin/pulumi-packages/base.nix
++++ b/pkgs/tools/admin/pulumi-packages/base.nix
+@@ -55,17 +55,6 @@ let
+             setup.py
+         '';
+ 
+-        # Auto-generated; upstream does not have any tests.
+-        # Verify that the version substitution works
+-        checkPhase = ''
+-          runHook preCheck
+-
+-          pip show "${pname}" | grep "Version: ${version}" > /dev/null \
+-            || (echo "ERROR: Version substitution seems to be broken"; exit 1)
+-
+-          runHook postCheck
+-        '';
+-
+         pythonImportsCheck = [
+           (builtins.replaceStrings [ "-" ] [ "_" ] pname)
+         ];
