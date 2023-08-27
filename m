@@ -1,38 +1,44 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromiumDev: 117.0.5897.3 -> 118.0.5966.0
-Date: Sun, 27 Aug 2023 10:32:49 +0000
-Message-ID: <251761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromiumDev: 117.0.5897.3 -> 118.0.5966.0
+Date: Sun, 27 Aug 2023 10:32:50 +0000
+Message-ID: <251761.patch.7ce7e093e850@nixpkgs.nixlore.dev>
+In-Reply-To: <251761@nixpkgs.nixlore.dev>
+References: <251761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251761/commits/7ce7e093e850face3bfa81bb177c90aa3be3c2c7
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251761
-base-commit: 987e3230eea10b9bf80f0f20c140b36bdf5e52b0
+ .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index c7a2c1637e150..ff1d244402d6e 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -15,15 +15,15 @@
+   dev = {
+     deps = {
+       gn = {
+-        rev = "fae280eabe5d31accc53100137459ece19a7a295";
+-        sha256 = "02javy4jsllwl4mxl2zmg964jvzw800w6gbmr5z6jdkip24fw0kj";
++        rev = "cc56a0f98bb34accd5323316e0292575ff17a5d4";
++        sha256 = "1ly7z48v147bfdb1kqkbc98myxpgqq3g6vgr8bjx1ikrk17l82ab";
+         url = "https://gn.googlesource.com/gn";
+-        version = "2023-07-12";
++        version = "2023-08-10";
+       };
+     };
+-    sha256 = "0pyf3k58m26lkc6v6mqpwvhyaj6bbyywl4c17cxb5zmzc1zmc5ia";
+-    sha256bin64 = "10w5dm68aaffgdq0xqi4ans2w7byisqqld09pz5vpk350gy16fjh";
+-    version = "117.0.5897.3";
++    sha256 = "1z01b6w4sgndrlcd26jgimk3rhv3wzpn67nv1fd5ln7dwfwkyq20";
++    sha256bin64 = "11y09hsy7y1vg65xfilq44ffsmn15dqy80fa57psj1kin4a52v2x";
++    version = "118.0.5966.0";
+   };
+   stable = {
+     chromedriver = {
