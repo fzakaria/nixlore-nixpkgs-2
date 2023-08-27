@@ -1,18 +1,19 @@
-From: "mabra" <mabra@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: mitigate data loss issues when resuming from hibernate
-Date: Tue, 22 Aug 2023 23:28:50 +0000
-Message-ID: <208037.c1689052247@nixpkgs.nixlore.dev>
-In-Reply-To: <208037@nixpkgs.nixlore.dev>
-References: <208037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] networking/nftables: add .tables property and disable ruleset flushing by default
+Date: Sun, 27 Aug 2023 22:48:04 +0000
+Message-ID: <207758.c1694780854@nixpkgs.nixlore.dev>
+In-Reply-To: <207758@nixpkgs.nixlore.dev>
+References: <207758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208037#issuecomment-1689052247
-X-GitHub-Login: mabra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/207758#issuecomment-1694780854
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mabra This thread is not a place to debate Linux storage technologies. The recommendation remains, not just from myself, but from upstream ZFS devs, that you should not use hibernation while ZFS is in use.
+Rebased.
 
-Thanks!
-No question, I have understood, including the consequences.
+It turns out the reload error occurs when the service was started before this patchset was applied, as ensureDeletions wasn't run on startup then.
+
+So added ensureDeletions to execreload which should fix the error
