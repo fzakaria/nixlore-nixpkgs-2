@@ -1,19 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneshot: 1.5.1 -> 2.0.1
-Date: Sun, 27 Aug 2023 13:59:20 +0000
-Message-ID: <250646.c1694676146@nixpkgs.nixlore.dev>
-In-Reply-To: <250646@nixpkgs.nixlore.dev>
-References: <250646@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ethernet:_3.0.0_=E2=86=92_3.2.0?=
+Date: Sun, 27 Aug 2023 14:14:04 +0000
+Message-ID: <251022.c1694679510@nixpkgs.nixlore.dev>
+In-Reply-To: <251022@nixpkgs.nixlore.dev>
+References: <251022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250646#issuecomment-1694676146
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251022#issuecomment-1694679510
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 250646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Looks like I was wrong, the `→` is not the reason why OfBorg didn't pick up the package. Still, [`CONTRIBUTING.md`](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) mentions `->` and not `→`, so that would be the real argument.
 
-  1 package built:
-
-- oneshot
+Anyway, enough pedantry, let's get this merged.
