@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-agent: 3.0.755.0 -> 3.2.1297.0
-Date: Sun, 27 Aug 2023 09:58:27 +0000
-Message-ID: <248716.merged.1693130307@nixpkgs.nixlore.dev>
-In-Reply-To: <248716@nixpkgs.nixlore.dev>
-References: <248716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottles: fix GStreamer on 32 bit apps
+Date: Sun, 27 Aug 2023 12:43:23 +0000
+Message-ID: <248898.r1597130361@nixpkgs.nixlore.dev>
+In-Reply-To: <248898@nixpkgs.nixlore.dev>
+References: <248898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248716
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248898#pullrequestreview-1597130361
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f01d3e2b7325e609cbce20c9b2f82dd6950252d8.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
