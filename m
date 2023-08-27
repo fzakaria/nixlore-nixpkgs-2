@@ -1,85 +1,92 @@
 From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] fcitx5-mozc: unstable-2024-02-09 -> unstable-2024-07-31
-Date: Sun, 27 Aug 2023 03:32:42 +0000
-Message-ID: <251706.patch.96191d6c19dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] mozc: format
+Date: Sun, 27 Aug 2023 03:32:43 +0000
+Message-ID: <251706.patch.9a6b9b0de922@nixpkgs.nixlore.dev>
 In-Reply-To: <251706@nixpkgs.nixlore.dev>
 References: <251706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706/commits/96191d6c19dd95e696f15acfcd39bf5d63f586c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706/commits/9a6b9b0de922a397b65d52cae2c09dc2f17d8ed8
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/inputmethods/fcitx5/fcitx5-mozc.nix | 35 ++++++++++++-------
- 1 file changed, 22 insertions(+), 13 deletions(-)
+ pkgs/development/libraries/mozc/default.nix | 45 ++++++++++++---------
+ 1 file changed, 25 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-index 47e672862cd4d..bac3ffc0c310f 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/libraries/mozc/default.nix b/pkgs/development/libraries/mozc/default.nix
+index f795da7089be6..afedbd9a9ca8b 100644
+--- a/pkgs/development/libraries/mozc/default.nix
++++ b/pkgs/development/libraries/mozc/default.nix
+@@ -1,16 +1,17 @@
+-{ bazel_6
+-, buildBazelPackage
+-, fetchFromGitHub
+-, fetchurl
+-, glibcLocales
+-, lib
+-, pkg-config
+-, python3
+-, qtbase
+-, qtwayland
+-, ruby
+-, wrapQtAppsHook
+-, dictionaries ? [
++{
++  bazel_6,
++  buildBazelPackage,
++  fetchFromGitHub,
++  fetchurl,
++  glibcLocales,
++  lib,
++  pkg-config,
++  python3,
++  qtbase,
++  qtwayland,
++  ruby,
++  wrapQtAppsHook,
++  dictionaries ? [
+     "alt-cannadic"
+     "edict2"
+     "jawiki"
+@@ -19,7 +20,7 @@
+     "place-names"
+     "skk-jisyo"
+     "sudachidict"
+-  ]
++  ],
+ }:
  
  buildBazelPackage {
-   pname = "fcitx5-mozc";
--  version = "unstable-2024-02-09";
-+  version = "unstable-2024-07-31";
+@@ -123,7 +124,10 @@ buildBazelPackage {
+     wrapQtAppsHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "mozc";
-     fetchSubmodules = true;
--    rev = "c687b82fccd443917359a5c2a7b9b1c5fd3737c9";
--    hash = "sha256-lXEW7F7ctI7kNdKEjdeYHbyeF8hf6C5AohoWVIfDbjM=";
-+    rev = "57e67f2a25e4c0861e0e422da0c7d4c232d89fcc";
-+    hash = "sha256-1EZjEbMl+LRipH5gEgFpaKP8uEKPfupHmiiTNJc/T1k=";
-   };
+-  buildInputs = [ qtbase qtwayland ];
++  buildInputs = [
++    qtbase
++    qtwayland
++  ];
  
-   sourceRoot = "source/src";
-@@ -62,7 +62,7 @@ buildBazelPackage {
-       rm -rf $bazelOut/external/fcitx5
-     '';
- 
--    sha256 = "sha256-nJbxmF5zbPO7HrFDeI5Ur42ID0M4pqGZoxEF+CBRQ/E=";
-+    sha256 = "sha256-rrRp/v1pty7Py80/6I8rVVQvkeY72W+nlixUeYkjp+o=";
-   };
- 
-   buildAttrs = {
-@@ -93,17 +93,26 @@ buildBazelPackage {
- 
-       # These are relative symlinks, they will always resolve to files within $out
- 
--      install -Dm444 mozc.png $out/share/icons/hicolor/128x128/apps/org.fcitx.Fcitx5.fcitx-mozc.png
--      ln -s org.fcitx.Fcitx5.fcitx-mozc.png $out/share/icons/hicolor/128x128/apps/fcitx-mozc.png
--
--      rm {mozc,dictionary,properties,tool}.svg
--      for svg in *.svg outlined/*.svg; do
--        name=$(basename -- ''${svg//_/-})
-+      install -Dm444 mozc.png $out/share/icons/hicolor/128x128/apps/org.fcitx.Fcitx5.fcitx_mozc.png
-+      ln -s org.fcitx.Fcitx5.fcitx_mozc.png $out/share/icons/hicolor/128x128/apps/fcitx_mozc.png
-+
-+      for svg in \
-+        alpha_full.svg \
-+        alpha_half.svg \
-+        direct.svg \
-+        hiragana.svg \
-+        katakana_full.svg \
-+        katakana_half.svg \
-+        outlined/dictionary.svg \
-+        outlined/properties.svg \
-+        outlined/tool.svg
-+      do
-+        name=$(basename -- $svg)
-         path=$out/share/icons/hicolor/scalable/apps
--        prefix=org.fcitx.Fcitx5.fcitx-mozc
-+        prefix=org.fcitx.Fcitx5.fcitx_mozc
- 
--        install -Dm444 $svg $path/$prefix-$name
--        ln -s $prefix-$name $path/fcitx-mozc-$name
-+        install -Dm444 $svg $path/$prefix_$name
-+        ln -s $prefix_$name $path/fcitx_mozc_$name
-       done
- 
-       runHook postInstall
+   preBuild = ''
+     cd mozc/src
+@@ -210,11 +214,12 @@ buildBazelPackage {
+     description = "The Open Source edition of Google Japanese Input bundled with the UT dictionary";
+     homepage = "https://github.com/google/mozc";
+     license = with licenses; [
+-      asl20 # abseil-cpp, merge-ut-dictionaries, mozcdic-ut-alt-cannadic,
+-            # mozcdic-ut-edict2, mozcdic-ut-jawiki, mozcdic-ut-neologd,
+-            # mecab-ipadic-neologd, mozcdic-ut-personal-names,
+-            # mozcdic-ut-place-names, mozcdic-ut-skk-jisyo,
+-            # mozcdic-ut-sudachidict
++      # abseil-cpp, merge-ut-dictionaries, mozcdic-ut-alt-cannadic,
++      # mozcdic-ut-edict2, mozcdic-ut-jawiki, mozcdic-ut-neologd,
++      # mecab-ipadic-neologd, mozcdic-ut-personal-names,
++      # mozcdic-ut-place-names, mozcdic-ut-skk-jisyo,
++      # mozcdic-ut-sudachidict
++      asl20
+       bsd2 # japanese-usage-dictionary
+       bsd3 # mozc, breakpad, gtest, gyp, japanese-usage-dictionary, protobuf, id.def
+       cc-by-sa-30 # jawiki-latest-all-titles, mozcdic-ut-jawiki.txt, jawiki
