@@ -1,19 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bottom: 0.9.5 -> 0.9.6
-Date: Sun, 27 Aug 2023 03:50:44 +0000
-Message-ID: <251698.r1597068439@nixpkgs.nixlore.dev>
-In-Reply-To: <251698@nixpkgs.nixlore.dev>
-References: <251698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harsh: init at 0.8.28
+Date: Sun, 27 Aug 2023 03:52:43 +0000
+Message-ID: <251704.c1694562145@nixpkgs.nixlore.dev>
+In-Reply-To: <251704@nixpkgs.nixlore.dev>
+References: <251704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251698#pullrequestreview-1597068439
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251704#issuecomment-1694562145
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 251704` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Package builds, binary seems to work as intended
+  1 package built:
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+- harsh
