@@ -1,53 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.getjump: relax pillow dependency constraint
-Date: Sun, 27 Aug 2023 10:29:01 +0000
-Message-ID: <251759.patch.bd9f49947feb@nixpkgs.nixlore.dev>
-In-Reply-To: <251759@nixpkgs.nixlore.dev>
-References: <251759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: Fix the chromedriver version
+Date: Sun, 27 Aug 2023 10:32:34 +0000
+Message-ID: <251760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251759/commits/bd9f49947feb26b2cbc0b5e19c36250a6a0ec088
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251760
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/getjump/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Chromium was updated to M116 but the ChromeDriver version wasn't.
 
-diff --git a/pkgs/development/python-modules/getjump/default.nix b/pkgs/development/python-modules/getjump/default.nix
-index a3c4c4ffa6ec3..b1a1b7005c091 100644
---- a/pkgs/development/python-modules/getjump/default.nix
-+++ b/pkgs/development/python-modules/getjump/default.nix
-@@ -4,6 +4,7 @@
- , fetchPypi
- , pillow
- , poetry-core
-+, pythonRelaxDepsHook
- , requests
- , rich
- }:
-@@ -20,6 +21,12 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     poetry-core
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    # remove after https://github.com/eggplants/getjump/pull/123 is released
-+    "pillow"
-   ];
- 
-   propagatedBuildInputs = [
-@@ -33,6 +40,9 @@ buildPythonPackage rec {
-     "getjump"
-   ];
- 
-+  # all the tests talk to the internet
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "Get and save images from jump web viewer";
-     homepage = "https://github.com/eggplants/getjump";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251760
+base-commit: 987e3230eea10b9bf80f0f20c140b36bdf5e52b0
