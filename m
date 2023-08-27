@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groovy-language-server: init at 2023-03-20
-Date: Sun, 27 Aug 2023 17:44:37 +0000
-Message-ID: <250945.r1597169163@nixpkgs.nixlore.dev>
-In-Reply-To: <250945@nixpkgs.nixlore.dev>
-References: <250945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] texlive: some small refactors
+Date: Sun, 27 Aug 2023 18:06:51 +0000
+Message-ID: <250621.merged.1693159611@nixpkgs.nixlore.dev>
+In-Reply-To: <250621@nixpkgs.nixlore.dev>
+References: <250621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250945#pullrequestreview-1597169163
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250621
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as bf6e5e74592c07250fb76faf7206323ae74def75.
