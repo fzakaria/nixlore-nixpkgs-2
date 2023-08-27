@@ -1,30 +1,39 @@
 From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] fcitx5-mozc: document relative symlinks
-Date: Sun, 27 Aug 2023 03:32:26 +0000
-Message-ID: <251706.patch.e62e550a0c0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] mozc: add qtwayland
+Date: Sun, 27 Aug 2023 03:32:27 +0000
+Message-ID: <251706.patch.42f18fb95413@nixpkgs.nixlore.dev>
 In-Reply-To: <251706@nixpkgs.nixlore.dev>
 References: <251706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706/commits/e62e550a0c0be5071d71d40473432ec856d703a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706/commits/42f18fb95413461f9ee8d59af1f36cec0105c481
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/mozc/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-index 0e5c1dd8d322d..e7b278a02e215 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-@@ -102,6 +102,7 @@ buildBazelPackage {
-       install -Dm644 outlined/properties.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-properties.svg
-       install -Dm644 outlined/tool.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-tool.svg
+diff --git a/pkgs/development/libraries/mozc/default.nix b/pkgs/development/libraries/mozc/default.nix
+index 48244f825f1d7..9759309c78fa6 100644
+--- a/pkgs/development/libraries/mozc/default.nix
++++ b/pkgs/development/libraries/mozc/default.nix
+@@ -7,6 +7,7 @@
+ , pkg-config
+ , python3
+ , qtbase
++, qtwayland
+ , ruby
+ , wrapQtAppsHook
+ }:
+@@ -117,7 +118,7 @@ buildBazelPackage {
+     wrapQtAppsHook
+   ];
  
-+      # These are relative symlinks, they will always resolve to files within $out
-       ln -s org.fcitx.Fcitx5.fcitx-mozc.png $out/share/icons/hicolor/128x128/apps/fcitx-mozc.png
-       ln -s org.fcitx.Fcitx5.fcitx-mozc-alpha-full.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-alpha-full.svg
-       ln -s org.fcitx.Fcitx5.fcitx-mozc-alpha-half.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-alpha-half.svg
+-  buildInputs = [ qtbase ];
++  buildInputs = [ qtbase qtwayland ];
+ 
+   preBuild = ''
+     cd mozc/src
