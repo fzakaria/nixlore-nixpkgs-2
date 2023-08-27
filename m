@@ -1,15 +1,17 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swaynotificationcenter: backport PR 296
-Date: Sun, 27 Aug 2023 16:20:26 +0000
-Message-ID: <251800.c1694706829@nixpkgs.nixlore.dev>
+Date: Sun, 27 Aug 2023 16:20:46 +0000
+Message-ID: <251800.c1694706897@nixpkgs.nixlore.dev>
 In-Reply-To: <251800@nixpkgs.nixlore.dev>
 References: <251800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251800#issuecomment-1694706829
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251800#issuecomment-1694706897
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PedroHLC  and @berbiche can you check this out?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2598
