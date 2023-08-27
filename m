@@ -1,30 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.curtsies: add changelog to meta
-Date: Sun, 27 Aug 2023 03:50:31 +0000
-Message-ID: <251707.patch.8c02d4d44d31@nixpkgs.nixlore.dev>
-In-Reply-To: <251707@nixpkgs.nixlore.dev>
-References: <251707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.9.5 -> 0.9.6
+Date: Sun, 27 Aug 2023 03:50:44 +0000
+Message-ID: <251698.r1597068439@nixpkgs.nixlore.dev>
+In-Reply-To: <251698@nixpkgs.nixlore.dev>
+References: <251698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251707/commits/8c02d4d44d317aedc1110dbe56634786ab8d2fbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251698#pullrequestreview-1597068439
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/curtsies/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/curtsies/default.nix b/pkgs/development/python-modules/curtsies/default.nix
-index 581355c84ecbb..4a17769e18e82 100644
---- a/pkgs/development/python-modules/curtsies/default.nix
-+++ b/pkgs/development/python-modules/curtsies/default.nix
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Curses-like terminal wrapper, with colored strings!";
-     homepage = "https://github.com/bpython/curtsies";
-+    changelog = "https://github.com/bpython/curtsies/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ flokli ];
-     broken = stdenv.isDarwin;
+Package builds, binary seems to work as intended
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
