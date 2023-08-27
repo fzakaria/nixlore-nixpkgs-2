@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/soft-serve: init
-Date: Sat, 26 Aug 2023 22:42:27 +0000
-Message-ID: <242467.rc1306573341@nixpkgs.nixlore.dev>
-In-Reply-To: <242467.patch.77f7b5a3e5cf@nixpkgs.nixlore.dev>
-References: <242467@nixpkgs.nixlore.dev> <242467.patch.77f7b5a3e5cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackvoxel: init at 2.5
+Date: Sun, 27 Aug 2023 14:44:47 +0000
+Message-ID: <242445.rc1306677192@nixpkgs.nixlore.dev>
+In-Reply-To: <242445.rc1305958114@nixpkgs.nixlore.dev>
+References: <242445@nixpkgs.nixlore.dev> <242445.rc1305958114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242467#discussion_r1306573341
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242445#discussion_r1306677192
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/soft-serve.nix b/nixos/modules/services/misc/soft-serve.nix
-> @@ -0,0 +1,140 @@
+> diff --git a/pkgs/games/blackvoxel/default.nix b/pkgs/games/blackvoxel/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +      environment.SOFT_SERVE_DATA_PATH = stateDir;
+> +, imagemagick # for icon for desktop item
+> +, glew110
+> +, SDL
+> +}:
 > +
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        User = cfg.user;
-> +        Group = cfg.group;
-> +        Restart = "always";
-> +        RestartSec = "1";
+> +stdenv.mkDerivation rec {
+> +  pname = "blackvoxel";
+> +  version = "2.50";
 
-```suggestion
-```
-I think we should keep the default of 5 or so seconds otherwise we might really fast run into the restart timeout
+If you look at https://www.blackvoxel.com/view.php?node=1541 under "Blackvoxel School Mode" or under "Source Code" the version is 2.50. They also refer to an older version 2.42 for example. So should I follow the official version or the git tag ?
