@@ -1,40 +1,35 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] listmonk: modify the 1.20 Go support patch
-Date: Sun, 27 Aug 2023 17:28:49 +0000
-Message-ID: <251819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] listmonk: modify the 1.20 Go support patch
+Date: Sun, 27 Aug 2023 17:28:50 +0000
+Message-ID: <251819.patch.1c37010b1e5d@nixpkgs.nixlore.dev>
+In-Reply-To: <251819@nixpkgs.nixlore.dev>
+References: <251819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251819/commits/1c37010b1e5dfd2e22e3de5fa03e68918283e9e4
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Previously, it was a PR that was merged, meaning this will break. Added a comment to explain why this patch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Previously, it was a PR that was merged, meaning this will break.
+Added a comment to explain why this patch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251819
-base-commit: f900e733c1602b4c46064a9ef0514bb2345a8949
+ pkgs/servers/mail/listmonk/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/mail/listmonk/default.nix b/pkgs/servers/mail/listmonk/default.nix
+index 7e55fde4504eb..2d660e3cdbfb7 100644
+--- a/pkgs/servers/mail/listmonk/default.nix
++++ b/pkgs/servers/mail/listmonk/default.nix
+@@ -12,8 +12,9 @@ buildGoModule rec {
+   };
+ 
+   patches = [
++    # Ensure that listmonk supports Go 1.20
+     (fetchpatch {
+-      url = "https://github.com/knadh/listmonk/pull/1479.patch";
++      url = "https://github.com/knadh/listmonk/commit/25513b81044803b104ada63c0be57a913960484e.patch";
+       hash = "sha256-SYACM8r+NgeSWn9VJV4+wkm+6s/MhNGwn5zyc2tw7FU=";
+     })
+   ];
