@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskwarrior-tui: 0.25.1 -> 0.25.2
-Date: Sun, 27 Aug 2023 13:18:00 +0000
-Message-ID: <251742.merged.1693142280@nixpkgs.nixlore.dev>
-In-Reply-To: <251742@nixpkgs.nixlore.dev>
-References: <251742@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_notmuch:_don=E2=80=99t_check_with_emacs_when_wi?= =?utf-8?q?thEmacs=3Dfalse?=
+Date: Sun, 27 Aug 2023 13:18:43 +0000
+Message-ID: <251735.merged.1693142323@nixpkgs.nixlore.dev>
+In-Reply-To: <251735@nixpkgs.nixlore.dev>
+References: <251735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251735
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 009cd1ea77ea660f200f5d02f309ddd90677373a.
+Merged into master as f814e24fc14c66ca272fd4e7f3ea55eda73d4941.
