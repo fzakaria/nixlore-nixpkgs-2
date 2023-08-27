@@ -1,37 +1,42 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rambox: 2.1.3 -> 2.1.5
-Date: Sun, 27 Aug 2023 08:33:59 +0000
-Message-ID: <251734.patch.cacb4da0129b@nixpkgs.nixlore.dev>
-In-Reply-To: <251734@nixpkgs.nixlore.dev>
-References: <251734@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_notmuch:_don=E2=80=99t_check_with_emacs_when_withEm?= =?utf-8?q?acs=3Dfalse?=
+Date: Sun, 27 Aug 2023 08:38:30 +0000
+Message-ID: <251735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251734/commits/cacb4da0129b73217e72945170102e890cc5d5e8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251735
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9bd452d384b1e74d0b4afe6ee6a25e6f04d52233)
----
- .../networking/instant-messengers/rambox/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-index e80d5955b3e2a..4062911bd7756 100644
---- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   pname = "rambox";
--  version = "2.1.3";
-+  version = "2.1.5";
- 
-   src = fetchurl {
-     url = "https://github.com/ramboxapp/download/releases/download/v${version}/Rambox-${version}-linux-x64.AppImage";
--    sha256 = "sha256-wvjCr1U+/1/GtebMNWJjizzegqZ+wWXUrmOshYtMq6o=";
-+    sha256 = "sha256-+9caiyh5o537cwjF0/bGdaJGQNd2Navn/nLYaYjnRN8=";
-   };
- 
-   desktopItem = (makeDesktopItem {
+Remove `emacs` from `nativeCheckInputs` when the package is built `withEmacs = false`.
+
+I hit this because I have an overlay that replaces `emacs` with a Git release (i.e. upcoming v30) and the notmuch’s emacs-dependent tests fail for whatever reason. Removing `emacs` from check inputs ensures that the test suite cannot find Emacs to test with and will skip the tests.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251735
+base-commit: 9bb49e499fc2e3113fd9c5f418c99cbf86ebd599
