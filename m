@@ -1,38 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lsd: 0.23.1 -> 1.0.0, modernise packages, thin out maintainers
-Date: Sun, 27 Aug 2023 18:57:56 +0000
-Message-ID: <251831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lsd: 0.23.1 -> 1.0.0, modernise packages, thin out maintainers
+Date: Sun, 27 Aug 2023 18:57:57 +0000
+Message-ID: <251831.patch.0fbb1591d889@nixpkgs.nixlore.dev>
+In-Reply-To: <251831@nixpkgs.nixlore.dev>
+References: <251831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251831/commits/0fbb1591d88975b8ded860e46459d7914339ea36
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251831
-base-commit: 277c8de13766ba0eeb9cad3c1744ec19d631ee0c
+ pkgs/tools/misc/lsd/default.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
+index 89f51c0ea5c63..9ae5f69dd055d 100644
+--- a/pkgs/tools/misc/lsd/default.nix
++++ b/pkgs/tools/misc/lsd/default.nix
+@@ -9,23 +9,26 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lsd";
+-  version = "0.23.1";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "Peltoche";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-FY1odcKBl7zJ+MxfohkmC1e45fPQK3MKB3orQdCRpA4=";
++    owner = "lsd-rs";
++    repo = "lsd";
++    rev = "v${version}";
++    hash = "sha256-syT+1LNdigUWkfJ/wkbY/kny2uW6qfpl7KmW1FjZKR8=";
+   };
+ 
+-  cargoSha256 = "sha256-t7J7hIbLlRq99Yd2/3Zn+PbHhJtaJRdDluDXN0Hp/Jc=";
++  cargoHash = "sha256-viLr76Bq9OkPMp+BoprQusMDgx59nbevVi4uxjZ+eZg=";
+ 
+   nativeBuildInputs = [ installShellFiles pandoc ];
+   postInstall = ''
+     pandoc --standalone --to man doc/lsd.md -o lsd.1
+     installManPage lsd.1
+ 
+-    installShellCompletion $releaseDir/build/lsd-*/out/{_lsd,lsd.{bash,fish}}
++    installShellCompletion --cmd lsd \
++      --bash $releaseDir/build/lsd-*/out/lsd.bash \
++      --fish $releaseDir/build/lsd-*/out/lsd.fish \
++      --zsh $releaseDir/build/lsd-*/out/_lsd
+   '';
+ 
+   # Found argument '--test-threads' which wasn't expected, or isn't valid in this context
+@@ -36,9 +39,9 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/Peltoche/lsd";
++    homepage = "https://github.com/lsd-rs/lsd";
+     description = "The next gen ls command";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ Br1ght0ne marsam zowoq SuperSandro2000 ];
++    maintainers = with maintainers; [ marsam zowoq SuperSandro2000 ];
+   };
+ }
