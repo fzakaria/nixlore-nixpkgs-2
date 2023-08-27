@@ -1,45 +1,37 @@
 From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/24] {mozc,fcitx5-mozc}: update hash after rebase
-Date: Sun, 27 Aug 2023 03:32:23 +0000
-Message-ID: <251706.patch.dfcf27121e35@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/24] mozc: update jawiki dump
+Date: Sun, 27 Aug 2023 03:32:24 +0000
+Message-ID: <251706.patch.57695619331f@nixpkgs.nixlore.dev>
 In-Reply-To: <251706@nixpkgs.nixlore.dev>
 References: <251706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706/commits/dfcf27121e358fb9038b063840a594c28e414f5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706/commits/57695619331fa43a10a3617b6bfaed349093de4d
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mozc/default.nix    | 2 +-
- pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/mozc/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/mozc/default.nix b/pkgs/development/libraries/mozc/default.nix
-index e5841b91615d1..5740cac29fe67 100644
+index 5740cac29fe67..993bb4d4c2584 100644
 --- a/pkgs/development/libraries/mozc/default.nix
 +++ b/pkgs/development/libraries/mozc/default.nix
-@@ -157,7 +157,7 @@ buildBazelPackage {
-       rm -rf $bazelOut/external/qt_linux
-     '';
- 
--    sha256 = "sha256-TNeU39pmUXBn0NC5Zwu9p4I86LhT432whrhM63UPQ7U=";
-+    sha256 = "sha256-qvUkld0DJePrXFX5OJ/ZOp2KIF1AjU0I8EbOeSiZLEY=";
-   };
- 
-   buildAttrs = {
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-index 95c01f8b01ffc..0e5c1dd8d322d 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-@@ -62,7 +62,7 @@ buildBazelPackage {
-       rm -rf $bazelOut/external/fcitx5
-     '';
- 
--    sha256 = "sha256-sWFzlUZvEj3oG7s0l2BhkCsaebbEL2onX2zeTFo/TDE=";
-+    sha256 = "sha256-Ix9l9XPySNShThxubBVqHAHSNA/Lp6bJiMP1kVBqNZo=";
-   };
- 
-   buildAttrs = {
+@@ -89,12 +89,11 @@ buildBazelPackage {
+     })
+     (fetchurl rec {
+       name = "jawiki";
+-      url = "https://dumps.wikimedia.org/${name}/20230820/${name}-20230820-all-titles-in-ns0.gz";
++      url = "https://dumps.wikimedia.org/${name}/20240120/${name}-20240120-all-titles-in-ns0.gz";
+       recursiveHash = true;
+-      hash = "sha256-pOK4ThhOaup4t896Wx9jfsKSmWlQYn4Yy4pTiiwAFIs=";
++      hash = "sha256-Mp7ya2tM6E0IKE6kOYSlRx6gZBS/DK1zAwyT6jvZxrY=";
+       downloadToTemp = true;
+       postFetch = ''
+-        mkdir -p $out
+         mv $downloadedFile $out/${name}.gz
+       '';
+     })
