@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-desktop: remove Discover from default panel
-Date: Sun, 27 Aug 2023 09:47:19 +0000
-Message-ID: <251750.merged.1693129639@nixpkgs.nixlore.dev>
-In-Reply-To: <251750@nixpkgs.nixlore.dev>
-References: <251750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] brave: 1.57.47 -> 1.57.53
+Date: Sun, 27 Aug 2023 09:49:53 +0000
+Message-ID: <251751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251750
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251751
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42fe8ccac34305e02f3413f5529d8318baadee9e.
+Bot-based backport to `release-23.05`, triggered by a label in #251025.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251751
+base-commit: 9117c4e9dc117a6cd0319cca40f2349ed333669d
