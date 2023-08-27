@@ -1,27 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
-Date: Sun, 27 Aug 2023 11:47:46 +0000
-Message-ID: <251383.rc1306650995@nixpkgs.nixlore.dev>
-In-Reply-To: <251383.rc1306271070@nixpkgs.nixlore.dev>
-References: <251383@nixpkgs.nixlore.dev> <251383.rc1306271070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odoo15: init at 15.0-20230720
+Date: Sun, 27 Aug 2023 12:10:05 +0000
+Message-ID: <251413.merged.1693138205@nixpkgs.nixlore.dev>
+In-Reply-To: <251413@nixpkgs.nixlore.dev>
+References: <251413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1306650995
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251413
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
-> @@ -42,12 +43,13 @@ buildPythonPackage rec {
-> [...]
-> -    ipfshttpclient
->      jsonschema
->      lru-dict
->      protobuf
->      requests
->      websockets
-> +  ] ++ lib.optionals (!stdenv.isDarwin) [
-> +    ipfshttpclient # ipfshttpclient is broken on darwin
-
-I don't quite know how to write this one properly. I'd like some input from the maintainer @RaitoBezarius for sure.
+Merged into master as c3ed95307ef485a6d64bcdd9d47a092ea95cf817.
