@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "alex450" <alex450@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.mechanicalsoup: 1.2.0 -> 1.3.0
-Date: Sun, 27 Aug 2023 11:00:05 +0000
-Message-ID: <241611.c1694636333@nixpkgs.nixlore.dev>
-In-Reply-To: <241611@nixpkgs.nixlore.dev>
-References: <241611@nixpkgs.nixlore.dev>
+Subject: Re: lapce: remote session broken
+Date: Sun, 27 Aug 2023 14:45:30 +0000
+Message-ID: <241955.c1694686665@nixpkgs.nixlore.dev>
+In-Reply-To: <241955@nixpkgs.nixlore.dev>
+References: <241955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241611#issuecomment-1694636333
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/241955#issuecomment-1694686665
+X-GitHub-Login: alex450
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bump is barely more than the fix. Even though the fix is technically a breaking change, it's severe enough to warrant this IMO.
+[duplication of ](https://github.com/lapce/lapce/issues/2564#issue-1868162190)
