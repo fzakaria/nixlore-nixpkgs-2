@@ -1,38 +1,106 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openarena: fix make flags, cleanup
-Date: Sun, 27 Aug 2023 16:35:24 +0000
-Message-ID: <251809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openarena: fix make flags, cleanup
+Date: Sun, 27 Aug 2023 16:35:25 +0000
+Message-ID: <251809.patch.2da80dbfbacf@nixpkgs.nixlore.dev>
+In-Reply-To: <251809@nixpkgs.nixlore.dev>
+References: <251809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251809/commits/2da80dbfbacf47ba1a9070c4855d68e5d52a339f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251809
-base-commit: 6ddd81bf116f33f66d1a72747bb75bd3e30d3e61
+ pkgs/games/openarena/Makefile.local | 12 ++++++++++++
+ pkgs/games/openarena/default.nix    | 29 ++++++++++-------------------
+ 2 files changed, 22 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/games/openarena/Makefile.local
+
+diff --git a/pkgs/games/openarena/Makefile.local b/pkgs/games/openarena/Makefile.local
+new file mode 100644
+index 0000000000000..2055770f14b2d
+--- /dev/null
++++ b/pkgs/games/openarena/Makefile.local
+@@ -0,0 +1,12 @@
++BUILD_CLIENT=1
++BUILD_RENDERER_OPENGL2=1
++BUILD_SERVER=1
++USE_CURL_DLOPEN=0
++USE_FREETYPE=1
++USE_INTERNAL_SPEEX=0
++USE_INTERNAL_JPEG=0
++USE_INTERNAL_OGG=0
++USE_INTERNAL_OPUS=0
++USE_INTERNAL_ZLIB=0
++USE_OPENAL_DLOPEN=0
++USE_RENDERER_DLOPEN=0
+diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
+index 30f221902f773..7ae0111cfe4b8 100644
+--- a/pkgs/games/openarena/default.nix
++++ b/pkgs/games/openarena/default.nix
+@@ -10,6 +10,7 @@
+ , which
+ , freetype
+ , libglvnd
++, libjpeg
+ , libogg
+ , libvorbis
+ , libxmp
+@@ -25,25 +26,18 @@ let
+     url = "https://download.tuxfamily.org/openarena/rel/088/openarena-0.8.8.zip";
+     hash = "sha256-Rup1n14k9sKcyVFYzFqPYV+BEBCnUNwpnFsnyGrhl20=";
+   };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openarena";
++  version = "unstable-2023-03-02";
+ 
+-  openarena-source = fetchFromGitHub {
++  src = fetchFromGitHub {
+     name = "openarena-source";
+     owner = "OpenArena";
+     repo = "engine";
+     rev = "075cb860a4d2bc43e75e5f506eba7da877708aba";
+     hash = "sha256-ofQKQyS3ti5TSN+zqwPFYuJiB9kvdER6zTWn8yrOpQU=";
+   };
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "openarena";
+-  version = "unstable-2023-03-02";
+-
+-  srcs = [
+-    openarena-source
+-    openarena-maps
+-  ];
+-
+-  sourceRoot = "openarena-source";
+ 
+   patches = [
+     # Fix Makefile `copyFiles` target
+@@ -65,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     freetype
+     libglvnd
++    libjpeg
+     libogg
+     libvorbis
+     libxmp
+@@ -75,13 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   enableParallelBuilding = true;
+ 
+-  makeFlags = [
+-    "USE_INTERNAL_LIBS=0"
+-    "USE_FREETYPE=1"
+-    "USE_OPENAL_DLOPEN=0"
+-    "USE_CURL_DLOPEN=0"
+-    "ARCH=${stdenv.hostPlatform.linuxArch}"
+-  ];
++  preConfigure = ''
++    cp ${./Makefile.local} ./Makefile.local
++  '';
+ 
+   installTargets = [ "copyfiles" ];
+   installFlags = [ "COPYDIR=$(out)/share/openarena" ];
