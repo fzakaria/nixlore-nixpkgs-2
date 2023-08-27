@@ -1,31 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc: move dll to output
-Date: Sun, 27 Aug 2023 21:35:06 +0000
-Message-ID: <251828.rc1306726186@nixpkgs.nixlore.dev>
-In-Reply-To: <251828@nixpkgs.nixlore.dev>
-References: <251828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2023-08-07 -> unstable-2023-08-25
+Date: Sun, 27 Aug 2023 21:36:44 +0000
+Message-ID: <251653.merged.1693172204@nixpkgs.nixlore.dev>
+In-Reply-To: <251653@nixpkgs.nixlore.dev>
+References: <251653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251828#discussion_r1306726186
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251653
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/win-dll-link.sh b/pkgs/build-support/setup-hooks/win-dll-link.sh
-> @@ -1,15 +1,47 @@
-> [...]
-> +    # Use associative arrays as set
-> +    local filesToChecks
-> +    local filesDone
-> +    declare -A filesToChecks # files that still needs to have their dependancies checked
-> +    declare -A filesDone # files that had their dependancies checked and who is copied to the bin folder if found
-> +
-> +    markFileAsDone() {
-> +        if [ "!${filesDone[$1]+a}" ]; then filesDone[$1]=a ; fi
-
-@marius851000 I guess you meant 
-```suggestion
-        if [ ! "${filesDone[$1]+a}" ]; then filesDone[$1]=a ; fi
-```
-here and below?
+Merged into master as d84f7652912c8a5c5d65007fcdc674267e7afbec.
