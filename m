@@ -1,15 +1,17 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bark: init at unstable-2023-08-22
-Date: Sun, 27 Aug 2023 14:47:28 +0000
-Message-ID: <251208.c1694687159@nixpkgs.nixlore.dev>
-In-Reply-To: <251208@nixpkgs.nixlore.dev>
-References: <251208@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_ffmpeg:_ffmpeg=5F5_=E2=86=92_ffmpeg?= =?utf-8?q?=5F6?=
+Date: Sun, 27 Aug 2023 15:15:37 +0000
+Message-ID: <251494.c1694693395@nixpkgs.nixlore.dev>
+In-Reply-To: <251494@nixpkgs.nixlore.dev>
+References: <251494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251208#issuecomment-1694687159
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251494#issuecomment-1694693395
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @emilylange!
+I doubt very many packages depending on ffmpeg_4 would work with ffmpeg_6 because they depend on interfaces that were deprecated/removed in ffmpeg_5.
+
+It's good to get an idea on how much breakage this would cause though. I'd like to either have someone with a powerful builder (@RaitoBezarius, wanna rip some epyc threads?) run nixpkgs-review on this or, alternatively, get a hydra eval built.
