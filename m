@@ -1,27 +1,41 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: 3.1.1 -> 3.1.2
-Date: Sun, 27 Aug 2023 16:29:16 +0000
-Message-ID: <251796.rc1306691167@nixpkgs.nixlore.dev>
-In-Reply-To: <251796.rc1306688692@nixpkgs.nixlore.dev>
-References: <251796@nixpkgs.nixlore.dev> <251796.rc1306688692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neocmakelsp: 0.6.1 -> 0.6.3
+Date: Sun, 27 Aug 2023 16:29:19 +0000
+Message-ID: <251807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251796#discussion_r1306691167
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251807
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-> @@ -18,20 +18,14 @@
-> [...]
-> 
-> -  patches = [
-> -    ./000-fix-static-attribute-malloc.diff
-> -    ./001-ignore-flexible-array.patch
-> -  ];
-> -
->    postPatch = ''
-> -    sed -i 's,#include <sys/poll.h>,#include <poll.h>\n#include <limits.h>,' audisp/audispd.c
+## Description of changes
+no break change
 
-From a git blame, i can see that the line was added for presumably musl support. https://github.com/NixOS/nixpkgs/commit/32b472dd9d69f7cb5fff32058767c72d0d9799e3
+https://github.com/Decodetalkers/neocmakelsp/compare/v0.6.1...v0.6.3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251807
+base-commit: 6ddd81bf116f33f66d1a72747bb75bd3e30d3e61
