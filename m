@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytelegrambotapi: 4.12.0 -> 4.13.0
-Date: Sun, 27 Aug 2023 08:01:19 +0000
-Message-ID: <251695.merged.1693123279@nixpkgs.nixlore.dev>
-In-Reply-To: <251695@nixpkgs.nixlore.dev>
-References: <251695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 15.4.0 -> 15.5.0
+Date: Sun, 27 Aug 2023 08:01:58 +0000
+Message-ID: <251692.r1597092099@nixpkgs.nixlore.dev>
+In-Reply-To: <251692@nixpkgs.nixlore.dev>
+References: <251692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251692#pullrequestreview-1597092099
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a54989fc4521dc0f88922374ce3eebc9367e1966.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
