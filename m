@@ -1,15 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx-sso: 0.26.0 -> 0.27.1
-Date: Sun, 27 Aug 2023 08:00:42 +0000
-Message-ID: <251676.merged.1693123242@nixpkgs.nixlore.dev>
-In-Reply-To: <251676@nixpkgs.nixlore.dev>
-References: <251676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytelegrambotapi: 4.12.0 -> 4.13.0
+Date: Sun, 27 Aug 2023 08:01:01 +0000
+Message-ID: <251695.r1597091917@nixpkgs.nixlore.dev>
+In-Reply-To: <251695@nixpkgs.nixlore.dev>
+References: <251695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251676
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251695#pullrequestreview-1597091917
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f6a51204d5378d5a825e585d06a29193032e256.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
