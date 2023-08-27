@@ -1,40 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.path: 16.6.0 -> 16.7.1
-Date: Sun, 27 Aug 2023 16:13:35 +0000
-Message-ID: <251799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.path: add changelog to meta
+Date: Sun, 27 Aug 2023 16:13:36 +0000
+Message-ID: <251799.patch.fe8102343729@nixpkgs.nixlore.dev>
+In-Reply-To: <251799@nixpkgs.nixlore.dev>
+References: <251799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251799/commits/fe81023437291da960e0ae000f6e48e7f7035a86
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jaraco/path/blob/v16.7.1/NEWS.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251799
-base-commit: 1915b69aca687b3b6407b3704976053cafec2a57
+ pkgs/development/python-modules/path/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/path/default.nix b/pkgs/development/python-modules/path/default.nix
+index 93f1fbcabe558..5beea94ae11f3 100644
+--- a/pkgs/development/python-modules/path/default.nix
++++ b/pkgs/development/python-modules/path/default.nix
+@@ -1,15 +1,11 @@
+ { lib
++, appdirs
+ , buildPythonPackage
+-, pythonOlder
+ , fetchPypi
+-
+-# build time
+-, setuptools-scm
+-
+-# tests
+-, pytestCheckHook
+-, appdirs
+ , packaging
++, pytestCheckHook
++, pythonOlder
++, setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+@@ -45,6 +41,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Object-oriented file system path manipulation";
+     homepage = "https://github.com/jaraco/path";
++    changelog = "https://github.com/jaraco/path/blob/v${version}/NEWS.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
+   };
