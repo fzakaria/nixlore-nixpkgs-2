@@ -1,40 +1,60 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-user: call systemd-tmpfiles during activation
-Date: Sun, 27 Aug 2023 00:05:46 +0000
-Message-ID: <251684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-user: call systemd-tmpfiles during activation
+Date: Sun, 27 Aug 2023 00:05:47 +0000
+Message-ID: <251684.patch.e39c9f13bcf8@nixpkgs.nixlore.dev>
+In-Reply-To: <251684@nixpkgs.nixlore.dev>
+References: <251684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251684/commits/e39c9f13bcf8fe680d3bedcc35a121aede1cc0d8
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Just like with system-wide tmpfiles, call `systemd-tmpfiles --create --remove` for users during activation. This fixes an issue where new entries in a user's tmpfiles are not reflected after activation, only at boot when the user service systemd-tmpfiles-setup.service runs or only after running systemd-tmpfiles manually.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Just like with system-wide tmpfiles, call `systemd-tmpfiles --create
+--remove` for users during activation. This fixes an issue where new
+entries in a user's tmpfiles are not reflected after activation, only at
+boot when the user service systemd-tmpfiles-setup.service runs or only
+after running systemd-tmpfiles manually.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251684
-base-commit: 87b3213884370260281c18550b53d5eca559353b
+ nixos/modules/system/boot/systemd/user.nix | 4 ++++
+ nixos/tests/user-activation-scripts.nix    | 3 +++
+ 2 files changed, 7 insertions(+)
+
+diff --git a/nixos/modules/system/boot/systemd/user.nix b/nixos/modules/system/boot/systemd/user.nix
+index 1b6398d2f929e..64dc19633eca9 100644
+--- a/nixos/modules/system/boot/systemd/user.nix
++++ b/nixos/modules/system/boot/systemd/user.nix
+@@ -230,5 +230,9 @@ in {
+           });
+         })
+         cfg.tmpfiles.users;
++
++    system.userActivationScripts.tmpfiles = ''
++      ${config.systemd.package}/bin/systemd-tmpfiles --user --create --remove
++    '';
+   };
+ }
+diff --git a/nixos/tests/user-activation-scripts.nix b/nixos/tests/user-activation-scripts.nix
+index 5df072ce0508a..ebd96b019e920 100644
+--- a/nixos/tests/user-activation-scripts.nix
++++ b/nixos/tests/user-activation-scripts.nix
+@@ -8,6 +8,7 @@ import ./make-test-python.nix ({ lib, ... }: {
+       initialPassword = "pass1";
+       isNormalUser = true;
+     };
++    systemd.user.tmpfiles.users.alice.rules = [ "r %h/file-to-remove" ];
+   };
+ 
+   testScript = ''
+@@ -27,7 +28,9 @@ import ./make-test-python.nix ({ lib, ... }: {
+     machine.wait_for_file("/home/alice/login-ok")
+     verify_user_activation_run_count(1)
+ 
++    machine.succeed("touch /home/alice/file-to-remove")
+     machine.succeed("/run/current-system/bin/switch-to-configuration test")
+     verify_user_activation_run_count(2)
++    machine.succeed("[[ ! -f /home/alice/file-to-remove ]] || false")
+   '';
+ })
