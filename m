@@ -1,67 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pantheon.wingpanel-indicator-power: 6.2.0 -> 6.2.1
-Date: Sun, 27 Aug 2023 14:28:12 +0000
-Message-ID: <251783.patch.c9de78a33019@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pantheon.switchboard-plug-applications: 7.0.0 -> 7.0.1
+Date: Sun, 27 Aug 2023 14:28:13 +0000
+Message-ID: <251783.patch.1ffac91a8755@nixpkgs.nixlore.dev>
 In-Reply-To: <251783@nixpkgs.nixlore.dev>
 References: <251783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251783/commits/c9de78a33019f77e66cca95ee3b14f46b3a4450a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251783/commits/1ffac91a875571d4c43711a4663f79de41f1e793
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/wingpanel-indicator-power/releases/tag/6.2.1
+https://github.com/elementary/switchboard-plug-applications/releases/tag/7.0.1
 ---
- .../desktop/wingpanel-indicators/power/default.nix    | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../pantheon/apps/switchboard-plugs/applications/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-index 2e5329701a0e8..42e983da68f96 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/power/default.nix
-@@ -6,7 +6,6 @@
- , gnome-power-manager
- , pkg-config
- , meson
--, python3
- , ninja
- , vala
- , gtk3
-@@ -21,13 +20,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
+index 2f904768f66d3..79b1548c27f6d 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-power";
--  version = "6.2.0";
-+  version = "6.2.1";
+   pname = "switchboard-plug-applications";
+-  version = "7.0.0";
++  version = "7.0.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-TxrskbwitsilTidWifSWg9IP6BzH1y/OOrFohlENJmM=";
-+    sha256 = "sha256-EEY32O7GeXBHSjZQ3XGogT1sUzIKGX+CzcGx8buGLq4=";
+-    sha256 = "sha256-M9JMrxhMiDC/qrrnPaBm6Kf3CAkxrhGWwJF8jVm2G5c=";
++    sha256 = "sha256-r2JKiTewsLQSZPriC0w72CFevRQXytrFcO2VfA9BKHA=";
    };
  
-   patches = [
-@@ -41,7 +40,6 @@ stdenv.mkDerivation rec {
-     meson
-     ninja
-     pkg-config
--    python3
-     vala
-   ];
- 
-@@ -56,11 +54,6 @@ stdenv.mkDerivation rec {
-     wingpanel
-   ];
- 
--  postPatch = ''
--    chmod +x meson/post_install.py
--    patchShebangs meson/post_install.py
--  '';
--
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+   nativeBuildInputs = [
