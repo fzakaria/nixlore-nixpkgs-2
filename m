@@ -1,21 +1,42 @@
-From: "danielrolls" <danielrolls@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellify: init at 0.10.0.3
-Date: Sun, 27 Aug 2023 17:42:44 +0000
-Message-ID: <251626.c1694723422@nixpkgs.nixlore.dev>
-In-Reply-To: <251626@nixpkgs.nixlore.dev>
-References: <251626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: 3.9.4 -> 3.9.5
+Date: Sun, 27 Aug 2023 17:44:41 +0000
+Message-ID: <251821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251626#issuecomment-1694723422
-X-GitHub-Login: danielrolls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251821
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. It's good news/bad news.
+Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.9.4...v3.9.5
 
-**Good news**: Thanks to @cdepillabout's contribution, I've pushed a new version to hackage that renames the binary at source. This simplifies this PR drastically.
+Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.9.5
 
-**Bad news**: Before bumping my post on Discourse we'll need to wait for the next run of the update-hackage maintenance script, then wait for the merge of haskell-updates to master and then for a nixpkgs-unstable build. It's temping to put the binary rename in for now in a future proof way but I'm guessing you'd all rather merge a simplified PR and wait, hence I pushed the simplifications.
+## Description of changes
 
-Whatever happens I've learnt a lot and appreciate the fast and really helpful contributions. Everything is re-tested, the commit is squashed, nix path-info looks good. Hopefully I haven't missed  anything and this is good now.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251821
+base-commit: d2f8ef04b0ed6102d096be5aace4090037c44335
