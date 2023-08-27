@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texdoc: install zsh completion
-Date: Sat, 26 Aug 2023 21:15:26 +0000
-Message-ID: <247323.merged.1693084526@nixpkgs.nixlore.dev>
-In-Reply-To: <247323@nixpkgs.nixlore.dev>
-References: <247323@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_profanity:_0.13.1_=E2=86=92_0.14.0?=
+Date: Sun, 27 Aug 2023 17:30:46 +0000
+Message-ID: <247282.c1694721178@nixpkgs.nixlore.dev>
+In-Reply-To: <247282@nixpkgs.nixlore.dev>
+References: <247282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247323
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247282#issuecomment-1694721178
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e6b6acee9f4477ced494a5f88e430a5f8e98210.
+Sorry for the late response, thanks @toastal! :beers:
