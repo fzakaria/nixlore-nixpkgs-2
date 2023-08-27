@@ -1,31 +1,27 @@
-From: "orbekk" <orbekk@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpacpi-bat: 3.1 -> 3.2
-Date: Sun, 27 Aug 2023 18:10:45 +0000
-Message-ID: <251283.c1694728743@nixpkgs.nixlore.dev>
-In-Reply-To: <251283@nixpkgs.nixlore.dev>
-References: <251283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
+Date: Sun, 27 Aug 2023 18:17:57 +0000
+Message-ID: <251383.rc1306703610@nixpkgs.nixlore.dev>
+In-Reply-To: <251383.rc1306271070@nixpkgs.nixlore.dev>
+References: <251383@nixpkgs.nixlore.dev> <251383.rc1306271070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251283#issuecomment-1694728743
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1306703610
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update. Looks good to me.
+> diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
+> @@ -42,12 +43,13 @@ buildPythonPackage rec {
+> [...]
+> -    ipfshttpclient
+>      jsonschema
+>      lru-dict
+>      protobuf
+>      requests
+>      websockets
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
+> +    ipfshttpclient # ipfshttpclient is broken on darwin
 
-```
-[nixos@nixos:~/nixpkgs]$ nix-build . -A pkgs.tpacpi-bat
-/nix/store/s2l4lgpl750q0v9f34159cm2pi9nsawv-tpacpi-bat-3.2
- 
-[nixos@nixos:~/nixpkgs]$ sudo ./result/bin/tpacpi-bat -g ST 1
-39 (relative percent)
- 
-[nixos@nixos:~/nixpkgs]$ sudo ./result/bin/tpacpi-bat -g SP 1
-80 (relative percent)
- 
-[nixos@nixos:~/nixpkgs]$ sudo ./result/bin/tpacpi-bat -s ST 1 38
- 
-[nixos@nixos:~/nixpkgs]$ sudo ./result/bin/tpacpi-bat -g ST 1
-38 (relative percent)
-```
+@RaitoBezarius no problems. I will see what I can do with this one.
