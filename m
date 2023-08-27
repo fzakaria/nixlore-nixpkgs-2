@@ -1,40 +1,44 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: add fakeSri256 and fakeSri512
-Date: Sun, 27 Aug 2023 14:44:13 +0000
-Message-ID: <251785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: add fakeSri256 and fakeSri512
+Date: Sun, 27 Aug 2023 14:44:14 +0000
+Message-ID: <251785.patch.3c4f5e4b0530@nixpkgs.nixlore.dev>
+In-Reply-To: <251785@nixpkgs.nixlore.dev>
+References: <251785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251785/commits/3c4f5e4b0530f5b2a2e638f4f27742441ebd75da
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Because they can be useful for updater scripts.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251785
-base-commit: a5453a32849e0033f9664a19d09b905fcca448e9
+ lib/default.nix    | 2 +-
+ lib/deprecated.nix | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/lib/default.nix b/lib/default.nix
+index 136f4a4a4637c..14822a33630e2 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -158,7 +158,7 @@ let
+       mergeAttrsWithFunc mergeAttrsConcatenateValues
+       mergeAttrsNoOverride mergeAttrByFunc mergeAttrsByFuncDefaults
+       mergeAttrsByFuncDefaultsClean mergeAttrBy
+-      fakeHash fakeSha256 fakeSha512
++      fakeHash fakeSha256 fakeSha512 fakeSri256 fakeSri512
+       nixType imap;
+     inherit (self.versions)
+       splitVersion;
+diff --git a/lib/deprecated.nix b/lib/deprecated.nix
+index ed14e04bbd68d..b551fbfd3516f 100644
+--- a/lib/deprecated.nix
++++ b/lib/deprecated.nix
+@@ -304,4 +304,6 @@ rec {
+   fakeHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+   fakeSha256 = "0000000000000000000000000000000000000000000000000000000000000000";
+   fakeSha512 = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
++  fakeSri256 = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
++  fakeSri512 = "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+ }
