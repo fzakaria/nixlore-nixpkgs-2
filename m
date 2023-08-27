@@ -1,12 +1,12 @@
 From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] remnote: 1.12.9 -> 1.12.18
-Date: Sun, 27 Aug 2023 13:20:34 +0000
-Message-ID: <251774.patch.736e83e7efee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] remnote: refactor using stdenv
+Date: Sun, 27 Aug 2023 13:20:35 +0000
+Message-ID: <251774.patch.1ab44aed908a@nixpkgs.nixlore.dev>
 In-Reply-To: <251774@nixpkgs.nixlore.dev>
 References: <251774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251774/commits/736e83e7efeee0219a30670f52cebfd1bb12e49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251774/commits/1ab44aed908a23300c61fd535474d6166af252a9
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-index 75804968f57d3..2abd38beabc5e 100644
+index 2abd38beabc5e..3fa2469ccc28b 100644
 --- a/pkgs/applications/misc/remnote/default.nix
 +++ b/pkgs/applications/misc/remnote/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,6 +1,6 @@
+-{ lib, fetchurl, appimageTools }:
++{ lib, stdenv, fetchurl, appimageTools }:
  
- appimageTools.wrapType2 rec {
+-appimageTools.wrapType2 rec {
++stdenv.mkDerivation rec {
    pname = "remnote";
--  version = "1.12.9";
-+  version = "1.12.18";
+   version = "1.12.18";
  
-   src = fetchurl {
-     url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
--    sha256 = "sha256-ZBo7yxbTS+2pWecbPGxp0UMy16HRMwuuUUejb6DUHic=";
-+    sha256 = "sha256-z/LTsX65rN+AJbpCTzIabpgUadFe6SnRRDKOkexZyjQ=";
-   };
- 
-   meta = with lib; {
