@@ -1,40 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haproxy: 2.7.8 -> 2.7.10
-Date: Sun, 27 Aug 2023 10:46:20 +0000
-Message-ID: <251764.patch.13f6a9832d5f@nixpkgs.nixlore.dev>
-In-Reply-To: <251764@nixpkgs.nixlore.dev>
-References: <251764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Fix the chromedriver version
+Date: Sun, 27 Aug 2023 10:56:55 +0000
+Message-ID: <251760.c1694635729@nixpkgs.nixlore.dev>
+In-Reply-To: <251760@nixpkgs.nixlore.dev>
+References: <251760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251764/commits/13f6a9832d5f30dbdfda56b17e63d9d26ead1f18
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251760#issuecomment-1694635729
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-40225.
-
-Changelog:
-https://www.haproxy.org/download/2.7/src/CHANGELOG
----
- pkgs/tools/networking/haproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index f41e48e1a59d7..f38a5bf5aa557 100644
---- a/pkgs/tools/networking/haproxy/default.nix
-+++ b/pkgs/tools/networking/haproxy/default.nix
-@@ -11,11 +11,11 @@ assert usePcre -> pcre != null;
- 
- stdenv.mkDerivation rec {
-   pname = "haproxy";
--  version = "2.7.8";
-+  version = "2.7.10";
- 
-   src = fetchurl {
-     url = "https://www.haproxy.org/download/${lib.versions.majorMinor version}/src/${pname}-${version}.tar.gz";
--    sha256 = "sha256-FfInaXG7uoxH2GzILr/G7DPjrvLkVlBYsuSVDAe451w=";
-+    hash = "sha256-vhddzB9q1+oXQmJJODm/LmMqPdffE33MpKuIKuAMdJA=";
-   };
- 
-   buildInputs = [ openssl zlib libxcrypt ]
+I felt unsure about also bumping chromedriver since it isn't compiled from source like chromium and since there don't appear to be tests for it (I might have missed something)
