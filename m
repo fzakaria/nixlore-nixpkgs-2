@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jordilin" <jordilin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notation: 1.0.0-rc.7 -> 1.0.0
-Date: Sun, 27 Aug 2023 17:46:04 +0000
-Message-ID: <249238.merged.1693158364@nixpkgs.nixlore.dev>
-In-Reply-To: <249238@nixpkgs.nixlore.dev>
-References: <249238@nixpkgs.nixlore.dev>
+Subject: Re: many `xorg.*` tools are missing `mainProgram`
+Date: Sun, 27 Aug 2023 20:04:12 +0000
+Message-ID: <249169.c1694749318@nixpkgs.nixlore.dev>
+In-Reply-To: <249169@nixpkgs.nixlore.dev>
+References: <249169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249238
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249169#issuecomment-1694749318
+X-GitHub-Login: jordilin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d259723f1b8b1dfbe5593b021ce3fd1e3f5dd80.
+Also seeing this related warning when running `nixos-rebuild` - xrandr
+
+```
+trace: warning: getExe: Package "xrandr-1.5.2" does not have the meta.mainProgram attribute. We'll assume that the main program has the same name for now, but this behavior is deprecated, because it leads to surprising errors when the assumption does not hold. If the package has a main program, please set `meta.mainProgram` in its definition to make this warning go away. Otherwise, if the package does not have a main program, or if you don't control its definition, use getExe' to specify the name to the program, such as lib.getExe' foo "bar".
+```
