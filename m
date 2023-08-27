@@ -1,12 +1,12 @@
 From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
-Date: Sun, 27 Aug 2023 18:17:57 +0000
-Message-ID: <251383.rc1306703610@nixpkgs.nixlore.dev>
+Date: Sun, 27 Aug 2023 18:49:49 +0000
+Message-ID: <251383.rc1306707015@nixpkgs.nixlore.dev>
 In-Reply-To: <251383.rc1306271070@nixpkgs.nixlore.dev>
 References: <251383@nixpkgs.nixlore.dev> <251383.rc1306271070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1306703610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1306707015
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals (!stdenv.isDarwin) [
 > +    ipfshttpclient # ipfshttpclient is broken on darwin
 
-@RaitoBezarius no problems. I will see what I can do with this one.
+@natsukium updated using passthru.
