@@ -1,13 +1,13 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: fix nvme scanning
-Date: Sun, 27 Aug 2023 17:13:04 +0000
-Message-ID: <205165.rc1306696202@nixpkgs.nixlore.dev>
+Date: Sun, 27 Aug 2023 19:28:30 +0000
+Message-ID: <205165.rc1306711209@nixpkgs.nixlore.dev>
 In-Reply-To: <205165.rc1306689073@nixpkgs.nixlore.dev>
 References: <205165@nixpkgs.nixlore.dev> <205165.rc1306689073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205165#discussion_r1306696202
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205165#discussion_r1306711209
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +      services.udev.extraRules = mkIf ("${name}" == "smartctl") ''
 > +        SUBSYSTEM=="nvme", KERNEL=="nvme[0-9]*", GROUP="disk"
 
-Should we just have a dedicated group like smartctl-exporter-nvme with granted permission created only if exporter is enabled? In that case, it'll be isolated to the problem we're solving here and it'll not mess with the generic groups.
+Well, we need to set (via an udev rule) the group owner on nvme devices to something. You can't set it to two different values (udev rules don't really support POSIX ACLs), so setting it to something smartctl-exporter-specific would conflict with anyone else trying to use this.
+
+Given that, it might be useful to set this group unconditionally, so that people don't encounter very mysterious interactions between smartctl-exporter and rest of their configuration (either by it relying on what smartctl-exporter's setup does, or it being in conflict with that).
+
+My own suggestion would be to, unconditionally, set this group to `disk`, but I expect many would disagree. I think that arguments against that stemming from different kinds of access have a very weak basis, for reasons I gave above.
