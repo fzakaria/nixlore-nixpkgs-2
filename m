@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add fakeSri256 and fakeSri512
-Date: Sun, 27 Aug 2023 16:36:11 +0000
-Message-ID: <251785.c1694709804@nixpkgs.nixlore.dev>
-In-Reply-To: <251785@nixpkgs.nixlore.dev>
-References: <251785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit: 3.1.1 -> 3.1.2
+Date: Sun, 27 Aug 2023 16:36:44 +0000
+Message-ID: <251796.rc1306692006@nixpkgs.nixlore.dev>
+In-Reply-To: <251796.patch.21590ff50dbb@nixpkgs.nixlore.dev>
+References: <251796@nixpkgs.nixlore.dev> <251796.patch.21590ff50dbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251785#issuecomment-1694709804
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251796#discussion_r1306692006
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why do we need `fakeSri256` when there is already `fakeHash`?
+> diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
+> @@ -68,12 +62,12 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      description = "Audit Library";
+>      changelog = "https://github.com/linux-audit/audit-userspace/releases/tag/v${finalAttrs.version}";
+> -    license = lib.licenses.gpl2Plus;
+> -    maintainers = with lib.maintainers; [ AndersonTorres ];
+> -    platforms = lib.platforms.linux;
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ AndersonTorres ];
+> +    platforms = platforms.linux;
+
+Minor, but this should either be made out into a separate commit, or not done at all.
