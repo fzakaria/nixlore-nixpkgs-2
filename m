@@ -1,15 +1,20 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nccl-tests: init at 2.13.6
-Date: Mon, 21 Aug 2023 14:33:20 +0000
-Message-ID: <240015.merged.1692628400@nixpkgs.nixlore.dev>
-In-Reply-To: <240015@nixpkgs.nixlore.dev>
-References: <240015@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire: No sound after connecting to Bluetooth device
+Date: Sun, 27 Aug 2023 17:32:25 +0000
+Message-ID: <239890.c1694721495@nixpkgs.nixlore.dev>
+In-Reply-To: <239890@nixpkgs.nixlore.dev>
+References: <239890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240015
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239890#issuecomment-1694721495
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23144ffa59a918caa6546005258e57f9e9814a34.
+Now my Bluetooth headset works! But I don't know exactly why. I made a lot of changes since my last comment here:
+
+- Format my hard-drive and re-install NixOS. I used to run both NixOS and Windows 11 (Dual-Boot). However, now I only have NixOS.
+- Increased the `stateVersion` due to the re-install.
+
+So I'm still unsure what was the problem and what fixed it. But I will close this issue anyway, since it seems like no one else had the same issue or was able to reproduce it.
