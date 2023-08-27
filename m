@@ -1,40 +1,60 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.ipfshttpclient: switch to pyproject build and mark darwin unbroken
-Date: Sun, 27 Aug 2023 09:58:21 +0000
-Message-ID: <251752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.ipfshttpclient: switch to pyproject build and mark darwin unbroken
+Date: Sun, 27 Aug 2023 09:58:22 +0000
+Message-ID: <251752.patch.ba986f8b34ff@nixpkgs.nixlore.dev>
+In-Reply-To: <251752@nixpkgs.nixlore.dev>
+References: <251752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251752/commits/ba986f8b34ff94b08bb494ad3025073c65f21519
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The build seems to pass on darwin right now. We can also switch to format = "pyproject" (the old flit-core format is going to go away).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251752
-base-commit: 88d154fed5bb94076e21b8a5cd5f121c502f633a
+ .../python-modules/ipfshttpclient/default.nix         | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ipfshttpclient/default.nix b/pkgs/development/python-modules/ipfshttpclient/default.nix
+index b3c912551d483..1ac7fdd3cf750 100644
+--- a/pkgs/development/python-modules/ipfshttpclient/default.nix
++++ b/pkgs/development/python-modules/ipfshttpclient/default.nix
+@@ -1,7 +1,7 @@
+-{ stdenv
+-, lib
++{ lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, flit-core
+ , pythonOlder
+ , python
+ , py-multiaddr
+@@ -22,7 +22,7 @@
+ buildPythonPackage rec {
+   pname = "ipfshttpclient";
+   version = "0.8.0a2";
+-  format = "flit";
++  format = "pyproject";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+@@ -32,6 +32,10 @@ buildPythonPackage rec {
+     hash = "sha256-OmC67pN2BbuGwM43xNDKlsLhwVeUbpvfOazyIDvoMEA=";
+   };
+ 
++  nativeBuildInputs = [
++    flit-core
++  ];
++
+   propagatedBuildInputs = [
+     py-multiaddr
+     requests
+@@ -85,7 +89,6 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "ipfshttpclient" ];
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "A python client library for the IPFS API";
+     homepage = "https://github.com/ipfs-shipyard/py-ipfs-http-client";
+     license = licenses.mit;
