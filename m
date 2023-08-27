@@ -1,19 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] haproxy: 2.7.8 -> 2.7.10
-Date: Sun, 27 Aug 2023 15:34:16 +0000
-Message-ID: <251764.c1694697440@nixpkgs.nixlore.dev>
-In-Reply-To: <251764@nixpkgs.nixlore.dev>
-References: <251764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.python3-saml: skip (more) tests with expired test data
+Date: Sun, 27 Aug 2023 15:35:57 +0000
+Message-ID: <251778.merged.1693150557@nixpkgs.nixlore.dev>
+In-Reply-To: <251778@nixpkgs.nixlore.dev>
+References: <251778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251764#issuecomment-1694697440
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251778
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- haproxy
+Merged into staging-next as a7533453d96edf214c115963ae5840dbbc9fadcf.
