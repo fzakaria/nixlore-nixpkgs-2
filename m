@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] media-types: init at 10.1.0
-Date: Sat, 26 Aug 2023 22:49:55 +0000
-Message-ID: <203433.rc1306573881@nixpkgs.nixlore.dev>
-In-Reply-To: <203433.patch.6e954eab88ff@nixpkgs.nixlore.dev>
-References: <203433@nixpkgs.nixlore.dev> <203433.patch.6e954eab88ff@nixpkgs.nixlore.dev>
+Date: Sun, 27 Aug 2023 16:17:30 +0000
+Message-ID: <203433.rc1306689783@nixpkgs.nixlore.dev>
+In-Reply-To: <203433.rc1306573692@nixpkgs.nixlore.dev>
+References: <203433@nixpkgs.nixlore.dev> <203433.rc1306573692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#discussion_r1306573881
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/203433#discussion_r1306689783
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/media-types/default.nix b/pkgs/data/misc/media-types/default.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/nixos/tests/nginx-media-types.nix b/nixos/tests/nginx-media-types.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +    install -D -m0444 debian/changelog $doc/share/doc/media-types/changelog
-> +    install -D -m0444 debian/copyright $doc/share/doc/media-types/copyright
+> +  testScript = ''
+> +    machine.start()
 > +
-> +    # Generate nginx mime-types
-> +    mkdir -p  $out/etc/nginx
-> +    echo "types {" > $out/etc/nginx/mime.types
-> +    cat mime.types | sed -e '/^#.*/d' -e '/^$/d' -e 's/.*/\ \ &;/' -ne '/[^[:space:]][[:space:]]\{1,\}[^[:space:]]/p' >> $out/etc/nginx/mime.types
-> +    echo "}" >> $out/etc/nginx/mime.types
+> +    machine.wait_for_unit("nginx")
+> +    machine.wait_for_open_port(80)
+> +
+> +    # Checking for duplicate media.types
+> +    machine.fail("journalctl --unit nginx --grep 'duplicate extension'")
 
-Is there no better way to generate this which is more robust and can't break that easily? Maybe we should check this with nginx in the build if possible and not only with a passthru vm test
+Can only be checked by running the nginx server. I don't know any other way.
