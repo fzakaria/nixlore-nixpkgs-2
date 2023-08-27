@@ -1,78 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iitsdani" <iitsdani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.prettytable: 3.5.0 -> 3.8.0
-Date: Sun, 27 Aug 2023 17:02:13 +0000
-Message-ID: <251813.patch.c320fe642e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <251813@nixpkgs.nixlore.dev>
-References: <251813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feat: add aspect-cli 5.5.4 derivation
+Date: Sun, 27 Aug 2023 17:07:30 +0000
+Message-ID: <251557.rc1306695435@nixpkgs.nixlore.dev>
+In-Reply-To: <251557.rc1306598703@nixpkgs.nixlore.dev>
+References: <251557@nixpkgs.nixlore.dev> <251557.rc1306598703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251813/commits/c320fe642e4d0b0b7ae1ba74d560f5afe05eed22
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251557#discussion_r1306695435
+X-GitHub-Login: iitsdani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: jazzband/prettytable@refs/tags/3.5.0...3.8.0
+> diff --git a/pkgs/development/tools/aspect-cli/default.nix b/pkgs/development/tools/aspect-cli/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  version = "5.5.4";
+> +
+> +  src = fetchurl {
+> +    inherit sha256;
+> +    url = "https://github.com/aspect-build/aspect-cli/releases/download/${version}/aspect-${platform}";
+> +  };
+> +
+> +  phases = [ "installPhase" ];
 
-Changelog: https://github.com/jazzband/prettytable/releases/tag/3.8.0
----
- .../python-modules/prettytable/default.nix        | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
-index 149556c125e5f..b0efbcb373d4f 100644
---- a/pkgs/development/python-modules/prettytable/default.nix
-+++ b/pkgs/development/python-modules/prettytable/default.nix
-@@ -1,27 +1,26 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, pythonOlder
- , hatch-vcs
- , hatchling
--, wcwidth
--, importlib-metadata
- , pytest-lazy-fixture
- , pytestCheckHook
-+, pythonOlder
-+, wcwidth
- }:
- 
- buildPythonPackage rec {
-   pname = "prettytable";
--  version = "3.5.0";
-+  version = "3.8.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "jazzband";
-     repo = "prettytable";
-     rev = "refs/tags/${version}";
--    hash= "sha256-J6oWNug2MEkUZSi67mM5H/Nf4tdSTB/ku34plp1XWCM=";
-+    hash= "sha256-JnxUjUosQJgprIbA9szSfw1Fi21Qc4WljoRAQv4x5YM=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
-@@ -33,8 +32,6 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     wcwidth
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    importlib-metadata
-   ];
- 
-   nativeCheckInputs = [
-@@ -47,9 +44,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/jazzband/prettytable/releases/tag/${version}";
-     description = "Display tabular data in a visually appealing ASCII table format";
-     homepage = "https://github.com/jazzband/prettytable";
-+    changelog = "https://github.com/jazzband/prettytable/releases/tag/${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
-   };
+Done and tested on a local flake, seems to be working. Can you take a look again? 🙌🏻
