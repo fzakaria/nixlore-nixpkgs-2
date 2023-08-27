@@ -1,19 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neosay: init at 1.0.0
-Date: Sun, 27 Aug 2023 11:32:32 +0000
-Message-ID: <251455.c1694643309@nixpkgs.nixlore.dev>
-In-Reply-To: <251455@nixpkgs.nixlore.dev>
-References: <251455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
+Date: Sun, 27 Aug 2023 11:47:46 +0000
+Message-ID: <251383.rc1306650995@nixpkgs.nixlore.dev>
+In-Reply-To: <251383.rc1306271070@nixpkgs.nixlore.dev>
+References: <251383@nixpkgs.nixlore.dev> <251383.rc1306271070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251455#issuecomment-1694643309
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1306650995
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251455` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
+> @@ -42,12 +43,13 @@ buildPythonPackage rec {
+> [...]
+> -    ipfshttpclient
+>      jsonschema
+>      lru-dict
+>      protobuf
+>      requests
+>      websockets
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
+> +    ipfshttpclient # ipfshttpclient is broken on darwin
 
-  1 package built:
-
-- neosay
+I don't quite know how to write this one properly. I'd like some input from the maintainer @RaitoBezarius for sure.
