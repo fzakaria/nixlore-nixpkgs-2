@@ -1,19 +1,15 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lutris: Fails to start since 23.05
-Date: Fri, 25 Aug 2023 13:55:59 +0000
-Message-ID: <236231.c1693400524@nixpkgs.nixlore.dev>
-In-Reply-To: <236231@nixpkgs.nixlore.dev>
-References: <236231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 1.42.2 -> 1.44.0
+Date: Sun, 27 Aug 2023 09:03:23 +0000
+Message-ID: <236511.c1694612641@nixpkgs.nixlore.dev>
+In-Reply-To: <236511@nixpkgs.nixlore.dev>
+References: <236511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/236231#issuecomment-1693400524
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236511#issuecomment-1694612641
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I've figured out what's going on.
-$ ls -lad ~/.cache
-lrwxrwxrwx 1 myuser users 22 10. Jul 2022  /home/myuser/.cache -> /var/tmp/myuser/.cache
-Since the update to 23.05 Lutris apparently wants to use ~/.cache/lutris. Which breaks, because the Lutris-wrapper remounts pretty much everything read-only.
-So /var/tmp should be added to the writeable mounts
+Why is this a draft?
