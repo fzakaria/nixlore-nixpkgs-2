@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] box64: Post-0.2.4 refactoring
-Date: Sun, 27 Aug 2023 09:46:05 +0000
-Message-ID: <251662.c1694621739@nixpkgs.nixlore.dev>
-In-Reply-To: <251662@nixpkgs.nixlore.dev>
-References: <251662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-desktop: remove Discover from default panel
+Date: Sun, 27 Aug 2023 09:47:19 +0000
+Message-ID: <251750.merged.1693129639@nixpkgs.nixlore.dev>
+In-Reply-To: <251750@nixpkgs.nixlore.dev>
+References: <251750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251662#issuecomment-1694621739
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251750
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- box64
+Merged into master as 42fe8ccac34305e02f3413f5529d8318baadee9e.
