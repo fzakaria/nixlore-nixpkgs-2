@@ -1,38 +1,42 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] grpc-tools: 1.11.2 -> 1.12.4
-Date: Sun, 27 Aug 2023 06:29:37 +0000
-Message-ID: <251719.patch.bda115030dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <251719@nixpkgs.nixlore.dev>
-References: <251719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadowsocks-rust: 1.15.4 -> 1.16.0
+Date: Sun, 27 Aug 2023 06:41:12 +0000
+Message-ID: <251720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251719/commits/bda115030dfc94b17c5063f87ea06bba4ccc48e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251720
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/grpc-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/shadowsocks/shadowsocks-rust/compare/v1.15.4...v1.16.0
 
-diff --git a/pkgs/development/tools/misc/grpc-tools/default.nix b/pkgs/development/tools/misc/grpc-tools/default.nix
-index c4f2bf7d29e8a..5c21f8a0f415d 100644
---- a/pkgs/development/tools/misc/grpc-tools/default.nix
-+++ b/pkgs/development/tools/misc/grpc-tools/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "grpc-tools";
--  version = "1.11.2";
-+  version = "1.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "grpc";
-     repo = "grpc-node";
-     rev = "grpc-tools@${version}";
--    sha256 = "00432y19pjcimwachjcqpzra21vzmlqchhhlqxnk98bfh25kxdcb";
-+    hash = "sha256-708lBIGW5+vvSTrZHl/kc+ck7JKNXElrghIGDrMSyx8=";
-     fetchSubmodules = true;
-   };
- 
+Changelog: https://github.com/shadowsocks/shadowsocks-rust/releases/tag/v1.16.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251720
+base-commit: af32e3f251076fa1656f22d5d6eed802432cc9df
