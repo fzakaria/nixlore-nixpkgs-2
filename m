@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maven: 3.9.3 -> 3.9.4
-Date: Sun, 27 Aug 2023 22:30:16 +0000
-Message-ID: <251852.patch.94b818800dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <251852@nixpkgs.nixlore.dev>
-References: <251852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk: modify the 1.20 Go support patch
+Date: Sun, 27 Aug 2023 22:32:22 +0000
+Message-ID: <251819.rc1306732792@nixpkgs.nixlore.dev>
+In-Reply-To: <251819.rc1306730067@nixpkgs.nixlore.dev>
+References: <251819@nixpkgs.nixlore.dev> <251819.rc1306730067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251852/commits/94b818800dd276dce4108239c281644a418fb9c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251819#discussion_r1306732792
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/build-managers/apache-maven/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/mail/listmonk/default.nix b/pkgs/servers/mail/listmonk/default.nix
+> @@ -12,8 +12,9 @@ buildGoModule rec {
+> [...]
+>  
+>    patches = [
+> +    # Ensure that listmonk supports Go 1.20
+>      (fetchpatch {
+> -      url = "https://github.com/knadh/listmonk/pull/1479.patch";
+> +      url = "https://github.com/knadh/listmonk/commit/25513b81044803b104ada63c0be57a913960484e.patch";
+>        hash = "sha256-SYACM8r+NgeSWn9VJV4+wkm+6s/MhNGwn5zyc2tw7FU=";
+>      })
 
-diff --git a/pkgs/development/tools/build-managers/apache-maven/default.nix b/pkgs/development/tools/build-managers/apache-maven/default.nix
-index c912818285aa6..5ed41717f3da3 100644
---- a/pkgs/development/tools/build-managers/apache-maven/default.nix
-+++ b/pkgs/development/tools/build-managers/apache-maven/default.nix
-@@ -10,11 +10,11 @@ assert jdk != null;
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "apache-maven";
--  version = "3.9.3";
-+  version = "3.9.4";
- 
-   src = fetchurl {
-     url = "mirror://apache/maven/maven-3/${finalAttrs.version}/binaries/${finalAttrs.pname}-${finalAttrs.version}-bin.tar.gz";
--    hash = "sha256-4eE6wMQvO2TZAMV//GUuzvaCuCVdfTVO+7tPYlGdpPE=";
-+    hash = "sha256-/2a3DIMKONMx1E9sJaN7WCRx3vmhYck5ArrHvqMJgxk=";
-   };
- 
-   sourceRoot = ".";
+It has been merged though, so the question is rather: is this commit part of an release, no?
