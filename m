@@ -1,27 +1,40 @@
-From: "iitsdani" <iitsdani@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feat: add aspect-cli 5.5.4 derivation
-Date: Sun, 27 Aug 2023 17:07:30 +0000
-Message-ID: <251557.rc1306695435@nixpkgs.nixlore.dev>
-In-Reply-To: <251557.rc1306598703@nixpkgs.nixlore.dev>
-References: <251557@nixpkgs.nixlore.dev> <251557.rc1306598703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] macaulay2: init at 1.22
+Date: Sun, 27 Aug 2023 17:10:34 +0000
+Message-ID: <251814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251557#discussion_r1306695435
-X-GitHub-Login: iitsdani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251814
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/aspect-cli/default.nix b/pkgs/development/tools/aspect-cli/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  version = "5.5.4";
-> +
-> +  src = fetchurl {
-> +    inherit sha256;
-> +    url = "https://github.com/aspect-build/aspect-cli/releases/download/${version}/aspect-${platform}";
-> +  };
-> +
-> +  phases = [ "installPhase" ];
+## Description of changes
 
-Done and tested on a local flake, seems to be working. Can you take a look again? 🙌🏻
+Fixes: https://github.com/NixOS/nixpkgs/issues/186823
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251814
+base-commit: 50aab0768e09d221503e1e1c89c7333c90f010ef
