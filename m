@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steam: add openssl to fhsenv
-Date: Sun, 27 Aug 2023 08:58:59 +0000
-Message-ID: <241784.c1694611650@nixpkgs.nixlore.dev>
+Date: Sun, 27 Aug 2023 09:56:13 +0000
+Message-ID: <241784.r1597107987@nixpkgs.nixlore.dev>
 In-Reply-To: <241784@nixpkgs.nixlore.dev>
 References: <241784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241784#issuecomment-1694611650
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241784#pullrequestreview-1597107987
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2596
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
