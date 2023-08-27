@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.syrupy: 4.0.8 -> 4.2.1
-Date: Sun, 27 Aug 2023 19:01:02 +0000
-Message-ID: <251833.patch.183be5810f53@nixpkgs.nixlore.dev>
-In-Reply-To: <251833@nixpkgs.nixlore.dev>
-References: <251833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.zeroconf: 0.82.1 -> 0.84.0
+Date: Sun, 27 Aug 2023 19:01:10 +0000
+Message-ID: <251834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251833/commits/183be5810f53a204f0b115454e7605734548b04e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251834
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tophat/syrupy/compare/refs/tags/v4.0.8...v4.2.1
+Diff: https://github.com/jstasiak/python-zeroconf/compare/refs/tags/0.82.1...0.84.0
 
-Changelog: https://github.com/tophat/syrupy/releases/tag/v4.2.1
+Changelog: https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.84.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/syrupy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
-index a8047c5b16be1..05f8ce74a3eca 100644
---- a/pkgs/development/python-modules/syrupy/default.nix
-+++ b/pkgs/development/python-modules/syrupy/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "syrupy";
--  version = "4.0.8";
-+  version = "4.2.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8.1";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tophat";
-     repo = "syrupy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qUKOZHkpQmeS/QELRf1FoUniaHs/gYyOtsBCFOidx4g=";
-+    hash = "sha256-MXUuLw4+J/9JtXY1DYwBjj2sgAbO2cXQi1HnVRx3BhM=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/251834
+base-commit: 3fabe187426a3c69899b09347a11a6ec2c01e3a0
