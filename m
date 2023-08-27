@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] onlyoffice-documentserver: added aarch64-linux support
-Date: Sat, 26 Aug 2023 22:56:40 +0000
-Message-ID: <247769.r1597052879@nixpkgs.nixlore.dev>
-In-Reply-To: <247769@nixpkgs.nixlore.dev>
-References: <247769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ragnarwm: init at 1.3.1
+Date: Sun, 27 Aug 2023 11:50:44 +0000
+Message-ID: <247909.c1694647172@nixpkgs.nixlore.dev>
+In-Reply-To: <247909@nixpkgs.nixlore.dev>
+References: <247909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247769#pullrequestreview-1597052879
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247909#issuecomment-1694647172
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a big fan of having the bare minimum code to have something working :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1072
