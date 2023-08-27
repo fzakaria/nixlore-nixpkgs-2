@@ -1,40 +1,103 @@
-From: "nadimkobeissi" <nadimkobeissi@users.noreply.github.com>
+From: "Nadim Kobeissi" <nadim@symbolic.software>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] verifpal: 0.27.0 > 0.27.2
-Date: Sun, 27 Aug 2023 19:16:17 +0000
-Message-ID: <251836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] verifpal: 0.27.0 > 0.27.2
+Date: Sun, 27 Aug 2023 19:16:18 +0000
+Message-ID: <251836.patch.db7fae2b4bc2@nixpkgs.nixlore.dev>
+In-Reply-To: <251836@nixpkgs.nixlore.dev>
+References: <251836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251836/commits/db7fae2b4bc26a87adc9a4dff7976bc021bf8f71
 X-GitHub-Login: nadimkobeissi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update Verifpal to v0.27.2, and, importantly, reflect the project's migration to GitHub.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251836
-base-commit: 3fabe187426a3c69899b09347a11a6ec2c01e3a0
+ pkgs/tools/security/verifpal/default.nix    | 35 ---------------------
+ pkgs/tools/security/verifpal/derivation.nix | 35 +++++++++++++++++++++
+ 2 files changed, 35 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/tools/security/verifpal/default.nix
+ create mode 100644 pkgs/tools/security/verifpal/derivation.nix
+
+diff --git a/pkgs/tools/security/verifpal/default.nix b/pkgs/tools/security/verifpal/default.nix
+deleted file mode 100644
+index 3d47dfa3abc5f..0000000000000
+--- a/pkgs/tools/security/verifpal/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib
+-, fetchgit
+-, buildGoModule
+-, pigeon
+-}:
+-
+-buildGoModule rec {
+-  pname = "verifpal";
+-  version = "0.27.0";
+-
+-  src = fetchgit {
+-    url = "https://source.symbolic.software/verifpal/verifpal.git";
+-    rev = "v${version}";
+-    hash = "sha256-rihY5p6nJ1PKjI+gn3NNXy+uzeBG2UNyRYy3UjScf2Q=";
+-  };
+-
+-  vendorHash = "sha256-XOCRwh2nEIC+GjGwqd7nhGWQD7vBMLEZZ2FNxs0NX+E=";
+-
+-  nativeBuildInputs = [ pigeon ];
+-
+-  subPackages = [ "cmd/verifpal" ];
+-
+-  # goversioninfo is for Windows only and can be skipped during go generate
+-  preBuild = ''
+-    substituteInPlace cmd/verifpal/main.go --replace "go:generate goversioninfo" "(disabled goversioninfo)"
+-    go generate verifpal.com/cmd/verifpal
+-  '';
+-
+-  meta = {
+-    homepage = "https://verifpal.com/";
+-    description = "Cryptographic protocol analysis for students and engineers";
+-    maintainers = with lib.maintainers; [ zimbatm ];
+-    license = with lib.licenses; [ gpl3 ];
+-  };
+-}
+diff --git a/pkgs/tools/security/verifpal/derivation.nix b/pkgs/tools/security/verifpal/derivation.nix
+new file mode 100644
+index 0000000000000..9cd65c51a173f
+--- /dev/null
++++ b/pkgs/tools/security/verifpal/derivation.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchgit
++, buildGoModule
++, pigeon
++}:
++
++buildGoModule rec {
++  pname = "verifpal";
++  version = "0.27.2";
++
++  src = fetchgit {
++    url = "https://github.com/symbolicsoft/verifpal.git";
++    rev = "v${version}";
++    hash = "sha256-2R9yljkCTH/eKgssKV5XThQbzZ3wLEtScKsuG+YOeNk=";
++  };
++
++  vendorHash = "sha256-PfYnS94QfhkOcoUANMwfNSj4LyshIBT2VLFawauPxuE=";
++
++  nativeBuildInputs = [ pigeon ];
++
++  subPackages = [ "cmd/verifpal" ];
++
++  # goversioninfo is for Windows only and can be skipped during go generate
++  preBuild = ''
++    substituteInPlace cmd/verifpal/main.go --replace "go:generate goversioninfo" "(disabled goversioninfo)"
++    go generate verifpal.com/cmd/verifpal
++  '';
++
++  meta = {
++    homepage = "https://verifpal.com/";
++    description = "Cryptographic protocol analysis for students and engineers";
++    maintainers = with lib.maintainers; [ zimbatm ];
++    license = with lib.licenses; [ gpl3 ];
++  };
++}
