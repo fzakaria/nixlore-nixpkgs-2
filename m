@@ -1,27 +1,42 @@
-From: "Nadim Kobeissi" <nadim@symbolic.software>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] verifpal: 0.27.0 > 0.27.2
-Date: Sun, 27 Aug 2023 19:16:19 +0000
-Message-ID: <251836.patch.463e69a811e7@nixpkgs.nixlore.dev>
-In-Reply-To: <251836@nixpkgs.nixlore.dev>
-References: <251836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pytibber: 0.28.0 -> 0.28.1
+Date: Sun, 27 Aug 2023 19:16:56 +0000
+Message-ID: <251837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251836/commits/463e69a811e7d359d86d5c27fcc03c2771ce8cc6
-X-GitHub-Login: nadimkobeissi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251837
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/verifpal/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
- create mode 100644 pkgs/tools/security/verifpal/default.nix
+Diff: https://github.com/Danielhiversen/pyTibber/compare/refs/tags/0.28.0...0.28.1
 
-diff --git a/pkgs/tools/security/verifpal/default.nix b/pkgs/tools/security/verifpal/default.nix
-new file mode 100644
-index 0000000000000..469c3f9b1dd3e
---- /dev/null
-+++ b/pkgs/tools/security/verifpal/default.nix
-@@ -0,0 +1,2 @@
-+{ pkgs ? import <nixpkgs> {} }:
-+pkgs.callPackage ./derivation.nix {}
+Changelog: https://github.com/Danielhiversen/pyTibber/releases/tag/0.28.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251837
+base-commit: 3fabe187426a3c69899b09347a11a6ec2c01e3a0
