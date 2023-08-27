@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqldef: 0.12.7 -> 0.16.4
-Date: Sun, 27 Aug 2023 20:06:32 +0000
-Message-ID: <251848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqldef: 0.12.7 -> 0.16.4
+Date: Sun, 27 Aug 2023 20:06:33 +0000
+Message-ID: <251848.patch.7619eb3b4429@nixpkgs.nixlore.dev>
+In-Reply-To: <251848@nixpkgs.nixlore.dev>
+References: <251848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251848/commits/7619eb3b44297b75239d8b7b3f1885d359f705ce
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,48 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/k0kubun/sqldef/compare/v0.12.7...v0.16.4
 
 Changelog: https://github.com/k0kubun/sqldef/blob/v0.16.4/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251848
-base-commit: 0c556fceb816a7bd6b5119afff5d2a90ab4e74f4
+ pkgs/development/tools/sqldef/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/sqldef/default.nix b/pkgs/development/tools/sqldef/default.nix
+index fd188891ab3b9..6ce1d02e9f856 100644
+--- a/pkgs/development/tools/sqldef/default.nix
++++ b/pkgs/development/tools/sqldef/default.nix
+@@ -1,25 +1,30 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, libpg_query, xxHash, postgresql }:
+ 
+ buildGoModule rec {
+   pname = "sqldef";
+-  version = "0.12.7";
++  version = "0.16.4";
+ 
+   src = fetchFromGitHub {
+     owner = "k0kubun";
+-    repo = pname;
++    repo = "sqldef";
+     rev = "v${version}";
+-    sha256 = "sha256-HyM2HTdQgH+2vFe+1q02zmaD/A1M5h6Z56Wff9qxaHM=";
++    hash = "sha256-HQ6WyeKYRd+pY/P2Bsu7W2eMjgpjUhbwEFE7bADrxDY=";
+   };
+ 
+-  vendorSha256 = "sha256-T1Kdtpm90fy93mYWQz13k552wWGB96BOeN8NtTuuj0c=";
++  proxyVendor = true;
++
++  vendorHash = "sha256-YdZo2XN+425s0K/3COqQx3g1Bpus4uWiwnzrYJ8qdOM=";
++
++  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+ 
+   # The test requires a running database
+   doCheck = false;
+ 
+   meta = with lib; {
+     description = "Idempotent SQL schema management tool";
+-    license = with licenses; [ mit /* for everythnig except parser */  asl20 /* for parser */ ];
++    license = with licenses; [ mit /* for everything except parser */  asl20 /* for parser */ ];
+     homepage = "https://github.com/k0kubun/sqldef";
++    changelog = "https://github.com/k0kubun/sqldef/blob/v${version}/CHANGELOG.md";
+     maintainers = with maintainers; [ kgtkr ];
+   };
+ }
