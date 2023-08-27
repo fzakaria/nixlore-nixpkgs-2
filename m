@@ -1,15 +1,17 @@
-From: "seryl" <seryl@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DaVinci Resolve Studio 18 Beta
-Date: Sun, 27 Aug 2023 06:23:36 +0000
-Message-ID: <169901.c1694583444@nixpkgs.nixlore.dev>
-In-Reply-To: <169901@nixpkgs.nixlore.dev>
-References: <169901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godo: init at v0.12.1
+Date: Sun, 27 Aug 2023 18:38:57 +0000
+Message-ID: <169582.c1694733671@nixpkgs.nixlore.dev>
+In-Reply-To: <169582@nixpkgs.nixlore.dev>
+References: <169582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169901#issuecomment-1694583444
-X-GitHub-Login: seryl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169582#issuecomment-1694733671
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterstorm  It looks like 18.1 [exists in unstable](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/video/davinci-resolve/default.nix#L31); I'm testing that now.
+Tentatively closing this since it hasn't been rebased as Sandro requested for over a year.
+
+@rsHalford Don't let this discourage you if you still want to land this--I'm happy to reopen it if you're still interested.
