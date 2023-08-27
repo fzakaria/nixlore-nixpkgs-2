@@ -1,27 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] maintainers: document expectations
-Date: Sun, 27 Aug 2023 23:31:18 +0000
-Message-ID: <250344.rc1306746441@nixpkgs.nixlore.dev>
-In-Reply-To: <250344.rc1306700884@nixpkgs.nixlore.dev>
-References: <250344@nixpkgs.nixlore.dev> <250344.rc1306700884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: Respect NIXOS_OZONE_WL
+Date: Sun, 27 Aug 2023 23:34:41 +0000
+Message-ID: <250182.rc1306746985@nixpkgs.nixlore.dev>
+In-Reply-To: <250182.rc1306699183@nixpkgs.nixlore.dev>
+References: <250182@nixpkgs.nixlore.dev> <250182.rc1306699183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250344#discussion_r1306746441
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250182#discussion_r1306746985
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/README.md b/maintainers/README.md
-> @@ -1,10 +1,63 @@
+> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
+> @@ -11,13 +11,16 @@ let
 > [...]
-> +package.
-> +
-> +We also allow other non-maintainer committers to merge changes to the package,
-> +provided enough time and priority has been given to the maintainer.
-> +
-> +For most packages, we expect committers to wait at least a week before merging
-> +changes not endorsed by a package maintainer (which may be themselves). This should leave enough time
-> +for the maintainers to provide feedback.
+> +(appimageTools.wrapType2 rec {
+>    inherit pname version src;
+>    extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
+>      ++ [ pkgs.libappindicator ];
+>  
+>    extraInstallCommands = ''
+>      mv $out/bin/{${pname}-${version},${pname}}
+> +    wrapProgram "$out/bin/${pname}" \
 
-We definitely don't currently optimize for giving maintainers a chance to respond, because the (de facto) definition of maintainer for most Python packages has been: "I added the package, I might be interested in keeping it up to date, and I might be able to help answer some questions about it."
+The `mv` command in the line above uses `pname`. Why the inconsistency?
