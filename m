@@ -1,20 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] haproxy: 2.7.8 -> 2.7.10
-Date: Sun, 27 Aug 2023 15:39:02 +0000
-Message-ID: <251764.r1597155622@nixpkgs.nixlore.dev>
-In-Reply-To: <251764@nixpkgs.nixlore.dev>
-References: <251764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyssim: unbreak after recent pillow bump
+Date: Sun, 27 Aug 2023 15:40:39 +0000
+Message-ID: <251787.c1694698851@nixpkgs.nixlore.dev>
+In-Reply-To: <251787@nixpkgs.nixlore.dev>
+References: <251787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251764#pullrequestreview-1597155622
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251787#issuecomment-1694698851
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM :)
-Thanks
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+@ofborg build python3Packages.pyssim sitespeed-io
