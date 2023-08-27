@@ -1,19 +1,24 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bottles: fix GStreamer on 32 bit apps
-Date: Sun, 27 Aug 2023 14:08:50 +0000
-Message-ID: <248898.c1694678407@nixpkgs.nixlore.dev>
-In-Reply-To: <248898@nixpkgs.nixlore.dev>
-References: <248898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Python: change bootstrapping.
+Date: Sun, 27 Aug 2023 18:46:55 +0000
+Message-ID: <248866.rc1306706696@nixpkgs.nixlore.dev>
+In-Reply-To: <248866.patch.6c1313a965d8@nixpkgs.nixlore.dev>
+References: <248866@nixpkgs.nixlore.dev> <248866.patch.6c1313a965d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248898#issuecomment-1694678407
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248866#discussion_r1306706696
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 248898` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/scramp/default.nix b/pkgs/development/python-modules/scramp/default.nix
+> @@ -40,6 +42,7 @@ buildPythonPackage rec {
+>  
+>    postPatch = ''
+>      # Upstream uses versioningit to set the version
+> +    sed -i "/versioningit >=/d" pyproject.toml
+>      sed -i '/^name =.*/a version = "${version}"' pyproject.toml
+>      sed -i "/dynamic =/d" pyproject.toml
 
-  1 package built:
-
-- bottles
+nit: those could have been combined into one command
