@@ -1,45 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottom: 0.9.5 -> 0.9.6
-Date: Sun, 27 Aug 2023 02:41:22 +0000
-Message-ID: <251698.patch.4a72b60b834c@nixpkgs.nixlore.dev>
-In-Reply-To: <251698@nixpkgs.nixlore.dev>
-References: <251698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pillow: clean up darwin-only patch
+Date: Sun, 27 Aug 2023 02:46:43 +0000
+Message-ID: <251699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251698/commits/4a72b60b834cd2140be0147c0fcb85e213cf44e7
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251699
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ClementTsang/bottom/compare/0.9.5...0.9.6
+## Description of changes
 
-Changelog: https://github.com/ClementTsang/bottom/blob/0.9.6/CHANGELOG.md
+These lines were added in https://github.com/NixOS/nixpkgs/pull/7455 but are no longer needed since Pillow 3.3.0 after https://github.com/python-pillow/Pillow/pull/1932. This is a small, opportunistic clean up.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/system/bottom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/system/bottom/default.nix b/pkgs/tools/system/bottom/default.nix
-index 85f48644b96e5..223d4b0f2c96a 100644
---- a/pkgs/tools/system/bottom/default.nix
-+++ b/pkgs/tools/system/bottom/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "bottom";
--  version = "0.9.5";
-+  version = "0.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = pname;
-     rev = version;
--    hash = "sha256-4wfkNKtF+txsil25HQtS/a/p8n9LWpUHwZVWcQ2u3+c=";
-+    hash = "sha256-czOYEZevZD7GfExmqwB7vhLXl6+etag1PjZFA2G9aGA=";
-   };
- 
--  cargoHash = "sha256-+dXbVNfE0GKVySySiISqOdRqR6BLgwUC8U4PB1wsnvs=";
-+  cargoHash = "sha256-RDOGf1jujZikcRXRtL71BUGgmZyt7vQOTk1LkKpXDuo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/251699
+base-commit: cf65877d36e1c30032a76fdfe661f8a78348943d
