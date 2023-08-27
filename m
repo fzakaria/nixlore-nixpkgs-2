@@ -1,17 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "iitsdani" <iitsdani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clac: 0.3.3 -> 0.3.3-unstable-2021-09-06
-Date: Sun, 27 Aug 2023 21:17:39 +0000
-Message-ID: <251838.r1597190838@nixpkgs.nixlore.dev>
-In-Reply-To: <251838@nixpkgs.nixlore.dev>
-References: <251838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feat: add aspect-cli 5.5.4 derivation
+Date: Sun, 27 Aug 2023 21:19:19 +0000
+Message-ID: <251557.c1694764487@nixpkgs.nixlore.dev>
+In-Reply-To: <251557@nixpkgs.nixlore.dev>
+References: <251557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251838#pullrequestreview-1597190838
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251557#issuecomment-1694764487
+X-GitHub-Login: iitsdani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>I'm not able to make the binary working properly. Do you have a project you could test it on?
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+What kind of issues are you encountering?
+
+It seems to be working on my project (I basically just copy-pasted the local derivation I was using on my project's devshell).
