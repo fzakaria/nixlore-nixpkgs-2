@@ -1,15 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchman: 2023.01.30.00 -> 2023.08.14.00
-Date: Sun, 27 Aug 2023 04:29:38 +0000
-Message-ID: <248628.merged.1693110578@nixpkgs.nixlore.dev>
-In-Reply-To: <248628@nixpkgs.nixlore.dev>
-References: <248628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bottles: fix GStreamer on 32 bit apps
+Date: Sun, 27 Aug 2023 08:58:59 +0000
+Message-ID: <248898.c1694611655@nixpkgs.nixlore.dev>
+In-Reply-To: <248898@nixpkgs.nixlore.dev>
+References: <248898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248628
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248898#issuecomment-1694611655
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8b1984e9d979b703574478fcc3ceeeb3544696e.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2596
