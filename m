@@ -1,15 +1,17 @@
-From: "wietsedv" <wietsedv@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/calibre-web: add package and enableKepubify options
-Date: Sun, 27 Aug 2023 14:12:20 +0000
-Message-ID: <251597.c1694679140@nixpkgs.nixlore.dev>
-In-Reply-To: <251597@nixpkgs.nixlore.dev>
-References: <251597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitRepo: 2.35 -> 2.36
+Date: Sun, 27 Aug 2023 14:12:55 +0000
+Message-ID: <251779.r1597143885@nixpkgs.nixlore.dev>
+In-Reply-To: <251779@nixpkgs.nixlore.dev>
+References: <251779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251597#issuecomment-1694679140
-X-GitHub-Login: wietsedv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251779#pullrequestreview-1597143885
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 Thanks for the feedback. I made your suggested changes and checks have passed again.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>
