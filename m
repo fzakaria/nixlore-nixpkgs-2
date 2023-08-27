@@ -1,15 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitRepo: 2.35 -> 2.36
-Date: Sun, 27 Aug 2023 15:16:44 +0000
-Message-ID: <251779.merged.1693149404@nixpkgs.nixlore.dev>
-In-Reply-To: <251779@nixpkgs.nixlore.dev>
-References: <251779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: 2.8.1 -> 2.8.2
+Date: Sun, 27 Aug 2023 15:18:31 +0000
+Message-ID: <251763.c1694694064@nixpkgs.nixlore.dev>
+In-Reply-To: <251763@nixpkgs.nixlore.dev>
+References: <251763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251779
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251763#issuecomment-1694694064
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af32e3f251076fa1656f22d5d6eed802432cc9df.
+Result of `nixpkgs-review pr 251763` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- haproxy
