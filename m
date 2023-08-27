@@ -1,275 +1,281 @@
 From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] mozc: init at unstable-2023-08-18
-Date: Sun, 27 Aug 2023 03:32:21 +0000
-Message-ID: <251706.patch.e4c3ef9d7e1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] fcitx5-mozc: 2.26.4220.102 -> unstable-2023-08-18
+Date: Sun, 27 Aug 2023 03:32:22 +0000
+Message-ID: <251706.patch.c64c719eac36@nixpkgs.nixlore.dev>
 In-Reply-To: <251706@nixpkgs.nixlore.dev>
 References: <251706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706/commits/e4c3ef9d7e1ef0772695db80fd9cf4262070998f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706/commits/c64c719eac3657d04f21704a1100ec9ff068ba3d
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package mozc as a separate library, so that it can be re-used by other
-packages.
+Migrate from the deprecated GYP build system to the new Bazel build
+system.
 ---
- pkgs/development/libraries/mozc/default.nix | 234 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |   2 +
- 2 files changed, 236 insertions(+)
- create mode 100644 pkgs/development/libraries/mozc/default.nix
+ .../tools/inputmethods/fcitx5/fcitx5-mozc.nix | 210 +++++++++---------
+ pkgs/top-level/all-packages.nix               |   6 +-
+ 2 files changed, 111 insertions(+), 105 deletions(-)
 
-diff --git a/pkgs/development/libraries/mozc/default.nix b/pkgs/development/libraries/mozc/default.nix
-new file mode 100644
-index 0000000000000..e5841b91615d1
---- /dev/null
-+++ b/pkgs/development/libraries/mozc/default.nix
-@@ -0,0 +1,234 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
+index e58db09f706c3..95c01f8b01ffc 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
+@@ -1,128 +1,138 @@
+-{ lib, clangStdenv, fetchFromGitHub, fetchurl, fetchpatch
+-, python3Packages, ninja, pkg-config, protobuf, zinnia, qt5, fcitx5
+-, jsoncpp, gtest, which, gtk2, unzip, abseil-cpp, breakpad, nixosTests }:
+-let
+-  inherit (python3Packages) python gyp six;
+-  utdic = fetchurl {
+-    url = "https://osdn.net/downloads/users/39/39056/mozcdic-ut-20220904.tar.bz2";
+-    sha256 = "sha256-pmLBCcw2Zsirzl1PjYkviRIZoyfUz5rpESeABDxuhtU=";
+-  };
+-  japanese_usage_dictionary = fetchFromGitHub {
+-    owner = "hiroyuki-komatsu";
+-    repo = "japanese-usage-dictionary";
+-    rev = "e5b3425575734c323e1d947009dd74709437b684";
+-    sha256 = "0pyrpz9c8nxccwpgyr36w314mi8h132cis8ijvlqmmhqxwsi30hm";
+-  };
+-  zipcode_rel = "202011";
+-  jigyosyo = fetchurl {
+-    url = "https://osdn.net/projects/ponsfoot-aur/storage/mozc/jigyosyo-${zipcode_rel}.zip";
+-    sha256 = "j7MkNtd4+QTi91EreVig4/OV0o5y1+KIjEJBEmLK/mY=";
+-  };
+-  x-ken-all = fetchurl {
+-    url =
+-      "https://osdn.net/projects/ponsfoot-aur/storage/mozc/x-ken-all-${zipcode_rel}.zip";
+-    sha256 = "ExS0Cg3rs0I9IOVbZHLt8UEfk8/LmY9oAHPVVlYuTPw=";
+-  };
+-
+-in clangStdenv.mkDerivation {
 +{ bazel
 +, buildBazelPackage
++, fcitx5
 +, fetchFromGitHub
-+, fetchurl
-+, glibcLocales
++, gettext
 +, lib
++, mozc
++, nixosTests
 +, pkg-config
 +, python3
-+, qtbase
-+, ruby
-+, wrapQtAppsHook
++, unzip
 +}:
 +
 +buildBazelPackage {
-+  pname = "mozc";
+   pname = "fcitx5-mozc";
+-  version = "2.26.4220.102";
 +  version = "unstable-2023-08-18";
-+
-+  srcs = [
-+    (fetchFromGitHub rec {
-+      owner = "google";
-+      repo = "mozc";
-+      name = repo;
-+      fetchSubmodules = true;
-+      rev = "89c70080d0102e8ed23cae6c05b535dedf506de4";
-+      hash = "sha256-SSAu9gYTfEbfgORSDyqS0Z02bJDCAEy7nYC3ZcjL8gM=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "merge-ut-dictionaries";
-+      name = repo;
-+      rev = "dbf3e9ccd711be39749cbf38baee99adbb2bad6f";
-+      hash = "sha256-7CfIr7hJChBWFVynCVqw5KYh/lIjl277fqQQ4AuJ7x4=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "mozcdic-ut-alt-cannadic";
-+      name = repo;
-+      rev = "f59287e569db3e226378380a34e71275654b46d0";
-+      hash = "sha256-a9U6mGlGAxbywILeAaWKbt7BFWRPFS+UZvUhliFUseY=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "mozcdic-ut-edict2";
-+      name = repo;
-+      rev = "e0cbf7d3192b1cdd38629a720b295bcbd67cd8bd";
-+      hash = "sha256-jj5eBcmWxLxKC/Q720BPuzxJc9x1Y2RvY0kJfBJkIfE=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "mozcdic-ut-jawiki";
-+      name = repo;
-+      rev = "be4da36c087e56a3aa5f835f8d9e810fc1a060ba";
-+      hash = "sha256-WkP/RugY28TqNwTjbi2V5BsRVLwUIIvOX6zGJmdIDEk=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "mozcdic-ut-neologd";
-+      name = repo;
-+      rev = "90e59c7707a5fe250c992c10c6ceb08a7ce7e652";
-+      hash = "sha256-zY7K/J4OzBTQHrj8sF4s8xPqakoWHHMxWrvnvHT6oxE=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "mozcdic-ut-personal-names";
-+      name = repo;
-+      rev = "0e51584283f759cb6bfac1f19eda92c2c524eed4";
-+      hash = "sha256-8cJmSp7rGxSHy+TElFpkXmNvMxYLw2yiAYJJb2AUyyE=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "mozcdic-ut-place-names";
-+      name = repo;
-+      rev = "478004504981e094af407f4fbd64cd65cf2d85dd";
-+      hash = "sha256-3BwK+RuZMl5+femxQXNhDF/NE3qfX6u/+imqL2Uqd8I=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "mozcdic-ut-skk-jisyo";
-+      name = repo;
-+      rev = "43518e6ea033681580a515281668c85eb74a5b14";
-+      hash = "sha256-05T//ulsS5HvOKPdOEG87/Yp8GgzOB2X3wG8Sds3uUU=";
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "utuhiro78";
-+      repo = "mozcdic-ut-sudachidict";
-+      name = repo;
-+      rev = "1b5ad7cb51325fc9b42732887fede29d6a02bb07";
-+      hash = "sha256-E4kq3YnxdYRFlv4KLSvf4NRoPhWXL8c89JIvqsjuy3o=";
-+    })
-+    (fetchurl rec {
-+      name = "jawiki";
-+      url = "https://dumps.wikimedia.org/${name}/20230820/${name}-20230820-all-titles-in-ns0.gz";
-+      recursiveHash = true;
-+      hash = "sha256-pOK4ThhOaup4t896Wx9jfsKSmWlQYn4Yy4pTiiwAFIs=";
-+      downloadToTemp = true;
-+      postFetch = ''
-+        mkdir -p $out
-+        mv $downloadedFile $out/${name}.gz
-+      '';
-+    })
-+    (fetchFromGitHub rec {
-+      owner = "musjj";
-+      repo = "jp-zip-codes";
-+      name = repo;
-+      rev = "be9cd2ac888a34eba30a425c43a7e54f5187a649";
-+      hash = "sha256-02CE/DJnqNXUF0OH3ptq2sb8UbtqKjLKx7Hf0izq+X4=";
-+    })
-+  ];
-+
-+  sourceRoot = ".";
-+
+ 
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = "mozc";
+-    rev = "1882e33b61673b66d63277f82b4c80ae4e506c10";
+-    sha256 = "R+w0slVFpqtt7PIr1pyupJjRoQsABVZiMdZ9fKGKAqw=";
++    fetchSubmodules = true;
++    rev = "198608e08393dd26a81cd091e4916dfbc4196e5e";
++    hash = "sha256-6hTFCohmz+ijwWLQu65kKpiihs7XKqph3/JDwQjSHBw=";
+   };
+ 
+-  nativeBuildInputs = [ gyp ninja python pkg-config qt5.wrapQtAppsHook six which unzip ];
++  sourceRoot = "source/src";
+ 
+-  buildInputs = [ protobuf zinnia qt5.qtbase fcitx5 abseil-cpp jsoncpp gtest gtk2 ];
+-
+-  patches = [
+-    # Support linking system abseil-cpp
+-    (fetchpatch {
+-      url = "https://salsa.debian.org/debian/mozc/-/raw/debian/sid/debian/patches/0007-Update-src-base-absl.gyp.patch";
+-      sha256 = "UiS0UScDKyAusXOhc7Bg8dF8ARQQiVTylEhAOxqaZt8=";
+-    })
 +  nativeBuildInputs = [
-+    glibcLocales
++    gettext
 +    pkg-config
 +    python3
-+    ruby
-+    wrapQtAppsHook
++    unzip
 +  ];
-+
-+  buildInputs = [ qtbase ];
-+
-+  preBuild = ''
-+    cd mozc/src
-+  '';
-+
-+  LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
-+  LC_ALL = "en_US.UTF-8";
-+
+ 
++  buildInputs = [
++    mozc
++    fcitx5
+   ];
+ 
+-  postUnpack = ''
+-    unzip ${x-ken-all} -d $sourceRoot/src/
+-    unzip ${jigyosyo} -d $sourceRoot/src/
+-    mkdir $TMPDIR/unpack
+-    tar xf ${utdic} -C $TMPDIR/unpack
+-    cat $TMPDIR/unpack/mozcdic-ut-20220904/mozcdic-ut-20220904.txt >> $sourceRoot/src/data/dictionary_oss/dictionary00.txt
+-
+-    rmdir $sourceRoot/src/third_party/breakpad/
+-    ln -s ${breakpad} $sourceRoot/src/third_party/breakpad
+-    rmdir $sourceRoot/src/third_party/gtest/
+-    ln -s ${gtest} $sourceRoot/src/third_party/gtest
+-    rmdir $sourceRoot/src/third_party/gyp/
+-    ln -s ${gyp} $sourceRoot/src/third_party/gyp
+-    rmdir $sourceRoot/src/third_party/japanese_usage_dictionary/
+-    ln -s ${japanese_usage_dictionary} $sourceRoot/src/third_party/japanese_usage_dictionary
++  postPatch = ''
++    sed -i -e 's|^\(LINUX_MOZC_SERVER_DIR = \).\+|\1"${mozc}/lib/mozc"|' config.bzl
+   '';
+ 
+-  # Copied from https://github.com/archlinux/svntogit-community/blob/packages/fcitx5-mozc/trunk/PKGBUILD
+-  configurePhase = ''
+-    cd src
+-    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 use_libabseil=1"
+-
+-    # disable fcitx4
+-    rm unix/fcitx/fcitx.gyp
+-
+-    # gen zip code seed
+-    PYTHONPATH="$PWD:$PYTHONPATH" python dictionary/gen_zip_code_seed.py --zip_code="x-ken-all.csv" --jigyosyo="JIGYOSYO.CSV" >> data/dictionary_oss/dictionary09.txt
+-
+-    # use libstdc++ instead of libc++
+-    sed "/stdlib=libc++/d;/-lc++/d" -i gyp/common.gypi
 +  inherit bazel;
 +  removeRulesCC = false;
 +  dontAddBazelOpts = true;
-+
+ 
+-    # run gyp
+-    python build_mozc.py gyp --gypdir=${gyp}/bin --server_dir=$out/lib/mozc
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
 +  bazelFlags = [
 +    "--config"
 +    "oss_linux"
 +    "--compilation_mode"
 +    "opt"
 +  ];
-+
+ 
+-    python build_mozc.py build -c Release \
+-      server/server.gyp:mozc_server \
+-      gui/gui.gyp:mozc_tool \
+-      unix/fcitx5/fcitx5.gyp:fcitx5-mozc
 +  bazelTargets = [
-+    "server:mozc_server"
-+    "gui/tool:mozc_tool"
++    "unix/fcitx5:fcitx5-mozc.so"
++    "unix/icons"
 +  ];
-+
+ 
+-    runHook postBuild
+-  '';
 +  fetchAttrs = {
-+    postPatch = ''
-+      substituteInPlace mozc/src/WORKSPACE.bazel \
-+        --replace \
-+          'url = "https://www.post.japanpost.jp/zipcode/dl/kogaki/zip/ken_all.zip"' \
-+          "url = \"file://$PWD/jp-zip-codes/ken_all.zip\"" \
-+        --replace \
-+          'url = "https://www.post.japanpost.jp/zipcode/dl/jigyosyo/zip/jigyosyo.zip"' \
-+          "url = \"file://$PWD/jp-zip-codes/jigyosyo.zip\""
-+    '';
-+
 +    preInstall = ''
-+      rm -rf $bazelOut/external/qt_linux
++      rm -rf $bazelOut/external/fcitx5
 +    '';
-+
-+    sha256 = "sha256-TNeU39pmUXBn0NC5Zwu9p4I86LhT432whrhM63UPQ7U=";
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    export PREFIX=$out
+-    export _bldtype=Release
+-    ../scripts/install_server
+-    install -d $out/share/licenses/fcitx5-mozc
+-    head -n 29 server/mozc_server.cc > $out/share/licenses/fcitx5-mozc/LICENSE
+-    install -m644 data/installer/*.html $out/share/licenses/fcitx5-mozc/
+-    install -d $out/share/fcitx5/addon
+-    install -d $out/share/fcitx5/inputmethod
+-    install -d $out/lib/fcitx5
+-    ../scripts/install_fcitx5
+-
+-    runHook postInstall
+-  '';
++    sha256 = "sha256-sWFzlUZvEj3oG7s0l2BhkCsaebbEL2onX2zeTFo/TDE=";
 +  };
-+
+ 
+-  preFixup = ''
+-    wrapQtApp $out/lib/mozc/mozc_tool
+-  '';
 +  buildAttrs = {
-+    postPatch = ''
-+      sed -ri -e "s|^(LINUX_MOZC_SERVER_DIR = ).+|\1\"$out/lib/mozc\"|" mozc/src/config.bzl
-+
-+      (
-+        cd merge-ut-dictionaries/src
-+
-+        sed -i -e "s|https://raw.githubusercontent.com/google/mozc/master|../../mozc|" remove_duplicate_ut_entries.rb
-+
-+        sed -i -e '/wget/d' count_word_hits.rb
-+        sed -i -e "s|^filename = \"jawiki-.*|filename = \"../../jawiki/jawiki.gz\"|" count_word_hits.rb
-+
-+        [[ -e mozcdic-ut.txt ]] && rm mozcdic-ut.txt
-+
-+        dicts=(
-+          alt-cannadic
-+          edict2
-+          jawiki
-+          neologd
-+          personal-names
-+          place-names
-+          skk-jisyo
-+          sudachidict
-+        )
-+
-+        for dict in "''${dicts[@]}"; do
-+          tar -xf ../../mozcdic-ut-$dict/mozcdic-ut-$dict.txt.tar.bz2
-+          cat mozcdic-ut-$dict.txt >>mozcdic-ut.txt
-+        done
-+
-+        ruby remove_duplicate_ut_entries.rb mozcdic-ut.txt
-+        ruby count_word_hits.rb
-+        ruby apply_word_hits.rb mozcdic-ut.txt
-+
-+        cat mozcdic-ut.txt >>../../mozc/src/data/dictionary_oss/dictionary00.txt
-+      )
-+    '';
-+
 +    installPhase = ''
 +      runHook preInstall
 +
-+      mkdir -p $out/share/licenses/mozc
-+      cp ../LICENSE $out/share/licenses/mozc/LICENSE
-+      cp data/installer/credits_en.html $out/share/licenses/mozc/Submodules
++      install -Dm644 ../LICENSE $out/share/licenses/fcitx5-mozc/LICENSE
++      install -Dm644 data/installer/credits_en.html $out/share/licenses/fcitx5-mozc/Submodules
 +
-+      mkdir -p $out/lib/mozc
-+      cp bazel-bin/server/mozc_server $out/lib/mozc/mozc_server
-+      cp bazel-bin/gui/tool/mozc_tool $out/lib/mozc/mozc_tool
++      install -Dm755 bazel-bin/unix/fcitx5/fcitx5-mozc.so $out/lib/fcitx5/fcitx5-mozc.so
++      install -Dm644 unix/fcitx5/mozc-addon.conf $out/share/fcitx5/addon/mozc.conf
++      install -Dm644 unix/fcitx5/mozc.conf $out/share/fcitx5/inputmethod/mozc.conf
++
++      for pofile in unix/fcitx5/po/*.po; do
++        filename=$(basename $pofile)
++        lang=''${filename/.po/}
++        mofile=''${pofile/.po/.mo}
++        msgfmt $pofile -o $mofile
++        install -Dm644 $mofile $out/share/locale/$lang/LC_MESSAGES/fcitx5-mozc.mo
++      done
++
++      msgfmt --xml -d unix/fcitx5/po/ --template unix/fcitx5/org.fcitx.Fcitx5.Addon.Mozc.metainfo.xml.in -o unix/fcitx5/org.fcitx.Fcitx5.Addon.Mozc.metainfo.xml
++      install -Dm644 unix/fcitx5/org.fcitx.Fcitx5.Addon.Mozc.metainfo.xml $out/share/metainfo/org.fcitx.Fcitx5.Addon.Mozc.metainfo.xml
++
++      cd bazel-bin/unix
++
++      unzip -o icons.zip
++
++      install -Dm644 mozc.png $out/share/icons/hicolor/128x128/apps/org.fcitx.Fcitx5.fcitx-mozc.png
++      install -Dm644 alpha_full.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-alpha-full.svg
++      install -Dm644 alpha_half.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-alpha-half.svg
++      install -Dm644 direct.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-direct.svg
++      install -Dm644 hiragana.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-hiragana.svg
++      install -Dm644 katakana_full.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-katakana-full.svg
++      install -Dm644 katakana_half.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-katakana-half.svg
++      install -Dm644 outlined/dictionary.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-dictionary.svg
++      install -Dm644 outlined/properties.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-properties.svg
++      install -Dm644 outlined/tool.svg $out/share/icons/hicolor/scalable/apps/org.fcitx.Fcitx5.fcitx-mozc-tool.svg
++
++      ln -s org.fcitx.Fcitx5.fcitx-mozc.png $out/share/icons/hicolor/128x128/apps/fcitx-mozc.png
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-alpha-full.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-alpha-full.svg
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-alpha-half.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-alpha-half.svg
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-direct.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-direct.svg
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-hiragana.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-hiragana.svg
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-katakana-full.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-katakana-full.svg
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-katakana-half.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-katakana-half.svg
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-dictionary.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-dictionary.svg
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-properties.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-properties.svg
++      ln -s org.fcitx.Fcitx5.fcitx-mozc-tool.svg $out/share/icons/hicolor/scalable/apps/fcitx-mozc-tool.svg
 +
 +      runHook postInstall
 +    '';
 +  };
-+
-+  meta = with lib; {
-+    description = "The Open Source edition of Google Japanese Input bundled with the UT dictionary";
-+    homepage = "https://github.com/google/mozc";
+ 
+   passthru.tests = {
+     inherit (nixosTests) fcitx5;
+   };
+ 
+   meta = with lib; {
+-    description = "Fcitx5 Module of A Japanese Input Method for Chromium OS, Windows, Mac and Linux (the Open Source Edition of Google Japanese Input)";
++    description = "Mozc - a Japanese Input Method Editor designed for multi-platform";
+     homepage = "https://github.com/fcitx/mozc";
+-    license = licenses.bsd3;
 +    license = with licenses; [
 +      asl20
 +      bsd2
 +      bsd3
-+      cc-by-sa-30
-+      cc-by-sa-40
-+      gpl2Only
 +      ipa
 +      mit
 +      mspl
 +      publicDomain
 +    ];
-+    maintainers = with maintainers; [ musjj ];
-+    platforms = platforms.linux;
-+  };
-+}
+     maintainers = with maintainers; [ berberman govanify ];
+     platforms = platforms.linux;
+   };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1701b1f2a0437..06f43fc69449a 100644
+index 06f43fc69449a..b5d7773ee8383 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7615,6 +7615,8 @@ with pkgs;
- 
-   chewing-editor = libsForQt5.callPackage ../applications/misc/chewing-editor { };
- 
-+  mozc = qt6Packages.callPackage ../development/libraries/mozc { };
-+
-   fcitx5 = callPackage ../tools/inputmethods/fcitx5 { };
+@@ -7621,11 +7621,7 @@ with pkgs;
  
    fcitx5-bamboo = callPackage ../tools/inputmethods/fcitx5/fcitx5-bamboo.nix { };
+ 
+-  fcitx5-mozc = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-mozc.nix {
+-    abseil-cpp = abseil-cpp.override {
+-      cxxStandard = "17";
+-    };
+-  };
++  fcitx5-mozc = callPackage ../tools/inputmethods/fcitx5/fcitx5-mozc.nix { };
+ 
+   fcitx5-skk = qt6Packages.callPackage ../tools/inputmethods/fcitx5/fcitx5-skk.nix { };
+ 
