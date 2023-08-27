@@ -1,28 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
-Date: Sun, 27 Aug 2023 15:18:51 +0000
-Message-ID: <251383.rc1306682044@nixpkgs.nixlore.dev>
-In-Reply-To: <251383.rc1306271070@nixpkgs.nixlore.dev>
-References: <251383@nixpkgs.nixlore.dev> <251383.rc1306271070@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[staging]_ffmpeg:_ffmpeg=5F5_=E2=86=92_ffmpeg?= =?utf-8?q?=5F6?=
+Date: Sun, 27 Aug 2023 15:23:40 +0000
+Message-ID: <251494.c1694695084@nixpkgs.nixlore.dev>
+In-Reply-To: <251494@nixpkgs.nixlore.dev>
+References: <251494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1306682044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251494#issuecomment-1694695084
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
-> @@ -42,12 +43,13 @@ buildPythonPackage rec {
-> [...]
-> -    ipfshttpclient
->      jsonschema
->      lru-dict
->      protobuf
->      requests
->      websockets
-> +  ] ++ lib.optionals (!stdenv.isDarwin) [
-> +    ipfshttpclient # ipfshttpclient is broken on darwin
+> I doubt very many packages depending on ffmpeg_4 would work with ffmpeg_6 because they depend on interfaces that were deprecated/removed in ffmpeg_5.
+>
+> It's good to get an idea on how much breakage this would cause though. I'd like to either have someone with a powerful builder (@RaitoBezarius, wanna rip some epyc threads?) run nixpkgs-review on this or, alternatively, get a hydra eval built.
 
-Apologies for the delay in response, I removed myself as a maintainer of web3 as I do not have further time to spare on it.
-From my memory, the IPFS stuff was quite broken when I last time checked, I would not bother too much on it until you have a need for it.
+I'm running the npr for you <3.
