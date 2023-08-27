@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "s1mply-parad0x1cal" <s1mply-parad0x1cal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnat-bootstrap: parameterize better
-Date: Wed, 23 Aug 2023 23:39:32 +0000
-Message-ID: <226179.merged.1692833972@nixpkgs.nixlore.dev>
-In-Reply-To: <226179@nixpkgs.nixlore.dev>
-References: <226179@nixpkgs.nixlore.dev>
+Subject: Re: Package request: discord-screenaudio
+Date: Sun, 27 Aug 2023 16:58:23 +0000
+Message-ID: <226504.c1694714269@nixpkgs.nixlore.dev>
+In-Reply-To: <226504@nixpkgs.nixlore.dev>
+References: <226504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/226179
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/226504#issuecomment-1694714269
+X-GitHub-Login: s1mply-parad0x1cal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 451b68f3444f2dff5053e757fd5a540afc9a0457.
+Adding a +1 on this package request. Very sad to see it's not available at this time.
