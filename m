@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kolpav" <kolpav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsbck: 0.3.3 -> 0.3.4
-Date: Sun, 27 Aug 2023 22:43:17 +0000
-Message-ID: <251829.merged.1693176197@nixpkgs.nixlore.dev>
-In-Reply-To: <251829@nixpkgs.nixlore.dev>
-References: <251829@nixpkgs.nixlore.dev>
+Subject: Package request: typescript-tools.nvim
+Date: Sun, 27 Aug 2023 22:57:07 +0000
+Message-ID: <251855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251829
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251855
+X-GitHub-Login: kolpav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 130fc284bef45eceb6b7d19f4ea5403209a53a6a.
+**Project description**
+
+It seems like the current non-archived project for making nvim experience more like vscode would be great to have it in nixpkgs.
+
+**Metadata**
+
+* homepage URL: https://github.com/pmizio/typescript-tools.nvim
+* source URL: https://github.com/pmizio/typescript-tools.nvim
+* license: [mit](https://github.com/pmizio/typescript-tools.nvim/blob/master/LICENSE)
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251855
