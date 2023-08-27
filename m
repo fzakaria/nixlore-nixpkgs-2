@@ -1,19 +1,31 @@
-From: "iitsdani" <iitsdani@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feat: add aspect-cli 5.5.4 derivation
-Date: Sun, 27 Aug 2023 21:19:19 +0000
-Message-ID: <251557.c1694764487@nixpkgs.nixlore.dev>
-In-Reply-To: <251557@nixpkgs.nixlore.dev>
-References: <251557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: move dll to output
+Date: Sun, 27 Aug 2023 21:35:06 +0000
+Message-ID: <251828.rc1306726186@nixpkgs.nixlore.dev>
+In-Reply-To: <251828@nixpkgs.nixlore.dev>
+References: <251828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251557#issuecomment-1694764487
-X-GitHub-Login: iitsdani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251828#discussion_r1306726186
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I'm not able to make the binary working properly. Do you have a project you could test it on?
+> diff --git a/pkgs/build-support/setup-hooks/win-dll-link.sh b/pkgs/build-support/setup-hooks/win-dll-link.sh
+> @@ -1,15 +1,47 @@
+> [...]
+> +    # Use associative arrays as set
+> +    local filesToChecks
+> +    local filesDone
+> +    declare -A filesToChecks # files that still needs to have their dependancies checked
+> +    declare -A filesDone # files that had their dependancies checked and who is copied to the bin folder if found
+> +
+> +    markFileAsDone() {
+> +        if [ "!${filesDone[$1]+a}" ]; then filesDone[$1]=a ; fi
 
-What kind of issues are you encountering?
-
-It seems to be working on my project (I basically just copy-pasted the local derivation I was using on my project's devshell).
+@marius851000 I guess you meant 
+```suggestion
+        if [ ! "${filesDone[$1]+a}" ]; then filesDone[$1]=a ; fi
+```
+here and below?
