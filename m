@@ -1,49 +1,41 @@
-From: "Nadim Kobeissi" <nadim@symbolic.software>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mcontrolcenter: add nadimkobeissi as maintainer
-Date: Sun, 27 Aug 2023 17:20:21 +0000
-Message-ID: <251816.patch.78b494c6a154@nixpkgs.nixlore.dev>
-In-Reply-To: <251816@nixpkgs.nixlore.dev>
-References: <251816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {lib}mediainfo{-gui}: 23.06 -> 23.07
+Date: Sun, 27 Aug 2023 17:22:58 +0000
+Message-ID: <251817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251816/commits/78b494c6a1549ff0871c99629f2633a51111ad88
-X-GitHub-Login: nadimkobeissi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251817
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                      | 7 +++++++
- pkgs/os-specific/linux/mcontrolcenter/derivation.nix | 2 +-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+## Description of changes
+changlog: https://mediaarea.net/rss/mediainfo_updates.xml
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f61c89ec544a9..be54c66494055 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11931,6 +11931,13 @@
-       fingerprint = "9E6A 25F2 C1F2 9D76 ED00  1932 1261 173A 01E1 0298";
-     }];
-   };
-+  nadimkobeissi = {
-+    name = "Nadim Kobeissi";
-+    email = "nadim@symbolic.software";
-+    github = "nadimkobeissi";
-+    githubId = 9953;
-+    matrix = "@nadimkobeissi:matrix.org";
-+  };
-   nadrieril = {
-     email = "nadrieril@gmail.com";
-     github = "Nadrieril";
-diff --git a/pkgs/os-specific/linux/mcontrolcenter/derivation.nix b/pkgs/os-specific/linux/mcontrolcenter/derivation.nix
-index 545ed1354bf54..15825b8132551 100644
---- a/pkgs/os-specific/linux/mcontrolcenter/derivation.nix
-+++ b/pkgs/os-specific/linux/mcontrolcenter/derivation.nix
-@@ -57,6 +57,6 @@ stdenv.mkDerivation (finalAttrs: rec {
-     description = "An application that allows you to change the settings of MSI laptops running Linux.";
-     licencse = licenses.gpl3;
-     platforms = with platforms; linux;
--    # maintainers = [ maintainers.nadimkobeissi ];
-+    maintainers = [ maintainers.nadimkobeissi ];
-   };
- })
+close: https://github.com/NixOS/nixpkgs/pull/251135
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251817
+base-commit: f900e733c1602b4c46064a9ef0514bb2345a8949
