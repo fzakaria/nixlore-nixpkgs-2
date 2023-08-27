@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitRepo: 2.35 -> 2.36
-Date: Sun, 27 Aug 2023 13:55:29 +0000
-Message-ID: <251779.patch.1496732e755c@nixpkgs.nixlore.dev>
-In-Reply-To: <251779@nixpkgs.nixlore.dev>
-References: <251779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.python3-saml: skip (more) tests with expired test data
+Date: Sun, 27 Aug 2023 13:59:38 +0000
+Message-ID: <251778.c1694676205@nixpkgs.nixlore.dev>
+In-Reply-To: <251778@nixpkgs.nixlore.dev>
+References: <251778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251779/commits/1496732e755c4fc7199f3bd747805a4d55d21907
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251778#issuecomment-1694676205
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git-repo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 251778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git-repo/default.nix b/pkgs/applications/version-management/git-repo/default.nix
-index d8eed798e15f7..d90028205c94a 100644
---- a/pkgs/applications/version-management/git-repo/default.nix
-+++ b/pkgs/applications/version-management/git-repo/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-repo";
--  version = "2.35";
-+  version = "2.36";
- 
-   src = fetchFromGitHub {
-     owner = "android";
-     repo = "tools_repo";
-     rev = "v${version}";
--    hash = "sha256-ZJFXQH4bF3O4oMUwBQnoZC2FyL2/DH6AHk4CcHA0fLc=";
-+    hash = "sha256-TCCVdPhrR4NWwqNjEAySSsiW2D7gCdLAiD+UeuvBJvI=";
-   };
- 
-   # Fix 'NameError: name 'ssl' is not defined'
+  14 packages built:
+
+- netbox
+- powerdns-admin
+- python310Packages.python3-saml
+- python310Packages.python3-saml.dist
+- python310Packages.social-auth-app-django
+- python310Packages.social-auth-app-django.dist
+- python310Packages.social-auth-core
+- python310Packages.social-auth-core.dist
+- python311Packages.python3-saml
+- python311Packages.python3-saml.dist
+- python311Packages.social-auth-app-django
+- python311Packages.social-auth-app-django.dist
+- python311Packages.social-auth-core
+- python311Packages.social-auth-core.dist
