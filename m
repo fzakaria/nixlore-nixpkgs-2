@@ -1,17 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igraph: use ctest and skip failing test on macOS
-Date: Sun, 27 Aug 2023 22:02:33 +0000
-Message-ID: <251849.c1694772079@nixpkgs.nixlore.dev>
-In-Reply-To: <251849@nixpkgs.nixlore.dev>
-References: <251849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clac: 0.3.3 -> 0.3.3-unstable-2021-09-06
+Date: Sun, 27 Aug 2023 22:03:11 +0000
+Message-ID: <251838.c1694772213@nixpkgs.nixlore.dev>
+In-Reply-To: <251838@nixpkgs.nixlore.dev>
+References: <251838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251849#issuecomment-1694772079
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251838#issuecomment-1694772213
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Which macOS versions does Nix usually test with and when do you plan to move on to macOS 14 after its release?
+> The program doesn't have an `--version` option or any version numbers in the source code.
 
-That's a good question, I don't know. I always thought that it was on an old macOS version since the test was passing on Hydra, but it recently started failing (e.g. https://hydra.nixos.org/build/232479806). I'm going to temporarily modify this PR to call `sw_vers` to see what it says, and I'll also ask on Matrix.
+I'm not really talking about the version number format itself, I think that's fine. But the commit message says `0.3.3.20190906` while the code says `0.3.3.20210906`. You'll need to amend/rebase your commit, and edit the title to match them up with the version in the code.
