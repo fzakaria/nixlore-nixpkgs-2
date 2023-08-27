@@ -1,15 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mstflint_4.17.0-1_=E2=86=92_4.24.0-1?=
-Date: Wed, 23 Aug 2023 12:06:53 +0000
-Message-ID: <235796.c1689843604@nixpkgs.nixlore.dev>
-In-Reply-To: <235796@nixpkgs.nixlore.dev>
-References: <235796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.elasticsearch8: 8.7.0 -> 8.8.0
+Date: Sun, 27 Aug 2023 21:43:52 +0000
+Message-ID: <235752.c1694768772@nixpkgs.nixlore.dev>
+In-Reply-To: <235752@nixpkgs.nixlore.dev>
+References: <235752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/235796#issuecomment-1689843604
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/235752#issuecomment-1694768772
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/250967
+@fabaff tentatively closing this since it looks like you covered the same update in c22979269f89c3cc576ce1f8f28fb01aa2fd896c.
