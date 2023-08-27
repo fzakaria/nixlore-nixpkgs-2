@@ -1,22 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-{comp,panel,applets}: init
-Date: Sun, 27 Aug 2023 21:31:42 +0000
-Message-ID: <251365.c1694766646@nixpkgs.nixlore.dev>
-In-Reply-To: <251365@nixpkgs.nixlore.dev>
-References: <251365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine64Packages.unstable: 8.13 -> 8.14
+Date: Sun, 27 Aug 2023 21:47:16 +0000
+Message-ID: <251357.c1694769342@nixpkgs.nixlore.dev>
+In-Reply-To: <251357@nixpkgs.nixlore.dev>
+References: <251357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251365#issuecomment-1694766646
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251357#issuecomment-1694769342
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks! Oh well, a pity. What you would advise to do now (waiting is a valid advice, too)?
 
-  4 packages built:
-
-- cosmic-applets
-- cosmic-comp
-- cosmic-comp.debug
-- cosmic-panel
+(Hm, if we don't even have Wine on Hydra, I am not sure if it was broken before the changes…)
