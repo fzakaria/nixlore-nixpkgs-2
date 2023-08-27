@@ -1,43 +1,21 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "danielrolls" <danielrolls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] displaylink: add passthru.tests.displaylink
-Date: Sun, 27 Aug 2023 17:42:02 +0000
-Message-ID: <251820.patch.daf602d9fcd3@nixpkgs.nixlore.dev>
-In-Reply-To: <251820@nixpkgs.nixlore.dev>
-References: <251820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellify: init at 0.10.0.3
+Date: Sun, 27 Aug 2023 17:42:44 +0000
+Message-ID: <251626.c1694723422@nixpkgs.nixlore.dev>
+In-Reply-To: <251626@nixpkgs.nixlore.dev>
+References: <251626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251820/commits/daf602d9fcd3380801320fde6e17396b954c5881
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251626#issuecomment-1694723422
+X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/displaylink/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Ok. It's good news/bad news.
 
-diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
-index 5df8e92b13afa..463795936e728 100644
---- a/pkgs/os-specific/linux/displaylink/default.nix
-+++ b/pkgs/os-specific/linux/displaylink/default.nix
-@@ -8,6 +8,7 @@
- , makeWrapper
- , requireFile
- , substituteAll
-+, nixosTests
- }:
- 
- let
-@@ -68,6 +69,12 @@ stdenv.mkDerivation rec {
-   dontStrip = true;
-   dontPatchELF = true;
- 
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) displaylink;
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "DisplayLink DL-5xxx, DL-41xx and DL-3x00 Driver for Linux";
-     homepage = "https://www.displaylink.com/";
+**Good news**: Thanks to @cdepillabout's contribution, I've pushed a new version to hackage that renames the binary at source. This simplifies this PR drastically.
+
+**Bad news**: Before bumping my post on Discourse we'll need to wait for the next run of the update-hackage maintenance script, then wait for the merge of haskell-updates to master and then for a nixpkgs-unstable build. It's temping to put the binary rename in for now in a future proof way but I'm guessing you'd all rather merge a simplified PR and wait, hence I pushed the simplifications.
+
+Whatever happens I've learnt a lot and appreciate the fast and really helpful contributions. Everything is re-tested, the commit is squashed, nix path-info looks good. Hopefully I haven't missed  anything and this is good now.
