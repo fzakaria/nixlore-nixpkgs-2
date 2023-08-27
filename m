@@ -1,39 +1,17 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pantheon.switchboard-plug-applications: 7.0.0 -> 7.0.1
-Date: Sun, 27 Aug 2023 14:28:13 +0000
-Message-ID: <251783.patch.1ffac91a8755@nixpkgs.nixlore.dev>
-In-Reply-To: <251783@nixpkgs.nixlore.dev>
-References: <251783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/security/wrappers: simplifications and a fix for #98863 (respin of #199599)
+Date: Sun, 27 Aug 2023 14:30:44 +0000
+Message-ID: <251770.r1597146499@nixpkgs.nixlore.dev>
+In-Reply-To: <251770@nixpkgs.nixlore.dev>
+References: <251770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251783/commits/1ffac91a875571d4c43711a4663f79de41f1e793
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251770#pullrequestreview-1597146499
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/switchboard-plug-applications/releases/tag/7.0.1
----
- .../pantheon/apps/switchboard-plugs/applications/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-index 2f904768f66d3..79b1548c27f6d 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/applications/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "switchboard-plug-applications";
--  version = "7.0.0";
-+  version = "7.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-M9JMrxhMiDC/qrrnPaBm6Kf3CAkxrhGWwJF8jVm2G5c=";
-+    sha256 = "sha256-r2JKiTewsLQSZPriC0w72CFevRQXytrFcO2VfA9BKHA=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: delroth <delroth@users.noreply.github.com>
