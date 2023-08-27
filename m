@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: fix nvme scanning
-Date: Sun, 27 Aug 2023 16:12:03 +0000
-Message-ID: <205165.rc1306689073@nixpkgs.nixlore.dev>
-In-Reply-To: <205165.patch.f7d9f11c74ce@nixpkgs.nixlore.dev>
-References: <205165@nixpkgs.nixlore.dev> <205165.patch.f7d9f11c74ce@nixpkgs.nixlore.dev>
+Date: Sun, 27 Aug 2023 17:04:09 +0000
+Message-ID: <205165.rc1306695095@nixpkgs.nixlore.dev>
+In-Reply-To: <205165.rc1306689073@nixpkgs.nixlore.dev>
+References: <205165@nixpkgs.nixlore.dev> <205165.rc1306689073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205165#discussion_r1306689073
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/205165#discussion_r1306695095
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +      services.udev.extraRules = mkIf ("${name}" == "smartctl") ''
 > +        SUBSYSTEM=="nvme", KERNEL=="nvme[0-9]*", GROUP="disk"
 
-I would be fine with a dedicated `rawio` group here. The `disk` group already offers something else.
+As an afterthought, it doesn't feel good to create a generic group `rawio` when configuring smartctl-exporter. I'll push a commit in a moment with it.
