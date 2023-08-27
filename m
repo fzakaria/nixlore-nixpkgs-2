@@ -1,68 +1,15 @@
-From: "dimitrijer" <dimitrijer@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.janestreet: 0.15 -> 0.16
-Date: Sun, 27 Aug 2023 18:01:15 +0000
-Message-ID: <247022.c1694726781@nixpkgs.nixlore.dev>
-In-Reply-To: <247022@nixpkgs.nixlore.dev>
-References: <247022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/update-users-groups: add support for account expiry
+Date: Sun, 27 Aug 2023 18:36:08 +0000
+Message-ID: <246772.c1694733199@nixpkgs.nixlore.dev>
+In-Reply-To: <246772@nixpkgs.nixlore.dev>
+References: <246772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247022#issuecomment-1694726781
-X-GitHub-Login: dimitrijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246772#issuecomment-1694733199
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Output of `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 247022"` (`ocamlPackages.uring` builds successfully on newer kernels):
-
-```text
-1 package marked as broken and skipped:
-ocamlPackages.pythonlib
-
-1 package failed to build:
-ocamlPackages.uring
-
-535 packages built:
-acgtk advi alt-ergo beluga coccinelle comby coqPackages.coq-elpi coqPackages.coq-lsp coqPackages.hierarchy-builder coqPackages.mathcomp-algebra-tactics coqPackages.mathcomp-analysis coqPackages.mathcomp-classical coqPackages.mathcomp-infotheo coqPackages.serapi coqPackages.trakt cvehound cvehound.dist dune-release easy
-crypt eff flitter flow framac fstar glsurf hol_light jackline ledit libbap liquidsoap merge-fmt ocamlPackages.abstract_algebra ocamlPackages.accessor ocamlPackages.accessor_async ocamlPackages.accessor_base ocamlPackages.accessor_core ocamlPackages.alcotest-lwt ocamlPackages.alcotest-mirage ocamlPackages.angstrom ocaml
-Packages.angstrom-async ocamlPackages.angstrom-lwt-unix ocamlPackages.angstrom-unix ocamlPackages.arp ocamlPackages.async ocamlPackages.async_durable ocamlPackages.async_extra ocamlPackages.async_find ocamlPackages.async_inotify ocamlPackages.async_interactive ocamlPackages.async_js ocamlPackages.async_kernel ocamlPack
-ages.async_rpc_kernel ocamlPackages.async_rpc_websocket ocamlPackages.async_sendfile ocamlPackages.async_shell ocamlPackages.async_smtp ocamlPackages.async_ssl ocamlPackages.async_unix ocamlPackages.async_websocket ocamlPackages.awa ocamlPackages.awa-mirage ocamlPackages.babel ocamlPackages.bap ocamlPackages.base ocaml
-Packages.base64 ocamlPackages.base_bigstring ocamlPackages.base_quickcheck ocamlPackages.base_trie ocamlPackages.bidirectional_map ocamlPackages.bignum ocamlPackages.bin_prot ocamlPackages.biocaml ocamlPackages.bisect_ppx ocamlPackages.bistro ocamlPackages.bls12-381 ocamlPackages.bls12-381-signature ocamlPackages.bonsa
-i ocamlPackages.bos ocamlPackages.brisk-reconciler ocamlPackages.brr ocamlPackages.ca-certs ocamlPackages.ca-certs-nss ocamlPackages.camlimages ocamlPackages.camlp5 ocamlPackages.caqti ocamlPackages.caqti-async ocamlPackages.caqti-driver-mariadb ocamlPackages.caqti-driver-postgresql ocamlPackages.caqti-driver-sqlite3 o
-camlPackages.caqti-dynload ocamlPackages.caqti-lwt ocamlPackages.caqti-type-calendar ocamlPackages.carton ocamlPackages.carton-git ocamlPackages.carton-lwt ocamlPackages.cfstream ocamlPackages.checkseum ocamlPackages.cinaps ocamlPackages.class_group_vdf ocamlPackages.cohttp ocamlPackages.cohttp-async ocamlPackages.coht
-tp-lwt ocamlPackages.cohttp-lwt-jsoo ocamlPackages.cohttp-lwt-unix ocamlPackages.cohttp-mirage ocamlPackages.cohttp-top ocamlPackages.cohttp_async_websocket ocamlPackages.cohttp_static_handler ocamlPackages.conduit ocamlPackages.conduit-async ocamlPackages.conduit-lwt ocamlPackages.conduit-lwt-unix ocamlPackages.condui
-t-mirage ocamlPackages.containers ocamlPackages.containers-data ocamlPackages.content_security_policy ocamlPackages.cooltt ocamlPackages.core ocamlPackages.core_bench ocamlPackages.core_extended ocamlPackages.core_kernel ocamlPackages.core_unix ocamlPackages.cow ocamlPackages.cstruct-async ocamlPackages.cstruct-sexp oc
-amlPackages.csvfields ocamlPackages.ctypes_stubs_js ocamlPackages.curly ocamlPackages.dap ocamlPackages.data-encoding ocamlPackages.dbf ocamlPackages.decompress ocamlPackages.dedent ocamlPackages.delimited_parsing ocamlPackages.diffable ocamlPackages.digestif ocamlPackages.dns ocamlPackages.dns-certify ocamlPackages.dn
-s-cli ocamlPackages.dns-client ocamlPackages.dns-client-lwt ocamlPackages.dns-client-mirage ocamlPackages.dns-mirage ocamlPackages.dns-resolver ocamlPackages.dns-server ocamlPackages.dns-stub ocamlPackages.dns-tsig ocamlPackages.dnssec ocamlPackages.domain-local-timeout ocamlPackages.dose3 ocamlPackages.dune-action-plu
-gin ocamlPackages.dune-build-info ocamlPackages.dune-rpc ocamlPackages.ecaml ocamlPackages.eliom ocamlPackages.elpi ocamlPackages.email_message ocamlPackages.emile ocamlPackages.encore ocamlPackages.env_config ocamlPackages.erm_xmpp ocamlPackages.ethernet ocamlPackages.expect_test_helpers_async ocamlPackages.expect_tes
-t_helpers_core ocamlPackages.ezjsonm ocamlPackages.faraday-async ocamlPackages.fieldslib ocamlPackages.file_path ocamlPackages.flex ocamlPackages.functoria ocamlPackages.fuzzy_match ocamlPackages.fzf ocamlPackages.gapi-ocaml ocamlPackages.gen_js_api ocamlPackages.genspio ocamlPackages.git ocamlPackages.git-mirage ocaml
-Packages.git-paf ocamlPackages.git-unix ocamlPackages.github ocamlPackages.github-jsoo ocamlPackages.github-unix ocamlPackages.google-drive-ocamlfuse ocamlPackages.graphql-cohttp ocamlPackages.graphql_ppx ocamlPackages.h2 ocamlPackages.hack_parallel ocamlPackages.happy-eyeballs ocamlPackages.happy-eyeballs-lwt ocamlPac
-kages.happy-eyeballs-mirage ocamlPackages.higher_kinded ocamlPackages.higlo ocamlPackages.hpack ocamlPackages.http-mirage-client ocamlPackages.httpaf ocamlPackages.httpaf-lwt-unix ocamlPackages.imagelib ocamlPackages.incr_dom ocamlPackages.incr_map ocamlPackages.incr_select ocamlPackages.incremental ocamlPackages.inden
-tation_buffer ocamlPackages.index ocamlPackages.int_repr ocamlPackages.integers_stubs_js ocamlPackages.ipaddr ocamlPackages.ipaddr-cstruct ocamlPackages.ipaddr-sexp ocamlPackages.iri ocamlPackages.irmin ocamlPackages.irmin-chunk ocamlPackages.irmin-containers ocamlPackages.irmin-fs ocamlPackages.irmin-git ocamlPackages
-.irmin-graphql ocamlPackages.irmin-http ocamlPackages.irmin-mirage ocamlPackages.irmin-mirage-git ocamlPackages.irmin-mirage-graphql ocamlPackages.irmin-pack ocamlPackages.irmin-test ocamlPackages.irmin-tezos ocamlPackages.irmin-watcher ocamlPackages.iter ocamlPackages.jane-street-headers ocamlPackages.jane_rope ocamlP
-ackages.janestreet_cpuid ocamlPackages.janestreet_csv ocamlPackages.jingoo ocamlPackages.js_of_ocaml ocamlPackages.js_of_ocaml-compiler ocamlPackages.js_of_ocaml-lwt ocamlPackages.js_of_ocaml-ppx ocamlPackages.js_of_ocaml-ppx_deriving_json ocamlPackages.js_of_ocaml-toplevel ocamlPackages.js_of_ocaml-tyxml ocamlPackages
-.js_of_ocaml_patches ocamlPackages.json-data-encoding ocamlPackages.json-data-encoding-bson ocamlPackages.jsonaf ocamlPackages.jst-config ocamlPackages.jwto ocamlPackages.lambda-term ocamlPackages.lambdapi ocamlPackages.lens ocamlPackages.letsencrypt ocamlPackages.letsencrypt-app ocamlPackages.letsencrypt-dns ocamlPack
-ages.letsencrypt-mirage ocamlPackages.linol ocamlPackages.linol-lwt ocamlPackages.logs ocamlPackages.lru_cache ocamlPackages.lsp ocamlPackages.lustre-v6 ocamlPackages.lwt_ppx ocamlPackages.macaddr ocamlPackages.macaddr-cstruct ocamlPackages.macaddr-sexp ocamlPackages.macaque ocamlPackages.magic-trace ocamlPackages.man_
-in_the_middle_debugger ocamlPackages.mdx ocamlPackages.mdx.bin ocamlPackages.mdx.lib ocamlPackages.metrics-lwt ocamlPackages.metrics-rusage ocamlPackages.metrics-unix ocamlPackages.mimic ocamlPackages.mimic-happy-eyeballs ocamlPackages.mirage ocamlPackages.mirage-block-combinators ocamlPackages.mirage-block-unix ocamlP
-ackages.mirage-bootvar-xen ocamlPackages.mirage-channel ocamlPackages.mirage-crypto-ec ocamlPackages.mirage-crypto-pk ocamlPackages.mirage-crypto-rng ocamlPackages.mirage-crypto-rng-async ocamlPackages.mirage-crypto-rng-lwt ocamlPackages.mirage-crypto-rng-mirage ocamlPackages.mirage-flow-combinators ocamlPackages.mirag
-e-flow-unix ocamlPackages.mirage-logs ocamlPackages.mirage-nat ocamlPackages.mirage-net ocamlPackages.mirage-net-xen ocamlPackages.mirage-profile ocamlPackages.mirage-protocols ocamlPackages.mirage-runtime ocamlPackages.mirage-stack ocamlPackages.mirage-unix ocamlPackages.mirage-vnetif ocamlPackages.mirage-xen ocamlPac
-kages.mirage.dev ocamlPackages.mldoc ocamlPackages.morbig ocamlPackages.mrmime ocamlPackages.multipart-form-data ocamlPackages.mustache ocamlPackages.n_ary ocamlPackages.netchannel ocamlPackages.numeric_string ocamlPackages.ocaml-embed-file ocamlPackages.ocaml-lsp ocamlPackages.ocaml-monadic ocamlPackages.ocaml-print-i
-ntf ocamlPackages.ocaml-protoc-plugin ocamlPackages.ocaml-r ocamlPackages.ocaml-vdom ocamlPackages.ocaml_intrinsics ocamlPackages.ocamlformat ocamlPackages.ocamlformat-lib ocamlPackages.ocamlformat-rpc-lib ocamlPackages.ocamlformat_0_19_0 ocamlPackages.ocamlformat_0_20_0 ocamlPackages.ocamlformat_0_20_1 ocamlPackages.o
-camlformat_0_21_0 ocamlPackages.ocamlformat_0_22_4 ocamlPackages.ocamlformat_0_23_0 ocamlPackages.ocamlformat_0_24_1 ocamlPackages.ocamlformat_0_25_1 ocamlPackages.ocf_ppx ocamlPackages.ocsigen-ppx-rpc ocamlPackages.ocsigen-start ocamlPackages.ocsigen-toolkit ocamlPackages.ocsigen_server ocamlPackages.ocsipersist ocaml
-Packages.ocsipersist-lib ocamlPackages.ocsipersist-pgsql ocamlPackages.ocsipersist-sqlite ocamlPackages.ocurl ocamlPackages.of_json ocamlPackages.ojs ocamlPackages.opium ocamlPackages.ordinal_abbreviation ocamlPackages.oseq ocamlPackages.otr ocamlPackages.owl ocamlPackages.paf ocamlPackages.paf-cohttp ocamlPackages.par
-sexp ocamlPackages.patdiff ocamlPackages.patience_diff ocamlPackages.pcap-format ocamlPackages.pgocaml ocamlPackages.pgocaml_ppx ocamlPackages.phylogenetics ocamlPackages.piaf ocamlPackages.piqi ocamlPackages.piqi-ocaml ocamlPackages.plotkicadsch ocamlPackages.polling_state_rpc ocamlPackages.posixat ocamlPackages.pp oc
-amlPackages.ppx_accessor ocamlPackages.ppx_assert ocamlPackages.ppx_base ocamlPackages.ppx_bench ocamlPackages.ppx_bin_prot ocamlPackages.ppx_bitstring ocamlPackages.ppx_blob ocamlPackages.ppx_cold ocamlPackages.ppx_compare ocamlPackages.ppx_css ocamlPackages.ppx_cstruct ocamlPackages.ppx_cstubs ocamlPackages.ppx_custo
-m_printf ocamlPackages.ppx_demo ocamlPackages.ppx_derive_at_runtime ocamlPackages.ppx_deriving ocamlPackages.ppx_deriving_cmdliner ocamlPackages.ppx_deriving_protobuf ocamlPackages.ppx_deriving_qcheck ocamlPackages.ppx_deriving_rpc ocamlPackages.ppx_deriving_yaml ocamlPackages.ppx_deriving_yojson ocamlPackages.ppx_disa
-ble_unused_warnings ocamlPackages.ppx_enumerate ocamlPackages.ppx_expect ocamlPackages.ppx_fields_conv ocamlPackages.ppx_fixed_literal ocamlPackages.ppx_gen_rec ocamlPackages.ppx_globalize ocamlPackages.ppx_hash ocamlPackages.ppx_here ocamlPackages.ppx_ignore_instrumentation ocamlPackages.ppx_import ocamlPackages.ppx_i
-nline_test ocamlPackages.ppx_irmin ocamlPackages.ppx_jane ocamlPackages.ppx_js_style ocamlPackages.ppx_jsonaf_conv ocamlPackages.ppx_let ocamlPackages.ppx_log ocamlPackages.ppx_module_timer ocamlPackages.ppx_monad ocamlPackages.ppx_optcomp ocamlPackages.ppx_optional ocamlPackages.ppx_pattern_bind ocamlPackages.ppx_pipe
-bang ocamlPackages.ppx_python ocamlPackages.ppx_repr ocamlPackages.ppx_sexp_conv ocamlPackages.ppx_sexp_message ocamlPackages.ppx_sexp_value ocamlPackages.ppx_show ocamlPackages.ppx_stable ocamlPackages.ppx_stable_witness ocamlPackages.ppx_string ocamlPackages.ppx_tydi ocamlPackages.ppx_typed_fields ocamlPackages.ppx_t
-yperep_conv ocamlPackages.ppx_variants_conv ocamlPackages.ppx_yojson_conv ocamlPackages.ppxlib ocamlPackages.prettym ocamlPackages.printbox ocamlPackages.printbox-text ocamlPackages.profunctor ocamlPackages.progress ocamlPackages.promise_jsoo ocamlPackages.protocol_version_header ocamlPackages.pyml ocamlPackages.re2 oc
-amlPackages.re2_stable ocamlPackages.reason ocamlPackages.reason-native.console ocamlPackages.reason-native.dir ocamlPackages.reason-native.file-context-printer ocamlPackages.reason-native.fp ocamlPackages.reason-native.pastel ocamlPackages.reason-native.pastel-console ocamlPackages.reason-native.qcheck-rely ocamlPacka
-ges.reason-native.refmterr ocamlPackages.reason-native.rely ocamlPackages.reason-native.rely-junit-reporter ocamlPackages.rebez ocamlPackages.record_builder ocamlPackages.redis-async ocamlPackages.regex_parser_intf ocamlPackages.reperf ocamlPackages.repr ocamlPackages.resource_cache ocamlPackages.resto ocamlPackages.re
-sto-acl ocamlPackages.resto-cohttp ocamlPackages.resto-cohttp-client ocamlPackages.resto-cohttp-self-serving-client ocamlPackages.resto-cohttp-server ocamlPackages.resto-directory ocamlPackages.resto-json ocamlPackages.rock ocamlPackages.rosetta ocamlPackages.rpclib ocamlPackages.rpclib-lwt ocamlPackages.sail ocamlPack
-ages.secp256k1 ocamlPackages.sedlex ocamlPackages.sel ocamlPackages.semantic_version ocamlPackages.sexp ocamlPackages.sexp_diff ocamlPackages.sexp_grammar ocamlPackages.sexp_macro ocamlPackages.sexp_pretty ocamlPackages.sexp_select ocamlPackages.sexplib ocamlPackages.sexplib0 ocamlPackages.shared-memory-ring ocamlPacka
-ges.shared-memory-ring-lwt ocamlPackages.shell ocamlPackages.shexp ocamlPackages.spawn ocamlPackages.splay_tree ocamlPackages.splittable_random ocamlPackages.stdio ocamlPackages.stored_reversed ocamlPackages.streamable ocamlPackages.tar ocamlPackages.tar-unix ocamlPackages.tcpip ocamlPackages.tdigest ocamlPackages.tele
-graml ocamlPackages.textutils ocamlPackages.textutils_kernel ocamlPackages.tezos-base58 ocamlPackages.thread-table ocamlPackages.tilde_f ocamlPackages.time_now ocamlPackages.timezone ocamlPackages.tls ocamlPackages.tls-async ocamlPackages.tls-lwt ocamlPackages.tls-mirage ocamlPackages.topological_sort ocamlPackages.tor
-ch ocamlPackages.tsort ocamlPackages.tuntap ocamlPackages.typerep ocamlPackages.tyxml-lwd ocamlPackages.unstrctrd ocamlPackages.uri ocamlPackages.uri-sexp ocamlPackages.utop ocamlPackages.uuuu ocamlPackages.variantslib ocamlPackages.vcaml ocamlPackages.vchan ocamlPackages.vg ocamlPackages.virtual_dom ocamlPackages.visi
-tors ocamlPackages.wayland ocamlPackages.webbrowser ocamlPackages.webmachine ocamlPackages.x509 ocamlPackages.xenstore ocamlPackages.xenstore-tool ocamlPackages.xenstore_transport ocamlPackages.xtmpl ocamlPackages.xtmpl_ppx ocamlPackages.yaml ocamlPackages.yaml-sexp ocamlPackages.zarith_stubs_js ocamlPackages.zstandard
- python310Packages.bap python310Packages.bap.dist python311Packages.bap python311Packages.bap.dist sail-riscv-rv32 sail-riscv-rv64 satysfi soupault wayland-proxy-virtwl why3
-```
+A commenter [here](https://github.com/NixOS/nixpkgs/issues/198548#issuecomment-1481208988) reports it broken cross-compiling for `aarch64` as well.
