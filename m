@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_kile-wl:_2021-09-30_=E2=86=92_2023-07-23?=
-Date: Sun, 27 Aug 2023 01:08:28 +0000
-Message-ID: <251079.c1694536599@nixpkgs.nixlore.dev>
-In-Reply-To: <251079@nixpkgs.nixlore.dev>
-References: <251079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.1 -> 4.1.1
+Date: Sun, 27 Aug 2023 01:08:37 +0000
+Message-ID: <251495.merged.1693098517@nixpkgs.nixlore.dev>
+In-Reply-To: <251495@nixpkgs.nixlore.dev>
+References: <251495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251079#issuecomment-1694536599
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251495
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by https://github.com/NixOS/nixpkgs/pull/250957?
+Merged into master as 9980d249ad31e71e631cbb292e406828bb7c5cdb.
