@@ -1,43 +1,38 @@
-From: "daneov" <daneov@users.noreply.github.com>
+From: "Daneo Van Overloop" <7900887+daneov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update android studio
-Date: Sun, 27 Aug 2023 19:39:33 +0000
-Message-ID: <251840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] android-studio: 2022.3.1.18 -> 2022.3.1.19
+Date: Sun, 27 Aug 2023 19:39:34 +0000
+Message-ID: <251840.patch.3906776371fc@nixpkgs.nixlore.dev>
+In-Reply-To: <251840@nixpkgs.nixlore.dev>
+References: <251840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251840/commits/3906776371fc7375955141783fcc5d776c0f6a30
 X-GitHub-Login: daneov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Android Studio Giraffe is the latest stable, as can be seen at
+[https://developer.android.com/studio - Archived link](http://archive.today/2023.08.27-165708/https://developer.android.com/studio)
 
-Android Studio has received a patch update, and the beta/canary versions have furthered as well.
-This PR brings them up to the current version, as described in the commit messages.
-
-I haven't had the time yet to test them, but plan on doing so soon.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html)) - Using NixOS, enabled the config setting.
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It has received a patch update, with details at:
+https://developer.android.com/studio/releases#android-studio-giraffe-|-2022.3.1-patch-1-august-2023
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251840
-base-commit: 0c556fceb816a7bd6b5119afff5d2a90ab4e74f4
+ pkgs/applications/editors/android-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
+index e71677c130e6a..d7d0f21c88232 100644
+--- a/pkgs/applications/editors/android-studio/default.nix
++++ b/pkgs/applications/editors/android-studio/default.nix
+@@ -10,8 +10,8 @@ let
+     inherit tiling_wm;
+   };
+   stableVersion = {
+-    version = "2022.3.1.18"; # "Android Studio Giraffe (2022.3.1)"
+-    sha256Hash = "sha256-JCFeEySmrJEYELLMGvstc1z3Rd+8BpGKQrjW+8a/dDM=";
++    version = "2022.3.1.19"; # "Android Studio Giraffe (2022.3.1)"
++    sha256Hash = "sha256-JQYl3KsYPgxo6/Eu+KUir3NpUn128e/HBPk8BbAv+p4=";
+   };
+   betaVersion = {
+     version = "2022.3.1.17"; # "Android Studio Giraffe (2022.3.1) RC 1"
