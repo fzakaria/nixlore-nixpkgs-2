@@ -1,15 +1,17 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] codon: 0.16.1 -> 0.16.3 + fixes
-Date: Sat, 26 Aug 2023 21:51:40 +0000
-Message-ID: <241723.c1694508328@nixpkgs.nixlore.dev>
-In-Reply-To: <241723@nixpkgs.nixlore.dev>
-References: <241723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: add openssl to fhsenv
+Date: Sun, 27 Aug 2023 08:58:59 +0000
+Message-ID: <241784.c1694611650@nixpkgs.nixlore.dev>
+In-Reply-To: <241784@nixpkgs.nixlore.dev>
+References: <241784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241723#issuecomment-1694508328
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241784#issuecomment-1694611650
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool! Tested again and building seems to work now.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2596
