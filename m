@@ -1,21 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ol: init at 2.4
-Date: Fri, 25 Aug 2023 09:06:09 +0000
-Message-ID: <220919.c1693031763@nixpkgs.nixlore.dev>
-In-Reply-To: <220919@nixpkgs.nixlore.dev>
-References: <220919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zxing-cpp: 1.4.0 -> 2.1.0
+Date: Sun, 27 Aug 2023 10:01:57 +0000
+Message-ID: <220579.c1694624959@nixpkgs.nixlore.dev>
+In-Reply-To: <220579@nixpkgs.nixlore.dev>
+References: <220579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220919#issuecomment-1693031763
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/220579#issuecomment-1694624959
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dear @nagy,
-
-Thanks for letting us know, it's super cool.
-
-@yuriy-chumak Don't be scared to submit more pull requests in the future :)
-
-Have a good day!
+This seems to have fallen through the cracks, any objections to merging for the next cycle?
