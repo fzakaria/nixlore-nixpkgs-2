@@ -1,45 +1,20 @@
-From: "dag-h" <dag-h@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam fails to start, wrong permissions on bootstrap.tar.xz
-Date: Sun, 27 Aug 2023 16:45:02 +0000
-Message-ID: <251811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.4.10 -> 2.4.12
+Date: Sun, 27 Aug 2023 16:46:46 +0000
+Message-ID: <251791.c1694711873@nixpkgs.nixlore.dev>
+In-Reply-To: <251791@nixpkgs.nixlore.dev>
+References: <251791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251811
-X-GitHub-Login: dag-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251791#issuecomment-1694711873
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Steam fails to start with the following message
-```
-cp: cannot create regular file '/home/dag/.local/Steam/bootstrap.tar.xz': Permission denied
-```
+Result of `nixpkgs-review pr 251791` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `steam`
+  2 packages built:
 
-### Expected behavior
-Steam starts properly.
-
-### Additional context
-Removing the file allows Steam to start once, then fails with the same error on next startup.
-
-### Notify maintainers
-@jagajaga @jonringer 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.11, NixOS, 23.11 (Tapir), 23.11.20230819.d680ded`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/store/s4jqyj35hii03rs7j5n6vn7gpgp6ja81-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251811
+- checkov
+- checkov.dist
