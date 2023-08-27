@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.pikchr-mode: replace program
-Date: Sun, 27 Aug 2023 13:12:57 +0000
-Message-ID: <245434.merged.1693141977@nixpkgs.nixlore.dev>
-In-Reply-To: <245434@nixpkgs.nixlore.dev>
-References: <245434@nixpkgs.nixlore.dev>
+Subject: Re: invalid opcode in libtiledb.so.2.8
+Date: Sun, 27 Aug 2023 15:10:40 +0000
+Message-ID: <245400.closed.1693149040@nixpkgs.nixlore.dev>
+In-Reply-To: <245400@nixpkgs.nixlore.dev>
+References: <245400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245434
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/245400
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 062aaf9220abf43162d1928144b295d5e23a6df7.
+Closed.
