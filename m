@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ragnarwm: init at 1.3.1
-Date: Sun, 27 Aug 2023 11:50:44 +0000
-Message-ID: <247909.c1694647172@nixpkgs.nixlore.dev>
+Date: Sun, 27 Aug 2023 20:41:04 +0000
+Message-ID: <247909.merged.1693168864@nixpkgs.nixlore.dev>
 In-Reply-To: <247909@nixpkgs.nixlore.dev>
 References: <247909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247909#issuecomment-1694647172
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247909
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1072
+Merged into master as c68a6a21ca3bc09881d49a863973533c94b4b65a.
