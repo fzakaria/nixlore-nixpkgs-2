@@ -1,36 +1,21 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python3Packages.flet: patch it to use our flutter client
-Date: Mon, 28 Aug 2023 02:08:25 +0000
-Message-ID: <251877.patch.6f9175ebfacf@nixpkgs.nixlore.dev>
-In-Reply-To: <251877@nixpkgs.nixlore.dev>
-References: <251877@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python-updates - major updates - 2023-09-15 (python3: 3.10 -> 3.11)
+Date: Mon, 28 Aug 2023 02:09:43 +0000
+Message-ID: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251877/commits/6f9175ebfacf6e9116b9f6f9a2337e07cf2d5dcb
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/development/python-modules/flet/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flet/default.nix b/pkgs/development/python-modules/flet/default.nix
-index bb89e1b9f72be..c68c82849af72 100644
---- a/pkgs/development/python-modules/flet/default.nix
-+++ b/pkgs/development/python-modules/flet/default.nix
-@@ -29,6 +29,12 @@ buildPythonPackage rec {
-     substituteInPlace pyproject.toml \
-       --replace 'httpx = "^0.23' 'httpx = ">=0.23' \
-       --replace 'watchdog = "^2' 'watchdog = ">=2'
-+
-+    substituteInPlace src/flet/flet.py \
-+      --replace 'if not temp_flet_dir.exists()' 'if False' \
-+      --replace 'str(app_path)' '"${flet-client-flutter}/bin/flet"'
-+
-+    cat src/flet/flet.py
-   '';
- 
-   postFixup = ''
+Updates the default python version to 3.11, while keeping 3.10 around until after the NixOS 23.11 release.
+
+This is https://github.com/NixOS/nixpkgs/pull/249731 on python-updates.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251878
+base-commit: 6626399ea9f2520ce9259e097b8a713de565a1f5
