@@ -1,42 +1,50 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/69] python310Packages.mdformat-admon: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:29 +0000
-Message-ID: <251880.patch.723e0a2edb45@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/69] python310Packages.mdformat-footnote: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:30 +0000
+Message-ID: <251880.patch.71a2e65baaa4@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/723e0a2edb45faaa84c1415c35f937e6ab16e3f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/71a2e65baaa478931773fe4ec65ae5caeb6acd9b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mdformat-admon/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../python-modules/mdformat-footnote/default.nix           | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-admon/default.nix b/pkgs/development/python-modules/mdformat-admon/default.nix
-index 1d285d89c70b8..a7fd0f940373b 100644
---- a/pkgs/development/python-modules/mdformat-admon/default.nix
-+++ b/pkgs/development/python-modules/mdformat-admon/default.nix
-@@ -24,7 +24,7 @@ let
- in python.pkgs.buildPythonPackage rec {
-   pname = "mdformat-admon";
-   version = "1.0.2";
+diff --git a/pkgs/development/python-modules/mdformat-footnote/default.nix b/pkgs/development/python-modules/mdformat-footnote/default.nix
+index cee0e1bd5e597..4d7b56f0c2fa2 100644
+--- a/pkgs/development/python-modules/mdformat-footnote/default.nix
++++ b/pkgs/development/python-modules/mdformat-footnote/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, flit-core
+ , linkify-it-py
+ , markdown-it-py
+ , mdformat
+@@ -11,7 +12,7 @@
+ buildPythonPackage rec {
+   pname = "mdformat-footnote";
+   version = "0.1.1";
 -  format = "flit";
 +  format = "pyproject";
  
    disabled = pythonOlder "3.7";
  
-@@ -35,6 +35,10 @@ in python.pkgs.buildPythonPackage rec {
-     hash = "sha256-33Q3Re/axnoOHZ9XYA32mmK+efsSelJXW8sD7C1M/jU=";
+@@ -22,6 +23,10 @@ buildPythonPackage rec {
+     hash = "sha256-DUCBWcmB5i6/HkqxjlU3aTRO7i0n2sj+e/doKB8ffeo=";
    };
  
-+  nativeBuildInputs = with python.pkgs; [
++  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-   buildInputs = with python.pkgs; [
+   buildInputs = [
      mdformat
-   ];
+     mdit-py-plugins
