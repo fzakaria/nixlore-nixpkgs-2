@@ -1,39 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.tox: 4.4.6 -> 4.11.3
-Date: Mon, 28 Aug 2023 02:10:57 +0000
-Message-ID: <251878.patch.d305ec285dac@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.tqdm: 4.64.1 -> 4.66.1
+Date: Mon, 28 Aug 2023 02:10:58 +0000
+Message-ID: <251878.patch.8a2ddf234611@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/d305ec285dacbebf9ba18c69fa3cea45f6252d5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/8a2ddf23461179ed62c80393defdff42da4533f9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tqdm/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
-index de9707116600f..1b0bf1755ab73 100644
---- a/pkgs/development/python-modules/tox/default.nix
-+++ b/pkgs/development/python-modules/tox/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index 891771ebc6981..640e62212081f 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
+@@ -2,7 +2,9 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
++, setuptools
+ , setuptools-scm
++, wheel
+ , pytestCheckHook
+ , pytest-asyncio
+ , pytest-timeout
+@@ -14,15 +16,18 @@
  
  buildPythonPackage rec {
-   pname = "tox";
--  version = "4.4.6";
-+  version = "4.11.3";
-   format = "pyproject";
+   pname = "tqdm";
+-  version = "4.64.1";
++  version = "4.66.1";
++  format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "tox-dev";
-     repo = "tox";
-     rev = "refs/tags/${version}";
--    hash = "sha256-kWvYN2PA4al2X813Mu4R/n2ZLsZ+MaYCCWNfmYD3nBo=";
-+    hash = "sha256-VLoWRAiQ1TP9S0f8TKwQ0H2Lgemd+dTzSM+TjhioDMk=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-X09oKgBJUcG0ULx1PHEOkoDFdGzm/+3uJT3by/VM8eQ=";
++    hash = "sha256-2I5lH5242FUaYlVtPP+eMDQnTKXWbpMZfPJJDi3Lacc=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
++    setuptools
+     setuptools-scm
++    wheel
+   ];
+ 
+   nativeCheckInputs = [
+@@ -38,8 +43,7 @@ buildPythonPackage rec {
+     lib.optional (!stdenv.isi686 && !stdenv.hostPlatform.isRiscV) pandas;
+ 
+   pytestFlagsArray = [
+-    # pytest-asyncio 0.17.0 compat; https://github.com/tqdm/tqdm/issues/1289
+-    "--asyncio-mode=strict"
++    "-W" "ignore::FutureWarning"
+   ];
+ 
+   # Remove performance testing.
