@@ -1,16 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vinegar: init at 1.5.4
-Date: Mon, 28 Aug 2023 04:00:23 +0000
-Message-ID: <251795.c1694968002@nixpkgs.nixlore.dev>
-In-Reply-To: <251795@nixpkgs.nixlore.dev>
-References: <251795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapui: fix runtime error on darwin
+Date: Mon, 28 Aug 2023 04:09:33 +0000
+Message-ID: <251808.merged.1693195773@nixpkgs.nixlore.dev>
+In-Reply-To: <251808@nixpkgs.nixlore.dev>
+References: <251808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251795#issuecomment-1694968002
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251808
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PassiveLemon / @Nyabinary - 
-Do we need to add `wineWowPackages.stable` to the derivation or we leave that to the user.
+Merged into master as 95b81c96f863ca8911dffcda45d1937efcd66a4b.
