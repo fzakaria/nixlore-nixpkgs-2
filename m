@@ -1,41 +1,30 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grapejuice: fix pip install
-Date: Mon, 28 Aug 2023 23:38:05 +0000
-Message-ID: <252054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grapejuice: fix pip install
+Date: Mon, 28 Aug 2023 23:38:06 +0000
+Message-ID: <252054.patch.9cddba95ec1b@nixpkgs.nixlore.dev>
+In-Reply-To: <252054@nixpkgs.nixlore.dev>
+References: <252054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252054/commits/9cddba95ec1b29b089c614f2e3040b45c4662538
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/248866
-Fixes https://github.com/NixOS/nixpkgs/issues/252052
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252054
-base-commit: 8f1fe3ca06e16b997a609850784aeb56469a8bc2
+ pkgs/games/grapejuice/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
+index 9d401cb6162dd..abc882b300b8f 100644
+--- a/pkgs/games/grapejuice/default.nix
++++ b/pkgs/games/grapejuice/default.nix
+@@ -34,6 +34,7 @@ python3Packages.buildPythonApplication rec  {
+     desktop-file-utils
+     glib
+     wrapGAppsHook
++    python3Packages.pip
+   ];
+ 
+   buildInputs = [
