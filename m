@@ -1,15 +1,19 @@
-From: "Arjun31415" <Arjun31415@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cava: add SDL2 library, Pipewire and OpenGL during build
-Date: Mon, 28 Aug 2023 07:57:07 +0000
-Message-ID: <249930.c1695218471@nixpkgs.nixlore.dev>
-In-Reply-To: <249930@nixpkgs.nixlore.dev>
-References: <249930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zsh-syntax-highlighting: 0.7.1 -> 0.8.0
+Date: Mon, 28 Aug 2023 09:53:18 +0000
+Message-ID: <250009.c1695391678@nixpkgs.nixlore.dev>
+In-Reply-To: <250009@nixpkgs.nixlore.dev>
+References: <250009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249930#issuecomment-1695218471
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250009#issuecomment-1695391678
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be merged ?
+Result of `nixpkgs-review pr 250009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zsh-syntax-highlighting
