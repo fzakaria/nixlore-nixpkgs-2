@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/39] jwx: 2.0.11 -> 2.0.12
-Date: Mon, 28 Aug 2023 10:00:40 +0000
-Message-ID: <251939.patch.b688bfb3594a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/39] web-eid-app: 2.3.1 -> 2.4.0
+Date: Mon, 28 Aug 2023 10:00:41 +0000
+Message-ID: <251939.patch.36d7eccffd3b@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/b688bfb3594a69d567365d4bd6159c95e401b9c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/36d7eccffd3b00c9e362911dbb97bdbec61f0b49
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/jwx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/web-eid-app/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/jwx/default.nix b/pkgs/tools/security/jwx/default.nix
-index fb5c2c59f11ee..2ccf3d7bfd472 100644
---- a/pkgs/tools/security/jwx/default.nix
-+++ b/pkgs/tools/security/jwx/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/tools/security/web-eid-app/default.nix b/pkgs/tools/security/web-eid-app/default.nix
+index 3c89790e2ffc9..fd9c4cc319e7e 100644
+--- a/pkgs/tools/security/web-eid-app/default.nix
++++ b/pkgs/tools/security/web-eid-app/default.nix
+@@ -10,13 +10,13 @@
  
- buildGoModule rec {
-   pname = "jwx";
--  version = "2.0.11";
-+  version = "2.0.12";
+ mkDerivation rec {
+   pname = "web-eid-app";
+-  version = "2.3.1";
++  version = "2.4.0";
  
    src = fetchFromGitHub {
-     owner = "lestrrat-go";
-     repo = pname;
+     owner = "web-eid";
+     repo = "web-eid-app";
      rev = "v${version}";
--    hash = "sha256-8ZzDVCJERf9T9Tlth+9imVJPZIAwffR03S/8UflKjZc=";
-+    hash = "sha256-2Lx9pu5KQut9eXIQYDjFW/pMDzR0eSKMFtSGOPQAkN4=";
+-    sha256 = "sha256-X6/vfCDEGXFn05DUSyy7koGVxUAPJ0lv8dnTaoansKk=";
++    sha256 = "sha256-xWwguxs/121BFF1zhb/HxS9b1vTwQRemhPKOfHEXVZQ=";
+     fetchSubmodules = true;
    };
- 
--  vendorHash = "sha256-RyAQh1uXw3bEZ6vuh8+mEf8T4l3ZIFAaFJ6dGMoANys=";
-+  vendorHash = "sha256-o3EHPIXGLz/io0d8jhl9cxzctP3CeOjEDMQl1SY9lXg=";
- 
-   sourceRoot = "${src.name}/cmd/jwx";
  
