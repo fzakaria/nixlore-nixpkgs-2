@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpy: use pytestCheckHook & disable failing tests
-Date: Mon, 28 Aug 2023 11:44:03 +0000
-Message-ID: <251923.r1598127009@nixpkgs.nixlore.dev>
-In-Reply-To: <251923@nixpkgs.nixlore.dev>
-References: <251923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgadmin4: 7.5 -> 7.6
+Date: Mon, 28 Aug 2023 11:44:10 +0000
+Message-ID: <251936.c1695549586@nixpkgs.nixlore.dev>
+In-Reply-To: <251936@nixpkgs.nixlore.dev>
+References: <251936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251923#pullrequestreview-1598127009
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251936#issuecomment-1695549586
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 251936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
