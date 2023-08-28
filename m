@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update
-Date: Mon, 28 Aug 2023 18:15:41 +0000
-Message-ID: <251642.merged.1693246541@nixpkgs.nixlore.dev>
-In-Reply-To: <251642@nixpkgs.nixlore.dev>
-References: <251642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.3.7 -> 2.3.8
+Date: Mon, 28 Aug 2023 18:16:54 +0000
+Message-ID: <252008.c1696135273@nixpkgs.nixlore.dev>
+In-Reply-To: <252008@nixpkgs.nixlore.dev>
+References: <252008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251642
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252008#issuecomment-1696135273
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83ac5b3af286e22713d871890fdd6d17b02359ef.
+hmm is 100-500 packages rebuild too much for master?
