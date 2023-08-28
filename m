@@ -1,28 +1,50 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gow: init at 0-unstable-2025-03-28
-Date: Sun, 27 Aug 2023 13:02:39 +0000
-Message-ID: <238561.rc1306662114@nixpkgs.nixlore.dev>
-In-Reply-To: <238561.rc1306660030@nixpkgs.nixlore.dev>
-References: <238561@nixpkgs.nixlore.dev> <238561.rc1306660030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpd-nftables: init at 2.3.3
+Date: Mon, 28 Aug 2023 15:47:17 +0000
+Message-ID: <239028.c1695929319@nixpkgs.nixlore.dev>
+In-Reply-To: <239028@nixpkgs.nixlore.dev>
+References: <239028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238561#discussion_r1306662114
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239028#issuecomment-1695929319
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gow/default.nix b/pkgs/development/tools/gow/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    longDescription = ''
-> +      Go Watch: missing watch mode for the go command. It's invoked exactly
-> +      like go, but also watches Go files and reruns on changes.
-> +    '';
-> +    homepage = "https://github.com/mitranim/gow";
-> +    license = licenses.unlicense;
-> +    maintainers = with maintainers; [ jk ];
-> +    platforms = platforms.unix;
+> However, in reality issues would arise in conjunction with stuff like `filterForward`
 
-Not anymore since:
-*  #246386
+I was actually wrong here, as NixOS' nftables firewall already does the correct thing and allows forwarding for anything DNAT'ed
+
+https://github.com/NixOS/nixpkgs/blob/d1d57f39aa1f41d6c45ec256a81ee3a8f05acb7e/nixos/modules/services/networking/firewall-nftables.nix#L164
+
+---
+
+Now that #207758 has merged, it should be perfectly viable to declare miniupnpd's tables declaratively and avoid the scripts altogether:
+
+```nix
+{
+  # This is essentially a no-op table - we don't need this because
+  # NixOS will allow forwarding anything DNATed by default.
+  # Omitting the forward chain and its "drop" policy here avoids
+  # two forward chains (miniupnpd and nixos-fw) stepping on each others toes.
+  networking.nftables.tables.miniupnpd = {
+    family = "inet";
+    content = ''
+      chain miniupnpd {}
+    '';
+  };
+
+  networking.nftables.tables.miniupnpd-nat = {
+    family = "inet";
+    content = ''
+      chain prerouting_miniupnpd {
+        type nat hook prerouting priority dstnat;
+      }
+      chain postrouting_miniupnpd {
+        type nat hook postrouting priority srcnat;
+      }
+    '';
+  };
+}
+```
