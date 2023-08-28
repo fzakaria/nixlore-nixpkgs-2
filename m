@@ -1,27 +1,262 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard-tools: bake wireguard-go in PATH on Darwin
-Date: Mon, 28 Aug 2023 06:55:34 +0000
-Message-ID: <251911.rc1306988171@nixpkgs.nixlore.dev>
-In-Reply-To: <251911.rc1306967925@nixpkgs.nixlore.dev>
-References: <251911@nixpkgs.nixlore.dev> <251911.rc1306967925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.prettytable: 3.5.0 -> 3.8.0
+Date: Mon, 28 Aug 2023 06:56:00 +0000
+Message-ID: <251813.c1695135073@nixpkgs.nixlore.dev>
+In-Reply-To: <251813@nixpkgs.nixlore.dev>
+References: <251813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251911#discussion_r1306988171
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251813#issuecomment-1695135073
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-> @@ -35,18 +36,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +  postFixup =
-> +    let
-> +      # Which firewall and resolvconf implementations to use should be
-> +      # determined by the environment, we provide the "default" ones as
-> +      # fallback.
-> +      wrapProgramFlags = [
-> +        ''--suffix PATH : ${lib.makeBinPath (
-> +          [ wireguard-go ] ++
+Result of `nixpkgs-review pr 251813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Definitely not on Linux, `wireguard-go` is a userspace implementation of WireGuard which isn't needed on Linux because there's a kernel module available for it (or even in Linux itself since 5.6)
+  28 packages marked as broken and skipped:
+
+- libvmi
+- python310Packages.optuna
+- python310Packages.optuna.dist
+- python310Packages.oslo-db
+- python310Packages.oslo-db.dist
+- python310Packages.subunit2sql
+- python310Packages.subunit2sql.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.ga
+- qemu_xen_4_15
+- qemu_xen_4_15.debug
+- qemu_xen_4_15.ga
+- qubes-core-vchan-xen
+- xen
+- xen-slim
+- xenPackages.xen-slim
+- xenPackages.xen-vanilla
+- xenPackages.xen_4_15-slim
+- xenPackages.xen_4_15-vanilla
+- xen_4_15
+- xen_4_15-slim
+
+  6 packages failed to build:
+
+- dduper
+- echidna
+- python310Packages.insightface
+- python310Packages.insightface.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+
+  204 packages built:
+
+- ceph-client
+- ceph-csi
+- ceph-dev
+- ceph-dev.dev
+- ceph-dev.doc
+- libceph (ceph-dev.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph-dev.man
+- checkov
+- checkov.dist
+- creds
+- creds.dist
+- glanceclient (python310Packages.python-glanceclient)
+- glanceclient.dist (python310Packages.python-glanceclient.dist)
+- glusterfs
+- heatclient (python310Packages.python-heatclient)
+- heatclient.dist (python310Packages.python-heatclient.dist)
+- home-assistant-component-tests.honeywell
+- home-assistant-component-tests.nx584
+- hstsparser
+- hstsparser.dist
+- imdshift
+- imdshift.dist
+- ironicclient (python310Packages.python-ironicclient)
+- ironicclient.dist (python310Packages.python-ironicclient.dist)
+- jenkins-job-builder (python310Packages.jenkins-job-builder)
+- jenkins-job-builder.dist (python310Packages.jenkins-job-builder.dist)
+- kube-hunter
+- kube-hunter.dist
+- lexicon
+- lexicon.dist
+- manilaclient (python310Packages.python-manilaclient)
+- manilaclient.dist (python310Packages.python-manilaclient.dist)
+- openstackclient (python310Packages.python-openstackclient)
+- openstackclient.dist (python310Packages.python-openstackclient.dist)
+- patroni
+- patroni.dist
+- polygon-cli
+- polygon-cli.dist
+- pynitrokey
+- pynitrokey.dist
+- pyocd (python310Packages.pyocd)
+- pyocd.dist (python310Packages.pyocd.dist)
+- python310Packages.aigpy
+- python310Packages.aigpy.dist
+- python310Packages.aiosomecomfort
+- python310Packages.aiosomecomfort.dist
+- python310Packages.cliff
+- python310Packages.cliff.dist
+- python310Packages.duckdb-engine
+- python310Packages.duckdb-engine.dist
+- python310Packages.fiblary3-fork
+- python310Packages.fiblary3-fork.dist
+- python310Packages.hacking
+- python310Packages.hacking.dist
+- python310Packages.ibis-framework
+- python310Packages.ibis-framework.dist
+- python310Packages.ipython-sql
+- python310Packages.ipython-sql.dist
+- python310Packages.keystoneauth1
+- python310Packages.keystoneauth1.dist
+- python310Packages.ldappool
+- python310Packages.ldappool.dist
+- python310Packages.openstacksdk
+- python310Packages.openstacksdk.dist
+- python310Packages.osc-lib
+- python310Packages.osc-lib.dist
+- python310Packages.oslo-concurrency
+- python310Packages.oslo-concurrency.dist
+- python310Packages.oslo-config
+- python310Packages.oslo-config.dist
+- python310Packages.oslo-context
+- python310Packages.oslo-context.dist
+- python310Packages.oslo-i18n
+- python310Packages.oslo-i18n.dist
+- python310Packages.oslo-log
+- python310Packages.oslo-log.dist
+- python310Packages.oslo-serialization
+- python310Packages.oslo-serialization.dist
+- python310Packages.oslo-utils
+- python310Packages.oslo-utils.dist
+- python310Packages.prettytable
+- python310Packages.prettytable.dist
+- python310Packages.pynx584
+- python310Packages.pynx584.dist
+- python310Packages.python-cinderclient
+- python310Packages.python-cinderclient.dist
+- python310Packages.python-jenkins
+- python310Packages.python-jenkins.dist
+- python310Packages.python-keystoneclient
+- python310Packages.python-keystoneclient.dist
+- python310Packages.python-novaclient
+- python310Packages.python-novaclient.dist
+- swiftclient (python310Packages.python-swiftclient)
+- swiftclient.dist (python310Packages.python-swiftclient.dist)
+- slither-analyzer (python310Packages.slither-analyzer)
+- slither-analyzer.dist (python310Packages.slither-analyzer.dist)
+- python310Packages.softlayer
+- python310Packages.softlayer.dist
+- python310Packages.spsdk
+- python310Packages.spsdk.dist
+- python310Packages.stestr
+- python310Packages.stestr.dist
+- python310Packages.tempest
+- python310Packages.tempest.dist
+- python310Packages.tern
+- python310Packages.tern.dist
+- python310Packages.weboob
+- python310Packages.weboob.dist
+- python310Packages.woob
+- python310Packages.woob.dist
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.aiosomecomfort
+- python311Packages.aiosomecomfort.dist
+- python311Packages.cliff
+- python311Packages.cliff.dist
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.fiblary3-fork
+- python311Packages.fiblary3-fork.dist
+- python311Packages.hacking
+- python311Packages.hacking.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.ipython-sql
+- python311Packages.ipython-sql.dist
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.ldappool
+- python311Packages.ldappool.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-config
+- python311Packages.oslo-config.dist
+- python311Packages.oslo-context
+- python311Packages.oslo-context.dist
+- python311Packages.oslo-i18n
+- python311Packages.oslo-i18n.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.prettytable
+- python311Packages.prettytable.dist
+- python311Packages.pynx584
+- python311Packages.pynx584.dist
+- python311Packages.pyocd
+- python311Packages.pyocd.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-glanceclient
+- python311Packages.python-glanceclient.dist
+- python311Packages.python-heatclient
+- python311Packages.python-heatclient.dist
+- python311Packages.python-ironicclient
+- python311Packages.python-ironicclient.dist
+- python311Packages.python-jenkins
+- python311Packages.python-jenkins.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-manilaclient
+- python311Packages.python-manilaclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-openstackclient
+- python311Packages.python-openstackclient.dist
+- python311Packages.python-swiftclient
+- python311Packages.python-swiftclient.dist
+- python311Packages.slither-analyzer
+- python311Packages.slither-analyzer.dist
+- python311Packages.softlayer
+- python311Packages.softlayer.dist
+- python311Packages.spsdk
+- python311Packages.spsdk.dist
+- python311Packages.stestr
+- python311Packages.stestr.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python311Packages.tern
+- python311Packages.tern.dist
+- python311Packages.weboob
+- python311Packages.weboob.dist
+- python311Packages.woob
+- python311Packages.woob.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- quark-engine
+- quark-engine.dist
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+- sigma-cli
+- sigma-cli.dist
+- tidal-dl
+- tidal-dl.dist
