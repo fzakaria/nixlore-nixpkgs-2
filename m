@@ -1,83 +1,48 @@
-From: "emilylange" <git@emilylange.de>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/39] grafana-agent: build and embed flow mode web ui
-Date: Mon, 28 Aug 2023 10:00:34 +0000
-Message-ID: <251939.patch.324717fc175b@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/39] skopeo: 1.13.2 -> 1.13.3
+Date: Mon, 28 Aug 2023 10:00:35 +0000
+Message-ID: <251939.patch.fd81bb9940aa@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/324717fc175b862ab9abcfd8dcd62dc1639c8457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/fd81bb9940aa0c2d0f9abaeb1ad06871e7b5384a
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
- .../monitoring/grafana-agent/default.nix      | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ pkgs/development/tools/skopeo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index faa42933facdd..0dd4234e9fcb7 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -1,11 +1,15 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, fetchYarnDeps
-+, fixup_yarn_lock
- , grafana-agent
- , nixosTests
-+, nodejs
- , stdenv
- , systemd
- , testers
-+, yarn
- }:
+diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
+index 7abad3b3c1886..d9577377e6d75 100644
+--- a/pkgs/development/tools/skopeo/default.nix
++++ b/pkgs/development/tools/skopeo/default.nix
+@@ -18,13 +18,13 @@
  
  buildGoModule rec {
-@@ -22,6 +26,11 @@ buildGoModule rec {
-   vendorHash = "sha256-vzrp20Mg6AA0h3+5+qbKRa7nhx/hgiIHG6RNXLATpHE=";
-   proxyVendor = true; # darwin/linux hash mismatch
+   pname = "skopeo";
+-  version = "1.13.2";
++  version = "1.13.3";
  
-+  frontendYarnOfflineCache = fetchYarnDeps {
-+    yarnLock = src + "/web/ui/yarn.lock";
-+    hash = "sha256-xJEPubIDjlZQL70UGha1MHbeek6KFPaxZGb5IRgMlTA=";
-+  };
-+
-   ldflags = let
-     prefix = "github.com/grafana/agent/pkg/build";
-   in [
-@@ -34,7 +43,10 @@ buildGoModule rec {
-     "-X ${prefix}.BuildDate=1980-01-01T00:00:00Z"
-   ];
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "containers";
+     repo = "skopeo";
+-    hash = "sha256-X6DHRE3HIHNWVJYrQyXP3fZYK5Va0nNtpFCV1QzbBoE=";
++    hash = "sha256-FTPBeq/WbrYDEmS1fR8rzDBHBsjdyMHcm+tCxXtYUPg=";
+   };
  
-+  nativeBuildInputs = [ fixup_yarn_lock nodejs yarn ];
-+
-   tags = [
-+    "builtinassets"
-     "nonetwork"
-     "nodocker"
-     "promtail_journal_enabled"
-@@ -43,8 +55,21 @@ buildGoModule rec {
-   subPackages = [
-     "cmd/grafana-agent"
-     "cmd/grafana-agentctl"
-+    "web/ui"
-   ];
+   outputs = [ "out" "man" ];
+@@ -36,7 +36,7 @@ buildGoModule rec {
+   nativeBuildInputs = [ pkg-config go-md2man installShellFiles makeWrapper ];
  
-+  preBuild = ''
-+    export HOME="$TMPDIR"
-+
-+    pushd web/ui
-+    fixup_yarn_lock yarn.lock
-+    yarn config --offline set yarn-offline-mirror $frontendYarnOfflineCache
-+    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
-+    patchShebangs node_modules
-+    yarn --offline run build
-+    popd
-+  '';
-+
-   # uses go-systemd, which uses libsystemd headers
-   # https://github.com/coreos/go-systemd/issues/351
-   env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isLinux [ "-I${lib.getDev systemd}/include" ]);
+   buildInputs = [ gpgme ]
+-  ++ lib.optionals stdenv.isLinux [ lvm2 btrfs-progs ];
++    ++ lib.optionals stdenv.isLinux [ lvm2 btrfs-progs ];
+ 
+   buildPhase = ''
+     runHook preBuild
