@@ -1,27 +1,31 @@
-From: "samhh" <samhh@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Wait4X
-Date: Mon, 28 Aug 2023 12:49:56 +0000
-Message-ID: <251966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lsd: 0.23.1 -> 1.0.0, modernise packages, thin out maintainers
+Date: Mon, 28 Aug 2023 12:52:16 +0000
+Message-ID: <251831.rc1307385514@nixpkgs.nixlore.dev>
+In-Reply-To: <251831.patch.1d96a0fb970c@nixpkgs.nixlore.dev>
+References: <251831@nixpkgs.nixlore.dev> <251831.patch.1d96a0fb970c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251966
-X-GitHub-Login: samhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251831#discussion_r1307385514
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/tools/misc/lsd/default.nix b/pkgs/tools/misc/lsd/default.nix
+> @@ -9,23 +9,26 @@
+> [...]
+> +    owner = "lsd-rs";
+> +    repo = "lsd";
+> +    rev = "v${version}";
+> +    hash = "sha256-syT+1LNdigUWkfJ/wkbY/kny2uW6qfpl7KmW1FjZKR8=";
+>    };
+>  
+> -  cargoSha256 = "sha256-t7J7hIbLlRq99Yd2/3Zn+PbHhJtaJRdDluDXN0Hp/Jc=";
+> +  cargoHash = "sha256-viLr76Bq9OkPMp+BoprQusMDgx59nbevVi4uxjZ+eZg=";
 
-Wait4X allows you to wait for a port or a service to enter the requested state. 
-
-**Metadata**
-
-* homepage URL: https://wait4x.dev/
-* source URL: https://github.com/atkrad/wait4x
-* license: Apache 2.0
-* platforms: Linux, Darwin
-
-The repo contains a flake as of: https://github.com/atkrad/wait4x/pull/188
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251966
+Would you mind adding the following?
+```nix
+buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+```
+Besides that, LGTM
