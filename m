@@ -1,68 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.txredisapi: 1.4.7 -> 1.4.9
-Date: Mon, 28 Aug 2023 02:11:06 +0000
-Message-ID: <251878.patch.3ac28e382ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.typed-settings: 2.0.2 -> 23.0.1
+Date: Mon, 28 Aug 2023 02:11:07 +0000
+Message-ID: <251878.patch.1fab226ec29d@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/3ac28e382ffd3201a8d51ff0e2e25524375e17ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/1fab226ec29d3749722ad671cf4ed78c7847e11c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/txredisapi/default.nix     | 31 +++++++++++++++----
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/typed-settings/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/txredisapi/default.nix b/pkgs/development/python-modules/txredisapi/default.nix
-index 9d8b268b30b28..315e7f8e27138 100644
---- a/pkgs/development/python-modules/txredisapi/default.nix
-+++ b/pkgs/development/python-modules/txredisapi/default.nix
-@@ -1,20 +1,39 @@
--{ lib, buildPythonPackage, fetchFromGitHub, nixosTests, six, twisted }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, six
-+, twisted
-+, nixosTests
-+}:
+diff --git a/pkgs/development/python-modules/typed-settings/default.nix b/pkgs/development/python-modules/typed-settings/default.nix
+index af8b9c5ef364b..3511a87127ba4 100644
+--- a/pkgs/development/python-modules/typed-settings/default.nix
++++ b/pkgs/development/python-modules/typed-settings/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "txredisapi";
--  version = "1.4.7";
-+  version = "1.4.9";
-+  format = "pyproject";
+   pname = "typed-settings";
+-  version = "2.0.2";
++  version = "23.0.1";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "IlyaSkriblovsky";
-     repo = "txredisapi";
--    rev = "1.4.7";
--    sha256 = "1f7j3c5l7jcfphvsk7nqmgyb4jaydbzq081m555kw0f9xxak0pgq";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-6Z2vurTAw9YHxvEiixtdxBH0YHj+Y9aTdsSkafPMZus=";
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "typed_settings";
+     inherit version;
+-    hash = "sha256-AYHA1xFS0g99cloGIjvi8loKS/Q/AteyLiLH8rf+2No=";
++    hash = "sha256-gnwiSCVWU0mpUDiHt9GE2DtfFd2xpOsDL5r/fFctkg4=";
    };
  
--  propagatedBuildInputs = [ six twisted ];
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    six
-+    twisted
-+  ]
-+  ++ twisted.optional-dependencies.tls;
-+
-+  pythonImportsCheck = [
-+    "txredisapi"
-+  ];
- 
-   doCheck = false;
--  pythonImportsCheck = [ "txredisapi" ];
- 
-   passthru.tests.unit-tests = nixosTests.txredisapi;
- 
+   nativeBuildInputs = [
