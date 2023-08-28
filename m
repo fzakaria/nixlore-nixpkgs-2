@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "absidue" <absidue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.playwright: 1.36.0 -> 1.37.0
-Date: Mon, 28 Aug 2023 15:47:10 +0000
-Message-ID: <250395.closed.1693237630@nixpkgs.nixlore.dev>
-In-Reply-To: <250395@nixpkgs.nixlore.dev>
-References: <250395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.18.0 -> 0.19.0
+Date: Mon, 28 Aug 2023 16:42:45 +0000
+Message-ID: <250484.c1696011280@nixpkgs.nixlore.dev>
+In-Reply-To: <250484@nixpkgs.nixlore.dev>
+References: <250484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250395
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250484#issuecomment-1696011280
+X-GitHub-Login: absidue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi I'm one of the people on the FreeTube team and 3 people (including the author of this pull request) have reported that your FreeTube package is broken, but don't have issues using our official releases: https://github.com/FreeTubeApp/FreeTube/issues/3953.
+
+I don't know much about NixOS and it's packaging, however looking at your FreeTube packaging file, it looks like you are extracting our AppImage that was built with/for Electron 22.3.18 but running it with your own much newer Electron version.
