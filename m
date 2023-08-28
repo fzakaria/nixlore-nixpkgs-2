@@ -1,68 +1,48 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.setuptools-rust: 1.6.0 -> 1.7.0
-Date: Mon, 28 Aug 2023 02:09:56 +0000
-Message-ID: <251878.patch.d5db4e0df49a@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.sh: 2.0.2 -> 2.0.6
+Date: Mon, 28 Aug 2023 02:09:57 +0000
+Message-ID: <251878.patch.272b7db8913b@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/d5db4e0df49a410fa96be60550cb601364a3e384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/272b7db8913b298f659e319a13ae85ea10f821f3
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setuptools-rust/default.nix               | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/sh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/setuptools-rust/default.nix b/pkgs/development/python-modules/setuptools-rust/default.nix
-index e71d8bc78dc04..e1c04780b8e82 100644
---- a/pkgs/development/python-modules/setuptools-rust/default.nix
-+++ b/pkgs/development/python-modules/setuptools-rust/default.nix
-@@ -6,25 +6,40 @@
- , semantic-version
- , setuptools
- , setuptools-scm
-+, tomli
- , typing-extensions
- }:
+diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
+index 20e4d95928ea7..46332d0d528a2 100644
+--- a/pkgs/development/python-modules/sh/default.nix
++++ b/pkgs/development/python-modules/sh/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "setuptools-rust";
--  version = "1.6.0";
-+  version = "1.7.0";
-+  format = "pyproject";
-+
-   disabled = pythonOlder "3.6";
+   pname = "sh";
+-  version = "2.0.2";
++  version = "2.0.6";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-yG5zTerDMFl5mL+8CNpFGH5rJ4N+I72R6tsyBzI5ImI=";
-+    hash = "sha256-xxAJmZSCNaOK5+VV/hmapmwlPcOEsSX12FRzv4Hq46M=";
+   src = fetchFromGitHub {
+     owner = "amoffat";
+     repo = "sh";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-qMYaGNEvv2z47IHFGqb64TRpN3JHycpEmhYhDjrUi6s=";
++    hash = "sha256-c4Ms4ydcW7LgmAI1WuYD74nzILuY/Xg+JePJe0q5AQQ=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    semantic-version
-+    setuptools
-+    typing-extensions
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    tomli
-+  ];
+   nativeBuildInputs = [
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   ];
  
--  propagatedBuildInputs = [ semantic-version setuptools typing-extensions ];
-+  pythonImportsCheck = [
-+    "setuptools_rust"
-+  ];
+   pytestFlagsArray = [
+-    "tests/test.py"
++    "tests"
+   ];
  
-   doCheck = false;
--  pythonImportsCheck = [ "setuptools_rust" ];
- 
-   passthru.tests.pyo3 = callPackage ./pyo3-test { };
- 
+   # A test needs the HOME directory to be different from $TMPDIR.
