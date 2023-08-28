@@ -1,31 +1,36 @@
-From: "hacker1024" <hacker1024@users.sourceforge.net>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/39] python3.pkgs.gobject-stubs: Disable the check phase
-Date: Mon, 28 Aug 2023 10:00:14 +0000
-Message-ID: <251939.patch.104326fe1931@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/39] pymavlink: 2.4.39 -> 2.4.40
+Date: Mon, 28 Aug 2023 10:00:15 +0000
+Message-ID: <251939.patch.805c9d1580cc@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/104326fe19316e58cada4c97d6b0e06783eb0ad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/805c9d1580ccc108f1c3cf03c4adc274c8b92738
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygobject-stubs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/pymavlink/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygobject-stubs/default.nix b/pkgs/development/python-modules/pygobject-stubs/default.nix
-index ab34b576e96f4..77ec68ea28842 100644
---- a/pkgs/development/python-modules/pygobject-stubs/default.nix
-+++ b/pkgs/development/python-modules/pygobject-stubs/default.nix
-@@ -26,6 +26,8 @@ buildPythonPackage rec {
-     setuptools
-   ];
+diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
+index c25d11eb1180e..374f7d26c9d03 100644
+--- a/pkgs/development/python-modules/pymavlink/default.nix
++++ b/pkgs/development/python-modules/pymavlink/default.nix
+@@ -2,11 +2,11 @@
  
-+  # This package does not include any tests.
-+  doCheck = false;
+ buildPythonPackage rec {
+   pname = "pymavlink";
+-  version = "2.4.39";
++  version = "2.4.40";
  
-   meta = with lib; {
-     description = "PEP 561 Typing Stubs for PyGObject";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-rS1EZGGAcWEi7MK565oii+KUaqACruLrWXNcB/aXPek=";
++    hash = "sha256-PWpVKtNEof/54MgRNhrJ2LuCAc9qrK1yJNUW+gN8yzA=";
+   };
+ 
+   propagatedBuildInputs = [ future lxml ];
