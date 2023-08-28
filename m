@@ -1,15 +1,27 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: quarto for darwin
-Date: Mon, 28 Aug 2023 14:15:38 +0000
-Message-ID: <251957.c1695780015@nixpkgs.nixlore.dev>
-In-Reply-To: <251957@nixpkgs.nixlore.dev>
-References: <251957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.flet: fix out of the box experience
+Date: Mon, 28 Aug 2023 14:15:42 +0000
+Message-ID: <251877.rc1307486305@nixpkgs.nixlore.dev>
+In-Reply-To: <251877.patch.555019e17879@nixpkgs.nixlore.dev>
+References: <251877@nixpkgs.nixlore.dev> <251877.patch.555019e17879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251957#issuecomment-1695780015
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251877#discussion_r1307486305
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to rewrite the expression using if then else statements like this: https://github.com/b-rodrigues/nixpkgs/blob/172179f33d05bf85a2141280df2dc7be3f8489eb/pkgs/development/libraries/quarto/default.nix#L27 but this fails with `error syntax error, unexpected ID, expecting ":" or "@"`.
+> diff --git a/pkgs/applications/misc/flet-client-flutter/default.nix b/pkgs/applications/misc/flet-client-flutter/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "flet-dev";
+> +    repo = "flet";
+> +    rev = "v${version}";
+> +    hash = { # avoid stale hashes after a update
+> +      "0.7.4" = "sha256-HUT3+Pvys3VI5oHnCTe2JTUyusq8t2890cj2pbf3e6s=";
+> +    }.${version} or "sha256:${lib.fakeSha256}";
+
+Please don't, if this is an issue for you use something like `nix-update` that will properly update the version and hash at the same time.
