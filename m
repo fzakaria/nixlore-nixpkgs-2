@@ -1,18 +1,16 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] termusic: 0.7.10 -> 0.7.11
-Date: Sun, 27 Aug 2023 19:17:53 +0000
-Message-ID: <247425.c1694740854@nixpkgs.nixlore.dev>
-In-Reply-To: <247425@nixpkgs.nixlore.dev>
-References: <247425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jupyter-all: init a package to build all Jupyter kernels
+Date: Mon, 28 Aug 2023 11:07:12 +0000
+Message-ID: <247428.c1695499849@nixpkgs.nixlore.dev>
+In-Reply-To: <247428@nixpkgs.nixlore.dev>
+References: <247428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247425#issuecomment-1694740854
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247428#issuecomment-1695499849
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry for the late response. This is awesome work, @VuiMuich! Also, thank you to @ius and especially @drupol for helping with this. Thanks everyone, prost! :beers: 
-
-Much appreciated, it was a great experience for a first contribution on such a huge project!
-Prost 🍻
+I have no rights to merge this though.
+Maybe @tjni you have them right ?
