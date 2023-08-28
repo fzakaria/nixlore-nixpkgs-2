@@ -1,12 +1,12 @@
 From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Mon, 28 Aug 2023 12:33:37 +0000
-Message-ID: <218590.rc1307365944@nixpkgs.nixlore.dev>
+Date: Mon, 28 Aug 2023 12:54:07 +0000
+Message-ID: <218590.rc1307387590@nixpkgs.nixlore.dev>
 In-Reply-To: <218590.rc1306859067@nixpkgs.nixlore.dev>
 References: <218590@nixpkgs.nixlore.dev> <218590.rc1306859067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1307365944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1307387590
 X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "game-rs";
 > +    rev = "refs/tags/v${version}";
 
-i'll try this, sorry life got in way...
+since my cargo hash is different, could it be from using a different nixpkgs version?
