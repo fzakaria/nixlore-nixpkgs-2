@@ -1,40 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.rtmixer: 0.1.1 -> 0.1.4
-Date: Mon, 28 Aug 2023 02:09:46 +0000
-Message-ID: <251878.patch.ada3f0ffac55@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.sabctools: 7.0.2 -> 7.1.2
+Date: Mon, 28 Aug 2023 02:09:47 +0000
+Message-ID: <251878.patch.cd5311fd34eb@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/ada3f0ffac55c615b803d72ab0082d0619a29419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/cd5311fd34eb5c5886b810ff486708e28e03cd3f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rtmixer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sabctools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rtmixer/default.nix b/pkgs/development/python-modules/rtmixer/default.nix
-index 1d9b8114df7b3..361ba5e7fb56e 100644
---- a/pkgs/development/python-modules/rtmixer/default.nix
-+++ b/pkgs/development/python-modules/rtmixer/default.nix
-@@ -11,14 +11,14 @@
- 
+diff --git a/pkgs/development/python-modules/sabctools/default.nix b/pkgs/development/python-modules/sabctools/default.nix
+index ce536c90c3d6b..d20ea73186204 100644
+--- a/pkgs/development/python-modules/sabctools/default.nix
++++ b/pkgs/development/python-modules/sabctools/default.nix
+@@ -6,12 +6,12 @@
+ }:
  buildPythonPackage rec {
-   pname = "rtmixer";
--  version = "0.1.1";
-+  version = "0.1.4";
-   disabled = isPy27;
+   pname = "sabctools";
+-  version = "7.0.2"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
++  version = "7.1.2"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "spatialaudio";
-     repo = "python-rtmixer";
--    rev = version;
--    sha256 = "1bvgzzxiypvvb3qacbcry6761x9sk3dnx7jga7pli63f69vakg4y";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-S8aVfxoG0o5GarDX5ZIDQ3GKOT32NtttQJ449FI9Fy0=";
-     fetchSubmodules = true;
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AB5/McuOIDkhu7rtb3nFaqOTx3zwm92+3NEnH5HjzBo=";
++    hash = "sha256-wDgFXuxclmqMlRXyr9qpruJJcOXfOiOWTZXX53uYEB8=";
    };
  
+   pythonImportsCheck = ["sabctools"];
