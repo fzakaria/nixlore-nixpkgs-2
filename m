@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.unstructured-api-tools: 0.10.10 -> 0.10.11
-Date: Mon, 28 Aug 2023 05:36:33 +0000
-Message-ID: <251905.patch.7ee477e7b227@nixpkgs.nixlore.dev>
-In-Reply-To: <251905@nixpkgs.nixlore.dev>
-References: <251905@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_[23.05]_gnome.gnome-maps:_44.1_=E2=86=92_44.4?=
+Date: Mon, 28 Aug 2023 05:46:04 +0000
+Message-ID: <251617.merged.1693201564@nixpkgs.nixlore.dev>
+In-Reply-To: <251617@nixpkgs.nixlore.dev>
+References: <251617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251905/commits/7ee477e7b22704111bd942b394691c90c61e12fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251617
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/unstructured-api-tools/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/unstructured-api-tools/default.nix b/pkgs/development/python-modules/unstructured-api-tools/default.nix
-index 7b3b5c8983cd8..b3c904ba2f245 100644
---- a/pkgs/development/python-modules/unstructured-api-tools/default.nix
-+++ b/pkgs/development/python-modules/unstructured-api-tools/default.nix
-@@ -28,7 +28,7 @@
- , pytest-mock
- }:
- let
--  version = "0.10.10";
-+  version = "0.10.11";
- in
- buildPythonPackage {
-   pname = "unstructured-api-tools";
-@@ -40,8 +40,8 @@ buildPythonPackage {
-   src = fetchFromGitHub {
-     owner = "Unstructured-IO";
-     repo = "unstructured-api-tools";
--    rev = version;
--    hash = "sha256-CJ5bsII24hw03JN4+8VywYRYCsnMlYHjmaIIn0zttIs=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-t1fK40ayR2bxc1iMIwvn/OHuyVlR98Gq+NpIhOmaP+4=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into release-23.05 as c233b0cd2b0d2ec9c4ebc0b50273d6f12320b715.
