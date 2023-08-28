@@ -1,15 +1,20 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.commoncode: 31.0.2 -> 31.0.3
-Date: Mon, 28 Aug 2023 19:46:24 +0000
-Message-ID: <252020.merged.1693251984@nixpkgs.nixlore.dev>
-In-Reply-To: <252020@nixpkgs.nixlore.dev>
-References: <252020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimme-aws-creds: 2.7.1 -> 2.7.2
+Date: Mon, 28 Aug 2023 19:46:38 +0000
+Message-ID: <252018.c1696292651@nixpkgs.nixlore.dev>
+In-Reply-To: <252018@nixpkgs.nixlore.dev>
+References: <252018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252018#issuecomment-1696292651
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9da0d092e401075395686090e6643c7ff9c731a8.
+Result of `nixpkgs-review pr 252018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- gimme-aws-creds
+- gimme-aws-creds.dist
