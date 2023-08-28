@@ -1,19 +1,29 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] insync: fix bwrap namespaces
-Date: Mon, 28 Aug 2023 06:38:43 +0000
-Message-ID: <251909.r1597569235@nixpkgs.nixlore.dev>
-In-Reply-To: <251909@nixpkgs.nixlore.dev>
-References: <251909@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_armcord_3.2.3_=E2=86=92_3.2.4?=
+Date: Mon, 28 Aug 2023 06:43:13 +0000
+Message-ID: <251917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251909#pullrequestreview-1597569235
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251917
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: armcord
+- Latest released version: 3.2.4
 
-It should qualify for backport since it's a usability bug fix.
+- Current version on the unstable channel: 3.2.3
+- Current version on the stable/release channel: 3.2.3
 
-Reviewed-by: hellwolf <hellwolf@users.noreply.github.com>
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@wrmilling
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251917
