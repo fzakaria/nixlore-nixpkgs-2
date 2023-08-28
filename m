@@ -1,37 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.types-typed-ast: 1.5.8.6 -> 1.5.8.7
-Date: Mon, 28 Aug 2023 02:11:13 +0000
-Message-ID: <251878.patch.e770ad06c344@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.tzdata: 2022.7 -> 2023.3
+Date: Mon, 28 Aug 2023 02:11:14 +0000
+Message-ID: <251878.patch.43c6d611f3d1@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/e770ad06c344a045a0b794496a6fb5d329c64ef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/43c6d611f3d197f067ca361d22e8a2d4242a1bf4
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-typed-ast/default.nix | 4 ++--
+ pkgs/development/python-modules/tzdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-typed-ast/default.nix b/pkgs/development/python-modules/types-typed-ast/default.nix
-index ad4207769a1d4..32671d5846416 100644
---- a/pkgs/development/python-modules/types-typed-ast/default.nix
-+++ b/pkgs/development/python-modules/types-typed-ast/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
+index 8790249579378..91bbc854a26df 100644
+--- a/pkgs/development/python-modules/tzdata/default.nix
++++ b/pkgs/development/python-modules/tzdata/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "types-typed-ast";
--  version = "1.5.8.6";
-+  version = "1.5.8.7";
-   format = "setuptools";
+   pname = "tzdata";
+-  version = "2022.7";
++  version = "2023.3";
+   format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-lUO1hj25e0EqKx1fQHyQgzY2WgutME1k6DKKdp9IwjA=";
-+    hash = "sha256-93lfb51ZezUhIxQEC5k/ZhO1HYFzjtzjweOj6e9lUSQ=";
+-    hash = "sha256-/l+Gbt3YuW6fy6l4+OUDyQmxnqfv2hHlLjlJS606e/o=";
++    hash = "sha256-Ee8eCOVKyw1Plb2xvgXaZZZz3krL0hv5xp6UzF6Qejo=";
    };
  
-   # Module doesn't have tests
+   nativeBuildInputs = [
