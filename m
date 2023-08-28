@@ -1,49 +1,65 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/69] python310Packages.pytest-check: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:45 +0000
-Message-ID: <251880.patch.194f44d5fa4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/69] python310Packages.pytest-cid: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:46 +0000
+Message-ID: <251880.patch.4d1c786f7a76@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/194f44d5fa4ec06d77523ef2f59a2cdf502c6e64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/4d1c786f7a7683de4f5346e94f35a5e3e3930ec4
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-check/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/pytest-cid/default.nix       | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pytest-check/default.nix b/pkgs/development/python-modules/pytest-check/default.nix
-index dbbf42c9b6a0a..91e0a88775b99 100644
---- a/pkgs/development/python-modules/pytest-check/default.nix
-+++ b/pkgs/development/python-modules/pytest-check/default.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/development/python-modules/pytest-cid/default.nix b/pkgs/development/python-modules/pytest-cid/default.nix
+index c46d4409a4e3d..0187eae8dbbc6 100644
+--- a/pkgs/development/python-modules/pytest-cid/default.nix
++++ b/pkgs/development/python-modules/pytest-cid/default.nix
+@@ -1,6 +1,8 @@
  { lib
+ , fetchFromGitHub
++, fetchpatch
  , buildPythonPackage
- , fetchPypi
 +, flit-core
- , pytest
+ , pythonOlder
+ , py-cid
  , pytestCheckHook
- }:
-@@ -8,13 +9,17 @@
+@@ -10,7 +12,7 @@
  buildPythonPackage rec {
-   pname = "pytest-check";
-   version = "2.1.4";
+   pname = "pytest-cid";
+   version = "1.1.1";
 -  format = "flit";
 +  format = "pyproject";
+   disabled = pythonOlder "3.5";
  
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-AbN/1wPaD6ZntwF68fBGDHRKhfHuh2de4+D5Ssw98XI=";
+   src = fetchFromGitHub {
+@@ -20,11 +22,24 @@ buildPythonPackage rec {
+     hash = "sha256-H2RtMGYWukowTTfqZSx+hikxzkqw1v5bA4AfZfiVl8U=";
    };
+ 
++  patches = [
++    # https://github.com/ntninja/pytest-cid/pull/2
++    (fetchpatch {
++      name = "replace-flit-with-flit-core.patch";
++      url = "https://github.com/ntninja/pytest-cid/commit/f4a24a28d7893d3a0232d7745f14282609120b14.patch";
++      hash = "sha256-1T+VsUXJ68YHTpxZYPcI2jfiRGoc/JBZwVEOm8ajvmE=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace "pytest >= 5.0, < 7.0" "pytest >= 5.0"
+   '';
  
 +  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-   buildInputs = [
-     pytest
+   propagatedBuildInputs = [
+     py-cid
    ];
