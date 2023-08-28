@@ -1,50 +1,49 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/69] python310Packages.pytest-celery: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:44 +0000
-Message-ID: <251880.patch.ad9895543de3@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/69] python310Packages.pytest-check: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:45 +0000
+Message-ID: <251880.patch.194f44d5fa4e@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/ad9895543de3d8d0ce48714d31f42d840b874f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/194f44d5fa4ec06d77523ef2f59a2cdf502c6e64
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-celery/default.nix        | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pytest-check/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pytest-celery/default.nix b/pkgs/development/python-modules/pytest-celery/default.nix
-index 2a6ad34d706ad..520ae01d55db5 100644
---- a/pkgs/development/python-modules/pytest-celery/default.nix
-+++ b/pkgs/development/python-modules/pytest-celery/default.nix
-@@ -1,10 +1,13 @@
--{ lib, buildPythonPackage, fetchFromGitHub }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
+diff --git a/pkgs/development/python-modules/pytest-check/default.nix b/pkgs/development/python-modules/pytest-check/default.nix
+index dbbf42c9b6a0a..91e0a88775b99 100644
+--- a/pkgs/development/python-modules/pytest-check/default.nix
++++ b/pkgs/development/python-modules/pytest-check/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
 +, flit-core
-+}:
- 
+ , pytest
+ , pytestCheckHook
+ }:
+@@ -8,13 +9,17 @@
  buildPythonPackage rec {
-   pname = "pytest-celery";
-   version = "0.1.0";
--
+   pname = "pytest-check";
+   version = "2.1.4";
 -  format = "flit";
 +  format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "celery";
-@@ -19,6 +22,10 @@ buildPythonPackage rec {
-       --replace '"celery >= 4.4.0"' ""
-   '';
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-AbN/1wPaD6ZntwF68fBGDHRKhfHuh2de4+D5Ssw98XI=";
+   };
  
 +  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-   # This package has nothing to test or import.
-   doCheck = false;
- 
+   buildInputs = [
+     pytest
+   ];
