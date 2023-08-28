@@ -1,44 +1,47 @@
-From: "lontivero" <lontivero@users.noreply.github.com>
+From: "Lucas Ontivero" <lucasontivero@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wasabiwallet: 2.0.3 -> 2.0.4
-Date: Mon, 28 Aug 2023 17:23:46 +0000
-Message-ID: <252009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wasabiwallet: 2.0.3 -> 2.0.4
+Date: Mon, 28 Aug 2023 17:23:47 +0000
+Message-ID: <252009.patch.582e30fb299b@nixpkgs.nixlore.dev>
+In-Reply-To: <252009@nixpkgs.nixlore.dev>
+References: <252009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252009/commits/582e30fb299b5fdf078db0a7029cb2e7261d0171
 X-GitHub-Login: lontivero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release note: https://github.com/zkSNACKs/WalletWasabi/releases/tag/v2.0.4
-
-I updated the version and I also included a new executable _Wasabi Daemon_ that is the headless Wasabi version which provides a RPC interface only.
-
-**Update**: I removed the dependency with dotnet runtime because wasabi is built with `--self-contained ` switch what means it _includes_ the runtime.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252009
-base-commit: 074dea1e11c459588b4da209cc487d57e1257539
+ pkgs/applications/blockchains/wasabiwallet/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/wasabiwallet/default.nix b/pkgs/applications/blockchains/wasabiwallet/default.nix
+index 72865deb116a5..6cb29b28a72fa 100644
+--- a/pkgs/applications/blockchains/wasabiwallet/default.nix
++++ b/pkgs/applications/blockchains/wasabiwallet/default.nix
+@@ -31,11 +31,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "wasabiwallet";
+-  version = "2.0.3";
++  version = "2.0.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/zkSNACKs/WalletWasabi/releases/download/v${version}/Wasabi-${version}.tar.gz";
+-    sha256 = "sha256-RlWaeOK6XqxyCIQQp1/X6iG9t7f3ER5K+S3ZvPg6wBg=";
++    sha256 = "sha256-VYyf9rKBRPpnxuaeO6aAq7cQwDfBRLRbH4SlPS+bxFQ=";
+   };
+ 
+   dontBuild = true;
+@@ -62,6 +62,10 @@ stdenv.mkDerivation rec {
+       --add-flags "$out/opt/${pname}/WalletWasabi.Fluent.Desktop.dll" \
+       --suffix "LD_LIBRARY_PATH" : "${lib.makeLibraryPath runtimeLibs}"
+ 
++    makeWrapper "${dotnet-runtime}/bin/dotnet" "$out/bin/${pname}d" \
++      --add-flags "$out/opt/${pname}/WalletWasabi.Daemon.dll" \
++      --suffix "LD_LIBRARY_PATH" : "${lib.makeLibraryPath runtimeLibs}"
++
+     cp -v $desktopItem/share/applications/* $out/share/applications
+   '';
+ 
