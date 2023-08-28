@@ -1,38 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.scikit-bio: 0.5.8 -> 0.5.9
-Date: Mon, 28 Aug 2023 02:09:50 +0000
-Message-ID: <251878.patch.5572b4f2371a@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.scikit-misc: 0.2.0 -> 0.3.0
+Date: Mon, 28 Aug 2023 02:09:51 +0000
+Message-ID: <251878.patch.0e1bea29dc97@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/5572b4f2371afbca80572bd42d090aa7eb86e0ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/0e1bea29dc970e5912159f001657d505d972d594
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scikit-bio/default.nix | 4 ++--
+ pkgs/development/python-modules/scikit-misc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-bio/default.nix b/pkgs/development/python-modules/scikit-bio/default.nix
-index 2c4920cf4c15d..a1b355f1b8324 100644
---- a/pkgs/development/python-modules/scikit-bio/default.nix
-+++ b/pkgs/development/python-modules/scikit-bio/default.nix
-@@ -20,13 +20,13 @@
- }:
+diff --git a/pkgs/development/python-modules/scikit-misc/default.nix b/pkgs/development/python-modules/scikit-misc/default.nix
+index 2cb24d76b2b9a..2a988049f4479 100644
+--- a/pkgs/development/python-modules/scikit-misc/default.nix
++++ b/pkgs/development/python-modules/scikit-misc/default.nix
+@@ -14,13 +14,13 @@
  
  buildPythonPackage rec {
--  version = "0.5.8";
-+  version = "0.5.9";
-   pname = "scikit-bio";
-   disabled = !isPy3k;
+   pname = "scikit-misc";
+-  version = "0.2.0";
++  version = "0.3.0";
+   format = "pyproject";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-1VqDw+XyyhEydE4UCSM/th2a8MWpXet7KR5uNAcSuGs=";
-+    hash = "sha256-euBE3IvuIxkAJIrcOoZZB352FA1WrJ9CvQH7eYEBSRA=";
+     pname = "scikit_misc";
+     inherit version;
+-    hash = "sha256-rBTdTpNeRC/DSrHFg7ZhHUYD0G9IgoqFx+A+LCxYK7w=";
++    hash = "sha256-mom0Ch+b3bViErh9ueVYiGfVz5SQUSqCCcGsBJ7+Nrg=";
    };
  
-   nativeBuildInputs = [ cython ];
+   postPatch = ''
