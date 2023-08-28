@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pydaikin: 2.10.5 -> 2.11.0
-Date: Mon, 28 Aug 2023 20:19:27 +0000
-Message-ID: <252035.c1696355905@nixpkgs.nixlore.dev>
-In-Reply-To: <252035@nixpkgs.nixlore.dev>
-References: <252035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: add missing setuptools dependency
+Date: Mon, 28 Aug 2023 20:24:55 +0000
+Message-ID: <251648.merged.1693254295@nixpkgs.nixlore.dev>
+In-Reply-To: <251648@nixpkgs.nixlore.dev>
+References: <251648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252035#issuecomment-1696355905
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251648
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.daikin
-- python310Packages.pydaikin
-- python310Packages.pydaikin.dist
-- python311Packages.pydaikin
-- python311Packages.pydaikin.dist
+Merged into master as 9ebe1cdae44568b788ed8d323b7eb141cdfe6ccf.
