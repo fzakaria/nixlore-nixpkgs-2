@@ -1,44 +1,43 @@
-From: "MaxHearnden" <maxoscarhearnden@gmail.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad: use $NIX_BUILD_TOP for build directory
-Date: Mon, 28 Aug 2023 22:01:54 +0000
-Message-ID: <252046.patch.fd2cba036cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <252046@nixpkgs.nixlore.dev>
-References: <252046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Rstudio 2023 09 0 463
+Date: Mon, 28 Aug 2023 22:03:08 +0000
+Message-ID: <252047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252046/commits/fd2cba036cdc868521d791ddf11ccf0e01c5ec6b
-X-GitHub-Login: MaxHearnden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The preCheck step would add /build/go/bin to PATH which is incorrect
-when the build directory is somewhere else (e.g. on most mac systems)
+## Update and fix RStudio
 
-fixes https://github.com/NixOS/nixpkgs/issues/251885
+- Fixed plotting issue
+- Added quarto support
+- Upgraded to current version (2023.09.0+463 "Desert Sunflower")
+
+Fixes https://github.com/NixOS/nixpkgs/issues/237878 https://github.com/NixOS/nixpkgs/issues/194071, maybe more
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/cluster/nomad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index abe2e6ee7fe06..c1666e2f8002a 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -82,7 +82,7 @@ rec {
-     vendorSha256 = "sha256-y3WiQuoQn6SdwTgtPWuB6EBtsJC+YleQPzownZQNkno=";
-     passthru.tests.nomad = nixosTests.nomad;
-     preCheck = ''
--      export PATH="$PATH:/build/go/bin"
-+      export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
-     '';
-   };
- 
-@@ -93,7 +93,7 @@ rec {
-     vendorSha256 = "sha256-Y3O7ADzZPlLWFbXSYBcI6b5MAhMD0UnkhQxO9VJMpOY=";
-     passthru.tests.nomad = nixosTests.nomad;
-     preCheck = ''
--      export PATH="$PATH:/build/go/bin"
-+      export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
-     '';
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/252047
+base-commit: d442f8a3fc9d2f27542f0d21095d411c7e9d595f
