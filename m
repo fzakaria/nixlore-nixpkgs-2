@@ -1,40 +1,40 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] olive-editor: 2023-03-20 -> 2023-06-12
-Date: Mon, 28 Aug 2023 00:56:14 +0000
-Message-ID: <251871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] olive-editor: 2023-03-20 -> 2023-06-12
+Date: Mon, 28 Aug 2023 00:56:15 +0000
+Message-ID: <251871.patch.ff95916d5571@nixpkgs.nixlore.dev>
+In-Reply-To: <251871@nixpkgs.nixlore.dev>
+References: <251871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251871/commits/ff95916d557168863f4b2bd67ca44ca1ddb72470
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates the olive video editor to the latest master commit, since they aren't making regular releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251871
-base-commit: a15b94ff606fab72e519a0662e46bbf38d249735
+ pkgs/applications/video/olive-editor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/olive-editor/default.nix b/pkgs/applications/video/olive-editor/default.nix
+index fed5ec99ab009..419876236f783 100644
+--- a/pkgs/applications/video/olive-editor/default.nix
++++ b/pkgs/applications/video/olive-editor/default.nix
+@@ -20,14 +20,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "olive-editor";
+-  version = "unstable-2023-03-20";
++  version = "unstable-2023-06-12";
+ 
+   src = fetchFromGitHub {
+     fetchSubmodules = true;
+     owner = "olive-editor";
+     repo = "olive";
+-    rev = "8ca16723613517c41304de318169d27c571b90af";
+-    sha256 = "sha256-lL90+8L7J7pjvhbqfeIVF0WKgl6qQzNun8pL9YPL5Is=";
++    rev = "2036fffffd0e24b7458e724b9084ae99c9507c64";
++    sha256 = "sha256-qee9/WTvTy5jWLowvZJOwAjrqznRhJR+u9dYsnCN/Qs=";
+   };
+ 
+   cmakeFlags = [
