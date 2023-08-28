@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.homematicip: 1.0.14 -> 1.0.15
-Date: Mon, 28 Aug 2023 18:36:30 +0000
-Message-ID: <252022.patch.14aa0299977f@nixpkgs.nixlore.dev>
-In-Reply-To: <252022@nixpkgs.nixlore.dev>
-References: <252022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.37.2 -> 0.38.0
+Date: Mon, 28 Aug 2023 18:36:47 +0000
+Message-ID: <251951.merged.1693247807@nixpkgs.nixlore.dev>
+In-Reply-To: <251951@nixpkgs.nixlore.dev>
+References: <251951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252022/commits/14aa0299977f7bfe84a4969526f4df138d30d543
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251951
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hahn-th/homematicip-rest-api/compare/refs/tags/1.0.14...1.0.15
-
-Changelog: https://github.com/hahn-th/homematicip-rest-api/releases/tag/1.0.15
----
- pkgs/development/python-modules/homematicip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
-index 2f384ab5c078c..2cdb4b76df25f 100644
---- a/pkgs/development/python-modules/homematicip/default.nix
-+++ b/pkgs/development/python-modules/homematicip/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "homematicip";
--  version = "1.0.14";
-+  version = "1.0.15";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "hahn-th";
-     repo = "homematicip-rest-api";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2tJoIknqcwEvX2mQsrSEEh45pEMpNfeefuXVKSJTwig=";
-+    hash = "sha256-wetkcHtm5O6mxhyU3/E4yrv6UGHAdKUlae2wJdCXtJI=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 23633f0a6553079d4c381a7163d22e4187467301.
