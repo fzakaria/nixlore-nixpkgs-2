@@ -1,17 +1,15 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/restic: add wrapper scripts that set parameters for backup
-Date: Mon, 28 Aug 2023 15:26:43 +0000
-Message-ID: <251062.r1598532824@nixpkgs.nixlore.dev>
-In-Reply-To: <251062@nixpkgs.nixlore.dev>
-References: <251062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Hardened kernels for 2023-08-25
+Date: Mon, 28 Aug 2023 15:45:47 +0000
+Message-ID: <251433.closed.1693237547@nixpkgs.nixlore.dev>
+In-Reply-To: <251433@nixpkgs.nixlore.dev>
+References: <251433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251062#pullrequestreview-1598532824
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251433
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MinerSebas <MinerSebas@users.noreply.github.com>
+Closed without merging.
