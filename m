@@ -1,41 +1,40 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] texlive.bin.core: remove disabled libraries and packages from the source tree
-Date: Mon, 28 Aug 2023 17:43:33 +0000
-Message-ID: <252012.patch.4fcb32e474d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] texlive.bin.core: do not run and then undo texlinks
+Date: Mon, 28 Aug 2023 17:43:34 +0000
+Message-ID: <252012.patch.e27c4d3aa29a@nixpkgs.nixlore.dev>
 In-Reply-To: <252012@nixpkgs.nixlore.dev>
 References: <252012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012/commits/4fcb32e474d82de3df6362cdcd41a8c1c4f84529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012/commits/e27c4d3aa29a5ded1ed397cebf2950d376d96b22
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 7bed0175b5dd7..20b50590378cd 100644
+index 20b50590378cd..ff4adcb78d283 100644
 --- a/pkgs/tools/typesetting/tex/texlive/bin.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -151,7 +151,9 @@ core = stdenv.mkDerivation rec {
+@@ -176,15 +176,11 @@ core = stdenv.mkDerivation rec {
+   doCheck = false; # triptest fails, likely due to missing TEXMF tree
+   preCheck = "patchShebangs ../texk/web2c";
  
-   preConfigure = ''
-     rm -r libs/{cairo,freetype2,gd,gmp,graphite2,harfbuzz,icu,libpaper,libpng} \
--      libs/{lua53,luajit,mpfr,pixman,zlib,zziplib}
-+      libs/{lua53,luajit,mpfr,pixman,pplib,teckit,zlib,zziplib} \
-+      texk/{bibtex-x,chktex,dvipng,dvisvgm,upmendex,xdvik} \
-+      utils/{asymptote,texdoctk,xindy,xpdfopen}
-     mkdir WorkDir
-     cd WorkDir
-   '';
-@@ -185,7 +187,6 @@ core = stdenv.mkDerivation rec {
-   '' + /* remove redundant texmf-dist (content provided by TeX Live packages) */
+-  installTargets = [ "install" "texlinks" ];
++  installTargets = [ "install" ];
+ 
+   # TODO: perhaps improve texmf.cnf search locations
+   postInstall =
+-    /* links format -> engine will be regenerated in texlive.combine
+-       note: for unlinking, the texlinks patch is irrelevant, so we use
+-       the included texlinks.sh to avoid the dependency on bin.texlinks */ ''
+-    PATH="$out/bin:$PATH" sh ../texk/texlive/linked_scripts/texlive-extra/texlinks.sh --cnffile "../texk/texlive/tl_support/fmtutil.cnf" --unlink "$out/bin"
+-  '' + /* remove redundant texmf-dist (content provided by TeX Live packages) */
++       /* remove redundant texmf-dist (content provided by TeX Live packages) */
    ''
      rm -fr "$out"/share/texmf-dist
--    rm "$out"/bin/texdoctk # installed even with --disable-linked-scripts
    '' + /* install himktables in separate output for use in cross compilation */ ''
-      mkdir -p $dev/bin
-      cp texk/web2c/.libs/himktables $dev/bin/himktables
