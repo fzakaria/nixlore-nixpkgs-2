@@ -1,47 +1,46 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] apache-airflow: 2.6.2 -> 2.7.0
-Date: Mon, 28 Aug 2023 16:40:14 +0000
-Message-ID: <252005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] apache-airflow: fixes to update scripts
+Date: Mon, 28 Aug 2023 16:40:15 +0000
+Message-ID: <252005.patch.42615694121a@nixpkgs.nixlore.dev>
+In-Reply-To: <252005@nixpkgs.nixlore.dev>
+References: <252005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252005/commits/42615694121a20c57a183aff105af47453aadb77
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2023-36543
-https://nvd.nist.gov/vuln/detail/CVE-2023-35908
-https://nvd.nist.gov/vuln/detail/CVE-2023-22888
-https://nvd.nist.gov/vuln/detail/CVE-2023-22887
-https://nvd.nist.gov/vuln/detail/CVE-2022-46651
-https://nvd.nist.gov/vuln/detail/CVE-2023-37379
-
-Plus a number of provider vulnerabilties.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+adapt to package's new location
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252005
-base-commit: efed6046cf64a6c64d0f62ff38840a238e882adc
+ pkgs/servers/apache-airflow/python-package.nix  | 2 +-
+ pkgs/servers/apache-airflow/update-providers.py | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/apache-airflow/python-package.nix b/pkgs/servers/apache-airflow/python-package.nix
+index 49b29495197a4..e15685e2f8a65 100644
+--- a/pkgs/servers/apache-airflow/python-package.nix
++++ b/pkgs/servers/apache-airflow/python-package.nix
+@@ -288,7 +288,7 @@ buildPythonPackage rec {
+     update-source-version ${pname} "$new_version"
+ 
+     # Update frontend
+-    cd ./pkgs/development/python-modules/apache-airflow
++    cd ./pkgs/servers/apache-airflow
+     curl -O https://raw.githubusercontent.com/apache/airflow/$new_version/airflow/www/yarn.lock
+     curl -O https://raw.githubusercontent.com/apache/airflow/$new_version/airflow/www/package.json
+     yarn2nix > yarn.nix
+diff --git a/pkgs/servers/apache-airflow/update-providers.py b/pkgs/servers/apache-airflow/update-providers.py
+index 16adc8f41ffc2..bf5fe3d1dc4f2 100755
+--- a/pkgs/servers/apache-airflow/update-providers.py
++++ b/pkgs/servers/apache-airflow/update-providers.py
+@@ -46,7 +46,7 @@ def get_file_from_github(version: str, path: str):
+ 
+ 
+ def repository_root() -> Path:
+-    return Path(os.path.dirname(sys.argv[0])) / "../../../.."
++    return Path(os.path.dirname(sys.argv[0])) / "../../.."
+ 
+ 
+ def dump_packages() -> Dict[str, Dict[str, str]]:
