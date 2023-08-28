@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah: 1.31.2 -> 1.31.3
-Date: Mon, 28 Aug 2023 23:46:17 +0000
-Message-ID: <251921.merged.1693266377@nixpkgs.nixlore.dev>
-In-Reply-To: <251921@nixpkgs.nixlore.dev>
-References: <251921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-edit: 0.12.0 -> 0.12.1
+Date: Mon, 28 Aug 2023 23:48:19 +0000
+Message-ID: <252027.r1599272332@nixpkgs.nixlore.dev>
+In-Reply-To: <252027@nixpkgs.nixlore.dev>
+References: <252027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251921
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252027#pullrequestreview-1599272332
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed8dfb2d1284da7aeead9cb53fb611894a3cd0fd.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
