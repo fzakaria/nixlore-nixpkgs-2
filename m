@@ -1,60 +1,44 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/69] cambrinary: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:08 +0000
-Message-ID: <251880.patch.7cba60734255@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/69] offpunk: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:09 +0000
+Message-ID: <251880.patch.de628172a70f@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/7cba607342553945cb4be71e82a098466840a9a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/de628172a70f06bc9a9efee6885ededadcd3f651
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cambrinary/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/offpunk/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/cambrinary/default.nix b/pkgs/applications/misc/cambrinary/default.nix
-index 67e325cbce029..e3bb8ca42d242 100644
---- a/pkgs/applications/misc/cambrinary/default.nix
-+++ b/pkgs/applications/misc/cambrinary/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildPythonApplication
- , fetchFromGitHub
-+, fetchpatch
-+, flit-core
- , aiohttp
- , beautifulsoup4
- }:
-@@ -8,7 +10,7 @@
- buildPythonApplication rec {
-   pname = "cambrinary";
-   version = "unstable-2023-07-16";
+diff --git a/pkgs/applications/networking/browsers/offpunk/default.nix b/pkgs/applications/networking/browsers/offpunk/default.nix
+index 7adb6a1130f53..0bccc1f459be7 100644
+--- a/pkgs/applications/networking/browsers/offpunk/default.nix
++++ b/pkgs/applications/networking/browsers/offpunk/default.nix
+@@ -32,7 +32,7 @@ in
+ python3Packages.buildPythonPackage rec {
+   pname = "offpunk";
+   version = "1.10";
 -  format = "flit";
 +  format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "xueyuanl";
-@@ -17,6 +19,19 @@ buildPythonApplication rec {
-     hash = "sha256-wDcvpKAY/6lBjO5h3qKH3+Y2G2gm7spcKCXFMt/bAtE=";
+   disabled = python3Packages.pythonOlder "3.7";
+ 
+@@ -43,7 +43,11 @@ python3Packages.buildPythonPackage rec {
+     hash = "sha256-+jGKPPnKZHn+l6VAwuae6kICwR7ymkYJjsM2OHQAEmU=";
    };
  
-+  patches = [
-+    # https://github.com/xueyuanl/cambrinary/pull/21
-+    (fetchpatch {
-+      name = "replace-flit-with-flit-core.patch";
-+      url = "https://github.com/xueyuanl/cambrinary/commit/99a9677d0e6d817c2aae80dd6d71a9a0ad7748c7.patch";
-+      hash = "sha256-w7j9y12CL0FBFkNCWGxl7A8ZiTgPMNUn+SnRTIjefog=";
-+    })
-+  ];
-+
+-  nativeBuildInputs = [ installShellFiles ];
 +  nativeBuildInputs = [
-+    flit-core
++    installShellFiles
++    python3Packages.flit-core
 +  ];
 +
-   propagatedBuildInputs = [
-     aiohttp
-     beautifulsoup4
+   propagatedBuildInputs = otherDependencies ++ pythonDependencies;
+ 
+   postInstall = ''
