@@ -1,13 +1,13 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] texlive: transform into overridable scope and extract generic interface
-Date: Mon, 28 Aug 2023 22:37:43 +0000
-Message-ID: <250626.rc1308024655@nixpkgs.nixlore.dev>
+Date: Mon, 28 Aug 2023 23:05:22 +0000
+Message-ID: <250626.rc1308038999@nixpkgs.nixlore.dev>
 In-Reply-To: <250626.rc1307742224@nixpkgs.nixlore.dev>
 References: <250626@nixpkgs.nixlore.dev> <250626.rc1307742224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250626#discussion_r1308024655
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250626#discussion_r1308038999
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +, ghostscript_headless, harfbuzz
 > +, tlpdb, tlpdbxzHash, src, version, mirrors, useFixedHashes ? true, fixedHashes ? {}
 
-> What would be the use case? texlive.tlpdb.xz is an index of a TeX Live archive which must live in the same tree as the packages, if it is local, the assumption is that the packages are local as well (e.g. that's how tlmgr works).
+> if we want `withRepos` to essentially `texlive.override { extraRepos = ... }`, it needs “outside access“ to texlive as the override is not available inside the scope.
 
-The use case I had in mind is "I want to change a lot of stuff and think changing the tlpdb is easier than fiddling around with the tlpdb overrides", but "a lot of stuff" is severely limited if one cannot change the actual package sources that are referenced. So not supporting this after all might be fine after all. Or checking `tlpdb.passthru.urls` first and only using `tlpdb.urls` if it doesn't exist to allow the user to supply any `tlpdbxz`/`url` combination, regardless of whether that makes sense or not.
+I guess in my mind there should be a function `makeTeXScope` which takes a repo and generate the attribute set, which is easy to make overrideable in this way. In practice I think `withRepos` would fit into the `applyOverScope` wrapper so we don't need additional code.
 
-The more I think about it, the more I like your proposal :+1:
+The advantage of the `withPackages`, `withRepos` aliases is that they can be made composable. At least I have written `withPackages` so that it adds packages instead of overriding them. But that's an implementation detail, first we have to agree on what a repo is!
+
+> Or checking `tlpdb.passthru.urls` first and only using `tlpdb.urls` if it doesn't exist to allow the user to supply any `tlpdbxz`/`url` combination,
+
+Right, let's take my proposal as a default behaviour but with an obvious override (`passthru.mirrors` though, lest we encourage people to break `find-tarballs.nix`!).
