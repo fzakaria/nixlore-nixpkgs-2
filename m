@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.tiledb: 0.20.0 -> 0.23.0
-Date: Mon, 28 Aug 2023 02:10:50 +0000
-Message-ID: <251878.patch.6e0b5bbb83c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.timm: 0.9.2 -> 0.9.7
+Date: Mon, 28 Aug 2023 02:10:51 +0000
+Message-ID: <251878.patch.bb55a99c185a@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/6e0b5bbb83c3e5ee0ff8dd51fa18857a689dc6c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/bb55a99c185a3dbe1e032f705ae68755ca4dbc0b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tiledb/default.nix | 4 ++--
+ pkgs/development/python-modules/timm/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tiledb/default.nix b/pkgs/development/python-modules/tiledb/default.nix
-index 34597923f3be2..516a22f44ccef 100644
---- a/pkgs/development/python-modules/tiledb/default.nix
-+++ b/pkgs/development/python-modules/tiledb/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/timm/default.nix b/pkgs/development/python-modules/timm/default.nix
+index e67ed91c135fd..63f32e9563cd0 100644
+--- a/pkgs/development/python-modules/timm/default.nix
++++ b/pkgs/development/python-modules/timm/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "tiledb";
--  version = "0.20.0";
-+  version = "0.23.0";
+   pname = "timm";
+-  version = "0.9.2";
++  version = "0.9.7";
    format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "TileDB-Inc";
-     repo = "TileDB-Py";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Be83b9JVxGxPYoOfqTfVm7qAjZD7cfH5BG6tbSHXhIQ=";
-+    hash = "sha256-QxqUYu8y+k5SLRFtxpcs57gnAHgXIre0smURlqUzC1s=";
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "huggingface";
+     repo = "pytorch-image-models";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gYrc8ds6urZvwDsTnzPjxjSTiAGzUD3RlCf0wogCrDI=";
++    hash = "sha256-poLyhwdpZpSH0w95Uj5n/fRoMe7fK0auMDWUna1d6/U=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
