@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.scikit-survival: 0.20.0 -> 0.21.0
-Date: Mon, 28 Aug 2023 02:09:53 +0000
-Message-ID: <251878.patch.4a0b4ffced45@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.screenlogicpy: 0.8.2 -> 0.9.1
+Date: Mon, 28 Aug 2023 02:09:54 +0000
+Message-ID: <251878.patch.7410aaaa0bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/4a0b4ffced45375e619fd4141ce588b10166abda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/7410aaaa0bd98d6107a6f5f2e2f6aac327fce595
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/scikit-survival/default.nix | 4 ++--
+ pkgs/development/python-modules/screenlogicpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
-index 7e2b8bf8bfd9c..b2c4218e5f33a 100644
---- a/pkgs/development/python-modules/scikit-survival/default.nix
-+++ b/pkgs/development/python-modules/scikit-survival/default.nix
-@@ -17,12 +17,12 @@
+diff --git a/pkgs/development/python-modules/screenlogicpy/default.nix b/pkgs/development/python-modules/screenlogicpy/default.nix
+index 7ed829df16794..fef2b05f9e8cf 100644
+--- a/pkgs/development/python-modules/screenlogicpy/default.nix
++++ b/pkgs/development/python-modules/screenlogicpy/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "scikit-survival";
--  version = "0.20.0";
-+  version = "0.21.0";
+   pname = "screenlogicpy";
+-  version = "0.8.2";
++  version = "0.9.1";
    format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-24+8Sociq6u3KnoGSdV5Od5t/OT1uPkv19i3p5ezLjw=";
-+    hash = "sha256-rcdEtlmD3O2BQuwxRlOJ/HOEBdWJBRJR5UR6rZoeArw=";
+   disabled = pythonOlder "3.6";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "dieselrabbit";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7w2cg+LfL3w2Xxf8s7lFxE/HkqZ6RBYp8LkZTOwgK+I=";
++    hash = "sha256-bBdOaAr9VH7UeY/UdeKS9oOevJwW2HChJiTGCNbbikM=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
