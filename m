@@ -1,19 +1,29 @@
-From: "ymarkus" <ymarkus@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rpi-imager: 1.7.4 -> 1.7.5
-Date: Mon, 28 Aug 2023 12:54:37 +0000
-Message-ID: <250972.r1598237072@nixpkgs.nixlore.dev>
-In-Reply-To: <250972@nixpkgs.nixlore.dev>
-References: <250972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.apkit: init at unstable 2022-08-23
+Date: Mon, 28 Aug 2023 13:17:36 +0000
+Message-ID: <250942.rc1307414208@nixpkgs.nixlore.dev>
+In-Reply-To: <250942.patch.9836685e51be@nixpkgs.nixlore.dev>
+References: <250942@nixpkgs.nixlore.dev> <250942.patch.9836685e51be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250972#pullrequestreview-1598237072
-X-GitHub-Login: ymarkus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250942#discussion_r1307414208
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/apkit/default.nix b/pkgs/development/python-modules/apkit/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  pythonImportsCheck = [ "apkit" ];
+> +
+> +  # This package has no tests
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Audio processing toolkit";
+> +    homepage = "https://github.com/idiap/apkit";
 
-LGTM. Runs fine. Thanks for your work!
-
-Reviewed-by: ymarkus <ymarkus@users.noreply.github.com>
+```suggestion
+    homepage = "https://github.com/hwp/apkit";
+```
