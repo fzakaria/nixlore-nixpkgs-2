@@ -1,27 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "maidado" <maidado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linux_6_5: init, stable/LTS kernels upgrade
-Date: Mon, 28 Aug 2023 09:33:23 +0000
-Message-ID: <251929.rc1307187703@nixpkgs.nixlore.dev>
-In-Reply-To: <251929.patch.4e4d4ed5c754@nixpkgs.nixlore.dev>
-References: <251929@nixpkgs.nixlore.dev> <251929.patch.4e4d4ed5c754@nixpkgs.nixlore.dev>
+Subject: Package request: zcfan
+Date: Mon, 28 Aug 2023 09:33:29 +0000
+Message-ID: <251935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251929#discussion_r1307187703
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251935
+X-GitHub-Login: maidado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-6.5.nix b/pkgs/os-specific/linux/kernel/linux-6.5.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +  modDirVersion = versions.pad 3 version;
-> +
-> +  # branchVersion needs to be x.y
-> +  extraMeta.branch = versions.majorMinor version;
-> +
-> +  src = fetchurl {
-> +    url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
-> +    hash = lib.fakeHash;
+**Project description**
 
-Missed this
+zcfan is a Zero-configuration fan control daemon for ThinkPads.
+
+**Metadata**
+
+* homepage URL: https://github.com/cdown/zcfan
+* source URL: https://github.com/cdown/zcfan
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251935
