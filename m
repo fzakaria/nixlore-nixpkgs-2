@@ -1,18 +1,27 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "samhh" <samhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixpkgs manual: python section: comments on setup hooks section
-Date: Mon, 28 Aug 2023 12:49:42 +0000
-Message-ID: <251965@nixpkgs.nixlore.dev>
+Subject: Package request: Wait4X
+Date: Mon, 28 Aug 2023 12:49:56 +0000
+Message-ID: <251966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251965
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251966
+X-GitHub-Login: samhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/d6d7259c5c982d6dec2a1a14a2c47cbe7dfa6d98/doc/languages-frameworks/python.section.md?plain=1#L445-L448
+**Project description**
 
-- Phrasing is ambiguous. Needs further clarification of which ones are set by default and which ones are not.
+Wait4X allows you to wait for a port or a service to enter the requested state. 
+
+**Metadata**
+
+* homepage URL: https://wait4x.dev/
+* source URL: https://github.com/atkrad/wait4x
+* license: Apache 2.0
+* platforms: Linux, Darwin
+
+The repo contains a flake as of: https://github.com/atkrad/wait4x/pull/188
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/251965
+GitHub: https://github.com/NixOS/nixpkgs/issues/251966
