@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: Respect NIXOS_OZONE_WL
-Date: Mon, 28 Aug 2023 02:40:19 +0000
-Message-ID: <250178.c1694919513@nixpkgs.nixlore.dev>
-In-Reply-To: <250178@nixpkgs.nixlore.dev>
-References: <250178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] global-platform-pro: 18.09.14 -> 20.01.23
+Date: Mon, 28 Aug 2023 06:11:21 +0000
+Message-ID: <250228.merged.1693203081@nixpkgs.nixlore.dev>
+In-Reply-To: <250228@nixpkgs.nixlore.dev>
+References: <250228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250178#issuecomment-1694919513
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250228
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2599
+Merged into master as 830612d1092173d91b135b2e911934863a205683.
