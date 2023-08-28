@@ -1,10 +1,12 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] containerlab: 0.44.2 -> 0.44.3
-Date: Mon, 28 Aug 2023 14:44:09 +0000
-Message-ID: <251983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] containerlab: 0.44.2 -> 0.44.3
+Date: Mon, 28 Aug 2023 14:44:10 +0000
+Message-ID: <251983.patch.e8efc18c45ea@nixpkgs.nixlore.dev>
+In-Reply-To: <251983@nixpkgs.nixlore.dev>
+References: <251983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251983/commits/e8efc18c45ea7fbab70c22c9988f14d2bef39103
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/srl-labs/containerlab/compare/v0.44.2...v0.44.3
 
 Changelog: https://github.com/srl-labs/containerlab/releases/tag/v0.44.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251983
-base-commit: 505dccf65eb04732c96f07a8f1231fe81613ce9b
+ pkgs/tools/networking/containerlab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/containerlab/default.nix b/pkgs/tools/networking/containerlab/default.nix
+index 51879351fd818..ca9b54c5135a9 100644
+--- a/pkgs/tools/networking/containerlab/default.nix
++++ b/pkgs/tools/networking/containerlab/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "containerlab";
+-  version = "0.44.2";
++  version = "0.44.3";
+ 
+   src = fetchFromGitHub {
+     owner = "srl-labs";
+     repo = "containerlab";
+     rev = "v${version}";
+-    hash = "sha256-W05FPyBAKnndrELXytrXzpfTcEtq3Q2RDvOQkKMpvwI=";
++    hash = "sha256-USQULAT1T40eyQHpU3YIdwl2PDG1IHm9ferXKsNVyLg=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
