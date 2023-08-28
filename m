@@ -1,19 +1,24 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/update-users-groups: fix cross compilation
-Date: Mon, 28 Aug 2023 02:24:11 +0000
-Message-ID: <251850.r1597361287@nixpkgs.nixlore.dev>
-In-Reply-To: <251850@nixpkgs.nixlore.dev>
-References: <251850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.flet: fix out of the box experience
+Date: Mon, 28 Aug 2023 02:27:23 +0000
+Message-ID: <251877.c1694908436@nixpkgs.nixlore.dev>
+In-Reply-To: <251877@nixpkgs.nixlore.dev>
+References: <251877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251850#pullrequestreview-1597361287
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251877#issuecomment-1694908436
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 251877` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This fixes building my cross-compiled NixOS systems. I also deployed this change to one of these systems without any problems, although I don't use the account expiration feature.
+  6 packages built:
 
-Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
+- flet-client-flutter
+- flet-client-flutter.debug
+- python310Packages.flet
+- python310Packages.flet.dist
+- python311Packages.flet
+- python311Packages.flet.dist
