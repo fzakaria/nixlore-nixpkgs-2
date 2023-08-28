@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimme-aws-creds: 2.7.1 -> 2.7.2
-Date: Mon, 28 Aug 2023 19:02:49 +0000
-Message-ID: <252018.r1598883109@nixpkgs.nixlore.dev>
-In-Reply-To: <252018@nixpkgs.nixlore.dev>
-References: <252018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convco: 0.4.1 -> 0.4.2
+Date: Mon, 28 Aug 2023 19:02:52 +0000
+Message-ID: <252017.r1598883176@nixpkgs.nixlore.dev>
+In-Reply-To: <252017@nixpkgs.nixlore.dev>
+References: <252017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252018#pullrequestreview-1598883109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252017#pullrequestreview-1598883176
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
