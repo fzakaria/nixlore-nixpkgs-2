@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/update-users-groups: fix cross compilation
-Date: Mon, 28 Aug 2023 09:18:19 +0000
-Message-ID: <251850.rc1307171495@nixpkgs.nixlore.dev>
-In-Reply-To: <251850.patch.79356d9c36f5@nixpkgs.nixlore.dev>
-References: <251850@nixpkgs.nixlore.dev> <251850.patch.79356d9c36f5@nixpkgs.nixlore.dev>
+Date: Mon, 28 Aug 2023 09:20:27 +0000
+Message-ID: <251850.rc1307173609@nixpkgs.nixlore.dev>
+In-Reply-To: <251850.rc1307171495@nixpkgs.nixlore.dev>
+References: <251850@nixpkgs.nixlore.dev> <251850.rc1307171495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251850#discussion_r1307171495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251850#discussion_r1307173609
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,12 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -        ${pkgs.perl.withPackages (p: [ p.FileSlurp p.JSON p.DateTime ])}/bin/perl \
 > +        ${pkgs.perl.withPackages (p: [ p.FileSlurp p.JSON p.TimePiece ])}/bin/perl \
 
-I don't even need a module for that, it's in core: https://perldoc.perl.org/Time::Piece
-
-```
-use Time::Piece;
-
-my $t = localtime;
-print "Time is $t\n";
-print "Year is ", $t->year, "\n";
+```suggestion
+        ${pkgs.perl.withPackages (p: [ p.FileSlurp p.JSON ])}/bin/perl \
 ```
