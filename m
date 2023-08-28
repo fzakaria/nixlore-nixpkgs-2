@@ -1,15 +1,19 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.logbook: 1.5.3 -> 1.6.0
-Date: Mon, 28 Aug 2023 08:47:14 +0000
-Message-ID: <251354.c1695292215@nixpkgs.nixlore.dev>
-In-Reply-To: <251354@nixpkgs.nixlore.dev>
-References: <251354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] emacs: fix load-path and native-comp-eln-load-path
+Date: Mon, 28 Aug 2023 10:54:44 +0000
+Message-ID: <251529.r1598058689@nixpkgs.nixlore.dev>
+In-Reply-To: <251529@nixpkgs.nixlore.dev>
+References: <251529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251354#issuecomment-1695292215
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251529#pullrequestreview-1598058689
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We probably need to relax this dependency in `dbt-core`. Maybe in `cobang` too?
+Approved.
+
+diff LGTM
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
