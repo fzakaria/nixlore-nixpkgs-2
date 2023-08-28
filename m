@@ -1,12 +1,12 @@
 From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] misc-gitology: Versions start with a digit
-Date: Mon, 28 Aug 2023 17:32:49 +0000
-Message-ID: <252010.patch.7c4d31d327f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] misc-gitology: Run preInstall/postInstall hooks
+Date: Mon, 28 Aug 2023 17:32:50 +0000
+Message-ID: <252010.patch.81909529585a@nixpkgs.nixlore.dev>
 In-Reply-To: <252010@nixpkgs.nixlore.dev>
 References: <252010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252010/commits/7c4d31d327f88f88258e69beaed6aec3c35b5d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252010/commits/81909529585a906d6495376dc1d991a11c6a1db1
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
- pkgs/by-name/mi/misc-gitology/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/mi/misc-gitology/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/mi/misc-gitology/package.nix b/pkgs/by-name/mi/misc-gitology/package.nix
-index c3365b575a8a6..0f13d229b2cf5 100644
+index 0f13d229b2cf5..a8d633d4874fe 100644
 --- a/pkgs/by-name/mi/misc-gitology/package.nix
 +++ b/pkgs/by-name/mi/misc-gitology/package.nix
-@@ -8,7 +8,7 @@
- }:
- stdenv.mkDerivation {
-   pname = "misc-gitology";
--  version = "unstable-2024-08-26";
-+  version = "0-unstable-2024-08-26";
+@@ -26,12 +26,14 @@ stdenv.mkDerivation {
+   ];
  
-   src = fetchFromGitHub {
-     owner = "da-x";
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     find . \
+       -type f \
+       -executable \
+       -maxdepth 1 \
+       -exec install --target-directory=$out/bin/ {} +
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
