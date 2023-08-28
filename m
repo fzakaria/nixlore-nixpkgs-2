@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] multiviewer-for-f1: 1.26.1 -> 1.26.2
-Date: Mon, 28 Aug 2023 00:18:59 +0000
-Message-ID: <251688.merged.1693181939@nixpkgs.nixlore.dev>
-In-Reply-To: <251688@nixpkgs.nixlore.dev>
-References: <251688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update references to imalison's github account
+Date: Mon, 28 Aug 2023 00:21:17 +0000
+Message-ID: <251867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251688
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251867
+X-GitHub-Login: colonelpanic8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as a29193f27408ac4a0311db389d3231cf9e1b7233.
+## Description of changes
+
+I changed the name of my github account. This change updates nixpkgs to reflect this where relevant.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251867
+base-commit: f0c82885eedea3ebf0c417e7b3ea92d834368e09
