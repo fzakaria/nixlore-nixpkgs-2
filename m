@@ -1,42 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.sphinxcontrib-youtube: 1.2.0 -> 1.3.0
-Date: Mon, 28 Aug 2023 02:10:21 +0000
-Message-ID: <251878.patch.1cb6b716e9bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.sphinx-prompt: 1.5.0 -> 1.7.0
+Date: Mon, 28 Aug 2023 02:10:22 +0000
+Message-ID: <251878.patch.95b22a869b46@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/1cb6b716e9bd5759059f588825386e9044de98ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/95b22a869b46394ab89ef783cddaeb2b713d6868
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not updating to 1.8.0, since packaging has been messed up by the
+upstream.
 ---
- .../python-modules/sphinxcontrib-youtube/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/sphinx-prompt/default.nix  | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-youtube/default.nix b/pkgs/development/python-modules/sphinxcontrib-youtube/default.nix
-index 795556797b931..67249bd882835 100644
---- a/pkgs/development/python-modules/sphinxcontrib-youtube/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-youtube/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/sphinx-prompt/default.nix b/pkgs/development/python-modules/sphinx-prompt/default.nix
+index cc5d5f0b2eca6..776752d74c459 100644
+--- a/pkgs/development/python-modules/sphinx-prompt/default.nix
++++ b/pkgs/development/python-modules/sphinx-prompt/default.nix
+@@ -1,21 +1,33 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, sphinxHook
++, poetry-core
++, poetry-dynamic-versioning
+ , sphinx
+ }:
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-youtube";
--  version = "1.2.0";
-+  version = "1.3.0";
-   format = "pyproject";
+   pname = "sphinx-prompt";
+-  version = "1.5.0";
++  version = "1.7.0"; # read before updating past 1.7.0 https://github.com/sbrunner/sphinx-prompt/issues/398
++  format = "pyproject";
  
-   nativeBuildInputs = [ flit-core ];
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "sphinx-contrib";
-     repo = "youtube";
--    rev = "v${version}";
--    hash = "sha256-SUnnrzYJ6cOktE0IdnRWTvPGcL/eVS9obtHBMpS2s4A=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-/mu/OGMc+iP7DV36fmE8pb5y6MMOQ0fmzT8R7RP/tjM=";
+     owner = "sbrunner";
+     repo = "sphinx-prompt";
+-    rev = version;
+-    hash = "sha256-ClUPAIyPrROJw4GXeakA8U443Vlhy3P/2vFnAtyrPHU=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-/XxUSsW8Bowks7P+d6iTlklyMIfTb2otXva/VtRVAkM=";
    };
  
-   propagatedBuildInputs = [ sphinx requests ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '"poetry-plugin-tweak-dependencies-version", ' ""
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++    poetry-dynamic-versioning
++  ];
++
+   propagatedBuildInputs = [ sphinx ];
+ 
+   meta = with lib; {
