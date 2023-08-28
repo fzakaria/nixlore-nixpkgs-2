@@ -1,40 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.tensorboard: 2.11.0 -> 2.14.0
-Date: Mon, 28 Aug 2023 02:10:40 +0000
-Message-ID: <251878.patch.7e95ecd1f934@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.termcolor: 2.2.0 -> 2.3.0
+Date: Mon, 28 Aug 2023 02:10:41 +0000
+Message-ID: <251878.patch.955091b94aee@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/7e95ecd1f9340247a53985fbaa5db0e3918fb0ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/955091b94aee9a3ec37a9cf84c0251242e414b99
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorboard/default.nix | 4 ++--
+ pkgs/development/python-modules/termcolor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
-index c49fcad075312..73c76d74771c4 100644
---- a/pkgs/development/python-modules/tensorboard/default.nix
-+++ b/pkgs/development/python-modules/tensorboard/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/termcolor/default.nix b/pkgs/development/python-modules/termcolor/default.nix
+index ba5244f66af38..0d40a1b44f96c 100644
+--- a/pkgs/development/python-modules/termcolor/default.nix
++++ b/pkgs/development/python-modules/termcolor/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "tensorboard";
--  version = "2.11.0";
-+  version = "2.14.0";
-   format = "wheel";
-   disabled = pythonOlder "3.6";
+   pname = "termcolor";
+-  version = "2.2.0";
++  version = "2.3.0";
+   format = "pyproject";
  
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     inherit pname version format;
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-oOWS7oeWLhevPw3Of6rj+70jkDAVnp5iXM6BC341xT0=";
-+    hash = "sha256-Nmf5dF2ZKAg2rWcwIjYshA9g7Y/v1aPjC/Bx9aj9ABc=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-38isPzUHiPI7KUez5s+lpTtjC2EubNiWWgFad2AguZo=";
++    hash = "sha256-tbCPaJN/E4/pL2wIm5nx4toK5WxSt4v3B1/ZVCD9mlo=";
    };
  
    nativeBuildInputs = [
