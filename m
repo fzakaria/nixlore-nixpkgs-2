@@ -1,17 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS hangs after shutdown/restart
-Date: Mon, 28 Aug 2023 17:21:42 +0000
-Message-ID: <249388.c1696063891@nixpkgs.nixlore.dev>
-In-Reply-To: <249388@nixpkgs.nixlore.dev>
-References: <249388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.3.0 -> 4.4.0
+Date: Mon, 28 Aug 2023 17:29:48 +0000
+Message-ID: <249454.c1696074368@nixpkgs.nixlore.dev>
+In-Reply-To: <249454@nixpkgs.nixlore.dev>
+References: <249454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249388#issuecomment-1696063891
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249454#issuecomment-1696074368
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having the same / similar issue on an RPi4 on 23.05, using the rpi4 kernel, on a ZFS root. Spent several hours trying to debug over the last couple of days.
-
-Setting the watchdog reboot timer to 15s successfully forces a reboot (there an error about the 10m default), but clearly isn't the *right* way to go about it.
+Updated to electron 26, and also removed darwin from `meta.platforms`, as rn it currently doesn't build on darwin, and I don't have the means to maintain it. If anyone on darwin would like to help out with that, lemme know!
