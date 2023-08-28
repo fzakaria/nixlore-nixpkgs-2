@@ -1,31 +1,60 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/69] python310Packages.tinycss2: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:21:02 +0000
-Message-ID: <251880.patch.02235de680be@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/69] python310Packages.turnt: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:21:03 +0000
+Message-ID: <251880.patch.429c6bbfa32c@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/02235de680be9f201ead7bacc7f9a6d38c29944b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/429c6bbfa32c9e5facbe3b3578186e59ed6c9820
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tinycss2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/turnt/default.nix          | 24 +++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
-index 4c21305ac0942..35c8578cab440 100644
---- a/pkgs/development/python-modules/tinycss2/default.nix
-+++ b/pkgs/development/python-modules/tinycss2/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/turnt/default.nix b/pkgs/development/python-modules/turnt/default.nix
+index 1fe1d303856d5..83d4c7e145a05 100644
+--- a/pkgs/development/python-modules/turnt/default.nix
++++ b/pkgs/development/python-modules/turnt/default.nix
+@@ -1,15 +1,35 @@
+-{ lib, buildPythonPackage, fetchPypi, click, tomli }:
++{ lib
++, buildPythonPackage
++, fetchpatch
++, fetchPypi
++, click
++, flit-core
++, tomli
++}:
+ 
  buildPythonPackage rec {
-   pname = "tinycss2";
-   version = "1.1.1";
+   pname = "turnt";
+   version = "1.11.0";
 -  format = "flit";
 +  format = "pyproject";
  
-   disabled = pythonOlder "3.6";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-XN+qzRgZMSdeBmW0OM36mQ79sRCuP8E++SqH8FOoEq0=";
+   };
  
++  patches = [
++    # https://github.com/cucapra/turnt/pull/31
++    (fetchpatch {
++      name = "replace-flit-with-flit-core.patch";
++      url = "https://github.com/cucapra/turnt/commit/7c04ee5997987ce27370a19005eb3473d2a45273.patch";
++      hash = "sha256-oVnYy0IuEWgDNdzxYLcpC53pdY+7fq1kGgRjuLqs/3I=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
+   propagatedBuildInputs = [
+     click
+     tomli
