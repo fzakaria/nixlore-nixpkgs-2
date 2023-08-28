@@ -1,40 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.soxr: 0.3.5 -> 0.3.6
-Date: Mon, 28 Aug 2023 02:10:09 +0000
-Message-ID: <251878.patch.2a3c79f3ca0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.spacy-alignments: 0.8.4 -> 0.9.0
+Date: Mon, 28 Aug 2023 02:10:10 +0000
+Message-ID: <251878.patch.7fdccc3ea237@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/2a3c79f3ca0baa52a1a811c570ec883833fbd616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/7fdccc3ea237d97341910fb5887afdf692aa283c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/soxr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/spacy-alignments/default.nix            | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/soxr/default.nix b/pkgs/development/python-modules/soxr/default.nix
-index 20532f4c00fae..941b6e596a2f0 100644
---- a/pkgs/development/python-modules/soxr/default.nix
-+++ b/pkgs/development/python-modules/soxr/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/spacy-alignments/default.nix b/pkgs/development/python-modules/spacy-alignments/default.nix
+index ff6e0eff1f043..9bcb74a242fff 100644
+--- a/pkgs/development/python-modules/spacy-alignments/default.nix
++++ b/pkgs/development/python-modules/spacy-alignments/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , cargo
+ , fetchPypi
+-, fetchpatch
+ , buildPythonPackage
+ , isPy3k
+ , rustPlatform
+@@ -13,19 +12,19 @@
  
  buildPythonPackage rec {
-   pname = "soxr";
--  version = "0.3.5";
-+  version = "0.3.6";
-   format = "pyproject";
+   pname = "spacy-alignments";
+-  version = "0.8.4";
++  version = "0.9.0";
  
-   src = fetchFromGitHub {
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     repo = "python-soxr";
-     rev = "refs/tags/v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-q/K7XlqvDHAna+fqN6iiJ9wD8efsuwHiEfKjXS46jz8=";
-+    hash = "sha256-H2sueQq32o/9EHENANKVoiWlFoSF88P0LZ7DfEh/Esg=";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-1HApl/RZ0w5Tf2OPu1QBUa36uIqilp+dDbPjujn0e9s=";
++    hash = "sha256-jcNYghWR9Xbu97/hAYe8ewa5oMQ4ofNGFwY4cY7/EmM=";
    };
  
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-oFSruBnoodv6/0/OrmJ/2SVoWm3u3FGtzVJ9xgp0+Cg=";
++    hash = "sha256-I5uI+qFyb4/ArpUZi4yS/E/bmwoW7+CalMq02Gnm9S8=";
+   };
+ 
+   nativeBuildInputs = [
