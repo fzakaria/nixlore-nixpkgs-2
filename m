@@ -1,29 +1,15 @@
-From: "aquifolly" <aquifolly@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_armcord_3.2.3_=E2=86=92_3.2.4?=
-Date: Mon, 28 Aug 2023 06:43:13 +0000
-Message-ID: <251917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-engineio: 4.5.1 -> 4.6.1
+Date: Mon, 28 Aug 2023 06:49:31 +0000
+Message-ID: <251844.merged.1693205371@nixpkgs.nixlore.dev>
+In-Reply-To: <251844@nixpkgs.nixlore.dev>
+References: <251844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251917
-X-GitHub-Login: aquifolly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251844
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: armcord
-- Latest released version: 3.2.4
-
-- Current version on the unstable channel: 3.2.3
-- Current version on the stable/release channel: 3.2.3
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@wrmilling
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/251917
+Merged into master as c9c99c053abe3c6be42d3f4d7deedd7282103567.
