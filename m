@@ -1,25 +1,25 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/69] python310Packages.mdformat-simple-breaks: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:33 +0000
-Message-ID: <251880.patch.caf1099462b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/69] python310Packages.mdformat-tables: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:34 +0000
+Message-ID: <251880.patch.f5693a71d986@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/caf1099462b7a93ef23596c9f0073d53b90eb146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/f5693a71d98675634308f065a44688f13ec4d049
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mdformat-simple-breaks/default.nix      | 7 ++++++-
+ .../development/python-modules/mdformat-tables/default.nix | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-simple-breaks/default.nix b/pkgs/development/python-modules/mdformat-simple-breaks/default.nix
-index b4d293f6368f7..c5bbeeb46de98 100644
---- a/pkgs/development/python-modules/mdformat-simple-breaks/default.nix
-+++ b/pkgs/development/python-modules/mdformat-simple-breaks/default.nix
+diff --git a/pkgs/development/python-modules/mdformat-tables/default.nix b/pkgs/development/python-modules/mdformat-tables/default.nix
+index 747029eab276d..018371ada82fa 100644
+--- a/pkgs/development/python-modules/mdformat-tables/default.nix
++++ b/pkgs/development/python-modules/mdformat-tables/default.nix
 @@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
@@ -27,18 +27,18 @@ index b4d293f6368f7..c5bbeeb46de98 100644
 +, flit-core
  , mdformat
  , mdit-py-plugins
- , pythonOlder
-@@ -9,7 +10,7 @@
+ , pytestCheckHook
+@@ -10,7 +11,7 @@
  buildPythonPackage rec {
-   pname = "mdformat-simple-breaks";
-   version = "0.0.1";
+   pname = "mdformat-tables";
+   version = "0.4.1";
 -  format = "flit";
 +  format = "pyproject";
  
    disabled = pythonOlder "3.7";
  
-@@ -20,6 +21,10 @@ buildPythonPackage rec {
-     hash = "sha256-4lJHB4r9lI2uGJ/BmFFc92sumTRKBBwiRmGBdQkzfd0=";
+@@ -21,6 +22,10 @@ buildPythonPackage rec {
+     hash = "sha256-Q61GmaRxjxJh9GjyR8QCZOH0njFUtAWihZ9lFQJ2nQQ=";
    };
  
 +  nativeBuildInputs = [
