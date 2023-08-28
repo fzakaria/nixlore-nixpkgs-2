@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Itaros" <Itaros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Insync don't open again after config and close
-Date: Mon, 28 Aug 2023 05:59:04 +0000
-Message-ID: <244813.closed.1693202344@nixpkgs.nixlore.dev>
-In-Reply-To: <244813@nixpkgs.nixlore.dev>
-References: <244813@nixpkgs.nixlore.dev>
+Subject: Re: lldb 16.0.6 broken
+Date: Mon, 28 Aug 2023 07:01:17 +0000
+Message-ID: <244609.c1695141312@nixpkgs.nixlore.dev>
+In-Reply-To: <244609@nixpkgs.nixlore.dev>
+References: <244609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244813
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244609#issuecomment-1695141312
+X-GitHub-Login: Itaros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Peculiar, 16.0.1 does run though. I wonder what happened in-between.
