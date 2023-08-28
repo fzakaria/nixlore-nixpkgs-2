@@ -1,47 +1,43 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/39] fetchMavenDeps: add missing pre/post runHooks
-Date: Mon, 28 Aug 2023 10:00:27 +0000
-Message-ID: <251939.patch.8fc5cfe52712@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/39] python311Packages.aiounifi: 52 -> 54
+Date: Mon, 28 Aug 2023 10:00:28 +0000
+Message-ID: <251939.patch.aab553b42556@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/8fc5cfe52712b87ef6314c80490c71f32deb0c56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/aab553b42556dde9a107559a845d5cc9f6610ee2
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/apache-maven/build-package.nix   | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Diff: https://github.com/Kane610/aiounifi/compare/refs/tags/v52...v54
 
-diff --git a/pkgs/development/tools/build-managers/apache-maven/build-package.nix b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-index fd0457789ade9..0bfa66d55cb36 100644
---- a/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-+++ b/pkgs/development/tools/build-managers/apache-maven/build-package.nix
-@@ -26,16 +26,24 @@ let
-     ];
+Changelog: https://github.com/Kane610/aiounifi/releases/tag/v54
+---
+ pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
+index b2b6a866992e7..113109e23b759 100644
+--- a/pkgs/development/python-modules/aiounifi/default.nix
++++ b/pkgs/development/python-modules/aiounifi/default.nix
+@@ -14,7 +14,7 @@
  
-     buildPhase = ''
-+      runHook preBuild
-+
-       mvn package -Dmaven.repo.local=$out/.m2 ${mvnParameters}
-+
-+      runHook postBuild
-     '';
+ buildPythonPackage rec {
+   pname = "aiounifi";
+-  version = "52";
++  version = "54";
+   format = "setuptools";
  
-     # keep only *.{pom,jar,sha1,nbm} and delete all ephemeral files with lastModified timestamps inside
-     installPhase = ''
-+      runHook preInstall
-+
-       find $out -type f \( \
-         -name \*.lastUpdated \
-         -o -name resolver-status.properties \
-         -o -name _remote.repositories \) \
-         -delete
-+
-+      runHook postInstall
-     '';
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "Kane610";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-mghAUZrRBKHM+mIeUGnbJqWD+NhZyikdGsIhf1uohiM=";
++    hash = "sha256-EG15Wy5KWW39HPsAKq7z1I6WRgGc0IplxNK+/n40azs=";
+   };
  
-     # don't do any fixup
+   propagatedBuildInputs = [
