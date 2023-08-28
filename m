@@ -1,55 +1,52 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/69] python310Packages.pytest-raisin: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:48 +0000
-Message-ID: <251880.patch.bfa15f968dba@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/69] python310Packages.python_docs_theme: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:49 +0000
+Message-ID: <251880.patch.4bc0ecc220ea@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/bfa15f968dbaa6a8016afc45a0780cc79b329457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/4bc0ecc220ea3dcf5c05678dd2c8d52d506870c3
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-raisin/default.nix         | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../python-modules/python_docs_theme/default.nix  | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-raisin/default.nix b/pkgs/development/python-modules/pytest-raisin/default.nix
-index 2b3860c93f946..fcfffb076b785 100644
---- a/pkgs/development/python-modules/pytest-raisin/default.nix
-+++ b/pkgs/development/python-modules/pytest-raisin/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , flit-core
- , pytest
- }:
-@@ -8,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/python_docs_theme/default.nix b/pkgs/development/python-modules/python_docs_theme/default.nix
+index 4e7f9ff848843..3fa13060fb0a3 100644
+--- a/pkgs/development/python-modules/python_docs_theme/default.nix
++++ b/pkgs/development/python-modules/python_docs_theme/default.nix
+@@ -1,17 +1,26 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, sphinx }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, flit-core
++, sphinx
++}:
+ 
  buildPythonPackage rec {
-   pname = "pytest-raisin";
-   version = "0.4";
+   pname = "python_docs_theme";
+   version = "2023.3.1";
 -  format = "flit";
 +  format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "wimglenn";
-@@ -17,6 +18,15 @@ buildPythonPackage rec {
-     hash = "sha256-BI0SWy671DYDTPH4iO811ku6SzpH4ho7eQFUA8PmxW8=";
+     owner = "python";
+     repo = "python-docs-theme";
+     rev = version;
+-    sha256 = "sha256-WyO5Xc67k5ExB4eCFd17sZCBMaV5djle9BAM0tn5CPc=";
++    hash = "sha256-WyO5Xc67k5ExB4eCFd17sZCBMaV5djle9BAM0tn5CPc=";
    };
  
-+  patches = [
-+    # https://github.com/wimglenn/pytest-raisin/pull/8
-+    (fetchpatch {
-+      name = "replace-flit-with-flit-core.patch";
-+      url = "https://github.com/wimglenn/pytest-raisin/commit/3a4e4285e2c9b6610e3f9120c9eb2a52f83b0b86.patch";
-+      hash = "sha256-9ZqzaIZ55Epn2DAm1FzT8fpp4fiDOolPfnXv9zQ/IEA=";
-+    })
++  nativeBuildInputs = [
++    flit-core
 +  ];
 +
-   nativeBuildInputs = [
-     flit-core
-   ];
+   propagatedBuildInputs = [ sphinx ];
+ 
+   pythonImportsCheck = [ "python_docs_theme" ];
