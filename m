@@ -1,43 +1,15 @@
 From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Backport 250648 to release 23.05
-Date: Mon, 28 Aug 2023 19:03:04 +0000
-Message-ID: <252028@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge pull request #244642 from NixOS/backport-242385-to-release-23.05
+Date: Mon, 28 Aug 2023 19:03:05 +0000
+Message-ID: <252028.patch.52b91feb8032@nixpkgs.nixlore.dev>
+In-Reply-To: <252028@nixpkgs.nixlore.dev>
+References: <252028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252028/commits/52b91feb803261ebedff1ea9cfdbe37e4691aa34
 X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/tailscale/tailscale/compare/v1.42.0...v1.46.1
-https://github.com/tailscale/tailscale/releases/tag/v1.46.1
-
-#250648 upgraded to 1.48.1, but that requires Go 1.21 which isn't in 23.05. I have staged this less aggressive backport in case folks think it makes sense to pull it in.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/252028
-base-commit: dccafef643ca1480a5f7285496b3d6c690f01085
+[nixlore: commit 52b91feb803261ebedff1ea9cfdbe37e4691aa34 is a merge and has no patch of its own.]
