@@ -1,24 +1,69 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] texlive: split outputs & spring cleaning
-Date: Mon, 28 Aug 2023 19:18:59 +0000
-Message-ID: <252012.rc1307811232@nixpkgs.nixlore.dev>
-In-Reply-To: <252012.patch.e27c4d3aa29a@nixpkgs.nixlore.dev>
-References: <252012@nixpkgs.nixlore.dev> <252012.patch.e27c4d3aa29a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.commoncode: 31.0.2 -> 31.0.3
+Date: Mon, 28 Aug 2023 19:19:01 +0000
+Message-ID: <252020.c1696241842@nixpkgs.nixlore.dev>
+In-Reply-To: <252020@nixpkgs.nixlore.dev>
+References: <252020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012#discussion_r1307811232
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252020#issuecomment-1696241842
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -144,46 +176,16 @@ core = stdenv.mkDerivation rec {
->      /* links format -> engine will be regenerated in texlive.combine
->         note: for unlinking, the texlinks patch is irrelevant, so we use
->         the included texlinks.sh to avoid the dependency on bin.texlinks */ ''
-> -    PATH="$out/bin:$PATH" sh ../texk/texlive/linked_scripts/texlive-extra/texlinks.sh --cnffile "$out/share/texmf-dist/web2c/fmtutil.cnf" --unlink "$out/bin"
-> -  '' + /* a few texmf-dist files are useful; take the rest from pkgs */ ''
-> -    mv "$out/share/texmf-dist/web2c/texmf.cnf" .
+Result of `nixpkgs-review pr 252020` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-the new texdoc zsh completion stuff makes use of this :-(
+  4 packages failed to build:
+
+- python310Packages.scancode-toolkit
+- python310Packages.scancode-toolkit.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
+
+  44 packages built:
+
+- python310Packages.commoncode
+- python310Packages.commoncode.dist
+- python310Packages.container-inspector
+- python310Packages.container-inspector.dist
+- python310Packages.debian-inspector
+- python310Packages.debian-inspector.dist
+- python310Packages.extractcode
+- python310Packages.extractcode-7z
+- python310Packages.extractcode-7z.dist
+- python310Packages.extractcode-libarchive
+- python310Packages.extractcode-libarchive.dist
+- python310Packages.extractcode.dist
+- python310Packages.plugincode
+- python310Packages.plugincode.dist
+- python310Packages.tern
+- python310Packages.tern.dist
+- python310Packages.typecode
+- python310Packages.typecode-libmagic
+- python310Packages.typecode-libmagic.dist
+- python310Packages.typecode.dist
+- python310Packages.univers
+- python310Packages.univers.dist
+- python311Packages.commoncode
+- python311Packages.commoncode.dist
+- python311Packages.container-inspector
+- python311Packages.container-inspector.dist
+- python311Packages.debian-inspector
+- python311Packages.debian-inspector.dist
+- python311Packages.extractcode
+- python311Packages.extractcode-7z
+- python311Packages.extractcode-7z.dist
+- python311Packages.extractcode-libarchive
+- python311Packages.extractcode-libarchive.dist
+- python311Packages.extractcode.dist
+- python311Packages.plugincode
+- python311Packages.plugincode.dist
+- python311Packages.tern
+- python311Packages.tern.dist
+- python311Packages.typecode
+- python311Packages.typecode-libmagic
+- python311Packages.typecode-libmagic.dist
+- python311Packages.typecode.dist
+- python311Packages.univers
+- python311Packages.univers.dist
