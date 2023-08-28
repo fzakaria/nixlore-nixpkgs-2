@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linux_6_5: init, stable/LTS kernels upgrade
-Date: Mon, 28 Aug 2023 10:53:19 +0000
-Message-ID: <251929.c1695482417@nixpkgs.nixlore.dev>
-In-Reply-To: <251929@nixpkgs.nixlore.dev>
-References: <251929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: backport Intel mutual authentication and intel tools patches
+Date: Mon, 28 Aug 2023 10:54:38 +0000
+Message-ID: <251949.r1598058548@nixpkgs.nixlore.dev>
+In-Reply-To: <251949@nixpkgs.nixlore.dev>
+References: <251949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251929#issuecomment-1695482417
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251949#pullrequestreview-1598058548
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run-tested on NixOS test VM, Hetzner VM, RPi4, Asus GA402 laptop.
+Approved.
+
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>
