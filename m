@@ -1,40 +1,79 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stag-audio-tagger: init at 1.0.0
-Date: Mon, 28 Aug 2023 00:14:43 +0000
-Message-ID: <251863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stag-audio-tagger: init at 1.0.0
+Date: Mon, 28 Aug 2023 00:14:44 +0000
+Message-ID: <251863.patch.9bbe79289da7@nixpkgs.nixlore.dev>
+In-Reply-To: <251863@nixpkgs.nixlore.dev>
+References: <251863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251863/commits/9bbe79289da787981456a5e5976cb2bd25a72264
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds this nice ncurses tui for managing id3 tags and more to nixpkgs, there's a naming collision with an existing ncurses program called `stag` which is why I've named it `stag-audio-tagger`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sophie Tauchert <github@999eagle.moe>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251863
-base-commit: 7905c28195fe983f79174b5c4c8edff07732c26c
+ pkgs/applications/audio/stag/default.nix | 39 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/applications/audio/stag/default.nix
+
+diff --git a/pkgs/applications/audio/stag/default.nix b/pkgs/applications/audio/stag/default.nix
+new file mode 100644
+index 0000000000000..d97f3878d184b
+--- /dev/null
++++ b/pkgs/applications/audio/stag/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, ncurses
++, taglib
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "stag";
++  version = "1.0";
++
++  src = fetchFromGitHub {
++    owner = "smabie";
++    repo = "stag";
++    rev = "v${version}";
++    hash = "sha256-IWb6ZbPlFfEvZogPh8nMqXatrg206BTV2DYg7BMm7R4=";
++  };
++
++  buildInputs = [
++    ncurses
++    taglib
++    zlib
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    mv stag $out/bin/stag
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Public domain utf8 curses based audio file tagger";
++    homepage = "https://github.com/smabie/stag";
++    license = with licenses; [ publicDomain ];
++    maintainers = with maintainers; [ matthewcroughan ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1cb9c464e1ebd..8730578589775 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6305,6 +6305,8 @@ with pkgs;
+ 
+   stacs = callPackage ../tools/security/stacs { };
+ 
++  stag-audio-tagger = callPackage ../applications/audio/stag { };
++
+   stagit = callPackage ../development/tools/stagit { };
+ 
+   starboard = callPackage ../applications/networking/cluster/starboard { };
