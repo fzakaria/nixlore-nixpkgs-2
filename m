@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cookiecutter: 2.1.1 -> 2.3.0
-Date: Thu, 24 Aug 2023 01:42:56 +0000
-Message-ID: <247059.merged.1692841376@nixpkgs.nixlore.dev>
-In-Reply-To: <247059@nixpkgs.nixlore.dev>
-References: <247059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-2-init: Change permission of /etc/nixos only if it exists
+Date: Mon, 28 Aug 2023 01:22:15 +0000
+Message-ID: <247153.c1694855911@nixpkgs.nixlore.dev>
+In-Reply-To: <247153@nixpkgs.nixlore.dev>
+References: <247153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247059
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247153#issuecomment-1694855911
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cecb73f4181a9275c73cc3a70deb667868b947a.
+Tested and no more warning and system boots
