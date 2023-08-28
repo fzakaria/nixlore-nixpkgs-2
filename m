@@ -1,86 +1,42 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Woo crashes when compiled
-Date: Mon, 28 Aug 2023 18:08:54 +0000
-Message-ID: <252016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] convco: 0.4.1 -> 0.4.2
+Date: Mon, 28 Aug 2023 18:11:14 +0000
+Message-ID: <252017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252016
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252017
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Lisp packages using Woo seem unable to be compiled into a binary.
+## Description of changes
 
-I began working on a small project today which uses Clack with Woo. When running the program in Sly REPL, everything worked fine. Once I attempted to make a Nix package to deploy, every HTTP request would segfault the program. I managed to track down the issue to `woo.response::current-rfc-1123-timestamp` - my Lisp skills are not good enough to determine whether this is a Nix issue, SBCL issue or Woo issue, but since it works in the REPL, I'm assuming the first case.
+0.4.1 broke handling of `check --from-stdin` and https://github.com/convco/convco/pull/141 fixed it.
 
-The binary packaging was taken from the [Lem flake](https://github.com/dariof4/lem-flake/).
+See also: https://github.com/convco/convco/releases/tag/v0.4.2
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Clone https://github.com/autrimpo/woo-repro
-2. Run `nix run`
-```
-debugger invoked on a SB-SYS:MEMORY-FAULT-ERROR in thread
-#<THREAD tid=140152 "main thread" RUNNING {1001B58003}>:
-  Attempt to modify a read-only object at #xFFFB7E578.
+## Things done
 
-Type HELP for debugger help, or (SB-EXT:EXIT) to exit from SBCL.
-
-restarts (invokable by number or by possibly-abbreviated name):
-  0: [ABORT] Exit from the current thread.
-
-(WOO.RESPONSE::CURRENT-RFC-1123-TIMESTAMP)
-   source: (DEFUN CURRENT-RFC-1123-TIMESTAMP ()
-             (DECLARE (OPTIMIZE (SPEED 3) (SAFETY 0)))
-             (MACROLET ((WRITE-DATE (VAL START &OPTIONAL (LEN '*))
-                          `(REPLACE *DATE-HEADER* (THE # ,VAL) :START1 ,START))
-                        (WRITE-CHAR-TO-DATE (CHAR IDX)
-                          `(SETF # ,CHAR))
-                        (WRITE-INT-TO-DATE (VAL START)
-                          (CHECK-TYPE START INTEGER)
-                          `(IF (< ,VAL 10)
-                               (PROGN # #)
-                               (MULTIPLE-VALUE-BIND # # # #))))
-               (MULTIPLE-VALUE-BIND (SEC MINUTE HOUR DAY MONTH YEAR WEEKDAY)
-                   (DECODE-UNIVERSAL-TIME (GET-UNIVERSAL-TIME) 0)
-                 (DECLARE (TYPE FIXNUM SEC MINUTE HOUR DAY MONTH YEAR WEEKDAY))
-                 (WRITE-DATE
-                  (SVREF #("Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun") WEEKDAY)
-                  0 3)
-                 (WRITE-INT-TO-DATE DAY 5)
-                 (WRITE-DATE
-                  (SVREF
-                   #("" "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep"
-                     "Oct" "Nov" ...)
-                   MONTH)
-                  8 3)
-                 (MULTIPLE-VALUE-BIND (QUOTIENT REMAINDER)
-                     (FLOOR (THE # YEAR) 1000)
-                   (WRITE-CHAR-TO-DATE (INTEGER-TO-CHARACTER QUOTIENT) 12)
-                   (MULTIPLE-VALUE-BIND (QUOTIENT REMAINDER)
-                       (FLOOR REMAINDER 100)
-                     (WRITE-CHAR-TO-DATE # 13)
-                     (MULTIPLE-VALUE-BIND # # # #)))
-                 (WRITE-INT-TO-DATE HOUR 17)
-                 (WRITE-INT-TO-DATE MINUTE 20)
-                 (WRITE-INT-TO-DATE SEC 23)))
-             *DATE-HEADER*)
-0] 
-```
-3. Run `(woo-repro:main)` in Sly REPL
-```
-CL-USER> (woo-repro:main)
-"Mon, 28 Aug 2023 17:43:12 GMT"
-CL-USER> 
-```
-### Notify maintainers
-
-@Uthar - Thank you for the new Lisp infrastructure, it's much more pleasant to work with!
-
-### Metadata
-See minimal repro [flake](https://github.com/autrimpo/woo-repro).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252016
+GitHub: https://github.com/NixOS/nixpkgs/pull/252017
+base-commit: 074dea1e11c459588b4da209cc487d57e1257539
