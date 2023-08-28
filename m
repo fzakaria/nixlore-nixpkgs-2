@@ -1,51 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.single-version: 1.5.1 -> 1.6.0
-Date: Mon, 28 Aug 2023 02:10:00 +0000
-Message-ID: <251878.patch.ac619be2fa01@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.sip: 6.7.7 -> 6.7.11
+Date: Mon, 28 Aug 2023 02:10:01 +0000
+Message-ID: <251878.patch.a968290c0e53@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/ac619be2fa01b4c559408d7b0de00daf529a7b76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/a968290c0e5325f82471f900050cf203d6619d4b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/single-version/default.nix     | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/sip/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/single-version/default.nix b/pkgs/development/python-modules/single-version/default.nix
-index 53989afe94f86..558126bbbd71e 100644
---- a/pkgs/development/python-modules/single-version/default.nix
-+++ b/pkgs/development/python-modules/single-version/default.nix
-@@ -8,25 +8,16 @@
+diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+index 5d6fde555d6fc..f4870f2fa6f15 100644
+--- a/pkgs/development/python-modules/sip/default.nix
++++ b/pkgs/development/python-modules/sip/default.nix
+@@ -2,22 +2,24 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
++, pythonOlder
+ , setuptools
+ , wheel
+ , packaging
+ , ply
+ , toml
++, tomli
+ }:
  
  buildPythonPackage rec {
-   pname = "single-version";
--  version = "1.5.1";
-+  version = "1.6.0";
+   pname = "sip";
+-  version = "6.7.7";
++  version = "6.7.11";
+ 
    format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "hongquan";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-I8ATQzPRH9FVjqPoqrNjYMBU5azpmkLjRmHcz943C10=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dUmJhNCPuq/7WGzFQXLjb8JrQgQn7qyBqzPWaKzD9hc=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-3unAb6iubUQaQB+SKGf8YZbt2idO69n7/sVPB2nCqeI=";
++    hash = "sha256-8Nwyh6CxcuVmSTHIeEd1DUfk/c2k/jYrUUr47dZVtGk=";
    };
  
--  patches = [
--    # https://github.com/hongquan/single-version/pull/4
--    (fetchpatch {
--      name = "use-poetry-core.patch";
--      url = "https://github.com/hongquan/single-version/commit/0cdf9795cb0522e90a8dc00306f1ff7bb85621ad.patch";
--      hash = "sha256-eT9G1XvkNF0+NKgx+yN7ei53xIEMvnc7V/KtPLqlWik=";
--    })
--  ];
--
-   nativeBuildInputs = [ poetry-core ];
+   nativeBuildInputs = [
+@@ -25,7 +27,9 @@ buildPythonPackage rec {
+     wheel
+   ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+-  propagatedBuildInputs = [ packaging ply toml ];
++  propagatedBuildInputs = [ packaging ply toml ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
++  ];
+ 
+   # There aren't tests
+   doCheck = false;
