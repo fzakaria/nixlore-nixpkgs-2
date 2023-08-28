@@ -1,24 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20230824 -> 0.10.0.20230828
-Date: Mon, 28 Aug 2023 17:57:34 +0000
-Message-ID: <251990.c1696109715@nixpkgs.nixlore.dev>
-In-Reply-To: <251990@nixpkgs.nixlore.dev>
-References: <251990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hahomematic: 2023.8.11 -> 2023.8.12
+Date: Mon, 28 Aug 2023 17:58:26 +0000
+Message-ID: <251988.c1696110826@nixpkgs.nixlore.dev>
+In-Reply-To: <251988@nixpkgs.nixlore.dev>
+References: <251988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251990#issuecomment-1696109715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251988#issuecomment-1696110826
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 251988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  2 packages built:
 
-- python310Packages.publicsuffixlist
-- python310Packages.publicsuffixlist.dist
-- python311Packages.publicsuffixlist
-- python311Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+- python311Packages.hahomematic
+- python311Packages.hahomematic.dist
