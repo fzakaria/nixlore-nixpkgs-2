@@ -1,15 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS hangs after shutdown/restart
-Date: Mon, 28 Aug 2023 18:36:54 +0000
-Message-ID: <249388.c1696160579@nixpkgs.nixlore.dev>
-In-Reply-To: <249388@nixpkgs.nixlore.dev>
-References: <249388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nncp: add caller and daemon services
+Date: Mon, 28 Aug 2023 20:04:27 +0000
+Message-ID: <249175.rc1307886980@nixpkgs.nixlore.dev>
+In-Reply-To: <249175.patch.34b2bc75b602@nixpkgs.nixlore.dev>
+References: <249175@nixpkgs.nixlore.dev> <249175.patch.34b2bc75b602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249388#issuecomment-1696160579
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249175#discussion_r1307886980
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marvin-bitterlich Can you confirm whether you are using ZFS? That could also be the common factor if so.
+> diff --git a/nixos/modules/services/networking/nncp.nix b/nixos/modules/services/networking/nncp.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +      daemon = {
+> +        enable = mkEnableOption ''
+> +          NNCP TCP synronization daemon.
+> +          The daemon will take configuration from
+> +          [](#opt-programs.nncp.settings)
+> +        '';
+> +        socketActivation = {
+> +          enable = mkEnableOption ''
+
+Sounds like a useful thing to have enabled by default, no?
