@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python3Packages.termcolor: 2.2.0 -> 2.3.0
-Date: Mon, 28 Aug 2023 02:10:41 +0000
-Message-ID: <251878.patch.955091b94aee@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.testfixtures: 7.1.0 -> 7.2.0
+Date: Mon, 28 Aug 2023 02:10:42 +0000
+Message-ID: <251878.patch.dfe3283f77c2@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/955091b94aee9a3ec37a9cf84c0251242e414b99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/dfe3283f77c2ceafcdf3947679ea79602bd8f631
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/termcolor/default.nix | 4 ++--
+ pkgs/development/python-modules/testfixtures/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/termcolor/default.nix b/pkgs/development/python-modules/termcolor/default.nix
-index ba5244f66af38..0d40a1b44f96c 100644
---- a/pkgs/development/python-modules/termcolor/default.nix
-+++ b/pkgs/development/python-modules/termcolor/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
+index 4ccc1251a8fba..64b49efbd1de9 100644
+--- a/pkgs/development/python-modules/testfixtures/default.nix
++++ b/pkgs/development/python-modules/testfixtures/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "termcolor";
--  version = "2.2.0";
-+  version = "2.3.0";
-   format = "pyproject";
+   pname = "testfixtures";
+-  version = "7.1.0";
++  version = "7.2.0";
+   format = "setuptools";
+   # DO NOT CONTACT upstream.
+   # https://github.com/simplistix/ is only concerned with internal CI process.
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-38isPzUHiPI7KUez5s+lpTtjC2EubNiWWgFad2AguZo=";
-+    hash = "sha256-tbCPaJN/E4/pL2wIm5nx4toK5WxSt4v3B1/ZVCD9mlo=";
+-    hash = "sha256-RWzk85MWDyfNaEClNw7PSnDxchc39eZ6KveebIF4BKQ=";
++    hash = "sha256-jIwg3TDqETVIUHWEodqud5JI26pXEmcseruXCfD7+LI=";
    };
  
-   nativeBuildInputs = [
+   nativeCheckInputs = [
