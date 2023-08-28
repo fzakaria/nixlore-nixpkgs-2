@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.tenacity: 8.2.2 -> 8.2.3
-Date: Mon, 28 Aug 2023 02:10:38 +0000
-Message-ID: <251878.patch.db6bf206886f@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.tensorboard-data-server: 0.6.1 -> 0.7.1
+Date: Mon, 28 Aug 2023 02:10:39 +0000
+Message-ID: <251878.patch.f8e4539743e2@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/db6bf206886fbc1d8b45f40fcf490e99fdb0acd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/f8e4539743e26e5d597f14d51cc1b82d09e3c162
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tenacity/default.nix | 4 ++--
+ .../python-modules/tensorboard-data-server/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tenacity/default.nix b/pkgs/development/python-modules/tenacity/default.nix
-index 91017b8403598..5fe70090feeac 100644
---- a/pkgs/development/python-modules/tenacity/default.nix
-+++ b/pkgs/development/python-modules/tenacity/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/tensorboard-data-server/default.nix b/pkgs/development/python-modules/tensorboard-data-server/default.nix
+index d6df4fc0b2415..5ff48c7cc3d12 100644
+--- a/pkgs/development/python-modules/tensorboard-data-server/default.nix
++++ b/pkgs/development/python-modules/tensorboard-data-server/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "tenacity";
--  version = "8.2.2";
-+  version = "8.2.3";
-   format = "pyproject";
- 
+   pname = "tensorboard-data-server";
+-  version = "0.6.1";
++  version = "0.7.1";
+   format = "wheel";
    disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Q68DeCK9ACkCWHfzstl8xNe7DCmRAAo9WdcVF8XJaeA=";
-+    hash = "sha256-U5jvDXjmP0AAfB+0wL/5bhkROU0vqNGU93YZwF/2zIo=";
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     inherit version format;
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-gJ/piHaC01wffR9U8PQPmLsfdxsUJltFPKBR4s5Y/Kc=";
++    hash = "sha256-mTi9OfUEF5ezOSEGb7oOqwOg3RDRiHoF5irliEGtTD8=";
    };
  
-   nativeBuildInputs = [
+   pythonImportsCheck = [ "tensorboard_data_server" ];
