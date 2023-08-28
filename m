@@ -1,40 +1,47 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] echidna: fix build due to brick-1.9
-Date: Mon, 28 Aug 2023 06:56:50 +0000
-Message-ID: <251919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] echidna: fix build due to brick-1.9
+Date: Mon, 28 Aug 2023 06:56:51 +0000
+Message-ID: <251919.patch.e6f657ba8784@nixpkgs.nixlore.dev>
+In-Reply-To: <251919@nixpkgs.nixlore.dev>
+References: <251919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251919/commits/e6f657ba8784f0673c03ff14217072f5f24e162b
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix build due to brick-1.9 update from the haskellPackages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- use fetchpatch
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251919
-base-commit: 5b7eca152b3408513ec7e9b79fe8752fed3b50b9
+ pkgs/tools/security/echidna/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/tools/security/echidna/default.nix b/pkgs/tools/security/echidna/default.nix
+index bf28f8936166f..80dcba3a8038b 100644
+--- a/pkgs/tools/security/echidna/default.nix
++++ b/pkgs/tools/security/echidna/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , mkDerivation
+ , fetchFromGitHub
++, fetchpatch
+ , haskellPackages
+ , haskell
+ , slither-analyzer
+@@ -34,6 +35,15 @@ in mkDerivation rec {
+     sha256 = "sha256-5d9ttPR3rRHywBeLM85EGCEZLNZNZzOAhIN6AJToJyI=";
+   };
+ 
++  # Note: pending PR https://github.com/crytic/echidna/pull/1096
++  patches = [
++     (fetchpatch {
++       name = "brick-1.9-update";
++       url = "https://github.com/crytic/echidna/pull/1096/commits/36657d54943727e569691a6b3d85b83130480a2e.patch";
++       sha256 = "sha256-AOmB/fAZCF7ruXW1HusRe7wWWsLyMCWw+j3qIPARIAc=";
++     })
++  ];
++
+   isLibrary = true;
+   isExecutable = true;
+ 
