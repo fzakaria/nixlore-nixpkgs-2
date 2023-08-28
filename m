@@ -1,41 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knot-dns: 3.2.9 -> 3.3.0
-Date: Mon, 28 Aug 2023 13:16:30 +0000
-Message-ID: <251969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ngtcp2-gnutls: 0.13.1 -> 0.18.0
+Date: Mon, 28 Aug 2023 13:16:31 +0000
+Message-ID: <251969.patch.efc89b5ef0bf@nixpkgs.nixlore.dev>
+In-Reply-To: <251969@nixpkgs.nixlore.dev>
+References: <251969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251969/commits/efc89b5ef0bf17b8ff3ff566491fe65c6f792e98
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.0
+knot-dns 3.3.0 needs >= 0.17.0 and prefers this newer one.
 
-I'd like for people interested in knot-dns to also glance at
-https://github.com/NixOS/nixpkgs/pull/81460
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/ngtcp2/ngtcp2/releases
+> Release Candidate (RC) 2 for v1.0.0
+I'm really hoping that API of ngtcp2 will stabilize very soon.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251969
-base-commit: e9315ce137f5c3d17e78eae5596d8690afbd7188
+ pkgs/development/libraries/ngtcp2/gnutls.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ngtcp2/gnutls.nix b/pkgs/development/libraries/ngtcp2/gnutls.nix
+index f19672e566d10..05341188be6cf 100644
+--- a/pkgs/development/libraries/ngtcp2/gnutls.nix
++++ b/pkgs/development/libraries/ngtcp2/gnutls.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ngtcp2";
+-  version = "0.13.1";
++  version = "0.18.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ngtcp2";
+     repo = "ngtcp2";
+     rev = "v${version}";
+-    sha256 = "sha256-bkTbnf7vyTxA623JVGUgrwAuXK7d8kzijOK1F4Sh4yY=";
++    hash = "sha256-FkiqQZ6xmwU2vkJxmr7k+Va5jIByWayAfUea+2DCFhk=";
+   };
+ 
+   outputs = [ "out" "dev" ];
