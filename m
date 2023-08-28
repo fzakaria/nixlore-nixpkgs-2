@@ -1,40 +1,51 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/69] python310Packages.quantiphy: remove flitBuildHook
-Date: Mon, 28 Aug 2023 02:21:11 +0000
-Message-ID: <251880.patch.7d1e4b0c9228@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/69] python310Packages.rkm-codes: remove flitBuildHook
+Date: Mon, 28 Aug 2023 02:21:12 +0000
+Message-ID: <251880.patch.cddf8456510d@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/7d1e4b0c92284956dbe952ed1abee54c52446951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/cddf8456510d0d4ec38455388121bdd17057466b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/quantiphy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rkm-codes/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/quantiphy/default.nix b/pkgs/development/python-modules/quantiphy/default.nix
-index b05a0428f976f..57ac30017ce44 100644
---- a/pkgs/development/python-modules/quantiphy/default.nix
-+++ b/pkgs/development/python-modules/quantiphy/default.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/development/python-modules/rkm-codes/default.nix b/pkgs/development/python-modules/rkm-codes/default.nix
+index 558dcdc076a66..5200ffe210735 100644
+--- a/pkgs/development/python-modules/rkm-codes/default.nix
++++ b/pkgs/development/python-modules/rkm-codes/default.nix
+@@ -1,13 +1,14 @@
  { lib
  , buildPythonPackage
  , fetchFromGitHub
 -, flitBuildHook
 +, flit-core
- , pytestCheckHook
- , pythonOlder
- , inform
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+ , setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "rkm-codes";
+   version = "0.5";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "KenKundert";
+@@ -16,10 +17,10 @@ buildPythonPackage rec {
+     hash = "sha256-r4F72iHxH7BoPtgYm1RD6BeSZszKRrpeBQccmT4wzuw=";
    };
  
+-  format = "pyproject";
    nativeBuildInputs = [
 -    flitBuildHook
 +    flit-core
    ];
- 
++
    propagatedBuildInputs = [
+     setuptools
+   ];
