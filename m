@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-engineio: 4.5.1 -> 4.6.1
-Date: Mon, 28 Aug 2023 06:49:31 +0000
-Message-ID: <251844.merged.1693205371@nixpkgs.nixlore.dev>
-In-Reply-To: <251844@nixpkgs.nixlore.dev>
-References: <251844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windmill: 1.131.0 -> 1.160.0
+Date: Mon, 28 Aug 2023 06:49:39 +0000
+Message-ID: <251913.c1695127791@nixpkgs.nixlore.dev>
+In-Reply-To: <251913@nixpkgs.nixlore.dev>
+References: <251913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251913#issuecomment-1695127791
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9c99c053abe3c6be42d3f4d7deedd7282103567.
+Builds for me, wish I could test with sqlite. As is, I can't really test easily other than saying this builds and runs enough to complain about the missing DATABASE_URL.
