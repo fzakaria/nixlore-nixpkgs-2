@@ -1,23 +1,42 @@
-From: "dylanmtaylor" <dylanmtaylor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] aws-workspaces: 4.6.0.4187 -> 2023.0.4395
-Date: Mon, 28 Aug 2023 15:24:09 +0000
-Message-ID: <251976.c1695894388@nixpkgs.nixlore.dev>
-In-Reply-To: <251976@nixpkgs.nixlore.dev>
-References: <251976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.hahomematic: 2023.8.11 -> 2023.8.12
+Date: Mon, 28 Aug 2023 15:24:56 +0000
+Message-ID: <251988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251976#issuecomment-1695894388
-X-GitHub-Login: dylanmtaylor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251988
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could use help on this PR.  I am having trouble with auto patchelf failing on libjbig.so.0. I added jbigkit to the build but it looks like I can't use libjbig.a in a manual patchelf command:
+Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2023.8.11...2023.8.12
 
-    patchelf --replace-needed libjbig.so.0 libjbig.so $out/bin/workspacesclient/dcv/libtiff.so.6
+Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.8.12
 
-The error is:
+## Description of changes
 
-error: auto-patchelf could not satisfy dependency libjbig.a wanted by /nix/store/b3qmd2g0a3d5p85kisznnyccv5l3420i-aws-workspaces-2023.0.4395/bin/workspacesclient/dcv/libtiff.so.6
+## Things done
 
-I looked in the files for jbigkit and we don't have a .so file there. It doesn't work with the libjbig.a file that is present. I'm not sure how to make this software work on the new version.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251988
+base-commit: d1d57f39aa1f41d6c45ec256a81ee3a8f05acb7e
