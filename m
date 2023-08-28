@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ktrinh-anduril" <ktrinh-anduril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/activation: Add pre-switch checks
-Date: Mon, 28 Aug 2023 19:58:42 +0000
-Message-ID: <236375.c1696317318@nixpkgs.nixlore.dev>
+Date: Mon, 28 Aug 2023 19:58:59 +0000
+Message-ID: <236375.r1598997790@nixpkgs.nixlore.dev>
 In-Reply-To: <236375@nixpkgs.nixlore.dev>
 References: <236375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236375#issuecomment-1696317318
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236375#pullrequestreview-1598997790
+X-GitHub-Login: ktrinh-anduril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2604
+lgtm
+
+Reviewed-by: ktrinh-anduril <ktrinh-anduril@users.noreply.github.com>
