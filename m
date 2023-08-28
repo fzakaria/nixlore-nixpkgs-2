@@ -1,192 +1,108 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] texlive.bin.core: split output according to texlive.tlpdb
-Date: Mon, 28 Aug 2023 17:43:23 +0000
-Message-ID: <252012.patch.806154fbc745@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] texlive.bin.core: disable texlive scripts
+Date: Mon, 28 Aug 2023 17:43:24 +0000
+Message-ID: <252012.patch.1f366170426a@nixpkgs.nixlore.dev>
 In-Reply-To: <252012@nixpkgs.nixlore.dev>
 References: <252012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012/commits/806154fbc745ea9ccad38d7f353a7c96e9c50505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012/commits/1f366170426a2bc8fde5c83b5aa64766779bff28
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix    | 55 ++++++++++++++++---
- .../tex/texlive/build-texlive-package.nix     |  9 +--
- .../tools/typesetting/tex/texlive/default.nix |  1 +
- .../tex/texlive/make-bin-containers.sh        | 14 ++---
- 4 files changed, 60 insertions(+), 19 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/bin.nix    | 44 +++++--------------
+ .../tex/texlive/tlpdb-overrides.nix           |  4 +-
+ 2 files changed, 13 insertions(+), 35 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index dd1822de4925e..cce8812a355eb 100644
+index cce8812a355eb..615f4b3ed2b69 100644
 --- a/pkgs/tools/typesetting/tex/texlive/bin.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -7,6 +7,7 @@
- , brotli, cairo, pixman, xorg, clisp, biber, woff2, xxHash
- , makeWrapper, shortenPerlShebang, useFixedHashes, asymptote
- , biber-ms
-+, tlpdb
- }:
+@@ -66,10 +66,13 @@ let
  
- # Useful resource covering build options:
-@@ -22,6 +23,18 @@ let
-   assertFixedHash = name: src:
-     if ! useFixedHashes || src ? outputHash then src else throw "The TeX Live package '${src.pname}' must have a fixed hash before building '${name}'.";
- 
-+  # list of packages whose binaries are built in core, core-big
-+  # generated manually by inspecting ${core}/bin
-+  corePackages = [ "afm2pl" "aleph" "autosp" "axodraw2" "bibtex" "cjkutils"
-+    "ctie" "cweb" "detex" "dtl" "dvi2tty" "dvicopy" "dvidvi" "dviljk"
-+    "dviout-util" "dvipdfmx" "dvipos" "dvips" "fontware" "gregoriotex"
-+    "gsftopk" "hitex" "kpathsea" "lacheck" "lcdftypetools" "m-tx" "makeindex"
-+    "mfware" "musixtnt" "omegaware" "patgen" "pdftex" "pdftosrc" "pmx"
-+    "ps2eps" "ps2pk" "psutils"  "ptex" "seetexk" "synctex" "t1utils" "tex"
-+    "tex4ht" "texlive-scripts-extra" "texware" "tie" "tpic2pdftex" "ttfutils"
-+    "uptex" "velthuis" "vlna" "web" "xml2pmx" ];
-+  binPackages = lib.getAttrs corePackages tlpdb;
-+
-   common = {
-     src = fetchurl {
-       urls = [
-@@ -56,6 +69,7 @@ let
-       "--disable-missing" "--disable-native-texlive-build"
+     configureFlags = [
+       "--with-banner-add=/nixos.org"
+-      "--disable-missing" "--disable-native-texlive-build"
++      "--disable-missing" # terminate if a requested program or feature must be
++                          # disabled, e.g., due to missing libraries
++      "--disable-native-texlive-build" # do not build for the TeX Live binary distribution
        "--enable-shared" # "--enable-cxx-runtime-hack" # static runtime
        "--enable-tex-synctex"
-+      "--disable-linked-scripts"
+-      "--disable-linked-scripts"
++      "--disable-texlive" # do not build the texlive (TeX Live scripts) package
++      "--disable-linked-scripts" # do not install the linked scripts
        "-C" # use configure cache to speed up
      ]
        ++ withSystemLibs [
-@@ -70,6 +84,30 @@ let
-         if [[ ! -x "$f" ]]; then rm "$f"; fi
-       done
-     '';
-+
-+    # move binaries to corresponding split outputs, based on content of texlive.tlpdb
-+    binToOutput = lib.listToAttrs
-+      (lib.concatMap
-+        (n: map (v: { name = v; value = builtins.replaceStrings [ "-" ] [ "_" ] n; }) binPackages.${n}.binfiles or [ ])
-+        (builtins.attrNames binPackages));
-+
-+    # (must be run after cleanBrokenLinks)
-+    moveBins = ''
-+      for bin in "$out/bin"/* ; do
-+        bin="''${bin##*/}"
-+        package="''${binToOutput[$bin]}"
-+        if [[ -n "$package" ]] ; then
-+          if [[ -z "''${!package}" ]] ; then
-+            echo "WARNING: missing output '$package' for binary '$bin', leaving in 'out'"
-+          else
-+            mkdir -p "''${!package}"/bin
-+            mv "$out/bin/$bin" "''${!package}"/bin/
-+          fi
-+        else
-+          echo "WARNING: no output known for binary '$bin', leaving in 'out'"
-+        fi
-+      done
-+    '';
-   };
- 
-   # RISC-V: https://github.com/LuaJIT/LuaJIT/issues/628
-@@ -84,18 +122,21 @@ core = stdenv.mkDerivation rec {
-   pname = "texlive-bin";
-   inherit version;
- 
--  inherit (common) src prePatch;
-+  __structuredAttrs = true;
- 
--  outputs = [ "out" "doc" "dev" ];
-+  inherit (common) binToOutput src prePatch;
-+
-+  outputs = [ "out" "doc" "dev" ]
-+    ++ (builtins.map (builtins.replaceStrings [ "-" ] [ "_" ]) corePackages);
- 
-   nativeBuildInputs = [
-     pkg-config
--  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) (with texlive.bin.core; [
-     # configure: error: tangle was not found but is required when cross-compiling.
-     # dev (himktables) is used when building hitex to generate the additional source file hitables.c
--    texlive.bin.core
--    texlive.bin.core.dev
--  ];
-+    web/*tangle*/ cweb/*ctangle*/ omegaware/*otangle*/ tie/*tie*/ # see "Building TeX Live" 6.4.2 Cross problems
-+    dev/*himktables*/
-+  ]);
- 
-   buildInputs = [
-     /*teckit*/ zziplib mpfr gmp
-@@ -181,7 +222,7 @@ core = stdenv.mkDerivation rec {
+@@ -185,40 +188,15 @@ core = stdenv.mkDerivation rec {
+     /* links format -> engine will be regenerated in texlive.combine
+        note: for unlinking, the texlinks patch is irrelevant, so we use
+        the included texlinks.sh to avoid the dependency on bin.texlinks */ ''
+-    PATH="$out/bin:$PATH" sh ../texk/texlive/linked_scripts/texlive-extra/texlinks.sh --cnffile "$out/share/texmf-dist/web2c/fmtutil.cnf" --unlink "$out/bin"
+-  '' + /* a few texmf-dist files are useful; take the rest from pkgs */ ''
+-    mv "$out/share/texmf-dist/web2c/texmf.cnf" .
+-    rm -r "$out/share/texmf-dist"
+-    mkdir -p "$out"/share/texmf-dist/{web2c,scripts/texlive/TeXLive}
+-    mv ./texmf.cnf "$out/share/texmf-dist/web2c/"
+-    cp ../texk/tests/TeXLive/*.pm "$out/share/texmf-dist/scripts/texlive/TeXLive/"
+-    cp ../texk/texlive/linked_scripts/scripts.lst "$out/share/texmf-dist/scripts/texlive/"
++    PATH="$out/bin:$PATH" sh ../texk/texlive/linked_scripts/texlive-extra/texlinks.sh --cnffile "../texk/texlive/tl_support/fmtutil.cnf" --unlink "$out/bin"
+   '' +
+-    (let extraScripts =
+-          ''
+-            tex4ht/ht.sh
+-            tex4ht/htcontext.sh
+-            tex4ht/htcopy.pl
+-            tex4ht/htlatex.sh
+-            tex4ht/htmex.sh
+-            tex4ht/htmove.pl
+-            tex4ht/httex.sh
+-            tex4ht/httexi.sh
+-            tex4ht/htxelatex.sh
+-            tex4ht/htxetex.sh
+-            tex4ht/mk4ht.pl
+-            tex4ht/xhlatex.sh
+-          '';
+-      in
+-        ''
+-          echo -e 'texmf_scripts="$texmf_scripts\n${extraScripts}"' \
+-            >> "$out/share/texmf-dist/scripts/texlive/scripts.lst"
+-        '')
+-  + /* doc location identical with individual TeX pkgs */ ''
++  /* doc location identical with individual TeX pkgs */ ''
+     mkdir -p "$doc/doc"
+     mv "$out"/share/{man,info} "$doc"/doc
+-  '' + /* remove manpages for utils that live in texlive.texlive-scripts to avoid a conflict in buildEnv */ ''
+-    (cd "$doc"/doc/man/man1; rm {fmtutil-sys.1,fmtutil.1,mktexfmt.1,mktexmf.1,mktexpk.1,mktextfm.1,texhash.1,updmap-sys.1,updmap.1})
++  '' + /* remove redundant texmf-dist (content provided by TeX Live packages) */
++  ''
++    rm -fr "$out"/share/texmf-dist
++    rm "$out"/bin/texdoctk # installed even with --disable-linked-scripts
    '' + /* install himktables in separate output for use in cross compilation */ ''
       mkdir -p $dev/bin
       cp texk/web2c/.libs/himktables $dev/bin/himktables
--  '' + cleanBrokenLinks;
-+  '' + cleanBrokenLinks + common.moveBins;
+diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
+index 4d2ce46ed4757..a9439193dca18 100644
+--- a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
++++ b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
+@@ -362,7 +362,7 @@ in lib.recursiveUpdate orig rec {
+         mkdir -p support/texdoc
+         touch support/texdoc/NEWS
  
-   setupHook = ./setup-hook.sh; # TODO: maybe texmf-nix -> texmf (and all references)
-   passthru = { inherit version buildInputs; };
-diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-index 2e9572f168a5e..b83075a141e49 100644
---- a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
-@@ -118,8 +118,11 @@ let
-       {
-         passthru = commonPassthru // { tlType = "bin"; };
-         inherit meta;
--        # shebang interpreters
--        buildInputs = (args.extraBuildInputs or [ ]) ++ [ bash perl ] ++ (lib.attrVals (args.scriptExts or [ ]) extToInput);
-+        # shebang interpreters and compiled binaries
-+        buildInputs = let outName = builtins.replaceStrings [ "-" ] [ "_" ] pname; in
-+          [ texliveBinaries.${pname} or texliveBinaries.core.${outName} or null ]
-+          ++ (args.extraBuildInputs or [ ]) ++ [ bash perl ]
-+          ++ (lib.attrVals (args.scriptExts or [ ]) extToInput);
-         nativeBuildInputs = extraNativeBuildInputs;
-         # absolute scripts folder
-         scriptsFolder = lib.optionalString (run ? outPath) (run.outPath + "/scripts/" + args.scriptsFolder or pname);
-@@ -127,8 +130,6 @@ let
-         inherit (args) binfiles;
-         binlinks = builtins.attrNames (args.binlinks or { });
-         bintargets = builtins.attrValues (args.binlinks or { });
--        binfolders = [ (lib.getBin texliveBinaries.core) ] ++
--          lib.optional (texliveBinaries ? ${pname}) (lib.getBin texliveBinaries.${pname});
-         # build scripts
-         patchScripts = ./patch-scripts.sed;
-         makeBinContainers = ./make-bin-containers.sh;
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 96bc6f61e4f0e..a2984fdd49b56 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -19,6 +19,7 @@ let
-       withIcu = true; withGraphite2 = true;
-     };
-     inherit useFixedHashes;
-+    tlpdb = overriddenTlpdb;
-   };
+-        TEXMFCNF="${bin.core}"/share/texmf-dist/web2c TEXMF="$out" TEXDOCS=. TEXMFVAR=. \
++        TEXMFCNF="${lib.head tl.kpathsea.pkgs}/web2c" TEXMF="$out" TEXDOCS=. TEXMFVAR=. \
+           "${bin.luatex}"/bin/texlua "$out"/scripts/texdoc/texdoc.tlu \
+           -c texlive_tlpdb=texlive.tlpdb -lM texdoc
  
-   # function for creating a working environment from a set of TL packages
-diff --git a/pkgs/tools/typesetting/tex/texlive/make-bin-containers.sh b/pkgs/tools/typesetting/tex/texlive/make-bin-containers.sh
-index c293970ac7f99..af49ae22e19fb 100644
---- a/pkgs/tools/typesetting/tex/texlive/make-bin-containers.sh
-+++ b/pkgs/tools/typesetting/tex/texlive/make-bin-containers.sh
-@@ -20,14 +20,12 @@ for binname in $binfiles ; do
+@@ -372,7 +372,7 @@ in lib.recursiveUpdate orig rec {
  
-   output="$out/bin/$binname"
- 
--  # look for existing binary from bin.core or bin.${pname}
--  for folder in $binfolders ; do
--    target="$folder"/bin/"$binname"
--    if [[ -f "$target" && -x "$target" ]] ; then
--      ln -s "$(realpath "$target")" "$output"
--      continue 2
--    fi
--  done
-+  # look for existing binary from bin.*
-+  target="$(PATH="$HOST_PATH" command -v "$binname" || :)"
-+  if [[ -n "$target" && -x "$target" ]] ; then
-+    ln -s "$(realpath "$target")" "$output"
-+    continue
-+  fi
- 
-   # look for scripts
-   # the explicit list of extensions avoid non-scripts such as $binname.cmd, $binname.jar, $binname.pm
+     # install zsh completion
+     postFixup = ''
+-      TEXMFCNF="${bin.core}"/share/texmf-dist/web2c TEXMF="$scriptsFolder/../.." \
++      TEXMFCNF="${lib.head tl.kpathsea.pkgs}"/web2c TEXMF="$scriptsFolder/../.." \
+         texlua "$out"/bin/texdoc --print-completion zsh > "$TMPDIR"/_texdoc
+       substituteInPlace "$TMPDIR"/_texdoc \
+         --replace 'compdef __texdoc texdoc' '#compdef texdoc' \
