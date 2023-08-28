@@ -1,80 +1,15 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] debianutils: refactor
-Date: Mon, 28 Aug 2023 19:03:35 +0000
-Message-ID: <252028.patch.701554527588@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] Merge release-23.05 into staging-next-23.05
+Date: Mon, 28 Aug 2023 19:03:36 +0000
+Message-ID: <252028.patch.f751b49fb0b9@nixpkgs.nixlore.dev>
 In-Reply-To: <252028@nixpkgs.nixlore.dev>
 References: <252028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252028/commits/7015545275881870a520d88d4c12d8a2f220f39b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252028/commits/f751b49fb0b9893de7e0e6c0d0a23c44156a6a43
 X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- one parameter per line
-- use rec-less, overlay-style overridable recursive attributes (in effect since
-  https://github.com/NixOS/nixpkgs/pull/119942)
-- remove references to pname
-- use hash instead of sha256
-- multiple outputs
-- remove with nesting (following
-  https://nix.dev/anti-patterns/language#with-attrset-expression)
-- format meta
-- add myself as maintainer
-
-(cherry picked from commit 38fe18dcd3780e67bf64dc51b3f8827c9139d87d)
----
- pkgs/tools/misc/debianutils/default.nix | 33 ++++++++++++++++---------
- 1 file changed, 21 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/tools/misc/debianutils/default.nix b/pkgs/tools/misc/debianutils/default.nix
-index 58a05bc4d42e4..4f5055cdc155c 100644
---- a/pkgs/tools/misc/debianutils/default.nix
-+++ b/pkgs/tools/misc/debianutils/default.nix
-@@ -1,24 +1,33 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "debianutils";
-   version = "5.8";
- 
-   src = fetchurl {
--    url = "mirror://debian/pool/main/d/${pname}/${pname}_${version}.orig.tar.gz";
--    sha256 = "sha256-WwhtJ+uQY95NdGdg0PrrQNlGT7hV/IqOf7k7A+/OxiI=";
-+    url = "mirror://debian/pool/main/d/debianutils/debianutils_${finalAttrs.version}.orig.tar.gz";
-+    hash = "sha256-WwhtJ+uQY95NdGdg0PrrQNlGT7hV/IqOf7k7A+/OxiI=";
-   };
- 
--  meta = with lib; {
-+  outputs = [ "out" "man" ];
-+
-+  meta = {
-+    homepage = "https://packages.debian.org/sid/debianutils";
-     description = "Miscellaneous utilities specific to Debian";
-     longDescription = ''
--       This package provides a number of small utilities which are used primarily by the installation scripts of Debian packages, although you may use them directly.
-+       This package provides a number of small utilities which are used
-+       primarily by the installation scripts of Debian packages, although you
-+       may use them directly.
- 
--       The specific utilities included are: add-shell installkernel ischroot remove-shell run-parts savelog tempfile which
-+       The specific utilities included are: add-shell installkernel ischroot
-+       remove-shell run-parts savelog tempfile which
-     '';
--    downloadPage = "https://packages.debian.org/sid/debianutils";
--    license = with licenses; [ gpl2Plus publicDomain smail ];
--    maintainers = [];
--    platforms = platforms.all;
-+    license = with lib.licenses; [ gpl2Plus publicDomain smail ];
-+    mainProgram = "ischroot";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+[nixlore: commit f751b49fb0b9893de7e0e6c0d0a23c44156a6a43 is a merge and has no patch of its own.]
