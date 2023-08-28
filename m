@@ -1,40 +1,54 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] worldengine-cli: fix for recent numpy
-Date: Mon, 28 Aug 2023 13:57:24 +0000
-Message-ID: <251973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] worldengine-cli: fix for recent numpy
+Date: Mon, 28 Aug 2023 13:57:25 +0000
+Message-ID: <251973.patch.26b8c3344a01@nixpkgs.nixlore.dev>
+In-Reply-To: <251973@nixpkgs.nixlore.dev>
+References: <251973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251973/commits/26b8c3344a01bac3adb9a6e2bfe73c19342ba832
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a patch to fix a deprecation in numpy
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251973
-base-commit: 0944e19139ab43427f5e70c2667667056368edfd
+ .../python-modules/worldengine/default.nix          |  4 ++++
+ .../python-modules/worldengine/numpy-sequence.patch | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/python-modules/worldengine/numpy-sequence.patch
+
+diff --git a/pkgs/development/python-modules/worldengine/default.nix b/pkgs/development/python-modules/worldengine/default.nix
+index 32c69b0012494..c02192bc2a74e 100644
+--- a/pkgs/development/python-modules/worldengine/default.nix
++++ b/pkgs/development/python-modules/worldengine/default.nix
+@@ -35,6 +35,10 @@ buildPythonPackage rec {
+     ln -s ${src-data} worldengine-data
+   '';
+ 
++  patches = [
++    ./numpy-sequence.patch
++  ];
++
+   propagatedBuildInputs = [
+     gdal
+     h5py
+diff --git a/pkgs/development/python-modules/worldengine/numpy-sequence.patch b/pkgs/development/python-modules/worldengine/numpy-sequence.patch
+new file mode 100644
+index 0000000000000..0b2db5ddfae76
+--- /dev/null
++++ b/pkgs/development/python-modules/worldengine/numpy-sequence.patch
+@@ -0,0 +1,13 @@
++diff --git a/worldengine/image_io.py b/worldengine/image_io.py
++index 32295a8..0b77776 100644
++--- a/worldengine/image_io.py
+++++ b/worldengine/image_io.py
++@@ -234,7 +234,7 @@ class PNGReader(object):
++         self.width = pngdata[0]
++         self.height = pngdata[1]
++ 
++-        self.array = numpy.vstack(map(numpy.uint16, pngdata[2]))  # creates a 2-dimensional array (flat pixels)
+++        self.array = numpy.vstack(tuple(map(numpy.uint16, pngdata[2])))  # creates a 2-dimensional array (flat pixels)
++         if pngdata[3]['planes'] > 1:  # 'unflatten' the pixels
++             self.array = self.array.reshape(self.height, self.width, -1)  # height, width, depth (-1 = automatic)
++ 
