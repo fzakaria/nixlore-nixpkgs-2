@@ -1,29 +1,23 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] File set combinators base: `lib.fileset.toSource`
-Date: Mon, 28 Aug 2023 10:43:21 +0000
-Message-ID: <245623.rc1307260764@nixpkgs.nixlore.dev>
-In-Reply-To: <245623.patch.465e05c0c5f6@nixpkgs.nixlore.dev>
-References: <245623@nixpkgs.nixlore.dev> <245623.patch.465e05c0c5f6@nixpkgs.nixlore.dev>
+Date: Mon, 28 Aug 2023 10:51:35 +0000
+Message-ID: <245623.r1593023136@nixpkgs.nixlore.dev>
+In-Reply-To: <245623@nixpkgs.nixlore.dev>
+References: <245623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#discussion_r1307260764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#pullrequestreview-1593023136
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
-> @@ -0,0 +1,274 @@
-> [...]
-> +              Make sure to update your Nixpkgs to have a newer version of `lib.fileset`.''
-> +      else
-> +        value
-> +    else if ! isPath value then
-> +      if isStringLike value then
-> +        throw ''
-> +          ${context} "${toString value}" is a string-like value, but it should be a path instead.
-> +              Paths in strings are not supported by `lib.fileset`, use `lib.sources` or derivations instead.''
+Approved.
 
-```suggestion
-              Paths represented as strings are not supported by `lib.fileset`, use `lib.sources` or derivations instead.''
-```
+Just tiny nitpicks in the docs to clarify wording.
+
+Thanks @infinisil and @roberth for making this happen, step by step.
+
+![clean code](https://github.com/NixOS/nixpkgs/assets/6599296/d02161b7-4e50-4ce8-b7cf-a3b9ed420474)
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
