@@ -1,23 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NomAnor" <NomAnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yabai: 5.0.6 -> 5.0.7
-Date: Mon, 28 Aug 2023 18:23:49 +0000
-Message-ID: <251789.rc1307763021@nixpkgs.nixlore.dev>
-In-Reply-To: <251789.rc1307760502@nixpkgs.nixlore.dev>
-References: <251789@nixpkgs.nixlore.dev> <251789.rc1307760502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove service result check for oci-containers; fixes #249332
+Date: Mon, 28 Aug 2023 18:25:27 +0000
+Message-ID: <251600.c1696146062@nixpkgs.nixlore.dev>
+In-Reply-To: <251600@nixpkgs.nixlore.dev>
+References: <251600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251789#discussion_r1307763021
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251600#issuecomment-1696146062
+X-GitHub-Login: NomAnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-> @@ -53,7 +53,7 @@ in
->  
->      src = fetchzip {
->        url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
-> -      sha256 = "sha256-wpm9VnR4yPk6Ybo/V2DMLgRcSzDl3dWGSKDCjYfz+xQ=";
-> +      sha256 = "sha256-6RtA3xFOVwTYrfHE72Qa65kDSwv/3/NQ8z4bVCsm9Fc=";
-
-doh, sorry. will update.
+This looks like a duplicate of #248315. I must have overlooked it in the search results.
