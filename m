@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine64Packages.unstable: 8.13 -> 8.14
-Date: Sun, 27 Aug 2023 23:38:44 +0000
-Message-ID: <251357.c1694793900@nixpkgs.nixlore.dev>
-In-Reply-To: <251357@nixpkgs.nixlore.dev>
-References: <251357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-toolchain: 4.20 -> 4.21
+Date: Mon, 28 Aug 2023 02:21:30 +0000
+Message-ID: <251108.r1597355367@nixpkgs.nixlore.dev>
+In-Reply-To: <251108@nixpkgs.nixlore.dev>
+References: <251108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251357#issuecomment-1694793900
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251108#pullrequestreview-1597355367
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, added you as a maintainer, skipping marking broken if this is not new but might be solved soon.
+Approved.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>
