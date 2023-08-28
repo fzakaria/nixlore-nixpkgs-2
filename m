@@ -1,50 +1,49 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/69] python310Packages.bash_kernel: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:17 +0000
-Message-ID: <251880.patch.eef95d77c2da@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/69] python310Packages.circus: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:18 +0000
+Message-ID: <251880.patch.4f6144e7c537@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/eef95d77c2dabf0764b5dec43caba50610506401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/4f6144e7c537ee735f375a2277fdb863c9fbbea9
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bash_kernel/default.nix | 7 ++++++-
+ pkgs/development/python-modules/circus/default.nix | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/bash_kernel/default.nix b/pkgs/development/python-modules/bash_kernel/default.nix
-index b7ccfedfbb855..f636bf9f98549 100644
---- a/pkgs/development/python-modules/bash_kernel/default.nix
-+++ b/pkgs/development/python-modules/bash_kernel/default.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/development/python-modules/circus/default.nix b/pkgs/development/python-modules/circus/default.nix
+index e5420f26c1a01..90cf6a4be7f7e 100644
+--- a/pkgs/development/python-modules/circus/default.nix
++++ b/pkgs/development/python-modules/circus/default.nix
+@@ -1,6 +1,7 @@
+ { lib
  , buildPythonPackage
  , fetchPypi
- , fetchpatch
 +, flit-core
- , ipykernel
- , isPy27
- , python
-@@ -12,7 +13,7 @@
+ , psutil
+ , pytestCheckHook
+ , pyyaml
+@@ -11,13 +12,17 @@
  buildPythonPackage rec {
-   pname = "bash_kernel";
-   version = "0.9.0";
+   pname = "circus";
+   version = "0.18.0";
 -  format = "flit";
 +  format = "pyproject";
-   disabled = isPy27;
  
    src = fetchPypi {
-@@ -33,6 +34,10 @@ buildPythonPackage rec {
-       --replace "\"bash\"" "'${bash}/bin/bash'"
-   '';
+     inherit pname version;
+     hash = "sha256-GTzoIk4GjO1mckz0gxBvtmdLUaV1g6waDn7Xp+6Mcas=";
+   };
  
 +  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-   propagatedBuildInputs = [ ipykernel pexpect ];
- 
-   # no tests
+   propagatedBuildInputs = [
+     psutil
+     pyzmq
