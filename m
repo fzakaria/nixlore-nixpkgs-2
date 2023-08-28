@@ -1,27 +1,77 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs: make it compatible with bcachefs
-Date: Sat, 26 Aug 2023 11:43:45 +0000
-Message-ID: <243075.rc1306417689@nixpkgs.nixlore.dev>
-In-Reply-To: <243075.rc1261428542@nixpkgs.nixlore.dev>
-References: <243075@nixpkgs.nixlore.dev> <243075.rc1261428542@nixpkgs.nixlore.dev>
+Subject: Re: [manual] Nextcloud alternate webserver reverse-proxy
+Date: Mon, 28 Aug 2023 05:01:10 +0000
+Message-ID: <243203.c1695012421@nixpkgs.nixlore.dev>
+In-Reply-To: <243203@nixpkgs.nixlore.dev>
+References: <243203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243075#discussion_r1306417689
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243203#issuecomment-1695012421
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/bcachefs-compat.patch b/pkgs/os-specific/linux/zfs/bcachefs-compat.patch
-> @@ -0,0 +1,16 @@
-> [...]
-> ++++ i/include/os/linux/spl/sys/kmem_cache.h
-> +@@ -198,7 +198,11 @@ extern uint64_t spl_kmem_cache_entry_size(kmem_cache_t *cache);
-> +     spl_kmem_cache_create(name, size, align, ctor, dtor, rclm, priv, vmp, fl)
-> + #define	kmem_cache_set_move(skc, move)	spl_kmem_cache_set_move(skc, move)
-> + #define	kmem_cache_destroy(skc)		spl_kmem_cache_destroy(skc)
-> ++
-> ++/* This is necessary to be compatible with bcachefs for example. */
-> ++#undef  kmem_cache_alloc
+There's a bit more to the Caddy solution, I spent a few solid hours last night trying to get something working.
+This is mostly based off the existing nginx config and https://docs.nextcloud.com/server/27/admin_manual/configuration_server/reverse_proxy_configuration.html
 
-This is upstreamed in 2.1.13 and 2.2.x.
+I still need to deal with caching headers, etc.
+
+```nix
+
+  services.caddy.virtualHosts."mynextcloud.example.com".extraConfig = ''
+
+    header {
+        Strict-Transport-Security max-age=31536000;
+    }
+
+
+    redir /.well-known/carddav   /remote.php/dav 301
+    redir /.well-known/caldav    /remote.php/dav 301
+    redir /.well-known/webfinger /index.php/.well-known/webfinger
+    redir /.well-known/nodeinfo  /index.php/.well-known/nodeinfo
+
+    @store_apps path_regexp ^/store-apps
+    root @store_apps ${cfg.home}
+
+    @nix_apps path_regexp ^/nix-apps
+    root @nix_apps ${cfg.home}
+
+    root * ${cfg.package}
+
+
+    @davClnt {
+      header_regexp User-Agent ^DavClnt
+      path /
+    }
+
+    redir @davClnt /remote.php/webdev{uri} 302
+
+
+    @sensitive {
+      # ^/(?:build|tests|config|lib|3rdparty|templates|data)(?:$|/)
+      path /build     /build/*
+      path /tests     /tests/*
+      path /config    /config/*
+      path /lib       /lib/*
+      path /3rdparty  /3rdparty/*
+      path /templates /templates/*
+      path /data      /data/*
+
+      # ^/(?:\.|autotest|occ|issue|indie|db_|console)
+      path /.*
+      path /autotest*
+      path /occ*
+      path /issue*
+      path /indie*
+      path /db_*
+      path /console*
+    }
+    respond @sensitive 404
+
+    php_fastcgi unix/${config.services.phpfpm.pools.nextcloud.socket} {
+      env front_controller_active true
+    }
+    file_server
+  '';
+  ```
