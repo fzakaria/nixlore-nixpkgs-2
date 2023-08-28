@@ -1,43 +1,1246 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python3Packages.flet: fix out of the box experience
-Date: Mon, 28 Aug 2023 02:08:16 +0000
-Message-ID: <251877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] flet-client-flutter: init at 0.7.4
+Date: Mon, 28 Aug 2023 02:08:17 +0000
+Message-ID: <251877.patch.c8dca323ef9c@nixpkgs.nixlore.dev>
+In-Reply-To: <251877@nixpkgs.nixlore.dev>
+References: <251877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251877/commits/c8dca323ef9c8b57011ecf72abf704f4055c32b5
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Without this PR flet gives an error about missing some binary in HOME, that's because the Python library does some kind of RPC to a GUI app made in flutter.
-
-This PR solves this issue by packaging the GUI app and patching the library so it works out of the box.
-
-Web still doesn't work because `buildFlutterApplication` don't allow trivially creating web builds yet.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/251877
-base-commit: b8856794a4eb47fba5b960601fa70c4bc8ead222
+ .../misc/flet-client-flutter/default.nix      |   52 +
+ .../misc/flet-client-flutter/deps.json        | 1146 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |    2 +
+ 3 files changed, 1200 insertions(+)
+ create mode 100644 pkgs/applications/misc/flet-client-flutter/default.nix
+ create mode 100644 pkgs/applications/misc/flet-client-flutter/deps.json
+
+diff --git a/pkgs/applications/misc/flet-client-flutter/default.nix b/pkgs/applications/misc/flet-client-flutter/default.nix
+new file mode 100644
+index 0000000000000..6fd31c7edf83e
+--- /dev/null
++++ b/pkgs/applications/misc/flet-client-flutter/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, fetchFromGitHub
++, pkg-config
++, python3Packages
++, flutter
++, gst_all_1
++, libunwind
++, makeWrapper
++, orc
++}:
++
++flutter.buildFlutterApplication rec {
++  pname = "flet-client-flutter";
++  inherit (python3Packages.flet) version;
++
++  sourceRoot = "source/client"; # the flutter code is not on the root of the repo
++
++  src = fetchFromGitHub {
++    owner = "flet-dev";
++    repo = "flet";
++    rev = "v${version}";
++    hash = { # avoid stale hashes after a update
++      "0.7.4" = "sha256-HUT3+Pvys3VI5oHnCTe2JTUyusq8t2890cj2pbf3e6s=";
++    }.${version} or "sha256:${lib.fakeSha256}";
++  };
++
++  depsListFile = ./deps.json;
++  vendorHash = "sha256-bDH5Bfr1MkNo8ze1D4RAXfMlCklGnsv9bR+1uSnb2Nw=";
++
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    gst_all_1.gst-libav
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-vaapi
++    gst_all_1.gstreamer
++    libunwind
++    orc
++  ];
++
++  meta = {
++    description = "A framework that enables you to easily build realtime web, mobile, and desktop apps in Python. The frontend part.";
++    homepage = "https://flet.dev/";
++    changelog = "https://github.com/flet-dev/flet/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ heyimnova lucasew ];
++    mainProgram = "flet";
++  };
++}
+diff --git a/pkgs/applications/misc/flet-client-flutter/deps.json b/pkgs/applications/misc/flet-client-flutter/deps.json
+new file mode 100644
+index 0000000000000..5495be5a712d6
+--- /dev/null
++++ b/pkgs/applications/misc/flet-client-flutter/deps.json
+@@ -0,0 +1,1146 @@
++[
++  {
++    "name": "flet_client",
++    "version": "1.0.0+1",
++    "kind": "root",
++    "source": "root",
++    "dependencies": [
++      "flutter",
++      "flet",
++      "url_strategy",
++      "integration_test",
++      "flutter_test",
++      "flutter_lints",
++      "flutter_launcher_icons_maker"
++    ]
++  },
++  {
++    "name": "flutter_launcher_icons_maker",
++    "version": "0.10.2",
++    "kind": "dev",
++    "source": "hosted",
++    "dependencies": [
++      "args",
++      "image",
++      "path",
++      "yaml"
++    ]
++  },
++  {
++    "name": "yaml",
++    "version": "3.1.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "collection",
++      "source_span",
++      "string_scanner"
++    ]
++  },
++  {
++    "name": "string_scanner",
++    "version": "1.2.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "source_span"
++    ]
++  },
++  {
++    "name": "source_span",
++    "version": "1.9.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "collection",
++      "path",
++      "term_glyph"
++    ]
++  },
++  {
++    "name": "term_glyph",
++    "version": "1.2.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "path",
++    "version": "1.8.3",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "collection",
++    "version": "1.17.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "image",
++    "version": "3.3.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "archive",
++      "meta",
++      "xml"
++    ]
++  },
++  {
++    "name": "xml",
++    "version": "6.2.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "collection",
++      "meta",
++      "petitparser"
++    ]
++  },
++  {
++    "name": "petitparser",
++    "version": "5.1.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "meta"
++    ]
++  },
++  {
++    "name": "meta",
++    "version": "1.9.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "archive",
++    "version": "3.3.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "crypto",
++      "path"
++    ]
++  },
++  {
++    "name": "crypto",
++    "version": "3.0.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "typed_data"
++    ]
++  },
++  {
++    "name": "typed_data",
++    "version": "1.3.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "collection"
++    ]
++  },
++  {
++    "name": "args",
++    "version": "2.3.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "flutter_lints",
++    "version": "1.0.4",
++    "kind": "dev",
++    "source": "hosted",
++    "dependencies": [
++      "lints"
++    ]
++  },
++  {
++    "name": "lints",
++    "version": "1.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "flutter_test",
++    "version": "0.0.0",
++    "kind": "dev",
++    "source": "sdk",
++    "dependencies": [
++      "flutter",
++      "test_api",
++      "path",
++      "fake_async",
++      "clock",
++      "stack_trace",
++      "vector_math",
++      "async",
++      "boolean_selector",
++      "characters",
++      "collection",
++      "js",
++      "matcher",
++      "material_color_utilities",
++      "meta",
++      "source_span",
++      "stream_channel",
++      "string_scanner",
++      "term_glyph"
++    ]
++  },
++  {
++    "name": "stream_channel",
++    "version": "2.1.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "async"
++    ]
++  },
++  {
++    "name": "async",
++    "version": "2.11.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "collection",
++      "meta"
++    ]
++  },
++  {
++    "name": "material_color_utilities",
++    "version": "0.2.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "matcher",
++    "version": "0.12.15",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "async",
++      "meta",
++      "stack_trace",
++      "term_glyph",
++      "test_api"
++    ]
++  },
++  {
++    "name": "test_api",
++    "version": "0.5.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "async",
++      "boolean_selector",
++      "collection",
++      "meta",
++      "source_span",
++      "stack_trace",
++      "stream_channel",
++      "string_scanner",
++      "term_glyph",
++      "matcher"
++    ]
++  },
++  {
++    "name": "stack_trace",
++    "version": "1.11.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "path"
++    ]
++  },
++  {
++    "name": "boolean_selector",
++    "version": "2.1.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "source_span",
++      "string_scanner"
++    ]
++  },
++  {
++    "name": "js",
++    "version": "0.6.7",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "meta"
++    ]
++  },
++  {
++    "name": "characters",
++    "version": "1.3.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "vector_math",
++    "version": "2.1.4",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "clock",
++    "version": "1.1.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "fake_async",
++    "version": "1.3.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "clock",
++      "collection"
++    ]
++  },
++  {
++    "name": "flutter",
++    "version": "0.0.0",
++    "kind": "direct",
++    "source": "sdk",
++    "dependencies": [
++      "characters",
++      "collection",
++      "js",
++      "material_color_utilities",
++      "meta",
++      "vector_math",
++      "sky_engine"
++    ]
++  },
++  {
++    "name": "sky_engine",
++    "version": "0.0.99",
++    "kind": "transitive",
++    "source": "sdk",
++    "dependencies": []
++  },
++  {
++    "name": "integration_test",
++    "version": "0.0.0",
++    "kind": "direct",
++    "source": "sdk",
++    "dependencies": [
++      "flutter",
++      "flutter_driver",
++      "flutter_test",
++      "path",
++      "vm_service",
++      "async",
++      "boolean_selector",
++      "characters",
++      "clock",
++      "collection",
++      "fake_async",
++      "file",
++      "js",
++      "matcher",
++      "material_color_utilities",
++      "meta",
++      "source_span",
++      "stack_trace",
++      "stream_channel",
++      "string_scanner",
++      "sync_http",
++      "term_glyph",
++      "test_api",
++      "vector_math",
++      "webdriver"
++    ]
++  },
++  {
++    "name": "webdriver",
++    "version": "3.0.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "matcher",
++      "path",
++      "stack_trace",
++      "sync_http"
++    ]
++  },
++  {
++    "name": "sync_http",
++    "version": "0.3.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "file",
++    "version": "6.1.4",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "meta",
++      "path"
++    ]
++  },
++  {
++    "name": "vm_service",
++    "version": "11.3.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "flutter_driver",
++    "version": "0.0.0",
++    "kind": "transitive",
++    "source": "sdk",
++    "dependencies": [
++      "file",
++      "flutter",
++      "flutter_test",
++      "fuchsia_remote_debug_protocol",
++      "path",
++      "meta",
++      "vm_service",
++      "webdriver",
++      "async",
++      "boolean_selector",
++      "characters",
++      "clock",
++      "collection",
++      "js",
++      "matcher",
++      "material_color_utilities",
++      "platform",
++      "process",
++      "source_span",
++      "stack_trace",
++      "stream_channel",
++      "string_scanner",
++      "sync_http",
++      "term_glyph",
++      "test_api",
++      "vector_math"
++    ]
++  },
++  {
++    "name": "process",
++    "version": "4.2.4",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "file",
++      "path",
++      "platform"
++    ]
++  },
++  {
++    "name": "platform",
++    "version": "3.1.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "fuchsia_remote_debug_protocol",
++    "version": "0.0.0",
++    "kind": "transitive",
++    "source": "sdk",
++    "dependencies": [
++      "process",
++      "vm_service",
++      "file",
++      "meta",
++      "path",
++      "platform"
++    ]
++  },
++  {
++    "name": "url_strategy",
++    "version": "0.2.0",
++    "kind": "direct",
++    "source": "hosted",
++    "dependencies": [
++      "flutter_web_plugins"
++    ]
++  },
++  {
++    "name": "flutter_web_plugins",
++    "version": "0.0.0",
++    "kind": "transitive",
++    "source": "sdk",
++    "dependencies": [
++      "flutter",
++      "js",
++      "characters",
++      "collection",
++      "material_color_utilities",
++      "meta",
++      "vector_math"
++    ]
++  },
++  {
++    "name": "flet",
++    "version": "0.7.4",
++    "kind": "direct",
++    "source": "path",
++    "dependencies": [
++      "flutter",
++      "redux",
++      "flutter_redux",
++      "equatable",
++      "web_socket_channel",
++      "window_manager",
++      "http",
++      "collection",
++      "url_launcher",
++      "flutter_markdown",
++      "flutter_highlight",
++      "highlight",
++      "markdown",
++      "file_picker",
++      "shared_preferences",
++      "flutter_svg",
++      "window_to_front",
++      "audioplayers",
++      "shake",
++      "path",
++      "js",
++      "fl_chart"
++    ]
++  },
++  {
++    "name": "fl_chart",
++    "version": "0.62.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "equatable",
++      "flutter"
++    ]
++  },
++  {
++    "name": "equatable",
++    "version": "2.0.5",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "collection",
++      "meta"
++    ]
++  },
++  {
++    "name": "shake",
++    "version": "2.2.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "sensors_plus",
++      "flutter"
++    ]
++  },
++  {
++    "name": "sensors_plus",
++    "version": "1.4.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "sensors_plus_web",
++      "sensors_plus_platform_interface"
++    ]
++  },
++  {
++    "name": "sensors_plus_platform_interface",
++    "version": "1.1.3",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "meta",
++      "plugin_platform_interface"
++    ]
++  },
++  {
++    "name": "plugin_platform_interface",
++    "version": "2.1.4",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "meta"
++    ]
++  },
++  {
++    "name": "sensors_plus_web",
++    "version": "1.1.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "sensors_plus_platform_interface",
++      "flutter_web_plugins"
++    ]
++  },
++  {
++    "name": "audioplayers",
++    "version": "4.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "audioplayers_android",
++      "audioplayers_darwin",
++      "audioplayers_linux",
++      "audioplayers_platform_interface",
++      "audioplayers_web",
++      "audioplayers_windows",
++      "file",
++      "flutter",
++      "http",
++      "meta",
++      "path_provider",
++      "synchronized",
++      "uuid"
++    ]
++  },
++  {
++    "name": "uuid",
++    "version": "3.0.7",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "crypto"
++    ]
++  },
++  {
++    "name": "synchronized",
++    "version": "3.1.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "path_provider",
++    "version": "2.0.15",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "path_provider_android",
++      "path_provider_foundation",
++      "path_provider_linux",
++      "path_provider_platform_interface",
++      "path_provider_windows"
++    ]
++  },
++  {
++    "name": "path_provider_windows",
++    "version": "2.1.6",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "ffi",
++      "flutter",
++      "path",
++      "path_provider_platform_interface",
++      "win32"
++    ]
++  },
++  {
++    "name": "win32",
++    "version": "4.1.4",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "ffi"
++    ]
++  },
++  {
++    "name": "ffi",
++    "version": "2.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  },
++  {
++    "name": "path_provider_platform_interface",
++    "version": "2.0.5",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "platform",
++      "plugin_platform_interface"
++    ]
++  },
++  {
++    "name": "path_provider_linux",
++    "version": "2.1.7",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "ffi",
++      "flutter",
++      "path",
++      "path_provider_platform_interface",
++      "xdg_directories"
++    ]
++  },
++  {
++    "name": "xdg_directories",
++    "version": "0.2.0+3",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "meta",
++      "path",
++      "process"
++    ]
++  },
++  {
++    "name": "path_provider_foundation",
++    "version": "2.2.3",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "path_provider_platform_interface"
++    ]
++  },
++  {
++    "name": "path_provider_android",
++    "version": "2.0.22",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "path_provider_platform_interface"
++    ]
++  },
++  {
++    "name": "http",
++    "version": "0.13.5",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "async",
++      "http_parser",
++      "meta",
++      "path"
++    ]
++  },
++  {
++    "name": "http_parser",
++    "version": "4.0.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "collection",
++      "source_span",
++      "string_scanner",
++      "typed_data"
++    ]
++  },
++  {
++    "name": "audioplayers_windows",
++    "version": "2.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "audioplayers_platform_interface",
++      "flutter"
++    ]
++  },
++  {
++    "name": "audioplayers_platform_interface",
++    "version": "5.0.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "meta",
++      "plugin_platform_interface"
++    ]
++  },
++  {
++    "name": "audioplayers_web",
++    "version": "3.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "audioplayers_platform_interface",
++      "flutter",
++      "flutter_web_plugins",
++      "js"
++    ]
++  },
++  {
++    "name": "audioplayers_linux",
++    "version": "2.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "audioplayers_platform_interface",
++      "flutter"
++    ]
++  },
++  {
++    "name": "audioplayers_darwin",
++    "version": "4.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "audioplayers_platform_interface",
++      "flutter"
++    ]
++  },
++  {
++    "name": "audioplayers_android",
++    "version": "3.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "audioplayers_platform_interface",
++      "flutter"
++    ]
++  },
++  {
++    "name": "window_to_front",
++    "version": "0.0.3",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter"
++    ]
++  },
++  {
++    "name": "flutter_svg",
++    "version": "1.1.6",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "meta",
++      "path_drawing",
++      "vector_math",
++      "xml"
++    ]
++  },
++  {
++    "name": "path_drawing",
++    "version": "1.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "vector_math",
++      "meta",
++      "path_parsing",
++      "flutter"
++    ]
++  },
++  {
++    "name": "path_parsing",
++    "version": "1.0.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "vector_math",
++      "meta"
++    ]
++  },
++  {
++    "name": "shared_preferences",
++    "version": "2.0.17",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "shared_preferences_android",
++      "shared_preferences_foundation",
++      "shared_preferences_linux",
++      "shared_preferences_platform_interface",
++      "shared_preferences_web",
++      "shared_preferences_windows"
++    ]
++  },
++  {
++    "name": "shared_preferences_windows",
++    "version": "2.1.3",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "file",
++      "flutter",
++      "path",
++      "path_provider_platform_interface",
++      "path_provider_windows",
++      "shared_preferences_platform_interface"
++    ]
++  },
++  {
++    "name": "shared_preferences_platform_interface",
++    "version": "2.1.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "plugin_platform_interface"
++    ]
++  },
++  {
++    "name": "shared_preferences_web",
++    "version": "2.0.4",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "flutter_web_plugins",
++      "shared_preferences_platform_interface"
++    ]
++  },
++  {
++    "name": "shared_preferences_linux",
++    "version": "2.1.3",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "file",
++      "flutter",
++      "path",
++      "path_provider_linux",
++      "path_provider_platform_interface",
++      "shared_preferences_platform_interface"
++    ]
++  },
++  {
++    "name": "shared_preferences_foundation",
++    "version": "2.1.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "shared_preferences_platform_interface"
++    ]
++  },
++  {
++    "name": "shared_preferences_android",
++    "version": "2.0.15",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "shared_preferences_platform_interface"
++    ]
++  },
++  {
++    "name": "file_picker",
++    "version": "5.3.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "flutter_web_plugins",
++      "flutter_plugin_android_lifecycle",
++      "plugin_platform_interface",
++      "ffi",
++      "path",
++      "win32"
++    ]
++  },
++  {
++    "name": "flutter_plugin_android_lifecycle",
++    "version": "2.0.14",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter"
++    ]
++  },
++  {
++    "name": "markdown",
++    "version": "7.1.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "args",
++      "meta"
++    ]
++  },
++  {
++    "name": "highlight",
++    "version": "0.7.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "collection"
++    ]
++  },
++  {
++    "name": "flutter_highlight",
++    "version": "0.7.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "highlight"
++    ]
++  },
++  {
++    "name": "flutter_markdown",
++    "version": "0.6.14",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "markdown",
++      "meta",
++      "path"
++    ]
++  },
++  {
++    "name": "url_launcher",
++    "version": "6.1.8",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "url_launcher_android",
++      "url_launcher_ios",
++      "url_launcher_linux",
++      "url_launcher_macos",
++      "url_launcher_platform_interface",
++      "url_launcher_web",
++      "url_launcher_windows"
++    ]
++  },
++  {
++    "name": "url_launcher_windows",
++    "version": "3.0.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "url_launcher_platform_interface"
++    ]
++  },
++  {
++    "name": "url_launcher_platform_interface",
++    "version": "2.1.1",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "plugin_platform_interface"
++    ]
++  },
++  {
++    "name": "url_launcher_web",
++    "version": "2.0.14",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "flutter_web_plugins",
++      "url_launcher_platform_interface"
++    ]
++  },
++  {
++    "name": "url_launcher_macos",
++    "version": "3.0.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "url_launcher_platform_interface"
++    ]
++  },
++  {
++    "name": "url_launcher_linux",
++    "version": "3.0.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "url_launcher_platform_interface"
++    ]
++  },
++  {
++    "name": "url_launcher_ios",
++    "version": "6.0.18",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "url_launcher_platform_interface"
++    ]
++  },
++  {
++    "name": "url_launcher_android",
++    "version": "6.0.23",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "url_launcher_platform_interface"
++    ]
++  },
++  {
++    "name": "window_manager",
++    "version": "0.3.2",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter",
++      "path",
++      "screen_retriever"
++    ]
++  },
++  {
++    "name": "screen_retriever",
++    "version": "0.1.6",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "flutter"
++    ]
++  },
++  {
++    "name": "web_socket_channel",
++    "version": "2.3.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "async",
++      "crypto",
++      "stream_channel"
++    ]
++  },
++  {
++    "name": "flutter_redux",
++    "version": "0.10.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": [
++      "redux",
++      "flutter"
++    ]
++  },
++  {
++    "name": "redux",
++    "version": "5.0.0",
++    "kind": "transitive",
++    "source": "hosted",
++    "dependencies": []
++  }
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 513a09426e369..fef973ff3bc5b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25747,6 +25747,8 @@ with pkgs;
+ 
+   yubioath-flutter = callPackage ../applications/misc/yubioath-flutter { };
+ 
++  flet-client-flutter = callPackage ../applications/misc/flet-client-flutter { };
++
+   yyjson = callPackage ../development/libraries/yyjson { };
+ 
+   zchunk = callPackage ../development/libraries/zchunk { };
