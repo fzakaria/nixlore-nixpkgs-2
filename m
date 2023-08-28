@@ -1,52 +1,42 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: quarto for darwin
-Date: Mon, 28 Aug 2023 11:57:54 +0000
-Message-ID: <251957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuba: support cross compilation
+Date: Mon, 28 Aug 2023 12:02:13 +0000
+Message-ID: <251958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251957
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251958
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPDATE 2023-08-29: The problems are now solved and now quarto builds for x86_64-linux and x86_64-darwin (https://github.com/NixOS/nixpkgs/issues/251957#issuecomment-1696993355)
+gobject-introspection is needed in nativeBuildInputs to fix "error: Package <...> not found in specified Vala API directories or GObject-Introspection GIR directories".
 
-quarto is currently available for "x86_64-linux" only. I tried to edit the `default.nix` file found [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/quarto/default.nix) to make it work on macOS on my nixpkgs fork. I simply changed the download link to download the macOS binary and the platform on line 74 to "x86_64-darwin" and tried building it but that doesn't seem to work. The building process fails with:
+cross compile with e.g. `nix build '.#pkgsCross.aarch64-multiplatform.tuba'`.
 
-```
-error: builder for '/nix/store/qij4mc9nczy04hk8nr99fipcp1wq479d-quarto-1.2.475.drv' failed with exit code 1;
-       last 10 log lines:
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeDirectory'
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeSignature'
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeRequirements-1'
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeRequirements'
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeDirectory'
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeSignature'
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeRequirements-1'
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeRequirements'
-       > tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.cs.CodeDirectory'
-       > unpacker produced multiple directories
-       For full logs, run 'nix log /nix/store/qij4mc9nczy04hk8nr99fipcp1wq479d-quarto-1.2.475.drv'.
-error: 1 dependencies of derivation '/nix/store/inclgcmqnvdhwhpya91nfvp0nr2v1f8b-nix-shell.drv' failed to build
-```
+## Description of changes
 
-Here's my attempt: [link to my fork](https://github.com/b-rodrigues/nixpkgs/blob/bfc4fa2aaf5078c3ae01facaa8c60e38e2a3f257/pkgs/development/libraries/quarto/default.nix). Being a beginner with Nix, I'm asking here for help :smile: But this seems to be related to `tar` that might work differently on macOS than on Linux? When decompressing the archive manually I do see the /bin and /share folders that are then copied during installPhase though.
+## Things done
 
-I'm trying this on a hackintosh VM, as I don't own a Mac, but think it would be good if Quarto would be also available for macOS on nixpkgs.
-
-**Metadata**
-
-* homepage URL: https://quarto.org/
-* source URL: https://github.com/quarto-dev/quarto-cli
-* license: gpl2+ 
-* platforms: linux, darwin
-
-pinging package maintainers
-
-@MrTarantoga @minijackson 
-
-fyi: @jbedo @kupac @philipp-baumann
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/251957
+GitHub: https://github.com/NixOS/nixpkgs/pull/251958
+base-commit: e45b9d1b8c27121b6faa5e82f3a04b1045f09e61
