@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqldef: init at 0.12.7
-Date: Sun, 27 Aug 2023 02:29:54 +0000
-Message-ID: <158959.c1694552175@nixpkgs.nixlore.dev>
-In-Reply-To: <158959@nixpkgs.nixlore.dev>
-References: <158959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make fetchFromGitHub & friends overridable
+Date: Mon, 28 Aug 2023 22:07:43 +0000
+Message-ID: <158968.c1696492863@nixpkgs.nixlore.dev>
+In-Reply-To: <158968@nixpkgs.nixlore.dev>
+References: <158968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158959#issuecomment-1694552175
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158968#issuecomment-1696492863
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kgtkr thanks for the contribution. Sorry it took so long to push everything through. I did a rebase of the commits to get the ordering of the maintainer-list right. After that everything worked out. Thanks again!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/overrideattrs-not-taking-effect-how-to-override-fetchfromgithub-and-more/32298/1
