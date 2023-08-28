@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.types-docutils: 0.19.1.6 -> 0.20.0.3
-Date: Mon, 28 Aug 2023 02:11:09 +0000
-Message-ID: <251878.patch.33a0e1961b34@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.types-pillow: 10.0.0.2 -> 10.0.0.3
+Date: Mon, 28 Aug 2023 02:11:10 +0000
+Message-ID: <251878.patch.58feef741533@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/33a0e1961b34cb3fcf8cee0bb68b6dc2cd4257e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/58feef741533fb825d9c5cec4fc553a7daac3448
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-docutils/default.nix | 4 ++--
+ pkgs/development/python-modules/types-pillow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-docutils/default.nix b/pkgs/development/python-modules/types-docutils/default.nix
-index d42e2c0a2c84b..c67234d5f25d8 100644
---- a/pkgs/development/python-modules/types-docutils/default.nix
-+++ b/pkgs/development/python-modules/types-docutils/default.nix
-@@ -5,12 +5,12 @@
+diff --git a/pkgs/development/python-modules/types-pillow/default.nix b/pkgs/development/python-modules/types-pillow/default.nix
+index c3c63592624f2..74b85c6e4a4d4 100644
+--- a/pkgs/development/python-modules/types-pillow/default.nix
++++ b/pkgs/development/python-modules/types-pillow/default.nix
+@@ -5,13 +5,13 @@
  
  buildPythonPackage rec {
-   pname = "types-docutils";
--  version = "0.19.1.6";
-+  version = "0.20.0.3";
+   pname = "types-pillow";
+-  version = "10.0.0.2";
++  version = "10.0.0.3";
    format = "setuptools";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ozSnA6hoiRDQhpRk8fb4vTMNdYQ72rT4k1R7+ylBegE=";
-+    hash = "sha256-SSjnkPQrmdWDOZD5nI3Z+p8Wgl9u0wOAypgYRtNocM0=";
+     inherit version;
+     pname = "types-Pillow";
+-    hash = "sha256-/gk4CrItQSztmJoGfp7kr3Gfo6R7obU7IytGUUqHEEI=";
++    hash = "sha256-rgyHfTY9o0m7uCxUY8nngDcpDMB9NxTLDOr10vf1yCU=";
    };
  
-   # Module doesn't have tests
+   # Modules doesn't have tests
