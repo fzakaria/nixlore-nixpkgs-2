@@ -1,131 +1,41 @@
-From: "Miao, ZhiCheng" <zhicheng.miao@gmail.com>
+From: "Ellie Hermaszewska" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/39] insync: fix bwrap namespaces
-Date: Mon, 28 Aug 2023 10:00:21 +0000
-Message-ID: <251939.patch.36c53c76645f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/39] premake5: fix static build
+Date: Mon, 28 Aug 2023 10:00:22 +0000
+Message-ID: <251939.patch.fed74e0fe2c7@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/36c53c76645f9df925976e8a659eadbd80667b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/fed74e0fe2c76fbbff73e767275f5bdfa247144d
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- share bwrap namespaces as possible with the user
 ---
- .../networking/insync/default.nix             | 65 ++++++++++---------
- 1 file changed, 36 insertions(+), 29 deletions(-)
+ pkgs/development/tools/misc/premake/5.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
-index 282d45513ced8..4e11d9fe38634 100644
---- a/pkgs/applications/networking/insync/default.nix
-+++ b/pkgs/applications/networking/insync/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , writeShellScript
--, buildFHSEnv
-+, buildFHSEnvBubblewrap
- , stdenvNoCC
- , fetchurl
- , autoPatchelfHook
-@@ -40,11 +40,12 @@ let
-   };
+diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
+index 8fefb65e79be3..a42d4c1a7b6e8 100644
+--- a/pkgs/development/tools/misc/premake/5.nix
++++ b/pkgs/development/tools/misc/premake/5.nix
+@@ -14,12 +14,17 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libuuid ] ++ lib.optionals stdenv.isDarwin [ Foundation readline ];
  
-   insync-pkg = stdenvNoCC.mkDerivation {
--    inherit pname version meta;
-+    name = "${pname}-pkg-${version}";
-+    inherit version meta;
+   patches = [ ./no-curl-ca.patch ];
+-  patchPhase = ''
++  postPatch = ''
+     substituteInPlace contrib/curl/premake5.lua \
+       --replace "ca = nil" "ca = '${cacert}/etc/ssl/certs/ca-bundle.crt'"
+   '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace premake5.lua \
+       --replace -mmacosx-version-min=10.4 -mmacosx-version-min=10.5
++  '' + lib.optionalString stdenv.hostPlatform.isStatic ''
++    substituteInPlace \
++      binmodules/example/premake5.lua \
++      binmodules/luasocket/premake5.lua \
++      --replace SharedLib StaticLib
+   '';
  
-     src = fetchurl {
-       # Find a binary from https://www.insynchq.com/downloads/linux#ubuntu.
--      url = "https://cdn.insynchq.com/builds/linux/${pname}_${version}-lunar_amd64.deb";
-+      url = "https://cdn.insynchq.com/builds/linux/insync_${version}-lunar_amd64.deb";
-       sha256 = "sha256-BxTFtQ1rAsOuhKnH5vsl3zkM7WOd+vjA4LKZGxl4jk0=";
-     };
- 
-@@ -66,7 +67,7 @@ let
-     installPhase = ''
-       runHook preInstall
- 
--      mkdir -p $out/bin $out/lib $out/share
-+      mkdir -p $out
-       cp -R usr/* $out/
- 
-       # use system glibc
-@@ -75,6 +76,9 @@ let
-       # remove badly packaged plugins
-       rm $out/lib/insync/PySide2/plugins/platforminputcontexts/libqtvirtualkeyboardplugin.so
- 
-+      # remove the unused vendor wrapper
-+      rm $out/bin/insync
-+
-       runHook postInstall
-     '';
- 
-@@ -82,37 +86,40 @@ let
-     dontStrip = true;
-   };
- 
--  insync-fhsenv = buildFHSEnv {
--    name = "${pname}-${version}";
--    inherit meta;
--
--    # for including insync's xdg data dirs
--    extraOutputsToInstall = [ "share" ];
-+in buildFHSEnvBubblewrap {
-+  name = pname;
-+  inherit meta;
- 
--    targetPkgs = pkgs: with pkgs; [
--      insync-pkg
--      libudev0-shim
--    ];
-+  targetPkgs = pkgs: with pkgs; [
-+    insync-pkg
-+    libudev0-shim
-+  ];
- 
--    runScript = writeShellScript "insync-wrapper.sh" ''
-+  runScript = writeShellScript "insync-wrapper.sh" ''
-     # QT_STYLE_OVERRIDE was used to suppress a QT warning, it should have no actual effect for this binary.
--    export QT_STYLE_OVERRIDE=Fusion
-+    echo Unsetting QT_STYLE_OVERRIDE=$QT_STYLE_OVERRIDE
-+    echo Unsetting QT_QPA_PLATFORMTHEME=$QT_QPA_PLATFORMTHEME
-+    unset QT_STYLE_OVERRIDE
-+    unset QPA_PLATFORMTHEME
-+
-     # xkb configuration needed: https://github.com/NixOS/nixpkgs/issues/236365
-     export XKB_CONFIG_ROOT=${xkeyboard_config}/share/X11/xkb/
--    exec "${insync-pkg.outPath}/lib/insync/insync" "$@"
--    '';
-+    echo XKB_CONFIG_ROOT=$XKB_CONFIG_ROOT
- 
--    # "insync start" command starts a daemon.
--    dieWithParent = false;
--  };
-+    # For debuging:
-+    # export QT_DEBUG_PLUGINS=1
-+    # find -L /usr/share -name "*insync*"
- 
--in stdenvNoCC.mkDerivation {
--  inherit pname version meta;
-+    exec /usr/lib/insync/insync "$@"
-+    '';
- 
--  dontUnpack = true;
--  installPhase = ''
--    mkdir -p $out/bin
--    ln -s ${insync-fhsenv}/bin/${insync-fhsenv.name} $out/bin/insync
--    ln -s ${insync-pkg}/share $out/share
--  '';
-+  # As intended by this bubble wrap, share as much namespaces as possible with user.
-+  unshareUser   = false;
-+  unshareIpc    = false;
-+  unsharePid    = false;
-+  unshareNet    = false;
-+  unshareUts    = false;
-+  unshareCgroup = false;
-+  # Since "insync start" command starts a daemon, this daemon should die with it.
-+  dieWithParent = false;
- }
+   buildPhase =
