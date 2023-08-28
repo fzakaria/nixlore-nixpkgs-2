@@ -1,59 +1,42 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/69] python310Packages.zeversolarlocal: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:21:04 +0000
-Message-ID: <251880.patch.6401cadbcd46@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/69] brutalmaze: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:21:05 +0000
+Message-ID: <251880.patch.7c7488607fd9@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/6401cadbcd4604694f364feeaafd5b9b460185be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/7c7488607fd96748ca2340ef12de9d14487c39db
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zeversolarlocal/default.nix   | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/games/brutalmaze/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zeversolarlocal/default.nix b/pkgs/development/python-modules/zeversolarlocal/default.nix
-index 04063837b4206..06c01200a0fc7 100644
---- a/pkgs/development/python-modules/zeversolarlocal/default.nix
-+++ b/pkgs/development/python-modules/zeversolarlocal/default.nix
-@@ -12,15 +12,22 @@
- buildPythonPackage rec {
-   pname = "zeversolarlocal";
-   version = "1.1.0";
+diff --git a/pkgs/games/brutalmaze/default.nix b/pkgs/games/brutalmaze/default.nix
+index d9c904d99a3b6..8f8930ce0c630 100644
+--- a/pkgs/games/brutalmaze/default.nix
++++ b/pkgs/games/brutalmaze/default.nix
+@@ -3,7 +3,7 @@
+ python3Packages.buildPythonApplication rec {
+   pname = "brutalmaze";
+   version = "1.1.1";
 -  format = "flit";
 +  format = "pyproject";
+   disabled = python3Packages.pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ExZy5k5RE7k+D0lGmuIkGWrWQ+m24K2oqbUEg4BAVuY=";
-+    hash = "sha256-ExZy5k5RE7k+D0lGmuIkGWrWQ+m24K2oqbUEg4BAVuY=";
+   src = fetchFromSourcehut {
+@@ -13,6 +13,10 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "1m105iq378mypj64syw59aldbm6bj4ma4ynhc50gafl656fabg4y";
    };
  
-+  # https://github.com/sander76/zeversolarlocal/pull/4 but doesn't merge cleanly
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "flit_core >=2,<3" "flit_core >=2" \
-+      --replace "--cov zeversolarlocal --cov-report xml:cov.xml --cov-report term-missing -vv" ""
-+  '';
++  nativeBuildInputs = with python3Packages; [
++    flit-core
++  ];
 +
-   nativeBuildInputs = [
-     flit-core
-   ];
-@@ -35,11 +42,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "--cov zeversolarlocal --cov-report xml:cov.xml --cov-report term-missing -vv" ""
--  '';
--
-   disabledTests = [
-     # Test requires network access
-     "test_httpx_timeout"
+   propagatedBuildInputs = with python3Packages; [
+     loca
+     palace
