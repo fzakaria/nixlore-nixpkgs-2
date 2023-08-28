@@ -1,19 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hal-hardware-analyzer: 3.3.0 -> 4.2.0
-Date: Mon, 28 Aug 2023 06:07:31 +0000
-Message-ID: <251048.r1597527330@nixpkgs.nixlore.dev>
-In-Reply-To: <251048@nixpkgs.nixlore.dev>
-References: <251048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git: 2.41.0 -> 2.42.0; added maintainer
+Date: Mon, 28 Aug 2023 07:16:07 +0000
+Message-ID: <250675.r1597621709@nixpkgs.nixlore.dev>
+In-Reply-To: <250675@nixpkgs.nixlore.dev>
+References: <250675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251048#pullrequestreview-1597527330
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250675#pullrequestreview-1597621709
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Changes look good, haven't tested. I trust OP have tested them.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
