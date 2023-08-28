@@ -1,106 +1,38 @@
-From: "m1keil" <m1keil@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nomad
-Date: Mon, 28 Aug 2023 02:50:32 +0000
-Message-ID: <251885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shotman: 0.4.3 -> 0.4.5
+Date: Mon, 28 Aug 2023 02:58:57 +0000
+Message-ID: <251886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251885
-X-GitHub-Login: m1keil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251886
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. nix-env -i nomad-1.5.8
+## Things done
 
-### Build log
-
-```
-$ nix-env -i nomad-1.5.8
-replacing old 'nomad-1.4.6'
-installing 'nomad-1.5.8'
-this derivation will be built:
-  /nix/store/7br9jb98m49hlpb304cvc20xq93d6z1m-nomad-1.5.8.drv
-building '/nix/store/7br9jb98m49hlpb304cvc20xq93d6z1m-nomad-1.5.8.drv'...
-unpacking sources
-unpacking source archive /nix/store/d9v6ybz2414mh0siw12y0vblxylh69vx-source
-source root is source
-patching sources
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-building
-Building subPackage ./.
-running tests
-panic: failed to find nomad binary: exec: "nomad": executable file not found in $PATH
-
-goroutine 1 [running]:
-github.com/hashicorp/nomad/helper/subproc.init.0()
-        /private/tmp/nix-build-nomad-1.5.8.drv-0/source/helper/subproc/self.go:25 +0x1e4
-FAIL    github.com/hashicorp/nomad      0.440s
-FAIL
-error: builder for '/nix/store/7br9jb98m49hlpb304cvc20xq93d6z1m-nomad-1.5.8.drv' failed with exit code 1;
-       last 10 log lines:
-       > building
-       > Building subPackage ./.
-       > running tests
-       > panic: failed to find nomad binary: exec: "nomad": executable file not found in $PATH
-       >
-       > goroutine 1 [running]:
-       > github.com/hashicorp/nomad/helper/subproc.init.0()
-       >      /private/tmp/nix-build-nomad-1.5.8.drv-0/source/helper/subproc/self.go:25 +0x1e4
-       > FAIL  github.com/hashicorp/nomad      0.440s
-       > FAIL
-       For full logs, run 'nix-store -l /nix/store/7br9jb98m49hlpb304cvc20xq93d6z1m-nomad-1.5.8.drv'
-
-$ nix-store -l /nix/store/7br9jb98m49hlpb304cvc20xq93d6z1m-nomad-1.5.8.drv
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/d9v6ybz2414mh0siw12y0vblxylh69vx-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-@nix { "action": "setPhase", "phase": "buildPhase" }
-building
-Building subPackage ./.
-@nix { "action": "setPhase", "phase": "checkPhase" }
-running tests
-panic: failed to find nomad binary: exec: "nomad": executable file not found in $PATH
-
-goroutine 1 [running]:
-github.com/hashicorp/nomad/helper/subproc.init.0()
-        /private/tmp/nix-build-nomad-1.5.8.drv-0/source/helper/subproc/self.go:25 +0x1e4
-FAIL    github.com/hashicorp/nomad      0.440s
-FAIL
-```
-
-### Additional context
-
-Build fails for both nomad-1.5.8 and nomad-1.6.1. nomad-1.4.6 installs without build.
-
-### Notify maintainers
-
-@rushmorem @pradeepchhetri @endocrimes @maxeaubrey @techknowlogick
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.6.0, macOS 13.5.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.17.0`
- - channels(michael): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/251885
+GitHub: https://github.com/NixOS/nixpkgs/pull/251886
+base-commit: 48516a891d020801bc5304375739d2604400c741
