@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fortify-headers: 1.1alpine1 -> 1.1alpine3
-Date: Mon, 28 Aug 2023 13:40:10 +0000
-Message-ID: <251768.c1695721394@nixpkgs.nixlore.dev>
-In-Reply-To: <251768@nixpkgs.nixlore.dev>
-References: <251768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: backport Intel mutual authentication and intel tools patches
+Date: Mon, 28 Aug 2023 13:40:33 +0000
+Message-ID: <251949.c1695721968@nixpkgs.nixlore.dev>
+In-Reply-To: <251949@nixpkgs.nixlore.dev>
+References: <251949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251768#issuecomment-1695721394
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251949#issuecomment-1695721968
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it's more that I foresee having to add a couple more fixes for this, and it would be better to trigger rebuilds for people once, rather that twice or three times.
-
-Would it be better if we merged #251942 to make this a completely non-urgent problem?
+Looks like this needs to target staging due to the number of rebuilds. I'll mark this as draft, rebase and hope Github doesn't mass-ping the world.
