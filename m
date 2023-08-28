@@ -1,53 +1,67 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/69] spf-engine: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:21:06 +0000
-Message-ID: <251880.patch.dd37c05bc2bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/69] pynitrokey: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:21:07 +0000
+Message-ID: <251880.patch.d9a1375b789a@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/dd37c05bc2bd55d53eeef707c8c3687669ebb323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/d9a1375b789aa40e03098fe41b200011a6ee1565
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/spf-engine/default.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/tools/security/pynitrokey/default.nix | 25 +++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/mail/spf-engine/default.nix b/pkgs/servers/mail/spf-engine/default.nix
-index c90522edf0412..a63c65d58b29c 100644
---- a/pkgs/servers/mail/spf-engine/default.nix
-+++ b/pkgs/servers/mail/spf-engine/default.nix
-@@ -1,15 +1,27 @@
--{ lib, buildPythonApplication, fetchurl, pyspf, dnspython, authres, pymilter }:
-+{ lib
-+, buildPythonApplication
-+, fetchurl
-+, flit-core
-+, pyspf
-+, dnspython
-+, authres
-+, pymilter
-+}:
- 
+diff --git a/pkgs/tools/security/pynitrokey/default.nix b/pkgs/tools/security/pynitrokey/default.nix
+index 337d08da96242..633e78459b390 100644
+--- a/pkgs/tools/security/pynitrokey/default.nix
++++ b/pkgs/tools/security/pynitrokey/default.nix
+@@ -11,13 +11,32 @@ with python3Packages;
  buildPythonApplication rec {
-   pname = "spf-engine";
-   version = "3.0.4";
+   pname = "pynitrokey";
+   version = "0.4.39";
 -  format = "flit";
 +  format = "pyproject";
  
-   src = fetchurl {
-     url = "https://launchpad.net/${pname}/${lib.versions.majorMinor version}/${version}/+download/${pname}-${version}.tar.gz";
--    sha256 = "sha256-Gcw7enNIb/TrZEYa0Z04ezHUmfMmc1J+aEH6FlXbhTo=";
-+    hash = "sha256-Gcw7enNIb/TrZEYa0Z04ezHUmfMmc1J+aEH6FlXbhTo=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-KXYHeWwV9Tw1ZpO/vASHjDnceeb+1K0yIUohb7EcRAI=";
    };
  
++  # We need to replace the dynamic version with a hardcoded one. The upstream
++  # project reads from a file to set the __version__ attribute, but flit-core
++  # cannot get that value unless it imports the module. In order to import the
++  # module, it thinks it needs all of the runtime dependencies at build-time.
++  # This is wasteful, but it also does not work well with our method of relaxing
++  # overly tight dependency constraints.
++  #
++  postPatch = ''
++    sed -i '/name = "pynitrokey"/a version = "${version}"' pyproject.toml
++
++    substituteInPlace pyproject.toml \
++      --replace 'dynamic = ["version", "description"]' 'dynamic = ["description"]'
++  '';
++
 +  nativeBuildInputs = [
 +    flit-core
++    pythonRelaxDepsHook
 +  ];
 +
-   propagatedBuildInputs = [ pyspf dnspython authres pymilter ];
+   propagatedBuildInputs = [
+     certifi
+     cffi
+@@ -41,10 +60,6 @@ buildPythonApplication rec {
+     typing-extensions
+   ];
  
-   pythonImportsCheck = [
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
+-
+   pythonRelaxDeps = [
+     "click"
+     "cryptography"
