@@ -1,40 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.torchinfo: 1.7.2 -> 1.64
-Date: Mon, 28 Aug 2023 02:10:53 +0000
-Message-ID: <251878.patch.eada10f5f9f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.torchlibrosa: 0.0.9 -> 0.1.0
+Date: Mon, 28 Aug 2023 02:10:54 +0000
+Message-ID: <251878.patch.8d322fb5092e@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/eada10f5f9f64a05fd70fea2148da07c9a2fe5ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/8d322fb5092e5c5651d44c975ec8327fb8dec2db
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/torchinfo/default.nix | 4 ++--
+ pkgs/development/python-modules/torchlibrosa/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchinfo/default.nix b/pkgs/development/python-modules/torchinfo/default.nix
-index 420a5fd8dfc52..e22993e8d23f4 100644
---- a/pkgs/development/python-modules/torchinfo/default.nix
-+++ b/pkgs/development/python-modules/torchinfo/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/torchlibrosa/default.nix b/pkgs/development/python-modules/torchlibrosa/default.nix
+index bab73b0dae93a..d1ac7076d7bb4 100644
+--- a/pkgs/development/python-modules/torchlibrosa/default.nix
++++ b/pkgs/development/python-modules/torchlibrosa/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "torchinfo";
--  version = "1.7.2";
-+  version = "1.64";
+   pname = "torchlibrosa";
+-  version = "0.0.9";
++  version = "0.1.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "TylerYep";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-O+I7BNQ5moV/ZcbbuP/IFoi0LO0WsGHBbSfgPmFu1Ec=";
-+    hash = "sha256-gcl8RxCD017FP4LtB60WVtOh7jg2Otv/vNd9hKneEAU=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+LzejKvLlJIIwWm9rYPCWQDSueIwnG5gbkwNE+wbv0A=";
++    hash = "sha256-Yqi+7fnJtBQaBiNN8/ECKfe6huZ2eMzuAkiexO8EQCg=";
    };
  
    propagatedBuildInputs = [
