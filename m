@@ -1,60 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python3Packages.sip: 6.7.7 -> 6.7.11
-Date: Mon, 28 Aug 2023 02:10:01 +0000
-Message-ID: <251878.patch.a968290c0e53@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.skia-pathops: 0.7.4 -> 0.8.0.post1
+Date: Mon, 28 Aug 2023 02:10:02 +0000
+Message-ID: <251878.patch.17cf1b7df36e@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/a968290c0e5325f82471f900050cf203d6619d4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/17cf1b7df36e1c0446dd516326ee78a8c745e70b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sip/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/skia-pathops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
-index 5d6fde555d6fc..f4870f2fa6f15 100644
---- a/pkgs/development/python-modules/sip/default.nix
-+++ b/pkgs/development/python-modules/sip/default.nix
-@@ -2,22 +2,24 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
- , setuptools
- , wheel
- , packaging
- , ply
- , toml
-+, tomli
- }:
+diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
+index 0fefc6d41f7c8..9ea3b058295eb 100644
+--- a/pkgs/development/python-modules/skia-pathops/default.nix
++++ b/pkgs/development/python-modules/skia-pathops/default.nix
+@@ -16,13 +16,13 @@
  
  buildPythonPackage rec {
-   pname = "sip";
--  version = "6.7.7";
-+  version = "6.7.11";
- 
-   format = "pyproject";
+   pname = "skia-pathops";
+-  version = "0.7.4";
++  version = "0.8.0.post1";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3unAb6iubUQaQB+SKGf8YZbt2idO69n7/sVPB2nCqeI=";
-+    hash = "sha256-8Nwyh6CxcuVmSTHIeEd1DUfk/c2k/jYrUUr47dZVtGk=";
+     pname = "skia-pathops";
+     inherit version;
+     extension = "zip";
+-    hash = "sha256-Ci/e6Ht62wGMv6bpXvnkKZ7WOwCAvidnejD/77ypE1A=";
++    hash = "sha256-oFYkneL2H6VRFrnuVVE8aja4eK7gDJFFDkBNFgZIXLs=";
    };
  
-   nativeBuildInputs = [
-@@ -25,7 +27,9 @@ buildPythonPackage rec {
-     wheel
-   ];
- 
--  propagatedBuildInputs = [ packaging ply toml ];
-+  propagatedBuildInputs = [ packaging ply toml ] ++ lib.optionals (pythonOlder "3.11") [
-+    tomli
-+  ];
- 
-   # There aren't tests
-   doCheck = false;
+   postPatch = ''
