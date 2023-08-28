@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootTools: add man pages
-Date: Wed, 23 Aug 2023 09:43:20 +0000
-Message-ID: <218561.merged.1692783800@nixpkgs.nixlore.dev>
-In-Reply-To: <218561@nixpkgs.nixlore.dev>
-References: <218561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
+Date: Mon, 28 Aug 2023 02:46:42 +0000
+Message-ID: <218590.c1694923457@nixpkgs.nixlore.dev>
+In-Reply-To: <218590@nixpkgs.nixlore.dev>
+References: <218590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218561
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#issuecomment-1694923457
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c121c5f0fa450abd589acdeb91bc26d834e05e69.
+Did you ever figure this out?
