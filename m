@@ -1,47 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.rpds-py: 0.9.2 -> 0.10.0
-Date: Mon, 28 Aug 2023 19:13:05 +0000
-Message-ID: <252030.patch.288c5cac6f46@nixpkgs.nixlore.dev>
-In-Reply-To: <252030@nixpkgs.nixlore.dev>
-References: <252030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] texlive: split outputs & spring cleaning
+Date: Mon, 28 Aug 2023 19:18:11 +0000
+Message-ID: <252012.rc1307810541@nixpkgs.nixlore.dev>
+In-Reply-To: <252012.patch.fc04385d8c5f@nixpkgs.nixlore.dev>
+References: <252012@nixpkgs.nixlore.dev> <252012.patch.fc04385d8c5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252030/commits/288c5cac6f46281ea331aaddc96a28087c45509d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012#discussion_r1307810541
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rpds-py/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix b/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix
+> @@ -118,17 +118,20 @@ let
+>        {
+>          passthru = commonPassthru // { tlType = "bin"; };
+>          inherit meta;
+> -        # shebang interpreters
+> -        buildInputs = (args.extraBuildInputs or [ ]) ++ [ bash perl ] ++ (lib.attrVals (args.scriptExts or [ ]) extToInput);
+> +        # shebang interpreters and compiled binaries
+> +        buildInputs = let outName = builtins.replaceStrings [ "-" ] [ "_" ] pname; in
 
-diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
-index 8b6eb61e72f69..71c8bdccf88fb 100644
---- a/pkgs/development/python-modules/rpds-py/default.nix
-+++ b/pkgs/development/python-modules/rpds-py/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "rpds-py";
--  version = "0.9.2";
-+  version = "0.10.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,13 +20,13 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "rpds_py";
-     inherit version;
--    hash = "sha256-jXDo8UkA8mV8JJ6k3vljvthqKbgfgfW3a1qSFWgN6UU=";
-+    hash = "sha256-421zaTY9JwfV9olQpkxOAlmR6wF32wHMtqpvrK5Itp8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-2LiQ+beFj9+kykObPNtqcg+F+8wBDzvWcauwDLHa7Yo=";
-+    hash = "sha256-FXjk1Y/Eol4d1xvwz0S42OycZV0cSHM36H+zjEmNPCQ=";
-   };
- 
-   nativeBuildInputs = [
+this doesn't work for `biber-ms`.
