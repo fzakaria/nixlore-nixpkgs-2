@@ -1,20 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] azure-cli: fix build
-Date: Mon, 28 Aug 2023 15:26:59 +0000
-Message-ID: <251560.c1695898791@nixpkgs.nixlore.dev>
-In-Reply-To: <251560@nixpkgs.nixlore.dev>
-References: <251560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] armcord: 3.2.3 -> 3.2.4
+Date: Mon, 28 Aug 2023 15:32:29 +0000
+Message-ID: <251924.c1695907196@nixpkgs.nixlore.dev>
+In-Reply-To: <251924@nixpkgs.nixlore.dev>
+References: <251924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251560#issuecomment-1695898791
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251924#issuecomment-1695907196
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Tested on Aarch64, works as expected, launched/logged in/joined voice channel.
 
-  2 packages built:
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/251924
 
-- azure-cli
-- azure-cli.dist
+1 package built:
+armcord
+```
+
+No qualms with adding another maintainer.
