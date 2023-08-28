@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convco: 0.4.0 -> 0.4.1
-Date: Mon, 28 Aug 2023 15:43:15 +0000
-Message-ID: <246526.c1695923664@nixpkgs.nixlore.dev>
-In-Reply-To: <246526@nixpkgs.nixlore.dev>
-References: <246526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frigate: fix serving of clips
+Date: Mon, 28 Aug 2023 18:25:03 +0000
+Message-ID: <246065.c1696145528@nixpkgs.nixlore.dev>
+In-Reply-To: <246065@nixpkgs.nixlore.dev>
+References: <246065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246526#issuecomment-1695923664
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246065#issuecomment-1696145528
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version has a breaking change which was fixed by https://github.com/convco/convco/pull/141 and released in https://github.com/convco/convco/releases/tag/v0.4.2  See #252017
+This on the other hand has broken the "Storage" page.
