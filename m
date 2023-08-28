@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.djangorestframework-simplejwt: 5.2.2 -> 5.3.0
-Date: Mon, 28 Aug 2023 14:44:51 +0000
-Message-ID: <251901.merged.1693233891@nixpkgs.nixlore.dev>
-In-Reply-To: <251901@nixpkgs.nixlore.dev>
-References: <251901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortify-headers: 1.1alpine1 -> 1.1alpine3
+Date: Mon, 28 Aug 2023 14:47:55 +0000
+Message-ID: <251768.merged.1693234075@nixpkgs.nixlore.dev>
+In-Reply-To: <251768@nixpkgs.nixlore.dev>
+References: <251768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251901
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251768
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d57f39aa1f41d6c45ec256a81ee3a8f05acb7e.
+Merged into staging as eb82b6fd4d2efc465efa0fbc3ee70296db95c73e.
