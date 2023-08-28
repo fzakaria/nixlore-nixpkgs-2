@@ -1,31 +1,40 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/69] trueseeing: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:21:08 +0000
-Message-ID: <251880.patch.e655ba08e11c@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/69] python310Packages.nestedtext: remove flitBuildHook
+Date: Mon, 28 Aug 2023 02:21:09 +0000
+Message-ID: <251880.patch.f958785a4725@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/e655ba08e11c7c5977cc1796f79627d94450235b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/f958785a4725c120c6940e529bea9111ab20ad4f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/trueseeing/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/nestedtext/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/trueseeing/default.nix b/pkgs/tools/security/trueseeing/default.nix
-index d1014bd367720..bc8a41be148a3 100644
---- a/pkgs/tools/security/trueseeing/default.nix
-+++ b/pkgs/tools/security/trueseeing/default.nix
-@@ -6,7 +6,7 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "trueseeing";
-   version = "2.1.5";
--  format = "flit";
-+  format = "pyproject";
+diff --git a/pkgs/development/python-modules/nestedtext/default.nix b/pkgs/development/python-modules/nestedtext/default.nix
+index 807060528eeea..185fffba413a8 100644
+--- a/pkgs/development/python-modules/nestedtext/default.nix
++++ b/pkgs/development/python-modules/nestedtext/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , docopt
+ , fetchFromGitHub
+-, flitBuildHook
++, flit-core
+ , hypothesis
+ , inform
+ , nestedtext
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   };
  
-   src = fetchFromGitHub {
-     owner = "alterakey";
+   nativeBuildInputs = [
+-    flitBuildHook
++    flit-core
+   ];
+ 
+   propagatedBuildInputs = [
