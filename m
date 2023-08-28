@@ -1,36 +1,36 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/39] pymavlink: 2.4.39 -> 2.4.40
-Date: Mon, 28 Aug 2023 10:00:15 +0000
-Message-ID: <251939.patch.805c9d1580cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/39] mavproxy: 1.8.62 -> 1.8.66
+Date: Mon, 28 Aug 2023 10:00:16 +0000
+Message-ID: <251939.patch.0b4cc50c3de5@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/805c9d1580ccc108f1c3cf03c4adc274c8b92738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/0b4cc50c3de57f9cba1ded4c2de6f917c9541622
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymavlink/default.nix | 4 ++--
+ pkgs/applications/science/robotics/mavproxy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymavlink/default.nix b/pkgs/development/python-modules/pymavlink/default.nix
-index c25d11eb1180e..374f7d26c9d03 100644
---- a/pkgs/development/python-modules/pymavlink/default.nix
-+++ b/pkgs/development/python-modules/pymavlink/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/science/robotics/mavproxy/default.nix b/pkgs/applications/science/robotics/mavproxy/default.nix
+index 43b04ba1eedde..b3337b7f55c8a 100644
+--- a/pkgs/applications/science/robotics/mavproxy/default.nix
++++ b/pkgs/applications/science/robotics/mavproxy/default.nix
+@@ -4,11 +4,11 @@
  
- buildPythonPackage rec {
-   pname = "pymavlink";
--  version = "2.4.39";
-+  version = "2.4.40";
+ buildPythonApplication rec {
+   pname = "MAVProxy";
+-  version = "1.8.62";
++  version = "1.8.66";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-rS1EZGGAcWEi7MK565oii+KUaqACruLrWXNcB/aXPek=";
-+    hash = "sha256-PWpVKtNEof/54MgRNhrJ2LuCAc9qrK1yJNUW+gN8yzA=";
+-    sha256 = "sha256-XypOQNETmxg9DYcuCGkXH9/LwCq+pR23KbNfP0mfs3I=";
++    hash = "sha256-tIwXiDHEmFHF5Jdv25hPkzEqAdig+i5h4fW6SGIrZDM=";
    };
  
-   propagatedBuildInputs = [ future lxml ];
+   postPatch = ''
