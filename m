@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Use wrapGAppsHook
-Date: Mon, 28 Aug 2023 02:40:20 +0000
-Message-ID: <239570.c1694919522@nixpkgs.nixlore.dev>
-In-Reply-To: <239570@nixpkgs.nixlore.dev>
-References: <239570@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.cchardet
+Date: Mon, 28 Aug 2023 22:51:50 +0000
+Message-ID: <239816.c1696532434@nixpkgs.nixlore.dev>
+In-Reply-To: <239816@nixpkgs.nixlore.dev>
+References: <239816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/239570#issuecomment-1694919522
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/239816#issuecomment-1696532434
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2599
+@davidak do you still encounter this failure? I want to do some maintenance on old issues.
