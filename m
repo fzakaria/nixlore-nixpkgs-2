@@ -1,44 +1,39 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.18.3-1 -> 2.18.5-1; add updateScript
-Date: Mon, 28 Aug 2023 04:49:58 +0000
-Message-ID: <251856.c1695003545@nixpkgs.nixlore.dev>
-In-Reply-To: <251856@nixpkgs.nixlore.dev>
-References: <251856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tau-helium: init at 1.5.8
+Date: Mon, 28 Aug 2023 05:02:07 +0000
+Message-ID: <251902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251856#issuecomment-1695003545
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251902
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251856 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "8.9" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+Adds tau-helium GTK theme.
 
-  4 packages marked as broken and skipped:
+## Things done
 
-- python310Packages.tensorflowWithCuda
-- python310Packages.tensorflowWithCuda.dist
-- python311Packages.tensorflowWithCuda
-- python311Packages.tensorflowWithCuda.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  19 packages built:
-
-- cudaPackages.nccl
-- cudaPackages.nccl-tests
-- cudaPackages.nccl.dev
-- python310Packages.cupy
-- python310Packages.cupy.dist
-- python310Packages.jaxlibWithCuda
-- python310Packages.jaxlibWithCuda.dist
-- python310Packages.torchWithCuda
-- python310Packages.torchWithCuda.dev
-- python310Packages.torchWithCuda.dist
-- python310Packages.torchWithCuda.lib
-- python311Packages.cupy
-- python311Packages.cupy.dist
-- python311Packages.jaxlibWithCuda
-- python311Packages.jaxlibWithCuda.dist
-- python311Packages.torchWithCuda
-- python311Packages.torchWithCuda.dev
-- python311Packages.torchWithCuda.dist
-- python311Packages.torchWithCuda.lib
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/251902
+base-commit: 1fc088bce03c5ad150a7ee4836e4cbd1982b6a67
