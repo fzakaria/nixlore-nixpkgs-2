@@ -1,29 +1,27 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] File set combinators base: `lib.fileset.toSource`
-Date: Mon, 28 Aug 2023 10:33:52 +0000
-Message-ID: <245623.rc1307250918@nixpkgs.nixlore.dev>
+Date: Mon, 28 Aug 2023 10:37:54 +0000
+Message-ID: <245623.rc1307254288@nixpkgs.nixlore.dev>
 In-Reply-To: <245623.patch.465e05c0c5f6@nixpkgs.nixlore.dev>
 References: <245623@nixpkgs.nixlore.dev> <245623.patch.465e05c0c5f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#discussion_r1307250918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245623#discussion_r1307254288
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/benchmark.sh b/lib/fileset/benchmark.sh
-> @@ -0,0 +1,94 @@
+> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+> @@ -0,0 +1,131 @@
 > [...]
-> +# [nixpkgs]$ lib/fileset/benchmark.sh HEAD
+> +      } -> SourceLike
 > +
-> +set -euo pipefail
-> +shopt -s inherit_errexit dotglob
+> +    Example:
+> +      # Import the current directory into the store but only include files under ./src
+> +      toSource { root = ./.; fileset = ./src; }
+> +      => "/nix/store/...-source"
 > +
-> +if (( $# == 0 )); then
-> +    echo "Usage: $0 HEAD"
-> +    echo "Benchmarks the current tree against the HEAD commit, any git ref will work"
+> +      # The file set coerced from path ../foo could contain files outside the root ./., which is not allowed
 
-```suggestion
-    echo "Benchmarks the current tree against the HEAD commit. Any git ref will work."
-```
+This doesn't seem to fit the code, but I can't figure out what you want to say here.
