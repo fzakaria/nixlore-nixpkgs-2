@@ -1,119 +1,54 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/69] flitBuildHook: remove now that it's unused
-Date: Mon, 28 Aug 2023 02:21:14 +0000
-Message-ID: <251880.patch.03a164514cd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/69] docs: remove flit format and update info about hooks in python docs
+Date: Mon, 28 Aug 2023 02:21:15 +0000
+Message-ID: <251880.patch.0ef495f76bde@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/03a164514cd0c26bf3d4880afa7f1c455a211cc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/0ef495f76bde3cfe0be4edbcf643e483562bd6c4
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/hooks/default.nix         |  9 ---------
- .../interpreters/python/hooks/flit-build-hook.sh  | 15 ---------------
- .../interpreters/python/mk-python-derivation.nix  |  6 +-----
- .../python/python2/mk-python-derivation.nix       |  4 +---
- 4 files changed, 2 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/development/interpreters/python/hooks/flit-build-hook.sh
+ doc/languages-frameworks/python.section.md | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index 74aff43f7caee..ecd00c8afb587 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -45,15 +45,6 @@ in {
-       propagatedBuildInputs = [ ];
-     } ./egg-unpack-hook.sh) {};
- 
--  flitBuildHook = callPackage ({ makePythonHook, flit }:
--    makePythonHook {
--      name = "flit-build-hook";
--      propagatedBuildInputs = [ flit ];
--      substitutions = {
--        inherit pythonInterpreter;
--      };
--    } ./flit-build-hook.sh) {};
--
-   pipBuildHook = callPackage ({ makePythonHook, pip, wheel }:
-     makePythonHook {
-       name = "pip-build-hook.sh";
-diff --git a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh b/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
-deleted file mode 100644
-index 45893aae00f4e..0000000000000
---- a/pkgs/development/interpreters/python/hooks/flit-build-hook.sh
-+++ /dev/null
-@@ -1,15 +0,0 @@
--# Setup hook for flit
--echo "Sourcing flit-build-hook"
--
--flitBuildPhase () {
--    echo "Executing flitBuildPhase"
--    runHook preBuild
--    @pythonInterpreter@ -m flit build --format wheel
--    runHook postBuild
--    echo "Finished executing flitBuildPhase"
--}
--
--if [ -z "${dontUseFlitBuild-}" ] && [ -z "${buildPhase-}" ]; then
--    echo "Using flitBuildPhase"
--    buildPhase=flitBuildPhase
--fi
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 8a75dbf43a742..3d0d76dc8bdf6 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -11,7 +11,6 @@
- , namePrefix
- , update-python-libraries
- , setuptools
--, flitBuildHook
- , pypaBuildHook
- , pypaInstallHook
- , pythonCatchConflictsHook
-@@ -85,7 +84,6 @@
- # Several package formats are supported.
- # "setuptools" : Install a common setuptools/distutils based package. This builds a wheel.
- # "wheel" : Install from a pre-compiled wheel.
--# "flit" : Install a flit package. This builds a wheel.
- # "pyproject": Install a package using a ``pyproject.toml`` file (PEP517). This builds a wheel.
- # "egg": Install a package from an egg.
- # "other" : Provide your own buildPhase and installPhase.
-@@ -104,7 +102,7 @@
- let
-   inherit (python) stdenv;
- 
--  withDistOutput = lib.elem format ["pyproject" "setuptools" "flit" "wheel"];
-+  withDistOutput = lib.elem format ["pyproject" "setuptools" "wheel"];
- 
-   name_ = name;
- 
-@@ -204,8 +202,6 @@ let
-       unzip
-     ] ++ lib.optionals (format == "setuptools") [
-       setuptoolsBuildHook
--    ] ++ lib.optionals (format == "flit") [
--      flitBuildHook
-     ] ++ lib.optionals (format == "pyproject") [(
-       if isBootstrapPackage then
-         pypaBuildHook.override {
-diff --git a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-index e5f9c00b2fb22..a56e7b61508b6 100644
---- a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-@@ -98,12 +98,10 @@
- 
- , ... } @ attrs:
- 
--assert lib.assertMsg (format != "flit") "flit is not a supported Python 2 format";
--
- let
-   inherit (python) stdenv;
- 
--  withDistOutput = lib.elem format ["pyproject" "setuptools" "flit" "wheel"];
-+  withDistOutput = lib.elem format ["pyproject" "setuptools" "wheel"];
- 
-   name_ = name;
- 
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 2ced6d69edd52..911be6b6e3a81 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -168,11 +168,10 @@ following are specific to `buildPythonPackage`:
+ * `permitUserSite ? false`: Skip setting the `PYTHONNOUSERSITE` environment
+   variable in wrapped programs.
+ * `format ? "setuptools"`: Format of the source. Valid options are
+-  `"setuptools"`, `"pyproject"`, `"flit"`, `"wheel"`, and `"other"`.
++  `"setuptools"`, `"pyproject"`, `"wheel"`, and `"other"`.
+   `"setuptools"` is for when the source has a `setup.py` and `setuptools` is
+-  used to build a wheel, `flit`, in case `flit` should be used to build a wheel,
+-  and `wheel` in case a wheel is provided. Use `other` when a custom
+-  `buildPhase` and/or `installPhase` is needed.
++  used to build a wheel and `wheel` in case a wheel is provided. Use `other`
++  when a custom `buildPhase` and/or `installPhase` is needed.
+ * `makeWrapperArgs ? []`: A list of strings. Arguments to be passed to
+   `makeWrapper`, which wraps generated binaries. By default, the arguments to
+   `makeWrapper` set `PATH` and `PYTHONPATH` environment variables before calling
+@@ -451,14 +450,11 @@ are used in `buildPythonPackage`.
+   with the `eggInstallHook`
+ - `eggBuildHook` to skip building for eggs.
+ - `eggInstallHook` to install eggs.
+-- `flitBuildHook` to build a wheel using `flit`.
+-- `pipBuildHook` to build a wheel using `pip` and PEP 517. Note a build system
+-  (e.g. `setuptools` or `flit`) should still be added as `nativeBuildInput`.
+ - `pypaBuildHook` to build a wheel using
+   [`pypa/build`](https://pypa-build.readthedocs.io/en/latest/index.html) and
+-  PEP 517/518. Note a build system (e.g. `setuptools` or `flit`) should still
++  PEP 517/518. Note a build system (e.g. `setuptools` or `flit-core`) should still
+   be added as `nativeBuildInput`.
+-- `pipInstallHook` to install wheels.
++- `pypaInstallHook` to install wheels.
+ - `pytestCheckHook` to run tests with `pytest`. See [example usage](#using-pytestcheckhook).
+ - `pythonCatchConflictsHook` to check whether a Python package is not already existing.
+ - `pythonImportsCheckHook` to check whether importing the listed modules works.
