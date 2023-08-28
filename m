@@ -1,51 +1,43 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squeezelite: 1.9.9.1430 -> 1.9.9.1449
-Date: Mon, 28 Aug 2023 17:47:54 +0000
-Message-ID: <252013.patch.ab269806750c@nixpkgs.nixlore.dev>
-In-Reply-To: <252013@nixpkgs.nixlore.dev>
-References: <252013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wineserverHook: init
+Date: Mon, 28 Aug 2023 17:48:50 +0000
+Message-ID: <252014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252013/commits/ab269806750ced45beac8d18db2f7f8a7eda1a29
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252014
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/squeezelite/default.nix | 6 +++---
- pkgs/applications/audio/squeezelite/update.sh   | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
-index d7426020d802e..d0ceec6d67a77 100644
---- a/pkgs/applications/audio/squeezelite/default.nix
-+++ b/pkgs/applications/audio/squeezelite/default.nix
-@@ -43,13 +43,13 @@ stdenv.mkDerivation {
-   pname = binName;
-   # versions are specified in `squeezelite.h`
-   # see https://github.com/ralph-irving/squeezelite/issues/29
--  version = "1.9.9.1430";
-+  version = "1.9.9.1449";
- 
-   src = fetchFromGitHub {
-     owner = "ralph-irving";
-     repo = "squeezelite";
--    rev = "663db8f64d73dceca6a2a18cdb705ad846daa272";
--    hash = "sha256-PROb6d5ixO7lk/7wsjh2vkPkPgAvd6x+orQOY078IAs=";
-+    rev = "8581aba8b1b67af272b89b62a7a9b56082307ab6";
-+    hash = "sha256-/qyoc0/7Q8yiu5AhuLQFUiE88wf+/ejHjSucjpoN5bI=";
-   };
- 
-   buildInputs = [ flac libmad libvorbis mpg123 ]
-diff --git a/pkgs/applications/audio/squeezelite/update.sh b/pkgs/applications/audio/squeezelite/update.sh
-index 0a53ef988155f..ac55144d158d5 100755
---- a/pkgs/applications/audio/squeezelite/update.sh
-+++ b/pkgs/applications/audio/squeezelite/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p common-updater-scripts coreutils curl gnused jq nix nix-prefetch-github ripgrep
-+#!nix-shell -I nixpkgs=./. -i bash -p common-updater-scripts coreutils curl gnused jq nix nix-prefetch-git nix-prefetch-github ripgrep
- 
- set -euo pipefail
- 
+Add `wineserverHook`, a setup hook that spawns a wineserver instance for the lifetime of the build.
+Allows using wine during the build process without having to wait eons.
+
+This disgusting thing has been used to create a cross-compiling stdenv using a proprietary Clang-based Windows toolchain.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252014
+base-commit: 074dea1e11c459588b4da209cc487d57e1257539
