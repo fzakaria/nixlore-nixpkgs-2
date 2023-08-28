@@ -1,38 +1,27 @@
-From: "Ludovico Piero" <ludovicopiero@pm.me>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-panel: 0.9.11 -> 0.9.12
-Date: Mon, 28 Aug 2023 14:24:26 +0000
-Message-ID: <251980.patch.676525be5f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <251980@nixpkgs.nixlore.dev>
-References: <251980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-freeze-filter: init at 0.3.3
+Date: Mon, 28 Aug 2023 14:25:18 +0000
+Message-ID: <251613.rc1307499246@nixpkgs.nixlore.dev>
+In-Reply-To: <251613.rc1307385912@nixpkgs.nixlore.dev>
+References: <251613@nixpkgs.nixlore.dev> <251613.rc1307385912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251980/commits/676525be5f4cab89f92c4473361ea6e19b49ae23
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251613#discussion_r1307499246
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix b/pkgs/applications/video/obs-studio/plugins/obs-freeze-filter.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Plugin for OBS Studio to freeze a source using a filter";
+> +    homepage = "https://github.com/exeldro/obs-freeze-filter";
+> +    license = licenses.gpl2Only;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ pschmitt ];
+> +  };
+> +}
 
-diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
-index 167e9a83d9768..35db52a1ae7e6 100644
---- a/pkgs/applications/misc/nwg-panel/default.nix
-+++ b/pkgs/applications/misc/nwg-panel/default.nix
-@@ -15,13 +15,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nwg-panel";
--  version = "0.9.11";
-+  version = "0.9.12";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-panel";
-     rev = "v${version}";
--    hash = "sha256-4/R/x3iQ6nsG5OLy/FMA24uxS3xKD/2901gBNe6lkk4=";
-+    hash = "sha256-lCo58v2UGolFagci2xHcieTUvqNc1KKNj3Z92oG5WPI=";
-   };
- 
-   # No tests
+no worries :)
