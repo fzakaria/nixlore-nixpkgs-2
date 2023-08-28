@@ -1,47 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.safetensors: 0.3.1 -> 0.3.3
-Date: Mon, 28 Aug 2023 02:09:48 +0000
-Message-ID: <251878.patch.130a7db90372@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.scancode-toolkit: 31.2.6 -> 32.0.6
+Date: Mon, 28 Aug 2023 02:09:49 +0000
+Message-ID: <251878.patch.c4817e544afa@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/130a7db90372f3b02371e84c81ba85c6f2ce504e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/c4817e544afa3f619a6142c949a30e6dc80be8e1
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/safetensors/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/scancode-toolkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/safetensors/default.nix b/pkgs/development/python-modules/safetensors/default.nix
-index 06a2c3966a2d4..976d6b9b3fa81 100644
---- a/pkgs/development/python-modules/safetensors/default.nix
-+++ b/pkgs/development/python-modules/safetensors/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/scancode-toolkit/default.nix b/pkgs/development/python-modules/scancode-toolkit/default.nix
+index 9c82820f84164..2affddbb6a4c0 100644
+--- a/pkgs/development/python-modules/scancode-toolkit/default.nix
++++ b/pkgs/development/python-modules/scancode-toolkit/default.nix
+@@ -61,13 +61,13 @@
  
  buildPythonPackage rec {
-   pname = "safetensors";
--  version = "0.3.1";
-+  version = "0.3.3";
-   format = "pyproject";
+   pname = "scancode-toolkit";
+-  version = "31.2.6";
++  version = "32.0.6";
  
-   disabled = pythonOlder "3.7";
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RoIBD+zBKVzXE8OpI8GR371YPxceR4P8B9T1/AHc9vA=";
-+    hash = "sha256-U+indMoLFN6vMZkJTWFG08lsdXuK5gOfgaHmUVl6DPk=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-VvhgXZpV58DHeY5+7nPbrbTTVuHkawFw5akbm4hPnBY=";
++    hash = "sha256-suqk7LOnZgSJGlaHq81LDOSCHZWdsJOUbma6MEpHxSM=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "${src.name}/bindings/python";
--    hash = "sha256-tC0XawmKWNGCaByHQfJEfmHM3m/qgTuIpcRaEFJC6dM";
-+    hash = "sha256-MhRs9tFCmVZI5O0EVRUbo4ZnUVRQ0EfQTU+E1K+qKZI=";
-   };
- 
-   sourceRoot = "${src.name}/bindings/python";
+   dontConfigure = true;
