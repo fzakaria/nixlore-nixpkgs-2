@@ -1,39 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.sunpy: 4.1.3 -> 5.0.1
-Date: Mon, 28 Aug 2023 02:10:31 +0000
-Message-ID: <251878.patch.35467164440b@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.sv-ttk: 2.4.5 -> 2.5.5
+Date: Mon, 28 Aug 2023 02:10:32 +0000
+Message-ID: <251878.patch.067b903ca47f@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/35467164440b74b5857c26e3d8cfcac4cb80c014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/067b903ca47f07faffbdc645851b0b33226c1a03
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sunpy/default.nix | 4 ++--
+ pkgs/development/python-modules/sv-ttk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sunpy/default.nix b/pkgs/development/python-modules/sunpy/default.nix
-index e81365767432c..a676f28d2758b 100644
---- a/pkgs/development/python-modules/sunpy/default.nix
-+++ b/pkgs/development/python-modules/sunpy/default.nix
-@@ -31,14 +31,14 @@
+diff --git a/pkgs/development/python-modules/sv-ttk/default.nix b/pkgs/development/python-modules/sv-ttk/default.nix
+index 3032761032e2a..660d32a6735c6 100644
+--- a/pkgs/development/python-modules/sv-ttk/default.nix
++++ b/pkgs/development/python-modules/sv-ttk/default.nix
+@@ -6,7 +6,7 @@
  
  buildPythonPackage rec {
-   pname = "sunpy";
--  version = "4.1.3";
-+  version = "5.0.1";
+   pname = "sv-ttk";
+-  version = "2.4.5";
++  version = "2.5.5";
    format = "setuptools";
  
-   disabled = pythonOlder "3.8";
- 
+   disabled = pythonOlder "3.7";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YNShjuLC7gBRn11oAd5Kp5CfCn92vAo/K4QNIXm/Mtc=";
-+    hash = "sha256-7tmyywyfQw1T9qr5UbPH/KR+AmmhSaHunkeUGRKDl+Q=";
+     inherit version;
+     pname = "sv_ttk";
+-    hash = "sha256-ysRhRxrml+wmluH8F5AE7vZYXrTNUg5ZzI+26jwpOpc=";
++    hash = "sha256-m7/iq6bMb5/fcNeTMQRlQ8lmb8zMeLrV/2SKmYfjzts=";
    };
  
-   nativeBuildInputs = [
+   # No tests available
