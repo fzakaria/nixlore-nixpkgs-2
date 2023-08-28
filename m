@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "0x241F31" <0x241F31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pip miss shell completions
-Date: Sun, 27 Aug 2023 18:55:28 +0000
-Message-ID: <224610.closed.1693162528@nixpkgs.nixlore.dev>
-In-Reply-To: <224610@nixpkgs.nixlore.dev>
-References: <224610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] xmrig-cuda: init at 6.17.0; add CUDA options to xmrig
+Date: Mon, 28 Aug 2023 17:13:43 +0000
+Message-ID: <224848.c1696053311@nixpkgs.nixlore.dev>
+In-Reply-To: <224848@nixpkgs.nixlore.dev>
+References: <224848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224610
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224848#issuecomment-1696053311
+X-GitHub-Login: 0x241F31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Seems like it's now working again without LD_LIBRARY_PATH. This time it can't find libcuda.so.1
