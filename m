@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioesphomeapi: 16.0.1 -> 16.0.2
-Date: Mon, 28 Aug 2023 15:25:34 +0000
-Message-ID: <251992.patch.e2ea93179495@nixpkgs.nixlore.dev>
-In-Reply-To: <251992@nixpkgs.nixlore.dev>
-References: <251992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] azure-cli: fix build
+Date: Mon, 28 Aug 2023 15:26:59 +0000
+Message-ID: <251560.c1695898791@nixpkgs.nixlore.dev>
+In-Reply-To: <251560@nixpkgs.nixlore.dev>
+References: <251560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251992/commits/e2ea93179495026e326597e8406a0f8722a3d321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251560#issuecomment-1695898791
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/esphome/aioesphomeapi/compare/refs/tags/v16.0.1...v16.0.2
+Result of `nixpkgs-review pr 251560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/esphome/aioesphomeapi/releases/tag/v16.0.2
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages built:
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index f6b87c401cee2..6d205afe4e862 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "16.0.1";
-+  version = "16.0.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DxEfkM//WvGqS/iWb6RIvE2raIYb/I0bcwrLqLBjCmw=";
-+    hash = "sha256-lnMB66cpF4RsqthZS2Xn4BpniSWHBJlwhYLgDCB1IIc=";
-   };
- 
-   propagatedBuildInputs = [
+- azure-cli
+- azure-cli.dist
