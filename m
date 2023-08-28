@@ -1,32 +1,32 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/69] python310Packages.sphinx-design: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:53 +0000
-Message-ID: <251880.patch.d09d0f5ad60d@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/69] python310Packages.sphinx-external-toc: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:54 +0000
+Message-ID: <251880.patch.e666b509ed54@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/d09d0f5ad60d5444a2a985431ccd8f2ddcbf7b5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/e666b509ed5446d34490a3005d87d7af111ce8ca
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx-design/default.nix | 3 +--
+ .../development/python-modules/sphinx-external-toc/default.nix | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-design/default.nix b/pkgs/development/python-modules/sphinx-design/default.nix
-index 4e585353687b8..224c9ff074e35 100644
---- a/pkgs/development/python-modules/sphinx-design/default.nix
-+++ b/pkgs/development/python-modules/sphinx-design/default.nix
-@@ -9,8 +9,7 @@
+diff --git a/pkgs/development/python-modules/sphinx-external-toc/default.nix b/pkgs/development/python-modules/sphinx-external-toc/default.nix
+index cc0163ba3d6eb..87b62dea80596 100644
+--- a/pkgs/development/python-modules/sphinx-external-toc/default.nix
++++ b/pkgs/development/python-modules/sphinx-external-toc/default.nix
+@@ -11,8 +11,7 @@
  buildPythonPackage rec {
-   pname = "sphinx-design";
-   version = "0.5.0";
+   pname = "sphinx-external-toc";
+   version = "0.3.1";
 -
 -  format = "flit";
 +  format = "pyproject";
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
  
