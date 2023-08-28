@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodePackages.musescore-downloader: use buildNpmPackage
-Date: Mon, 28 Aug 2023 14:35:44 +0000
-Message-ID: <250250.rc1307513133@nixpkgs.nixlore.dev>
+Date: Mon, 28 Aug 2023 14:40:07 +0000
+Message-ID: <250250.rc1307518668@nixpkgs.nixlore.dev>
 In-Reply-To: <250250.rc1307488607@nixpkgs.nixlore.dev>
 References: <250250@nixpkgs.nixlore.dev> <250250.rc1307488607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250250#discussion_r1307513133
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250250#discussion_r1307518668
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    # https://github.com/LibreScore/dl-librescore/pull/32
 
-I don't like the former because it makes things confusing if multiple things are done in `postPatch`.
+That's fine then, it's more a personal preference so I probably shouldn't have asked for it anyway. Feel free to leave it inside the `postPatch`, but it would be good to know when it can be removed
