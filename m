@@ -1,78 +1,41 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffoscope
-Date: Mon, 28 Aug 2023 22:08:16 +0000
-Message-ID: <252045.c1696493402@nixpkgs.nixlore.dev>
-In-Reply-To: <252045@nixpkgs.nixlore.dev>
-References: <252045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: move dll.a in lib64 to lib output too
+Date: Mon, 28 Aug 2023 22:08:55 +0000
+Message-ID: <252048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252045#issuecomment-1696493402
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252048
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is a known issue from staging fallout. I am on vacations though, so I
-hope other maintainers will be able to take a look.
+same as c304c1e7d0f5bc673c8e7626bfe09270caf5f733
+https://github.com/NixOS/nixpkgs/pull/83181
 
-It is suspected to be buried in the file binary upgrade.
+## Description of changes
 
-Le mar. 29 août 2023 à 00:57, Andrew Marshall ***@***.***> a
-écrit :
+## Things done
 
-> Steps To Reproduce
->
-> Steps to reproduce the behavior:
->
->    1. nix-build -A diffoscope (on x86_64-linux, at least)
->
-> Build log
->
-> =================================== FAILURES ===================================
-> _____________________________ test_nested_symlink ______________________________
->
-> nested_differences = [<Difference file list -- file list []>, <Difference filetype from file(1) -- filetype from file(1) []>, <Difference dir/link -- dir/link []>, <Difference dir/text -- dir/text []>]
->
->     @skip_unless_tools_exist("cpio")
->     @skip_unless_tool_is_at_least("dumpimage", dumpimage_version, "2021.01")
->     @skip_unless_tools_exist("fdtdump")
->     def test_nested_symlink(nested_differences):
-> >       assert nested_differences[1].source1 == "dir/link"
-> E       AssertionError: assert 'filetype from file(1)' == 'dir/link'
-> E         - dir/link
-> E         + filetype from file(1)
->
-> tests/comparators/test_fit.py:128: AssertionError
-> _________________________ test_nested_compressed_files _________________________
->
-> nested_differences = [<Difference file list -- file list []>, <Difference filetype from file(1) -- filetype from file(1) []>, <Difference dir/link -- dir/link []>, <Difference dir/text -- dir/text []>]
->
->     @skip_unless_tools_exist("cpio")
->     @skip_unless_tool_is_at_least("dumpimage", dumpimage_version, "2021.01")
->     @skip_unless_tools_exist("fdtdump")
->     def test_nested_compressed_files(nested_differences):
-> >       assert nested_differences[2].source1 == "dir/text"
-> E       AssertionError: assert 'dir/link' == 'dir/text'
-> E         - dir/text
-> E         + dir/link
->
-> Additional context
->
-> https://hydra.nixos.org/build/232823318
-> Notify maintainers
->
-> @dezgeg <https://github.com/dezgeg> @danielfullmer
-> <https://github.com/danielfullmer> @RaitoBezarius
-> <https://github.com/RaitoBezarius>
-> Metadata
->
-> n/a, see Hydra.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/252045>, or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRAMM6P3DND5ZHYGYGTXXUH3FANCNFSM6AAAAAA4CAWGFA>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252048
+base-commit: 9623c68f3ae618114be504270ce548c3b140b36e
