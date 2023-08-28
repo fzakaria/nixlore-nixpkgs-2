@@ -1,39 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.simpy: 4.0.1 -> 4.0.2
-Date: Mon, 28 Aug 2023 02:09:59 +0000
-Message-ID: <251878.patch.72a19feb5c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] python3Packages.single-version: 1.5.1 -> 1.6.0
+Date: Mon, 28 Aug 2023 02:10:00 +0000
+Message-ID: <251878.patch.ac619be2fa01@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/72a19feb5c223900655f2e32166422ccd340fd46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/ac619be2fa01b4c559408d7b0de00daf529a7b76
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/single-version/default.nix     | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simpy/default.nix b/pkgs/development/python-modules/simpy/default.nix
-index 2be43f157a160..e1544a0b89a64 100644
---- a/pkgs/development/python-modules/simpy/default.nix
-+++ b/pkgs/development/python-modules/simpy/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/single-version/default.nix b/pkgs/development/python-modules/single-version/default.nix
+index 53989afe94f86..558126bbbd71e 100644
+--- a/pkgs/development/python-modules/single-version/default.nix
++++ b/pkgs/development/python-modules/single-version/default.nix
+@@ -8,25 +8,16 @@
  
  buildPythonPackage rec {
-   pname = "simpy";
--  version = "4.0.1";
-+  version = "4.0.2";
-   format = "setuptools";
+   pname = "single-version";
+-  version = "1.5.1";
++  version = "1.6.0";
+   format = "pyproject";
  
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b36542e2faab612f861c5ef4da17220ac1553f5892b3583c67281dbe4faad404";
-+    sha256 = "sha256-bYrcAinfawL7fibc0TOHA7T09j8WelrCpyE8uAq6RIQ=";
+   src = fetchFromGitHub {
+     owner = "hongquan";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-I8ATQzPRH9FVjqPoqrNjYMBU5azpmkLjRmHcz943C10=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-dUmJhNCPuq/7WGzFQXLjb8JrQgQn7qyBqzPWaKzD9hc=";
    };
  
-   nativeBuildInputs = [
+-  patches = [
+-    # https://github.com/hongquan/single-version/pull/4
+-    (fetchpatch {
+-      name = "use-poetry-core.patch";
+-      url = "https://github.com/hongquan/single-version/commit/0cdf9795cb0522e90a8dc00306f1ff7bb85621ad.patch";
+-      hash = "sha256-eT9G1XvkNF0+NKgx+yN7ei53xIEMvnc7V/KtPLqlWik=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ poetry-core ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
