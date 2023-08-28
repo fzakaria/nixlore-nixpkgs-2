@@ -1,17 +1,28 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "joconcepts" <joconcepts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tau-hydrogen: init at 1.0.11
-Date: Mon, 28 Aug 2023 05:10:55 +0000
-Message-ID: <251846.c1695019791@nixpkgs.nixlore.dev>
-In-Reply-To: <251846@nixpkgs.nixlore.dev>
-References: <251846@nixpkgs.nixlore.dev>
+Subject: Clevis: Missing systemd units
+Date: Mon, 28 Aug 2023 05:11:18 +0000
+Message-ID: <251903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251846#issuecomment-1695019791
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251903
+X-GitHub-Login: joconcepts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Lord-Valen should I also change the directory where the package resides?
+### Describe the bug
+Clevis package does not contain systemd units for askpass.
 
-I would recommend doing so for consistency. It's also a good idea to use the same convention as the commit message for the PR title, so people know what to expect at a glance.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install clevis
+2. try to use askpass via systemd
+
+### Expected behavior
+Usually askpass steps in to unlock luks crypted volumes. When these are crypted via clevis they will still as for password as the systemd units are missing.
+
+### Additional context
+Upstream units are already there: https://github.com/latchset/clevis/tree/master/src/luks/systemd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/251903
