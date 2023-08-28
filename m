@@ -1,42 +1,53 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/69] brutalmaze: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:21:05 +0000
-Message-ID: <251880.patch.7c7488607fd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/69] spf-engine: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:21:06 +0000
+Message-ID: <251880.patch.dd37c05bc2bd@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/7c7488607fd96748ca2340ef12de9d14487c39db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/dd37c05bc2bd55d53eeef707c8c3687669ebb323
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/brutalmaze/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/servers/mail/spf-engine/default.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/brutalmaze/default.nix b/pkgs/games/brutalmaze/default.nix
-index d9c904d99a3b6..8f8930ce0c630 100644
---- a/pkgs/games/brutalmaze/default.nix
-+++ b/pkgs/games/brutalmaze/default.nix
-@@ -3,7 +3,7 @@
- python3Packages.buildPythonApplication rec {
-   pname = "brutalmaze";
-   version = "1.1.1";
+diff --git a/pkgs/servers/mail/spf-engine/default.nix b/pkgs/servers/mail/spf-engine/default.nix
+index c90522edf0412..a63c65d58b29c 100644
+--- a/pkgs/servers/mail/spf-engine/default.nix
++++ b/pkgs/servers/mail/spf-engine/default.nix
+@@ -1,15 +1,27 @@
+-{ lib, buildPythonApplication, fetchurl, pyspf, dnspython, authres, pymilter }:
++{ lib
++, buildPythonApplication
++, fetchurl
++, flit-core
++, pyspf
++, dnspython
++, authres
++, pymilter
++}:
+ 
+ buildPythonApplication rec {
+   pname = "spf-engine";
+   version = "3.0.4";
 -  format = "flit";
 +  format = "pyproject";
-   disabled = python3Packages.pythonOlder "3.7";
  
-   src = fetchFromSourcehut {
-@@ -13,6 +13,10 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "1m105iq378mypj64syw59aldbm6bj4ma4ynhc50gafl656fabg4y";
+   src = fetchurl {
+     url = "https://launchpad.net/${pname}/${lib.versions.majorMinor version}/${version}/+download/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-Gcw7enNIb/TrZEYa0Z04ezHUmfMmc1J+aEH6FlXbhTo=";
++    hash = "sha256-Gcw7enNIb/TrZEYa0Z04ezHUmfMmc1J+aEH6FlXbhTo=";
    };
  
-+  nativeBuildInputs = with python3Packages; [
++  nativeBuildInputs = [
 +    flit-core
 +  ];
 +
-   propagatedBuildInputs = with python3Packages; [
-     loca
-     palace
+   propagatedBuildInputs = [ pyspf dnspython authres pymilter ];
+ 
+   pythonImportsCheck = [
