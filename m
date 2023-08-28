@@ -1,48 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.spacy: 3.5.4 -> 3.6.1
-Date: Mon, 28 Aug 2023 02:10:11 +0000
-Message-ID: <251878.patch.0c23c62738ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.spacy-transformers: 1.2.5 -> 1.3.0
+Date: Mon, 28 Aug 2023 02:10:12 +0000
+Message-ID: <251878.patch.fe3584c7d4bf@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/0c23c62738ff2d6021cf6128dd7f3abfa31de632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/fe3584c7d4bf51c2661be310f5edbf572181bc62
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spacy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/spacy-transformers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index a3cf5a63cf507..944fef7909c1c 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -37,14 +37,14 @@
+diff --git a/pkgs/development/python-modules/spacy-transformers/default.nix b/pkgs/development/python-modules/spacy-transformers/default.nix
+index db50edc66affd..6a34745848d15 100644
+--- a/pkgs/development/python-modules/spacy-transformers/default.nix
++++ b/pkgs/development/python-modules/spacy-transformers/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "spacy";
--  version = "3.5.4";
-+  version = "3.6.1";
+   pname = "spacy-transformers";
+-  version = "1.2.5";
++  version = "1.3.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-mpwWfp3Ov++sx12sNKjnK+y+NI60W78GpsBSOuBaxCU=";
-+    hash = "sha256-YyOphwauLVVhaUsDqLC1dRiHoAKQOkiU5orrKcxnIWY=";
+-    hash = "sha256-+VIQXcffodzR6QEr2ZfvEIBGIxqKwsNZotI+Eh0EOIw=";
++    hash = "sha256-vxzDGLa+LoKnLpaqG7kGLfSLxqQdW+9AXw2YzBAz0UY=";
    };
  
-   pythonRelaxDeps = [
-@@ -81,7 +81,7 @@ buildPythonPackage rec {
-     typing-extensions
-   ];  postPatch = ''
-     substituteInPlace setup.cfg \
--      --replace "typer>=0.3.0,<0.5.0" "typer>=0.3.0"
-+      --replace "thinc>=8.1.8,<8.2.0" "thinc>=8.1.8"
-   '';
- 
-   nativeCheckInputs = [
+   nativeBuildInputs = [
