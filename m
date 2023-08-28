@@ -1,43 +1,29 @@
-From: "figsoda" <figsoda@pm.me>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-hack: 0.5.29 -> 0.6.2
-Date: Mon, 28 Aug 2023 16:47:53 +0000
-Message-ID: <252007.patch.ff0f3e23bc96@nixpkgs.nixlore.dev>
-In-Reply-To: <252007@nixpkgs.nixlore.dev>
-References: <252007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: bake wireguard-go in PATH on Darwin
+Date: Mon, 28 Aug 2023 16:58:07 +0000
+Message-ID: <251911.rc1307683498@nixpkgs.nixlore.dev>
+In-Reply-To: <251911.rc1306967925@nixpkgs.nixlore.dev>
+References: <251911@nixpkgs.nixlore.dev> <251911.rc1306967925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252007/commits/ff0f3e23bc9665503eb573257ae54fe94d92b5a6
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251911#discussion_r1307683498
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/cargo-hack/0.5.29/0.6.2
+> diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+> @@ -35,18 +36,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +  postFixup =
+> +    let
+> +      # Which firewall and resolvconf implementations to use should be
+> +      # determined by the environment, we provide the "default" ones as
+> +      # fallback.
+> +      wrapProgramFlags = [
+> +        ''--suffix PATH : ${lib.makeBinPath (
+> +          [ wireguard-go ] ++
 
-Changelog: https://github.com/taiki-e/cargo-hack/blob/v0.6.2/CHANGELOG.md
----
- pkgs/development/tools/rust/cargo-hack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Ma27  thank you! I will add a isDarwin guard
 
-diff --git a/pkgs/development/tools/rust/cargo-hack/default.nix b/pkgs/development/tools/rust/cargo-hack/default.nix
-index dda30de0d2fa7..268a0efa6ecb9 100644
---- a/pkgs/development/tools/rust/cargo-hack/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hack/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-hack";
--  version = "0.5.29";
-+  version = "0.6.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-Z3UExZghVw7Pbgh5nHuiC8cFVefBE0yZ2k5laam8myY=";
-+    sha256 = "sha256-EGT2Gi5QXnMIRBNHBv/LpYGmyzZThC7fHX0epyNlTaM=";
-   };
- 
--  cargoSha256 = "sha256-5X3MX2KV87mOcN/cL/lFU9K9/j04zn5C7teIXFqj7Wk=";
-+  cargoSha256 = "sha256-hoIpc4KJBRoAE7q+HiovwhpYT2lH4UPuwy4pbBGNCag=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+@SuperSandro2000 it is indeed a darwin dependency. Or at least: wireguard fails on my (Darwin) machine without it, with an explicit error about missing this binary.
