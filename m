@@ -1,41 +1,42 @@
-From: "Ellie Hermaszewska" <git@monoid.al>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/39] premake5: fix static build
-Date: Mon, 28 Aug 2023 10:00:22 +0000
-Message-ID: <251939.patch.fed74e0fe2c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/39] python311Packages.unstructured-api-tools: 0.10.10 -> 0.10.11
+Date: Mon, 28 Aug 2023 10:00:23 +0000
+Message-ID: <251939.patch.4b86092da6b4@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/fed74e0fe2c76fbbff73e767275f5bdfa247144d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/4b86092da6b4f40a933f754f15428bdb4689c7d2
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/premake/5.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/unstructured-api-tools/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/premake/5.nix b/pkgs/development/tools/misc/premake/5.nix
-index 8fefb65e79be3..a42d4c1a7b6e8 100644
---- a/pkgs/development/tools/misc/premake/5.nix
-+++ b/pkgs/development/tools/misc/premake/5.nix
-@@ -14,12 +14,17 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libuuid ] ++ lib.optionals stdenv.isDarwin [ Foundation readline ];
+diff --git a/pkgs/development/python-modules/unstructured-api-tools/default.nix b/pkgs/development/python-modules/unstructured-api-tools/default.nix
+index 7b3b5c8983cd8..b3c904ba2f245 100644
+--- a/pkgs/development/python-modules/unstructured-api-tools/default.nix
++++ b/pkgs/development/python-modules/unstructured-api-tools/default.nix
+@@ -28,7 +28,7 @@
+ , pytest-mock
+ }:
+ let
+-  version = "0.10.10";
++  version = "0.10.11";
+ in
+ buildPythonPackage {
+   pname = "unstructured-api-tools";
+@@ -40,8 +40,8 @@ buildPythonPackage {
+   src = fetchFromGitHub {
+     owner = "Unstructured-IO";
+     repo = "unstructured-api-tools";
+-    rev = version;
+-    hash = "sha256-CJ5bsII24hw03JN4+8VywYRYCsnMlYHjmaIIn0zttIs=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-t1fK40ayR2bxc1iMIwvn/OHuyVlR98Gq+NpIhOmaP+4=";
+   };
  
-   patches = [ ./no-curl-ca.patch ];
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace contrib/curl/premake5.lua \
-       --replace "ca = nil" "ca = '${cacert}/etc/ssl/certs/ca-bundle.crt'"
-   '' + lib.optionalString stdenv.isDarwin ''
-     substituteInPlace premake5.lua \
-       --replace -mmacosx-version-min=10.4 -mmacosx-version-min=10.5
-+  '' + lib.optionalString stdenv.hostPlatform.isStatic ''
-+    substituteInPlace \
-+      binmodules/example/premake5.lua \
-+      binmodules/luasocket/premake5.lua \
-+      --replace SharedLib StaticLib
-   '';
- 
-   buildPhase =
+   propagatedBuildInputs = [
