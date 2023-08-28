@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/39] talosctl: 1.4.7 -> 1.5.0
-Date: Mon, 28 Aug 2023 10:00:42 +0000
-Message-ID: <251939.patch.f920efed1acd@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/39] honk: add `passthru.tests`
+Date: Mon, 28 Aug 2023 10:00:43 +0000
+Message-ID: <251939.patch.e5dc59b70462@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/f920efed1acdb280b09217ab5912ec133ee65620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/e5dc59b704625f0406026502ead412ec62c0a1aa
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/talosctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/honk/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
-index 2beb86e4df1e4..258d1777fcc4d 100644
---- a/pkgs/applications/networking/cluster/talosctl/default.nix
-+++ b/pkgs/applications/networking/cluster/talosctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/servers/honk/default.nix b/pkgs/servers/honk/default.nix
+index 8b968dc49eea2..5c342fd24a029 100644
+--- a/pkgs/servers/honk/default.nix
++++ b/pkgs/servers/honk/default.nix
+@@ -3,6 +3,7 @@
+ , fetchurl
+ , sqlite
+ , installShellFiles
++, nixosTests
+ }:
  
  buildGoModule rec {
-   pname = "talosctl";
--  version = "1.4.7";
-+  version = "1.5.0";
+@@ -49,6 +50,10 @@ buildGoModule rec {
+     mv views $out/share/${pname}
+   '';
  
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     rev = "v${version}";
--    hash = "sha256-K5YuT8OTxkkv5k6bW6kFDB3NMmXM1yFGBxId0snShe4=";
-+    hash = "sha256-cCH20c0QO3Y1XUcI2RLD611L3GVgxwLRvBeT/+NIlHo=";
-   };
- 
--  vendorHash = "sha256-RJhsGjpSHbRXhOr2OkjY7x/Tgw+o7eJ9Ebd+NpW5KFs=";
-+  vendorHash = "sha256-h7llw2CPrQmcLwMZX1B9XjgF0E3ygc3tCSEsjpRuAYk=";
- 
-   ldflags = [ "-s" "-w" ];
- 
++  passthru.tests = {
++    inherit (nixosTests) honk;
++  };
++
+   meta = {
+     changelog = "https://humungus.tedunangst.com/r/honk/v/v${version}/f/docs/changelog.txt";
+     description = "An ActivityPub server with minimal setup and support costs.";
