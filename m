@@ -1,40 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.ucsmsdk: 0.9.14 -> 0.9.15
-Date: Mon, 28 Aug 2023 02:11:18 +0000
-Message-ID: <251878.patch.0424699b657a@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.ufo2ft: 2.30.0 -> 2.33.4
+Date: Mon, 28 Aug 2023 02:11:19 +0000
+Message-ID: <251878.patch.eb02717d5e92@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/0424699b657a6a207884068558437a67828d9631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/eb02717d5e92992e43b0cacf984e51ad40e8f796
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ucsmsdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ufo2ft/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ucsmsdk/default.nix b/pkgs/development/python-modules/ucsmsdk/default.nix
-index f9d1cf6c1d79a..90f5b783cc8d5 100644
---- a/pkgs/development/python-modules/ucsmsdk/default.nix
-+++ b/pkgs/development/python-modules/ucsmsdk/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/ufo2ft/default.nix b/pkgs/development/python-modules/ufo2ft/default.nix
+index 9ed1ec78e1bd6..98087eaae75d1 100644
+--- a/pkgs/development/python-modules/ufo2ft/default.nix
++++ b/pkgs/development/python-modules/ufo2ft/default.nix
+@@ -21,12 +21,12 @@
  
  buildPythonPackage rec {
-   pname = "ucsmsdk";
--  version = "0.9.14";
-+  version = "0.9.15";
+   pname = "ufo2ft";
+-  version = "2.30.0";
++  version = "2.33.4";
    format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "CiscoUcs";
-     repo = "ucsmsdk";
--    rev = "v${version}";
--    hash = "sha256-lSkURvKRgW+qV1A8OT4WYsMGlxxIqaFnxQ3Rnlixdw0=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-xNRfsIfhoVI5ORWn6NmLCuMMJregIZWQ20QBiBsA1Pc=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ZpO55rNXkVbqMdGxsZn77gJnGBbM8c8GIAaQnTzVnf8=";
++    hash = "sha256-e6p/H1Vub0Ln0VhQvwsVLuD/p8uNG5oCPhfQPCTl1nY=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
