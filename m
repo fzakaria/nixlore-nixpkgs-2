@@ -1,86 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python3Packages.sphinx-autoapi: 2.0.1 -> 2.1.1
-Date: Mon, 28 Aug 2023 02:10:14 +0000
-Message-ID: <251878.patch.d81764140ec2@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python3Packages.sphinx-autodoc-typehints: 1.23.0 -> 1.24.0
+Date: Mon, 28 Aug 2023 02:10:15 +0000
+Message-ID: <251878.patch.0e1c55eaac54@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/d81764140ec2f439c1ebe8d6063d7fad2f43546e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/0e1c55eaac5489e4d2ab2c2f41bf556437caa749
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-autoapi/default.nix | 35 ++++++++++++-------
- 1 file changed, 22 insertions(+), 13 deletions(-)
+ .../python-modules/sphinx-autodoc-typehints/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-autoapi/default.nix b/pkgs/development/python-modules/sphinx-autoapi/default.nix
-index d8d98a803b8ce..3d47f22c87261 100644
---- a/pkgs/development/python-modules/sphinx-autoapi/default.nix
-+++ b/pkgs/development/python-modules/sphinx-autoapi/default.nix
-@@ -1,41 +1,50 @@
- { lib
--, astroid
- , buildPythonPackage
- , fetchPypi
--, jinja2
--, mock
--, pytestCheckHook
- , pythonOlder
-+
-+# build-system
-+, setuptools
-+
-+# dependencies
-+, astroid
-+, anyascii
-+, jinja2
- , pyyaml
- , sphinx
--, stdenv
--, typing-extensions
--, unidecode
-+
-+# tests
-+, beautifulsoup4
-+, mock
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
+index aca87f3c893c5..d99577fd234eb 100644
+--- a/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
++++ b/pkgs/development/python-modules/sphinx-autodoc-typehints/default.nix
+@@ -10,7 +10,7 @@
  
- buildPythonPackage rec {
-   pname = "sphinx-autoapi";
--  version = "2.0.1";
--  format = "setuptools";
-+  version = "2.1.1";
-+  format = "pyproject";
+ let
+   pname = "sphinx-autodoc-typehints";
+-  version = "1.23.0";
++  version = "1.24.0";
+ in
  
-   disabled = pythonOlder "3.7";
- 
+ buildPythonPackage {
+@@ -22,7 +22,7 @@ buildPythonPackage {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zfR5aMIIUvT+sMzv0J5BS7ggr4r4+C+rFaJLCaPRuro=";
-+    hash = "sha256-+625bnkCDWsOxF2IhRe/gW1rWHotNA++HsMRNeMApsg=";
+     pname = "sphinx_autodoc_typehints";
+     inherit version;
+-    hash = "sha256-XUTimWYzza2kmbbSeklt3528ld0fDwn3s3lAJJ5h9uk=";
++    hash = "sha256-lORABmlBuyN3BLuIB4Xi0F6K5UBsiGdP7vu5OK0Nxq8=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-+    anyascii
-     astroid
-     jinja2
-     pyyaml
-     sphinx
--    unidecode
--  ] ++ lib.optionals (pythonOlder "3.11") [
--    typing-extensions
-   ];
- 
-   nativeCheckInputs = [
-+    beautifulsoup4
-     mock
-     pytestCheckHook
-   ];
+   nativeBuildInputs = [
