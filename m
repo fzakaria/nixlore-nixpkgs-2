@@ -1,44 +1,44 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/69] python310Packages.mdformat-frontmatter: switch format from flit to pyproject
-Date: Mon, 28 Aug 2023 02:20:31 +0000
-Message-ID: <251880.patch.56a509adc920@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/69] python310Packages.mdformat-mkdocs: switch format from flit to pyproject
+Date: Mon, 28 Aug 2023 02:20:32 +0000
+Message-ID: <251880.patch.4097a22800c3@nixpkgs.nixlore.dev>
 In-Reply-To: <251880@nixpkgs.nixlore.dev>
 References: <251880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/56a509adc9203ad5c1507658be8430a460a2282c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251880/commits/4097a22800c31865644d6306506675dcfb86bcde
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mdformat-frontmatter/default.nix        | 7 ++++++-
+ .../development/python-modules/mdformat-mkdocs/default.nix | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-frontmatter/default.nix b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-index 67e0634fa1d2c..b073bb83a595c 100644
---- a/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-+++ b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
+diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+index 734045426526f..e8efd7bac91c0 100644
+--- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
++++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
 @@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
  , fetchFromGitHub
 +, flit-core
- , linkify-it-py
- , markdown-it-py
  , mdformat
-@@ -12,7 +13,7 @@
+ , mdformat-gfm
+ , mdit-py-plugins
+@@ -10,7 +11,7 @@
  buildPythonPackage rec {
-   pname = "mdformat-frontmatter";
-   version = "2.0.1";
+   pname = "mdformat-mkdocs";
+   version = "1.0.4";
 -  format = "flit";
 +  format = "pyproject";
  
    disabled = pythonOlder "3.7";
  
-@@ -23,6 +24,10 @@ buildPythonPackage rec {
-     hash = "sha256-PhT5whtvvcYSs5gHQEsIvV1evhx7jR+3DWFMHrF0uMw=";
+@@ -21,6 +22,10 @@ buildPythonPackage rec {
+     hash = "sha256-mGWeG8clWJ7obsvO+gYaVzfAyDOh9HNdyWW5KgOgfmM=";
    };
  
 +  nativeBuildInputs = [
@@ -47,4 +47,4 @@ index 67e0634fa1d2c..b073bb83a595c 100644
 +
    buildInputs = [
      mdformat
-     mdit-py-plugins
+     mdformat-gfm
