@@ -1,108 +1,139 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] texlive.bin.core: disable texlive scripts
-Date: Mon, 28 Aug 2023 17:43:24 +0000
-Message-ID: <252012.patch.1f366170426a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] texlive.bin.core-big: simplify configure
+Date: Mon, 28 Aug 2023 17:43:25 +0000
+Message-ID: <252012.patch.06b73a962bcc@nixpkgs.nixlore.dev>
 In-Reply-To: <252012@nixpkgs.nixlore.dev>
 References: <252012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012/commits/1f366170426a2bc8fde5c83b5aa64766779bff28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012/commits/06b73a962bccc54df938d88f495a3f95722c67df
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use the standard '--disable-all-pkgs' approach to build only certain
+formats instead of running the configure steps manually, which caused
+dependenc errors in the past.
+
+The change also removes the static build of LuaTeX as it creates an
+additional copy of Kpathsea.
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix    | 44 +++++--------------
- .../tex/texlive/tlpdb-overrides.nix           |  4 +-
- 2 files changed, 13 insertions(+), 35 deletions(-)
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 77 ++++++++--------------
+ 1 file changed, 26 insertions(+), 51 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index cce8812a355eb..615f4b3ed2b69 100644
+index 615f4b3ed2b69..dce462072f9a0 100644
 --- a/pkgs/tools/typesetting/tex/texlive/bin.nix
 +++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -66,10 +66,13 @@ let
+@@ -79,7 +79,8 @@ let
+       # see "from TL tree" vs. "Using installed"  in configure output
+       "zziplib" "mpfr" "gmp"
+       "pixman" "potrace" "gd" "freetype2" "libpng" "libpaper" "zlib"
+-    ];
++    ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
++      "BUILDCC=${buildPackages.stdenv.cc.targetPrefix}cc";
  
-     configureFlags = [
-       "--with-banner-add=/nixos.org"
--      "--disable-missing" "--disable-native-texlive-build"
-+      "--disable-missing" # terminate if a requested program or feature must be
-+                          # disabled, e.g., due to missing libraries
-+      "--disable-native-texlive-build" # do not build for the TeX Live binary distribution
-       "--enable-shared" # "--enable-cxx-runtime-hack" # static runtime
-       "--enable-tex-synctex"
--      "--disable-linked-scripts"
-+      "--disable-texlive" # do not build the texlive (TeX Live scripts) package
-+      "--disable-linked-scripts" # do not install the linked scripts
-       "-C" # use configure cache to speed up
-     ]
-       ++ withSystemLibs [
-@@ -185,40 +188,15 @@ core = stdenv.mkDerivation rec {
-     /* links format -> engine will be regenerated in texlive.combine
-        note: for unlinking, the texlinks patch is irrelevant, so we use
-        the included texlinks.sh to avoid the dependency on bin.texlinks */ ''
--    PATH="$out/bin:$PATH" sh ../texk/texlive/linked_scripts/texlive-extra/texlinks.sh --cnffile "$out/share/texmf-dist/web2c/fmtutil.cnf" --unlink "$out/bin"
--  '' + /* a few texmf-dist files are useful; take the rest from pkgs */ ''
--    mv "$out/share/texmf-dist/web2c/texmf.cnf" .
--    rm -r "$out/share/texmf-dist"
--    mkdir -p "$out"/share/texmf-dist/{web2c,scripts/texlive/TeXLive}
--    mv ./texmf.cnf "$out/share/texmf-dist/web2c/"
--    cp ../texk/tests/TeXLive/*.pm "$out/share/texmf-dist/scripts/texlive/TeXLive/"
--    cp ../texk/texlive/linked_scripts/scripts.lst "$out/share/texmf-dist/scripts/texlive/"
-+    PATH="$out/bin:$PATH" sh ../texk/texlive/linked_scripts/texlive-extra/texlinks.sh --cnffile "../texk/texlive/tl_support/fmtutil.cnf" --unlink "$out/bin"
-   '' +
--    (let extraScripts =
--          ''
--            tex4ht/ht.sh
--            tex4ht/htcontext.sh
--            tex4ht/htcopy.pl
--            tex4ht/htlatex.sh
--            tex4ht/htmex.sh
--            tex4ht/htmove.pl
--            tex4ht/httex.sh
--            tex4ht/httexi.sh
--            tex4ht/htxelatex.sh
--            tex4ht/htxetex.sh
--            tex4ht/mk4ht.pl
--            tex4ht/xhlatex.sh
--          '';
--      in
--        ''
--          echo -e 'texmf_scripts="$texmf_scripts\n${extraScripts}"' \
--            >> "$out/share/texmf-dist/scripts/texlive/scripts.lst"
--        '')
--  + /* doc location identical with individual TeX pkgs */ ''
-+  /* doc location identical with individual TeX pkgs */ ''
-     mkdir -p "$doc/doc"
-     mv "$out"/share/{man,info} "$doc"/doc
--  '' + /* remove manpages for utils that live in texlive.texlive-scripts to avoid a conflict in buildEnv */ ''
--    (cd "$doc"/doc/man/man1; rm {fmtutil-sys.1,fmtutil.1,mktexfmt.1,mktexmf.1,mktexpk.1,mktextfm.1,texhash.1,updmap-sys.1,updmap.1})
-+  '' + /* remove redundant texmf-dist (content provided by TeX Live packages) */
-+  ''
-+    rm -fr "$out"/share/texmf-dist
-+    rm "$out"/bin/texdoctk # installed even with --disable-linked-scripts
-   '' + /* install himktables in separate output for use in cross compilation */ ''
-      mkdir -p $dev/bin
-      cp texk/web2c/.libs/himktables $dev/bin/himktables
-diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-index 4d2ce46ed4757..a9439193dca18 100644
---- a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
-@@ -362,7 +362,7 @@ in lib.recursiveUpdate orig rec {
-         mkdir -p support/texdoc
-         touch support/texdoc/NEWS
+     # clean broken links to stuff not built
+     cleanBrokenLinks = ''
+@@ -166,7 +167,6 @@ core = stdenv.mkDerivation rec {
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
  
--        TEXMFCNF="${bin.core}"/share/texmf-dist/web2c TEXMF="$out" TEXDOCS=. TEXMFVAR=. \
-+        TEXMFCNF="${lib.head tl.kpathsea.pkgs}/web2c" TEXMF="$out" TEXDOCS=. TEXMFVAR=. \
-           "${bin.luatex}"/bin/texlua "$out"/scripts/texdoc/texdoc.tlu \
-           -c texlive_tlpdb=texlive.tlpdb -lM texdoc
+   configureFlags = common.configureFlags
+-    ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "BUILDCC=${buildPackages.stdenv.cc.targetPrefix}cc" ]
+     ++ [ "--without-x" ] # disable xdvik and xpdfopen
+     ++ map (what: "--disable-${what}") [
+       "chktex"
+@@ -260,60 +260,35 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
+   inherit (core) nativeBuildInputs depsBuildBuild;
+   buildInputs = core.buildInputs ++ [ core cairo harfbuzz icu graphite2 libX11 ];
  
-@@ -372,7 +372,7 @@ in lib.recursiveUpdate orig rec {
++  /* deleting the unused packages speeds up configure by a considerable margin
++     and ensures we do not rebuild existing libraries by mistake */
++  preConfigure = ''
++    rm -r libs/{cairo,freetype2,gd,gmp,graphite2,harfbuzz,icu,libpaper,libpng} \
++      libs/{mpfr,pixman,xpdf,zlib,zziplib} \
++      texk/{afm2pl,bibtex-x,chktex,cjkutils,detex,dtl,dvi2tty,dvidvi,dviljk,dviout-util} \
++      texk/{dvipdfm-x,dvipng,dvipos,dvipsk,dvisvgm,gregorio,gsftopk,kpathsea} \
++      texk/{lcdf-typetools,makeindexk,makejvf,mendexk,musixtnt,ps2pk,psutils,ptexenc} \
++      texk/{seetexk,tex4htk,texlive,ttf2pk2,ttfdump,upmendex,xdvik} \
++      utils/{asymptote,autosp,axodraw2,devnag,lacheck,m-tx,pmx,ps2eps,t1utils,texdoctk} \
++      utils/{tpic2pdftex,vlna,xindy,xml2pmx,xpdfopen}
++    mkdir WorkDir
++    cd WorkDir
++  '';
++
+   configureFlags = common.configureFlags
+     ++ withSystemLibs [ "kpathsea" "ptexenc" "cairo" "harfbuzz" "icu" "graphite2" ]
+     ++ map (prog: "--disable-${prog}") # don't build things we already have
+-      ([ "tex" "ptex" "eptex" "uptex" "euptex" "aleph" "pdftex"
++      # list from texk/web2c/configure
++      ([ "tex" "ptex" "eptex" "uptex" "euptex" "aleph" "hitex" "pdftex"
+         "web-progs" "synctex"
+-      ] ++ lib.optionals (!withLuaJIT) [ "luajittex" "luajithbtex" "mfluajit" ]);
+-
+-  configureScript = ":";
+-
+-  # we use static libtexlua, because it's only used by a single binary
+-  postConfigure = let
+-    luajit = lib.optionalString withLuaJIT ",luajit";
+-  in
+-  lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform)
+-  # without this, the native builds attempt to use the binary
+-  # ${target-triple}-gcc, but we need to use the wrapper script.
+-  ''
+-    export BUILDCC=${buildPackages.stdenv.cc}/bin/cc
+-  ''
+-  +
+-  ''
+-    mkdir ./WorkDir && cd ./WorkDir
+-    for path in libs/{pplib,teckit,lua53${luajit}} texk/web2c; do
+-      (
+-        if [[ "$path" =~ "libs/lua" ]]; then
+-          extraConfig="--enable-static --disable-shared"
+-        else
+-          extraConfig=""
+-        fi
+-  '' + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+-    # results of the tests performed by the configure scripts are
+-    # toolchain-dependent, so native components and cross components cannot use
+-    # the same cached test results.
+-    # Disable the caching for components with native subcomponents.
+-  ''
+-        if [[ "$path" =~ "libs/luajit" ]] || [[ "$path" =~ "texk/web2c" ]]; then
+-          extraConfig="$extraConfig --cache-file=/dev/null"
+-        fi
+-  ''
+-  +
+-  ''
+-        mkdir -p "$path" && cd "$path"
+-        "../../../$path/configure" $configureFlags $extraConfig
++      ] ++ lib.optionals (!withLuaJIT) [ "luajittex" "luajithbtex" "mfluajit" ])
++    /* disable all packages, re-enable web2c package */
++    ++ [ "--disable-all-pkgs" "--enable-web2c" ]
++    /* kpathsea requires specifying the kpathsea location manually */
++    ++ [ "--with-kpathsea-includes=${core.dev}/include" ];
  
-     # install zsh completion
-     postFixup = ''
--      TEXMFCNF="${bin.core}"/share/texmf-dist/web2c TEXMF="$scriptsFolder/../.." \
-+      TEXMFCNF="${lib.head tl.kpathsea.pkgs}"/web2c TEXMF="$scriptsFolder/../.." \
-         texlua "$out"/bin/texdoc --print-completion zsh > "$TMPDIR"/_texdoc
-       substituteInPlace "$TMPDIR"/_texdoc \
-         --replace 'compdef __texdoc texdoc' '#compdef texdoc' \
+-        if [[ "$path" =~ "libs/luajit" ]] || [[ "$path" =~ "libs/pplib" ]]; then
+-          # ../../../texk/web2c/mfluadir/luapeg/lpeg.h:29:10: fatal error: 'lua.h' file not found
+-          # ../../../texk/web2c/luatexdir/luamd5/md5lib.c:197:10: fatal error: 'utilsha.h' file not found
+-          make ''${enableParallelBuilding:+-j''${NIX_BUILD_CORES}}
+-        fi
+-      )
+-    done
+-  '';
++  configureScript = "../configure";
+ 
+-  preBuild = "cd texk/web2c";
+   enableParallelBuilding = true;
+ 
+   doCheck = false; # fails
+@@ -341,7 +316,7 @@ core-big = stdenv.mkDerivation { #TODO: upmendex
+     mv "$out/bin"/{luatex,texlua,texluac} "$luatex/bin/"
+     mv "$out/bin"/luahbtex "$luahbtex/bin/"
+     mv "$out/bin"/xetex "$xetex/bin/"
+-    cp ../../libs/teckit/teckit_compile "$xetex/bin/"
++    cp libs/teckit/teckit_compile "$xetex/bin/"
+   '' + lib.optionalString withLuaJIT ''
+     mv "$out/bin"/mfluajit{,-nowin} "$mflua/bin/"
+     mv "$out/bin"/{luajittex,luajithbtex,texluajit,texluajitc} "$luajittex/bin/"
