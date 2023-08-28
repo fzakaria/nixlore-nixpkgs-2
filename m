@@ -1,15 +1,23 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_061/100]_Merge_pull_request_#249545_from_wiryfuture/back?= =?utf-8?q?port-9f4b5b7-to-releas=E2=80=A6?=
-Date: Mon, 28 Aug 2023 19:04:05 +0000
-Message-ID: <252028.patch.4937b26b23e7@nixpkgs.nixlore.dev>
-In-Reply-To: <252028@nixpkgs.nixlore.dev>
-References: <252028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.hdfs: 2.5.8 -> 2.7.2
+Date: Mon, 28 Aug 2023 19:04:06 +0000
+Message-ID: <251851.rc1307798742@nixpkgs.nixlore.dev>
+In-Reply-To: <251851.patch.0ae0833be384@nixpkgs.nixlore.dev>
+References: <251851@nixpkgs.nixlore.dev> <251851.patch.0ae0833be384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252028/commits/4937b26b23e79cc68af79b7c8cb1c2994971e635
-X-GitHub-Login: nshalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251851#discussion_r1307798742
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4937b26b23e79cc68af79b7c8cb1c2994971e635 is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/python-modules/hdfs/default.nix b/pkgs/development/python-modules/hdfs/default.nix
+> @@ -12,13 +12,13 @@
+>  buildPythonPackage rec {
+>    pname = "hdfs";
+>    # See https://github.com/mtth/hdfs/issues/176.
+
+```suggestion
+```
+we'll need to remove this comment now
