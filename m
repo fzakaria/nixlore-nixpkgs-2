@@ -1,37 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python3Packages.ufoLib2: 0.14.0 -> 0.16.0
-Date: Mon, 28 Aug 2023 02:11:20 +0000
-Message-ID: <251878.patch.b85c22cee804@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python3Packages.uharfbuzz: 0.37.0 -> 0.37.3
+Date: Mon, 28 Aug 2023 02:11:21 +0000
+Message-ID: <251878.patch.5bbc0c25500c@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/b85c22cee804bc38fd41f6b3ffcc4ca9be83beb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/5bbc0c25500c32906eb8dd46756110bd1fa23dc2
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ufoLib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uharfbuzz/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ufoLib2/default.nix b/pkgs/development/python-modules/ufoLib2/default.nix
-index eba49e474aaf6..c2fef2e4656a3 100644
---- a/pkgs/development/python-modules/ufoLib2/default.nix
-+++ b/pkgs/development/python-modules/ufoLib2/default.nix
-@@ -15,12 +15,12 @@
+diff --git a/pkgs/development/python-modules/uharfbuzz/default.nix b/pkgs/development/python-modules/uharfbuzz/default.nix
+index b93552c4e07f1..34bb5fef6df46 100644
+--- a/pkgs/development/python-modules/uharfbuzz/default.nix
++++ b/pkgs/development/python-modules/uharfbuzz/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "ufoLib2";
--  version = "0.14.0";
-+  version = "0.16.0";
-   format = "pyproject";
+   pname = "uharfbuzz";
+-  version = "0.37.0";
++  version = "0.37.3";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-OdUJfNe3nOQyCf3nT9/5y/C8vZXnSAWiLHvZ8GXMViw=";
-+    hash = "sha256-SfDcf3LMrP5/rv4NU9N5cdRWZNiwVj7zaVb6e/pVor0=";
+   disabled = pythonOlder "3.5";
+@@ -19,9 +19,9 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "harfbuzz";
+     repo = "uharfbuzz";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-CZp+/5fG5IBawnIZLeO9lXke8rodqRcSf+ofyF584mc=";
++    hash = "sha256-876gFYyMqeGYoXMdBguV6bi7DJKHJs9HNLw9xRu+Mxk=";
    };
  
-   nativeBuildInputs = [
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
