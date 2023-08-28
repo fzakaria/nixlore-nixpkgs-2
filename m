@@ -1,17 +1,19 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git: 2.41.0 -> 2.42.0; added maintainer
-Date: Mon, 28 Aug 2023 07:16:07 +0000
-Message-ID: <250675.r1597621709@nixpkgs.nixlore.dev>
-In-Reply-To: <250675@nixpkgs.nixlore.dev>
-References: <250675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parrot: init at 1.6.0
+Date: Mon, 28 Aug 2023 07:26:37 +0000
+Message-ID: <250640.r1597637856@nixpkgs.nixlore.dev>
+In-Reply-To: <250640@nixpkgs.nixlore.dev>
+References: <250640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250675#pullrequestreview-1597621709
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250640#pullrequestreview-1597637856
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+LGTM
+
+Reviewed-by: Lord-Valen <Lord-Valen@users.noreply.github.com>
