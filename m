@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/39] google-guest-oslogin: 20230808.00 -> 20230821.01
-Date: Mon, 28 Aug 2023 10:00:46 +0000
-Message-ID: <251939.patch.bf3eab8395c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/39] python3Packages.pywebm: no longer maintained
+Date: Mon, 28 Aug 2023 10:00:47 +0000
+Message-ID: <251939.patch.5b8713e1b5de@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/bf3eab8395c67c4954bfd5610ad36f0561e37b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/5b8713e1b5de4612dd0627c51757bd61e7ec80b0
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/virtualization/google-guest-oslogin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pywbem/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/virtualization/google-guest-oslogin/default.nix b/pkgs/tools/virtualization/google-guest-oslogin/default.nix
-index 32ca1ed003553..bb4374b1ec6b9 100644
---- a/pkgs/tools/virtualization/google-guest-oslogin/default.nix
-+++ b/pkgs/tools/virtualization/google-guest-oslogin/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "google-guest-oslogin";
--  version = "20230808.00";
-+  version = "20230821.01";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "guest-oslogin";
-     rev = version;
--    sha256 = "sha256-6CHMnoPrfXFAgTyIoGPsMos9CaW6W0zcbpIG1j7DRqk=";
-+    sha256 = "sha256-1/iXn4jN44eZCLRYCDSsEz7WDnTsAwxxB62jvIRjvoU=";
+diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
+index a77764d344ba0..e13aafe71485b 100644
+--- a/pkgs/development/python-modules/pywbem/default.nix
++++ b/pkgs/development/python-modules/pywbem/default.nix
+@@ -67,6 +67,6 @@ buildPythonPackage rec {
+     homepage = "https://pywbem.github.io";
+     changelog = "https://github.com/pywbem/pywbem/blob/${version}/docs/changes.rst";
+     license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ peterhoeg ];
++    maintainers = with maintainers; [ ];
    };
- 
-   postPatch = ''
+ }
