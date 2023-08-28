@@ -1,42 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.sphinx-automodapi: 0.14.1 -> 0.16.0
-Date: Mon, 28 Aug 2023 02:10:16 +0000
-Message-ID: <251878.patch.cd01c4a78b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.sphinxcontrib-apidoc: 0.3.0 -> 0.4.0
+Date: Mon, 28 Aug 2023 02:10:17 +0000
+Message-ID: <251878.patch.c953633dfabe@nixpkgs.nixlore.dev>
 In-Reply-To: <251878@nixpkgs.nixlore.dev>
 References: <251878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/cd01c4a78b4c7a992e9b39a1122912aea213f98a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251878/commits/c953633dfabe3cc1aac1e231cace402d8279a290
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-automodapi/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/sphinxcontrib-apidoc/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx-automodapi/default.nix b/pkgs/development/python-modules/sphinx-automodapi/default.nix
-index 7560b37036d34..3071d86dc46b5 100644
---- a/pkgs/development/python-modules/sphinx-automodapi/default.nix
-+++ b/pkgs/development/python-modules/sphinx-automodapi/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
+index 5308034786141..ad89521a5b59b 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "sphinx-automodapi";
--  version = "0.14.1";
-+  version = "0.16.0";
-   format = "setuptools";
+   pname = "sphinxcontrib-apidoc";
+-  version = "0.3.0";
++  version = "0.4.0";
  
-   disabled = pythonOlder "3.7";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "astropy";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-olD9LIyFCNEu287wQIRqoabfrdcdyZpNc69jq/e1304=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-7/b3PlgoqXyzmj4KDoHJf5gd3SUSiyhkpcDWl3u+0Bs=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cpv1ks97fdV8TAV5T3MtwCYScnXXhcKlSUUh/d53P7k=";
++    hash = "sha256-/lnRWIJHKqk8Jzevvepr7bNM41y9NKpJR5CfXfFQCq0=";
    };
  
-   propagatedBuildInputs = [ sphinx ];
+   postPatch = ''
