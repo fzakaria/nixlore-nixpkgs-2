@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spirv-tools: fix static build
-Date: Mon, 28 Aug 2023 06:02:25 +0000
-Message-ID: <247943.merged.1693202545@nixpkgs.nixlore.dev>
-In-Reply-To: <247943@nixpkgs.nixlore.dev>
-References: <247943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tango-controls: init at 9.4.2
+Date: Mon, 28 Aug 2023 07:02:52 +0000
+Message-ID: <247936.c1695143176@nixpkgs.nixlore.dev>
+In-Reply-To: <247936@nixpkgs.nixlore.dev>
+References: <247936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247943
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247936#issuecomment-1695143176
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18f8bf2150ec7f437bd53cde19d67805a2194608.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2600
