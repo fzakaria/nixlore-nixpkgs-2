@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/39] web-eid-app: 2.3.1 -> 2.4.0
-Date: Mon, 28 Aug 2023 10:00:41 +0000
-Message-ID: <251939.patch.36d7eccffd3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/39] talosctl: 1.4.7 -> 1.5.0
+Date: Mon, 28 Aug 2023 10:00:42 +0000
+Message-ID: <251939.patch.f920efed1acd@nixpkgs.nixlore.dev>
 In-Reply-To: <251939@nixpkgs.nixlore.dev>
 References: <251939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/36d7eccffd3b00c9e362911dbb97bdbec61f0b49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251939/commits/f920efed1acdb280b09217ab5912ec133ee65620
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/web-eid-app/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/talosctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/web-eid-app/default.nix b/pkgs/tools/security/web-eid-app/default.nix
-index 3c89790e2ffc9..fd9c4cc319e7e 100644
---- a/pkgs/tools/security/web-eid-app/default.nix
-+++ b/pkgs/tools/security/web-eid-app/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
+index 2beb86e4df1e4..258d1777fcc4d 100644
+--- a/pkgs/applications/networking/cluster/talosctl/default.nix
++++ b/pkgs/applications/networking/cluster/talosctl/default.nix
+@@ -2,16 +2,16 @@
  
- mkDerivation rec {
-   pname = "web-eid-app";
--  version = "2.3.1";
-+  version = "2.4.0";
+ buildGoModule rec {
+   pname = "talosctl";
+-  version = "1.4.7";
++  version = "1.5.0";
  
    src = fetchFromGitHub {
-     owner = "web-eid";
-     repo = "web-eid-app";
+     owner = "siderolabs";
+     repo = "talos";
      rev = "v${version}";
--    sha256 = "sha256-X6/vfCDEGXFn05DUSyy7koGVxUAPJ0lv8dnTaoansKk=";
-+    sha256 = "sha256-xWwguxs/121BFF1zhb/HxS9b1vTwQRemhPKOfHEXVZQ=";
-     fetchSubmodules = true;
+-    hash = "sha256-K5YuT8OTxkkv5k6bW6kFDB3NMmXM1yFGBxId0snShe4=";
++    hash = "sha256-cCH20c0QO3Y1XUcI2RLD611L3GVgxwLRvBeT/+NIlHo=";
    };
+ 
+-  vendorHash = "sha256-RJhsGjpSHbRXhOr2OkjY7x/Tgw+o7eJ9Ebd+NpW5KFs=";
++  vendorHash = "sha256-h7llw2CPrQmcLwMZX1B9XjgF0E3ygc3tCSEsjpRuAYk=";
+ 
+   ldflags = [ "-s" "-w" ];
  
