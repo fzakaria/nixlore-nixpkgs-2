@@ -1,15 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lobster: 2023.9 -> 2023.11
-Date: Mon, 28 Aug 2023 05:06:58 +0000
-Message-ID: <249326.merged.1693199218@nixpkgs.nixlore.dev>
-In-Reply-To: <249326@nixpkgs.nixlore.dev>
-References: <249326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kikit and kicad package set
+Date: Mon, 28 Aug 2023 05:29:55 +0000
+Message-ID: <249464.rc1306925256@nixpkgs.nixlore.dev>
+In-Reply-To: <249464.rc1305960275@nixpkgs.nixlore.dev>
+References: <249464@nixpkgs.nixlore.dev> <249464.rc1305960275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249326
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249464#discussion_r1306925256
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40f42923a27ef1628adb3c4a82650fb31446a695.
+> diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+> @@ -11,13 +13,16 @@
+> [...]
+>  
+>  , pname ? "kicad"
+>  , stable ? true
+>  , withNgspice ? !stdenv.isDarwin
+>  , libngspice
+>  , withScripting ? true
+>  , python3
+> +, thirdPartyPackages ? [ ]
+
+We actually chose the phrase "third party" intentionally. It seems to be a term from kicad that refers to "footprints", "plugins", "resources", or "symbols". Kicad's Plugin and Content Manager (PCM) installs stuff to `~/.local/share/kicad/7.0/3rdparty/`, and the environment variable to configure that location is `KICAD7_3RD_PARTY`.
