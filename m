@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colord-kde: fix missing buildInput
-Date: Mon, 28 Aug 2023 16:27:20 +0000
-Message-ID: <252004.merged.1693240040@nixpkgs.nixlore.dev>
-In-Reply-To: <252004@nixpkgs.nixlore.dev>
-References: <252004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] drogon: 1.8.3 -> 1.8.6
+Date: Mon, 28 Aug 2023 16:32:53 +0000
+Message-ID: <251822.c1695998248@nixpkgs.nixlore.dev>
+In-Reply-To: <251822@nixpkgs.nixlore.dev>
+References: <251822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252004
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251822#issuecomment-1695998248
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b07fffd56eca0614ce83df5222beaf5320b7c4ed.
+According to https://github.com/drogonframework/drogon/issues/1666#issuecomment-1695786742 that issue was resolved a while ago.
