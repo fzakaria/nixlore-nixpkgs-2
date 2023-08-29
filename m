@@ -1,42 +1,69 @@
-From: "pschmitt" <pschmitt@users.noreply.github.com>
+From: "Philipp Schmitt" <philipp@schmitt.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] obs-studio-plugins.obs-replay-source: init at 1.6.12
-Date: Tue, 29 Aug 2023 19:11:30 +0000
-Message-ID: <252191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcaption: init at 0.7
+Date: Tue, 29 Aug 2023 19:11:31 +0000
+Message-ID: <252191.patch.4d1c96e59b6f@nixpkgs.nixlore.dev>
+In-Reply-To: <252191@nixpkgs.nixlore.dev>
+References: <252191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252191/commits/4d1c96e59b6f46a9538fa49f586049850f1f4110
 X-GitHub-Login: pschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-This add [obs-replay-source](https://github.com/exeldro/obs-replay-source), which depends on [libcaption](https://github.com/szatmary/libcaption).
-
-I didn't really know *where* to put the libcaption package, and settled on `pkgs/development/libraries/`. Do let me know if this is inappropriate.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252191
-base-commit: 8e2525c7e003e6f6a5223cd0e7f72a274144c2fa
+ .../libraries/libcaption/default.nix          | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/libcaption/default.nix
+
+diff --git a/pkgs/development/libraries/libcaption/default.nix b/pkgs/development/libraries/libcaption/default.nix
+new file mode 100644
+index 0000000000000..78cf5214051de
+--- /dev/null
++++ b/pkgs/development/libraries/libcaption/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++, re2c
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libcaption";
++  version = "0.7";
++
++  src = fetchFromGitHub {
++    owner = "szatmary";
++    repo = "libcaption";
++    rev = finalAttrs.version;
++    sha256 = "sha256-OBtxoFJF0cxC+kfSK8TIKIdLkmCh5WOJlI0fejnisJo=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ re2c ];
++
++  meta = with lib; {
++    description = "Free open-source CEA608 / CEA708 closed-caption encoder/decoder";
++    homepage = "https://github.com/szatmary/libcaption";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ pschmitt ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1cd7fcd655966..1bc7188d2c8db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22590,6 +22590,8 @@ with pkgs;
+     then pkgs.libcanberra
+     else pkgs.libcanberra-gtk2;
+ 
++  libcaption = callPackage ../development/libraries/libcaption { };
++
+   libcbor = callPackage ../development/libraries/libcbor { };
+ 
+   libccd = callPackage ../development/libraries/libccd { };
