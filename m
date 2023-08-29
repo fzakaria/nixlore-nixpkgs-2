@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add mainProgram to `xorg.xrandr`
-Date: Tue, 29 Aug 2023 14:10:09 +0000
-Message-ID: <252058.merged.1693318209@nixpkgs.nixlore.dev>
-In-Reply-To: <252058@nixpkgs.nixlore.dev>
-References: <252058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytimeparse2: init at 1.7.1 python3Packages.mysql-connector: 8.0.29 -> 8.0.33 sqlite3-to-mysql: 1.4.19 -> 2.0.3
+Date: Tue, 29 Aug 2023 14:12:36 +0000
+Message-ID: <252135.rc1308888194@nixpkgs.nixlore.dev>
+In-Reply-To: <252135.patch.047bef69a068@nixpkgs.nixlore.dev>
+References: <252135@nixpkgs.nixlore.dev> <252135.patch.047bef69a068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252058
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252135#discussion_r1308888194
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbb59a14ddbaa9066820f9b2faca2b677e3103bf.
+> diff --git a/pkgs/development/python-modules/pytimeparse2/default.nix b/pkgs/development/python-modules/pytimeparse2/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  # https://github.com/onegreyonewhite/pytimeparse2/blob/e00df7506b6925f2c6a5783e89e9f239d128271a/tox.ini#L36C20-L36C78
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    python tests.py -vv --failfast
+> +    runHook postCheck
+> +  '';
+> +
+> +  pythonImportChecks = [ "pytimepase" ];
+
+Certainly a typo?
