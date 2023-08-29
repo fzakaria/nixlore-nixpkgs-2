@@ -1,40 +1,103 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verible: 0.0.3253 -> 0.0.3410
-Date: Tue, 29 Aug 2023 12:02:34 +0000
-Message-ID: <252133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verible: 0.0.3253 -> 0.0.3410
+Date: Tue, 29 Aug 2023 12:02:35 +0000
+Message-ID: <252133.patch.87d5130b5e68@nixpkgs.nixlore.dev>
+In-Reply-To: <252133@nixpkgs.nixlore.dev>
+References: <252133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252133/commits/87d5130b5e689c830e0ad0dced2b54fa6d88e1e8
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest; a few improvements in the language server and some bugs fixed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252133
-base-commit: ce963c7bb6b101309d292361a1bc04644d48f414
+ .../language-servers/verible/default.nix      | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/verible/default.nix b/pkgs/development/tools/language-servers/verible/default.nix
+index c486cf38efeec..4b27311671571 100644
+--- a/pkgs/development/tools/language-servers/verible/default.nix
++++ b/pkgs/development/tools/language-servers/verible/default.nix
+@@ -1,10 +1,10 @@
+ { lib
+ , stdenv
+-, fetchFromGitHub
+ , buildBazelPackage
++, fetchFromGitHub
+ , bazel_4
+-, flex
+ , bison
++, flex
+ , python3
+ }:
+ 
+@@ -17,8 +17,8 @@ buildBazelPackage rec {
+   # These environment variables are read in bazel/build-version.py to create
+   # a build string shown in the tools --version output.
+   # If env variables not set, it would attempt to extract it from .git/.
+-  GIT_DATE = "2023-05-05";
+-  GIT_VERSION = "v0.0-3253-gf85c768c";
++  GIT_DATE = "2023-08-29";
++  GIT_VERSION = "v0.0-3410-g398a8505";
+ 
+   # Derive nix package version from GIT_VERSION: "v1.2-345-abcde" -> "1.2.345"
+   version = builtins.concatStringsSep "." (lib.take 3 (lib.drop 1 (builtins.splitVersion GIT_VERSION)));
+@@ -27,7 +27,7 @@ buildBazelPackage rec {
+     owner = "chipsalliance";
+     repo = "verible";
+     rev = "${GIT_VERSION}";
+-    sha256 = "sha256-scLYQQt6spBImJEYG60ZbIsUfKqWBj2DINjZgFKESoI=";
++    sha256 = "sha256-qi//Dssgg5ITrL5jCpZXpSrhSm2xCqe53D9ctK7SQoU=";
+   };
+ 
+   patches = [
+@@ -37,6 +37,7 @@ buildBazelPackage rec {
+     ./remove-unused-deps.patch
+   ];
+ 
++  bazel = bazel_4;
+   bazelFlags = [
+     "--//bazel:use_local_flex_bison"
+     "--javabase=@bazel_tools//tools/jdk:remote_jdk11"
+@@ -49,14 +50,14 @@ buildBazelPackage rec {
+     # of the output derivation ? Is there a more robust way to do this ?
+     # (Hashes extracted from the ofborg build logs)
+     sha256 = {
+-      aarch64-linux = "sha256-BrJyFeq3BB4sHIXMMxRIaYV+VJAfTs2bvK7pnw6faBY=";
+-      x86_64-linux = "sha256-G6tqHWeQBi2Ph3IDFNu2sp+UU2BO93+lcyJ+kvpuRJo=";
++      aarch64-linux = "sha256-Hf/jF5Y7QS2ZNFmSx2LIb0b6gdjditE97HwWGqQJac8=";
++      x86_64-linux = "sha256-WBp5Fi5vvKLVgRWvQ3VB7sY6ySpbwCdhU5KqZH9sLy4=";
+     }.${system} or (throw "No hash for system: ${system}");
+   };
+ 
+   nativeBuildInputs = [
+-    flex       # We use local flex and bison as WORKSPACE sources fail
+-    bison      # .. to compile with newer glibc
++    bison      # We use local flex and bison as WORKSPACE sources fail
++    flex       # .. to compile with newer glibc
+     python3
+   ];
+ 
+@@ -72,7 +73,6 @@ buildBazelPackage rec {
+       verilog/tools
+   '';
+ 
+-  bazel = bazel_4;
+   removeRulesCC = false;
+   bazelTargets = [ ":install-binaries" ];
+   bazelTestTargets = [ "//..." ];
+@@ -99,10 +99,10 @@ buildBazelPackage rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/chipsalliance/verible";
+     description = "Suite of SystemVerilog developer tools. Including a style-linter, indexer, formatter, and language server.";
++    homepage = "https://github.com/chipsalliance/verible";
+     license = licenses.asl20;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ hzeller newam ];
++    platforms = platforms.linux;
+   };
+ }
