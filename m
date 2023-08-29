@@ -1,13 +1,13 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] texlive: split outputs & spring cleaning
-Date: Tue, 29 Aug 2023 13:19:01 +0000
-Message-ID: <252012.rc1308807513@nixpkgs.nixlore.dev>
-In-Reply-To: <252012.patch.e27c4d3aa29a@nixpkgs.nixlore.dev>
-References: <252012@nixpkgs.nixlore.dev> <252012.patch.e27c4d3aa29a@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2023 13:26:21 +0000
+Message-ID: <252012.rc1308818129@nixpkgs.nixlore.dev>
+In-Reply-To: <252012.rc1308807513@nixpkgs.nixlore.dev>
+References: <252012@nixpkgs.nixlore.dev> <252012.rc1308807513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012#discussion_r1308807513
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012#discussion_r1308818129
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)
 > +      " --cache-file=/dev/null";
 
-This should also be removed. This hack was only neccessary because we manually called the configure scripts of the individual components. The top level configure script does the right thing automatically
+does the same apply to `BUILDCC` by any chance?
