@@ -1,21 +1,20 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protoc-gen-dart: 2.1.0 -> 3.1.0
+Subject: [PATCH 0/1] cargo-hack: 0.6.3 -> 0.6.4
 Date: Tue, 29 Aug 2023 13:37:09 +0000
-Message-ID: <252147@nixpkgs.nixlore.dev>
+Message-ID: <252148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252147
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252148
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://diff.rs/cargo-hack/0.6.3/0.6.4
+
+Changelog: https://github.com/taiki-e/cargo-hack/blob/v0.6.4/CHANGELOG.md
+
 ## Description of changes
-
-Changelog: https://github.com/google/protobuf.dart/blob/a852ba4e4b6f319c655fc938864dac8442b7c4ad/protobuf/CHANGELOG.md
-Diff: https://github.com/google/protobuf.dart/compare/protobuf-v2.1.0...protobuf-v3.1.0#diff-8e2ff5e28b67af20e2d641fc182ffb63d24682797628642eb4e05f968331f873
-
-Had to update `dart-sass`' dependencies so they work with the new version of `protoc-gen-dart`
 
 ## Things done
 
@@ -36,8 +35,8 @@ Had to update `dart-sass`' dependencies so they work with the new version of `pr
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252147
+GitHub: https://github.com/NixOS/nixpkgs/pull/252148
 base-commit: ab5b98f7c80ba5eeec5a339a19518e16cf5aaf54
