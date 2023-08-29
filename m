@@ -1,59 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.asyncpg: 0.27.0 -> 0.28.0
-Date: Tue, 29 Aug 2023 16:10:58 +0000
-Message-ID: <247672.c1697753962@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2023 16:11:30 +0000
+Message-ID: <247672.merged.1693325490@nixpkgs.nixlore.dev>
 In-Reply-To: <247672@nixpkgs.nixlore.dev>
 References: <247672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247672#issuecomment-1697753962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247672
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 247672` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages marked as broken and skipped:
-
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.orm
-- python310Packages.orm.dist
-- python310Packages.ormar
-- python310Packages.ormar.dist
-- python311Packages.langchain
-- python311Packages.langchain.dist
-- python311Packages.orm
-- python311Packages.orm.dist
-- python311Packages.ormar
-- python311Packages.ormar.dist
-
-  24 packages built:
-
-- heisenbridge
-- heisenbridge.dist
-- mautrix-facebook
-- mautrix-facebook.dist
-- mautrix-googlechat
-- mautrix-googlechat.dist
-- mautrix-signal
-- mautrix-signal.dist
-- mautrix-telegram
-- mautrix-telegram.dist
-- python310Packages.asyncpg
-- python310Packages.asyncpg.dist
-- python310Packages.mautrix (python310Packages.mautrix-appservice)
-- python310Packages.mautrix.dist (python310Packages.mautrix-appservice.dist)
-- python310Packages.pgvector
-- python310Packages.pgvector.dist
-- python311Packages.asyncpg
-- python311Packages.asyncpg.dist
-- python311Packages.mautrix (python311Packages.mautrix-appservice)
-- python311Packages.mautrix.dist (python311Packages.mautrix-appservice.dist)
-- python311Packages.pgvector
-- python311Packages.pgvector.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
+Merged into master as 24f7b87f4fc17e23de125537eab4e6407d60cc6a.
