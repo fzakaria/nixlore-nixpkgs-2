@@ -1,15 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python310Packages.debugpy
-Date: Tue, 29 Aug 2023 03:20:48 +0000
-Message-ID: <251045.c1696709179@nixpkgs.nixlore.dev>
-In-Reply-To: <251045@nixpkgs.nixlore.dev>
-References: <251045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-08-22
+Date: Tue, 29 Aug 2023 04:42:49 +0000
+Message-ID: <250778.c1696755802@nixpkgs.nixlore.dev>
+In-Reply-To: <250778@nixpkgs.nixlore.dev>
+References: <250778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251045#issuecomment-1696709179
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250778#issuecomment-1696755802
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can checkout https://nixpk.gs/pr-tracker.html?pr=252070 to see when the fix will be applied to the channel you're using.
+This seems to have broken tpm2-pytss, see https://github.com/NixOS/nixpkgs/issues/252023
