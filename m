@@ -1,12 +1,12 @@
 From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Tue, 29 Aug 2023 11:00:13 +0000
-Message-ID: <218590.rc1308644593@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2023 11:08:19 +0000
+Message-ID: <218590.rc1308652593@nixpkgs.nixlore.dev>
 In-Reply-To: <218590.rc1306859067@nixpkgs.nixlore.dev>
 References: <218590@nixpkgs.nixlore.dev> <218590.rc1306859067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1308644593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#discussion_r1308652593
 X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "game-rs";
 > +    rev = "refs/tags/v${version}";
 
-I'll try building on a proper azure vm, maybe codespaces doesn't clear /nix/store properly with the permission and their weird fs
+build succeeded on the the commit i pushed just now, got the same vendor hash as you two, it was codespaces shenanigans then ig, thanks for the patience!
