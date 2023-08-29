@@ -1,15 +1,18 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] texlive: split outputs & spring cleaning
-Date: Tue, 29 Aug 2023 14:13:26 +0000
-Message-ID: <252012.c1697526612@nixpkgs.nixlore.dev>
-In-Reply-To: <252012@nixpkgs.nixlore.dev>
-References: <252012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-dns: 3.2.9 -> 3.3.0
+Date: Tue, 29 Aug 2023 14:18:59 +0000
+Message-ID: <251969.c1697539335@nixpkgs.nixlore.dev>
+In-Reply-To: <251969@nixpkgs.nixlore.dev>
+References: <251969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012#issuecomment-1697526612
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251969#issuecomment-1697539335
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have slipped in some quality of life improvements (the list of the packages is at the top in legible form under `core{,Big}Packages` and is used to filter out the non-core packages from `tlpdb` – so I can disable asymptote again without rebuilding `core`).
+> I'd like for people interested in knot-dns to also glance at
+> https://github.com/NixOS/nixpkgs/pull/81460
+
+Already running it in a production environment. Looks and feels good.
