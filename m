@@ -1,22 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.impacket: 0.10.0 -> 0.11.0
-Date: Mon, 28 Aug 2023 22:25:32 +0000
-Message-ID: <248901.rc1308017011@nixpkgs.nixlore.dev>
-In-Reply-To: <248901.patch.2baed3b75fed@nixpkgs.nixlore.dev>
-References: <248901@nixpkgs.nixlore.dev> <248901.patch.2baed3b75fed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upnp-router-control: 0.3.2 -> 0.3.3
+Date: Tue, 29 Aug 2023 07:03:34 +0000
+Message-ID: <248942.merged.1693292614@nixpkgs.nixlore.dev>
+In-Reply-To: <248942@nixpkgs.nixlore.dev>
+References: <248942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248901#discussion_r1308017011
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248942
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
-> @@ -1,6 +1,8 @@
->  { lib
->  , buildPythonPackage
->  , chardet
-> +, charset-normalizer
-
-Looks like `chardet` can be removed according to https://github.com/fortra/impacket/pull/1359.
+Merged into master as a1e2bdebc3ba4fc2bc2285433c6dfa2a7e2c938c.
