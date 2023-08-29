@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PageEdit: 1.9.20 -> 2.0.0
-Date: Tue, 29 Aug 2023 19:56:02 +0000
-Message-ID: <250940.merged.1693338962@nixpkgs.nixlore.dev>
-In-Reply-To: <250940@nixpkgs.nixlore.dev>
-References: <250940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hal-hardware-analyzer: 3.3.0 -> 4.2.0
+Date: Tue, 29 Aug 2023 20:46:45 +0000
+Message-ID: <251048.merged.1693342005@nixpkgs.nixlore.dev>
+In-Reply-To: <251048@nixpkgs.nixlore.dev>
+References: <251048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250940
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251048
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 068c9a72fef87330f25352876cc27d878dd2ff15.
+Merged into master as a6f8a0796f128fee62b99c3fc0ea6268292a1c56.
