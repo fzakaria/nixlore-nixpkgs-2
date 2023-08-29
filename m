@@ -1,76 +1,33 @@
-From: "nicoo" <nicoo@mur.at>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.debianbts: init at 4.0.1
-Date: Tue, 29 Aug 2023 16:48:13 +0000
-Message-ID: <252173.patch.61d6693090da@nixpkgs.nixlore.dev>
-In-Reply-To: <252173@nixpkgs.nixlore.dev>
-References: <252173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage: 0.8.2 -> 0.8.3
+Date: Tue, 29 Aug 2023 17:10:00 +0000
+Message-ID: <252142.r1600916075@nixpkgs.nixlore.dev>
+In-Reply-To: <252142@nixpkgs.nixlore.dev>
+References: <252142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252173/commits/61d6693090da115bed79f14e10a445e0abc00569
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252142#pullrequestreview-1600916075
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/debianbts/default.nix      | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/debianbts/default.nix
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/debianbts/default.nix b/pkgs/development/python-modules/debianbts/default.nix
-new file mode 100644
-index 0000000000000..b2c2b271d61d5
---- /dev/null
-+++ b/pkgs/development/python-modules/debianbts/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pysimplesoap
-+, pytest , pytest-xdist
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-debianbts";
-+  version = "4.0.1";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "b0817d593ccdfb58a5f37b8cb3873bd0b2268b434f2798dc75b206d7550fdf04";
-+  };
-+
-+  buildInputs = [ setuptools ];
-+  propagatedBuildInputs = [ pysimplesoap ];
-+  checkInputs = [
-+    pytest
-+    pytest-xdist
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python interface to Debian's Bug Tracking System";
-+    homepage = "https://github.com/venthur/python-debianbts";
-+    downloadPage = "https://pypi.org/project/python-debianbts/";
-+    changelog = "https://github.com/venthur/python-debianbts/blob/${version}/CHANGELOG.md";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.nicoo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bf1e9e4be910f..c5e0bbeedd37a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2557,6 +2557,8 @@ self: super: with self; {
+Fixes eval
+
+```patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index aaf5dc9fb598..68bab658f492 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8378,7 +8378,7 @@ with pkgs;
+   })
+     garage
+       garage_0_7 garage_0_8
+-      garage_0_7_3 garage_0_8_2;
++      garage_0_7_3 garage_0_8_3;
  
-   debian = callPackage ../development/python-modules/debian { };
+   garmin-plugin = callPackage ../applications/misc/garmin-plugin { };
  
-+  debianbts = callPackage ../development/python-modules/debianbts { };
-+
-   debian-inspector = callPackage ../development/python-modules/debian-inspector { };
- 
-   debtcollector = callPackage ../development/python-modules/debtcollector { };
+```
