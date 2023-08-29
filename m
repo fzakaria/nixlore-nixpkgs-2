@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-ebs: 1.28.16 -> 1.28.36
-Date: Tue, 29 Aug 2023 19:05:24 +0000
-Message-ID: <252179.c1697982384@nixpkgs.nixlore.dev>
-In-Reply-To: <252179@nixpkgs.nixlore.dev>
-References: <252179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crudini: 0.9.3 -> 0.9.4
+Date: Tue, 29 Aug 2023 19:06:37 +0000
+Message-ID: <252185.c1697983932@nixpkgs.nixlore.dev>
+In-Reply-To: <252185@nixpkgs.nixlore.dev>
+References: <252185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252179#issuecomment-1697982384
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252185#issuecomment-1697983932
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python310Packages.dsnap
-- python310Packages.dsnap.dist
-- python310Packages.mypy-boto3-ebs
-- python310Packages.mypy-boto3-ebs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.mypy-boto3-ebs
-- python311Packages.mypy-boto3-ebs.dist
+can I trouble you to add `meta.mainProgram = "crudini";` as well please.
