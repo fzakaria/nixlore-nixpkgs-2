@@ -1,25 +1,27 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Backport 250648 to release 23.05
-Date: Tue, 29 Aug 2023 02:01:03 +0000
-Message-ID: <252029.c1696656980@nixpkgs.nixlore.dev>
-In-Reply-To: <252029@nixpkgs.nixlore.dev>
-References: <252029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termimage: init at 1.2.1
+Date: Tue, 29 Aug 2023 02:04:49 +0000
+Message-ID: <251971.rc1308117908@nixpkgs.nixlore.dev>
+In-Reply-To: <251971.rc1308111917@nixpkgs.nixlore.dev>
+References: <251971@nixpkgs.nixlore.dev> <251971.rc1308111917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252029#issuecomment-1696656980
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251971#discussion_r1308117908
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252029` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/graphics/termimage/default.nix b/pkgs/tools/graphics/termimage/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-1FOPe466GqQfiIpsQT9DJn+FupI2vy9b4+7p31ceY6M=";
+> +  };
+> +
+> +  cargoHash = "sha256-Up6wvkZJ4yLrXp/2sEAv5RqGbhLOQPNHO2vEy2Vhy+E=";
+> +
 
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  2 packages built:
-
-- tailscale
-- trayscale
+yep, thanks for catching this
