@@ -1,19 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quark-goldleaf: init at 1.0.0
-Date: Tue, 29 Aug 2023 17:41:28 +0000
-Message-ID: <251015.c1697877194@nixpkgs.nixlore.dev>
-In-Reply-To: <251015@nixpkgs.nixlore.dev>
-References: <251015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-language-server: 0.7.4 -> 0.7.5
+Date: Tue, 29 Aug 2023 18:41:59 +0000
+Message-ID: <250871.merged.1693334519@nixpkgs.nixlore.dev>
+In-Reply-To: <250871@nixpkgs.nixlore.dev>
+References: <250871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251015#issuecomment-1697877194
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250871
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- quark-goldleaf
+Merged into master as 9f12275301313a7b3d5b5b741ed97c62234106fd.
