@@ -1,19 +1,17 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moolticute: 1.01.0 -> 1.02.0
-Date: Tue, 29 Aug 2023 14:48:17 +0000
-Message-ID: <252115.r1600630077@nixpkgs.nixlore.dev>
-In-Reply-To: <252115@nixpkgs.nixlore.dev>
-References: <252115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage: 0.8.2 -> 0.8.3
+Date: Tue, 29 Aug 2023 14:48:48 +0000
+Message-ID: <252142.r1600568086@nixpkgs.nixlore.dev>
+In-Reply-To: <252142@nixpkgs.nixlore.dev>
+References: <252142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252115#pullrequestreview-1600630077
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252142#pullrequestreview-1600568086
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-builds okay
-
-Reviewed-by: hughobrien <hughobrien@users.noreply.github.com>
+Thanks for this update. We might want to wait for Ryan, as he is currently on vacation.
