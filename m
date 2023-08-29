@@ -1,33 +1,61 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] doc/fetchers: fetchDebianPatch: don't imply how long a patch remains available
-Date: Tue, 29 Aug 2023 22:35:48 +0000
-Message-ID: <252225.patch.d613fb52c927@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] fetchDebianPatch: Handle the case of `lib*` packages
+Date: Tue, 29 Aug 2023 22:35:49 +0000
+Message-ID: <252225.patch.76aedfaaeeae@nixpkgs.nixlore.dev>
 In-Reply-To: <252225@nixpkgs.nixlore.dev>
 References: <252225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252225/commits/d613fb52c927a84b79039d239c3484b0e1740f70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252225/commits/76aedfaaeeae743c94efa6962bfadf0ec6919b48
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/builders/fetchers.chapter.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/fetchdebianpatch/default.nix | 11 ++++++++---
+ pkgs/build-support/fetchdebianpatch/tests.nix   |  8 ++++++++
+ 2 files changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-index 02c2cfe2c191c..ba105764904c4 100644
---- a/doc/builders/fetchers.chapter.md
-+++ b/doc/builders/fetchers.chapter.md
-@@ -123,8 +123,8 @@ Patches are fetched from `sources.debian.org`, and so must come from a
- package version that was uploaded to the Debian archive.  Packages may
- be removed from there once that specific version isn't in any suite
- anymore (stable, testing, unstable, etc.), so maintainers should use
--`copy-tarballs.pl` to archive the patch if it needs to be available in
--the very long-term.
-+`copy-tarballs.pl` to archive the patch if it needs to be available
-+longer-term.
- 
- [Debian revision number]: https://www.debian.org/doc/debian-policy/ch-controlfields.html#version
- 
+diff --git a/pkgs/build-support/fetchdebianpatch/default.nix b/pkgs/build-support/fetchdebianpatch/default.nix
+index ba6aa63a732b6..c058b416d3813 100644
+--- a/pkgs/build-support/fetchdebianpatch/default.nix
++++ b/pkgs/build-support/fetchdebianpatch/default.nix
+@@ -3,12 +3,17 @@
+ lib.makeOverridable (
+   { pname, version, debianRevision ? null, patch, hash,
+     area ? "main", name ? "${patch}.patch" }:
+-  let versionString =
+-    if debianRevision == null then version else "${version}-${debianRevision}";
++  let
++    inherit (lib.strings) hasPrefix substring;
++    prefix =
++      substring 0 (if hasPrefix "lib" pname then 4 else 1) pname;
++    versionString =
++      if debianRevision == null then version
++      else "${version}-${debianRevision}";
+   in fetchpatch {
+     inherit name hash;
+     url =
+-      "https://sources.debian.org/data/${area}/${builtins.substring 0 1 pname}/"
++      "https://sources.debian.org/data/${area}/${prefix}/"
+       + "${pname}/${versionString}/debian/patches/${patch}.patch";
+   }
+ )
+diff --git a/pkgs/build-support/fetchdebianpatch/tests.nix b/pkgs/build-support/fetchdebianpatch/tests.nix
+index 2146f66ce709f..58f3b395d1fc4 100644
+--- a/pkgs/build-support/fetchdebianpatch/tests.nix
++++ b/pkgs/build-support/fetchdebianpatch/tests.nix
+@@ -8,4 +8,12 @@
+     patch = "Add-quotes-to-SOAPAction-header-in-SoapClient";
+     hash = "sha256-xA8Wnrpr31H8wy3zHSNfezFNjUJt1HbSXn3qUMzeKc0=";
+   };
++
++  libPackage = testers.invalidateFetcherByDrvHash fetchDebianPatch {
++    pname = "libfile-pid-perl";
++    version = "1.01";
++    debianRevision = "2";
++    patch = "missing-pidfile";
++    hash = "sha256-VBsIYyCnjcZLYQ2Uq2MKPK3kF2wiMKvnq0m727DoavM=";
++  };
+ }
