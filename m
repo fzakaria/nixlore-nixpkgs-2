@@ -1,19 +1,262 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.zeroconf: 0.82.1 -> 0.84.0
-Date: Tue, 29 Aug 2023 12:33:07 +0000
-Message-ID: <251834.r1600303395@nixpkgs.nixlore.dev>
-In-Reply-To: <251834@nixpkgs.nixlore.dev>
-References: <251834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] texlive: split outputs & spring cleaning
+Date: Tue, 29 Aug 2023 12:42:21 +0000
+Message-ID: <252012.c1697370436@nixpkgs.nixlore.dev>
+In-Reply-To: <252012@nixpkgs.nixlore.dev>
+References: <252012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251834#pullrequestreview-1600303395
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012#issuecomment-1697370436
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 252012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Diff LGTM
+  9 packages marked as broken and skipped:
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+- manim
+- manim.dist
+- spark
+- spark3
+- spark_3_2
+- spark_3_3
+- spark_3_4
+- spring
+- springLobby
+
+  15 packages failed to build:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- klipper-firmware
+- klipper-flash
+- python310Packages.cnvkit
+- python310Packages.cnvkit.dist
+- python311Packages.cnvkit
+- python311Packages.cnvkit.dist
+- python311Packages.torchWithRocm
+- python311Packages.torchWithRocm.dev
+- python311Packages.torchWithRocm.dist
+- python311Packages.torchWithRocm.lib
+- rdc
+- rdc.doc
+
+  212 packages built:
+
+- R
+- R.tex
+- advi
+- apostrophe
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- asymptote
+- auctex
+- auctex.tex
+- auto-multiple-choice
+- avrdude
+- avrdudess
+- blahtexml
+- blahtexml.doc
+- bluespec
+- bluespec.doc
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- cddlib
+- clevis
+- clevis.man
+- dblatex
+- dblatexFull
+- denemo
+- digikam
+- disorderfs
+- dot2tex (python310Packages.dot2tex)
+- dot2tex.dist (python310Packages.dot2tex.dist)
+- dwarf-fortress-packages.dwarf-fortress-full
+- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
+- dwarf-fortress-packages.dwarf-therapist-original
+- eclib
+- enblend-enfuse
+- evince (gnome.evince)
+- evince.dev (gnome.evince.dev)
+- evince.devdoc (gnome.evince.devdoc)
+- frescobaldi
+- frescobaldi.dist
+- gap
+- gap-full
+- gap-minimal
+- gfan
+- giac
+- giac-with-xcas
+- giac.doc
+- glom
+- glom.dev
+- glom.devdoc
+- glom.doc
+- glom.lib
+- gnome.sushi
+- gnu-cobol
+- gnu-cobol.bin
+- gnu-cobol.dev
+- gnu-cobol.lib
+- golden-cheetah-bin
+- gp2c
+- gummi
+- herwig
+- hqplayer-desktop
+- hqplayer-desktop.doc
+- hugin
+- ipe
+- rep (kakounePlugins.rep)
+- labplot
+- latte-integrale
+- lcalc
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- luksmeta
+- manga-cli
+- mate.atril
+- migraphx
+- miopen (miopen-hip)
+- miopen.doc (miopen-hip.doc)
+- miopen-opencl
+- miopen-opencl.doc
+- miopengemm
+- miopengemm.doc
+- mitscheme
+- mitschemeX11
+- ne
+- nuweb
+- openmolcas
+- opentx
+- paperwork
+- paperwork.dist
+- pari
+- phosh
+- phosh-mobile-settings
+- polymake
+- postgresql11JitPackages.plr
+- postgresql11Packages.plr
+- postgresql12JitPackages.plr
+- postgresql12Packages.plr
+- postgresql13JitPackages.plr
+- postgresql13Packages.plr
+- postgresqlJitPackages.plr (postgresql14JitPackages.plr)
+- postgresqlPackages.plr (postgresql14Packages.plr)
+- postgresql15JitPackages.plr
+- postgresql15Packages.plr
+- pynac
+- python310Packages.cypari2
+- python310Packages.cypari2.dist
+- python310Packages.cysignals
+- python310Packages.cysignals.dist
+- python310Packages.fpylll
+- python310Packages.fpylll.dist
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python310Packages.paranoid-crypto
+- python310Packages.paranoid-crypto.dist
+- python310Packages.pplpy
+- python310Packages.pplpy.dist
+- python310Packages.pplpy.doc
+- python310Packages.primecountpy
+- python310Packages.primecountpy.dist
+- python310Packages.pypandoc
+- python310Packages.pypandoc.dist
+- python310Packages.radian
+- python310Packages.radian.dist
+- python310Packages.rchitect
+- python310Packages.rchitect.dist
+- rivet (python310Packages.rivet)
+- python310Packages.rpy2
+- python310Packages.rpy2.dist
+- python310Packages.sphinxcontrib-bayesnet
+- python310Packages.sphinxcontrib-bayesnet.dist
+- python310Packages.sphinxcontrib-tikz
+- python310Packages.sphinxcontrib-tikz.dist
+- python310Packages.torchWithRocm
+- python310Packages.torchWithRocm.dev
+- python310Packages.torchWithRocm.dist
+- python310Packages.torchWithRocm.lib
+- python310Packages.unstructured
+- python310Packages.unstructured.dist
+- python311Packages.cypari2
+- python311Packages.cypari2.dist
+- python311Packages.cysignals
+- python311Packages.cysignals.dist
+- python311Packages.dot2tex
+- python311Packages.dot2tex.dist
+- python311Packages.fpylll
+- python311Packages.fpylll.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python311Packages.pplpy
+- python311Packages.pplpy.dist
+- python311Packages.pplpy.doc
+- python311Packages.primecountpy
+- python311Packages.primecountpy.dist
+- python311Packages.pypandoc
+- python311Packages.pypandoc.dist
+- python311Packages.radian
+- python311Packages.radian.dist
+- python311Packages.rchitect
+- python311Packages.rchitect.dist
+- python311Packages.rivet
+- python311Packages.rpy2
+- python311Packages.rpy2.dist
+- python311Packages.sphinxcontrib-bayesnet
+- python311Packages.sphinxcontrib-bayesnet.dist
+- python311Packages.sphinxcontrib-tikz
+- python311Packages.sphinxcontrib-tikz.dist
+- python311Packages.unstructured
+- python311Packages.unstructured.dist
+- qmk
+- qmk.dist
+- quarto
+- rocdbgapi
+- rocdbgapi.doc
+- rocr-debug-agent
+- rocwmma
+- rocwmma.doc
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sage
+- sageWithDoc
+- sagetex
+- sherpa
+- singular
+- skribilo
+- solfege
+- sympow
+- tang
+- tang.man
+- tests.pkg-config.defaultPkgConfigPackages.libR
+- texlive.combined.scheme-basic
+- texlive.combined.scheme-context
+- texlive.combined.scheme-full
+- texlive.combined.scheme-gust
+- texlive.combined.scheme-infraonly
+- texlive.combined.scheme-medium
+- texlive.combined.scheme-minimal
+- texlive.combined.scheme-small
+- texlive.combined.scheme-tetex
+- texmacs
+- thepeg
+- therion
+- tinygo
+- vimPlugins.openscad-nvim
+- wayback-machine-archiver
+- wayback-machine-archiver.dist
+- yosys-bluespec
+- zathura
+- zettlr
+- zettlr-beta
+
+I had a quick look at the pdf viewers and their synctex / dvi functions should work as well as before.
