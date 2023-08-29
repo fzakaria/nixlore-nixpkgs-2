@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] netbird-ui: 0.22.6 -> 0.22.7
-Date: Tue, 29 Aug 2023 20:34:33 +0000
-Message-ID: <252187.merged.1693341273@nixpkgs.nixlore.dev>
-In-Reply-To: <252187@nixpkgs.nixlore.dev>
-References: <252187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.prl-tools: 18.3.2-53621 -> 19.0.0-54570
+Date: Tue, 29 Aug 2023 20:35:22 +0000
+Message-ID: <252183.r1601236787@nixpkgs.nixlore.dev>
+In-Reply-To: <252183@nixpkgs.nixlore.dev>
+References: <252183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252187
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252183#pullrequestreview-1601236787
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 2ab91c8d65c00fd22a441c69bbf1bc9b420d5ea1.
+Approved.
+
+Clean update! LGTM!
+
+Reviewed-by: catap <catap@users.noreply.github.com>
