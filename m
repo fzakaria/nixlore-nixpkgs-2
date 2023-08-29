@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freecad: 0.20.2 -> 0.21.0
-Date: Tue, 29 Aug 2023 21:42:29 +0000
-Message-ID: <250956.r1601325419@nixpkgs.nixlore.dev>
-In-Reply-To: <250956@nixpkgs.nixlore.dev>
-References: <250956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: 6.0-4 -> 6.0-5
+Date: Tue, 29 Aug 2023 21:57:28 +0000
+Message-ID: <251024.merged.1693346248@nixpkgs.nixlore.dev>
+In-Reply-To: <251024@nixpkgs.nixlore.dev>
+References: <251024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250956#pullrequestreview-1601325419
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251024
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@pinpox squash the commits
+Merged into master as 5e964530c8d1ccaa6973415d73052007b2af3266.
