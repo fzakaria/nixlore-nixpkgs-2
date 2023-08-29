@@ -1,23 +1,31 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Backport 250648 to release 23.05
-Date: Tue, 29 Aug 2023 01:20:59 +0000
-Message-ID: <252029.rc1308099185@nixpkgs.nixlore.dev>
-In-Reply-To: <252029.patch.544d32847dc0@nixpkgs.nixlore.dev>
-References: <252029@nixpkgs.nixlore.dev> <252029.patch.544d32847dc0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.10 -> 1.8.16
+Date: Tue, 29 Aug 2023 01:28:51 +0000
+Message-ID: <251865.c1696637892@nixpkgs.nixlore.dev>
+In-Reply-To: <251865@nixpkgs.nixlore.dev>
+References: <251865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252029#discussion_r1308099185
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251865#issuecomment-1696637892
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26312,7 +26312,9 @@ with pkgs;
->  
->    systemd-journal2gelf = callPackage ../tools/system/systemd-journal2gelf { };
->  
-> -  tailscale = callPackage ../servers/tailscale { };
-> +  tailscale = callPackage ../servers/tailscale {
+  1 package marked as broken and skipped:
 
-`buildGoModule` already points to `1.20` for `release-23.05`
+- pidginPackages.tdlib-purple
+
+  11 packages built:
+
+- emacsPackages.telega
+- haskellPackages.tdlib
+- haskellPackages.tdlib.doc
+- python310Packages.python-telegram
+- python310Packages.python-telegram.dist
+- python311Packages.python-telegram
+- python311Packages.python-telegram.dist
+- tdlib
+- tests.pkg-config.defaultPkgConfigPackages.tdjson
+- tg
+- tg.dist
