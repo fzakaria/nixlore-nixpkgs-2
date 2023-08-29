@@ -1,17 +1,41 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "LAURAilway" <LAURAilway@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Automatically updated nixos channel pins
-Date: Tue, 29 Aug 2023 01:08:32 +0000
-Message-ID: <252057.c1696624707@nixpkgs.nixlore.dev>
-In-Reply-To: <252057@nixpkgs.nixlore.dev>
-References: <252057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] freetube: change electron to electron_22
+Date: Tue, 29 Aug 2023 01:22:52 +0000
+Message-ID: <252061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252057#issuecomment-1696624707
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252061
+X-GitHub-Login: LAURAilway
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah honestly I'd be okay with using the unstable channel for this too, it shouldn't be a big problem. @amjoseph-nixpkgs originally was worried about this, which prompted me to look into implementing this, and I think it's kind of neat and does have some benefit.
+## Description of changes
+Changed the electron version in freetube to match upstream (electrom_22) in oder to fix https://github.com/FreeTubeApp/FreeTube/issues/3953
 
-It does go into the direction of a much more beneficial change: Tracking the entire channel history in a git repository, replacing the (now-broken) https://channels.nix.gsc.io/. This would be really neat for pinning in general, you could e.g. say "give me nixos-unstable from 2023-08-23", all in Nix. But probably that should be in a separate repository anyways, not in Nixpkgs itself.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Fixes FreeTubeApp/FreeTube#3953
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252061
+base-commit: b8856794a4eb47fba5b960601fa70c4bc8ead222
