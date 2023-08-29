@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimiv-qt: fix for wayland (trivial)
-Date: Tue, 29 Aug 2023 11:12:48 +0000
-Message-ID: <243299.closed.1693307568@nixpkgs.nixlore.dev>
-In-Reply-To: <243299@nixpkgs.nixlore.dev>
-References: <243299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
+Date: Tue, 29 Aug 2023 16:51:01 +0000
+Message-ID: <243242.c1697811980@nixpkgs.nixlore.dev>
+In-Reply-To: <243242@nixpkgs.nixlore.dev>
+References: <243242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243299
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#issuecomment-1697811980
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Whats the status of this
