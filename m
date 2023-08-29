@@ -1,20 +1,26 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.9.3 -> 1.9.4
-Date: Tue, 29 Aug 2023 23:28:32 +0000
-Message-ID: <252233.c1698272357@nixpkgs.nixlore.dev>
-In-Reply-To: <252233@nixpkgs.nixlore.dev>
-References: <252233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql12Packages.repmgr: fix build
+Date: Tue, 29 Aug 2023 23:30:41 +0000
+Message-ID: <252201.rc1309448377@nixpkgs.nixlore.dev>
+In-Reply-To: <252201.patch.c624b345cca5@nixpkgs.nixlore.dev>
+References: <252201@nixpkgs.nixlore.dev> <252201.patch.c624b345cca5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252233#issuecomment-1698272357
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252201#discussion_r1309448377
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/sql/postgresql/ext/repmgr.nix b/pkgs/servers/sql/postgresql/ext/repmgr.nix
+> @@ -23,7 +24,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ flex ];
+>  
+> -  buildInputs = [ postgresql openssl zlib readline curl json_c ];
+> +  buildInputs = [ postgresql openssl zlib readline curl json_c libxcrypt ];
 
-  2 packages built:
-
-- sbt
-- sbt-with-scala-native
+```suggestion
+  buildInputs = [ postgresql openssl zlib readline curl json_c ]
+    ++ lib.optionals (stdenv.isLinux && lib.versionOlder postgresql.version "13") [ libxcrypt ];
+```
