@@ -1,27 +1,29 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.debianbts: init at 4.0.1
-Date: Tue, 29 Aug 2023 19:26:53 +0000
-Message-ID: <252173.rc1309267384@nixpkgs.nixlore.dev>
-In-Reply-To: <252173.rc1309153175@nixpkgs.nixlore.dev>
-References: <252173@nixpkgs.nixlore.dev> <252173.rc1309153175@nixpkgs.nixlore.dev>
+Subject: sudo-rs: package and use as replacement for 'sudo'
+Date: Tue, 29 Aug 2023 19:31:44 +0000
+Message-ID: <252193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252173#discussion_r1309267384
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252193
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysimplesoap/default.nix b/pkgs/development/python-modules/pysimplesoap/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  propagatedBuildInputs = [
-> +    m2crypto
-> +  ];
-> +
-> +  patches =
-> +    let
-> +      debianRevision = "5";  # The Debian package revision we get patches from
-> +      fetchDebianPatch = { name, hash }: fetchpatch {
+**Project description**
 
-Seeing how complicated this is I'd leave it as out-of-scope for now, but if it makes sense you can create an issue/pr.
+`sudo-rs` (a Rust-written `sudo`-compatible replacement) is having a stable first release: https://www.memorysafety.org/blog/sudo-first-stable-release/
+
+It would be nice to have this in nixpkgs, and have an option to use it in place of the traditional sudo.
+
+(this would be in addition to `please` that is available in Nixpkgs already, which is a sudo-alternative also written in rust)
+
+**Metadata**
+
+* homepage URL: https://github.com/memorysafety/sudo-rs and more info: https://www.memorysafety.org/initiative/sudo-su/
+* source URL: https://github.com/memorysafety/sudo-rs
+* license: **mit** and **apl2**
+* platforms: **unix**, **linux** (maybe darwin too?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252193
