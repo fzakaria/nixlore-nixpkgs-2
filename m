@@ -1,23 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knxd: init at 0.14.59
-Date: Mon, 28 Aug 2023 17:27:58 +0000
-Message-ID: <244694.rc1307710923@nixpkgs.nixlore.dev>
-In-Reply-To: <244694.rc1275546236@nixpkgs.nixlore.dev>
-References: <244694@nixpkgs.nixlore.dev> <244694.rc1275546236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/immich: init at 1.79.1
+Date: Tue, 29 Aug 2023 15:36:24 +0000
+Message-ID: <244803.rc1309020766@nixpkgs.nixlore.dev>
+In-Reply-To: <244803.patch.531ddadb327c@nixpkgs.nixlore.dev>
+References: <244803@nixpkgs.nixlore.dev> <244803.patch.531ddadb327c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244694#discussion_r1307710923
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244803#discussion_r1309020766
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/knxd/default.nix b/pkgs/servers/knxd/default.nix
-> @@ -0,0 +1,49 @@
-> +{ lib, stdenv, fetchFromGitHub, buildPackages
-> +, autoreconfHook, pkg-config, indent, perl
-> +, argp-standalone, fmt, libev
-> +, withSystemd ? stdenv.isLinux, systemd
-> +, withUsb ? stdenv.isLinux, libusb1
+> diff --git a/pkgs/servers/immich/default.nix b/pkgs/servers/immich/default.nix
+> @@ -0,0 +1,238 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "immich-app";
+> +    repo = "immich";
+> +    rev = "v${version}";
+> +    inherit (sources) hash;
+> +  };
+> +
+> +  cli = buildNpmPackage' {
 
-Well, should we drop darwin support and keep `libusb1` always enabled?
+There is already a package `immich-cli`.
