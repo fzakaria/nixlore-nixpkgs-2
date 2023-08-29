@@ -1,25 +1,33 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Fryuni" <Fryuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules: Add declarationPositions
-Date: Mon, 28 Aug 2023 23:54:45 +0000
-Message-ID: <249243.rc1308062140@nixpkgs.nixlore.dev>
-In-Reply-To: <249243.rc1306471664@nixpkgs.nixlore.dev>
-References: <249243@nixpkgs.nixlore.dev> <249243.rc1306471664@nixpkgs.nixlore.dev>
+Subject: Re: many `xorg.*` tools are missing `mainProgram`
+Date: Tue, 29 Aug 2023 00:30:12 +0000
+Message-ID: <249169.c1696601504@nixpkgs.nixlore.dev>
+In-Reply-To: <249169@nixpkgs.nixlore.dev>
+References: <249169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249243#discussion_r1308062140
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249169#issuecomment-1696601504
+X-GitHub-Login: Fryuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -730,9 +730,16 @@ let
->              else res.options;
->          in opt.options // res //
->            { declarations = res.declarations ++ [opt._file];
-> +            # In the case of modules that are generated dynamically, we won't
-> +            # have exact declaration lines; fall back to just the file being
-> +            # evaluated.
-> +            declarationsWithLocations = res.declarationsWithLocations
+I sent this on the wrong issue (different tab while researching about this). This warning was caused by this PR:
+- https://github.com/NixOS/nixpkgs/pull/246386
 
-alright, i have applied the rename.
+Overlay to remove the warning while the generating script is not changed:
+
+```nix
+_: pkgs:
+{
+  xorg = pkgs.xorg // {
+    xrandr = pkgs.xorg.xrandr.overrideAttrs (_: prev: {
+      meta = prev.meta // {
+        mainProgram = "xrandr";
+      };
+    });
+  };
+}
+```
+
+[Artturi](https://github.com/Artturin) mentioned that there is a file to override attributes for the generated `xrandr` derivation, so I opened a PR for that. You can use the overlay above locally to remove the warning even without that PR.
