@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager_dmenu: 2.3.0 -> 2.3.1
-Date: Tue, 29 Aug 2023 18:55:07 +0000
-Message-ID: <251869.merged.1693335307@nixpkgs.nixlore.dev>
-In-Reply-To: <251869@nixpkgs.nixlore.dev>
-References: <251869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: Fix test failure
+Date: Tue, 29 Aug 2023 19:15:54 +0000
+Message-ID: <252053.r1601122563@nixpkgs.nixlore.dev>
+In-Reply-To: <252053@nixpkgs.nixlore.dev>
+References: <252053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251869
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252053#pullrequestreview-1601122563
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e2525c7e003e6f6a5223cd0e7f72a274144c2fa.
+Approved.
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>
