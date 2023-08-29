@@ -1,15 +1,15 @@
-From: "hansfbaier" <hansfbaier@users.noreply.github.com>
+From: "sreichel" <sreichel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] WIP add maintainer hansfbaier and fasm python package
-Date: Fri, 25 Aug 2023 09:06:07 +0000
-Message-ID: <224448.closed.1692954367@nixpkgs.nixlore.dev>
-In-Reply-To: <224448@nixpkgs.nixlore.dev>
-References: <224448@nixpkgs.nixlore.dev>
+Subject: Re: PHP 8.0 removal
+Date: Tue, 29 Aug 2023 00:11:21 +0000
+Message-ID: <224505.c1696588961@nixpkgs.nixlore.dev>
+In-Reply-To: <224505@nixpkgs.nixlore.dev>
+References: <224505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/224448
-X-GitHub-Login: hansfbaier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224505#issuecomment-1696588961
+X-GitHub-Login: sreichel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@LeSuisse @cmuench i cant tell about release plans.
