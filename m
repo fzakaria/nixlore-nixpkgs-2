@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.bluetooth-data-tools: 1.9.0 -> 1.9.1
-Date: Tue, 29 Aug 2023 10:30:27 +0000
-Message-ID: <251842.c1697177556@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2023 10:35:04 +0000
+Message-ID: <251842.c1697183919@nixpkgs.nixlore.dev>
 In-Reply-To: <251842@nixpkgs.nixlore.dev>
 References: <251842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251842#issuecomment-1697177556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251842#issuecomment-1697183919
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,19 +18,17 @@ Result of `nixpkgs-review pr 251842` run on x86_64-linux [1](https://github.com/
 
 - home-assistant-component-tests.matter
 
-  9 packages failed to build:
+  7 packages failed to build:
 
 - home-assistant-component-tests.airzone
 - home-assistant-component-tests.bsblan
-- home-assistant-component-tests.conversation
 - home-assistant-component-tests.energy
-- home-assistant-component-tests.google_assistant
 - home-assistant-component-tests.mqtt
 - home-assistant-component-tests.nest
 - home-assistant-component-tests.plex
 - home-assistant-component-tests.unifi
 
-  810 packages built:
+  812 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -128,6 +126,7 @@ Result of `nixpkgs-review pr 251842` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.config
 - home-assistant-component-tests.configurator
 - home-assistant-component-tests.control4
+- home-assistant-component-tests.conversation
 - home-assistant-component-tests.coolmaster
 - home-assistant-component-tests.counter
 - home-assistant-component-tests.cover
@@ -252,6 +251,7 @@ Result of `nixpkgs-review pr 251842` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.gogogate2
 - home-assistant-component-tests.goodwe
 - home-assistant-component-tests.google
+- home-assistant-component-tests.google_assistant
 - home-assistant-component-tests.google_assistant_sdk
 - home-assistant-component-tests.google_domains
 - home-assistant-component-tests.google_generative_ai_conversation
