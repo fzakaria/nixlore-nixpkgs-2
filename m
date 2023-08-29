@@ -1,19 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pocket-updater-utility: init at 2.31.0
-Date: Tue, 29 Aug 2023 14:45:44 +0000
-Message-ID: <252026.c1697589794@nixpkgs.nixlore.dev>
-In-Reply-To: <252026@nixpkgs.nixlore.dev>
-References: <252026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-box: 7.0.1 -> 7.1.1
+Date: Tue, 29 Aug 2023 14:47:34 +0000
+Message-ID: <251792.c1697593251@nixpkgs.nixlore.dev>
+In-Reply-To: <251792@nixpkgs.nixlore.dev>
+References: <251792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252026#issuecomment-1697589794
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251792#issuecomment-1697593251
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Looks like upstream dropped support for Python 3.7, can we update the disabled attribute?
 
-  1 package built:
+Thanks for checking.
 
-- pocket-updater-utility
+> According to https://github.com/cdgriffith/Box/blob/master/requirements-dev.txt, can we try to build using cython_3?
+
+Seems to work.
