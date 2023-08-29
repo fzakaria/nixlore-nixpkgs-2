@@ -1,32 +1,20 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-glob: use buildNpmPackage
-Date: Tue, 29 Aug 2023 07:57:52 +0000
-Message-ID: <250077.r1599738157@nixpkgs.nixlore.dev>
-In-Reply-To: <250077@nixpkgs.nixlore.dev>
-References: <250077@nixpkgs.nixlore.dev>
+Subject: Re: tpm_crb: probe of MSFT0101:00 failed with error 378
+Date: Tue, 29 Aug 2023 08:23:22 +0000
+Message-ID: <250166.c1696990168@nixpkgs.nixlore.dev>
+In-Reply-To: <250166@nixpkgs.nixlore.dev>
+References: <250166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250077#pullrequestreview-1599738157
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250166#issuecomment-1696990168
+X-GitHub-Login: adamlwgriffiths
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Asrock z370 with i5-8600K
 
-Looks good but needs a rebase. I left a bunch of suggestions/nitpicks
+The issue prevented me booting my Windows 11 VM (running as close to the "metal" as possible with GPU Passthrough) after updating to 23.05 (and emulated TPM doesn't work ootb).
 
----
-
-3 packages built:
-glob openmoji-black openmoji-color
-
-Result of `nixpkgs-review pr 250077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- glob
-- openmoji-black
-- openmoji-color
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+I had to manually apply the above referenced PR to my kernel last night after spending a number of hours tracking down the source of the problem (single-GPU passthrough makes this a bit difficult). After an hour or so compilation it was resolved. 
+I'm sure there are others out there with issues that haven't identified what is causing it.
