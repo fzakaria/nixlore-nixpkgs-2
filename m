@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add firstboot and sysusers
-Date: Tue, 29 Aug 2023 12:47:36 +0000
-Message-ID: <251981.c1697378499@nixpkgs.nixlore.dev>
-In-Reply-To: <251981@nixpkgs.nixlore.dev>
-References: <251981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlas: init at 0.13.3
+Date: Tue, 29 Aug 2023 12:54:52 +0000
+Message-ID: <251839.merged.1693313692@nixpkgs.nixlore.dev>
+In-Reply-To: <251839@nixpkgs.nixlore.dev>
+References: <251839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251981#issuecomment-1697378499
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251839
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 06e973928b2c123aedbf0e781e46a7fe92e223b4.
