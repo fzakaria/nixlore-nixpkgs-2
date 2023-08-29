@@ -1,39 +1,44 @@
-From: "leifhelm" <leifhelm@users.noreply.github.com>
+From: "Jakob Leifhelm" <jakob.leifhelm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cfonts: 1.1.0 -> 1.1.2
-Date: Tue, 29 Aug 2023 07:41:11 +0000
-Message-ID: <252093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cfonts: 1.1.0 -> 1.1.2
+Date: Tue, 29 Aug 2023 07:41:12 +0000
+Message-ID: <252093.patch.68a49bb64130@nixpkgs.nixlore.dev>
+In-Reply-To: <252093@nixpkgs.nixlore.dev>
+References: <252093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252093/commits/68a49bb641302afb4b91dd2ef6660129d43220fa
 X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update cfonts from 1.1.0 to 1.1.2.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252093
-base-commit: d05eb67cbfab15ee2868d7f400b0a788240747ef
+ pkgs/tools/misc/cfonts/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/cfonts/default.nix b/pkgs/tools/misc/cfonts/default.nix
+index a4faf4866585e..cbee66e68f4a6 100644
+--- a/pkgs/tools/misc/cfonts/default.nix
++++ b/pkgs/tools/misc/cfonts/default.nix
+@@ -1,17 +1,14 @@
+-{ lib
+-, rustPlatform
+-, fetchCrate
+-}:
++{ lib, rustPlatform, fetchCrate }:
+ rustPlatform.buildRustPackage rec {
+   pname = "cfonts";
+-  version = "1.1.0";
++  version = "1.1.2";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-STeLEHgggshhyLCfqiJmDcmwxqQ1AOGHj2ATliEY+DA=";
++    hash = "sha256-bnjrbcQ2MMZsM0rWWk+xkA58rSREHWfSvlGDAHKIPAw=";
+   };
+ 
+-  cargoHash = "sha256-GGi4OduO9FPIWllxlx4tK3lix36zF0FNDyptzftV0GY=";
++  cargoHash = "sha256-8NgEsFglt+JyP5D61mT4Z8SIbPATJskiEpn8tWy+yjk=";
+ 
+   meta = with lib; {
+     homepage = "https://github.com/dominikwilkowski/cfonts";
