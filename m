@@ -1,37 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flrig: 2.0.02 -> 2.0.03
-Date: Tue, 29 Aug 2023 17:47:41 +0000
-Message-ID: <252182.patch.e6c47d3a25e9@nixpkgs.nixlore.dev>
-In-Reply-To: <252182@nixpkgs.nixlore.dev>
-References: <252182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pydiscourse: init at 1.4.0
+Date: Tue, 29 Aug 2023 17:49:49 +0000
+Message-ID: <252145.rc1309168596@nixpkgs.nixlore.dev>
+In-Reply-To: <252145.patch.42b7ffe5611a@nixpkgs.nixlore.dev>
+References: <252145@nixpkgs.nixlore.dev> <252145.patch.42b7ffe5611a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252182/commits/e6c47d3a25e9bb0a7f154cd6e9d44be5040699a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252145#discussion_r1309168596
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/flrig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pydiscourse/default.nix b/pkgs/development/python-modules/pydiscourse/default.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  buildPythonPackage,
+> +  fetchFromGitHub ,
+> +  lib,
+> +  pythonAtLeast,
+> +  requests,
+> +}:
 
-diff --git a/pkgs/applications/radio/flrig/default.nix b/pkgs/applications/radio/flrig/default.nix
-index 8eb68db56ae2d..c2aa051e70f19 100644
---- a/pkgs/applications/radio/flrig/default.nix
-+++ b/pkgs/applications/radio/flrig/default.nix
-@@ -8,12 +8,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.0.02";
-+  version = "2.0.03";
-   pname = "flrig";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/fldigi/${pname}-${version}.tar.gz";
--    sha256 = "sha256-3I9ucz8XtGqY9I0tO9BRt1IQiOkpAkjMy3e7302gGMg=";
-+    sha256 = "sha256-/5hOryoupl7MYWekx2hL3q+2GMXA6rohjvYy2XTkJBI=";
-   };
- 
-   buildInputs = [
+```suggestion
+{ lib
+, buildPythonPackage
+, fetchFromGitHub
+, requests
+}:
+```
+
+`pythonAtLeast` is not used.
