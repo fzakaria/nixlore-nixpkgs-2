@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioridwell: 2023.07.0 -> 2023.08.0
-Date: Tue, 29 Aug 2023 06:14:21 +0000
-Message-ID: <252080.r1599573410@nixpkgs.nixlore.dev>
-In-Reply-To: <252080@nixpkgs.nixlore.dev>
-References: <252080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faircamp: link to CoreServices on darwin
+Date: Tue, 29 Aug 2023 06:22:18 +0000
+Message-ID: <252062.rc1308266409@nixpkgs.nixlore.dev>
+In-Reply-To: <252062.patch.19b1071fb3a2@nixpkgs.nixlore.dev>
+References: <252062@nixpkgs.nixlore.dev> <252062.patch.19b1071fb3a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252080#pullrequestreview-1599573410
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252062#discussion_r1308266409
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/faircamp/default.nix b/pkgs/applications/misc/faircamp/default.nix
+> @@ -1,4 +1,5 @@
+> -{ lib
+> +{ stdenv
+> +, lib
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+nitpick: if you add `stdenv` _after_ `lib` instead, you get a cleaner diff
