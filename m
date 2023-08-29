@@ -1,17 +1,15 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-for-linux: 1.3.2 -> 1.3.8
-Date: Tue, 29 Aug 2023 05:45:52 +0000
-Message-ID: <251137.c1696807487@nixpkgs.nixlore.dev>
-In-Reply-To: <251137@nixpkgs.nixlore.dev>
-References: <251137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-bar: Fix display of svg icons
+Date: Tue, 29 Aug 2023 07:59:22 +0000
+Message-ID: <251337.c1696956422@nixpkgs.nixlore.dev>
+In-Reply-To: <251337@nixpkgs.nixlore.dev>
+References: <251337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251137#issuecomment-1696807487
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251337#issuecomment-1696956422
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your code-review, 
-
-I updated the code using your suggestions :)
+This fix was tested by the user who reported this problem and [confirmed to work](https://discourse.nixos.org/t/svg-icons-not-shown/32173/9?u=ifreilicht).
