@@ -1,37 +1,39 @@
 From: "Ludovico Piero" <ludovicopiero@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mailspring: 1.10.8 -> 1.11.0
-Date: Tue, 29 Aug 2023 03:24:16 +0000
-Message-ID: <252073.patch.dee0dffeba14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add ludovicopiero
+Date: Tue, 29 Aug 2023 03:24:17 +0000
+Message-ID: <252073.patch.602494dffcdf@nixpkgs.nixlore.dev>
 In-Reply-To: <252073@nixpkgs.nixlore.dev>
 References: <252073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252073/commits/dee0dffeba14104d54207f18e580d9492b6b32ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252073/commits/602494dffcdff20a071fd88e343f08547f0fecdf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a882b4a3f7516542c001c78445f46f68fb47e7ce)
+(cherry picked from commit a13c86515a340c564eab98c4c175f0f510dd311b)
 ---
- .../networking/mailreaders/mailspring/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-index 6e694d01b4664..9b5adb3a9772e 100644
---- a/pkgs/applications/networking/mailreaders/mailspring/default.nix
-+++ b/pkgs/applications/networking/mailreaders/mailspring/default.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mailspring";
--  version = "1.10.8";
-+  version = "1.11.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Foundry376/Mailspring/releases/download/${version}/mailspring-${version}-amd64.deb";
--    sha256 = "sha256-aXpPn6tpSOwWL/34qlpJ+on/H+X7303J1jwvwcVOTNs=";
-+    hash = "sha256-aAqkltVxIlGwRVGM+1QkrVgfnitl+D3Xb0qi0o8ow+Q=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2f5970319666f..3c15ed679adbd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9379,6 +9379,15 @@
+     githubId = 1168435;
+     name = "Ludovic Courtès";
    };
- 
-   nativeBuildInputs = [
++  ludovicopiero = {
++    email = "ludovicopiero@pm.me";
++    github = "ludovicopiero";
++    githubId = 44255157;
++    name = "Ludovico Piero";
++    keys = [{
++      fingerprint = "72CA 4F61 46C6 0DAB 6193  4D35 3911 DD27 6CFE 779C";
++    }];
++  };
+   lufia = {
+     email = "lufia@lufia.org";
+     github = "lufia";
