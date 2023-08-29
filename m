@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.geopy: 2.3.0 -> 2.4.0
-Date: Tue, 29 Aug 2023 06:40:06 +0000
-Message-ID: <252087.patch.00f5ce200015@nixpkgs.nixlore.dev>
-In-Reply-To: <252087@nixpkgs.nixlore.dev>
-References: <252087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimiv-qt: fix wayland and mainProgram
+Date: Tue, 29 Aug 2023 06:44:41 +0000
+Message-ID: <252088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252087/commits/00f5ce200015bd1804bc563bfc19a6401ef5b8e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252088
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geopy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+Fixes `vimiv-qt` on Wayland. Also adds the correct `mainProgram` (`vimiv`).
 
-diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
-index 1ca084d999cdb..3a25b434c301c 100644
---- a/pkgs/development/python-modules/geopy/default.nix
-+++ b/pkgs/development/python-modules/geopy/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "geopy";
--  version = "2.3.0";
-+  version = "2.4.0";
-   format = "setuptools";
-   disabled = pythonOlder "3.7";
- 
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-bHfjUfuiEH3AxRDTLmbm67bKOw6fBuMQDUQA2NLg800=";
-+    hash = "sha256-3Sq76DcnoG0Uv/KPF/B3oep0MO96vemKiANjgR7/k/I=";
-   };
- 
-   propagatedBuildInputs = [
+Supersedes and closes #243299.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252088
+base-commit: e8083f3021054cdba15876fd26b6e0b417dc3395
