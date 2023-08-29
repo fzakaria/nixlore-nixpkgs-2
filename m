@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "skyfmmf" <skyfmmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots: set default to 0.16
-Date: Tue, 29 Aug 2023 09:43:17 +0000
-Message-ID: <245704.merged.1693302197@nixpkgs.nixlore.dev>
-In-Reply-To: <245704@nixpkgs.nixlore.dev>
-References: <245704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stgit 2.3.0 -> 2.3.2
+Date: Tue, 29 Aug 2023 17:37:12 +0000
+Message-ID: <245862.c1697872089@nixpkgs.nixlore.dev>
+In-Reply-To: <245862@nixpkgs.nixlore.dev>
+References: <245862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245704
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245862#issuecomment-1697872089
+X-GitHub-Login: skyfmmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caf1c274e41278f67834a721678844dfb6515693.
+@Janik-Haag I fixed your nitpick, thanks. I also bumped to the most recent release while at it, i.e., 2.3.2.
