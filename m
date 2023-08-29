@@ -1,27 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termimage: init at 1.2.1
-Date: Tue, 29 Aug 2023 02:04:49 +0000
-Message-ID: <251971.rc1308117908@nixpkgs.nixlore.dev>
-In-Reply-To: <251971.rc1308111917@nixpkgs.nixlore.dev>
-References: <251971@nixpkgs.nixlore.dev> <251971.rc1308111917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpod: init at 0.4.1
+Date: Tue, 29 Aug 2023 02:17:57 +0000
+Message-ID: <251858.c1696668277@nixpkgs.nixlore.dev>
+In-Reply-To: <251858@nixpkgs.nixlore.dev>
+References: <251858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251971#discussion_r1308117908
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251858#issuecomment-1696668277
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/termimage/default.nix b/pkgs/tools/graphics/termimage/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  src = fetchCrate {
-> +    inherit pname version;
-> +    hash = "sha256-1FOPe466GqQfiIpsQT9DJn+FupI2vy9b4+7p31ceY6M=";
-> +  };
-> +
-> +  cargoHash = "sha256-Up6wvkZJ4yLrXp/2sEAv5RqGbhLOQPNHO2vEy2Vhy+E=";
-> +
+Actually I had forgotten to enable the sandbox on macOS on the first build, I hit this issue now: h4llow3En/mac-notification-sys#28
 
-yep, thanks for catching this
+Not sure if there is an easy workaround, I have marked the GUI as supported on Linux only for now.
+
+(Personally, I do not plan to use the GUI, so I'd be happy with packaging the CLI only.)
