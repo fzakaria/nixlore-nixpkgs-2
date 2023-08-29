@@ -1,29 +1,36 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rye: 0.11.0 -> 0.13.0
-Date: Tue, 29 Aug 2023 23:09:19 +0000
-Message-ID: <251955.rc1309437974@nixpkgs.nixlore.dev>
-In-Reply-To: <251955.patch.12551fa13220@nixpkgs.nixlore.dev>
-References: <251955@nixpkgs.nixlore.dev> <251955.patch.12551fa13220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asar: use buildNpmPackage
+Date: Tue, 29 Aug 2023 23:39:38 +0000
+Message-ID: <251705.c1698279422@nixpkgs.nixlore.dev>
+In-Reply-To: <251705@nixpkgs.nixlore.dev>
+References: <251705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251955#discussion_r1309437974
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251705#issuecomment-1698279422
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
-> @@ -10,13 +10,13 @@
-> [...]
->  rustPlatform.buildRustPackage rec {
->    pname = "rye";
-> -  version = "0.11.0";
-> +  version = "0.13.0";
->  
->    src = fetchFromGitHub {
->      owner = "mitsuhiko";
->      repo = pname;
+Result of `nixpkgs-review pr 251705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-     repo = "rye";
-```
+  2 packages marked as broken and skipped:
+
+- teleprompter
+- whalebird
+
+  13 packages built:
+
+- asar
+- breitbandmessung
+- flexoptix-app
+- morgen
+- pulsar
+- slack
+- teams
+- vscode
+- vscode-fhs
+- vscode-langservers-extracted
+- vscode-with-extensions
+- vscodium
+- vscodium-fhs
