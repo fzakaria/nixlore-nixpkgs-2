@@ -1,40 +1,38 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@inx.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mission-center: add meta.mainProgram
-Date: Tue, 29 Aug 2023 13:21:03 +0000
-Message-ID: <252143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mission-center: add meta.mainProgram
+Date: Tue, 29 Aug 2023 13:21:04 +0000
+Message-ID: <252143.patch.4a4ea33437a0@nixpkgs.nixlore.dev>
+In-Reply-To: <252143@nixpkgs.nixlore.dev>
+References: <252143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252143/commits/4a4ea33437a08ab7a3ce9927487997e7981f6f20
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`mission-center`'s binary is named `missioncenter`, so set the `mainProgram` to be able to run it through flake's CLI
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252143
-base-commit: 1734745ae78dc1a187a4ba8236a9b696b113493f
+ pkgs/applications/misc/mission-center/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/mission-center/default.nix b/pkgs/applications/misc/mission-center/default.nix
+index 32f9d90bd2076..87acab7b3df10 100644
+--- a/pkgs/applications/misc/mission-center/default.nix
++++ b/pkgs/applications/misc/mission-center/default.nix
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+       (rustPlatform.importCargoLock {
+         lockFile = ./Cargo.lock;
+         outputHashes = {
+-         "pathfinder_canvas-0.5.0" = "sha256-k2Sj69hWA0UzRfv91aG1TAygVIuOX3gmipcDbuZxxc8=";
++          "pathfinder_canvas-0.5.0" = "sha256-k2Sj69hWA0UzRfv91aG1TAygVIuOX3gmipcDbuZxxc8=";
+         };
+       })
+       (rustPlatform.importCargoLock {
+@@ -123,5 +123,6 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ GaetanLepage ];
+     platforms = platforms.linux;
++    mainProgram = "missioncenter";
+   };
+ }
