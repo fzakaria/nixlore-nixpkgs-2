@@ -1,41 +1,42 @@
-From: "vercingetorx" <vercingetorx@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Font rendered improperly after switching to unstable
-Date: Tue, 29 Aug 2023 02:53:34 +0000
-Message-ID: <252069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.debugpy: disable process test timeouts
+Date: Tue, 29 Aug 2023 03:00:42 +0000
+Message-ID: <252070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252069
-X-GitHub-Login: vercingetorx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252070
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After changing my channel to unstable and updating (and making no other changes), the text in many apps not longer renders properly. While looking for a solution almost every bug report I came across either blamed the issue on a new high dpi setting (which has since been reverted and removed) and issues with Chromium. I have tried implementing all suggested fixes I found with no change. Furthermore most of my apps are installed as Flatpaks and using Flatpak was supposedly one of the solutions. The font also affects Gimp (a Flatpak) which I'm confident is not Chromium (or Electron?) based, so the issue seems unrelated to those threads.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-update to unstable.
+Disables flaky test timeouts that are likely to fail on low powered / overworked build machines
 
-### Expected behavior
-I expect the text to render properly and be readable.
+Closes #251045
 
-### Screenshots
-![temp](https://github.com/NixOS/nixpkgs/assets/40043405/982a98bf-c3b1-43cc-afd6-b04cb9ef5269)
+## Things done
 
-
-### Additional context
-Add any other context about the problem here.
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.11 (Tapir), 23.11pre519597.a999c1cc0c9e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos"`
- - channels(xioren): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252069
+GitHub: https://github.com/NixOS/nixpkgs/pull/252070
+base-commit: b8856794a4eb47fba5b960601fa70c4bc8ead222
