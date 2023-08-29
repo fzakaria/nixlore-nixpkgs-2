@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "datafoo" <datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.153.0 -> 0.154.0
-Date: Tue, 29 Aug 2023 09:27:49 +0000
-Message-ID: <252105.patch.ab65d8c2dcac@nixpkgs.nixlore.dev>
-In-Reply-To: <252105@nixpkgs.nixlore.dev>
-References: <252105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] sanoid: 2.1.0 -> 2.2.0
+Date: Tue, 29 Aug 2023 09:28:51 +0000
+Message-ID: <252104.c1697086319@nixpkgs.nixlore.dev>
+In-Reply-To: <252104@nixpkgs.nixlore.dev>
+References: <252104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252105/commits/ab65d8c2dcac39c3729727256caa1833451c8434
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252104#issuecomment-1697086319
+X-GitHub-Login: datafoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/eksctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index 1501679661a46..d3472f4dae510 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.153.0";
-+  version = "0.154.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    hash = "sha256-BB2EPkfp8kcCPkRftKTPnMYqAJT6RSeqBhcjseJQMS8=";
-+    hash = "sha256-GPJym+U6wBEJSvDYoXAwgCFqzTvXSVK2i/AN+X1S6Oo=";
-   };
- 
-   vendorHash = "sha256-/aL1mweWPJRjjqzGBcGc7UHcH0ymVANdu2LkpoCTkh0=";
+The [CHANGELIST](https://github.com/jimsalterjrs/sanoid/blob/master/CHANGELIST) seems to only indicate backward-compatible changes.
