@@ -1,27 +1,22 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] parsec-bin: update runtime dependencies
-Date: Tue, 29 Aug 2023 18:21:46 +0000
-Message-ID: <248744.rc1309198789@nixpkgs.nixlore.dev>
-In-Reply-To: <248744.patch.0ed4dff7dd5a@nixpkgs.nixlore.dev>
-References: <248744@nixpkgs.nixlore.dev> <248744.patch.0ed4dff7dd5a@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2023 18:22:46 +0000
+Message-ID: <248744.rc1309199765@nixpkgs.nixlore.dev>
+In-Reply-To: <248744.patch.3b8331a9986b@nixpkgs.nixlore.dev>
+References: <248744@nixpkgs.nixlore.dev> <248744.patch.3b8331a9986b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248744#discussion_r1309198789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248744#discussion_r1309199765
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/parsec/bin.nix b/pkgs/applications/misc/parsec/bin.nix
-> @@ -74,6 +78,16 @@ stdenvNoCC.mkDerivation {
-> [...]
-> +
-> +    autoPatchelf $out/bin
-> +
-> +    runHook postFixup
-> +  '';
-> +
-> +  dontAutoPatchelf = true;
-> +
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34393,6 +34393,7 @@ with pkgs;
+>  
+>    parsec-bin = callPackage ../applications/misc/parsec/bin.nix {
+>      ffmpeg = ffmpeg_4;
+> +    libjpeg8 = libjpeg.override { enableJpeg8 = true; };
 
-Please add a comment why this is necessary. Commit messages are nice but it's better to have this sort of stuff in-code.
+This is used >2 times, we should make this a top-level attribute.
