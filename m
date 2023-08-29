@@ -1,75 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "requaos" <requaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradescope-submit: init at 2.0.2
-Date: Tue, 29 Aug 2023 22:17:02 +0000
-Message-ID: <252220.patch.53fff964c430@nixpkgs.nixlore.dev>
-In-Reply-To: <252220@nixpkgs.nixlore.dev>
-References: <252220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipu6-drivers: unstable-2023-06-02 -> unstable-2023-08-28
+Date: Tue, 29 Aug 2023 22:21:04 +0000
+Message-ID: <252221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252220/commits/53fff964c43094893b1e6449a08e3d68067570b3
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252221
+X-GitHub-Login: requaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nmittu/gradescope-submit
----
- pkgs/tools/misc/gradescope-submit/default.nix | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/tools/misc/gradescope-submit/default.nix
+## Description of changes
 
-diff --git a/pkgs/tools/misc/gradescope-submit/default.nix b/pkgs/tools/misc/gradescope-submit/default.nix
-new file mode 100644
-index 0000000000000..89e7dc89438c8
---- /dev/null
-+++ b/pkgs/tools/misc/gradescope-submit/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, fetchFromGitHub
-+, ocamlPackages
-+}:
-+
-+ocamlPackages.buildDunePackage rec {
-+  pname = "gradescope_submit";
-+  version = "2.0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "nmittu";
-+    repo = "gradescope-submit";
-+    rev = version;
-+    hash = "sha256-BVNXipgw0wz3PRGYvur8jrXZw/6i0fZ+MOZHzXzlFOk=";
-+  };
-+
-+  buildInputs = with ocamlPackages; [
-+    core
-+    core_unix
-+    cohttp
-+    cohttp-lwt-unix
-+    lambdasoup
-+    toml
-+    yojson
-+    lwt_ssl
-+  ];
-+
-+  meta = with lib; {
-+    description = "A small script to submit to Gradescope via GitHub";
-+    homepage = "https://github.com/nmittu/gradescope-submit";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "submit";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f5575dccdfa43..ceebbc3da5f24 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -688,6 +688,8 @@ with pkgs;
- 
-   gpick = callPackage ../tools/misc/gpick { };
- 
-+  gradescope-submit = callPackage ../tools/misc/gradescope-submit { };
-+
-   gridlock = callPackage ../tools/nix/gridlock { };
-   inherit (gridlock) nyarr;
- 
+ipu-psys: Fix compilation with kernels >= 6.5.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252221
+base-commit: e2b42410ec851dca5891981b2a52b9b7fcec72b0
