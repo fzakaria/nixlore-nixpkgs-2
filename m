@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.universal-pathlib: 0.1.1 -> 0.1.2
-Date: Tue, 29 Aug 2023 06:13:32 +0000
-Message-ID: <252043.r1599572489@nixpkgs.nixlore.dev>
-In-Reply-To: <252043@nixpkgs.nixlore.dev>
-References: <252043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: fixup build after vulkan update
+Date: Tue, 29 Aug 2023 06:13:49 +0000
+Message-ID: <251908.c1696831106@nixpkgs.nixlore.dev>
+In-Reply-To: <251908@nixpkgs.nixlore.dev>
+References: <251908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252043#pullrequestreview-1599572489
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251908#issuecomment-1696831106
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Huh, I guess I saw the URL and my brain went "ah yes, fetchpatch".
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Anyway, the PR got merged, so there _is_ a patch we can fetch now.
