@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mkdocstrings-python: 1.5.2 -> 1.6.0
-Date: Tue, 29 Aug 2023 14:03:49 +0000
-Message-ID: <252152.patch.5a354b6ea6f3@nixpkgs.nixlore.dev>
-In-Reply-To: <252152@nixpkgs.nixlore.dev>
-References: <252152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add mainProgram to `xorg.xrandr`
+Date: Tue, 29 Aug 2023 14:04:05 +0000
+Message-ID: <252058.r1600508081@nixpkgs.nixlore.dev>
+In-Reply-To: <252058@nixpkgs.nixlore.dev>
+References: <252058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252152/commits/5a354b6ea6f33d715ade4b2683ed1baae9d38e31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252058#pullrequestreview-1600508081
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mkdocstrings-python/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index ba1b9f4402bb5..df8b47a3e9839 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "1.5.2";
-+  version = "1.6.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-jfwyIx43s/zmIVOTDSIiQ8EYHUEHwRTwEa2SAfWy7HM=";
-+    hash = "sha256-r9zboUvF1IH32d6jQ+nRbzXejlZADt5+YNZ/LdFyULk=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: nagy <nagy@users.noreply.github.com>
