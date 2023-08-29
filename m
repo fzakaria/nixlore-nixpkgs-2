@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-bin: 2.1.65 -> 2.1.66
-Date: Tue, 29 Aug 2023 11:18:19 +0000
-Message-ID: <252090.merged.1693307899@nixpkgs.nixlore.dev>
-In-Reply-To: <252090@nixpkgs.nixlore.dev>
-References: <252090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: 4.4.0 -> 4.5.0
+Date: Tue, 29 Aug 2023 11:19:03 +0000
+Message-ID: <252121.r1600171171@nixpkgs.nixlore.dev>
+In-Reply-To: <252121@nixpkgs.nixlore.dev>
+References: <252121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252090
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252121#pullrequestreview-1600171171
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc91763992ff9cb971c6d22accf4d5e3a79f7aca.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
