@@ -1,52 +1,46 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kubelet assumes containerd
-Date: Tue, 29 Aug 2023 23:11:53 +0000
-Message-ID: <252232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt: 1.9.3 -> 1.9.4
+Date: Tue, 29 Aug 2023 23:17:02 +0000
+Message-ID: <252233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252232
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252233
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. enable the kubelet (`services.kubernetes.kubelet.enable = true;`
-2. disable containerd (`virtualisation.containerd.enable = lib.mkForce false;`)
-3. `systemctl start kubelet`
+change log: https://github.com/sbt/sbt/releases/tag/v1.9.4
 
-### Expected behavior
-The kubelet should not and doesn't have to depend on systemd
+diff: https://github.com/sbt/sbt/compare/v1.9.3...v1.9.4
 
-This [prestart](https://github.com/NixOS/nixpkgs/blob/c540061ac8d72d6e6d99345bd2d590c82b2f58c1/nixos/modules/services/cluster/kubernetes/kubelet.nix#L274) makes calls to containerd causing the unit to fail. You do not need containerd to run the kubelet in fact today we offer the ability to change it with https://search.nixos.org/options?channel=23.05&show=services.kubernetes.kubelet.containerRuntimeEndpoint&from=0&size=50&sort=relevance&type=packages&query=containerrun
+tested starting sbt server, running a scala app, compiling, compiling in watch mode
 
-### Additional context
-Fixes this would require taking into account of logic for a bunch of CRIs it should be optional
+added myself as a maintainer of sbt
 
-### Notify maintainers
+## Things done
 
-@fpletz
-
-I think this should be removed as a whole.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/gd9mmij8iifhldkhjsgbr08i55nm4lsg-nix-info
-copying path '/nix/store/gd9mmij8iifhldkhjsgbr08i55nm4lsg-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.20230825.74e5bdc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252232
+GitHub: https://github.com/NixOS/nixpkgs/pull/252233
+base-commit: 0ebafc300822c01e06c2b2d753b7ae8015d99b98
