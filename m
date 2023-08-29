@@ -1,21 +1,15 @@
-From: "LAURAilway" <LAURAilway@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.18.0 -> 0.19.0
-Date: Tue, 29 Aug 2023 01:24:09 +0000
-Message-ID: <250484.c1696635062@nixpkgs.nixlore.dev>
-In-Reply-To: <250484@nixpkgs.nixlore.dev>
-References: <250484@nixpkgs.nixlore.dev>
+Subject: Re: Call for help: build failure: tensorflow
+Date: Tue, 29 Aug 2023 04:47:16 +0000
+Message-ID: <250245.c1696758839@nixpkgs.nixlore.dev>
+In-Reply-To: <250245@nixpkgs.nixlore.dev>
+References: <250245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250484#issuecomment-1696635062
-X-GitHub-Login: LAURAilway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250245#issuecomment-1696758839
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-
-> The reason I suspect the Electron mismatch is the problem, is that the unofficial AUR package had issues in the past, that were caused by using a different version of Electron to upstream.
-
-Thanks for the suggestion, should be fixed by #252061  
-(and in case anyone was curious, the default electron version was updated to 26 at pretty much the same time the FreeTube update was merged, so during testing, the electron version was still compatible)
+Vulnerabilities: I was just looking at https://github.com/tensorflow/tensorflow/releases (e.g. word "security")
