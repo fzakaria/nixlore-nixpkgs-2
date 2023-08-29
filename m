@@ -1,36 +1,32 @@
-From: "Kiran Ostrolenk" <kiran@ostrolenk.co.uk>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update CardboardTurkey's email and key
-Date: Tue, 29 Aug 2023 20:31:23 +0000
-Message-ID: <252209.patch.18fe320058a7@nixpkgs.nixlore.dev>
-In-Reply-To: <252209@nixpkgs.nixlore.dev>
-References: <252209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs-check-by-name: Remove case-sensitive duplicate path from tree
+Date: Tue, 29 Aug 2023 20:33:37 +0000
+Message-ID: <252210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252209/commits/18fe320058a7ae3e4ca71762e09ccee50239740a
-X-GitHub-Login: CardboardTurkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252210
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7e2f4a9f6494f..bd17587a854bb 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2732,9 +2732,12 @@
-   };
-   CardboardTurkey = {
-     name = "Kiran Ostrolenk";
--    email = "kostrolenk@gmail.com";
-+    email = "kiran@ostrolenk.co.uk";
-     github = "CardboardTurkey";
-     githubId = 34030186;
-+    keys = [{
-+      fingerprint = "8BC7 74E4 A2EC 7507 3B61  A647 0BBB 1C8B 1C36 39EE";
-+    }];
-   };
-   carlosdagos = {
-     email = "m@cdagostino.io";
+The channel updates are [blocked](https://hydra.nixos.org/build/233371356/nixlog/1) because https://github.com/NixOS/nixpkgs/pull/250885 added a case-sensitive duplicate path to the tree:
+
+```
+Files in nixpkgs must not vary only by case
+The offending paths:
+[...]/pkgs/test/nixpkgs-check-by-name/tests/case-sensitive-duplicate-package/pkgs/by-name/fo/foO
+[...]/pkgs/test/nixpkgs-check-by-name/tests/case-sensitive-duplicate-package/pkgs/by-name/fo/foo
+```
+
+This removes the duplicate and generates the file dynamically for the tests instead.
+
+## Things done
+- [x] `nix-build -A tests.nixpkgs-check-by-name` on `x86_64-linux`
+- [x] `nix-build pkgs/top-level/release.nix -A tarball` (up the point where it failed before, doesn't fail anymore there)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252210
+base-commit: 756f3c3dd480d89588f2c3b7321d03aa73eb0bc1
