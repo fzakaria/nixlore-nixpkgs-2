@@ -1,36 +1,43 @@
-From: =?utf-8?q?Andr=C3=A9_Silva?= <andrerfosilva@gmail.com>
+From: "sbancuz" <sbancuz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tidal-hifi: 5.6.0 -> 5.7.0
-Date: Tue, 29 Aug 2023 11:00:39 +0000
-Message-ID: <252119.patch.2bbb18a2ce4b@nixpkgs.nixlore.dev>
-In-Reply-To: <252119@nixpkgs.nixlore.dev>
-References: <252119@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxPlugins.catppuccin: unstable-2023-07-15 -> unstable-2023-08-21
+Date: Tue, 29 Aug 2023 11:01:22 +0000
+Message-ID: <252120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252119/commits/2bbb18a2ce4b59a02d68a73d607fb04c8a2e32b4
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252120
+X-GitHub-Login: sbancuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tidal-hifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
-index 614375d6755cc..2c3b4283a6a17 100644
---- a/pkgs/applications/audio/tidal-hifi/default.nix
-+++ b/pkgs/applications/audio/tidal-hifi/default.nix
-@@ -36,11 +36,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tidal-hifi";
--  version = "5.6.0";
-+  version = "5.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${finalAttrs.version}/tidal-hifi_${finalAttrs.version}_amd64.deb";
--    sha256 = "sha256-HKylyYhbMxYfRRP9irGMTtB497o75M+ryikQHMJWbtU=";
-+    sha256 = "sha256-fA6zXmLfcZJt5/umdY4gdqGdbH3afsaanmK/i+Js5HQ=";
-   };
- 
-   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
+Update version of tmuxPlugins.catppuccin to HEAD.
+The way it's configured completely changed from the current commit, so the configs currently presented on the github page don't work.
+
+Got the hash from `nix-prefetch-git https://github.com/catppuccin/tmux`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252120
+base-commit: 6a2fd5e262c552ad8c6b00b86af0a2d58cb7af0a
