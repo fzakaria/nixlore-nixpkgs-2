@@ -1,43 +1,51 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpsd: enable on darwin
-Date: Tue, 29 Aug 2023 19:35:24 +0000
-Message-ID: <252195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpsd: enable on darwin
+Date: Tue, 29 Aug 2023 19:35:25 +0000
+Message-ID: <252195.patch.c022ff0b502e@nixpkgs.nixlore.dev>
+In-Reply-To: <252195@nixpkgs.nixlore.dev>
+References: <252195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252195/commits/c022ff0b502e8081eaf20772b889d75ce48316f0
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enable on darwin.
-
-https://gitlab.com/gpsd/gpsd/-/blob/master/build.adoc:
-> If your kernel provides the RFC 2783 KPPS (kernel PPS) API, gpsd will use that for extra accuracy. Many Linux distributions have a package called "pps-tools" that will install KPPS support and the timepps.h header file.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252195
-base-commit: a158dd2e67011b0ece4b39224672a2e774cbe050
+ pkgs/servers/gpsd/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/gpsd/default.nix b/pkgs/servers/gpsd/default.nix
+index c254c60d9fede..662c4d530170c 100644
+--- a/pkgs/servers/gpsd/default.nix
++++ b/pkgs/servers/gpsd/default.nix
+@@ -10,7 +10,7 @@
+ , dbus
+ , libusb1
+ , ncurses
+-, pps-tools
++, kppsSupport ? stdenv.isLinux, pps-tools
+ , python3Packages
+ 
+ # optional deps for GUI packages
+@@ -53,8 +53,9 @@ stdenv.mkDerivation rec {
+     dbus
+     libusb1
+     ncurses
+-    pps-tools
+     python3Packages.python
++  ] ++ lib.optionals kppsSupport [
++    pps-tools
+   ] ++ lib.optionals guiSupport [
+     atk
+     dbus-glib
+@@ -135,7 +136,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://gpsd.gitlab.io/gpsd/index.html";
+     changelog = "https://gitlab.com/gpsd/gpsd/-/blob/release-${version}/NEWS";
+     license = licenses.bsd2;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = with maintainers; [ bjornfor rasendubi ];
+   };
+ }
