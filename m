@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] systemd: 253.5 -> 254.3
-Date: Tue, 29 Aug 2023 16:51:01 +0000
-Message-ID: <243242.c1697811980@nixpkgs.nixlore.dev>
-In-Reply-To: <243242@nixpkgs.nixlore.dev>
-References: <243242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 2023.5.1 -> 2023.8.3
+Date: Tue, 29 Aug 2023 17:19:28 +0000
+Message-ID: <243183.c1697848933@nixpkgs.nixlore.dev>
+In-Reply-To: <243183@nixpkgs.nixlore.dev>
+References: <243183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243242#issuecomment-1697811980
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243183#issuecomment-1697848933
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whats the status of this
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2607
