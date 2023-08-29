@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-recording: 0.12.2 -> 0.13.0
-Date: Tue, 29 Aug 2023 10:27:38 +0000
-Message-ID: <252032.merged.1693304858@nixpkgs.nixlore.dev>
-In-Reply-To: <252032@nixpkgs.nixlore.dev>
-References: <252032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-user: call systemd-tmpfiles during activation
+Date: Tue, 29 Aug 2023 10:27:59 +0000
+Message-ID: <251684.r1600030210@nixpkgs.nixlore.dev>
+In-Reply-To: <251684@nixpkgs.nixlore.dev>
+References: <251684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252032
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251684#pullrequestreview-1600030210
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31859592e8b164043d0ef86a50558c6e59ade42a.
+LGTM. Can you extend `nixos/tests/user-activation-scripts.nix` so it also tests for these tmpfiles to be applied?
