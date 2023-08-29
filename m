@@ -1,22 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.openexr: fix build
-Date: Sat, 12 Dec 2026 20:59:29 +0000
-Message-ID: <601430.rc4900600533@nixpkgs.nixlore.dev>
-In-Reply-To: <601430.rc4900531305@nixpkgs.nixlore.dev>
-References: <601430@nixpkgs.nixlore.dev> <601430.rc4900531305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] armcord: 3.2.3 -> 3.2.4
+Date: Tue, 29 Aug 2023 00:10:45 +0000
+Message-ID: <252056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601430#discussion_r4900600533
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252056
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openexr/default.nix b/pkgs/development/python-modules/openexr/default.nix
-> @@ -16,9 +16,9 @@ buildPythonPackage {
->    inherit (pkgs.openexr) version src;
->    pyproject = true;
->  
-> +  # for some reason pythonRelaxDeps has no effect
+Bot-based backport to `release-23.05`, triggered by a label in #251924.
 
-thank you
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252056
+base-commit: c540061ac8d72d6e6d99345bd2d590c82b2f58c1
