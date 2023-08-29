@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmagent: 1.91.3 -> 1.93.0
-Date: Tue, 29 Aug 2023 21:54:43 +0000
-Message-ID: <249367.merged.1693346083@nixpkgs.nixlore.dev>
-In-Reply-To: <249367@nixpkgs.nixlore.dev>
-References: <249367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weave-gitops: 0.28.0 -> 0.29.0
+Date: Tue, 29 Aug 2023 21:56:05 +0000
+Message-ID: <249349.merged.1693346165@nixpkgs.nixlore.dev>
+In-Reply-To: <249349@nixpkgs.nixlore.dev>
+References: <249349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249349
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ba62fd189d2b8e3327a52f9ee027d0a35315454.
+Merged into master as 458ee36edd1cfbdfdf22351d8fb11e68817360ba.
