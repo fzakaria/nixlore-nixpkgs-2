@@ -1,15 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] [RFC 140] Simple package paths, part 1a: Checking tool
-Date: Tue, 29 Aug 2023 19:54:53 +0000
-Message-ID: <252154.c1698043773@nixpkgs.nixlore.dev>
-In-Reply-To: <252154@nixpkgs.nixlore.dev>
-References: <252154@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsMusl.ghostscript
+Date: Tue, 29 Aug 2023 19:56:01 +0000
+Message-ID: <252149.c1698045117@nixpkgs.nixlore.dev>
+In-Reply-To: <252149@nixpkgs.nixlore.dev>
+References: <252149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252154#issuecomment-1698043773
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252149#issuecomment-1698045117
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cannot be merged like this just yet: https://github.com/NixOS/nixpkgs/pull/250885#issuecomment-1698043407
+My theory here is that the
+
+```
+#define sprintf sprintf
+```
+
+in `mkromfs.c` is being undefined by the bank of `#undef`s in fortify-headers' `stdio.h` before the `DO_NOT_USE_SPRINTF` at the end of ghostscript's `stdio_.h` is reached.
+
+fortify-headers is presumably doing the `#undef`s to avoid being misdirected in its function hijacking. The solution might be to instead find a way of stashing and restoring any such definitions after the fortified functions.
+
+What ghostscript are trying to achieve using their shenanigans god knows.
