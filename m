@@ -1,43 +1,38 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.3.6 -> 1.4.0
-Date: Tue, 29 Aug 2023 13:56:15 +0000
-Message-ID: <252150.patch.0fd29ad676b8@nixpkgs.nixlore.dev>
-In-Reply-To: <252150@nixpkgs.nixlore.dev>
-References: <252150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage: 0.8.2 -> 0.8.3
+Date: Tue, 29 Aug 2023 14:00:49 +0000
+Message-ID: <252142.c1697503980@nixpkgs.nixlore.dev>
+In-Reply-To: <252142@nixpkgs.nixlore.dev>
+References: <252142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252150/commits/0fd29ad676b88eeeb845b2c616702df11255610c
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252142#issuecomment-1697503980
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SagerNet/sing-box/compare/v1.3.6...v1.4.0
----
- pkgs/tools/networking/sing-box/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Technically unreleated to this bump, but pretty important nonetheless:
+Could you please fix the typo in https://github.com/NixOS/nixpkgs/blob/812ccee781267a7bcf8cbd04268e1664b31a5cd6/pkgs/tools/filesystems/garage/default.nix#L60
 
-diff --git a/pkgs/tools/networking/sing-box/default.nix b/pkgs/tools/networking/sing-box/default.nix
-index 3acc4acc64ef1..db1541eac1cd8 100644
---- a/pkgs/tools/networking/sing-box/default.nix
-+++ b/pkgs/tools/networking/sing-box/default.nix
-@@ -11,16 +11,16 @@
+so ofborg runs the VM tests without manually writing
+
+@ofborg test garage
+
+```patch
+diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
+index b6dbe2e89846..df47d8194377 100644
+--- a/pkgs/tools/filesystems/garage/default.nix
++++ b/pkgs/tools/filesystems/garage/default.nix
+@@ -57,7 +57,7 @@ let
+       "sqlite"
+     ]);
  
- buildGoModule rec {
-   pname = "sing-box";
--  version = "1.3.6";
-+  version = "1.4.0";
+-    passthru = nixosTests.garage;
++    passthru.tests = nixosTests.garage;
  
-   src = fetchFromGitHub {
-     owner = "SagerNet";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-iVoouUEZ3dMv3sD7eljltsWrdhAn9L+YtG1bbB5YuPM=";
-+    hash = "sha256-i6Cpb4NQNsyIrMOihWYdR37BkSouSCWi3nxMnbODnZU=";
-   };
- 
--  vendorHash = "sha256-4Rr/ILnDLJ4x0uSDOzTX2cjT3kaIApLOCo2NEOzGoyA=";
-+  vendorHash = "sha256-6Mx8kdZL7EguQoh1upuu6wGZckczDoGmRjOFCpv756s=";
- 
-   tags = [
-     "with_quic"
+     meta = {
+       description = "S3-compatible object store for small self-hosted geo-distributed deployments";
+```
+
+Thanks!
