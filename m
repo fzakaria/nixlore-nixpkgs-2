@@ -1,42 +1,107 @@
-From: "SirYwell" <SirYwell@users.noreply.github.com>
+From: "SirYwell" <hannesgreule@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openjdk: remove explicit flag to include ZGC
-Date: Tue, 29 Aug 2023 17:45:55 +0000
-Message-ID: <252181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openjdk: remove explicit flag to include ZGC Since Java 15, ZGC is a default JVM feature and therefore does not need to be enabled explicitly. The platforms it is available on automatically include it, rendering the explicit flag obsolete.
+Date: Tue, 29 Aug 2023 17:45:56 +0000
+Message-ID: <252181.patch.57ea59893aa6@nixpkgs.nixlore.dev>
+In-Reply-To: <252181@nixpkgs.nixlore.dev>
+References: <252181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252181/commits/57ea59893aa6a80a7af41fc3e6eb4084a7766047
 X-GitHub-Login: SirYwell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since Java 15, ZGC is a default JVM feature and therefore does not need to be enabled explicitly. The platforms it is available on automatically include it, rendering the explicit flag obsolete.
-
-The flag was originally introduced by https://github.com/NixOS/nixpkgs/commit/162914742327002d49bd1dde424d399842ff7b5f but ZGC is not an experimental feature anymore since Java 15.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252181
-base-commit: 87b3213884370260281c18550b53d5eca559353b
+ pkgs/development/compilers/openjdk/15.nix | 3 +--
+ pkgs/development/compilers/openjdk/16.nix | 3 +--
+ pkgs/development/compilers/openjdk/17.nix | 3 +--
+ pkgs/development/compilers/openjdk/18.nix | 3 +--
+ pkgs/development/compilers/openjdk/19.nix | 3 +--
+ pkgs/development/compilers/openjdk/20.nix | 3 +--
+ 6 files changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
+index 54bce680a1888..c20a7579f02ce 100644
+--- a/pkgs/development/compilers/openjdk/15.nix
++++ b/pkgs/development/compilers/openjdk/15.nix
+@@ -77,8 +77,7 @@ let
+       "--with-zlib=system"
+       "--with-lcms=system"
+       "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
++    ] ++ lib.optional headless "--enable-headless-only"
+       ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+ 
+     separateDebugInfo = true;
+diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
+index 802449e4027ff..507dff5088949 100644
+--- a/pkgs/development/compilers/openjdk/16.nix
++++ b/pkgs/development/compilers/openjdk/16.nix
+@@ -81,8 +81,7 @@ let
+       "--with-zlib=system"
+       "--with-lcms=system"
+       "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
++    ] ++ lib.optional headless "--enable-headless-only"
+       ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+ 
+     separateDebugInfo = true;
+diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
+index 9aa952156d291..d2c71683c9bfe 100644
+--- a/pkgs/development/compilers/openjdk/17.nix
++++ b/pkgs/development/compilers/openjdk/17.nix
+@@ -98,8 +98,7 @@ let
+       "--with-zlib=system"
+       "--with-lcms=system"
+       "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
++    ] ++ lib.optional headless "--enable-headless-only"
+       ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+ 
+     separateDebugInfo = true;
+diff --git a/pkgs/development/compilers/openjdk/18.nix b/pkgs/development/compilers/openjdk/18.nix
+index 48d68f7b071fd..5513548891734 100644
+--- a/pkgs/development/compilers/openjdk/18.nix
++++ b/pkgs/development/compilers/openjdk/18.nix
+@@ -88,8 +88,7 @@ let
+       "--with-zlib=system"
+       "--with-lcms=system"
+       "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
++    ] ++ lib.optional headless "--enable-headless-only"
+       ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+ 
+     separateDebugInfo = true;
+diff --git a/pkgs/development/compilers/openjdk/19.nix b/pkgs/development/compilers/openjdk/19.nix
+index 214831a3d5692..51fd0d8eb533f 100644
+--- a/pkgs/development/compilers/openjdk/19.nix
++++ b/pkgs/development/compilers/openjdk/19.nix
+@@ -98,8 +98,7 @@ let
+       "--with-zlib=system"
+       "--with-lcms=system"
+       "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
++    ] ++ lib.optional headless "--enable-headless-only"
+       ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+ 
+     separateDebugInfo = true;
+diff --git a/pkgs/development/compilers/openjdk/20.nix b/pkgs/development/compilers/openjdk/20.nix
+index 105a1cc7b35d0..2be834a27b58e 100644
+--- a/pkgs/development/compilers/openjdk/20.nix
++++ b/pkgs/development/compilers/openjdk/20.nix
+@@ -98,8 +98,7 @@ let
+       "--with-zlib=system"
+       "--with-lcms=system"
+       "--with-stdc++lib=dynamic"
+-    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
+-      ++ lib.optional headless "--enable-headless-only"
++    ] ++ lib.optional headless "--enable-headless-only"
+       ++ lib.optional (!headless && enableJavaFX) "--with-import-modules=${openjfx}";
+ 
+     separateDebugInfo = true;
