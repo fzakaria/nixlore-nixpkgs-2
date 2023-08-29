@@ -1,15 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: quarto for darwin
-Date: Tue, 29 Aug 2023 09:02:26 +0000
-Message-ID: <251957.c1697047124@nixpkgs.nixlore.dev>
-In-Reply-To: <251957@nixpkgs.nixlore.dev>
-References: <251957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shuttle: 0.24.0 -> 0.25.1
+Date: Tue, 29 Aug 2023 09:06:40 +0000
+Message-ID: <251968.merged.1693300000@nixpkgs.nixlore.dev>
+In-Reply-To: <251968@nixpkgs.nixlore.dev>
+References: <251968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251957#issuecomment-1697047124
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251968
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's cool, thanks! But did you link to the correct expression? The one you linked to seems to download the linux binary?
+Merged into master as 90542110d6bdf7c155c25c9d187fe8af8b642c0e.
