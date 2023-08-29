@@ -1,27 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: fixup build after vulkan update
-Date: Tue, 29 Aug 2023 06:29:40 +0000
-Message-ID: <251908.c1696846378@nixpkgs.nixlore.dev>
-In-Reply-To: <251908@nixpkgs.nixlore.dev>
-References: <251908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.31.34 -> 1.31.36
+Date: Tue, 29 Aug 2023 06:33:33 +0000
+Message-ID: <252049.c1696850341@nixpkgs.nixlore.dev>
+In-Reply-To: <252049@nixpkgs.nixlore.dev>
+References: <252049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251908#issuecomment-1696846378
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252049#issuecomment-1696850341
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not up to resolving that
-```
-       > patching file lib/ivis_opengl/gfx_api_vk.cpp
-       > Hunk #2 succeeded at 527 (offset -28 lines).
-       > Hunk #3 succeeded at 1546 (offset -220 lines).
-       > Hunk #4 succeeded at 1610 with fuzz 1 (offset -220 lines).
-       > Hunk #5 succeeded at 1743 (offset -229 lines).
-       > Hunk #6 FAILED at 2026.
-       > Hunk #7 FAILED at 2245.
-       > Hunk #8 FAILED at 2362.
-       > 3 out of 8 hunks FAILED -- saving rejects to file lib/ivis_opengl/gfx_api_vk.cpp.rej
-       For full logs, run 'nix log /nix/store/v4qikgp2cznrlrsg242agq1wrgzh3zcx-warzone2100-4.3.5.drv'.
-```
+Result of `nixpkgs-review pr 252049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
