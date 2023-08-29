@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document how to work around dynamic linking problems caused by glibc updates
-Date: Wed, 02 Aug 2023 19:01:27 +0000
-Message-ID: <170897.c1662806168@nixpkgs.nixlore.dev>
-In-Reply-To: <170897@nixpkgs.nixlore.dev>
-References: <170897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyrus: init at 3.4.3
+Date: Tue, 29 Aug 2023 22:40:11 +0000
+Message-ID: <170919.rc1309418928@nixpkgs.nixlore.dev>
+In-Reply-To: <170919.patch.4fab29665b72@nixpkgs.nixlore.dev>
+References: <170919@nixpkgs.nixlore.dev> <170919.patch.4fab29665b72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170897#issuecomment-1662806168
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170919#discussion_r1309418928
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/wslay/default.nix b/pkgs/development/libraries/wslay/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, lib, fetchurl, cunit }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "wslay";
+> +  version = "1.1.1";
+> +
+> +  src = fetchurl {
 
-https://discourse.nixos.org/t/buildfhsuserenv-creates-a-small-root-directory/31220/1
+Why not `fetchFromGitHub`?
