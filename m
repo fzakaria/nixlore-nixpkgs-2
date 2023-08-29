@@ -1,39 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mypy-boto3-ebs: 1.28.16 -> 1.28.36
-Date: Tue, 29 Aug 2023 17:38:48 +0000
-Message-ID: <252180.patch.9e22464adb45@nixpkgs.nixlore.dev>
-In-Reply-To: <252180@nixpkgs.nixlore.dev>
-References: <252180@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_ocamlPackages.tcpip:_7.1.2_=E2=86=92_8.0.0;_mir?= =?utf-8?q?age-nat:_3.0.1_=E2=86=92_3.0.2?=
+Date: Tue, 29 Aug 2023 17:39:58 +0000
+Message-ID: <252083.r1600968880@nixpkgs.nixlore.dev>
+In-Reply-To: <252083@nixpkgs.nixlore.dev>
+References: <252083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252180/commits/9e22464adb4543a2b965cce930630ecae79a3cec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252083#pullrequestreview-1600968880
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3-ebs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-ebs/default.nix b/pkgs/development/python-modules/mypy-boto3-ebs/default.nix
-index 56734b6a9d526..8b22c42f0f7bb 100644
---- a/pkgs/development/python-modules/mypy-boto3-ebs/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-ebs/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-ebs";
--  version = "1.28.16";
-+  version = "1.28.36";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PJkVweQPGGR3NwCpg/O+Cs822XU6awMfUL6wWwT6e0w=";
-+    hash = "sha256-w9OLKJAn9UBnA7x+uedhplSV8plZRYlBpviU9Gv1Ny8=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
