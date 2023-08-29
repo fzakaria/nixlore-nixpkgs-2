@@ -1,40 +1,41 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] firefox-{,bin-}unwrapped: 116.0.3 -> 117.0; firefox-esr-102-unwrapped: 102.14.0esr -> 102.15.0esr; firefox-esr-115-unwrapped: 115.1.0esr -> 115.2.0esr
-Date: Tue, 29 Aug 2023 11:35:53 +0000
-Message-ID: <252124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] firefox-unwrapped: 116.0.3 -> 117.0
+Date: Tue, 29 Aug 2023 11:35:54 +0000
+Message-ID: <252124.patch.c6cf5414b6ba@nixpkgs.nixlore.dev>
+In-Reply-To: <252124@nixpkgs.nixlore.dev>
+References: <252124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252124/commits/c6cf5414b6ba51c6ca62f6ee84f89c0037951b0d
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.mozilla.org/en-US/firefox/117.0/releasenotes/
+https://www.mozilla.org/en-US/security/advisories/mfsa2023-34/
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: CVE-2023-4573, CVE-2023-4574, CVE-2023-4575, CVE-2023-4577,
+       CVE-2023-4578, CVE-2023-4579, CVE-2023-4580, CVE-2023-4582,
+       CVE-2023-4583, CVE-2023-4584, CVE-2023-4585
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252124
-base-commit: 812ccee781267a7bcf8cbd04268e1664b31a5cd6
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index b43aaf450e551..bac852b7bc815 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "116.0.3";
++    version = "117.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "194c50e9ba5a918c37fbef8cd72ffb98e5e9f51955d8172b6666a758b5f20777ca0a7f79dff0328305fb6dafefb102ab002e326f47d0965a4dc6d3e9287c42b9";
++      sha512 = "4d2afa9bac9d0724fb3568f77a8103d75e90635802f47f2023127de07d70ff145fb0c19e6a4fd37bfe93a7bbb1ec506955c0d4fe3b07057561ebea82b8d6c8d2";
+     };
+ 
+     meta = {
