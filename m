@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-dns: 3.2.9 -> 3.3.0
-Date: Tue, 29 Aug 2023 11:21:17 +0000
-Message-ID: <251969.c1697251802@nixpkgs.nixlore.dev>
-In-Reply-To: <251969@nixpkgs.nixlore.dev>
-References: <251969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmctl: init at 1.93.1
+Date: Tue, 29 Aug 2023 11:22:17 +0000
+Message-ID: <251953.rc1308667674@nixpkgs.nixlore.dev>
+In-Reply-To: <251953.rc1308576403@nixpkgs.nixlore.dev>
+References: <251953@nixpkgs.nixlore.dev> <251953.rc1308576403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251969#issuecomment-1697251802
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251953#discussion_r1308667674
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-3.2 branch remains supported upstream, roughly for another year, so I think it's best to keep `release-23.05` on 3.2.x
+> diff --git a/pkgs/servers/monitoring/vmctl/default.nix b/pkgs/servers/monitoring/vmctl/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  subPackages = ["app/vmctl"];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/VictoriaMetrics/VictoriaMetrics/tree/master/app/vmctl";
+> +    description = "VictoriaMetrics command-line tool";
+> +    license = licenses.asl20;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [nullx76];
+
+I wouldn't mind being co-maintainer, but I do think it's nice if @viktornordling also lists themselves as a maintainer.
