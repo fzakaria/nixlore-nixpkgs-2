@@ -1,20 +1,29 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tpm_crb: probe of MSFT0101:00 failed with error 378
-Date: Mon, 28 Aug 2023 22:03:33 +0000
-Message-ID: <250166.c1696488999@nixpkgs.nixlore.dev>
-In-Reply-To: <250166@nixpkgs.nixlore.dev>
-References: <250166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percollate: init at 4.0.2
+Date: Tue, 29 Aug 2023 00:27:18 +0000
+Message-ID: <250471.rc1308076382@nixpkgs.nixlore.dev>
+In-Reply-To: <250471.rc1305907754@nixpkgs.nixlore.dev>
+References: <250471@nixpkgs.nixlore.dev> <250471.rc1305907754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250166#issuecomment-1696488999
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250471#discussion_r1308076382
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of curiosity, what hardware is everyone using? I thought this was causing my boot failure on my XPS 9560, but it turns out it was a different kernel bug causing boot to fail.
-My specs:
-XPS 9560
-i7-7700HQ
+> diff --git a/pkgs/tools/text/percollate/default.nix b/pkgs/tools/text/percollate/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A command-line tool to turn web pages into readable PDF, EPUB, HTML, or Markdown docs";
+> +    homepage = "https://github.com/danburzo/percollate";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.austinbutler ];
+> +    meta.mainProgram = "percollate";
 
-Not quite sure atm how to get TPM model.
+:man_facepalming: 
+
+Sorry, fixed.
