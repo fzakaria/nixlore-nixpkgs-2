@@ -1,25 +1,49 @@
-From: "Cerclique" <Cerclique@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pytest-spec
-Date: Tue, 29 Aug 2023 21:29:51 +0000
-Message-ID: <252217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.openusd: init at 23.11
+Date: Tue, 29 Aug 2023 21:33:30 +0000
+Message-ID: <252218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252217
-X-GitHub-Login: Cerclique
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252218
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-Library pytest-spec is a pytest plugin to display test execution output like a SPECIFICATION.
+Closes #250542
 
-**Metadata**
-
-* homepage URL: https://pypi.org/project/pytest-spec/3.2.0/
-* source URL: https://github.com/pchomik/pytest-spec
-* license: GPL-2.0
-* platforms: unix, linux, darwin, ...
+This PR adds [OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252217
+
+Technically, this library depends on pyside6-tools, which shares a repository with [pyside6](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/development/python-modules/pyside6/default.nix#L73) and [shiboken6](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/development/python-modules/shiboken6/default.nix#L60). However, whether I built it the same way as those 2 or was following the [arch PKGBUILD](https://gitlab.archlinux.org/archlinux/packaging/packages/pyside6/-/blob/main/PKGBUILD?ref_type=heads) directly, I didn't get the correct `pyside6-uic` binary out, and for all that it's used here, investigating further didn't seem worth the effort.
+Ideally, that would be packaged properly in the future and used here for the build.
+
+I have not checked all the resulting binaries, but I have checked a couple including `usdview` and `usdcat`, I have tried using it as a library from C++, and I have tried using the python bindings.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252218
+base-commit: 6fc4c1c40c98de86565acdb3fe43c6ba3efb3115
