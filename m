@@ -1,31 +1,35 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdlib: 1.8.10 -> 1.8.16
-Date: Tue, 29 Aug 2023 01:28:51 +0000
-Message-ID: <251865.c1696637892@nixpkgs.nixlore.dev>
-In-Reply-To: <251865@nixpkgs.nixlore.dev>
-References: <251865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termimage: init at 1.2.1
+Date: Tue, 29 Aug 2023 01:48:48 +0000
+Message-ID: <251971.rc1308111917@nixpkgs.nixlore.dev>
+In-Reply-To: <251971.patch.1e333d29f603@nixpkgs.nixlore.dev>
+References: <251971@nixpkgs.nixlore.dev> <251971.patch.1e333d29f603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251865#issuecomment-1696637892
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251971#discussion_r1308111917
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-  1 package marked as broken and skipped:
+> diff --git a/pkgs/tools/graphics/termimage/default.nix b/pkgs/tools/graphics/termimage/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-1FOPe466GqQfiIpsQT9DJn+FupI2vy9b4+7p31ceY6M=";
+> +  };
+> +
+> +  cargoHash = "sha256-Up6wvkZJ4yLrXp/2sEAv5RqGbhLOQPNHO2vEy2Vhy+E=";
+> +
 
-- pidginPackages.tdlib-purple
+Would you mind adding the following to install its manpage?
+```nix
+  nativeBuildInputs = [ ronn installShellFiles ];
 
-  11 packages built:
-
-- emacsPackages.telega
-- haskellPackages.tdlib
-- haskellPackages.tdlib.doc
-- python310Packages.python-telegram
-- python310Packages.python-telegram.dist
-- python311Packages.python-telegram
-- python311Packages.python-telegram.dist
-- tdlib
-- tests.pkg-config.defaultPkgConfigPackages.tdjson
-- tg
-- tg.dist
+  postInstall = ''
+    ronn --roff --organization="termimage developers" termimage.md
+    installManPage termimage.1
+  '';
+```
