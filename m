@@ -1,15 +1,35 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.scikit-bio: 0.5.8 -> 0.5.9
-Date: Tue, 29 Aug 2023 03:47:41 +0000
-Message-ID: <252059.c1696723929@nixpkgs.nixlore.dev>
-In-Reply-To: <252059@nixpkgs.nixlore.dev>
-References: <252059@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsMusl.python3.pkgs.pybind11
+Date: Tue, 29 Aug 2023 03:59:02 +0000
+Message-ID: <252074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252059#issuecomment-1696723929
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252074
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked some questions in https://github.com/biocore/scikit-bio/issues/1875.
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. build pkgsMusl.python3.pkgs.pybind11
+
+### Build log
+
+https://termbin.com/2c8l
+
+### Additional context
+
+#219421 
+
+### Notify maintainers
+
+@risicle @trofi who participated on the aforementioned PR
+
+### Metadata
+
+nixos/staging-next b2d394728d277edf13629af7fb3c168e2fc212f9 with or without #251768 cherry-picked on top
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252074
