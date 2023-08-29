@@ -1,41 +1,58 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "Dominik Schrempf" <dominik.schrempf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimiv-qt: fix wayland and mainProgram
-Date: Tue, 29 Aug 2023 06:44:41 +0000
-Message-ID: <252088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimiv-qt: fix wayland and mainProgram
+Date: Tue, 29 Aug 2023 06:44:42 +0000
+Message-ID: <252088.patch.6a45e41567bd@nixpkgs.nixlore.dev>
+In-Reply-To: <252088@nixpkgs.nixlore.dev>
+References: <252088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252088/commits/6a45e41567bdc27e8f3f44d830280c7cd71984db
 X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes `vimiv-qt` on Wayland. Also adds the correct `mainProgram` (`vimiv`).
-
-Supersedes and closes #243299.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252088
-base-commit: e8083f3021054cdba15876fd26b6e0b417dc3395
+ pkgs/applications/graphics/vimiv-qt/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/vimiv-qt/default.nix b/pkgs/applications/graphics/vimiv-qt/default.nix
+index 1b0b2a1516f0b..1c2dd7c95c37d 100644
+--- a/pkgs/applications/graphics/vimiv-qt/default.nix
++++ b/pkgs/applications/graphics/vimiv-qt/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , python3
+ , qt5
++, stdenv
+ , installShellFiles
+ }:
+ 
+@@ -18,7 +19,9 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   nativeBuildInputs = [ installShellFiles qt5.wrapQtAppsHook python3.pkgs.setuptools ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [ pyqt5 py3exiv2 qt5.qtsvg ];
++  propagatedBuildInputs = with python3.pkgs; [ pyqt5 py3exiv2 ];
++
++  buildInputs = [ qt5.qtsvg ] ++ lib.optionals stdenv.isLinux [ qt5.qtwayland ];
+ 
+   postInstall = ''
+     install -Dm644 misc/vimiv.desktop $out/share/applications/vimiv.desktop
+@@ -35,7 +38,7 @@ python3.pkgs.buildPythonApplication rec {
+   # Vimiv has to be wrapped manually because it is a non-ELF executable.
+   dontWrapQtApps = true;
+   preFixup = ''
+-      wrapQtApp $out/bin/vimiv
++    wrapQtApp $out/bin/vimiv
+   '';
+ 
+   meta = with lib; {
+@@ -43,6 +46,7 @@ python3.pkgs.buildPythonApplication rec {
+     license = licenses.gpl3Plus;
+     homepage = "https://github.com/karlch/vimiv-qt";
+     maintainers = with maintainers; [ dschrempf ];
++    mainProgram = "vimiv";
+     platforms = platforms.all;
+   };
+ }
