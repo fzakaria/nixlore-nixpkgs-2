@@ -1,17 +1,27 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add firstboot and sysusers
-Date: Tue, 29 Aug 2023 12:22:21 +0000
-Message-ID: <251981.r1600280871@nixpkgs.nixlore.dev>
-In-Reply-To: <251981@nixpkgs.nixlore.dev>
-References: <251981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmctl: init at 1.93.1
+Date: Tue, 29 Aug 2023 12:24:33 +0000
+Message-ID: <251953.rc1308737897@nixpkgs.nixlore.dev>
+In-Reply-To: <251953.rc1308576403@nixpkgs.nixlore.dev>
+References: <251953@nixpkgs.nixlore.dev> <251953.rc1308576403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251981#pullrequestreview-1600280871
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251953#discussion_r1308737897
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/monitoring/vmctl/default.nix b/pkgs/servers/monitoring/vmctl/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  subPackages = ["app/vmctl"];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/VictoriaMetrics/VictoriaMetrics/tree/master/app/vmctl";
+> +    description = "VictoriaMetrics command-line tool";
+> +    license = licenses.asl20;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [nullx76];
 
-Reviewed-by: MinerSebas <MinerSebas@users.noreply.github.com>
+I think you might still also need to add yourself to here: https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix because I could not quickly find you
