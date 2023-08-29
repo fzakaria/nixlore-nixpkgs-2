@@ -1,12 +1,12 @@
 From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pytimeparse2: init at 1.7.1 python3Packages.mysql-connector: 8.0.29 -> 8.0.33 sqlite3-to-mysql: 1.4.19 -> 2.0.3
-Date: Tue, 29 Aug 2023 14:14:11 +0000
-Message-ID: <252135.rc1308891288@nixpkgs.nixlore.dev>
-In-Reply-To: <252135.patch.afabeca0a9d2@nixpkgs.nixlore.dev>
-References: <252135@nixpkgs.nixlore.dev> <252135.patch.afabeca0a9d2@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2023 14:14:54 +0000
+Message-ID: <252135.rc1308894002@nixpkgs.nixlore.dev>
+In-Reply-To: <252135.rc1308891288@nixpkgs.nixlore.dev>
+References: <252135@nixpkgs.nixlore.dev> <252135.rc1308891288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252135#discussion_r1308891288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252135#discussion_r1308894002
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >      # 10.12. The patch reverts
 >      # https://github.com/mysql/mysql-connector-python/commit/d1e89fd3d7391084cdf35b0806cb5d2a4b413654
 
-This comment is now not valid anymore. Can you describe how you came up with the new patch?
+Ah... apologies, the comment is probably still right.
