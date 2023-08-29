@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.universal-pathlib: 0.1.1 -> 0.1.2
-Date: Tue, 29 Aug 2023 06:56:41 +0000
-Message-ID: <252043.merged.1693292201@nixpkgs.nixlore.dev>
-In-Reply-To: <252043@nixpkgs.nixlore.dev>
-References: <252043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpy: use pytestCheckHook & disable failing tests
+Date: Tue, 29 Aug 2023 06:57:00 +0000
+Message-ID: <251923.rc1308296913@nixpkgs.nixlore.dev>
+In-Reply-To: <251923.rc1308152134@nixpkgs.nixlore.dev>
+References: <251923@nixpkgs.nixlore.dev> <251923.rc1308152134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252043
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251923#discussion_r1308296913
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a49d59483695e5d68034e67fd40eb174e5d79490.
+> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+> @@ -101,19 +101,40 @@ in buildPythonPackage rec {
+> [...]
+>    checkPhase = ''
+>      runHook preCheck
+>      pushd "$out"
+> -    ${python.interpreter} -c 'import numpy, sys; sys.exit(numpy.test("fast", verbose=10) is False)'
+> +    pytestCheckPhase
+>      popd
+>      runHook postCheck
+>    '';
+
+Done
