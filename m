@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nncp: add caller and daemon services
-Date: Tue, 29 Aug 2023 20:31:20 +0000
-Message-ID: <249175.merged.1693341080@nixpkgs.nixlore.dev>
-In-Reply-To: <249175@nixpkgs.nixlore.dev>
-References: <249175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmagent: 1.91.3 -> 1.93.0
+Date: Tue, 29 Aug 2023 21:54:43 +0000
+Message-ID: <249367.merged.1693346083@nixpkgs.nixlore.dev>
+In-Reply-To: <249367@nixpkgs.nixlore.dev>
+References: <249367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249175
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249367
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55c8f51af5edeaa4d568df15e206601d233e8d33.
+Merged into master as 7ba62fd189d2b8e3327a52f9ee027d0a35315454.
