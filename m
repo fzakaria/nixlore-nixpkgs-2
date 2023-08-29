@@ -1,38 +1,55 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radarr: add aarch64-darwin support
-Date: Tue, 29 Aug 2023 18:53:34 +0000
-Message-ID: <252188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radarr: add aarch64-darwin support
+Date: Tue, 29 Aug 2023 18:53:35 +0000
+Message-ID: <252188.patch.c8d175fa412b@nixpkgs.nixlore.dev>
+In-Reply-To: <252188@nixpkgs.nixlore.dev>
+References: <252188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252188/commits/c8d175fa412bf83afa36a16bb398f18e099fd0ca
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252188
-base-commit: ba29c65bfb5b97e2f6dad4f73f315305ff01f781
+ pkgs/servers/radarr/default.nix | 4 +++-
+ pkgs/servers/radarr/update.sh   | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/radarr/default.nix b/pkgs/servers/radarr/default.nix
+index 1c93b50a1a1a6..2338ef950842d 100644
+--- a/pkgs/servers/radarr/default.nix
++++ b/pkgs/servers/radarr/default.nix
+@@ -6,12 +6,14 @@ let
+     x86_64-linux = "x64";
+     aarch64-linux = "arm64";
+     x86_64-darwin = "x64";
++    aarch64-darwin = "arm64";
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   hash = {
+     x64-linux_hash = "sha256-Y08mLq/lpWqwcffPczL+ntS7CWLmOgz9irfbhIKbL5A=";
+     arm64-linux_hash = "sha256-gswwyq9ZIObwrcs6PABhcN4saF8VDQHLpP2trAnVSck=";
+     x64-osx_hash = "sha256-MxlUQLXiCg02AMTYsAWrM4l3IfgCRIPoU0cgwT8S98g=";
++    arm64-osx_hash = "sha256-mZqP5hCJqSBY7BDooa+FGi6cdEey9DqVMV8fhp9/2IM=";
+   }."${arch}-${os}_hash";
+ 
+ in stdenv.mkDerivation rec {
+@@ -50,6 +52,6 @@ in stdenv.mkDerivation rec {
+     changelog = "https://github.com/Radarr/Radarr/releases/tag/v${version}";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ edwtjo purcell ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
+   };
+ }
+diff --git a/pkgs/servers/radarr/update.sh b/pkgs/servers/radarr/update.sh
+index ce64b6df429b6..6b94d66959b68 100755
+--- a/pkgs/servers/radarr/update.sh
++++ b/pkgs/servers/radarr/update.sh
+@@ -40,3 +40,4 @@ updateVersion $latestVersion
+ updateHash $latestVersion x64 linux
+ updateHash $latestVersion arm64 linux
+ updateHash $latestVersion x64 osx
++updateHash $latestVersion arm64 osx
