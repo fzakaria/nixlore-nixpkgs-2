@@ -1,77 +1,46 @@
-From: "ajs124" <git@ajs124.de>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tt-rss: fix and significantly simplify database setup
-Date: Tue, 29 Aug 2023 22:46:20 +0000
-Message-ID: <252228.patch.76ce72ea508c@nixpkgs.nixlore.dev>
-In-Reply-To: <252228@nixpkgs.nixlore.dev>
-References: <252228@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.27.4 -> 1.28.1
+Date: Tue, 29 Aug 2023 22:52:28 +0000
+Message-ID: <252229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252228/commits/76ce72ea508c8cd9d18f75ca1cddabef7cc18fca
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252229
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the schema files referenced in the current preStart are empty.
-other ones exist, but don't apply cleanly either.
-calling update.php with --update-schema works for initial setup and
-updates. if the database schema is already up to date, it's idempotent.
----
- nixos/modules/services/web-apps/tt-rss.nix | 44 ++--------------------
- 1 file changed, 3 insertions(+), 41 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
-index 3102e6a469536..592ab253f7daf 100644
---- a/nixos/modules/services/web-apps/tt-rss.nix
-+++ b/nixos/modules/services/web-apps/tt-rss.nix
-@@ -595,47 +595,9 @@ let
-       tt-rss = {
-         description = "Tiny Tiny RSS feeds update daemon";
- 
--        preStart = let
--          callSql = e:
--              if cfg.database.type == "pgsql" then ''
--                  ${optionalString (cfg.database.password != null) "PGPASSWORD=${cfg.database.password}"} \
--                  ${optionalString (cfg.database.passwordFile != null) "PGPASSWORD=$(cat ${cfg.database.passwordFile})"} \
--                  ${config.services.postgresql.package}/bin/psql \
--                    -U ${cfg.database.user} \
--                    ${optionalString (cfg.database.host != null) "-h ${cfg.database.host} --port ${toString dbPort}"} \
--                    -c '${e}' \
--                    ${cfg.database.name}''
--
--              else if cfg.database.type == "mysql" then ''
--                  echo '${e}' | ${config.services.mysql.package}/bin/mysql \
--                    -u ${cfg.database.user} \
--                    ${optionalString (cfg.database.password != null) "-p${cfg.database.password}"} \
--                    ${optionalString (cfg.database.host != null) "-h ${cfg.database.host} -P ${toString dbPort}"} \
--                    ${cfg.database.name}''
--
--              else "";
--
--        in (optionalString (cfg.database.type == "pgsql") ''
--          exists=$(${callSql "select count(*) > 0 from pg_tables where tableowner = user"} \
--          | tail -n+3 | head -n-2 | sed -e 's/[ \n\t]*//')
--
--          if [ "$exists" == 'f' ]; then
--            ${callSql "\\i ${pkgs.tt-rss}/schema/ttrss_schema_${cfg.database.type}.sql"}
--          else
--            echo 'The database contains some data. Leaving it as it is.'
--          fi;
--        '')
--
--        + (optionalString (cfg.database.type == "mysql") ''
--          exists=$(${callSql "select count(*) > 0 from information_schema.tables where table_schema = schema()"} \
--          | tail -n+2 | sed -e 's/[ \n\t]*//')
--
--          if [ "$exists" == '0' ]; then
--            ${callSql "\\. ${pkgs.tt-rss}/schema/ttrss_schema_${cfg.database.type}.sql"}
--          else
--            echo 'The database contains some data. Leaving it as it is.'
--          fi;
--        '');
-+        preStart = ''
-+          ${pkgs.php81}/bin/php ${cfg.root}/www/update.php --update-schema
-+        '';
- 
-         serviceConfig = {
-           User = "${cfg.user}";
+change log: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.28.md#changelog-since-v12315
+
+tested binary by running the output in the results directory against a live environment and was able to:
+- Read logs
+- Attach to a running container
+- List all API versions
+- Describe resources
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252229
+base-commit: 0ebafc300822c01e06c2b2d753b7ae8015d99b98
