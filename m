@@ -1,37 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-tools.synadm: 0.41.3 -> 0.42
-Date: Tue, 29 Aug 2023 13:21:10 +0000
-Message-ID: <252144.patch.90a07abbf868@nixpkgs.nixlore.dev>
-In-Reply-To: <252144@nixpkgs.nixlore.dev>
-References: <252144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pytimeparse2: init at 1.7.1 python3Packages.mysql-connector: 8.0.29 -> 8.0.33 sqlite3-to-mysql: 1.4.19 -> 2.0.3
+Date: Tue, 29 Aug 2023 13:23:49 +0000
+Message-ID: <252135.c1697440173@nixpkgs.nixlore.dev>
+In-Reply-To: <252135@nixpkgs.nixlore.dev>
+References: <252135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252144/commits/90a07abbf868a8aaf086c39281d85cb8a7f710ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252135#issuecomment-1697440173
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/tools/synadm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 252135` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/matrix-synapse/tools/synadm.nix b/pkgs/servers/matrix-synapse/tools/synadm.nix
-index 7f425b7c5e49b..0d7bd004f6bd8 100644
---- a/pkgs/servers/matrix-synapse/tools/synadm.nix
-+++ b/pkgs/servers/matrix-synapse/tools/synadm.nix
-@@ -6,12 +6,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "synadm";
--  version = "0.41.3";
-+  version = "0.42";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-gWEgLpSE77XdocAZqN1i/vR5dvYFsgsg5zs5Dj90V/o=";
-+    hash = "sha256-nfKXg4q+fOH0IwenEQ7P5x+YgwaooWpjn0gWHxK6tcc=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+  10 packages built:
+
+- python310Packages.mysql-connector
+- python310Packages.mysql-connector.dist
+- python310Packages.pytimeparse2
+- python310Packages.pytimeparse2.dist
+- python311Packages.mysql-connector
+- python311Packages.mysql-connector.dist
+- python311Packages.pytimeparse2
+- python311Packages.pytimeparse2.dist
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist
