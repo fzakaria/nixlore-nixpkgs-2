@@ -1,13 +1,13 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oauth2ms: init at 2021-07-09
-Date: Mon, 28 Aug 2023 23:50:19 +0000
-Message-ID: <199993.rc1308060134@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2023 07:36:07 +0000
+Message-ID: <199993.rc1308348988@nixpkgs.nixlore.dev>
 In-Reply-To: <199993.rc1307003561@nixpkgs.nixlore.dev>
 References: <199993@nixpkgs.nixlore.dev> <199993.rc1307003561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199993#discussion_r1308060134
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199993#discussion_r1308348988
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 
-The advantage over simply removing `rec` would be a smaller diff if, in the future, there was a need to refer to an attribute, which is not terribly significant imo. No need to remove it if it's already present though.
+I have removed it. Having smaller diff in the future is just a theoretical advantage. Moreover, I guess that `finalAttrs` increases eval time a bit. Overall eval time is already too long so it's better not to increase it.
