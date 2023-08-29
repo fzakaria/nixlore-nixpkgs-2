@@ -1,42 +1,39 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] furnace: 0.6pre8 -> 0.6pre9
-Date: Tue, 29 Aug 2023 01:31:59 +0000
-Message-ID: <252063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] furnace: 0.6pre8 -> 0.6pre9
+Date: Tue, 29 Aug 2023 01:32:00 +0000
+Message-ID: <252063.patch.9bc9882907e6@nixpkgs.nixlore.dev>
+In-Reply-To: <252063@nixpkgs.nixlore.dev>
+References: <252063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252063/commits/9bc9882907e671ab389ffe5308ea260e3af91a7e
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/tildearrow/furnace/releases/tag/v0.6pre9
-
-diff: https://github.com/tildearrow/furnace/compare/v0.6pre8...v0.6pre9
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252063
-base-commit: b8856794a4eb47fba5b960601fa70c4bc8ead222
+ pkgs/applications/audio/furnace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/furnace/default.nix b/pkgs/applications/audio/furnace/default.nix
+index f865d7c69ca81..a819cd746ed14 100644
+--- a/pkgs/applications/audio/furnace/default.nix
++++ b/pkgs/applications/audio/furnace/default.nix
+@@ -22,14 +22,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "furnace";
+-  version = "0.6pre8";
++  version = "0.6pre9";
+ 
+   src = fetchFromGitHub {
+     owner = "tildearrow";
+     repo = "furnace";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-kV3XlZAVkb+SfGqBi7I7Br58zjSAfh4kiUk2KCcXnFA=";
++    sha256 = "sha256-i7/NN179Wyr1FqNlgryyFtishFr5EY1HI6BRQKby/6E=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
