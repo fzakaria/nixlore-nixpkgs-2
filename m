@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nncp: add caller and daemon services
-Date: Tue, 29 Aug 2023 07:03:02 +0000
-Message-ID: <249175.rc1308302823@nixpkgs.nixlore.dev>
+Date: Tue, 29 Aug 2023 07:51:59 +0000
+Message-ID: <249175.rc1308367182@nixpkgs.nixlore.dev>
 In-Reply-To: <249175.rc1307886980@nixpkgs.nixlore.dev>
 References: <249175@nixpkgs.nixlore.dev> <249175.rc1307886980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249175#discussion_r1308302823
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249175#discussion_r1308367182
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        socketActivation = {
 > +          enable = mkEnableOption ''
 
-could be done later, I guess. Works otherwise.
+The socket activation is designed to work with [UCSPI-TCP](http://cr.yp.to/ucspi-tcp.html) and not systemd, so I don't use it and haven't tested it well. I also run the daemon persistently for the sake of periodic multicast announcements.
