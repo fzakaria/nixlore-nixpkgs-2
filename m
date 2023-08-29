@@ -1,15 +1,17 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SoapUI crashes on macOS
-Date: Tue, 29 Aug 2023 11:35:38 +0000
-Message-ID: <247966.closed.1693308938@nixpkgs.nixlore.dev>
-In-Reply-To: <247966@nixpkgs.nixlore.dev>
-References: <247966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: 17.2.5 -> 18.2.0
+Date: Tue, 29 Aug 2023 12:35:02 +0000
+Message-ID: <247849.c1697359437@nixpkgs.nixlore.dev>
+In-Reply-To: <247849@nixpkgs.nixlore.dev>
+References: <247849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247966
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247849#issuecomment-1697359437
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+If possible, I'd like to get another "seems to be working for my cluster/usage" from another NixOS Ceph user:
+
+CC @adev @ak @johanot @krav and from past PRs @srhb @mweinelt @wkennington
