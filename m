@@ -1,42 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] firefox-esr-115-unwrapped: 115.1.0esr -> 115.2.0esr
-Date: Tue, 29 Aug 2023 11:35:57 +0000
-Message-ID: <252124.patch.58f067329f0d@nixpkgs.nixlore.dev>
-In-Reply-To: <252124@nixpkgs.nixlore.dev>
-References: <252124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: 4.4.0 -> 4.5.0
+Date: Tue, 29 Aug 2023 11:39:33 +0000
+Message-ID: <252121.c1697277633@nixpkgs.nixlore.dev>
+In-Reply-To: <252121@nixpkgs.nixlore.dev>
+References: <252121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252124/commits/58f067329f0de9c99ccfff58e01886a85ec1b6b0
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252121#issuecomment-1697277633
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/115.2.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2023-36/
+Result of `nixpkgs-review pr 252121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes: CVE-2023-4573, CVE-2023-4574, CVE-2023-4575, CVE-2023-4577,
-       CVE-2023-4051, CVE-2023-4578, CVE-2023-4053, CVE-2023-4580,
-       CVE-2023-4582, CVE-2023-4583, CVE-2023-4584, CVE-2023-4585
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 2d0adf74f7cba..a98fbd99642b9 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -119,11 +119,11 @@
- 
-   firefox-esr-115 = buildMozillaMach rec {
-     pname = "firefox-esr-115";
--    version = "115.1.0esr";
-+    version = "115.2.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "b2abb706fef2f1aa9451e7ac7c2affa0cc92cf2b0c6629f106a94c62017476380c7b6f406861fa468f60ea898d8402f534ad74844eb3932741fbd981cec66592";
-+      sha512 = "df3b4efd9607e8eb4932717760c865eb31ac7a96246cb4385190c33316c9595e0793a1f3c45ebb9674a9ba4fce98d83f71b063bef09ef307d92d1cd78d30d812";
-     };
- 
-     meta = {
+- rssguard
