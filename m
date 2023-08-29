@@ -1,15 +1,25 @@
-From: "m1keil" <m1keil@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nomad
-Date: Tue, 29 Aug 2023 02:00:54 +0000
-Message-ID: <251885.c1696656909@nixpkgs.nixlore.dev>
-In-Reply-To: <251885@nixpkgs.nixlore.dev>
-References: <251885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Backport 250648 to release 23.05
+Date: Tue, 29 Aug 2023 02:01:03 +0000
+Message-ID: <252029.c1696656980@nixpkgs.nixlore.dev>
+In-Reply-To: <252029@nixpkgs.nixlore.dev>
+References: <252029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251885#issuecomment-1696656909
-X-GitHub-Login: m1keil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252029#issuecomment-1696656980
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MaxHearnden thank you! 🙏
+Result of `nixpkgs-review pr 252029` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages built:
+
+- tailscale
+- trayscale
