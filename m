@@ -1,25 +1,23 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_raysession:_Fix_issues_with_qt_not_being_patche?= =?utf-8?q?d_(can=E2=80=99t_find_platform,_qt_version_mismatch_error_etc)?=
-Date: Tue, 29 Aug 2023 14:54:32 +0000
-Message-ID: <236762.rc1308962843@nixpkgs.nixlore.dev>
-In-Reply-To: <236762.rc1223803487@nixpkgs.nixlore.dev>
-References: <236762@nixpkgs.nixlore.dev> <236762.rc1223803487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patchance: Fix issues with qt not being patched
+Date: Tue, 29 Aug 2023 17:43:59 +0000
+Message-ID: <236767.rc1309163001@nixpkgs.nixlore.dev>
+In-Reply-To: <236767.rc1224590154@nixpkgs.nixlore.dev>
+References: <236767@nixpkgs.nixlore.dev> <236767.rc1224590154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236762#discussion_r1308962843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236767#discussion_r1309163001
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11652,9 +11652,7 @@ with pkgs;
+> diff --git a/pkgs/applications/audio/patchance/default.nix b/pkgs/applications/audio/patchance/default.nix
+> @@ -29,6 +30,9 @@ buildPythonApplication rec {
 >  
->    pystring = callPackage ../development/libraries/pystring { };
->  
-> -  raysession = python3Packages.callPackage ../applications/audio/raysession {
-> -    inherit (qt5) qttools;
-> -  };
-> +  raysession = python3Packages.callPackage ../applications/audio/raysession {};
+>    postFixup = ''
+>      wrapPythonProgramsIn "$out/share/patchance/src" "$out $pythonPath"
+> +    for file in $out/bin/*; do
+> +      wrapQtApp "$file"
 
-https://github.com/NixOS/nixpkgs/issues/204303
+Ok it's the manual running is still needed because the auto qt wrap checks for binaries
