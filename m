@@ -1,40 +1,51 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-branchless: 0.7.1 -> 0.8.0
-Date: Tue, 29 Aug 2023 05:04:59 +0000
-Message-ID: <252079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-branchless: 0.7.1 -> 0.8.0
+Date: Tue, 29 Aug 2023 05:05:00 +0000
+Message-ID: <252079.patch.f48708863d78@nixpkgs.nixlore.dev>
+In-Reply-To: <252079@nixpkgs.nixlore.dev>
+References: <252079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252079/commits/f48708863d78eda447e62bfc9b4fa642d95a4037
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 Diff: https://github.com/arxanas/git-branchless/compare/v0.7.1...0.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252079
-base-commit: e8083f3021054cdba15876fd26b6e0b417dc3395
+ .../version-management/git-branchless/default.nix          | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-branchless/default.nix b/pkgs/applications/version-management/git-branchless/default.nix
+index a1d94748e7984..6bcfb0a6cdc77 100644
+--- a/pkgs/applications/version-management/git-branchless/default.nix
++++ b/pkgs/applications/version-management/git-branchless/default.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "git-branchless";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "arxanas";
+     repo = "git-branchless";
+     rev = "v${version}";
+-    sha256 = "sha256-9kyC9Uwmc2WNHgfKpnS3v8vNF2o+168ULWqE+2eX1cE=";
++    hash = "sha256-ev56NzrEF7xm3WmR2a0pHPs69Lvmb4He7+kIBYiJjKY=";
+   };
+ 
+-  cargoHash = "sha256-k+Jx5PcA8TaFQQDYqZ6dTy8bwNtYeALF75ucoFjVGUc=";
++  cargoHash = "sha256-Ppw5TN/6zMNxFAx90Q9hQ7RdGxV+TT8UlOm68ldK8oc=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+@@ -52,6 +52,7 @@ rustPlatform.buildRustPackage rec {
+     description = "A suite of tools to help you visualize, navigate, manipulate, and repair your commit history";
+     homepage = "https://github.com/arxanas/git-branchless";
+     license = licenses.gpl2Only;
++    mainProgram = "git-branchless";
+     maintainers = with maintainers; [ msfjarvis nh2 hmenke ];
+   };
+ }
