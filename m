@@ -1,15 +1,45 @@
-From: "eigengrau" <eigengrau@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.@mockoon/cli: init at 4.1.0
-Date: Tue, 29 Aug 2023 05:28:53 +0000
-Message-ID: <252081.c1696791122@nixpkgs.nixlore.dev>
-In-Reply-To: <252081@nixpkgs.nixlore.dev>
-References: <252081@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_ocamlPackages.tcpip:_7.1.2_=E2=86=92_8.0.0;_mirage-?= =?utf-8?q?nat:_3.0.1_=E2=86=92_3.0.2?=
+Date: Tue, 29 Aug 2023 05:40:08 +0000
+Message-ID: <252083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252081#issuecomment-1696791122
-X-GitHub-Login: eigengrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252083
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`node-packages.nix` is currently conflicted due to having been generated on a previous state of master. How do we usually handle MRs for nodePackages? I could run `generate.sh` again, but it might be out of date with master again by the time someone can look at the MR and merge it. Given the very long time it takes to run it I’d like to avoid running it redundantly.
+## Description of changes
+
+https://github.com/mirage/mirage-tcpip/blob/v8.0.0/CHANGES.md
+https://github.com/mirage/mirage-nat/blob/v3.0.2/CHANGES.md
+
+Remove legacy `mirage-stack` (incompatible with `tcpip` ≥ 8.0).
+
+cc maintainer (@sternenseemann).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252083
+base-commit: e8083f3021054cdba15876fd26b6e0b417dc3395
