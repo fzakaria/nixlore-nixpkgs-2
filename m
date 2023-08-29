@@ -1,25 +1,28 @@
-From: "CamoCatX" <CamoCatX@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Added security to hardened.nix profile
-Date: Mon, 28 Aug 2023 21:49:12 +0000
-Message-ID: <248060.rc1307994236@nixpkgs.nixlore.dev>
-In-Reply-To: <248060.rc1306449337@nixpkgs.nixlore.dev>
-References: <248060@nixpkgs.nixlore.dev> <248060.rc1306449337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Improve the documentation of `lib.extends` and how it relates to overlays
+Date: Tue, 29 Aug 2023 14:06:55 +0000
+Message-ID: <248220.rc1308880053@nixpkgs.nixlore.dev>
+In-Reply-To: <248220.rc1297140930@nixpkgs.nixlore.dev>
+References: <248220@nixpkgs.nixlore.dev> <248220.rc1297140930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248060#discussion_r1307994236
-X-GitHub-Login: CamoCatX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248220#discussion_r1308880053
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/hardened.nix b/nixos/modules/profiles/hardened.nix
-> @@ -115,4 +114,8 @@ with lib;
->    # Ignore outgoing ICMP redirects (this is ipv4 only)
->    boot.kernel.sysctl."net.ipv4.conf.all.send_redirects" = mkDefault false;
->    boot.kernel.sysctl."net.ipv4.conf.default.send_redirects" = mkDefault false;
-> +  # Disabling this so  an attacker cannot gain root access by passing init=/bin/sh as a kernel parameter.
-> +  boot.loader.systemd-boot.editor = false;
+> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+> @@ -53,42 +53,96 @@ rec {
+>        else converge f x';
+>  
+>    /*
+> -    Modify the contents of an explicitly recursive attribute set in a way that
+> -    honors `self`-references. This is accomplished with a function
+> +    `extends overlay f` applies the overlay `overlay` to the fixed-point function `f` to get a new fixed-point function.
 
-> (and is useless, this is not a compile time option.)
+```suggestion
+    Apply an overlay to a fixed-point function.
+```
 
-What do you mean?
+The entire example is expanded with more structure below.
