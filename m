@@ -1,27 +1,19 @@
-From: "viktornordling" <viktornordling@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmctl: init at 1.93.1
-Date: Tue, 29 Aug 2023 12:01:40 +0000
-Message-ID: <251953.rc1308709489@nixpkgs.nixlore.dev>
-In-Reply-To: <251953.rc1308576403@nixpkgs.nixlore.dev>
-References: <251953@nixpkgs.nixlore.dev> <251953.rc1308576403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlas: init at 0.13.3
+Date: Tue, 29 Aug 2023 12:03:42 +0000
+Message-ID: <251839.c1697310164@nixpkgs.nixlore.dev>
+In-Reply-To: <251839@nixpkgs.nixlore.dev>
+References: <251839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251953#discussion_r1308709489
-X-GitHub-Login: viktornordling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251839#issuecomment-1697310164
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/vmctl/default.nix b/pkgs/servers/monitoring/vmctl/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  subPackages = ["app/vmctl"];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/VictoriaMetrics/VictoriaMetrics/tree/master/app/vmctl";
-> +    description = "VictoriaMetrics command-line tool";
-> +    license = licenses.asl20;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [nullx76];
+Result of `nixpkgs-review pr 251839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Added myself.
+  1 package built:
+
+- atlas
