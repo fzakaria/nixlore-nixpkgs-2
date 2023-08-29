@@ -1,46 +1,45 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt: 1.9.3 -> 1.9.4
-Date: Tue, 29 Aug 2023 23:17:02 +0000
-Message-ID: <252233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt: 1.9.3 -> 1.9.4
+Date: Tue, 29 Aug 2023 23:17:03 +0000
+Message-ID: <252233.patch.461a453a1742@nixpkgs.nixlore.dev>
+In-Reply-To: <252233@nixpkgs.nixlore.dev>
+References: <252233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252233/commits/461a453a1742a9239f17cc4d9d57718723976419
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/sbt/sbt/releases/tag/v1.9.4
-
-diff: https://github.com/sbt/sbt/compare/v1.9.3...v1.9.4
-
-tested starting sbt server, running a scala app, compiling, compiling in watch mode
-
-added myself as a maintainer of sbt
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252233
-base-commit: 0ebafc300822c01e06c2b2d753b7ae8015d99b98
+ pkgs/development/tools/build-managers/sbt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index f2065d41068db..8165313ab8c87 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sbt";
+-  version = "1.9.3";
++  version = "1.9.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
+-    hash = "sha256-nM+UTsyzPGaDDvn/nUbDQCdBzcbYgyUQRSYdsz50joI=";
++    hash = "sha256-aL0CJcKdo5ss+yW2dwqRn2nkdiG7JQESFSdC1/KauHA=";
+   };
+ 
+   postPatch = ''
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+       binaryNativeCode
+     ];
+     description = "A build tool for Scala, Java and more";
+-    maintainers = with maintainers; [ nequissimus ];
++    maintainers = with maintainers; [ nequissimus kashw2 ];
+     platforms = platforms.unix;
+   };
+ })
