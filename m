@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shuttle: 0.24.0 -> 0.25.1
-Date: Tue, 29 Aug 2023 09:06:40 +0000
-Message-ID: <251968.merged.1693300000@nixpkgs.nixlore.dev>
-In-Reply-To: <251968@nixpkgs.nixlore.dev>
-References: <251968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.20.0 -> 2.21.0
+Date: Tue, 29 Aug 2023 09:07:20 +0000
+Message-ID: <251928.merged.1693300040@nixpkgs.nixlore.dev>
+In-Reply-To: <251928@nixpkgs.nixlore.dev>
+References: <251928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251928
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90542110d6bdf7c155c25c9d187fe8af8b642c0e.
+Merged into master as 6a17c490169adf95b9f59387bb176610e04662c4.
