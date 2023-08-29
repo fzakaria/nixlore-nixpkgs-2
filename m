@@ -1,32 +1,17 @@
-From: "SayantanRC" <SayantanRC@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: nautilus-data
-Date: Tue, 29 Aug 2023 14:41:32 +0000
-Message-ID: <251437.c1697582264@nixpkgs.nixlore.dev>
-In-Reply-To: <251437@nixpkgs.nixlore.dev>
-References: <251437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobble: init at 1.3
+Date: Tue, 29 Aug 2023 14:43:46 +0000
+Message-ID: <251335.c1697586148@nixpkgs.nixlore.dev>
+In-Reply-To: <251335@nixpkgs.nixlore.dev>
+References: <251335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251437#issuecomment-1697582264
-X-GitHub-Login: SayantanRC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251335#issuecomment-1697586148
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FIX! (tested in NixOS 23.05, GNOME 44.2, DING extension version 56)
-
-We need to add the following in the configs:
-1. Install `gjs`
-   ```
-   environment.systemPackages = with pkgs; [
-     gjs
-   ];
-   ```
-2. Expose schema of nautilus
-   ```
-   services.xserver.desktopManager.gnome.extraGSettingsOverridePackages = with pkgs; [
-     gnome.nautilus
-     #gnome.mutter # should not be needed
-     #gtk4 # should not be needed
-   ];
-   ```
-3. Logout and log back in. Enable the extension manually. For some reason, home-manager configs cannot enable the extension using `dconf.settings`.
+@cafkafk may I ask for your assistence, please?
+How ist this PR supposed to proceed?
+I hope id was ok, that I removed the `block by PR` label myself after the blocking PR got merged and I was invited as org member.
