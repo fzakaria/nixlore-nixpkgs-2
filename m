@@ -1,31 +1,40 @@
-From: "laura" <laurailway.git@posteo.net>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] freetube: changed electron version to _22
-Date: Tue, 29 Aug 2023 01:22:55 +0000
-Message-ID: <252061.patch.116205a3274e@nixpkgs.nixlore.dev>
-In-Reply-To: <252061@nixpkgs.nixlore.dev>
-References: <252061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faircamp: link to CoreServices on darwin
+Date: Tue, 29 Aug 2023 01:26:32 +0000
+Message-ID: <252062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252061/commits/116205a3274e3c34d9d28bf2def72a283e16f848
-X-GitHub-Login: LAURAilway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252062
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-electron changed to fix https://github.com/FreeTubeApp/FreeTube/issues/3953#issue-1868288184
----
- pkgs/applications/video/freetube/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-index 047b1bca94bd2..82bcb8c856688 100644
---- a/pkgs/applications/video/freetube/default.nix
-+++ b/pkgs/applications/video/freetube/default.nix
-@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  # Electron version is set to 22 in order to match upstream
-   postFixup = ''
-     makeWrapper ${electron_22}/bin/electron $out/bin/${pname} \
-       --add-flags $out/share/${pname}/resources/app.asar
+A few lines that fix [the build](https://hydra.nixos.org/build/233097273/nixlog/1) on macOS.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252062
+base-commit: a49d59483695e5d68034e67fd40eb174e5d79490
