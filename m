@@ -1,19 +1,26 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: 0.0.3253 -> 0.0.3410
-Date: Tue, 29 Aug 2023 19:03:24 +0000
-Message-ID: <252133.r1601096771@nixpkgs.nixlore.dev>
-In-Reply-To: <252133@nixpkgs.nixlore.dev>
-References: <252133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-ebs: 1.28.16 -> 1.28.36
+Date: Tue, 29 Aug 2023 19:04:12 +0000
+Message-ID: <252180.c1697980855@nixpkgs.nixlore.dev>
+In-Reply-To: <252180@nixpkgs.nixlore.dev>
+References: <252180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252133#pullrequestreview-1601096771
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252180#issuecomment-1697980855
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 252180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds and runs on x86_64-linux
+  8 packages built:
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+- python310Packages.dsnap
+- python310Packages.dsnap.dist
+- python310Packages.mypy-boto3-ebs
+- python310Packages.mypy-boto3-ebs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.mypy-boto3-ebs
+- python311Packages.mypy-boto3-ebs.dist
