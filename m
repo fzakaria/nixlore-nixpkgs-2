@@ -1,23 +1,22 @@
-From: "jbgosselin" <jbgosselin@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.okta: 2.9.2 -> 2.9.3
-Date: Tue, 29 Aug 2023 15:09:02 +0000
-Message-ID: <251803.rc1308982753@nixpkgs.nixlore.dev>
-In-Reply-To: <251803.rc1308288474@nixpkgs.nixlore.dev>
-References: <251803@nixpkgs.nixlore.dev> <251803.rc1308288474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] texlive: split outputs & spring cleaning
+Date: Tue, 29 Aug 2023 15:24:58 +0000
+Message-ID: <252012.r1600716687@nixpkgs.nixlore.dev>
+In-Reply-To: <252012@nixpkgs.nixlore.dev>
+References: <252012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251803#discussion_r1308982753
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252012#pullrequestreview-1600716687
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/okta/default.nix b/pkgs/development/python-modules/okta/default.nix
-> @@ -20,20 +20,30 @@
->  , yarl
->  }:
->  
-> +let
-> +  aenum_fixed = aenum.overridePythonAttrs (oldAttrs: rec {
+Approved.
 
-I agree that's a preferable outcome.
+LGTM.
+
+The tests build on my machine, but let's also test the other architectures just to be sure.
+@ofborg build tests.texlive
+
+Reviewed-by: apfelkuchen6 <apfelkuchen6@users.noreply.github.com>
