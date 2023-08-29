@@ -1,57 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.pathvalidate: 2.5.2 -> 3.1.0
-Date: Tue, 29 Aug 2023 17:42:31 +0000
-Message-ID: <251572.c1697878450@nixpkgs.nixlore.dev>
-In-Reply-To: <251572@nixpkgs.nixlore.dev>
-References: <251572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-user: call systemd-tmpfiles during activation
+Date: Tue, 29 Aug 2023 17:47:04 +0000
+Message-ID: <251684.c1697883627@nixpkgs.nixlore.dev>
+In-Reply-To: <251684@nixpkgs.nixlore.dev>
+References: <251684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251572#issuecomment-1697878450
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251684#issuecomment-1697883627
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  39 packages built:
-
-- bottles
-- bottles-unwrapped
-- electron-cash
-- electron-cash.dist
-- gam
-- home-assistant-component-tests.abode
-- octoprint
-- octoprint.dist
-- paperless-ngx
-- python310Packages.jaraco-abode
-- python310Packages.jaraco-abode.dist
-- python310Packages.jaraco-net
-- python310Packages.jaraco-net.dist
-- python310Packages.pathvalidate
-- python310Packages.pathvalidate.dist
-- python310Packages.pytablewriter
-- python310Packages.pytablewriter.dist
-- python310Packages.pytest-md-report
-- python310Packages.pytest-md-report.dist
-- python310Packages.riscof
-- python310Packages.riscof.dist
-- python310Packages.riscv-isac
-- python310Packages.riscv-isac.dist
-- python311Packages.jaraco-abode
-- python311Packages.jaraco-abode.dist
-- python311Packages.jaraco-net
-- python311Packages.jaraco-net.dist
-- python311Packages.pathvalidate
-- python311Packages.pathvalidate.dist
-- python311Packages.pytablewriter
-- python311Packages.pytablewriter.dist
-- python311Packages.pytest-md-report
-- python311Packages.pytest-md-report.dist
-- python311Packages.riscof
-- python311Packages.riscof.dist
-- python311Packages.riscv-isac
-- python311Packages.riscv-isac.dist
-- scdl
-- scdl.dist
+Sure thing! Should be good now
