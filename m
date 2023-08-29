@@ -1,18 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dig: fix nix run usage
-Date: Tue, 29 Aug 2023 11:15:58 +0000
-Message-ID: <252097.c1697244637@nixpkgs.nixlore.dev>
-In-Reply-To: <252097@nixpkgs.nixlore.dev>
-References: <252097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-bin: 2.1.65 -> 2.1.66
+Date: Tue, 29 Aug 2023 11:18:19 +0000
+Message-ID: <252090.merged.1693307899@nixpkgs.nixlore.dev>
+In-Reply-To: <252090@nixpkgs.nixlore.dev>
+References: <252090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252097#issuecomment-1697244637
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252090
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I should've used
-```nix
-dig = lib.addMetaAttrs { mainProgram = "dig"; } bind.dnsutils;
-```
+Merged into master as bc91763992ff9cb971c6d22accf4d5e3a79f7aca.
