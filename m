@@ -1,44 +1,102 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crudini: 0.9.3 -> 0.9.4
-Date: Tue, 29 Aug 2023 18:25:08 +0000
-Message-ID: <252185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crudini: 0.9.3 -> 0.9.4
+Date: Tue, 29 Aug 2023 18:25:09 +0000
+Message-ID: <252185.patch.630ac4f35337@nixpkgs.nixlore.dev>
+In-Reply-To: <252185@nixpkgs.nixlore.dev>
+References: <252185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252185/commits/630ac4f3533709525b748f4aceee633492a960bb
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tests fail on Python 3.11 due to `pipes` being [deprecated](https://docs.python.org/3/library/pipes.html). This was fixed in crudini 0.9.4 by https://github.com/pixelb/crudini/commit/e1650941054822faad4cda788bff6fe364eb4ca3.
-
-https://github.com/pixelb/crudini/releases/tag/0.9.4
-
-Discovered when testing https://github.com/NixOS/nixpkgs/pull/251878.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252185
-base-commit: a63a64b593dcf2fe05f7c5d666eb395950f36bc9
+ pkgs/tools/misc/crudini/default.nix | 45 +++++++++++++++++++++--------
+ 1 file changed, 33 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/misc/crudini/default.nix b/pkgs/tools/misc/crudini/default.nix
+index 6527a01e43b7b..1e25413b151f4 100644
+--- a/pkgs/tools/misc/crudini/default.nix
++++ b/pkgs/tools/misc/crudini/default.nix
+@@ -1,32 +1,52 @@
+-{ lib, fetchFromGitHub, python3Packages, help2man, installShellFiles }:
++{ lib
++, fetchFromGitHub
++, fetchpatch
++, python3Packages
++, help2man
++, installShellFiles
++}:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "crudini";
+-  version = "0.9.3";
++  version = "0.9.4";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "pixelb";
+     repo = "crudini";
+     rev = version;
+-    sha256 = "0298hvg0fpk0m0bjpwryj3icksbckwqqsr9w1ain55wf5s0v24k3";
++    hash = "sha256-jbTOaCF/ZqRpM0scDBBAcV5bSYg/QhBPbM9R5cONZ2o=";
+   };
+ 
+-  nativeBuildInputs = [ help2man installShellFiles ];
+-
+-  propagatedBuildInputs = with python3Packages; [ iniparse ];
++  patches = [
++    (fetchpatch {
++      name = "add-missing-install-file.patch";
++      url = "https://github.com/pixelb/crudini/commit/d433e4d9c4106ae26985e3f4b2efa593bdd5c274.patch";
++      hash = "sha256-aDGzoG4i2tvYeL8m1WoqwNFNHe4xR1dGk+XDt3f3i5E=";
++    })
++  ];
+ 
+   postPatch = ''
+-    substituteInPlace crudini-help \
+-      --replace ./crudini $out/bin/crudini
+-    substituteInPlace tests/test.sh \
+-      --replace ..: $out/bin:
++    patchShebangs crudini.py crudini-help tests/test.sh
+   '';
+ 
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    help2man
++    installShellFiles
++    python3Packages.setuptools
++    python3Packages.setuptools-scm
++    python3Packages.wheel
++  ];
++
++  propagatedBuildInputs = with python3Packages; [ iniparse ];
++
+   postInstall = ''
+     # this just creates the man page
+     make all
+ 
+-    install -Dm444 -t $out/share/doc/${pname} README EXAMPLES
++    install -Dm444 -t $out/share/doc/${pname} README.md EXAMPLES
+     installManPage *.1
+   '';
+ 
+@@ -34,7 +54,7 @@ python3Packages.buildPythonApplication rec {
+     runHook preCheck
+ 
+     pushd tests >/dev/null
+-    bash ./test.sh
++    ./test.sh
+     popd >/dev/null
+ 
+     runHook postCheck
+@@ -45,5 +65,6 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://www.pixelbeat.org/programs/crudini/";
+     license = licenses.gpl2Only;
+     maintainers = with maintainers; [ peterhoeg ];
++    mainProgram = "crudini";
+   };
+ }
