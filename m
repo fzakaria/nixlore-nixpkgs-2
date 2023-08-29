@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.wingpanel: 3.0.3 -> 3.0.4
-Date: Tue, 29 Aug 2023 10:37:46 +0000
-Message-ID: <252109.c1697187624@nixpkgs.nixlore.dev>
-In-Reply-To: <252109@nixpkgs.nixlore.dev>
-References: <252109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] armcord: 3.2.3 -> 3.2.4
+Date: Tue, 29 Aug 2023 10:43:31 +0000
+Message-ID: <252056.r1600062777@nixpkgs.nixlore.dev>
+In-Reply-To: <252056@nixpkgs.nixlore.dev>
+References: <252056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252109#issuecomment-1697187624
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252056#pullrequestreview-1600062777
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+Approved.
+
+Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
