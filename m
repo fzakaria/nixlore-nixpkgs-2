@@ -1,15 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] maintainers/teams: add ororatech
-Date: Tue, 29 Aug 2023 03:50:26 +0000
-Message-ID: <249520.merged.1693281026@nixpkgs.nixlore.dev>
-In-Reply-To: <249520@nixpkgs.nixlore.dev>
-References: <249520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nncp: add caller and daemon services
+Date: Tue, 29 Aug 2023 07:03:02 +0000
+Message-ID: <249175.rc1308302823@nixpkgs.nixlore.dev>
+In-Reply-To: <249175.rc1307886980@nixpkgs.nixlore.dev>
+References: <249175@nixpkgs.nixlore.dev> <249175.rc1307886980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249520
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249175#discussion_r1308302823
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb6ed9168948aba6ac22eb7b1d4e01d5efbc36c3.
+> diff --git a/nixos/modules/services/networking/nncp.nix b/nixos/modules/services/networking/nncp.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +      daemon = {
+> +        enable = mkEnableOption ''
+> +          NNCP TCP synronization daemon.
+> +          The daemon will take configuration from
+> +          [](#opt-programs.nncp.settings)
+> +        '';
+> +        socketActivation = {
+> +          enable = mkEnableOption ''
+
+could be done later, I guess. Works otherwise.
