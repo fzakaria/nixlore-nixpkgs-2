@@ -1,27 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "god464" <god464@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numpy: use pytestCheckHook & disable failing tests
-Date: Tue, 29 Aug 2023 06:57:00 +0000
-Message-ID: <251923.rc1308296913@nixpkgs.nixlore.dev>
-In-Reply-To: <251923.rc1308152134@nixpkgs.nixlore.dev>
-References: <251923@nixpkgs.nixlore.dev> <251923.rc1308152134@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.tpm2-pytss
+Date: Tue, 29 Aug 2023 07:05:46 +0000
+Message-ID: <252023.c1696885731@nixpkgs.nixlore.dev>
+In-Reply-To: <252023@nixpkgs.nixlore.dev>
+References: <252023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251923#discussion_r1308296913
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252023#issuecomment-1696885731
+X-GitHub-Login: god464
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-> @@ -101,19 +101,40 @@ in buildPythonPackage rec {
-> [...]
->    checkPhase = ''
->      runHook preCheck
->      pushd "$out"
-> -    ${python.interpreter} -c 'import numpy, sys; sys.exit(numpy.test("fast", verbose=10) is False)'
-> +    pytestCheckPhase
->      popd
->      runHook postCheck
->    '';
-
-Done
+I have this issue too.
+This is my error message: https://fars.ee/b83l/sh
+This is the full log: https://fars.ee/S0iD
