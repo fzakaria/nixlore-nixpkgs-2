@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgmtools: unstable-2023-07-14 -> unstable-2023-08-27
-Date: Tue, 29 Aug 2023 18:07:08 +0000
-Message-ID: <251930.merged.1693332428@nixpkgs.nixlore.dev>
-In-Reply-To: <251930@nixpkgs.nixlore.dev>
-References: <251930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-ndn: 0.3-3 -> 0.4.1
+Date: Tue, 29 Aug 2023 18:19:03 +0000
+Message-ID: <251985.c1697923181@nixpkgs.nixlore.dev>
+In-Reply-To: <251985@nixpkgs.nixlore.dev>
+References: <251985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251930
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251985#issuecomment-1697923181
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 966f90a9553f04d5260480f7bc1c6830829c0d59.
+Result of `nixpkgs-review pr 251985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python310Packages.python-ndn
+- python310Packages.python-ndn.dist
+- python311Packages.python-ndn
+- python311Packages.python-ndn.dist
