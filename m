@@ -1,54 +1,43 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: add /etc/services override test
-Date: Wed, 30 Aug 2023 09:10:37 +0000
-Message-ID: <252308.patch.18368f58c153@nixpkgs.nixlore.dev>
-In-Reply-To: <252308@nixpkgs.nixlore.dev>
-References: <252308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clamav: 1.1.0 -> 1.2.0
+Date: Wed, 30 Aug 2023 09:11:55 +0000
+Message-ID: <252309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252308/commits/18368f58c1531350089363c09e99c5cbdcb2ba9d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252309
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/network-interfaces.nix | 9 +++++++++
- nixos/tests/networking.nix                 | 4 ++++
- 2 files changed, 13 insertions(+)
+## Description of changes
 
-diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
-index eb1c7512d9200..ace5c356d65b8 100644
---- a/nixos/modules/tasks/network-interfaces.nix
-+++ b/nixos/modules/tasks/network-interfaces.nix
-@@ -1385,6 +1385,15 @@ in
-           val = tempaddrValues.${opt}.sysctl;
-          in nameValuePair "net.ipv6.conf.${replaceStrings ["."] ["/"] i.name}.use_tempaddr" val));
- 
-+    networking.services = lib.mkIf hasFous (lib.attrsets.mapAttrs'
-+      (name: { port, ... }: {
-+        name = "foo-over-udp-${name}";
-+        value = {
-+          inherit port;
-+          protocols = [ "udp" ];
-+        };
-+      }) cfg.fooOverUDP);
-+
-     security.wrappers = {
-       ping = {
-         owner = "root";
-diff --git a/nixos/tests/networking.nix b/nixos/tests/networking.nix
-index 46fc715d0891d..fdee7c6554e88 100644
---- a/nixos/tests/networking.nix
-+++ b/nixos/tests/networking.nix
-@@ -457,6 +457,10 @@ let
-           import json
- 
-           machine.wait_for_unit("network.target")
-+          machine.succeed("grep foo-over-udp-fou1 /etc/services")
-+          machine.succeed("grep foo-over-udp-fou2 /etc/services")
-+          machine.succeed("grep foo-over-udp-fou3 /etc/services")
-+          machine.succeed("grep foo-over-udp-fou4 /etc/services")
-           fous = json.loads(machine.succeed("ip -json fou show"))
-           assert {"port": 9001, "gue": None, "family": "inet"} in fous, "fou1 exists"
-           assert {"port": 9002, "ipproto": 41, "family": "inet"} in fous, "fou2 exists"
+Updates clamav to the latest version.
+Homepage: https://www.clamav.net/
+
+## Things done
+
+Version update
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252309
+base-commit: 2213ab90918912cd92e34149dc126ad673a95192
