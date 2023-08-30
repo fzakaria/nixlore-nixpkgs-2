@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garage: 0.8.2 -> 0.8.3
-Date: Wed, 30 Aug 2023 13:11:34 +0000
-Message-ID: <252142.r1602679282@nixpkgs.nixlore.dev>
-In-Reply-To: <252142@nixpkgs.nixlore.dev>
-References: <252142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.29.2 -> 1.30.0
+Date: Wed, 30 Aug 2023 13:12:59 +0000
+Message-ID: <252292.merged.1693401179@nixpkgs.nixlore.dev>
+In-Reply-To: <252292@nixpkgs.nixlore.dev>
+References: <252292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252142#pullrequestreview-1602679282
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252292
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into master as d1eaf1acfce382f14d26d20e0a9342884f3127b0.
