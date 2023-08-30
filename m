@@ -1,39 +1,42 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nimdow: 0.7.36->0.7.37"
-Date: Wed, 30 Aug 2023 11:34:51 +0000
-Message-ID: <252328.patch.2918447a9cfe@nixpkgs.nixlore.dev>
-In-Reply-To: <252328@nixpkgs.nixlore.dev>
-References: <252328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnscontrol: 4.2.0 -> 4.3.0
+Date: Wed, 30 Aug 2023 11:35:37 +0000
+Message-ID: <252329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252328/commits/2918447a9cfe522834f0bef35ed0d1629e3753c2
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252329
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/nimdow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/StackExchange/dnscontrol/compare/v4.2.0...v4.3.0
 
-diff --git a/pkgs/applications/window-managers/nimdow/default.nix b/pkgs/applications/window-managers/nimdow/default.nix
-index b998247c96e4f..0887a9b33dc14 100644
---- a/pkgs/applications/window-managers/nimdow/default.nix
-+++ b/pkgs/applications/window-managers/nimdow/default.nix
-@@ -1,14 +1,14 @@
- { lib, fetchFromGitHub, nimPackages, libX11, libXft, libXinerama }:
- nimPackages.buildNimPackage rec {
-   pname = "nimdow";
-+  version = "0.7.36";
- 
--  version = "0.7.37";
- 
-   src = fetchFromGitHub {
-     owner = "avahe-kellenberger";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-930wDS0UW65QzpUHHOuM25oi/OhFmG0Q7N05ftu7XlI=";
-+    hash = "sha256-+36wxKgboOd3HvGnD555WySzJWGL39DaFXmIaFYtSN8=";
-   };
- 
- 
+Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/v4.3.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252329
+base-commit: da4582563695f295b3282fcb8ca34366e2410166
