@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.plugwise: 0.32.0 -> 0.32.1
-Date: Wed, 30 Aug 2023 10:27:16 +0000
-Message-ID: <252297.c1698902233@nixpkgs.nixlore.dev>
-In-Reply-To: <252297@nixpkgs.nixlore.dev>
-References: <252297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modemmanager: support additional FCC unlock scripts
+Date: Wed, 30 Aug 2023 10:32:59 +0000
+Message-ID: <252283.rc1310057585@nixpkgs.nixlore.dev>
+In-Reply-To: <252283.rc1310012300@nixpkgs.nixlore.dev>
+References: <252283@nixpkgs.nixlore.dev> <252283.rc1310012300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252297#issuecomment-1698902233
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1310057585
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252297` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+> @@ -936,9 +936,10 @@ In addition to numerous new and upgraded packages, this release has the followin
+> [...]
+>  - The option
+> -  [services.networking.networkmanager.enableFccUnlock](#opt-networking.networkmanager.enableFccUnlock)
+> -  was added to support FCC unlock procedures. Since release 1.18.4, the ModemManager
+> -  daemon no longer automatically performs the FCC unlock procedure by default. See
+> +  [services.networking.networkmanager.enableBundledFccUnlockScripts](#opt-networking.networkmanager.enableBundledFccUnlockScripts)
+> +  was added to support FCC unlock procedures.
+> +  Since release 1.18.4, the ModemManager daemon no longer automatically performs
+> +  the FCC unlock procedure by default. See
 
-  1 package failed to build:
-
-- home-assistant-component-tests.plugwise
-
-  4 packages built:
-
-- python310Packages.plugwise
-- python310Packages.plugwise.dist
-- python311Packages.plugwise
-- python311Packages.plugwise.dist
+I removed the hyperlink, put it in backticks, and squashed the two lines together.
