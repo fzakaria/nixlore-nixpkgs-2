@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "puetzk" <puetzk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asar: use buildNpmPackage
-Date: Wed, 30 Aug 2023 00:25:28 +0000
-Message-ID: <251705.merged.1693355128@nixpkgs.nixlore.dev>
-In-Reply-To: <251705@nixpkgs.nixlore.dev>
-References: <251705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-23.05]: syncthingtray: 1.4.1 -> 1.4.5
+Date: Wed, 30 Aug 2023 02:14:28 +0000
+Message-ID: <251657.c1698388477@nixpkgs.nixlore.dev>
+In-Reply-To: <251657@nixpkgs.nixlore.dev>
+References: <251657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251705
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251657#issuecomment-1698388477
+X-GitHub-Login: puetzk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a63a64b593dcf2fe05f7c5d666eb395950f36bc9.
+Confirmed, just updated my nixos-23.05 channel ea5234e7073d...c540061ac8d7 and this fixed #199596. Thanks so much!
