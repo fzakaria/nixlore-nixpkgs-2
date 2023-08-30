@@ -1,23 +1,15 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: build on LLVM 14
-Date: Wed, 30 Aug 2023 15:20:50 +0000
-Message-ID: <252244.rc1310447584@nixpkgs.nixlore.dev>
-In-Reply-To: <252244.patch.685ad962ca44@nixpkgs.nixlore.dev>
-References: <252244@nixpkgs.nixlore.dev> <252244.patch.685ad962ca44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] [RFC 140] Simple package paths, part 1a: Checking tool
+Date: Wed, 30 Aug 2023 15:35:23 +0000
+Message-ID: <252154.merged.1693409723@nixpkgs.nixlore.dev>
+In-Reply-To: <252154@nixpkgs.nixlore.dev>
+References: <252154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252244#discussion_r1310447584
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252154
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-> @@ -3,14 +3,14 @@
->  lib.makeScope pkgs.newScope (self:
->    let
->      gconf = pkgs.gnome2.GConf;
-> -    inherit (self) callPackage;
-> +    inherit (pkgs.darwin.apple_sdk_11_0) callPackage;
-
-I think this should be fine for Linux too, viz. https://ryantm.github.io/nixpkgs/stdenv/platform-notes/
+Merged into release-23.05 as 07e0e7fa45fa01bb647da5cef65a459064254977.
