@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUDA-Team: set up reliable processes for package creation, updates, and distribution
-Date: Wed, 30 Aug 2023 18:03:16 +0000
-Message-ID: <232432.c1699620077@nixpkgs.nixlore.dev>
-In-Reply-To: <232432@nixpkgs.nixlore.dev>
-References: <232432@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: increase Nixpkgs adoption within the scientific computing community
+Date: Wed, 30 Aug 2023 18:03:17 +0000
+Message-ID: <232433.c1699620101@nixpkgs.nixlore.dev>
+In-Reply-To: <232433@nixpkgs.nixlore.dev>
+References: <232433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232432#issuecomment-1699620077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232433#issuecomment-1699620101
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
