@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUDA-Team: improve runtime performance
-Date: Wed, 30 Aug 2023 18:03:11 +0000
-Message-ID: <232427.c1699619993@nixpkgs.nixlore.dev>
-In-Reply-To: <232427@nixpkgs.nixlore.dev>
-References: <232427@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: offer more, systematic customization options
+Date: Wed, 30 Aug 2023 18:03:12 +0000
+Message-ID: <232428.c1699620014@nixpkgs.nixlore.dev>
+In-Reply-To: <232428@nixpkgs.nixlore.dev>
+References: <232428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232427#issuecomment-1699619993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232428#issuecomment-1699620014
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
