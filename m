@@ -1,42 +1,41 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cfdyndns: v0.0.4 -> v0.0.5
-Date: Wed, 30 Aug 2023 22:09:30 +0000
-Message-ID: <252450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cfdyndns: v0.0.4 -> v0.0.5
+Date: Wed, 30 Aug 2023 22:09:31 +0000
+Message-ID: <252450.patch.b844b939fdff@nixpkgs.nixlore.dev>
+In-Reply-To: <252450@nixpkgs.nixlore.dev>
+References: <252450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252450/commits/b844b939fdffffa763d7db46b1b0c7e233e59d05
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-see: #144030
-
-draft, since I'm not sure exactly what the user reported issue is, I just `cargo update` and it still worked for me, so let's wait to merge to make sure there's not a bigger fix and a `v0.0.6` to jump to
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252450
-base-commit: ff813f83473ca06d600d69d7f6827568c8b8afca
+ pkgs/applications/networking/dyndns/cfdyndns/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/dyndns/cfdyndns/default.nix b/pkgs/applications/networking/dyndns/cfdyndns/default.nix
+index af52ed7b64bab..70cf802a6df5d 100644
+--- a/pkgs/applications/networking/dyndns/cfdyndns/default.nix
++++ b/pkgs/applications/networking/dyndns/cfdyndns/default.nix
+@@ -2,15 +2,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cfdyndns";
+-  version = "0.0.4";
++  version = "0.0.5";
+   src = fetchFromGitHub {
+     owner = "colemickens";
+     repo = "cfdyndns";
+     rev = "v${version}";
+-    hash = "sha256-kgpTKhMvxuy+Q9M5U/PKJt7pZ2kSQxkCNjNu8aIyutg=";
++    hash = "sha256-oaoUnl5cdOtgVXRYZURoeYSCSWyN/emTg6jcu7BIIGg=";
+   };
+ 
+-  cargoHash = "sha256-78TQkRHEbSaCyCM48hH1h8GG0BGJmC2zc7gTZc2t9Nc=";
++  cargoHash = "sha256-4vCvWTL9GV9tcoq5YfziPUBBgdt4cPA2/ekOlP8EkNA=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ];
