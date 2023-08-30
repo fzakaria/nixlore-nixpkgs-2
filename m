@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "dec05eba" <dec05eba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_request:_gpu-screen-recorder_1.0.0_(2022-03-23)_?= =?utf-8?q?=E2=86=92_2023-08-15?=
-Date: Wed, 30 Aug 2023 14:11:32 +0000
-Message-ID: <249654.c1699265792@nixpkgs.nixlore.dev>
+Date: Wed, 30 Aug 2023 14:13:59 +0000
+Message-ID: <249654.c1699270193@nixpkgs.nixlore.dev>
 In-Reply-To: <249654@nixpkgs.nixlore.dev>
 References: <249654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249654#issuecomment-1699265792
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249654#issuecomment-1699270193
+X-GitHub-Login: dec05eba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dec05eba Thanks for the notes! I believe these are all doable--I just have to learn how to do it! Going to play around with it and try to make this and the GTK frontend work with all the niceities.
-
-Quick question regarding the root permission: does that also apply for monitor capture mode? Speaking as a user now. Right now I'm using an Arch distrobox on NixOS and doing current window capture 'cause I was pretty annoyed at the password prompt for monitor mode.
+@keenanweaver Yeah the password prompt is specifically for monitor capture, and on wayland there is no window capture option so you dont have any option to avoid the password prompt otherwise. There is no way to capture the monitor on amd/intel without root access on x11 (consistently across desktop environments/window managers), so this setcap option is the only way to make it nicer to use.
