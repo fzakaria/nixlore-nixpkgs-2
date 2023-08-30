@@ -1,21 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dag-h" <dag-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linux_6_5: init, stable/LTS kernels upgrade
-Date: Wed, 30 Aug 2023 20:47:20 +0000
-Message-ID: <251929.c1699817670@nixpkgs.nixlore.dev>
-In-Reply-To: <251929@nixpkgs.nixlore.dev>
-References: <251929@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to start, wrong permissions on bootstrap.tar.xz
+Date: Wed, 30 Aug 2023 20:58:50 +0000
+Message-ID: <251811.c1699834407@nixpkgs.nixlore.dev>
+In-Reply-To: <251811@nixpkgs.nixlore.dev>
+References: <251811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251929#issuecomment-1699817670
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251811#issuecomment-1699834407
+X-GitHub-Login: dag-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke 5.10 with
-```
-../sound/soc/intel/boards/sof_sdw.c:208:41: error: 'RT711_JD2_100K' undeclared here (not in a function)
-  208 |                 .driver_data = (void *)(RT711_JD2_100K),
-      |                                         ^~~~~~~~~~~~~~
-```
-Hydra e.g. https://hydra.nixos.org/build/233264524
+Oh that’s totally my bad, I had my `XDG_DATA_HOME` set to `$HOME/.local` instead of `$HOME/.local/share`.
