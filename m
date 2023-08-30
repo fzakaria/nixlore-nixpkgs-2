@@ -1,25 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add networking.services overrides for /etc/services
-Date: Wed, 30 Aug 2023 10:11:56 +0000
-Message-ID: <252308.rc1310033806@nixpkgs.nixlore.dev>
-In-Reply-To: <252308.rc1309984727@nixpkgs.nixlore.dev>
-References: <252308@nixpkgs.nixlore.dev> <252308.rc1309984727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.53.0 -> 3.54.0
+Date: Wed, 30 Aug 2023 10:12:48 +0000
+Message-ID: <252288.r1602370953@nixpkgs.nixlore.dev>
+In-Reply-To: <252288@nixpkgs.nixlore.dev>
+References: <252288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252308#discussion_r1310033806
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252288#pullrequestreview-1602370953
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -190,7 +251,10 @@ in
->  
->      environment.etc =
->        { # /etc/services: TCP/UDP port assignments.
-> -        services.source = pkgs.iana-etc + "/etc/services";
-> +        services.source =
-> +          if cfg.services == {}
-> +          then "${pkgs.iana-etc}/etc/services"
+Approved.
 
-Well its just `iana-etc` and only `iana-etc` right now. If people want a package option I think that can be another PR.
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
