@@ -1,86 +1,40 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-whiskermenu-plugin: 2.7.3 -> 2.8.0
-Date: Wed, 30 Aug 2023 13:54:12 +0000
-Message-ID: <252350.patch.d6a9856b3bae@nixpkgs.nixlore.dev>
-In-Reply-To: <252350@nixpkgs.nixlore.dev>
-References: <252350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.scikit-fuzzy: fix tests for numpy 1.25
+Date: Wed, 30 Aug 2023 13:58:15 +0000
+Message-ID: <252351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252350/commits/d6a9856b3bae7a77c2db59d6bd2ef36ee908652f
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252351
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/panel-plugins/xfce4-whiskermenu-plugin/-/compare/v2.7.3...v2.8.0
+## Description of changes
 
-Replaced popup script with executable:
-https://gitlab.xfce.org/panel-plugins/xfce4-whiskermenu-plugin/-/commit/5ea01727ea6d2b4d3af8eee93a0f0ac7a448f546
+Fetch https://github.com/scikit-fuzzy/scikit-fuzzy/pull/299 to fix the tests when run against numpy 1.25.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../xfce4-whiskermenu-plugin/default.nix      | 48 +++++++++++++------
- 1 file changed, 33 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix
-index 3c838df593031..1c0cd3f1474d1 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-whiskermenu-plugin/default.nix
-@@ -1,26 +1,44 @@
--{ lib, mkXfceDerivation, gettext, gtk3, glib, cmake, exo, garcon, libxfce4ui, libxfce4util, xfce4-panel, xfconf }:
-+{ mkXfceDerivation
-+, lib
-+, cmake
-+, accountsservice
-+, exo
-+, garcon
-+, gettext
-+, glib
-+, gtk-layer-shell
-+, gtk3
-+, libxfce4ui
-+, libxfce4util
-+, xfce4-panel
-+, xfconf
-+}:
- 
- mkXfceDerivation {
-   category = "panel-plugins";
-   pname = "xfce4-whiskermenu-plugin";
--  version = "2.7.3";
-+  version = "2.8.0";
-   rev-prefix = "v";
-   odd-unstable = false;
--  sha256 = "sha256-F2mp3b1HBvI2lvwGzuE9QsqotLWgsP0NRyORrTV9FJs=";
-+  sha256 = "sha256-5ojcIOVIa9WKL2e6iZwRgrAINSM8750zciCwpn9vzJU=";
- 
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+  ];
- 
--  buildInputs = [ gettext exo garcon gtk3 glib libxfce4ui libxfce4util xfce4-panel xfconf ];
--
--  postPatch = ''
--    substituteInPlace panel-plugin/xfce4-popup-whiskermenu.in \
--      --replace gettext ${gettext}/bin/gettext
--  '';
--
--  postInstall = ''
--    substituteInPlace $out/bin/xfce4-popup-whiskermenu \
--      --replace $out/bin/xfce4-panel ${xfce4-panel.out}/bin/xfce4-panel
--  '';
-+  buildInputs = [
-+    accountsservice
-+    exo
-+    garcon
-+    gettext
-+    glib
-+    gtk-layer-shell
-+    gtk3
-+    libxfce4ui
-+    libxfce4util
-+    xfce4-panel
-+    xfconf
-+  ];
- 
-   meta = with lib; {
-     description = "Alternate application launcher for Xfce";
+GitHub: https://github.com/NixOS/nixpkgs/pull/252351
+base-commit: edfb18664a4457084d549f56a1cf86f4ac6f61db
