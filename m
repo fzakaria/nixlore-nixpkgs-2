@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.notus-scanner: 22.6.0 -> 22.6.0
-Date: Wed, 30 Aug 2023 18:48:29 +0000
-Message-ID: <252393.c1699673598@nixpkgs.nixlore.dev>
-In-Reply-To: <252393@nixpkgs.nixlore.dev>
-References: <252393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lima-bin: 0.17.0 -> 0.17.2
+Date: Wed, 30 Aug 2023 18:49:07 +0000
+Message-ID: <252378.c1699674302@nixpkgs.nixlore.dev>
+In-Reply-To: <252378@nixpkgs.nixlore.dev>
+References: <252378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252393#issuecomment-1699673598
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252378#issuecomment-1699674302
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 252378` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- notus-scanner (python310Packages.notus-scanner)
-- notus-scanner.dist (python310Packages.notus-scanner.dist)
-- python311Packages.notus-scanner
-- python311Packages.notus-scanner.dist
+- colima
