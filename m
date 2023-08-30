@@ -1,54 +1,35 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] guile_3_0: fix build with clang 16 on x86_64-darwin
-Date: Wed, 30 Aug 2023 21:22:14 +0000
-Message-ID: <252438.patch.f8382587d9ac@nixpkgs.nixlore.dev>
-In-Reply-To: <252438@nixpkgs.nixlore.dev>
-References: <252438@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_resholve_API:_Can=E2=80=99t_write_keep_directive_with_absol?= =?utf-8?q?ute_Nix-store_path?=
+Date: Wed, 30 Aug 2023 21:24:37 +0000
+Message-ID: <252360.c1699863134@nixpkgs.nixlore.dev>
+In-Reply-To: <252360@nixpkgs.nixlore.dev>
+References: <252360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252438/commits/f8382587d9ac3857864204be8a3737e90f6f325b
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252360#issuecomment-1699863134
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Guile 3.0 calls `__sincos`, which should be defined in `math.h`, but the
-version of that header in the 10.12 SDK is very old (predating 10.12).
-Until there is a version of that header available, use the 11.0 SDK to
-build Guile.
----
- pkgs/development/interpreters/guile/3.0.nix | 7 ++++---
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 5 insertions(+), 4 deletions(-)
+> I think it might be a misfeature to make this work the way you're trying it--you don't need to interpolate the absolute store path into the script:
 
-diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
-index 0708fb3d29748..ff27b01aad7c6 100644
---- a/pkgs/development/interpreters/guile/3.0.nix
-+++ b/pkgs/development/interpreters/guile/3.0.nix
-@@ -35,9 +35,10 @@ builder rec {
-   outputs = [ "out" "dev" "info" ];
-   setOutputFlags = false; # $dev gets into the library otherwise
- 
--  depsBuildBuild = [
--    buildPackages.stdenv.cc
--  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-+  depsBuildBuild = if stdenv.buildPlatform.isDarwin
-+    then [ buildPackages.darwin.apple_sdk_11_0.stdenv.cc ]
-+    else [ buildPackages.stdenv.cc ]
-+  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-     pkgsBuildBuild.guile_3_0;
-   nativeBuildInputs = [
-     makeWrapper
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64a340097e96e..03a46e1d0bf94 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18299,7 +18299,7 @@ with pkgs;
- 
-   guile_2_2 = darwin.apple_sdk_11_0.callPackage ../development/interpreters/guile/2.2.nix { };
- 
--  guile_3_0 = callPackage ../development/interpreters/guile/3.0.nix { };
-+  guile_3_0 = darwin.apple_sdk_11_0.callPackage ../development/interpreters/guile/3.0.nix { };
- 
-   guile = guile_3_0;
- 
+Now that I know that I can do `inputs = [ "${git}/libexec/git-core" ]`, I’m inclined to agree.
+
+> The API could debatably be improved here by implicitly adding `package/libexec/*/` to the path and generate/collect lore for those locations. (I'm not _certain_ that'd be an improvement; I'd probably need to census existing libexec directories and see if the stuff in them is likely to clash with the contents of other `package/bin/` directories...)
+
+I wouldn’t add `package/libexec/*/` to the path by default. It would be confusing because installing `git` or running `nix-shell -p git` doesn’t add `libexec/git-core` to your `PATH`.
+
+The thing that would have really helped me here would have been improved documentation. [The current documentation says](https://github.com/NixOS/nixpkgs/blob/e8db8bb6baae0524a54747fc3207aaf8710d95ce/pkgs/development/misc/resholve/README.md#options)
+
+> ## Options
+>
+> `resholve.mkDerivation` maps Nix types/idioms into the flags and environment variables
+> that the `resholve` CLI expects. Here's an overview:
+>
+> | Option | Type | Containing |
+> |--------|------|------------|
+> | … | … | … |
+> | inputs | `<packages>` | Packages to resolve external dependencies from.
+
+That quote and the code examples made me assume that I was only allowed to put packages in the `inputs` list. If I had known that I could put paths to directories that contain executables, then I would have probably done that instead of trying to put an absolute store path into the script.
