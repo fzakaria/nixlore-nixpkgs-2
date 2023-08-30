@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rfcat: 1.9.7 -> 2.0.1
-Date: Wed, 30 Aug 2023 11:39:41 +0000
-Message-ID: <252213.merged.1693395581@nixpkgs.nixlore.dev>
-In-Reply-To: <252213@nixpkgs.nixlore.dev>
-References: <252213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mypy-boto3-ebs: 1.28.16 -> 1.28.36
+Date: Wed, 30 Aug 2023 11:40:45 +0000
+Message-ID: <252179.closed.1693395645@nixpkgs.nixlore.dev>
+In-Reply-To: <252179@nixpkgs.nixlore.dev>
+References: <252179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252179
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 690840d35a68df581b157e328df8e9f88a6d850d.
+Closed without merging.
