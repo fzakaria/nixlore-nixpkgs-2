@@ -1,49 +1,21 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugin: add patch for exiv2 0.28
-Date: Wed, 30 Aug 2023 22:49:09 +0000
-Message-ID: <252453.patch.b308d1463160@nixpkgs.nixlore.dev>
-In-Reply-To: <252453@nixpkgs.nixlore.dev>
-References: <252453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sudo-rs: init at 0.2.0
+Date: Wed, 30 Aug 2023 22:50:52 +0000
+Message-ID: <252418.c1699955820@nixpkgs.nixlore.dev>
+In-Reply-To: <252418@nixpkgs.nixlore.dev>
+References: <252418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252453/commits/b308d14631607208b0f78635e4794907e4bd5df7
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418#issuecomment-1699955820
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hugin/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+@nbraud: you'll need [a patch like this](https://github.com/R-VdP/sudo-rs/commit/a44541dcb36b94f938daaed66b3ff06cfc1c2b40) to make it work with our security wrappers. I'll be submitting this upstream but I need some time to do a proper write-up and finish the testing.
 
-diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
-index d5feb67f4b15d..29535438ec7e4 100644
---- a/pkgs/applications/graphics/hugin/default.nix
-+++ b/pkgs/applications/graphics/hugin/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , cmake
- , fetchurl
-+, fetchpatch
- , gnumake
- , makeWrapper
- , pkg-config
-@@ -41,9 +42,17 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/hugin/hugin-${version}.tar.bz2";
--    sha256 = "sha256-l8hWKgupp0PguVWkPf3gSLHGDNnl8u4rad4agWRuBac=";
-+    hash = "sha256-l8hWKgupp0PguVWkPf3gSLHGDNnl8u4rad4agWRuBac=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "hugin-2022.0.0-exiv2-0.28.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-gfx/hugin/files/hugin-2022.0.0-exiv2-0.28.patch?id=d18335caa756f5e5c1478d5fe3ba17f011a78c80";
-+      hash = "sha256-Y+79bFb926GW5oLOL0e5y7kLhqU/vZcry+kLL4H2fUE=";
-+    })
-+  ];
-+
-   buildInputs = [
-     boost
-     cairo
+You'll also need to create an additional PAM service, called `sudo-i` for login shells using sudo, see [here](https://github.com/memorysafety/sudo-rs/blob/9a7f38fbddc59f40a5e0a57555131b36e09811e4/src/sudo/pam.rs#L114).
+
+And we need to disable a bunch of stuff in the sudoers file that is not supported yet, things like `SETENV` and the user-specific `Defaults` that are included by the terminfo module.
+
+This will need some testing as well. I think it would be nice to either extend or semi-duplicate the existing sudo nixos test.
