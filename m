@@ -1,44 +1,58 @@
-From: "iwanb" <iwanb@users.noreply.github.com>
+From: "Iwan Briquemont" <tracnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jacktrip: 1.5.3 -> 1.10.1
-Date: Wed, 30 Aug 2023 20:12:01 +0000
-Message-ID: <252427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jacktrip: 1.5.3 -> 1.10.1
+Date: Wed, 30 Aug 2023 20:12:02 +0000
+Message-ID: <252427.patch.cfc653dd7c2c@nixpkgs.nixlore.dev>
+In-Reply-To: <252427@nixpkgs.nixlore.dev>
+References: <252427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252427/commits/cfc653dd7c2c035191f5d07c6800c2288eefbfb7
 X-GitHub-Login: iwanb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest 1.x version, as requested by #247933
-
-There's a 2.0 version just released, I looked a bit at building it but it depends on Qt6 and I couldn't figure out how to make it work.
-
-## Things done
-
-Ran the app locally with a server and client.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252427
-base-commit: 82d7819568bedfd1af7bc9b9ddaaad9ec4cd38cf
+ pkgs/applications/audio/jacktrip/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/jacktrip/default.nix b/pkgs/applications/audio/jacktrip/default.nix
+index 7dd60a6c4d1b8..2046233fcb46e 100644
+--- a/pkgs/applications/audio/jacktrip/default.nix
++++ b/pkgs/applications/audio/jacktrip/default.nix
+@@ -12,17 +12,22 @@
+ , python3
+ , rtaudio
+ , ninja
++, qtquickcontrols2
++, qtnetworkauth
++, qtwebsockets
++, qtgraphicaleffects
+ }:
+ 
+ mkDerivation rec {
+-  version = "1.5.3";
++  version = "1.10.1";
+   pname = "jacktrip";
+ 
+   src = fetchFromGitHub {
+     owner = "jacktrip";
+     repo = "jacktrip";
+     rev = "v${version}";
+-    sha256 = "sha256-sfAYMTnBjT4LkgksyzDGGy97NLX5ljjhNDFioQnTzLs=";
++    fetchSubmodules = true;
++    sha256 = "sha256-bdYhyLsdL4LDkCzJiWXdi+7CTtqhSiA7HNYhg190NWs=";
+   };
+ 
+   preConfigure = ''
+@@ -46,6 +51,10 @@ mkDerivation rec {
+     meson
+     qmake
+     qttools
++    qtquickcontrols2
++    qtnetworkauth
++    qtwebsockets
++    qtgraphicaleffects
+     pkg-config
+   ];
+ 
