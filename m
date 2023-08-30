@@ -1,31 +1,17 @@
-From: "Colton Donnelly" <colton@donn.io>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coffeescript: fix deprecation by renaming from coffee-script to coffeescript
-Date: Wed, 30 Aug 2023 22:02:54 +0000
-Message-ID: <252449.patch.e59459d005a4@nixpkgs.nixlore.dev>
-In-Reply-To: <252449@nixpkgs.nixlore.dev>
-References: <252449@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_resholve_API:_Can=E2=80=99t_write_keep_directive_with_absol?= =?utf-8?q?ute_Nix-store_path?=
+Date: Wed, 30 Aug 2023 22:07:41 +0000
+Message-ID: <252360.c1699912745@nixpkgs.nixlore.dev>
+In-Reply-To: <252360@nixpkgs.nixlore.dev>
+References: <252360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252449/commits/e59459d005a4e5154356d9cf2368a679e07ef8a8
-X-GitHub-Login: cdmistman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252360#issuecomment-1699912745
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/node-packages.json | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> That quote and the code examples made me assume that I was only allowed to put packages in the inputs list. If I had known that I could put paths to directories that contain executables, then I would have probably done that instead of trying to put an absolute store path into the script.
 
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-index c1ab80cde5de4..956b2815d8f72 100644
---- a/pkgs/development/node-packages/node-packages.json
-+++ b/pkgs/development/node-packages/node-packages.json
-@@ -91,7 +91,7 @@
- , "coc-yaml"
- , "coc-yank"
- , "code-theme-converter"
--, "coffee-script"
-+, "coffeescript"
- , "coinmon"
- , "concurrently"
- , "conventional-changelog-cli"
+Thanks for this--my next question was going to be whether you had a sense of what the right breadcrumb would've been. (Left to my own devices, I would've gone off adding an admonition to the documentation for keep directives...)
