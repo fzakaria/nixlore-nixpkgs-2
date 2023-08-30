@@ -1,17 +1,15 @@
-From: "RichiH" <RichiH@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grafana-10.1.0.linux-amd64.tar.gz: hash changed
-Date: Wed, 30 Aug 2023 10:50:09 +0000
-Message-ID: <251713.c1698931486@nixpkgs.nixlore.dev>
-In-Reply-To: <251713@nixpkgs.nixlore.dev>
-References: <251713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-workspaces: 4.6.0.4187 -> 2023.0.4395
+Date: Wed, 30 Aug 2023 10:52:22 +0000
+Message-ID: <251976.c1698934278@nixpkgs.nixlore.dev>
+In-Reply-To: <251976@nixpkgs.nixlore.dev>
+References: <251976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251713#issuecomment-1698931486
-X-GitHub-Login: RichiH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251976#issuecomment-1698934278
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kminehart We could also use suffices which SemVer considers void to have a different tarball name. 10.1.0.1 would also be an option.
-
-While SemVer [deliberately does not support subpatches](https://github.com/semver/semver/issues/803) Grafana's build system supports them.
+Wow, [Ubuntu 20.04 will apparently keep using OpenSSL 1.1.1 even after OpenSSL's EOL](https://answers.launchpad.net/ubuntu/+source/openssl/+question/706785).
