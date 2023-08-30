@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.stumpy: 1.11.1 -> 1.12.0
-Date: Wed, 30 Aug 2023 10:18:30 +0000
-Message-ID: <251666.merged.1693390710@nixpkgs.nixlore.dev>
-In-Reply-To: <251666@nixpkgs.nixlore.dev>
-References: <251666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.hdfs: 2.5.8 -> 2.7.2
+Date: Wed, 30 Aug 2023 10:32:46 +0000
+Message-ID: <251851.c1698909532@nixpkgs.nixlore.dev>
+In-Reply-To: <251851@nixpkgs.nixlore.dev>
+References: <251851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251666
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251851#issuecomment-1698909532
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2530efc97512901a6aae5ddee21e05cc70589dc6.
+I added r-ryantm's repo and pull down the branches if needed or make the edits with GitHub. As far as I remember does it work as long as "Maintainers are allowed to edit this pull request." is set.
