@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-iconbrowser: 2.1.1 -> 2.2.0
-Date: Wed, 30 Aug 2023 14:07:40 +0000
-Message-ID: <252337.merged.1693404460@nixpkgs.nixlore.dev>
-In-Reply-To: <252337@nixpkgs.nixlore.dev>
-References: <252337@nixpkgs.nixlore.dev>
+Subject: Re: sudo-rs: package and use as replacement for 'sudo'
+Date: Wed, 30 Aug 2023 14:08:10 +0000
+Message-ID: <252193.c1699259994@nixpkgs.nixlore.dev>
+In-Reply-To: <252193@nixpkgs.nixlore.dev>
+References: <252193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252337
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252193#issuecomment-1699259994
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5cdd7f10e0109c284539040a682bc1868d8b8f7.
+On it  ;3
