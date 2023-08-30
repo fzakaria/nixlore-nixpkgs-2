@@ -1,43 +1,36 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clamav: 1.1.0 -> 1.2.0
-Date: Wed, 30 Aug 2023 09:11:55 +0000
-Message-ID: <252309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clamav: 1.1.0 -> 1.2.0
+Date: Wed, 30 Aug 2023 09:11:56 +0000
+Message-ID: <252309.patch.dbd590c8db3b@nixpkgs.nixlore.dev>
+In-Reply-To: <252309@nixpkgs.nixlore.dev>
+References: <252309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252309/commits/dbd590c8db3bc5744395168baacb498abfbf435e
 X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates clamav to the latest version.
-Homepage: https://www.clamav.net/
-
-## Things done
-
-Version update
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252309
-base-commit: 2213ab90918912cd92e34149dc126ad673a95192
+ pkgs/tools/security/clamav/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+index d893c83680c53..2188cf99a3c9e 100644
+--- a/pkgs/tools/security/clamav/default.nix
++++ b/pkgs/tools/security/clamav/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clamav";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchurl {
+     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
+-    hash = "sha256-owAg2ZzUZ/peoO+9b08YLv6/Yqn8YvxKOnssw/Vea3Q=";
++    hash = "sha256-l6GS3/4UFIC1bKvxBj15qfxVzVkgMkH6Qb/HqYpUgCA=";
+   };
+ 
+   patches = [
