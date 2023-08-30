@@ -1,62 +1,62 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Reapply "python3Packages.pillow & python3Packages.pillow-simd: Fix cross compilation""
-Date: Wed, 30 Aug 2023 11:54:24 +0000
-Message-ID: <252332.patch.094bfcf23765@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] libgit2: 1.7.0 -> 1.7.1
+Date: Wed, 30 Aug 2023 11:54:25 +0000
+Message-ID: <252332.patch.e2a51f1e497c@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/094bfcf23765c4f4630088fdba2bff3c3a549e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/e2a51f1e497c50809402170876b5ddf085586e74
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 68eb95705fac46c95832e84e4947a74db304bb33, reversing
-changes made to 347a238ef8b00f6134315b5b441877bba56db344.
-Moving the big rebuild to staging; original PR #249136, revert #251367
 ---
- pkgs/development/python-modules/pillow-simd/default.nix | 2 +-
- pkgs/development/python-modules/pillow/default.nix      | 2 +-
- pkgs/development/python-modules/pillow/generic.nix      | 2 ++
- 3 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libgit2/default.nix | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow-simd/default.nix b/pkgs/development/python-modules/pillow-simd/default.nix
-index 4573e25a22b23..ca0d947d37b1c 100644
---- a/pkgs/development/python-modules/pillow-simd/default.nix
-+++ b/pkgs/development/python-modules/pillow-simd/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, buildPythonPackage, fetchFromGitHub, isPyPy, isPy3k
- , olefile, freetype, libjpeg, zlib, libtiff, libwebp, libxcrypt, tcl, lcms2
- , libxcb, tk, libX11, openjpeg, libimagequant, pyroma, numpy, defusedxml
--, pytestCheckHook
-+, pytestCheckHook, setuptools
- }@args:
+diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+index 9c04e9b4058f7..085c4c79bdc94 100644
+--- a/pkgs/development/libraries/libgit2/default.nix
++++ b/pkgs/development/libraries/libgit2/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , pkg-config
+ , python3
+@@ -20,29 +19,16 @@
  
- import ../pillow/generic.nix (rec {
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index bb669f421177d..bf3b1991c39a1 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -6,7 +6,7 @@
- , fetchpatch
- , isPyPy
- , defusedxml, olefile, freetype, libjpeg, zlib, libtiff, libwebp, libxcrypt, tcl, lcms2, tk, libX11
--, libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook
-+, libxcb, openjpeg, libimagequant, pyroma, numpy, pytestCheckHook, setuptools
- # for passthru.tests
- , imageio, matplotlib, pilkit, pydicom, reportlab
- }@args:
-diff --git a/pkgs/development/python-modules/pillow/generic.nix b/pkgs/development/python-modules/pillow/generic.nix
-index 95ecce0522c34..5186e8a476bb3 100644
---- a/pkgs/development/python-modules/pillow/generic.nix
-+++ b/pkgs/development/python-modules/pillow/generic.nix
-@@ -39,6 +39,8 @@ buildPythonPackage rec {
+ stdenv.mkDerivation rec {
+   pname = "libgit2";
+-  version = "1.7.0";
++  version = "1.7.1";
+   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
  
-   nativeCheckInputs = [ pytestCheckHook pyroma numpy ];
+   src = fetchFromGitHub {
+     owner = "libgit2";
+     repo = "libgit2";
+     rev = "v${version}";
+-    hash = "sha256-3ZVBGd2T5DQKsDEc5a7pS0yz01+rDCszU9ZK0zxvfyQ=";
++    hash = "sha256-3W0/i6Pu7I7D1zMQhmEqJVsa7PZpKOqU1+udNENSBvM=";
+   };
  
-+  nativeBuildInputs = [ setuptools ];
-+
-   buildInputs = [ freetype libjpeg openjpeg libimagequant zlib libtiff libwebp libxcrypt tcl lcms2 ]
-     ++ lib.optionals (lib.versionAtLeast version "7.1.0") [ libxcb ]
-     ++ lib.optionals (isPyPy) [ tk libX11 ];
+-  patches = [
+-    (fetchpatch {
+-      name = "darwin-errSSLNetworkTimeout.patch";
+-      url = "https://github.com/libgit2/libgit2/commit/3e15292d8863da316a57be23fede04f443460686.patch";
+-      hash = "sha256-N314YK7osO9L3hCXb+FcMoDM8iBW9Bt8D5O2Szdz7YA=";
+-    })
+-    (fetchpatch {
+-      name = "missing-git_oidarray.patch";
+-      url = "https://github.com/libgit2/libgit2/commit/085a169c1d73e02888708652d7772b3bc1f1b28b.diff";
+-      hash = "sha256-l6q1TLuOloyk0Jqvo5Npv4grU/oxlg+RFLa43qENaLI=";
+-    })
+-  ];
+-
+   cmakeFlags = [
+     "-DUSE_HTTP_PARSER=system"
+     "-DUSE_SSH=ON"
