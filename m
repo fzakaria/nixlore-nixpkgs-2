@@ -1,41 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svgbob: 0.7.0 -> 0.7.2
-Date: Wed, 30 Aug 2023 03:47:42 +0000
-Message-ID: <252258.patch.d34402032c1d@nixpkgs.nixlore.dev>
-In-Reply-To: <252258@nixpkgs.nixlore.dev>
-References: <252258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-macport: build on LLVM 14
+Date: Wed, 30 Aug 2023 03:48:08 +0000
+Message-ID: <252244.rc1309600089@nixpkgs.nixlore.dev>
+In-Reply-To: <252244.patch.685ad962ca44@nixpkgs.nixlore.dev>
+References: <252244@nixpkgs.nixlore.dev> <252244.patch.685ad962ca44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252258/commits/d34402032c1dc690fab7fea1344306ef751b3705
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252244#discussion_r1309600089
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/svgbob/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+> @@ -9,8 +9,13 @@ lib.makeScope pkgs.newScope (self:
+> [...]
+> -        QuartzCore WebKit;
+> +        Accelerate AppKit Carbon Cocoa GSS ImageCaptureCore ImageIO IOKit OSAKit
+> +        Quartz QuartzCore WebKit;
+> +
+> +      UniformTypeIdentifiers =
+> +        if lib.versionAtLeast pkgs.stdenv.hostPlatform.darwinMinVersion "11"
+> +          then pkgs.darwin.apple_sdk.frameworks.UniformTypeIdentifiers
+> +          else null;
 
-diff --git a/pkgs/tools/graphics/svgbob/default.nix b/pkgs/tools/graphics/svgbob/default.nix
-index 0ee757f5c812d..e5974d04e1ae1 100644
---- a/pkgs/tools/graphics/svgbob/default.nix
-+++ b/pkgs/tools/graphics/svgbob/default.nix
-@@ -2,15 +2,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "svgbob";
--  version = "0.7.0";
-+  version = "0.7.2";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "svgbob_cli";
--    sha256 = "sha256-iWcd+23/Ou7K2YUDf/MJx84LsVMXXqAkGNPs6B0RDqA=";
-+    sha256 = "sha256-QWDi6cpADm5zOzz8hXuqOBtVrqb0DteWmiDXC6PsLS4=";
-   };
- 
--  cargoHash = "sha256-YbbVv2ln01nJfCaopKCwvVN7cgrcuaRHNXGHf9j9XUY=";
-+  cargoHash = "sha256-Fj1qjG4SKlchUWW4q0tBC+9fHFFuY6MHngJCFz6J5JY=";
- 
-   postInstall = ''
-     mv $out/bin/svgbob_cli $out/bin/svgbob
+Please **get rid** of `null`ities. 
+It is deprecated and serves no purpose besides heisenbugging the code. I will save you a Google trip:
+
+https://archive.is/5WnHy
+https://archive.ph/DP923
+https://www.youtube.com/watch?v=e0tstsbD4Ro
+
+Indeed, this same Emacs derivation was plagued with `null`s:
+
+https://github.com/NixOS/nixpkgs/pull/233301#issuecomment-1564348451
+
+> Next, I plan to remove the `? null's`. This will require including Boolean guards like `fancylibSupport ? false, fancylib`.
+
+https://github.com/NixOS/nixpkgs/pull/233301#issuecomment-1567661913
+
+> I think you accidentally fixed a packaging bug where gpm wasn't enabled even though withGpm was set to true
+
+Do something like
+
+```
+enableUniformTypeIdentifiers ? (stdenv.isDarwin && lib.versionAtLeast pkgs.stdenv.hostPlatform.darwinMinVersion "11"),
+```
+
+and use it to control the inclusion of `UniformTypeIdentifiers` in the code.
