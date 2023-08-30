@@ -1,44 +1,21 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/kubernetes: freeform options
-Date: Wed, 30 Aug 2023 04:44:24 +0000
-Message-ID: <250538.rc1309648753@nixpkgs.nixlore.dev>
-In-Reply-To: <250538.patch.b07ce6f8994f@nixpkgs.nixlore.dev>
-References: <250538@nixpkgs.nixlore.dev> <250538.patch.b07ce6f8994f@nixpkgs.nixlore.dev>
+Date: Wed, 30 Aug 2023 04:50:26 +0000
+Message-ID: <250538.r1601827793@nixpkgs.nixlore.dev>
+In-Reply-To: <250538@nixpkgs.nixlore.dev>
+References: <250538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250538#discussion_r1309648753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250538#pullrequestreview-1601827793
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-> @@ -6,6 +6,13 @@ let
-> [...]
->    opt = options.services.kubernetes;
->  
-> +  renderArg = v:
-> +    if isList v
-> +    then concatStringsSep "," v
-> +    else if isBool v
-> +    then boolToString v
-> +    else toString v;
+I am (perhaps unsurprisingly) largely in favor of these changes.
 
-Sure we want a generic fallthrough to `toString` here over an error? 
+As I mentioned elsewhere, I would like to reintroduce at least a _few_ of the typed options alongside the freeform opts, mostly the very simple hardening options, such as not listening on all interfaces etc.
 
-Also I tend to do these like "we have case statements at home," don't know if you care :smile_cat: 
+I do agree that we can add on more of these _later_, but the behaviour of going from listening on loopback to listening on everything can in many cases be silent in test cases, so I think we should at least deal with that.
 
-```
-  renderArg = v: let
-    cases = {
-      string = toString;
-      float = toString;
-      int = toString;
-      list = lib.concatMapStringsSep "," renderArg;
-    };
-    type = builtins.typeOf v;
-    default = throw "Unhandled type ${type} in renderArg";
-  in (cases.${type} or default) v;
-```
-
-What I like about naming this is that each of the freeForm option types should be covered by the switches, and we should be good (or have at least thought about each option)
+Also great work so far. I would like to set up a test cluster for this as well, if time permits, but it won't be this week, and it shouldn't bar this from approval if someone else feels confident :)
