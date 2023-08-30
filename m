@@ -1,27 +1,15 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Rstudio 2023 09 0 463
-Date: Wed, 30 Aug 2023 21:08:31 +0000
-Message-ID: <252047.rc1310827091@nixpkgs.nixlore.dev>
-In-Reply-To: <252047.rc1310824694@nixpkgs.nixlore.dev>
-References: <252047@nixpkgs.nixlore.dev> <252047.rc1310824694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qgis-ltr: 3.28.7 -> 3.28.10
+Date: Wed, 30 Aug 2023 21:55:22 +0000
+Message-ID: <251641.merged.1693432522@nixpkgs.nixlore.dev>
+In-Reply-To: <251641@nixpkgs.nixlore.dev>
+References: <251641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252047#discussion_r1310827091
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251641
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/wrapper-rstudio.nix b/pkgs/development/r-modules/wrapper-rstudio.nix
-> @@ -2,54 +2,69 @@
-> [...]
-> +      else
-> +        ''
-> +          makeQtWrapper ${rstudio}/bin/rstudio $out/bin/rstudio \
-> +            --set R_PROFILE_USER $out/$fixLibsR
-> +        '')
-> +    );
-> +in
-> +symlinkJoin {
-
-Tagging @nviets @b-rodrigues
+Merged into master as 1f52d286b92d35b9654405aa3804297d8b03425b.
