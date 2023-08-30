@@ -1,23 +1,15 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: build on LLVM 14
-Date: Wed, 30 Aug 2023 19:56:04 +0000
-Message-ID: <252244.rc1310753270@nixpkgs.nixlore.dev>
-In-Reply-To: <252244.rc1310447584@nixpkgs.nixlore.dev>
-References: <252244@nixpkgs.nixlore.dev> <252244.rc1310447584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 1.19.2 -> 1.20.0
+Date: Wed, 30 Aug 2023 20:05:50 +0000
+Message-ID: <252336.merged.1693425950@nixpkgs.nixlore.dev>
+In-Reply-To: <252336@nixpkgs.nixlore.dev>
+References: <252336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252244#discussion_r1310753270
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252336
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
-> @@ -3,14 +3,14 @@
->  lib.makeScope pkgs.newScope (self:
->    let
->      gconf = pkgs.gnome2.GConf;
-> -    inherit (self) callPackage;
-> +    inherit (pkgs.darwin.apple_sdk_11_0) callPackage;
-
-oh!! that was silly of me <_<
+Merged into master as 299a636a86488b70ac2bf59eb8dc3e6903f5d746.
