@@ -1,41 +1,39 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bcachefs: 2023-06-28 -> 2023-09-12
-Date: Wed, 30 Aug 2023 13:44:38 +0000
-Message-ID: <252348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tasks/bcachefs: Fully include all possibly needed kernel modules in the initrd
+Date: Wed, 30 Aug 2023 13:44:39 +0000
+Message-ID: <252348.patch.f99806fbe8fc@nixpkgs.nixlore.dev>
+In-Reply-To: <252348@nixpkgs.nixlore.dev>
+References: <252348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252348/commits/f99806fbe8fcb8e297f966b1c9140fb1e3f00a6f
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updating bcachefs.
-All tests except for `bcachefsEncrypted` succeed.
-Given that encryption still works on my machine, without segfaulting, the test itself or the VM environment seems to be the problem.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252348
-base-commit: 1a78023696bb3bf03ba7ff6b0d56dae0c4948402
+ nixos/modules/tasks/filesystems/bcachefs.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index 19ef188ce7833..e93644cd8d605 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -62,8 +62,14 @@ in
+     }
+ 
+     (mkIf ((elem "bcachefs" config.boot.initrd.supportedFilesystems) || (bootFs != {})) {
+-      # chacha20 and poly1305 are required only for decryption attempts
+-      boot.initrd.availableKernelModules = [ "bcachefs" "sha256" "chacha20" "poly1305" ];
++      boot.initrd.availableKernelModules = [
++        "bcachefs"
++        "sha256" "chacha20" "poly1305" # encrypted devices
++        "crc32c" "crc64" "xxhash" # checksums
++        "lz4" "lz4hc" "zstd" # compression
++        "raid6_pq" "xor" # erasure coding
++        "mean_and_variance"
++      ];
+ 
+       boot.initrd.systemd.extraBin = {
+         "bcachefs" = "${pkgs.bcachefs-tools}/bin/bcachefs";
