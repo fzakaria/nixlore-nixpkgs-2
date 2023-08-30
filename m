@@ -1,39 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python310Packages.regex: 2022.10.31 -> 2023.8.8
-Date: Wed, 30 Aug 2023 11:54:06 +0000
-Message-ID: <252332.patch.59b0c42c6af1@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] Merge pull request #249408 from dotlambda/faust-cchardet-2.1.19
+Date: Wed, 30 Aug 2023 11:54:07 +0000
+Message-ID: <252332.patch.58166fef3d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/59b0c42c6af10aa3221d68143d726d9bd5a80c66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/58166fef3d4da2da71efd2b41b68aad6047ed691
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/regex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/regex/default.nix b/pkgs/development/python-modules/regex/default.nix
-index d41bed6136ed5..2df8bf922ea7e 100644
---- a/pkgs/development/python-modules/regex/default.nix
-+++ b/pkgs/development/python-modules/regex/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "regex";
--  version = "2022.10.31";
-+  version = "2023.8.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-o6mJIdqaG/hFeu7mpVGUioNgFonl7N1zaJTqm77HfoM=";
-+    hash = "sha256-/L3F8rDxzQ9qVs20b+QdLM4eZE47aIMvPu68X7D3cS4=";
-   };
- 
-   checkPhase = ''
+[nixlore: commit 58166fef3d4da2da71efd2b41b68aad6047ed691 is a merge and has no patch of its own.]
