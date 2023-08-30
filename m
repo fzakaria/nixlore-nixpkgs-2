@@ -1,44 +1,42 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.openai: 0.27.9 -> 0.28.0
-Date: Wed, 30 Aug 2023 19:34:40 +0000
-Message-ID: <252420.c1699727075@nixpkgs.nixlore.dev>
-In-Reply-To: <252420@nixpkgs.nixlore.dev>
-References: <252420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel-remote: 2.4.2 -> 2.4.3
+Date: Wed, 30 Aug 2023 19:40:05 +0000
+Message-ID: <252423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252420#issuecomment-1699727075
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252423
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252420` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/buchgr/bazel-remote/compare/v2.4.2...v2.4.3
 
-  4 packages marked as broken and skipped:
+Changelog: https://github.com/buchgr/bazel-remote/releases/tag/v2.4.3
 
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- khoj
-- khoj.dist
+## Description of changes
 
-  2 packages failed to build:
+## Things done
 
-- checkov
-- checkov.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  14 packages built:
-
-- chatblade
-- chatblade.dist
-- openai (python310Packages.openai)
-- openai.dist (python310Packages.openai.dist)
-- python310Packages.guidance
-- python310Packages.guidance.dist
-- python310Packages.minichain
-- python310Packages.minichain.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.openai
-- python311Packages.openai.dist
-- shell-genie
-- shell-genie.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252423
+base-commit: a3ab4086a2da4d34e86352ce9a0f03a9face9a6c
