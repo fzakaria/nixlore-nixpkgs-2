@@ -1,31 +1,26 @@
-From: "figsoda" <figsoda@pm.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins.sg-nvim: fix cargoHash
-Date: Wed, 30 Aug 2023 09:40:19 +0000
-Message-ID: <252314.patch.d970db15e310@nixpkgs.nixlore.dev>
-In-Reply-To: <252314@nixpkgs.nixlore.dev>
-References: <252314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyswitchbot: 0.39.0 -> 0.39.1
+Date: Wed, 30 Aug 2023 09:40:50 +0000
+Message-ID: <252294.c1698835990@nixpkgs.nixlore.dev>
+In-Reply-To: <252294@nixpkgs.nixlore.dev>
+References: <252294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252314/commits/d970db15e3107933579cca94ec740238c5fce949
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252294#issuecomment-1698835990
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 252294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index e5be182529f7d..f14853648c87b 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -966,7 +966,7 @@ self: super: {
-         pname = "sg-nvim-rust";
-         inherit (old) version src;
- 
--        cargoHash = "sha256-qwllMt4va9j8Sfh2+xYcfRtQgypNKZLDT3gRD7dUQ+w=";
-+        cargoHash = "sha256-BXmf/eUxfsqq49K31k1+KjMHTV7KBTh0Sse/hCcFjqw=";
- 
-         nativeBuildInputs = [ pkg-config ];
- 
+  8 packages built:
+
+- home-assistant-component-tests.bluetooth
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.switchbot
+- python310Packages.pyswitchbot
+- python310Packages.pyswitchbot.dist
+- python311Packages.pyswitchbot
+- python311Packages.pyswitchbot.dist
