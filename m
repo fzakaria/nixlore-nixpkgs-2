@@ -1,37 +1,55 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] pflask: change wafHook to waf.hook
-Date: Wed, 30 Aug 2023 11:55:07 +0000
-Message-ID: <252332.patch.54a729c1b0a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] doc/hooks/waf.section.md: change wafHook to waf.hook
+Date: Wed, 30 Aug 2023 11:55:08 +0000
+Message-ID: <252332.patch.8e93a78ef45f@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/54a729c1b0a6a5e0bead3726ae33272f7d39990d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/8e93a78ef45fb8853c302a2c373fbe50f11548f3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pflask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/hooks/waf.section.md | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/pflask/default.nix b/pkgs/os-specific/linux/pflask/default.nix
-index 1270a9b9494f5..9d7eac8bee1ea 100644
---- a/pkgs/os-specific/linux/pflask/default.nix
-+++ b/pkgs/os-specific/linux/pflask/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, python3, wafHook }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, python3, waf }:
+diff --git a/doc/hooks/waf.section.md b/doc/hooks/waf.section.md
+index 8cacb30ea85f6..8dc78121cd9d1 100644
+--- a/doc/hooks/waf.section.md
++++ b/doc/hooks/waf.section.md
+@@ -1,16 +1,16 @@
+-# wafHook {#wafhook}
++# waf.hook {#wafhook}
  
- stdenv.mkDerivation rec {
-   pname = "pflask";
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     })
-   ];
+ [Waf](https://waf.io) is a Python-based software building system.
  
--  nativeBuildInputs = [ python3 wafHook ];
-+  nativeBuildInputs = [ python3 waf.hook ];
+-In Nixpkgs, `wafHook` overrides the default configure, build, and install phases.
++In Nixpkgs, `waf.hook` overrides the default configure, build, and install phases.
  
-   postInstall = ''
-     mkdir -p $out/bin
+-## Variables controlling wafHook {#variablesControllingWafHook}
++## Variables controlling waf.hook {#variablesControllingWafHook}
+ 
+ ### `wafPath` {#wafPath}
+ 
+ Location of the `waf` tool. It defaults to `./waf`, to honor software projects that include it directly inside their source trees.
+ 
+-If `wafPath` doesn't exist, then `wafHook` will copy the `waf` provided from Nixpkgs to it.
++If `wafPath` doesn't exist, then `waf.hook` will copy the `waf` provided from Nixpkgs to it.
+ 
+ ### `wafConfigureFlags` {#wafConfigureFlags}
+ 
+@@ -36,9 +36,9 @@ When set to true, don't use the predefined `wafBuildPhase`.
+ 
+ When set to true, don't use the predefined `wafInstallPhase`.
+ 
+-### Variables honored by wafHook {#variablesHonoredByWafHook}
++### Variables honored by waf.hook {#variablesHonoredByWafHook}
+ 
+-The following variables commonly used by `stdenv.mkDerivation` are also honored by `wafHook`.
++The following variables commonly used by `stdenv.mkDerivation` are also honored by `waf.hook`.
+ 
+ - `prefixKey`
+ - `configureTargets`
