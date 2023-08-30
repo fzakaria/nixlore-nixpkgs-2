@@ -1,15 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?=E7=99=BE=E5=9C=B0_=E5=B8=8C=E7=95=99=E8=80=B6?= <65301509+KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Merge staging-next into staging
-Date: Wed, 30 Aug 2023 11:53:59 +0000
-Message-ID: <252332.patch.85731cde670e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3.pkgs.ruamel-base: add pythonNamespaces to remove nspkg.pth file
+Date: Wed, 30 Aug 2023 11:54:00 +0000
+Message-ID: <252332.patch.2b2ff2019e44@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/85731cde670ecd9a2ad02e77045071be8dea19dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/2b2ff2019e44d8aabf8985dce89955a2f8678312
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 85731cde670ecd9a2ad02e77045071be8dea19dd is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/ruamel-base/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/ruamel-base/default.nix b/pkgs/development/python-modules/ruamel-base/default.nix
+index 26b94d0fd917e..675ae527b311e 100644
+--- a/pkgs/development/python-modules/ruamel-base/default.nix
++++ b/pkgs/development/python-modules/ruamel-base/default.nix
+@@ -18,6 +18,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "ruamel.base" ];
+ 
++  pythonNamespaces = [ "ruamel" ];
++
+   meta = with lib; {
+     description = "Common routines for ruamel packages";
+     homepage = "https://sourceforge.net/projects/ruamel-base/";
