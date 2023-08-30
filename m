@@ -1,29 +1,42 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lima-bin: set platforms
-Date: Wed, 30 Aug 2023 16:44:19 +0000
-Message-ID: <252378.patch.ff99e985fd32@nixpkgs.nixlore.dev>
-In-Reply-To: <252378@nixpkgs.nixlore.dev>
-References: <252378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.mypy-boto3-builder: 7.18.0 -> 7.18.2
+Date: Wed, 30 Aug 2023 16:46:15 +0000
+Message-ID: <252379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252378/commits/ff99e985fd3241fbac902e8b408bf374e4033d7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252379
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/lima/bin.nix | 1 +
- 1 file changed, 1 insertion(+)
+Diff: https://github.com/youtype/mypy_boto3_builder/compare/refs/tags/7.18.0...7.18.2
 
-diff --git a/pkgs/applications/virtualization/lima/bin.nix b/pkgs/applications/virtualization/lima/bin.nix
-index 198ab370b6139..2400c19d40eab 100644
---- a/pkgs/applications/virtualization/lima/bin.nix
-+++ b/pkgs/applications/virtualization/lima/bin.nix
-@@ -108,5 +108,6 @@ stdenvNoCC.mkDerivation {
-     description = "Linux virtual machines (on macOS, in most cases)";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ tricktron ];
-+    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
+Changelog: https://github.com/youtype/mypy_boto3_builder/releases/tag/7.18.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252379
+base-commit: 50ac3d5575056c81e6ea679127630e61c32a6b29
