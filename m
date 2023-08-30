@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: 2023.5.1 -> 2023.8.3
-Date: Tue, 29 Aug 2023 17:19:28 +0000
-Message-ID: <243183.c1697848933@nixpkgs.nixlore.dev>
-In-Reply-To: <243183@nixpkgs.nixlore.dev>
-References: <243183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
+Date: Wed, 30 Aug 2023 08:03:03 +0000
+Message-ID: <243288.c1698687139@nixpkgs.nixlore.dev>
+In-Reply-To: <243288@nixpkgs.nixlore.dev>
+References: <243288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243183#issuecomment-1697848933
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#issuecomment-1698687139
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2607
+@CorbanR Can you try again ? A new release for Python has been published and it seems they fixed OpenSSL errors on MacOS. https://github.com/apache/pulsar-client-python/releases/tag/v3.3.0
