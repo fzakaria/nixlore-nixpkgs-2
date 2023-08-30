@@ -1,77 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emmet-ls: init at 0.4.1
-Date: Wed, 30 Aug 2023 21:31:01 +0000
-Message-ID: <252440.patch.07f1244e8240@nixpkgs.nixlore.dev>
-In-Reply-To: <252440@nixpkgs.nixlore.dev>
-References: <252440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.vsc-leetcode-cli: use buildNpmPackage
+Date: Wed, 30 Aug 2023 21:32:13 +0000
+Message-ID: <252441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252440/commits/07f1244e8240194261f31ccb9f23e451e00704a6
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252441
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aca/emmet-ls
----
- .../language-servers/emmet-ls/default.nix     | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/tools/language-servers/emmet-ls/default.nix
+## Description of changes
+See https://github.com/NixOS/nixpkgs/issues/229475.
 
-diff --git a/pkgs/development/tools/language-servers/emmet-ls/default.nix b/pkgs/development/tools/language-servers/emmet-ls/default.nix
-new file mode 100644
-index 0000000000000..5950dc5438555
---- /dev/null
-+++ b/pkgs/development/tools/language-servers/emmet-ls/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+, fetchpatch
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "emmet-ls";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "aca";
-+    repo = "emmet-ls";
-+    rev = version;
-+    hash = "sha256-TmsJpVLF9FZf/6uOM9LZBKC6S3bMPjA3QMiRMPaY9Dg=";
-+  };
-+
-+  npmDepsHash = "sha256-Boaxkad7S6H+eTW5AHwBa/zj/f1oAGGSsmW1QrzuFWc=";
-+
-+  patches = [
-+    # update package-lock.json as it is outdated
-+    (fetchpatch {
-+      name = "fix-lock-file-to-match-package-json.patch";
-+      url = "https://github.com/aca/emmet-ls/commit/111111a2c2113f751fa12a716ccfbeae61c32079.patch";
-+      hash = "sha256-/3ZbOBxScnfhL1F66cnIoD2flVeYTJ2sLxNHQ9Yrgjw=";
-+    })
-+  ];
-+
-+  meta = with lib; {
-+    description = "Emmet support based on LSP";
-+    homepage = "https://github.com/aca/emmet-ls";
-+    changelog = "https://github.com/aca/emmet-ls/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "emmet-ls";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb58fbf4719b2..a14408dd437d5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18483,6 +18483,8 @@ with pkgs;
- 
-   dot-language-server = callPackage ../development/tools/language-servers/dot-language-server { };
- 
-+  emmet-ls = callPackage ../development/tools/language-servers/emmet-ls { };
-+
-   fortls = python3.pkgs.callPackage ../development/tools/language-servers/fortls { };
- 
-   fortran-language-server = python3.pkgs.callPackage ../development/tools/language-servers/fortran-language-server { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252441
+base-commit: 0af23b2c3b081a9970c3cc6ec9a04243ba07988c
