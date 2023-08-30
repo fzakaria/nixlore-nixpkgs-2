@@ -1,27 +1,24 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/modemmanager: support additional FCC unlock scripts
-Date: Wed, 30 Aug 2023 10:32:59 +0000
-Message-ID: <252283.rc1310057585@nixpkgs.nixlore.dev>
-In-Reply-To: <252283.rc1310012300@nixpkgs.nixlore.dev>
-References: <252283@nixpkgs.nixlore.dev> <252283.rc1310012300@nixpkgs.nixlore.dev>
+Date: Wed, 30 Aug 2023 10:33:05 +0000
+Message-ID: <252283.rc1310057709@nixpkgs.nixlore.dev>
+In-Reply-To: <252283.rc1310024125@nixpkgs.nixlore.dev>
+References: <252283@nixpkgs.nixlore.dev> <252283.rc1310024125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1310057585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1310057709
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -936,9 +936,10 @@ In addition to numerous new and upgraded packages, this release has the followin
-> [...]
->  - The option
-> -  [services.networking.networkmanager.enableFccUnlock](#opt-networking.networkmanager.enableFccUnlock)
-> -  was added to support FCC unlock procedures. Since release 1.18.4, the ModemManager
-> -  daemon no longer automatically performs the FCC unlock procedure by default. See
-> +  [services.networking.networkmanager.enableBundledFccUnlockScripts](#opt-networking.networkmanager.enableBundledFccUnlockScripts)
-> +  was added to support FCC unlock procedures.
-> +  Since release 1.18.4, the ModemManager daemon no longer automatically performs
-> +  the FCC unlock procedure by default. See
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -387,7 +409,8 @@ in {
+>        [ "networking" "networkmanager" "packages" ]
+>        [ "networking" "networkmanager" "plugins" ])
+>      (mkRenamedOptionModule [ "networking" "networkmanager" "useDnsmasq" ] [ "networking" "networkmanager" "dns" ])
+> -    (mkRemovedOptionModule ["networking" "networkmanager" "dynamicHosts"] ''
+> +    (mkRenamedOptionModule [ "networking" "networkmanager" "enableFccUnlock" ] [ "networking" "networkmanager" "enableBundledFccUnlockScripts" ])
+> +    (mkRemovedOptionModule [ "networking" "networkmanager" "dynamicHosts" ] ''
 
-I removed the hyperlink, put it in backticks, and squashed the two lines together.
+pushed.
