@@ -1,42 +1,40 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metals: 1.0.0 -> 1.0.1
-Date: Wed, 30 Aug 2023 23:52:07 +0000
-Message-ID: <252462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metals: 1.0.0 -> 1.0.1
+Date: Wed, 30 Aug 2023 23:52:08 +0000
+Message-ID: <252462.patch.9f1e0838eebd@nixpkgs.nixlore.dev>
+In-Reply-To: <252462@nixpkgs.nixlore.dev>
+References: <252462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252462/commits/9f1e0838eebdc05b6843c63f6253ad517a369fa7
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://scalameta.org/metals/blog/2023/08/28/silver/
-
-diff: https://github.com/scalameta/metals/compare/v1.0.0...v1.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252462
-base-commit: 30c071bebb01ce521ce6a2b02ea1ca035b03214b
+ pkgs/development/tools/language-servers/metals/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/metals/default.nix b/pkgs/development/tools/language-servers/metals/default.nix
+index 10ff9bfd4b86c..df78ed497d2f3 100644
+--- a/pkgs/development/tools/language-servers/metals/default.nix
++++ b/pkgs/development/tools/language-servers/metals/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "metals";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   deps = stdenv.mkDerivation {
+     name = "${pname}-deps-${version}";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-futBxdMEJN0UdDvlk5FLUUmcG7r7P7D81IhbC2oYn5s=";
++    outputHash = "sha256-AamUE6mr9fwjbDndQtzO2Yscu2T6zUW/DiXMYwv35YE=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper setJavaClassPath ];
