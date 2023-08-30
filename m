@@ -1,40 +1,36 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] onlyoffice-documentserver: 7.4.0 -> 7.4.1
-Date: Wed, 30 Aug 2023 10:11:01 +0000
-Message-ID: <252318@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onlyoffice-documentserver: 7.4.0 -> 7.4.1
+Date: Wed, 30 Aug 2023 10:11:02 +0000
+Message-ID: <252318.patch.a18c546e284f@nixpkgs.nixlore.dev>
+In-Reply-To: <252318@nixpkgs.nixlore.dev>
+References: <252318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252318/commits/a18c546e284f49cf1b5186134d637ce94fbca2f6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/248717#issuecomment-1698872227
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252318
-base-commit: d36b5943ab13c5813526480c6c778b129b51fbe0
+ pkgs/servers/onlyoffice-documentserver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
+index cc2224ed95f89..2b5b34eb3de9d 100644
+--- a/pkgs/servers/onlyoffice-documentserver/default.nix
++++ b/pkgs/servers/onlyoffice-documentserver/default.nix
+@@ -15,11 +15,11 @@ let
+   # var/www/onlyoffice/documentserver/server/DocService/docservice
+   onlyoffice-documentserver = stdenv.mkDerivation rec {
+     pname = "onlyoffice-documentserver";
+-    version = "7.4.0";
++    version = "7.4.1";
+ 
+     src = fetchurl {
+       url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
+-      sha256 = "sha256-FL09EXxQlUZuJMMHYu9tSOH8ARPgzoqAKmQYV6225PU=";
++      sha256 = "sha256-60S8M1Y9BxuMxXGxEaxW82Va5lSnZZPfQnPq2ivTXdU=";
+     };
+ 
+     preferLocalBuild = true;
