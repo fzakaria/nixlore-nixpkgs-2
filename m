@@ -1,40 +1,60 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpplint: patch so that tests pass on python 3.11
-Date: Wed, 30 Aug 2023 05:51:10 +0000
-Message-ID: <252271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpplint: patch so that tests pass on python 3.11
+Date: Wed, 30 Aug 2023 05:51:11 +0000
+Message-ID: <252271.patch.a0f87d5398c9@nixpkgs.nixlore.dev>
+In-Reply-To: <252271@nixpkgs.nixlore.dev>
+References: <252271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252271/commits/a0f87d5398c98e2a0d96ca949167d37a8c0f652f
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pull in the first commit from https://github.com/cpplint/cpplint/pull/214 upstream to keep this package's tests passing on Python 3.11, and to future proof ourselves in future Python versions. You'll see from that PR that upstream is undecided between whether it should use `re.compile` (in the current commit) or `re._compiler.compile`, but I think using `re.compile` is fine unless we hear a report about a regression.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252271
-base-commit: d044fc8982d46fa915583d144e6b7f6255fbbfb3
+ .../tools/analysis/cpplint/default.nix        | 22 ++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/cpplint/default.nix b/pkgs/development/tools/analysis/cpplint/default.nix
+index 7be303a52a483..87344d747bf66 100644
+--- a/pkgs/development/tools/analysis/cpplint/default.nix
++++ b/pkgs/development/tools/analysis/cpplint/default.nix
+@@ -1,18 +1,34 @@
+-{ lib, python3Packages, fetchFromGitHub }:
++{ lib, python3Packages, fetchFromGitHub, fetchpatch }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "cpplint";
+   version = "1.5.5";
++  format = "setuptools";
+ 
+   # Fetch from github instead of pypi, since the test cases are not in the pypi archive
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-JXz2Ufo7JSceZVqYwCRkuAsOR08znZlIUk8GCLAyiI4=";
++    hash = "sha256-JXz2Ufo7JSceZVqYwCRkuAsOR08znZlIUk8GCLAyiI4=";
+   };
+ 
+-  patches = [ ./0001-Remove-pytest-runner-version-pin.patch ];
++  patches = [
++    ./0001-Remove-pytest-runner-version-pin.patch
++
++    # The patch below stops using the sre_compile module, which was deprecated
++    # in Python 3.11 and replaces it with re.compile. Upstream is unsure if it
++    # should use re.compile or re._compiler.compile, so we should monitor the
++    # thread for updates.
++    #
++    #   https://github.com/cpplint/cpplint/pull/214
++    #
++    (fetchpatch {
++      name = "python-3.11-compatibility.patch";
++      url = "https://github.com/cpplint/cpplint/commit/e84e84f53915ae2a9214e756cf89c573a73bbcd3.patch";
++      hash = "sha256-u57AFWaVmGFSsvSGq1x9gZmTsuZPqXvTC7mTfyb2164=";
++    })
++  ];
+ 
+   postPatch = ''
+     patchShebangs cpplint_unittest.py
