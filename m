@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ledgerblue: 0.1.47 -> 0.1.48
-Date: Wed, 30 Aug 2023 07:25:13 +0000
-Message-ID: <252279.patch.c7a03e4dac90@nixpkgs.nixlore.dev>
-In-Reply-To: <252279@nixpkgs.nixlore.dev>
-References: <252279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.27.4 -> 1.28.1
+Date: Wed, 30 Aug 2023 07:26:21 +0000
+Message-ID: <252229.r1602056860@nixpkgs.nixlore.dev>
+In-Reply-To: <252229@nixpkgs.nixlore.dev>
+References: <252229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252279/commits/c7a03e4dac901825ac9993cbd98ed7ae00286eb1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252229#pullrequestreview-1602056860
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ledgerblue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/ledgerblue/default.nix b/pkgs/development/python-modules/ledgerblue/default.nix
-index ea89a9ac688f0..5a39ef7ecba47 100644
---- a/pkgs/development/python-modules/ledgerblue/default.nix
-+++ b/pkgs/development/python-modules/ledgerblue/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "ledgerblue";
--  version = "0.1.47";
-+  version = "0.1.48";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-xe8ude2JzrdmJqwzqLlxRO697IjcGuQgGG6c3nQ/drg=";
-+    hash = "sha256-LVRNcsTmJOR3zTBhbKV4V0zCQk0sk/Uf6kSmfbAhgfY=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
