@@ -1,88 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python311Packages.cryptography: 41.0.2 -> 41.0.3
-Date: Wed, 30 Aug 2023 11:53:54 +0000
-Message-ID: <252332.patch.65fb82bad16d@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python311Packages.cryptography-vectors: 41.0.2 -> 41.0.3
+Date: Wed, 30 Aug 2023 11:53:55 +0000
+Message-ID: <252332.patch.ea8fbffd04cb@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/65fb82bad16dab2e8ed4974255203da0e26bbff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/ea8fbffd04cb4955ce4f2f1afca2e13fc77129c8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://cryptography.io/en/latest/changelog/#v41-0-3
 ---
- .../python-modules/cryptography/default.nix   | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ .../python-modules/cryptography/vectors.nix     | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index 076e045d7272f..aa762e315c138 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -1,10 +1,10 @@
- { lib
- , stdenv
--, callPackage
- , buildPythonPackage
--, fetchPypi
-+, callPackage
- , cargo
- , cffi
+diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
+index 554873de89e13..ff8bfa05ed51a 100644
+--- a/pkgs/development/python-modules/cryptography/vectors.nix
++++ b/pkgs/development/python-modules/cryptography/vectors.nix
+@@ -1,4 +1,9 @@
+-{ buildPythonPackage, fetchPypi, lib, cryptography, setuptools }:
++{ lib
++, buildPythonPackage
 +, fetchPypi
- , hypothesis
- , iso8601
- , isPyPy
-@@ -14,8 +14,8 @@
- , pkg-config
- , pretend
- , py
--, pytestCheckHook
- , pytest-subtests
-+, pytestCheckHook
- , pythonOlder
- , pytz
- , rustc
-@@ -29,20 +29,20 @@ let
- in
++, cryptography
++, setuptools
++}:
+ 
  buildPythonPackage rec {
-   pname = "cryptography";
--  version = "41.0.2"; # Also update the hash in vectors.nix
-+  version = "41.0.3"; # Also update the hash in vectors.nix
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
+   pname = "cryptography-vectors";
+@@ -9,15 +14,19 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fSML+FYWTeFk7LYVzMFMf8beaQbd1bSR86+Q01FMklw=";
-+    hash = "sha256-bRknQRE+9eMNidy1uVbvThV48wRwhwG4tz044+FGHzQ=";
+     pname = "cryptography_vectors";
+     inherit version;
+-    hash = "sha256-Ao3/lKhSLKgYsRKV/xLfVfNI8zoZPAWX3f6COeU9FYI=";
++    hash = "sha256-gN4EUsSzT1b1UY6B69dba5BfVyiq7VIdQuQfTryKQ/s=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     sourceRoot = "${pname}-${version}/${cargoRoot}";
-     name = "${pname}-${version}";
--    hash = "sha256-hkuoICa/suMXlr4u95JbMlFzi27lJqJRmWnX3nZfzKU=";
-+    hash = "sha256-LQu7waympGUs+CZun2yDQd2gUUAgyisKBG5mddrfSo0=";
-   };
- 
-   postPatch = ''
-@@ -62,9 +62,14 @@ buildPythonPackage rec {
-     cffi
-   ];
- 
--  buildInputs = [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [ Security libiconv ]
--    ++ lib.optionals (pythonOlder "3.9") [ libxcrypt ];
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Security
-+    libiconv
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    libxcrypt
+-  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    setuptools
 +  ];
  
-   propagatedBuildInputs = lib.optionals (!isPyPy) [
-     cffi
+   # No tests included
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "cryptography_vectors" ];
++  pythonImportsCheck = [
++    "cryptography_vectors"
++  ];
+ 
+   meta = with lib; {
+     description = "Test vectors for the cryptography package";
