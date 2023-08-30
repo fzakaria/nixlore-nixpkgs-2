@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyskyqremote: 0.3.25 -> 0.3.26
-Date: Wed, 30 Aug 2023 09:51:59 +0000
-Message-ID: <252293.merged.1693389119@nixpkgs.nixlore.dev>
-In-Reply-To: <252293@nixpkgs.nixlore.dev>
-References: <252293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goa: 3.12.3 -> 3.12.4
+Date: Wed, 30 Aug 2023 09:52:13 +0000
+Message-ID: <252129.merged.1693389133@nixpkgs.nixlore.dev>
+In-Reply-To: <252129@nixpkgs.nixlore.dev>
+References: <252129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252293
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252129
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee434aa8194cd441ef8e0c30711e3a7ffc089420.
+Merged into master as ce088b9eed50ce3ee08f6994e5da01915fb86c78.
