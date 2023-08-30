@@ -1,132 +1,101 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "borg1622" <borg1622@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trivial-builders/writeTextFile: implement with C in a fixed output derivation
-Date: Wed, 30 Aug 2023 21:43:38 +0000
-Message-ID: <252444.patch.8261d8e6e007@nixpkgs.nixlore.dev>
-In-Reply-To: <252444@nixpkgs.nixlore.dev>
-References: <252444@nixpkgs.nixlore.dev>
+Subject: Nextcloud service: erroneous extraOptions parsing/conversion
+Date: Wed, 30 Aug 2023 21:55:30 +0000
+Message-ID: <252445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252444/commits/8261d8e6e0074959e49d5a669e0fa496e7aebfc7
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252445
+X-GitHub-Login: borg1622
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- .../trivial-builders/default.nix              | 98 +++++++++++++++----
- 1 file changed, 77 insertions(+), 21 deletions(-)
+### Describe the bug
+The Nexcloud module allows to configure `services.nextcloud.extraOptions` which will be appended to Nextclouds `config.php`.
+The conversion from `extraOptions` to `config.php` items is faulty in two cases:
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 3d2a5512c58e9..b86e651bc88e4 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -142,31 +142,87 @@ rec {
-     , preferLocalBuild ? true
-     }:
-     let
-+      builder = writeCBin "write-text" ''
-+        #include<stdio.h>
-+        #include<stdlib.h>
-+        #include<string.h>
-+        #include<sys/stat.h>
-+        #include<errno.h>
-+
-+        const char* nix_fd_line = "@nix { \"action\": \"setPhase\", \"phase\": \"generateFile\" }\n";
-+
-+        int main() {
-+          char* env_out = getenv("out");
-+          char* env_text = getenv("text");
-+          char* env_NIX_LOG_FD = getenv("NIX_LOG_FD");
-+
-+          int nix_fd = atoi(env_NIX_LOG_FD);
-+          fprintf(stderr, "fd: %i\n", nix_fd);
-+
-+          FILE *f;
-+          if ((f = fopen(env_out, "w")) == NULL) {
-+            fprintf(stderr, "can't open output file: %s\n", strerror(errno));
-+            exit(1);
-+          }
-+          fprintf(stderr, "writing...\n");
-+          if (fprintf(f, "%s", env_text)) {
-+            fprintf(stderr, "can't write to the output file: %s\n", strerror(errno));
-+            exit(1);
-+          }
-+          fflush(f);
-+          fclose(f);
-+          chmod(env_out, 0444);
-+          struct stat statbuf;
-+          if (stat(env_out, &statbuf)) {
-+            fprintf(stderr, "can't write out file: %s\n", strerror(errno));
-+          }
-+          fprintf(stderr, "finishing...\n");
-+          fflush(stderr);
-+          exit(0);
-+        }
-+      '';
-+      file = builtins.derivation {
-+        inherit name text allowSubstitutes preferLocalBuild;
-+        inherit (stdenv) system;
-+        builder = "${builder}/bin/${builder.name}";
-+        args = [];
-+
-+        outputHashMode = "flat";
-+        outputHashAlgo = "sha256";
-+        outputHash = builtins.hashString "sha256" text;
-+
-+        # inherit meta;
-+      };
-+      needPostBuild = (destination != "") || (checkPhase != "") || executable;
-+
-       matches = builtins.match "/bin/([^/]+)" destination;
--    in
--    runCommand name
--      { inherit text executable checkPhase allowSubstitutes preferLocalBuild;
--        passAsFile = [ "text" ];
--        meta = lib.optionalAttrs (executable && matches != null) {
--          mainProgram = lib.head matches;
--        } // meta;
--      }
--      ''
--        target=$out${lib.escapeShellArg destination}
--        mkdir -p "$(dirname "$target")"
-+      postBuild = runCommand name
-+        { inherit executable checkPhase allowSubstitutes preferLocalBuild;
- 
--        if [ -e "$textPath" ]; then
--          mv "$textPath" "$target"
--        else
--          echo -n "$text" > "$target"
--        fi
-+          inherit file;
- 
--        if [ -n "$executable" ]; then
--          chmod +x "$target"
--        fi
-+          meta = lib.optionalAttrs (executable && matches != null) {
-+            mainProgram = lib.head matches;
-+          } // meta;
-+        }
-+        ''
-+          destination="${lib.escapeShellArg destination}"
-+          target="$out$destination"
-+
-+          if [ ! -z "$destination" ]; then
-+            mkdir -p "$(dirname "$target")"
-+          fi
-+
-+          cp "$file" "$target"
-+
-+          if [ -n "$executable" ]; then
-+            chmod +x "$target"
-+          fi
-+
-+          eval "$checkPhase"
-+        '';
-+    in if needPostBuild then postBuild else file;
- 
--        eval "$checkPhase"
--      '';
- 
-   /*
-    Writes a text file to nix store with no optional parameters available.
+1. Parameter name contains a dot `.`,
+for example `filelocking.enabled = true;`
+this is converted to `'filelocking' => array ( 'enabled' => true, ),`
+2. Parameter value contains a list of strings. And these strings containing backslashes `\`.
+For example `"OC\Preview\MP3"` is converted to  `"OCPreviewMP3"`
+Whereas for example `"OC\\Preview\\MP3"` is converted to  `"OC\\Preview\\MP3"`
+
+The first issue can be circumvented by an unintuitive rewrite to `"filelocking.enabled" = true;`
+The second issue cannot be circumvented. It results in stripped backslashes or erroneous escaped backslashes.
+Thus in both cases the parameter values cannot be applied to Nextcloud.
+
+### Steps To Reproduce
+NixOS configuration snippets (input)
+```
+services.nextcloud.extraOptions = {
+      filelocking.enabled = true;
+      enabledPreviewProviders = [
+        "OC\Preview\MP3"
+        "OC\Preview\TXT"
+        "OC\Preview\Imaginary"
+      ];
+    };
+```
+then `nixos-rebuild switch` succeded but generates the following faulty `config.php`.
+checked by `vi <path-to-nextcloud-base-dir>/config/config.php` OR by `nextcloud-occ config:list`
+```
+'filelocking' =>                                                                                   
+   array (                                                                                            
+     'enabled' => true,                                                                               
+  ),
+'enabledPreviewProviders' =>                                                                       
+   array (                                                                                            
+    0 => 'OCPreviewMP3',                                                                         
+    1 => 'OCPreviewTXT',                                                                                                                                           
+    2 => 'OCPreviewImaginary',                                                                   
+  ),  
+```
+**Note 1:** If you try to escape `"OC\Preview\MP3"` by adding slashes `"OC\\Preview\\MP3"` it will end up with double slashes `"OC\\Preview\\MP3"` in the `config.php`
+**Note 2:** If you try to use two single quotes `''` as string delimitier and keep the single slahes `\` in NixOS like `''OC\Preview\MP3''` it will end up with double slashes `"OC\\Preview\\MP3"` in the `config.php`, too.
+
+### Expected behavior
+The `config.php` should look like this according to the Nextcloud official documentation
+for the [paramter list (enabledPreviewProviders)](https://docs.nextcloud.com/server/27/admin_manual/installation/server_tuning.html#previews) and the [dotted parameter (filelocking)](https://docs.nextcloud.com/server/27/admin_manual/configuration_files/files_locking_transactional.html?highlight=filelocking#):
+```
+'filelocking.enabled' = true,
+'enabledPreviewProviders' => [
+    'OC\Preview\MP3',
+    'OC\Preview\TXT',
+    'OC\Preview\Imaginary',
+],
+```
+### Additional context
+
+- I guess the root cause for both issues are the JSON conversion of `extraOptions` in the [NixOS Nextcloud module](https://github.com/NixOS/nixpkgs/blob/2ab91c8d65c00fd22a441c69bbf1bc9b420d5ea1/nixos/modules/services/web-apps/nextcloud.nix#L893C1-L896C16)
+But because I'm not fluent in `nix` I don't understand at which place the error is realized or how to solve the issue.
+```
+$CONFIG = array_replace_recursive($CONFIG, nix_decode_json_file(
+              "${jsonFormat.generate "nextcloud-extraOptions.json" cfg.extraOptions}",
+              "impossible: this should never happen (decoding generated extraOptions file %s failed)"
+            ));
+ ```
+- the strings added to Nextclouds `config.php` are delimited by single quotes `'`. Since [PHP does not evaluate](https://www.php.net/manual/en/language.types.string.php#language.types.string.syntax.single) special chars within  single quoted strings, the double backslashes `\\` are treated literally.
+- I've documented little more details on Discourse:
+https://discourse.nixos.org/t/nextcloud-extraoptions-conversion-issues/32389
+- Another user ran into the same issues a few months ago - still unresolved:
+https://discourse.nixos.org/t/nextlcoud-with-redis-distributed-cashing-and-file-locking/25321/2
+
+### Notify maintainers
+@stuebinm you've introduced this config. Maybe you have a better idea what is wrong here :smile:
+@Ma27 @pennae @aanderse @DavHau any suggestions/ideas ?
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"aarch64-linux"`
+ - host os: `Linux 6.1.21, NixOS, 23.05 (Stoat), 23.05.3056.ea5234e7073d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252445
