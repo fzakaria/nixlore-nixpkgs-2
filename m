@@ -1,38 +1,30 @@
 From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ipscan: refactor meta and add totoroot as maintainer
-Date: Wed, 30 Aug 2023 14:28:54 +0000
-Message-ID: <252363.patch.e0192b625cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ipscan: add alias for common name
+Date: Wed, 30 Aug 2023 14:28:55 +0000
+Message-ID: <252363.patch.1c89afa06e67@nixpkgs.nixlore.dev>
 In-Reply-To: <252363@nixpkgs.nixlore.dev>
 References: <252363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252363/commits/e0192b625cf591f12831f2a3752349c8ed8ac775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252363/commits/1c89afa06e6789e4449cb9eb2a5d6967cffc58d5
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ipscan/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/aliases.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/security/ipscan/default.nix b/pkgs/tools/security/ipscan/default.nix
-index 9632e7371df33..72a44a4ab8a15 100644
---- a/pkgs/tools/security/ipscan/default.nix
-+++ b/pkgs/tools/security/ipscan/default.nix
-@@ -42,12 +42,13 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    description = "Fast and friendly network scanner";
-+    description = "Angry IP Scanner - fast and friendly network scanner";
-     homepage = "https://angryip.org";
-+    downloadPage = "https://github.com/angryip/ipscan/releases/tag/${version}";
-     changelog = "https://github.com/angryip/ipscan/blob/${version}/CHANGELOG";
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.gpl2Only;
-     platforms = [ "x86_64-linux" ];
--    maintainers = with maintainers; [ kylesferrazza ];
-+    maintainers = with maintainers; [ kylesferrazza totoroot ];
-   };
- }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 83449b854cba2..57cac52f54c70 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -81,6 +81,7 @@ mapAliases ({
+   amuleGui = throw "amuleGui was renamed to amule-gui"; # Added 2022-02-11
+   amsn = throw "amsn has been removed due to being unmaintained"; # Added 2020-12-09
+   angelfish = libsForQt5.kdeGear.angelfish; # Added 2021-10-06
++  angryipscanner = ipscan; # Added 2023-08-30
+   ansible_2_12 = throw "Ansible 2.12 goes end of life in 2023/05 and can't be supported throughout the 23.05 release cycle"; # Added 2023-05-16
+   ansible_2_11 = throw "Ansible 2.11 goes end of life in 2022/11 and can't be supported throughout the 22.05 release cycle"; # Added 2022-03-30
+   ansible_2_10 = throw "Ansible 2.10 went end of life in 2022/05 and has subsequently been dropped"; # Added 2022-03-30
