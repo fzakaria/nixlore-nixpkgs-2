@@ -1,19 +1,17 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS hangs after shutdown/restart
-Date: Wed, 30 Aug 2023 13:10:22 +0000
-Message-ID: <249388.c1699140254@nixpkgs.nixlore.dev>
-In-Reply-To: <249388@nixpkgs.nixlore.dev>
-References: <249388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: migrate to CUDA redist from CUDA Toolkit
+Date: Wed, 30 Aug 2023 18:03:02 +0000
+Message-ID: <249259.c1699619782@nixpkgs.nixlore.dev>
+In-Reply-To: <249259@nixpkgs.nixlore.dev>
+References: <249259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249388#issuecomment-1699140254
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249259#issuecomment-1699619782
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds kind of like a motherboard thing to me more than anything else.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://web.archive.org/web/20160318021852/http://linux.koolsolutions.com/2009/08/04/howto-fix-linux-hangfreeze-during-reboots-and-restarts/
-
-try `reboot=bios`, `reboot=acpi`, `reboot=pci`, etc in `boot.kernelParams`
+https://discourse.nixos.org/t/cuda-team-roadmap-update-2023-08-29/32379/1
