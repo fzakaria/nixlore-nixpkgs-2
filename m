@@ -1,17 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.sqlalchemy-mixins: 2.0.4.2 -> 2.0.5
-Date: Wed, 30 Aug 2023 10:02:30 +0000
-Message-ID: <252291.r1602353904@nixpkgs.nixlore.dev>
+Date: Wed, 30 Aug 2023 10:02:36 +0000
+Message-ID: <252291.merged.1693389756@nixpkgs.nixlore.dev>
 In-Reply-To: <252291@nixpkgs.nixlore.dev>
 References: <252291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252291#pullrequestreview-1602353904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252291
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 22309efbe283e6567161b6930c902b30f7b31870.
