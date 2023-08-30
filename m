@@ -1,38 +1,79 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "Tungsten842" <886724vf@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moonlight-qt: build with qt6
-Date: Wed, 30 Aug 2023 21:55:34 +0000
-Message-ID: <252446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonlight-qt: build with qt6
+Date: Wed, 30 Aug 2023 21:55:35 +0000
+Message-ID: <252446.patch.0d5523984268@nixpkgs.nixlore.dev>
+In-Reply-To: <252446@nixpkgs.nixlore.dev>
+References: <252446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252446/commits/0d5523984268a31e09f989ca01b868656e49eb0e
 X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252446
-base-commit: fa9ab56301568aa470563d7b60e2ab7fc886546a
+ pkgs/applications/misc/moonlight-qt/default.nix | 11 ++++++++---
+ pkgs/top-level/all-packages.nix                 |  2 +-
+ 2 files changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/moonlight-qt/default.nix b/pkgs/applications/misc/moonlight-qt/default.nix
+index 178265aeb733c..082aa8f733bd0 100644
+--- a/pkgs/applications/misc/moonlight-qt/default.nix
++++ b/pkgs/applications/misc/moonlight-qt/default.nix
+@@ -4,7 +4,9 @@
+ , wrapQtAppsHook
+ , pkg-config
+ , qmake
+-, qtquickcontrols2
++, qtdeclarative
++, qtwayland
++, qtsvg
+ , SDL2
+ , SDL2_ttf
+ , libva
+@@ -20,7 +22,7 @@
+ }:
+ 
+ let
+-  inherit (darwin.apple_sdk_11_0.frameworks) AVFoundation AppKit AudioUnit VideoToolbox;
++  inherit (darwin.apple_sdk_11_0.frameworks) AVFoundation AppKit AudioUnit Cocoa VideoToolbox;
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -44,7 +46,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    qtquickcontrols2
++    qtdeclarative
++    qtsvg
+     SDL2
+     SDL2_ttf
+     openssl
+@@ -57,10 +60,12 @@ stdenv.mkDerivation rec {
+     alsa-lib
+     libpulseaudio
+     wayland
++    qtwayland
+   ] ++ lib.optionals stdenv.isDarwin [
+     AVFoundation
+     AppKit
+     AudioUnit
++    Cocoa
+     VideoToolbox
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7052925659ada..29ae6f8c96e44 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33791,7 +33791,7 @@ with pkgs;
+ 
+   moonlight-embedded = callPackage ../applications/misc/moonlight-embedded { };
+ 
+-  moonlight-qt = libsForQt5.callPackage ../applications/misc/moonlight-qt {
++  moonlight-qt = qt6Packages.callPackage ../applications/misc/moonlight-qt {
+     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+     SDL2 = buildPackages.SDL2.override {
+       drmSupport = stdenv.isLinux;
