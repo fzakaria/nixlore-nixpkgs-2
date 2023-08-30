@@ -1,41 +1,66 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yambar-hyprland-wses: init at 0.1.0
-Date: Wed, 30 Aug 2023 10:15:29 +0000
-Message-ID: <252319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yambar-hyprland-wses: init at 0.1.0
+Date: Wed, 30 Aug 2023 10:15:30 +0000
+Message-ID: <252319.patch.97c5f6389997@nixpkgs.nixlore.dev>
+In-Reply-To: <252319@nixpkgs.nixlore.dev>
+References: <252319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252319/commits/97c5f6389997e6d961b6e5a1431967f83b229474
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/jonhoo/yambar-hyprland-wses
-Closes #250221
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252319
-base-commit: 130e80523f73b8950568246d3b4c294825923448
+ .../misc/yambar-hyprland-wses/default.nix     | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/misc/yambar-hyprland-wses/default.nix
+
+diff --git a/pkgs/applications/misc/yambar-hyprland-wses/default.nix b/pkgs/applications/misc/yambar-hyprland-wses/default.nix
+new file mode 100644
+index 0000000000000..e64e8e13dec1f
+--- /dev/null
++++ b/pkgs/applications/misc/yambar-hyprland-wses/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "yambar-hyprland-wses";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "jonhoo";
++    repo = "yambar-hyprland-wses";
++    rev = "v${version}";
++    hash = "sha256-furHj1AAFgNiNHP9RBsVrIvrDckSKU8FXilzH9TQ99c=";
++  };
++
++  cargoHash = "sha256-/ewEgrBxRw5Xii5PX1GLKzBrZjgnzYc/Hz+M1pJpncQ=";
++
++  meta = {
++    description = "Enable Yambar to show Hyprland workspaces";
++    homepage = "https://github.com/jonhoo/yambar-hyprland-wses";
++    license = with lib.licenses; [ asl20 mit ];
++    maintainers = with lib.maintainers; [ ludovicopiero ];
++    mainProgram = "yambar-hyprland-wses";
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e58d68f01b84..4fa96fcfccc01 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34335,6 +34335,8 @@ with pkgs;
+ 
+   yambar = callPackage ../applications/misc/yambar { };
+ 
++  yambar-hyprland-wses = callPackage ../applications/misc/yambar-hyprland-wses { };
++
+   polyphone = libsForQt5.callPackage ../applications/audio/polyphone { };
+ 
+   portfolio = callPackage ../applications/office/portfolio {
