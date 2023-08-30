@@ -1,27 +1,29 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/kubernetes: freeform options
-Date: Wed, 30 Aug 2023 04:14:20 +0000
-Message-ID: <250538.rc1309617023@nixpkgs.nixlore.dev>
-In-Reply-To: <250538.patch.b07ce6f8994f@nixpkgs.nixlore.dev>
-References: <250538@nixpkgs.nixlore.dev> <250538.patch.b07ce6f8994f@nixpkgs.nixlore.dev>
+Date: Wed, 30 Aug 2023 04:21:04 +0000
+Message-ID: <250538.rc1309621065@nixpkgs.nixlore.dev>
+In-Reply-To: <250538.rc1305425340@nixpkgs.nixlore.dev>
+References: <250538@nixpkgs.nixlore.dev> <250538.rc1305425340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250538#discussion_r1309617023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250538#discussion_r1309621065
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -149,6 +149,73 @@
+> diff --git a/nixos/modules/services/cluster/kubernetes/controller-manager.nix b/nixos/modules/services/cluster/kubernetes/controller-manager.nix
+> @@ -1,109 +1,64 @@
 > [...]
-> +| authorization-mode       | RBAC,Node                            | AlwaysAllow       |
-> +| enable-admission-plugins | ... *                                | <unset>           |
-> +| etcd-servers             | http://127.0.0.1:2379                | <unset>           |
-> +| runtime-config           | authentication.k8s.io/v1beta1=true   | <unset>           |
-> +| service-account-issuer   | https://kubernetes.default.svc       | <unset>           |
-> +| service-cluster-ip-range | 10.0.0.0/24                          | <unset>           |
-> +
-> +\* NamespaceLifecycle,LimitRanger,ServiceAccount,ResourceQuota,DefaultStorageClass,DefaultTolerationSeconds,NodeRestriction
+> +          <https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager>.
+> +        All attrs defined here translates directly to flags of syntax `--<name>="<value>"`
+> +        which is provided as command line argument to the kube-controller-manager binary.
+>        '';
+> -      default = null;
+> -      type = nullOr int;
+> +      type = types.submodule {
+> +        freeformType = attrsOf (oneOf [
 
-Unclear what this line is trying to convey
+I think it's OK to find a middle ground here for sure, I agree with both sentiments. In particularly, it's not so much the complex options I'd like to see have some settings and defaults, but the "simple hardening ones", eg. I think we should re-harden bind addresses to avoid participating in the sad statistics of open-to-the-world apiservers etc :)
+
+I don't think a lot of the others are _that_ difficult to port for people, following the release notes.
