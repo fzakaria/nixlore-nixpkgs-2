@@ -1,27 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/modemmanager: support additional FCC unlock scripts
-Date: Wed, 30 Aug 2023 10:21:04 +0000
-Message-ID: <252283.rc1310044099@nixpkgs.nixlore.dev>
-In-Reply-To: <252283.rc1310014469@nixpkgs.nixlore.dev>
-References: <252283@nixpkgs.nixlore.dev> <252283.rc1310014469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.31.36 -> 1.31.37
+Date: Wed, 30 Aug 2023 10:25:10 +0000
+Message-ID: <252303.c1698899520@nixpkgs.nixlore.dev>
+In-Reply-To: <252303@nixpkgs.nixlore.dev>
+References: <252303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1310044099
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252303#issuecomment-1698899520
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -369,16 +369,38 @@ in {
-> [...]
->          type = types.bool;
->          default = false;
->          description = lib.mdDoc ''
-> -          Enable FCC unlock procedures. Since release 1.18.4, the ModemManager daemon no longer
-> +          Enable FCC unlock procedures shipped with ModemManager.
-> +          Since release 1.18.4, the ModemManager daemon no longer
->            automatically performs the FCC unlock procedure by default. See
->            [the docs](https://modemmanager.org/docs/modemmanager/fcc-unlock/)
+Result of `nixpkgs-review pr 252303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is unrelated to this PR and was already present before.
+  4 packages built:
+
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
