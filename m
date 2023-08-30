@@ -1,60 +1,40 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libicns: 0.8.1 -> unstable-2022-04-10
-Date: Wed, 30 Aug 2023 03:33:47 +0000
-Message-ID: <252255.patch.99e0607c5a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <252255@nixpkgs.nixlore.dev>
-References: <252255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.cepa: pull in patch to fix python 3.11 build
+Date: Wed, 30 Aug 2023 03:37:45 +0000
+Message-ID: <252256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252255/commits/99e0607c5a9c8e41d2e6769d01bf059a873b0e29
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252256
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libicns hasn’t had a release in over a decade, but development has
-continued upstream. Updating removes the need for the openjp2 patch and
-includes fixes needed to build with newer versions of clang.
----
- .../development/libraries/libicns/default.nix | 26 +++++++------------
- 1 file changed, 10 insertions(+), 16 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libicns/default.nix b/pkgs/development/libraries/libicns/default.nix
-index 6dd6654b35ad0..45fad4459a8c3 100644
---- a/pkgs/development/libraries/libicns/default.nix
-+++ b/pkgs/development/libraries/libicns/default.nix
-@@ -1,24 +1,18 @@
--{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, libpng, openjpeg }:
-+{ lib, stdenv, fetchgit, autoreconfHook, pkg-config, libpng, openjpeg, zlib }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "libicns";
--  version = "0.8.1";
-+  version = "unstable-2022-04-10";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/icns/${pname}-${version}.tar.gz";
--    sha256 = "1hjm8lwap7bjyyxsyi94fh5817xzqhk4kb5y0b7mb6675xw10prk";
-+  src = fetchgit {
-+    name = "libicns";
-+    url = "https://git.code.sf.net/p/icns/code";
-+    rev = "921f972c461c505e5ac981aaddbdfdde97e8bb2b";
-+    hash = "sha256-YeO0rlTujDNmrdJ3DRyl3TORswF2KFKA+wVUxJo8Dno";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://sources.debian.org/data/main/libi/libicns/0.8.1-3.1/debian/patches/support-libopenjp2.patch";
--      sha256 = "0ss298lyzvydxvaxsadi6kbbjpwykd86jw3za76brcsg2dpssgas";
--    })
--  ];
--
--  nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ libpng openjpeg ];
--  env.NIX_CFLAGS_COMPILE = toString [ "-I${openjpeg.dev}/include/${openjpeg.incDir}" ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  buildInputs = [ libpng openjpeg zlib ];
- 
-   meta = with lib; {
-     description = "Library for manipulation of the Mac OS icns resource format";
+This fixes an incompatibility caught in tests with Python 3.11. Discovered when testing https://github.com/NixOS/nixpkgs/pull/251878.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252256
+base-commit: 020300a756e75ea9ce86a8ab5ee259c31e28ed43
