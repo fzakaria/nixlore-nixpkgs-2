@@ -1,35 +1,42 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_resholve_API:_Can=E2=80=99t_write_keep_directive_with_absol?= =?utf-8?q?ute_Nix-store_path?=
-Date: Wed, 30 Aug 2023 21:24:37 +0000
-Message-ID: <252360.c1699863134@nixpkgs.nixlore.dev>
-In-Reply-To: <252360@nixpkgs.nixlore.dev>
-References: <252360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.dataproperty: 0.55.0 -> 1.0.1
+Date: Wed, 30 Aug 2023 21:25:06 +0000
+Message-ID: <252439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252360#issuecomment-1699863134
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252439
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think it might be a misfeature to make this work the way you're trying it--you don't need to interpolate the absolute store path into the script:
+Diff: https://github.com/thombashi/DataProperty/compare/refs/tags/v0.55.0...v1.0.1
 
-Now that I know that I can do `inputs = [ "${git}/libexec/git-core" ]`, I’m inclined to agree.
+Changelog: https://github.com/thombashi/DataProperty/releases/tag/v1.0.1
 
-> The API could debatably be improved here by implicitly adding `package/libexec/*/` to the path and generate/collect lore for those locations. (I'm not _certain_ that'd be an improvement; I'd probably need to census existing libexec directories and see if the stuff in them is likely to clash with the contents of other `package/bin/` directories...)
+## Description of changes
 
-I wouldn’t add `package/libexec/*/` to the path by default. It would be confusing because installing `git` or running `nix-shell -p git` doesn’t add `libexec/git-core` to your `PATH`.
+## Things done
 
-The thing that would have really helped me here would have been improved documentation. [The current documentation says](https://github.com/NixOS/nixpkgs/blob/e8db8bb6baae0524a54747fc3207aaf8710d95ce/pkgs/development/misc/resholve/README.md#options)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> ## Options
->
-> `resholve.mkDerivation` maps Nix types/idioms into the flags and environment variables
-> that the `resholve` CLI expects. Here's an overview:
->
-> | Option | Type | Containing |
-> |--------|------|------------|
-> | … | … | … |
-> | inputs | `<packages>` | Packages to resolve external dependencies from.
-
-That quote and the code examples made me assume that I was only allowed to put packages in the `inputs` list. If I had known that I could put paths to directories that contain executables, then I would have probably done that instead of trying to put an absolute store path into the script.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252439
+base-commit: f607a7851619a6efda5f7c57f0345018a3ea403c
