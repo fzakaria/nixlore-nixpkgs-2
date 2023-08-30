@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.10.1 -> 1.10.2
-Date: Wed, 30 Aug 2023 09:21:10 +0000
-Message-ID: <252223.merged.1693387270@nixpkgs.nixlore.dev>
-In-Reply-To: <252223@nixpkgs.nixlore.dev>
-References: <252223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyskyqremote: 0.3.25 -> 0.3.26
+Date: Wed, 30 Aug 2023 09:21:25 +0000
+Message-ID: <252293.c1698807194@nixpkgs.nixlore.dev>
+In-Reply-To: <252293@nixpkgs.nixlore.dev>
+References: <252293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252223
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252293#issuecomment-1698807194
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94d396e4ac4de3ce565753949132277e0cd93390.
+Result of `nixpkgs-review pr 252293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.pyskyqremote
+- python310Packages.pyskyqremote.dist
+- python311Packages.pyskyqremote
+- python311Packages.pyskyqremote.dist
