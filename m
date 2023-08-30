@@ -1,28 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dvc: 3.16.0 -> 3.17.0, python311Packages.dvclive: 2.15.2 -> 2.16.0
+Subject: [PATCH 0/1] Revert "nimdow: 0.7.36->0.7.37"
 Date: Wed, 30 Aug 2023 11:34:50 +0000
-Message-ID: <252301.c1698991012@nixpkgs.nixlore.dev>
-In-Reply-To: <252301@nixpkgs.nixlore.dev>
-References: <252301@nixpkgs.nixlore.dev>
+Message-ID: <252328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252301#issuecomment-1698991012
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252328
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Reverts NixOS/nixpkgs#252190
 
-  10 packages built:
+I accidentially merged the above PR because I miss-saw the nixpkgs-review output.
 
-- dvc (python310Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python310Packages.dvc.dist)
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python311Packages.dvc
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
+Thanks to @vcunat telling me, please ACK this!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252328
+base-commit: da4582563695f295b3282fcb8ca34366e2410166
