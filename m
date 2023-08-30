@@ -1,31 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] protobuf: 3.24.1 -> 3.24.2
-Date: Wed, 30 Aug 2023 11:54:26 +0000
-Message-ID: <252332.patch.d4c11433b850@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] Merge pull request #250989 from GaetanLepage/regex
+Date: Wed, 30 Aug 2023 11:54:27 +0000
+Message-ID: <252332.patch.c469b3027f3e@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/d4c11433b850c1c8e82cf4c9913305bfd833e44b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/c469b3027f3e2161d60e6c1a2e5a667415f37adc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/protobuf/3.24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/protobuf/3.24.nix b/pkgs/development/libraries/protobuf/3.24.nix
-index 5534e16b17ac6..2deb155444ec2 100644
---- a/pkgs/development/libraries/protobuf/3.24.nix
-+++ b/pkgs/development/libraries/protobuf/3.24.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic-v3-cmake.nix ({
--  version = "3.24.1";
--  sha256 = "sha256-70gKH18Ak3TJisscj8JsbOJavOFxbWbVEtGjTXUlqSI=";
-+  version = "3.24.2";
-+  sha256 = "sha256-yVLszyVtsz1CCzeOkioL4O3mWTFKKVBUyOhwDbC5UqE=";
- } // args)
+[nixlore: commit c469b3027f3e2161d60e6c1a2e5a667415f37adc is a merge and has no patch of its own.]
