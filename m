@@ -1,15 +1,17 @@
-From: "sreichel" <sreichel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PHP 8.0 removal
-Date: Tue, 29 Aug 2023 00:11:21 +0000
-Message-ID: <224505.c1696588961@nixpkgs.nixlore.dev>
-In-Reply-To: <224505@nixpkgs.nixlore.dev>
-References: <224505@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: proper FindCUDAToolkit.cmake support
+Date: Wed, 30 Aug 2023 18:03:08 +0000
+Message-ID: <224291.c1699619927@nixpkgs.nixlore.dev>
+In-Reply-To: <224291@nixpkgs.nixlore.dev>
+References: <224291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224505#issuecomment-1696588961
-X-GitHub-Login: sreichel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/224291#issuecomment-1699619927
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LeSuisse @cmuench i cant tell about release plans.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cuda-team-roadmap-update-2023-08-29/32379/1
