@@ -1,23 +1,30 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: expose config.h used in the build
-Date: Wed, 30 Aug 2023 03:18:53 +0000
-Message-ID: <252235.rc1309580914@nixpkgs.nixlore.dev>
-In-Reply-To: <252235.rc1309571485@nixpkgs.nixlore.dev>
-References: <252235@nixpkgs.nixlore.dev> <252235.rc1309571485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform-providers: update 2023-08-30
+Date: Wed, 30 Aug 2023 03:19:35 +0000
+Message-ID: <252254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252235#discussion_r1309580914
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252254
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
->      ./0007-Fix-link-args-on-darwin.patch
->    ];
->  
-> -  outputs = [ "out" "dev" ];
-> +  outputs = [ "out" "dev" "config-header" ];
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-Maybe it could be pulseaudio-config.h in dev since the file will have to be copied anyway to be used.
+https://github.com/NixOS/nixpkgs/actions/runs/6020042411
+
+These providers failed to update:
+```
+
+```
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+If there is more than ten commits in the PR `ofborg` won't build it automatically and you will need to use the above command.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252254
+base-commit: 020300a756e75ea9ce86a8ab5ee259c31e28ed43
