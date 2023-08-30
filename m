@@ -1,22 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: build on LLVM 14
-Date: Wed, 30 Aug 2023 14:23:08 +0000
-Message-ID: <252244.rc1310364589@nixpkgs.nixlore.dev>
-In-Reply-To: <252244.rc1309602041@nixpkgs.nixlore.dev>
-References: <252244@nixpkgs.nixlore.dev> <252244.rc1309602041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.38 -> 1.11.40
+Date: Wed, 30 Aug 2023 15:00:12 +0000
+Message-ID: <252334.c1699349200@nixpkgs.nixlore.dev>
+In-Reply-To: <252334@nixpkgs.nixlore.dev>
+References: <252334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252244#discussion_r1310364589
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252334#issuecomment-1699349200
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-> @@ -337,6 +340,9 @@ mkDerivation (finalAttrs: (lib.optionalAttrs withNativeCompilation {
->    ++ lib.optional withXwidgets "--with-xwidgets"
->    ;
->  
-> +  CFLAGS = lib.optional (variant == "macport")
+Result of `nixpkgs-review pr 252334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It is better to use `NIX_CFLAGS_COMPILE` (inside `env = {. . .}`) because `NIX_` env-vars are is in a higher level - CFLAGS are filled with `NIX_CFLAGS_COMPILE` and many other parameters collected from Nixpkgs  machinery.
+  3 packages built:
+
+- element-desktop
+- element-desktop-wayland
+- element-web (element-web-unwrapped)
