@@ -1,37 +1,37 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] lvtk: change wafHook to waf.hook
-Date: Wed, 30 Aug 2023 11:55:00 +0000
-Message-ID: <252332.patch.d6af0d07defe@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] ntk: change wafHook to waf.hook
+Date: Wed, 30 Aug 2023 11:55:01 +0000
+Message-ID: <252332.patch.a08164d5197b@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/d6af0d07defe9db1bf876e43b6ddcfa18b045888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/a08164d5197bf4bad6061a0a413ba44416aadca5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/audio/lvtk/default.nix | 4 ++--
+ pkgs/development/libraries/audio/ntk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/audio/lvtk/default.nix b/pkgs/development/libraries/audio/lvtk/default.nix
-index 9822640f8d672..af784d80a3aa5 100644
---- a/pkgs/development/libraries/audio/lvtk/default.nix
-+++ b/pkgs/development/libraries/audio/lvtk/default.nix
+diff --git a/pkgs/development/libraries/audio/ntk/default.nix b/pkgs/development/libraries/audio/ntk/default.nix
+index d101e2a960c62..3b8ecb807aa6f 100644
+--- a/pkgs/development/libraries/audio/ntk/default.nix
++++ b/pkgs/development/libraries/audio/ntk/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, boost, gtkmm2, lv2, pkg-config, python3, wafHook }:
-+{ lib, stdenv, fetchFromGitHub, boost, gtkmm2, lv2, pkg-config, python3, waf }:
+-{ lib, stdenv, fetchFromGitHub, cairo, libjpeg, libXft, pkg-config, python3, wafHook }:
++{ lib, stdenv, fetchFromGitHub, cairo, libjpeg, libXft, pkg-config, python3, waf }:
  
  stdenv.mkDerivation rec {
-   pname = "lvtk";
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-6IoyhBig3Nvc4Y8F0w8b1up6sn8O2RmoUVaBQ//+Aaw=";
+   pname = "ntk";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-NyEdg6e+9CI9V+TIgdpPyH1ei+Vq8pUxD3wPzWY5fEU=";
    };
  
--  nativeBuildInputs = [ pkg-config python3 wafHook ];
-+  nativeBuildInputs = [ pkg-config python3 waf.hook ];
-   buildInputs = [ boost gtkmm2 lv2 ];
- 
-   enableParallelBuilding = true;
+-  nativeBuildInputs = [ pkg-config wafHook ];
++  nativeBuildInputs = [ pkg-config waf.hook ];
+   buildInputs = [
+     cairo libjpeg libXft python3
+   ];
