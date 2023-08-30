@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.python-bsblan: 0.5.15 -> 0.5.16
-Date: Wed, 30 Aug 2023 17:33:19 +0000
-Message-ID: <252389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aiolifx-themes: 0.4.5 -> 0.4.7
+Date: Wed, 30 Aug 2023 17:36:24 +0000
+Message-ID: <252390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252390
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/liudger/python-bsblan/compare/refs/tags/v0.5.15...v0.5.16
+Diff: https://github.com/Djelibeybi/aiolifx-themes/compare/refs/tags/v0.4.5...v0.4.7
 
-Changelog: https://github.com/liudger/python-bsblan/releases/tag/v0.5.16
+Changelog: https://github.com/Djelibeybi/aiolifx-themes/releases/tag/v0.4.7
 
 ## Description of changes
 
@@ -38,5 +38,5 @@ Changelog: https://github.com/liudger/python-bsblan/releases/tag/v0.5.16
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252389
-base-commit: fae47159ef305c4b4cb3d613bc77812d3a02bdfc
+GitHub: https://github.com/NixOS/nixpkgs/pull/252390
+base-commit: edfb18664a4457084d549f56a1cf86f4ac6f61db
