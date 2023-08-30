@@ -1,17 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trufflehog: 3.53.0 -> 3.54.0
-Date: Wed, 30 Aug 2023 10:12:48 +0000
-Message-ID: <252288.r1602370953@nixpkgs.nixlore.dev>
+Date: Wed, 30 Aug 2023 10:12:54 +0000
+Message-ID: <252288.merged.1693390374@nixpkgs.nixlore.dev>
 In-Reply-To: <252288@nixpkgs.nixlore.dev>
 References: <252288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252288#pullrequestreview-1602370953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252288
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 451e3616df6af1f377dd1210a4acd4bafeb16a16.
