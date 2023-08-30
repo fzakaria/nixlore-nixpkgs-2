@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcouchbase: 3.3.7 -> 3.3.8
-Date: Wed, 30 Aug 2023 09:25:35 +0000
-Message-ID: <250404.merged.1693387535@nixpkgs.nixlore.dev>
-In-Reply-To: <250404@nixpkgs.nixlore.dev>
-References: <250404@nixpkgs.nixlore.dev>
+Subject: Re: Package request: yambar-hyprland-wses
+Date: Wed, 30 Aug 2023 09:55:14 +0000
+Message-ID: <250221.c1698857860@nixpkgs.nixlore.dev>
+In-Reply-To: <250221@nixpkgs.nixlore.dev>
+References: <250221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250404
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250221#issuecomment-1698857860
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a222774fda2e9d98b1013299a28315479bd3a01.
+Alright, I'm currently working on it. 
+![image](https://github.com/NixOS/nixpkgs/assets/44255157/26a7f93b-8d7a-44db-a2ba-569013f972aa)
