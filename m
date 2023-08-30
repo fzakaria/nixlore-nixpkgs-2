@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CUDA-Team: reduce source build time and binary size significantly
-Date: Wed, 30 Aug 2023 18:03:10 +0000
-Message-ID: <232426.c1699619972@nixpkgs.nixlore.dev>
-In-Reply-To: <232426@nixpkgs.nixlore.dev>
-References: <232426@nixpkgs.nixlore.dev>
+Subject: Re: CUDA-Team: improve runtime performance
+Date: Wed, 30 Aug 2023 18:03:11 +0000
+Message-ID: <232427.c1699619993@nixpkgs.nixlore.dev>
+In-Reply-To: <232427@nixpkgs.nixlore.dev>
+References: <232427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232426#issuecomment-1699619972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232427#issuecomment-1699619993
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
