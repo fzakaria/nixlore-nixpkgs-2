@@ -1,30 +1,43 @@
-From: "ajs124" <git@ajs124.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] lvm2: 2.03.21 -> 2.03.22
-Date: Wed, 30 Aug 2023 11:53:47 +0000
-Message-ID: <252332.patch.4337cf0e721c@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python310Packages.pikepdf: 8.2.1 -> 8.3.0
+Date: Wed, 30 Aug 2023 11:53:48 +0000
+Message-ID: <252332.patch.23b3bf2c6998@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/4337cf0e721c18c90385660fb1366be4050b340e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/23b3bf2c6998a5807947f680d00c7d63dd52aae8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lvmteam/lvm2/blob/v2_03_22/WHATS_NEW
+Diff: https://github.com/pikepdf/pikepdf/compare/v8.2.1...v8.3.0
+
+Changelog: https://github.com/pikepdf/pikepdf/blob/v8.3.0/docs/releasenotes/version8.rst
 ---
- pkgs/os-specific/linux/lvm2/2_03.nix | 4 ++--
+ pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
-index e054d3dbfc9c3..b2f6b0aa8a23d 100644
---- a/pkgs/os-specific/linux/lvm2/2_03.nix
-+++ b/pkgs/os-specific/linux/lvm2/2_03.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "2.03.21";
--  hash = "sha256-HiYZIdYhmYrcN5YMYV3nhMYUXH9zeoC3gfMQj77Gen4=";
-+  version = "2.03.22";
-+  hash = "sha256-TFppI70aznzgRHRgioSTfOBTupGxrOnwsAFyaOcy3Hw=";
- }
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 66d7cf680bfd6..01884677f26d9 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -24,7 +24,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pikepdf";
+-  version = "8.2.1";
++  version = "8.3.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-8uPPEoLxoMRq/tkpThatwjPHZIMYQ8lNL6fLcG+nsnw=";
++    hash = "sha256-d76s4iJFwhzWSySXTS53PQQuWfWIboIRecEyjzobsME=";
+   };
+ 
+   patches = [
