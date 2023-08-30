@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazel-remote: 2.4.2 -> 2.4.3
-Date: Wed, 30 Aug 2023 19:40:05 +0000
-Message-ID: <252423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazel-remote: 2.4.2 -> 2.4.3
+Date: Wed, 30 Aug 2023 19:40:06 +0000
+Message-ID: <252423.patch.032fef37aa8b@nixpkgs.nixlore.dev>
+In-Reply-To: <252423@nixpkgs.nixlore.dev>
+References: <252423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252423/commits/032fef37aa8be3cc83db975ce292eb23e8fb0ea8
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/buchgr/bazel-remote/compare/v2.4.2...v2.4.3
 
 Changelog: https://github.com/buchgr/bazel-remote/releases/tag/v2.4.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252423
-base-commit: a3ab4086a2da4d34e86352ce9a0f03a9face9a6c
+ .../tools/build-managers/bazel/bazel-remote/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+index 308c514669b21..1692058dcac8b 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel-remote/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "bazel-remote";
+-  version = "2.4.2";
++  version = "2.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "buchgr";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-bXXEvTmzsFH0dt/p26gF9XnSgFulNIiIl3lxJRyUJMg=";
++    hash = "sha256-yvdsRc5KZAwzekktSu9tR9R2vvAMi+4JVkvy+ANFkQ8=";
+   };
+ 
+   vendorHash = "sha256-0rmqsUMwk5ytAZc94JzvZTuh0WAmQwBEWSE96yNALE0=";
