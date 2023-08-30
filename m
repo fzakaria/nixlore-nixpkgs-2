@@ -1,10 +1,12 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chez: 9.5.8a -> 9.6.2
-Date: Wed, 30 Aug 2023 11:54:15 +0000
-Message-ID: <252333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chez: 9.5.8a -> 9.6.2
+Date: Wed, 30 Aug 2023 11:54:16 +0000
+Message-ID: <252333.patch.12ce5527d709@nixpkgs.nixlore.dev>
+In-Reply-To: <252333@nixpkgs.nixlore.dev>
+References: <252333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252333/commits/12ce5527d709515a2ee94e74d65d5edca2069abd
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,32 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 - use finalAttrs pattern
 - switch to fetchurl
-
-## Description of changes
-
-https://github.com/cisco/ChezScheme/blob/v9.6.2/LOG
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252333
-base-commit: c82284279d8134bd30a42f8187c074fbf6c2fd2b
+ pkgs/development/compilers/chez/default.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/compilers/chez/default.nix b/pkgs/development/compilers/chez/default.nix
+index b27bc4682ab66..5385baf8da82e 100644
+--- a/pkgs/development/compilers/chez/default.nix
++++ b/pkgs/development/compilers/chez/default.nix
+@@ -1,18 +1,15 @@
+-{ lib, stdenv, fetchFromGitHub
++{ lib, stdenv, fetchurl
+ , coreutils, cctools
+ , ncurses, libiconv, libX11, libuuid
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "chez-scheme";
+-  version = "9.5.8a";
++  version = "9.6.2";
+ 
+-  src = fetchFromGitHub {
+-    owner  = "cisco";
+-    repo   = "ChezScheme";
+-    rev    = "refs/tags/v${version}";
+-    sha256 = "sha256-d8DgHATZzZbOYODHFKTqg4oWg/wja8jQgcCVpj8j6yQ=";
+-    fetchSubmodules = true;
++  src = fetchurl {
++    url = "https://github.com/cisco/ChezScheme/releases/download/v${finalAttrs.version}/csv${finalAttrs.version}.tar.gz";
++    hash = "sha256-cUaVeJ4brTUY5s1fvIroIE92ED1a0roFo/HAY+stXQI=";
+   };
+ 
+   nativeBuildInputs = lib.optional stdenv.isDarwin cctools;
+@@ -62,7 +59,7 @@ stdenv.mkDerivation rec {
+   ** Clean up some of the examples from the build output.
+   */
+   postInstall = ''
+-    rm -rf $out/lib/csv${version}/examples
++    rm -rf $out/lib/csv${finalAttrs.version}/examples
+   '';
+ 
+   setupHook = ./setup-hook.sh;
+@@ -75,4 +72,4 @@ stdenv.mkDerivation rec {
+     platforms    = lib.platforms.unix;
+     badPlatforms = [ "aarch64-linux" "aarch64-darwin" ];
+   };
+-}
++})
