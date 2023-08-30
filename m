@@ -1,38 +1,43 @@
-From: "figsoda" <figsoda@pm.me>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] cargo-auditable-cargo-wrapper: add test
-Date: Wed, 30 Aug 2023 11:53:50 +0000
-Message-ID: <252332.patch.dc7cdbe466be@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python310Packages.faust-cchardet: 2.1.18 -> 2.1.19
+Date: Wed, 30 Aug 2023 11:53:51 +0000
+Message-ID: <252332.patch.4ed066807b97@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/dc7cdbe466be4b1b632a8d4d0be5f4a9b372b1f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/4ed066807b97385e39017a9a1506c36e5ea3c9d3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/rust/cargo-auditable-cargo-wrapper.nix     | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Diff: https://github.com/faust-streaming/cChardet/compare/refs/tags/v2.1.18...v2.1.19
 
-diff --git a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
-index d415b2431fc39..d00ab4f496b3c 100644
---- a/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
-+++ b/pkgs/development/compilers/rust/cargo-auditable-cargo-wrapper.nix
-@@ -1,7 +1,14 @@
--{ lib, runCommand, makeBinaryWrapper, cargo, cargo-auditable }:
-+{ lib, runCommand, makeBinaryWrapper, rust-audit-info, cargo, cargo-auditable }:
+Changelog: https://github.com/faust-streaming/cChardet/releases/tag/v2.1.19
+---
+ pkgs/development/python-modules/faust-cchardet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/faust-cchardet/default.nix b/pkgs/development/python-modules/faust-cchardet/default.nix
+index ad979dbaf6ab9..6ee8b07137ee6 100644
+--- a/pkgs/development/python-modules/faust-cchardet/default.nix
++++ b/pkgs/development/python-modules/faust-cchardet/default.nix
+@@ -12,7 +12,7 @@
  
- runCommand "auditable-${cargo.name}" {
-   nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  passthru.tests = runCommand "rust-audit-info-test" {
-+    nativeBuildInputs = [ rust-audit-info ];
-+  } ''
-+    rust-audit-info ${lib.getBin rust-audit-info}/bin/rust-audit-info > $out
-+  '';
-+
-   meta = cargo-auditable.meta // {
-     mainProgram = "cargo";
+ buildPythonPackage rec {
+   pname = "faust-cchardet";
+-  version = "2.1.18";
++  version = "2.1.19";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     repo = "cChardet";
+     rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-jTOqxBss/FAb8nMkU62H6O4ysmirD2FTA9mtvxXh43k=";
++    hash = "sha256-yY6YEhXC4S47rxnkKAta4m16IVGn7gkHSt056bYOYJ4=";
    };
+ 
+   nativeBuildInputs = [
