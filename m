@@ -1,58 +1,45 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 12.62 -> 12.65
-Date: Wed, 30 Aug 2023 08:45:49 +0000
-Message-ID: <251927.c1698750637@nixpkgs.nixlore.dev>
-In-Reply-To: <251927@nixpkgs.nixlore.dev>
-References: <251927@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_akkoma:_3.9.3_=E2=86=92_3.10.4?=
+Date: Wed, 30 Aug 2023 09:02:51 +0000
+Message-ID: <251987.c1698778403@nixpkgs.nixlore.dev>
+In-Reply-To: <251987@nixpkgs.nixlore.dev>
+References: <251987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251927#issuecomment-1698750637
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251987#issuecomment-1698778403
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 251927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The module tests currently fail because of a weird interaction between Akkoma and toot. When fetching the timeline, toot fails to parse a date string. It appears to expect a date (like `2023-08-30`) but encounters a date/time (like `2023-08-30T11:00:00`).
 
-  40 packages built:
-
-- digikam
-- exiftool (perl538Packages.ImageExifTool)
-- exiftool.devdoc (perl538Packages.ImageExifTool.devdoc)
-- fgallery
-- gcstar
-- hugin
-- img2pdf (python310Packages.img2pdf)
-- img2pdf.dist (python310Packages.img2pdf.dist)
-- manga-cli
-- mat2 (python310Packages.mat2)
-- mat2.dist (python310Packages.mat2.dist)
-- megapixels
-- metadata-cleaner
-- ocrmypdf (python310Packages.ocrmypdf)
-- ocrmypdf.dist (python310Packages.ocrmypdf.dist)
-- paperless-ngx
-- pdfarranger
-- pdfarranger.dist
-- perl536Packages.ImageExifTool
-- perl536Packages.ImageExifTool.devdoc
-- phockup
-- photofield
-- photoprism
-- pict-rs
-- pict-rs_0_3
-- recoll (python310Packages.recoll)
-- python311Packages.img2pdf
-- python311Packages.img2pdf.dist
-- python311Packages.mat2
-- python311Packages.mat2.dist
-- python311Packages.ocrmypdf
-- python311Packages.ocrmypdf.dist
-- python311Packages.recoll
-- rapid-photo-downloader
-- rapid-photo-downloader.dist
-- shutter
-- styx
-- styx.lib
-- styx.themes
-- timelapse-deflicker
+I haven’t figured out whether this is an issue in Akkoma or toot. I can reproduce this even with Akkoma 3.9.3 on my machine:
+```
+❯ nix run nixpkgs#toot -- timeline                                                                                                                                                          1 
+Traceback (most recent call last):
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/bin/.toot-wrapped", line 9, in <module>
+    sys.exit(main())
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/console.py", line 961, in main
+    run_command(app, user, command_name, args)
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/console.py", line 943, in run_command
+    return fn(app, user, parsed_args)
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/commands.py", line 60, in timeline
+    statuses = [from_dict(Status, item) for item in items]
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/commands.py", line 60, in <listcomp>
+    statuses = [from_dict(Status, item) for item in items]
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/entities.py", line 373, in from_dict
+    return cls(**dict(_fields()))
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/entities.py", line 371, in _fields
+    yield field.name, _convert(field_type, value)
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/entities.py", line 404, in _convert
+    return from_dict(field_type, value)
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/entities.py", line 373, in from_dict
+    return cls(**dict(_fields()))
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/entities.py", line 371, in _fields
+    yield field.name, _convert(field_type, value)
+  File "/nix/store/85x1fp77svwvdmbnfpzvn63qpg0vlzbj-toot-0.38.1/lib/python3.10/site-packages/toot/entities.py", line 397, in _convert
+    return date.fromisoformat(value)
+ValueError: Invalid isoformat string: '2023-08-30T08:59:28'
+```
+At the same time, the TUI interface of toot works just fine.
