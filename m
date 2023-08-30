@@ -1,21 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: 0.0.3253 -> 0.0.3410
-Date: Wed, 30 Aug 2023 06:26:56 +0000
-Message-ID: <252133.rc1309737147@nixpkgs.nixlore.dev>
-In-Reply-To: <252133.rc1309241900@nixpkgs.nixlore.dev>
-References: <252133@nixpkgs.nixlore.dev> <252133.rc1309241900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-doc: 0.5.10 -> 0.6.0
+Date: Wed, 30 Aug 2023 06:27:14 +0000
+Message-ID: <252241.c1698568604@nixpkgs.nixlore.dev>
+In-Reply-To: <252241@nixpkgs.nixlore.dev>
+References: <252241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252133#discussion_r1309737147
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252241#issuecomment-1698568604
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/verible/default.nix b/pkgs/development/tools/language-servers/verible/default.nix
-> @@ -1,11 +1,11 @@
-> -{ lib
+Result of `nixpkgs-review pr 252241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah, interesting, good to know. In another review, the reviewer asked me to sort these. Will have to read the documentation more throuroughly.
+  1 package built:
 
-Anyway, fixed now.
+- nix-doc
