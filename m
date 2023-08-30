@@ -1,40 +1,40 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] ldb: change wafHook to waf.hook
-Date: Wed, 30 Aug 2023 11:55:05 +0000
-Message-ID: <252332.patch.4d4f70310d55@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] ndn-cxx: change wafHook to waf.hook
+Date: Wed, 30 Aug 2023 11:55:06 +0000
+Message-ID: <252332.patch.74ce9c7ef3c5@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/4d4f70310d555ce14852c953a43ab5e82c201abc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/74ce9c7ef3c52555c3adac8c013209ac8563dd15
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ldb/default.nix | 4 ++--
+ pkgs/development/libraries/ndn-cxx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
-index 95547fb6382a3..753dee9e3f0c4 100644
---- a/pkgs/development/libraries/ldb/default.nix
-+++ b/pkgs/development/libraries/ldb/default.nix
-@@ -11,7 +11,7 @@
- , docbook-xsl-nons
- , docbook_xml_dtd_42
- , cmocka
+diff --git a/pkgs/development/libraries/ndn-cxx/default.nix b/pkgs/development/libraries/ndn-cxx/default.nix
+index d7b31426c4f68..7ab607b01f4ef 100644
+--- a/pkgs/development/libraries/ndn-cxx/default.nix
++++ b/pkgs/development/libraries/ndn-cxx/default.nix
+@@ -5,7 +5,7 @@
+ , pkg-config
+ , python3
+ , python3Packages
 -, wafHook
 +, waf
- , libxcrypt
- }:
+ , boost179
+ , openssl
+ , sqlite
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-nnnxlkYVTSRB6ZcuIUDFol999+amGtqegHXK+06ITK8=";
+   };
  
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     pkg-config
-     python3
--    wafHook
-+    waf.hook
-     libxslt
-     docbook-xsl-nons
-     docbook_xml_dtd_42
+-  nativeBuildInputs = [ doxygen pkg-config python3 python3Packages.sphinx wafHook ];
++  nativeBuildInputs = [ doxygen pkg-config python3 python3Packages.sphinx waf.hook ];
+ 
+   buildInputs = [ boost179 openssl sqlite ];
+ 
