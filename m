@@ -1,15 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.pathvalidate: 2.5.2 -> 3.1.0
-Date: Wed, 30 Aug 2023 07:51:05 +0000
-Message-ID: <251572.merged.1693381865@nixpkgs.nixlore.dev>
-In-Reply-To: <251572@nixpkgs.nixlore.dev>
-References: <251572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 12.62 -> 12.65
+Date: Wed, 30 Aug 2023 08:07:27 +0000
+Message-ID: <251927.c1698693563@nixpkgs.nixlore.dev>
+In-Reply-To: <251927@nixpkgs.nixlore.dev>
+References: <251927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251572
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251927#issuecomment-1698693563
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88133d171e6cf98c4e1f50d3529b7e74d1769eca.
+Result of `nixpkgs-review pr 251927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  40 packages built:
+
+- digikam
+- exiftool (perl538Packages.ImageExifTool)
+- exiftool.devdoc (perl538Packages.ImageExifTool.devdoc)
+- fgallery
+- gcstar
+- hugin
+- img2pdf (python310Packages.img2pdf)
+- img2pdf.dist (python310Packages.img2pdf.dist)
+- manga-cli
+- mat2 (python310Packages.mat2)
+- mat2.dist (python310Packages.mat2.dist)
+- megapixels
+- metadata-cleaner
+- ocrmypdf (python310Packages.ocrmypdf)
+- ocrmypdf.dist (python310Packages.ocrmypdf.dist)
+- paperless-ngx
+- pdfarranger
+- pdfarranger.dist
+- perl536Packages.ImageExifTool
+- perl536Packages.ImageExifTool.devdoc
+- phockup
+- photofield
+- photoprism
+- pict-rs
+- pict-rs_0_3
+- recoll (python310Packages.recoll)
+- python311Packages.img2pdf
+- python311Packages.img2pdf.dist
+- python311Packages.mat2
+- python311Packages.mat2.dist
+- python311Packages.ocrmypdf
+- python311Packages.ocrmypdf.dist
+- python311Packages.recoll
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- shutter
+- styx
+- styx.lib
+- styx.themes
+- timelapse-deflicker
