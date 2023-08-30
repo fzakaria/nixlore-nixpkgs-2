@@ -1,38 +1,26 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sudo-rs: init at 0.2.0
-Date: Wed, 30 Aug 2023 18:53:37 +0000
-Message-ID: <252418.c1699679594@nixpkgs.nixlore.dev>
-In-Reply-To: <252418@nixpkgs.nixlore.dev>
-References: <252418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-awscrt: 0.19.0 -> 0.19.1
+Date: Wed, 30 Aug 2023 18:56:20 +0000
+Message-ID: <252409.c1699682744@nixpkgs.nixlore.dev>
+In-Reply-To: <252409@nixpkgs.nixlore.dev>
+References: <252409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418#issuecomment-1699679594
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252409#issuecomment-1699682744
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a quick look, and it looks like `sudo-rs` won't work with NixOS `sudo`
-module as it is now, with the fairly-vanilla configuration on my laptop:
+Result of `nixpkgs-review pr 252409` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-$ ./sudo id
-/etc/sudoers:8:38: expecting '=' but found '
-'
-root        ALL=(ALL:ALL) SETENV: ALL
-                                     ^
-/etc/sudoers:11:33: expecting '=' but found '
-'
-%wheel	ALL=(ALL:ALL)	SETENV: ALL
-      	             	           ^
-/etc/sudoers:15:9: expected parameter
-Defaults:root,%wheel env_keep+=TERMINFO_DIRS
-        ^
-/etc/sudoers:16:9: expected parameter
-Defaults:root,%wheel env_keep+=TERMINFO
-        ^
-sudo-rs: authentication failed: I'm sorry nicoo. I'm afraid I can't do that
-```
+  8 packages built:
 
-I expect this is mostly minor mismatches in acceptable syntax,
-but I am absolutely not looking at it tonight.  ;3
+- python310Packages.botocore-stubs
+- python310Packages.botocore-stubs.dist
+- python310Packages.types-awscrt
+- python310Packages.types-awscrt.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-awscrt
+- python311Packages.types-awscrt.dist
