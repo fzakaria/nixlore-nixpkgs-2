@@ -1,27 +1,20 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echidna: fix build due to brick-1.9
-Date: Wed, 30 Aug 2023 09:29:16 +0000
-Message-ID: <251919.rc1309977217@nixpkgs.nixlore.dev>
-In-Reply-To: <251919.patch.e6f657ba8784@nixpkgs.nixlore.dev>
-References: <251919@nixpkgs.nixlore.dev> <251919.patch.e6f657ba8784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.stumpy: 1.11.1 -> 1.12.0
+Date: Wed, 30 Aug 2023 09:30:26 +0000
+Message-ID: <251666.c1698820270@nixpkgs.nixlore.dev>
+In-Reply-To: <251666@nixpkgs.nixlore.dev>
+References: <251666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251919#discussion_r1309977217
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251666#issuecomment-1698820270
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/echidna/default.nix b/pkgs/tools/security/echidna/default.nix
-> @@ -34,6 +34,9 @@ in mkDerivation rec {
->      sha256 = "sha256-5d9ttPR3rRHywBeLM85EGCEZLNZNZzOAhIN6AJToJyI=";
->    };
->  
-> +  # Note: pending PR https://github.com/crytic/echidna/pull/1096
-> +  patches = [ ./brick-1.9.patch ];
+Result of `nixpkgs-review pr 251666` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can you pull this from upstream (with `fetchpatch`)?
+  2 packages failed to build:
 
-We generally try not to check patches in to Nixpkgs if it can be avoided in any way.
-
-Also, we generally ask for Haskell-related PRs to be based on `haskell-updates`, since we have CI for these Haskell-based programs like echidna.
+- python310Packages.stumpy
+- python310Packages.stumpy.dist
