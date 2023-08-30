@@ -1,15 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pip-tools: 7.2.0 -> 7.3.0
-Date: Wed, 30 Aug 2023 10:09:29 +0000
-Message-ID: <251900.merged.1693390169@nixpkgs.nixlore.dev>
-In-Reply-To: <251900@nixpkgs.nixlore.dev>
-References: <251900@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_akkoma:_3.9.3_=E2=86=92_3.10.4?=
+Date: Wed, 30 Aug 2023 10:17:43 +0000
+Message-ID: <251987.c1698890043@nixpkgs.nixlore.dev>
+In-Reply-To: <251987@nixpkgs.nixlore.dev>
+References: <251987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251900
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251987#issuecomment-1698890043
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d36b5943ab13c5813526480c6c778b129b51fbe0.
+Corresponding issues:
+
+Akkoma: <https://akkoma.dev/AkkomaGang/akkoma/issues/637>
+toot: <https://github.com/ihabunek/toot/issues/399>
