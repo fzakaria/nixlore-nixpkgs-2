@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.drf-yasg: 1.21.5 -> 1.21.7
-Date: Wed, 30 Aug 2023 03:16:52 +0000
-Message-ID: <252253.patch.9262b8ab0543@nixpkgs.nixlore.dev>
-In-Reply-To: <252253@nixpkgs.nixlore.dev>
-References: <252253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseaudio: expose config.h used in the build
+Date: Wed, 30 Aug 2023 03:18:53 +0000
+Message-ID: <252235.rc1309580914@nixpkgs.nixlore.dev>
+In-Reply-To: <252235.rc1309571485@nixpkgs.nixlore.dev>
+References: <252235@nixpkgs.nixlore.dev> <252235.rc1309571485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252253/commits/9262b8ab0543b422fa6d88501bd8e14abcf32a27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252235#discussion_r1309580914
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/drf-yasg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+> @@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+>      ./0007-Fix-link-args-on-darwin.patch
+>    ];
+>  
+> -  outputs = [ "out" "dev" ];
+> +  outputs = [ "out" "dev" "config-header" ];
 
-diff --git a/pkgs/development/python-modules/drf-yasg/default.nix b/pkgs/development/python-modules/drf-yasg/default.nix
-index 2a12ca816f458..8c6692d7c8f4a 100644
---- a/pkgs/development/python-modules/drf-yasg/default.nix
-+++ b/pkgs/development/python-modules/drf-yasg/default.nix
-@@ -14,11 +14,11 @@
- 
- buildPythonPackage rec {
-   pname = "drf-yasg";
--  version = "1.21.5";
-+  version = "1.21.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zu8MO13EOJeBr9eG5tw2l68qL+DYck7h9jfCPXW7xbI=";
-+    hash = "sha256-TDuTBos9/KaWmrERFV5N1vey1oC5h3jej9Rgt4N72w0=";
-   };
- 
-   postPatch = ''
+Maybe it could be pulseaudio-config.h in dev since the file will have to be copied anyway to be used.
