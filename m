@@ -1,25 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackbox: 2.0.0 -> 1.20220610
-Date: Wed, 30 Aug 2023 20:15:56 +0000
-Message-ID: <252426.rc1310772740@nixpkgs.nixlore.dev>
-In-Reply-To: <252426.patch.e06d12d71519@nixpkgs.nixlore.dev>
-References: <252426@nixpkgs.nixlore.dev> <252426.patch.e06d12d71519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: include udev as a runtime dependency
+Date: Wed, 30 Aug 2023 20:16:26 +0000
+Message-ID: <252425.r1603428532@nixpkgs.nixlore.dev>
+In-Reply-To: <252425@nixpkgs.nixlore.dev>
+References: <252425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252426#discussion_r1310772740
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252425#pullrequestreview-1603428532
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/blackbox/default.nix b/pkgs/applications/version-management/blackbox/default.nix
-> @@ -13,13 +13,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "blackbox";
-> -  version = "2.0.0";
-> +  version = "1.20220610";
+Approved.
 
-```suggestion
-  version = "unstable-2022-06-10";
-```
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>
