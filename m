@@ -1,56 +1,30 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] ubootTools: add man pages
-Date: Wed, 30 Aug 2023 11:53:46 +0000
-Message-ID: <252332.patch.614b63922b6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] lvm2: 2.03.21 -> 2.03.22
+Date: Wed, 30 Aug 2023 11:53:47 +0000
+Message-ID: <252332.patch.4337cf0e721c@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/614b63922b6fd8bcc28760fa52c495f55fa35800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/4337cf0e721c18c90385660fb1366be4050b340e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, there are no makefile targets to install these, or
-anything like that, so we have to do it by hand.
-
-This adds man pages for dumpimage, kwboot, mkeficapsule, and mkimage.
-There are no man pages in other sections than 1.
+https://github.com/lvmteam/lvm2/blob/v2_03_22/WHATS_NEW
 ---
- pkgs/misc/uboot/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/os-specific/linux/lvm2/2_03.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 517f9e784a616..81b37d7632c19 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -8,6 +8,7 @@
- , fetchurl
- , flex
- , gnutls
-+, installShellFiles
- , libuuid
- , meson-tools
- , ncurses
-@@ -66,6 +67,7 @@ let
-       bison
-       dtc
-       flex
-+      installShellFiles
-       openssl
-       (buildPackages.python3.withPackages (p: [
-         p.libfdt
-@@ -136,6 +138,12 @@ in {
-     dontStrip = false;
-     extraMeta.platforms = lib.platforms.linux;
-     extraMakeFlags = [ "HOST_TOOLS_ALL=y" "CROSS_BUILD_TOOLS=1" "NO_SDL=1" "tools" ];
-+
-+    outputs = [ "out" "man" ];
-+
-+    postInstall = ''
-+      installManPage doc/*.1
-+    '';
-     filesToInstall = [
-       "tools/dumpimage"
-       "tools/fdtgrep"
+diff --git a/pkgs/os-specific/linux/lvm2/2_03.nix b/pkgs/os-specific/linux/lvm2/2_03.nix
+index e054d3dbfc9c3..b2f6b0aa8a23d 100644
+--- a/pkgs/os-specific/linux/lvm2/2_03.nix
++++ b/pkgs/os-specific/linux/lvm2/2_03.nix
+@@ -1,4 +1,4 @@
+ import ./common.nix {
+-  version = "2.03.21";
+-  hash = "sha256-HiYZIdYhmYrcN5YMYV3nhMYUXH9zeoC3gfMQj77Gen4=";
++  version = "2.03.22";
++  hash = "sha256-TFppI70aznzgRHRgioSTfOBTupGxrOnwsAFyaOcy3Hw=";
+ }
