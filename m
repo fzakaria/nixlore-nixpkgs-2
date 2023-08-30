@@ -1,56 +1,79 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Anund" <anundm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python311Packages.cryptography-vectors: 41.0.2 -> 41.0.3
-Date: Wed, 30 Aug 2023 11:53:55 +0000
-Message-ID: <252332.patch.ea8fbffd04cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3.pkgs.pip: install man pages
+Date: Wed, 30 Aug 2023 11:53:56 +0000
+Message-ID: <252332.patch.30b6520d9e54@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/ea8fbffd04cb4955ce4f2f1afca2e13fc77129c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/30b6520d9e5486d19af0143d91008807435eab4b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cryptography/vectors.nix     | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../python-modules/pip/default.nix            | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cryptography/vectors.nix b/pkgs/development/python-modules/cryptography/vectors.nix
-index 554873de89e13..ff8bfa05ed51a 100644
---- a/pkgs/development/python-modules/cryptography/vectors.nix
-+++ b/pkgs/development/python-modules/cryptography/vectors.nix
-@@ -1,4 +1,9 @@
--{ buildPythonPackage, fetchPypi, lib, cryptography, setuptools }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, cryptography
-+, setuptools
-+}:
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index bc06cb39e247b..01cdb5f6273dd 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -10,6 +10,9 @@
+ , pretend
+ , pytest
  
- buildPythonPackage rec {
-   pname = "cryptography-vectors";
-@@ -9,15 +14,19 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "cryptography_vectors";
-     inherit version;
--    hash = "sha256-Ao3/lKhSLKgYsRKV/xLfVfNI8zoZPAWX3f6COeU9FYI=";
-+    hash = "sha256-gN4EUsSzT1b1UY6B69dba5BfVyiq7VIdQuQfTryKQ/s=";
-   };
++# docs
++, sphinx
++
+ # coupled downsteam dependencies
+ , pip-tools
+ }:
+@@ -36,14 +39,46 @@ buildPythonPackage rec {
+     installShellFiles
+     setuptools
+     wheel
++
++    # docs
++    sphinx
+   ];
  
--  nativeBuildInputs = [ setuptools ];
-+  nativeBuildInputs = [
-+    setuptools
++  outputs = [
++    "out"
++    "man"
 +  ];
++
++  # pip uses a custom sphinx extension and unusual conf.py location, mimic the internal build rather than attempting
++  # to fit sphinxHook see https://github.com/pypa/pip/blob/0778c1c153da7da457b56df55fb77cbba08dfb0c/noxfile.py#L129-L148
++  postBuild = ''
++    cd docs
++
++    # remove references to sphinx extentions only required for html doc generation
++    # sphinx.ext.intersphinx requires network connection or packaged object.inv files for python and pypug
++    # sphinxcontrib.towncrier is not currently packaged
++    for ext in sphinx.ext.intersphinx sphinx_copybutton sphinx_inline_tabs sphinxcontrib.towncrier myst_parser; do
++      substituteInPlace html/conf.py --replace '"'$ext'",' ""
++    done
++
++    PYTHONPATH=$src/src:$PYTHONPATH sphinx-build -v \
++      -d build/doctrees/man \
++      -c html \
++      -d build/doctrees/man \
++      -b man \
++      man \
++      build/man
++    cd ..
++  '';
++
+   nativeCheckInputs = [ mock scripttest virtualenv pretend pytest ];
  
-   # No tests included
+   # Pip wants pytest, but tests are not distributed
    doCheck = false;
  
--  pythonImportsCheck = [ "cryptography_vectors" ];
-+  pythonImportsCheck = [
-+    "cryptography_vectors"
-+  ];
- 
-   meta = with lib; {
-     description = "Test vectors for the cryptography package";
+   postInstall = ''
++    installManPage docs/build/man/*
++
+     installShellCompletion --cmd pip \
+       --bash <($out/bin/pip completion --bash) \
+       --fish <($out/bin/pip completion --fish) \
