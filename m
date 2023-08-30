@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-polaris: 8.4.0 -> 8.5.0
-Date: Wed, 30 Aug 2023 17:09:44 +0000
-Message-ID: <252385.patch.4276592b0b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <252385@nixpkgs.nixlore.dev>
-References: <252385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.scikit-fuzzy: fix tests for numpy 1.25
+Date: Wed, 30 Aug 2023 17:17:12 +0000
+Message-ID: <252351.r1603168195@nixpkgs.nixlore.dev>
+In-Reply-To: <252351@nixpkgs.nixlore.dev>
+References: <252351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252385/commits/4276592b0b1c9fe4c0c6acc2aa139bfaa176645f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252351#pullrequestreview-1603168195
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubernetes-polaris/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/kubernetes-polaris/default.nix b/pkgs/tools/security/kubernetes-polaris/default.nix
-index 18f00ed756bb1..a5640e87fb8c4 100644
---- a/pkgs/tools/security/kubernetes-polaris/default.nix
-+++ b/pkgs/tools/security/kubernetes-polaris/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubernetes-polaris";
--  version = "8.4.0";
-+  version = "8.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "polaris";
-     rev = version;
--    sha256 = "sha256-r1SUYz71IXgqWTYtZlk+OjlYHSfJ8nOK2/YFOoIESMw=";
-+    sha256 = "sha256-Xn3NZxZ2aMEgI8XnrPNjNkt8aTQ95brYcdJO2ba3L14=";
-   };
- 
--  vendorHash = "sha256-K9QvA4WNF61iToPze26OwP78HKseuajnsHzmWdoo7Y4=";
-+  vendorHash = "sha256-ZWetW+Xar4BXXlR0iG+O/NRqYk41x+PPVCGis2W2Nkk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
