@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.0.16 -> 0.0.18
-Date: Wed, 30 Aug 2023 23:07:19 +0000
-Message-ID: <252436.r1603616481@nixpkgs.nixlore.dev>
-In-Reply-To: <252436@nixpkgs.nixlore.dev>
-References: <252436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.93.0 -> 1.93.1
+Date: Wed, 30 Aug 2023 23:14:40 +0000
+Message-ID: <252374.r1603621307@nixpkgs.nixlore.dev>
+In-Reply-To: <252374@nixpkgs.nixlore.dev>
+References: <252374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252436#pullrequestreview-1603616481
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252374#pullrequestreview-1603621307
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+This is working for me on my x86_64 NixOS 23.05.
