@@ -1,22 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sqlalchemy-mixins: 2.0.4.2 -> 2.0.5
-Date: Wed, 30 Aug 2023 09:56:21 +0000
-Message-ID: <252291.c1698859635@nixpkgs.nixlore.dev>
-In-Reply-To: <252291@nixpkgs.nixlore.dev>
-References: <252291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modemmanager: support additional FCC unlock scripts
+Date: Wed, 30 Aug 2023 09:56:36 +0000
+Message-ID: <252283.rc1310014469@nixpkgs.nixlore.dev>
+In-Reply-To: <252283.patch.5d3ca06db30c@nixpkgs.nixlore.dev>
+References: <252283@nixpkgs.nixlore.dev> <252283.patch.5d3ca06db30c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252291#issuecomment-1698859635
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252283#discussion_r1310014469
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -369,16 +369,38 @@ in {
+> [...]
+>          type = types.bool;
+>          default = false;
+>          description = lib.mdDoc ''
+> -          Enable FCC unlock procedures. Since release 1.18.4, the ModemManager daemon no longer
+> +          Enable FCC unlock procedures shipped with ModemManager.
+> +          Since release 1.18.4, the ModemManager daemon no longer
+>            automatically performs the FCC unlock procedure by default. See
+>            [the docs](https://modemmanager.org/docs/modemmanager/fcc-unlock/)
 
-  4 packages built:
-
-- python310Packages.sqlalchemy-mixins
-- python310Packages.sqlalchemy-mixins.dist
-- python311Packages.sqlalchemy-mixins
-- python311Packages.sqlalchemy-mixins.dist
+```suggestion
+          [the modemmanager docs](https://modemmanager.org/docs/modemmanager/fcc-unlock/)
+```
