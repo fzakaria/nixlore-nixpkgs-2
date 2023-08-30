@@ -1,51 +1,32 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.recordlinkage: add missing build dependencies
-Date: Wed, 30 Aug 2023 13:11:41 +0000
-Message-ID: <252342.patch.69e807a07828@nixpkgs.nixlore.dev>
-In-Reply-To: <252342@nixpkgs.nixlore.dev>
-References: <252342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetchurl: validate input hashes
+Date: Wed, 30 Aug 2023 13:11:53 +0000
+Message-ID: <252343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252342/commits/69e807a0782851f752a0941a2eac83b053d5d1ed
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252343
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/recordlinkage/default.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/recordlinkage/default.nix b/pkgs/development/python-modules/recordlinkage/default.nix
-index 8c911b2826053..cbe14264555c5 100644
---- a/pkgs/development/python-modules/recordlinkage/default.nix
-+++ b/pkgs/development/python-modules/recordlinkage/default.nix
-@@ -12,6 +12,9 @@
- , pytest
- , scikit-learn
- , scipy
-+, setuptools
-+, setuptools-scm
-+, wheel
- , pythonOlder
- }:
- 
-@@ -21,11 +24,18 @@ buildPythonPackage rec {
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-7NoMEN/xOLFwaBXeMysShfZwrn6MzpJZYhNQHVieaqQ=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+    wheel
-+  ];
-+
-   propagatedBuildInputs = [
-     pyarrow
-     jellyfish
+- correctly `throw` if more than one hash is passed in;
+- `throw` a more-accurate error message if `outputHash` is set without `outputHashAlgo`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252343
+base-commit: b319c0d4d5d378f4ef89c3e9635cb0189cf2f79c
