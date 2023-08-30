@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onlyoffice-documentserver: 7.4.0 -> 7.4.1
-Date: Wed, 30 Aug 2023 10:11:02 +0000
-Message-ID: <252318.patch.a18c546e284f@nixpkgs.nixlore.dev>
-In-Reply-To: <252318@nixpkgs.nixlore.dev>
-References: <252318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: add networking.services overrides for /etc/services
+Date: Wed, 30 Aug 2023 10:11:56 +0000
+Message-ID: <252308.rc1310033806@nixpkgs.nixlore.dev>
+In-Reply-To: <252308.rc1309984727@nixpkgs.nixlore.dev>
+References: <252308@nixpkgs.nixlore.dev> <252308.rc1309984727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252318/commits/a18c546e284f49cf1b5186134d637ce94fbca2f6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252308#discussion_r1310033806
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/onlyoffice-documentserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+> @@ -190,7 +251,10 @@ in
+>  
+>      environment.etc =
+>        { # /etc/services: TCP/UDP port assignments.
+> -        services.source = pkgs.iana-etc + "/etc/services";
+> +        services.source =
+> +          if cfg.services == {}
+> +          then "${pkgs.iana-etc}/etc/services"
 
-diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
-index cc2224ed95f89..2b5b34eb3de9d 100644
---- a/pkgs/servers/onlyoffice-documentserver/default.nix
-+++ b/pkgs/servers/onlyoffice-documentserver/default.nix
-@@ -15,11 +15,11 @@ let
-   # var/www/onlyoffice/documentserver/server/DocService/docservice
-   onlyoffice-documentserver = stdenv.mkDerivation rec {
-     pname = "onlyoffice-documentserver";
--    version = "7.4.0";
-+    version = "7.4.1";
- 
-     src = fetchurl {
-       url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
--      sha256 = "sha256-FL09EXxQlUZuJMMHYu9tSOH8ARPgzoqAKmQYV6225PU=";
-+      sha256 = "sha256-60S8M1Y9BxuMxXGxEaxW82Va5lSnZZPfQnPq2ivTXdU=";
-     };
- 
-     preferLocalBuild = true;
+Well its just `iana-etc` and only `iana-etc` right now. If people want a package option I think that can be another PR.
