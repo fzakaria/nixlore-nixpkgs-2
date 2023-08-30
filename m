@@ -1,105 +1,40 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?resholve_API:_Can=E2=80=99t_write_keep_directive_with_absolute_?= =?utf-8?q?Nix-store_path?=
-Date: Wed, 30 Aug 2023 14:14:12 +0000
-Message-ID: <252360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pdf2docx: add pip as a build dependency
+Date: Wed, 30 Aug 2023 14:21:02 +0000
+Message-ID: <252361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252360
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252361
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-[Resholve’s Nix API](https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/misc/resholve#using-resholves-nix-api) is structured in a way that makes it impossible to write a [keep directive](https://github.com/abathur/resholve/blob/fa79ccac778fb14402a2b1f41ff4ff378e09cf62/docs/resholve.1.txt#L86) for an absolute path that’s in the Nix store.
+## Description of changes
 
-### Steps To Reproduce
-Try to build this Nix expression:
-```nix
-# 🅭🄍1.0 This file is dedicated to the public domain using the CC0 1.0
-# Universal Public Domain Dedication
-# <https://creativecommons.org/publicdomain/zero/1.0/>.
-with import <nixpkgs> { };
+This started failing after https://github.com/NixOS/nixpkgs/pull/248866. Looks like its `setup.py` imports `pip`, and `pip` was removed from the ambient environment.
 
-let
-  git-rev-parse = "${git}/libexec/git-core/git-rev-parse";
-in
-resholve.writeScript "example"
-{
-  keep."${git-rev-parse}" = true;
-  inputs = [ ];
-  interpreter = "${bash}/bin/bash";
-} ''
-  ${git-rev-parse} HEAD
-''
-```
-It will give you this error:
-```
-error: the string '/nix/store/nqdyqplahmhdgz8pzzd5nip17zf3ijzx-git-2.40.1/libexec/git-core/git-rev-parse' is not allowed to refer to a store path (such as '!out!/nix/store/fyxzsx7fd2s35hqhch3l57h2d5z80b4k-git-2.40.1.drv')
+## Things done
 
-       at «none»:0: (source not available)
-(use '--show-trace' to show detailed location information)
-```
-### Expected behavior
-That Nix expression builds successfully.
-
-### Additional context
-[It looks like the names of attributes can’t contain paths in the Nix store.](https://discourse.nixos.org/t/not-allowed-to-refer-to-a-store-path-error/5226) To workaround this problem, you can use a fake directive…
-```nix
-# 🅭🄍1.0 This file is dedicated to the public domain using the CC0 1.0
-# Universal Public Domain Dedication
-# <https://creativecommons.org/publicdomain/zero/1.0/>.
-with import <nixpkgs> { };
-
-let
-  git-rev-parse = "${git}/libexec/git-core/git-rev-parse";
-in
-resholve.writeScript "example"
-{
-  fake.external = [ "${git-rev-parse}" ];
-  inputs = [ ];
-  interpreter = "${bash}/bin/bash";
-} ''
-  ${git-rev-parse} HEAD
-''
-```
-…or you can use a keep directive that refers to a variable instead of an absolute path:
-```nix
-# 🅭🄍1.0 This file is dedicated to the public domain using the CC0 1.0
-# Universal Public Domain Dedication
-# <https://creativecommons.org/publicdomain/zero/1.0/>.
-with import <nixpkgs> { };
-
-let
-  git-rev-parse = "${git}/libexec/git-core/git-rev-parse";
-in
-resholve.writeScript "example"
-{
-  keep."$git_rev_parse" = true;
-  inputs = [ ];
-  interpreter = "${bash}/bin/bash";
-} ''
-  readonly git_rev_parse=${git-rev-parse}
-  "$git_rev_parse" HEAD
-''
-```
-### Notify maintainers
-
-@abathur
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.3056.ea5234e7073d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252360
+GitHub: https://github.com/NixOS/nixpkgs/pull/252361
+base-commit: a5cdd7f10e0109c284539040a682bc1868d8b8f7
