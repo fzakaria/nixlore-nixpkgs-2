@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimdow: 0.7.36->0.7.37
-Date: Wed, 30 Aug 2023 11:08:59 +0000
-Message-ID: <252190.c1698955984@nixpkgs.nixlore.dev>
-In-Reply-To: <252190@nixpkgs.nixlore.dev>
-References: <252190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 1.1.0 -> 1.2.0
+Date: Wed, 30 Aug 2023 11:13:08 +0000
+Message-ID: <252309.c1698961130@nixpkgs.nixlore.dev>
+In-Reply-To: <252309@nixpkgs.nixlore.dev>
+References: <252309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252190#issuecomment-1698955984
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252309#issuecomment-1698961130
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer: I'm a bit puzzled that your post and OfBorg CI both say that it fails, and you merge anyway.  On Hydra now as well: https://hydra.nixos.org/build/233383332/nixlog/2/tail
+Release notes: https://blog.clamav.net/2023/08/clamav-120-feature-version-and-111-102.html
+
+Should probably also update to 1.1.2 on release-23.05
