@@ -1,97 +1,41 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dioxus-cli: 0.3.2 -> 0.4.0
-Date: Wed, 30 Aug 2023 13:40:06 +0000
-Message-ID: <252347.patch.38e5440ae42a@nixpkgs.nixlore.dev>
-In-Reply-To: <252347@nixpkgs.nixlore.dev>
-References: <252347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bcachefs: 2023-06-28 -> 2023-09-12
+Date: Wed, 30 Aug 2023 13:44:38 +0000
+Message-ID: <252348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252347/commits/38e5440ae42a06d0be5000d298e6c4acde176cda
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252348
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/dioxus-cli/default.nix         | 40 ++++++++++++++-----
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 30 insertions(+), 14 deletions(-)
+## Description of changes
+Updating bcachefs.
+All tests except for `bcachefsEncrypted` succeed.
+Given that encryption still works on my machine, without segfaulting, the test itself or the VM environment seems to be the problem.
 
-diff --git a/pkgs/development/tools/rust/dioxus-cli/default.nix b/pkgs/development/tools/rust/dioxus-cli/default.nix
-index def31b1ce4780..fbe1a6a3b7306 100644
---- a/pkgs/development/tools/rust/dioxus-cli/default.nix
-+++ b/pkgs/development/tools/rust/dioxus-cli/default.nix
-@@ -1,29 +1,47 @@
--{ lib, fetchCrate, rustPlatform, openssl, pkg-config, cacert, stdenv, CoreServices }:
-+{ lib
-+, stdenv
-+, fetchCrate
-+, rustPlatform
-+, pkg-config
-+, cacert
-+, openssl
-+, darwin
-+}:
-+
- rustPlatform.buildRustPackage rec {
-   pname = "dioxus-cli";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-8S8zUOb2oiXbJQRgY/g9H2+EW+wWOQugr8+ou34CYPg=";
-+    hash = "sha256-4BIuD/rrA398hPEoNt5PwWylPAR0fA1UKc90xyH5Fd0=";
-   };
- 
-+  cargoHash = "sha256-ok+fjvwz4k0/M5j7wut2A2AK6tuO3UfZtgoCXaCaHXY=";
-+
-   nativeBuildInputs = [ pkg-config cacert ];
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ CoreServices ];
-+  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.CoreServices
-+  ];
- 
--  cargoSha256 = "sha256-sCP8njwYA29XmYu2vfuog0NCL1tZlsZiupkDVImrYCE=";
-+  OPENSSL_NO_VENDOR = 1;
- 
-   checkFlags = [
--    # these tests require dioxous binary in PATH,
--    # can be removed after: https://github.com/DioxusLabs/dioxus/pull/1138
--    "--skip=cli::autoformat::spawn_properly"
--    "--skip=cli::translate::generates_svgs"
-+    # requires network access
-+    "--skip=server::web::proxy::test::add_proxy"
-+    "--skip=server::web::proxy::test::add_proxy_trailing_slash"
-   ];
- 
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    $out/bin/dx --version | grep "dioxus ${version}"
-+  '';
-+
-   meta = with lib; {
--    description = "CLI tool for developing, testing, and publishing Dioxus apps";
-     homepage = "https://dioxuslabs.com";
-+    description = "CLI tool for developing, testing, and publishing Dioxus apps";
-     license = with licenses; [ mit asl20 ];
--    maintainers = with maintainers; [ xanderio ];
-+    maintainers = with maintainers; [ xanderio cathalmullan ];
-+    mainProgram = "dx";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3e58d68f01b84..9cd44d1fb4a49 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19177,9 +19177,7 @@ with pkgs;
- 
-   dive = callPackage ../development/tools/dive { };
- 
--  dioxus-cli = callPackage ../development/tools/rust/dioxus-cli {
--    inherit (darwin.apple_sdk.frameworks) CoreServices;
--  };
-+  dioxus-cli = callPackage ../development/tools/rust/dioxus-cli { };
- 
-   doclifter = callPackage ../development/tools/misc/doclifter { };
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252348
+base-commit: 1a78023696bb3bf03ba7ff6b0d56dae0c4948402
