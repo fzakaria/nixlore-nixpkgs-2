@@ -1,35 +1,19 @@
-From: "lo2dev" <lo2dev@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: turtle (gnome)
-Date: Wed, 30 Aug 2023 10:09:50 +0000
-Message-ID: <252317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.53.0 -> 3.54.0
+Date: Wed, 30 Aug 2023 10:10:10 +0000
+Message-ID: <252288.c1698880004@nixpkgs.nixlore.dev>
+In-Reply-To: <252288@nixpkgs.nixlore.dev>
+References: <252288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252317
-X-GitHub-Login: lo2dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252288#issuecomment-1698880004
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 252288` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Turtle is a graphical interface for version control intended to run on gnome and nautilus.
+  1 package built:
 
-Currently these dialogs are implemented:
-
-- commit, add, stage, unstage, revert, resolve
-- sync (pull+push), pull, push
-- checkout, create branch
-- init, clone
-- remotes, submodules
-- log, diff
-- settings and about
-
-**Metadata**
-
-* homepage URL: https://gitlab.gnome.org/philippun1/turtle
-* source URL: https://gitlab.gnome.org/philippun1/turtle
-* license: gpl3+
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/252317
+- trufflehog
