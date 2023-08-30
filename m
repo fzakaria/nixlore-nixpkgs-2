@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dagger: 0.6.4 -> 0.8.4
-Date: Wed, 30 Aug 2023 09:22:34 +0000
-Message-ID: <249475.merged.1693387354@nixpkgs.nixlore.dev>
-In-Reply-To: <249475@nixpkgs.nixlore.dev>
-References: <249475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddccontrol: 0.6.1 -> 0.6.2
+Date: Wed, 30 Aug 2023 09:23:57 +0000
+Message-ID: <249529.merged.1693387437@nixpkgs.nixlore.dev>
+In-Reply-To: <249529@nixpkgs.nixlore.dev>
+References: <249529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249529
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e405f98e9f86ef5db7aeaae01b53cd0f334afdf6.
+Merged into master as 68dc002afa400a29fe0b5e1f758c65d54dc4fc2c.
