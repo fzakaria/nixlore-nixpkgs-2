@@ -1,40 +1,80 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprnome: init at 0.1.0
-Date: Wed, 30 Aug 2023 18:30:24 +0000
-Message-ID: <252410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprnome: init at 0.1.0
+Date: Wed, 30 Aug 2023 18:30:25 +0000
+Message-ID: <252410.patch.03aa67ba877b@nixpkgs.nixlore.dev>
+In-Reply-To: <252410@nixpkgs.nixlore.dev>
+References: <252410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252410/commits/03aa67ba877bcff880bc19ec49fb08f21b28c071
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds https://github.com/donovanglover/hyprnome
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252410
-base-commit: e8db8bb6baae0524a54747fc3207aaf8710d95ce
+ pkgs/applications/misc/hyprnome/default.nix | 41 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/applications/misc/hyprnome/default.nix
+
+diff --git a/pkgs/applications/misc/hyprnome/default.nix b/pkgs/applications/misc/hyprnome/default.nix
+new file mode 100644
+index 0000000000000..906bc00dce527
+--- /dev/null
++++ b/pkgs/applications/misc/hyprnome/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hyprnome";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "donovanglover";
++    repo = "hyprnome";
++    rev = version;
++    hash = "sha256-jb21hnPSzrCTuW7Yhs6jFzS2WUVQjkn6nCCi6LvoTGA=";
++  };
++
++  cargoHash = "sha256-QM5v2hKP3E9W3Aek6kFyFFNAp9s0oTFb4CEtxEHyny0=";
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  postInstall = ''
++    installManPage man/hyprnome.1
++
++    installShellCompletion --cmd hyprnome \
++      --bash <(cat completions/hyprnome.bash) \
++      --fish <(cat completions/hyprnome.fish) \
++      --zsh <(cat completions/_hyprnome)
++  '';
++
++  meta = with lib; {
++    description = "GNOME-like workspace switching in Hyprland";
++    homepage = "https://github.com/donovanglover/hyprnome";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ donovanglover ];
++    mainProgram = "hyprnome";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d173e7ebdd889..ff729a610c488 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5658,6 +5658,8 @@ with pkgs;
+ 
+   hyprland-share-picker = libsForQt5.callPackage ../applications/window-managers/hyprwm/xdg-desktop-portal-hyprland/hyprland-share-picker.nix { };
+ 
++  hyprnome = callPackage ../applications/misc/hyprnome { };
++
+   hyprpaper = callPackage ../applications/window-managers/hyprwm/hyprpaper { };
+ 
+   hyprpicker = callPackage ../applications/window-managers/hyprwm/hyprpicker {
