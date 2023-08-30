@@ -1,20 +1,17 @@
-From: "SeTSeR" <SeTSeR@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gn: 2020-03-09 -> 2024-05-13
-Date: Tue, 29 Aug 2023 18:51:13 +0000
-Message-ID: <221306.c1697963826@nixpkgs.nixlore.dev>
-In-Reply-To: <221306@nixpkgs.nixlore.dev>
-References: <221306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: patch for references to store again
+Date: Wed, 30 Aug 2023 22:20:02 +0000
+Message-ID: <221408.c1699929612@nixpkgs.nixlore.dev>
+In-Reply-To: <221408@nixpkgs.nixlore.dev>
+References: <221408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221306#issuecomment-1697963826
-X-GitHub-Login: SeTSeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/221408#issuecomment-1699929612
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any news on this happening?
+> Would this fix #156664? It makes using Flatpak with gnome-software on NixOS very much impractical.
 
-There seem to be four packages, depending on `gn`, namely `skia`, `v8`, `oni2` and `chromium`:
-https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+gn%2C&type=code
-
-If this bump doesn’t break them, it should be safe to make it. However, I currently don’t know how to do it, I don’t have access to x86 machine with Nix.
+I don't think that is still an issue. At least I was not able to reproduce on NixOS unstable.
