@@ -1,52 +1,40 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grin: use nose3 for python 3.11 compatibility
-Date: Wed, 30 Aug 2023 06:12:14 +0000
-Message-ID: <252273.patch.33802217ecc1@nixpkgs.nixlore.dev>
-In-Reply-To: <252273@nixpkgs.nixlore.dev>
-References: <252273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird*: 115.1.1 -> 115.2.0
+Date: Wed, 30 Aug 2023 06:17:12 +0000
+Message-ID: <252274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252273/commits/33802217ecc1f57d9e0d6221fc36483b730fe6bb
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252274
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/grin/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+https://www.thunderbird.net/en-US/thunderbird/115.2.0/releasenotes/
 
-diff --git a/pkgs/tools/text/grin/default.nix b/pkgs/tools/text/grin/default.nix
-index ffa80baf6eac1..3e3763d9ef719 100644
---- a/pkgs/tools/text/grin/default.nix
-+++ b/pkgs/tools/text/grin/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, python3Packages }:
-+{ lib, fetchFromGitHub, fetchpatch, python3Packages }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "grin";
-@@ -9,10 +9,21 @@ python3Packages.buildPythonApplication rec {
-     owner = "matthew-brett";
-     repo = pname;
-     rev = "1.3.0";
--    sha256 = "057d05vzx4sf415vnh3qj2g351xhb3illjxjs9mdl3nsnb5r84kv";
-+    hash = "sha256-exKUy7LaDtpq0rJLSuNYsIcynpB4QLtLIE6T/ncB7RQ=";
-   };
- 
--  buildInputs = with python3Packages; [ nose ];
-+  patches = [
-+    # https://github.com/matthew-brett/grin/pull/4
-+    (fetchpatch {
-+      name = "replace-nose-with-nose3.patch";
-+      url = "https://github.com/matthew-brett/grin/commit/ba473fa4f5da1b337ee80d7d31772a4e41ffa62d.patch";
-+      hash = "sha256-CnWHynKSsXYjSsTLdPuwpcIndrCdq3cQYS8teg5EM0A=";
-+    })
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    nose3
-+  ];
- 
-   meta = {
-     homepage = "https://github.com/matthew-brett/grin";
+Security: upstream is currently being unclear whether such fixes are there or not.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252274
+base-commit: d044fc8982d46fa915583d144e6b7f6255fbbfb3
