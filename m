@@ -1,40 +1,46 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mypaint: fetch patch to fix python 3.11 build
-Date: Wed, 30 Aug 2023 09:00:30 +0000
-Message-ID: <252305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mypaint: fetch patch to fix python 3.11 build
+Date: Wed, 30 Aug 2023 09:00:31 +0000
+Message-ID: <252305.patch.d6c6b10750ba@nixpkgs.nixlore.dev>
+In-Reply-To: <252305@nixpkgs.nixlore.dev>
+References: <252305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252305/commits/d6c6b10750ba3fe76300f8e7bbaafe36ced76064
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-There is a patch (https://github.com/mypaint/mypaint/pull/1193) that fixes this package under Python 3.11. (Soon, we intend to switch the default Python version to 3.11.)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252305
-base-commit: 2213ab90918912cd92e34149dc126ad673a95192
+ pkgs/applications/graphics/mypaint/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/mypaint/default.nix b/pkgs/applications/graphics/mypaint/default.nix
+index 48cc00d008e94..6381c399315f1 100644
+--- a/pkgs/applications/graphics/mypaint/default.nix
++++ b/pkgs/applications/graphics/mypaint/default.nix
+@@ -29,7 +29,7 @@ in buildPythonApplication rec {
+     owner = "mypaint";
+     repo = "mypaint";
+     rev = "v${version}";
+-    sha256 = "rVKcxzWZRLcuxK8xRyRgvitXAh4uOEyqHswLeTdA2Mk=";
++    hash = "sha256-rVKcxzWZRLcuxK8xRyRgvitXAh4uOEyqHswLeTdA2Mk=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -38,7 +38,13 @@ in buildPythonApplication rec {
+     # https://github.com/mypaint/mypaint/pull/1183
+     (fetchpatch {
+       url = "https://github.com/mypaint/mypaint/commit/423950bec96d6057eac70442de577364d784a847.patch";
+-      sha256 = "OxJJOi20bFMRibL59zx6svtMrkgeMYyEvbdSXbZHqpc=";
++      hash = "sha256-OxJJOi20bFMRibL59zx6svtMrkgeMYyEvbdSXbZHqpc=";
++    })
++    # https://github.com/mypaint/mypaint/pull/1193
++    (fetchpatch {
++      name = "python-3.11-compatibility.patch";
++      url = "https://github.com/mypaint/mypaint/commit/032a155b72f2b021f66a994050d83f07342d04af.patch";
++      hash = "sha256-EI4WJbpZrCtFMKd6QdXlWpRpIHi37gJffDjclzTLaLc=";
+     })
+   ];
+ 
