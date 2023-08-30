@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.peaqevcore: 19.1.2 -> 19.2.0
-Date: Wed, 30 Aug 2023 09:54:21 +0000
-Message-ID: <252295.c1698856471@nixpkgs.nixlore.dev>
-In-Reply-To: <252295@nixpkgs.nixlore.dev>
-References: <252295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weaviate: 1.21.0 -> 1.21.1
+Date: Wed, 30 Aug 2023 09:54:34 +0000
+Message-ID: <252110.merged.1693389274@nixpkgs.nixlore.dev>
+In-Reply-To: <252110@nixpkgs.nixlore.dev>
+References: <252110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252295#issuecomment-1698856471
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252110
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as 88aedf6eab1b63249b3aa4314f66d5586dbb773a.
