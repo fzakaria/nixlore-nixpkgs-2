@@ -1,39 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 115.1.1 -> 115.2.0
-Date: Wed, 30 Aug 2023 06:17:14 +0000
-Message-ID: <252274.patch.44d4d20e0278@nixpkgs.nixlore.dev>
-In-Reply-To: <252274@nixpkgs.nixlore.dev>
-References: <252274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] segger-jlink: 766 -> 792b
+Date: Wed, 30 Aug 2023 06:23:08 +0000
+Message-ID: <252137.c1698562320@nixpkgs.nixlore.dev>
+In-Reply-To: <252137@nixpkgs.nixlore.dev>
+References: <252137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252274/commits/44d4d20e027835554f5a24692710fc976d96a501
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252137#issuecomment-1698562320
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.thunderbird.net/en-US/thunderbird/115.2.0/releasenotes/
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index dd580227aa26f..ea15f6331519c 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -43,13 +43,13 @@ rec {
- 
-   thunderbird-115 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "115.1.1";
-+    version = "115.2.0";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "26f69dded43bd24ffce9acb0de204bef8c10c8df3cb82b33594d035e41179cb7450cb7c10470bfc92a933c1d801fb968049ea8a17d838d16de9973f5dddff9fc";
-+      sha512 = "31a8b16164e3bab60b62642e1adc55b3d97fc4f20cf28207b1e599275eb5a207f60b173fd642e8c52a48e83894e2ab874cb8424c22c5c712afd7169084b0a2df";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
+Result of `nixpkgs-review pr 252137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
