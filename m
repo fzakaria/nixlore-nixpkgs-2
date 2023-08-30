@@ -1,15 +1,15 @@
-From: "fabius" <fabius@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] add ory-cli
-Date: Thu, 24 Aug 2023 09:01:58 +0000
-Message-ID: <194826.closed.1692867718@nixpkgs.nixlore.dev>
-In-Reply-To: <194826@nixpkgs.nixlore.dev>
-References: <194826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add derivation for firefox-bin on macOS
+Date: Wed, 30 Aug 2023 01:17:58 +0000
+Message-ID: <194908.c1698350886@nixpkgs.nixlore.dev>
+In-Reply-To: <194908@nixpkgs.nixlore.dev>
+References: <194908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194826
-X-GitHub-Login: fabius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908#issuecomment-1698350886
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I see some updates around unwrapped considered supported or not--What's the actual entrypoint of this PR now?
