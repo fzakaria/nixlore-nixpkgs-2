@@ -1,15 +1,26 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garage: 0.8.2 -> 0.8.3
-Date: Wed, 30 Aug 2023 16:02:35 +0000
-Message-ID: <252142.c1699451438@nixpkgs.nixlore.dev>
-In-Reply-To: <252142@nixpkgs.nixlore.dev>
-References: <252142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-macport: build on LLVM 14
+Date: Wed, 30 Aug 2023 16:10:41 +0000
+Message-ID: <252244.rc1310515240@nixpkgs.nixlore.dev>
+In-Reply-To: <252244.rc1310447584@nixpkgs.nixlore.dev>
+References: <252244@nixpkgs.nixlore.dev> <252244.rc1310447584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252142#issuecomment-1699451438
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252244#discussion_r1310515240
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can take a look at the `x86_64-darwin` tests.
+> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+> @@ -3,14 +3,14 @@
+>  lib.makeScope pkgs.newScope (self:
+>    let
+>      gconf = pkgs.gnome2.GConf;
+> -    inherit (self) callPackage;
+> +    inherit (pkgs.darwin.apple_sdk_11_0) callPackage;
+
+Better not.
+A long time ago `inherit (pkgs) callPackage` caused a strange incompatibility bug - something about `nativeBuildInputs` vs `buildInputs`.
+
+Use  `darwin.apple_sdk_11_0.callPackage`  on `all-packages.nix` instead.
