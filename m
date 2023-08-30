@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.catppuccin: unstable-2023-07-15 -> unstable-2023-08-21
-Date: Wed, 30 Aug 2023 13:08:54 +0000
-Message-ID: <252120.r1602673284@nixpkgs.nixlore.dev>
-In-Reply-To: <252120@nixpkgs.nixlore.dev>
-References: <252120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage: 0.8.2 -> 0.8.3
+Date: Wed, 30 Aug 2023 13:11:34 +0000
+Message-ID: <252142.r1602679282@nixpkgs.nixlore.dev>
+In-Reply-To: <252142@nixpkgs.nixlore.dev>
+References: <252142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252120#pullrequestreview-1602673284
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252142#pullrequestreview-1602679282
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thanks for your contribution.
+Approved.
 
-Please change your commit message(s) to match the [commit message conventions of nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)!
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
