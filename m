@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 16.0.2 -> 16.0.3
-Date: Wed, 30 Aug 2023 18:41:13 +0000
-Message-ID: <252287.merged.1693420873@nixpkgs.nixlore.dev>
-In-Reply-To: <252287@nixpkgs.nixlore.dev>
-References: <252287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{desktop,web}: 1.11.38 -> 1.11.40
+Date: Wed, 30 Aug 2023 18:42:02 +0000
+Message-ID: <252334.r1603299862@nixpkgs.nixlore.dev>
+In-Reply-To: <252334@nixpkgs.nixlore.dev>
+References: <252334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252334#pullrequestreview-1603299862
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adce6d7b12eca0f6e8e9edd08dff903e16fa25ad.
+Approved.
+
+Can confirm for x11.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
