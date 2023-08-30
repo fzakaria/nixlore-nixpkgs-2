@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to start, wrong permissions on bootstrap.tar.xz
-Date: Wed, 30 Aug 2023 18:51:08 +0000
-Message-ID: <251811.c1699676686@nixpkgs.nixlore.dev>
-In-Reply-To: <251811@nixpkgs.nixlore.dev>
-References: <251811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] dataexplorer: 3.7.9 -> 3.8.0
+Date: Wed, 30 Aug 2023 19:07:55 +0000
+Message-ID: <251691.merged.1693422475@nixpkgs.nixlore.dev>
+In-Reply-To: <251691@nixpkgs.nixlore.dev>
+References: <251691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251811#issuecomment-1699676686
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251691
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`/home/dag/.local/Steam/bootstrap.tar.xz` interesting that this doesn't use `$HOME/.local/share/Steam` though.... Do you have any `$XDG_...` variables set to non-standard paths?
+Merged into release-23.05 as 80dc8254a9ac4837d408ecfc3da6ffeaa843fb75.
