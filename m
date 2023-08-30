@@ -1,35 +1,46 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/sudo: Guard against `security.sudo.package = pkgs.sudo-rs;`
-Date: Wed, 30 Aug 2023 18:50:59 +0000
-Message-ID: <252418.patch.9fc2f69d192a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sudo-rs: Patch to work with NixOS' suid wrappers
+Date: Wed, 30 Aug 2023 18:51:00 +0000
+Message-ID: <252418.patch.8c92958e7551@nixpkgs.nixlore.dev>
 In-Reply-To: <252418@nixpkgs.nixlore.dev>
 References: <252418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418/commits/9fc2f69d192a9a1a7fab7df0f749c7660cb83854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418/commits/8c92958e7551abe3c14d76aa6eba55b991e936ab
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not unlikely to happen, given the enthusiasm shown by some users,
-but we are not there yet, and this will save them from breaking their system.
 ---
- nixos/modules/security/sudo.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/security/sudo-rs/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-index 9ac91bd0d3686..d225442773c69 100644
---- a/nixos/modules/security/sudo.nix
-+++ b/nixos/modules/security/sudo.nix
-@@ -192,6 +192,10 @@ in
-   ###### implementation
+diff --git a/pkgs/tools/security/sudo-rs/default.nix b/pkgs/tools/security/sudo-rs/default.nix
+index 2e8a8fa23498e..6730cdf1869f1 100644
+--- a/pkgs/tools/security/sudo-rs/default.nix
++++ b/pkgs/tools/security/sudo-rs/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , bash
+ , fetchFromGitHub
++, fetchpatch
+ , installShellFiles
+ , pam
+ , pandoc
+@@ -23,6 +24,15 @@ rustPlatform.buildRustPackage rec {
  
-   config = mkIf cfg.enable {
-+    assertions = [
-+      { assertion = cfg.package.pname != "sudo-rs";
-+        message = "The NixOS `sudo` module does not work with `sudo-rs` yet."; }
-+    ];
+   buildInputs = [ pam ];
  
-     # We `mkOrder 600` so that the default rule shows up first, but there is
-     # still enough room for a user to `mkBefore` it.
++  patches = [
++    (fetchpatch {
++      # @R-VdP's patch to work with NixOS' suid wrappers
++      name = "Skip self_check when executed as root.patch";
++      url = "https://github.com/R-VdP/sudo-rs/commit/a44541dcb36b94f938daaed66b3ff06cfc1c2b40.patch";
++      hash = "sha256-PdmOqp/NDjFy8ve4jEOi58e0N9xUnaVKioQwdC5Jf1U=";
++    })
++  ];
++
+   # Don't attempt to generate the docs in a (pan)Docker container
+   postPatch = ''
+     substituteInPlace util/generate-docs.sh \
