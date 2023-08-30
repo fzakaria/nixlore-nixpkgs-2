@@ -1,44 +1,49 @@
-From: "Green-D-683" <Green-D-683@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bluemail install does not create desktop shortcut NixOS
-Date: Wed, 30 Aug 2023 21:35:38 +0000
-Message-ID: <252443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.dataproperty: 0.55.0 -> 1.0.1
+Date: Wed, 30 Aug 2023 21:41:25 +0000
+Message-ID: <252439.c1699887347@nixpkgs.nixlore.dev>
+In-Reply-To: <252439@nixpkgs.nixlore.dev>
+References: <252439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252443
-X-GitHub-Login: Green-D-683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252439#issuecomment-1699887347
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When installed through Nix, Bluemail does not create a desktop shortcut in $out/share/applications. The program can only be run through the terminal by default. The program also fails to load unless the --disable-gpu-sandbox option is used. 
+Result of `nixpkgs-review pr 252439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install Bluemail by adding `environment.systemPackages = [pkgs.bluemail];` to configuration.nix, and rebuild.
-2. Look for Bluemail in the Application Launcher - not present
-3. Run `bluemail` in terminal - core dumps on gpu process not usable
-4. Run `bluemail --disable-gpu-sandbox` in terminal - bluemail opens with the default wayland icon
+  16 packages failed to build:
 
-### Expected behavior
-What currently happens is detailed step-by-step above. 
+- python310Packages.pytablewriter
+- python310Packages.pytablewriter.dist
+- python310Packages.pytest-md-report
+- python310Packages.pytest-md-report.dist
+- python310Packages.riscof
+- python310Packages.riscof.dist
+- python310Packages.riscv-isac
+- python310Packages.riscv-isac.dist
+- python311Packages.pytablewriter
+- python311Packages.pytablewriter.dist
+- python311Packages.pytest-md-report
+- python311Packages.pytest-md-report.dist
+- python311Packages.riscof
+- python311Packages.riscof.dist
+- python311Packages.riscv-isac
+- python311Packages.riscv-isac.dist
 
-What I'd expect to happen is that a desktop icon is created when I rebuild to install bluemail, and that clicking the application from the Application Launcher opens bluemail without a core dump.
+  12 packages built:
 
-### Additional context
-Installing from NixOS-Unstable
-Running on Intel UHD Graphics (10th Gen)
-
-### Notify maintainers
-
-@onny 
-
-### Metadata
-```console
-[user@system:~]$ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.49, NixOS, 23.11 (Tapir), 23.11.20230830.e7f38be`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/252443
+- python310Packages.dataproperty
+- python310Packages.dataproperty.dist
+- python310Packages.tabledata
+- python310Packages.tabledata.dist
+- python310Packages.typepy
+- python310Packages.typepy.dist
+- python311Packages.dataproperty
+- python311Packages.dataproperty.dist
+- python311Packages.tabledata
+- python311Packages.tabledata.dist
+- python311Packages.typepy
+- python311Packages.typepy.dist
