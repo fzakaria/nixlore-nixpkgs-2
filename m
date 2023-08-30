@@ -1,17 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] net-snmp: 5.9.3 -> 5.9.4
-Date: Wed, 30 Aug 2023 13:41:42 +0000
-Message-ID: <251098.c1699208668@nixpkgs.nixlore.dev>
-In-Reply-To: <251098@nixpkgs.nixlore.dev>
-References: <251098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
+Date: Wed, 30 Aug 2023 13:51:23 +0000
+Message-ID: <251383.rc1310318530@nixpkgs.nixlore.dev>
+In-Reply-To: <251383.patch.aa3582365788@nixpkgs.nixlore.dev>
+References: <251383@nixpkgs.nixlore.dev> <251383.patch.aa3582365788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251098#issuecomment-1699208668
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#discussion_r1310318530
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep I saw that warning as well but from my understanding this is not something new and we are likely to already have the issue with 5.9.3. I also checked the git logs between 5.9.3 and 5.9.4 it does not appear to have something about this.
+> diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
+> @@ -33,24 +33,30 @@ buildPythonPackage rec {
+> [...]
+>      hexbytes
+> -    ipfshttpclient
+>      jsonschema
+>      lru-dict
+>      protobuf
+>      requests
+> -    websockets
+> -  ] ++ lib.optionals (pythonOlder "3.8") [
 
-Someone asked some clarification in the upstream issue tracker: https://github.com/net-snmp/net-snmp/issues/550#issuecomment-1680093318
+This change should be reverted because there is a conditional branch as of v6.5.0.
