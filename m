@@ -1,43 +1,43 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.openai: 0.27.9 -> 0.28.0
-Date: Wed, 30 Aug 2023 19:13:30 +0000
-Message-ID: <252420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.openai: 0.27.9 -> 0.28.0
+Date: Wed, 30 Aug 2023 19:13:31 +0000
+Message-ID: <252420.patch.8d97d9ca6c46@nixpkgs.nixlore.dev>
+In-Reply-To: <252420@nixpkgs.nixlore.dev>
+References: <252420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252420/commits/8d97d9ca6c463ac062dadf8af27716d0fc3af40f
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to latest version. No changes that effect build.
-
 Diff: https://github.com/openai/openai-python/compare/refs/tags/v0.27.9...v0.28.0
+
 Changelog: https://github.com/openai/openai-python/releases/tag/v0.28.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252420
-base-commit: 48da6eb9c1126893773d86d142fe306332867ff7
+ pkgs/development/python-modules/openai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 87e16ac90ac08..172ddb5970a95 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -23,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "openai";
+-  version = "0.27.9";
++  version = "0.28.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7.1";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "openai";
+     repo = "openai-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-vp85M9VZvbY4saG88WcR3Qw8z+A9nU1Oi3sf9yitsV4=";
++    hash = "sha256-NDIHOX0W1nERvOWxnGBD42v+EjrND/9u90SS7KJzOW8=";
+   };
+ 
+   propagatedBuildInputs = [
