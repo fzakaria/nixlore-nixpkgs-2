@@ -1,40 +1,65 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aioredis: fetch patch for python 3.11 compatibility
-Date: Wed, 30 Aug 2023 14:11:58 +0000
-Message-ID: <252356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aioredis: fetch patch for python 3.11 compatibility
+Date: Wed, 30 Aug 2023 14:11:59 +0000
+Message-ID: <252356.patch.128ebf865db0@nixpkgs.nixlore.dev>
+In-Reply-To: <252356@nixpkgs.nixlore.dev>
+References: <252356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252356/commits/128ebf865db05982f0803538e9da84b8f453cae8
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-While this package has been archived by upstream (and recommends consumers migrate to `redis-py`), we still have some packages that depend on it. For now, we can keep this package working with a small patch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252356
-base-commit: 2c8b9402edb0dfde83a52bb0a755ef3aab2db204
+ .../python-modules/aioredis/default.nix          | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioredis/default.nix b/pkgs/development/python-modules/aioredis/default.nix
+index 5ea4822789445..2c944600ef913 100644
+--- a/pkgs/development/python-modules/aioredis/default.nix
++++ b/pkgs/development/python-modules/aioredis/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
++, fetchpatch
+ , fetchPypi
+ , async-timeout
+ , typing-extensions
+@@ -11,14 +12,25 @@
+ buildPythonPackage rec {
+   pname = "aioredis";
+   version = "2.0.1";
++  format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "eaa51aaf993f2d71f54b70527c440437ba65340588afeb786cd87c55c89cd98e";
++    hash = "sha256-6qUar5k/LXH1S3BSfEQEN7plNAWIr+t4bNh8Vcic2Y4=";
+   };
+ 
++  patches = [
++    # https://github.com/aio-libs-abandoned/aioredis-py/pull/1490
++    (fetchpatch {
++      name = "python-3.11-compatibility.patch";
++      url = "https://github.com/aio-libs-abandoned/aioredis-py/commit/1b951502dc8f149fa66beafeea40c782f1c5c1d3.patch";
++      hash = "sha256-EqkiYktxISg0Rv4ShXOksGvuUyljPxjJsfNOVaaax2o=";
++      includes = [ "aioredis/exceptions.py" ];
++    })
++  ];
++
+   propagatedBuildInputs = [
+     async-timeout
+     typing-extensions
+@@ -29,7 +41,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Asyncio (PEP 3156) Redis client library";
+-    homepage = "https://github.com/aio-libs/aioredis";
++    homepage = "https://github.com/aio-libs-abandoned/aioredis-py";
+     license = licenses.mit;
+     maintainers = with maintainers; [ mmai ];
+   };
