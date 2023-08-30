@@ -1,39 +1,32 @@
-From: "seth" <getchoo@tuta.io>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cartridges: 2.2.1 -> 2.3
-Date: Wed, 30 Aug 2023 18:40:19 +0000
-Message-ID: <252415.patch.e12caf257ab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cartridges: apply suggestion
+Date: Wed, 30 Aug 2023 18:40:20 +0000
+Message-ID: <252415.patch.ca70b0e9ddbd@nixpkgs.nixlore.dev>
 In-Reply-To: <252415@nixpkgs.nixlore.dev>
 References: <252415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252415/commits/e12caf257ab398e58ed006946e8ea220a9edf159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252415/commits/ca70b0e9ddbdb7920707961cab78c646bac09ac4
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kra-mo/cartridges/compare/v2.2.1...v2.3
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
- pkgs/applications/misc/cartridges/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/cartridges/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/cartridges/default.nix b/pkgs/applications/misc/cartridges/default.nix
-index 319d0a39be389..bccea5017f21b 100644
+index bccea5017f21b..d03b382f1c2b9 100644
 --- a/pkgs/applications/misc/cartridges/default.nix
 +++ b/pkgs/applications/misc/cartridges/default.nix
-@@ -12,13 +12,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cartridges";
--  version = "2.2.1";
-+  version = "2.3";
- 
-   src = fetchFromGitHub {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "kra-mo";
      repo = "cartridges";
      rev = "v${finalAttrs.version}";
--    sha256 = "sha256-LCO3GSRNi1alP9rRwBAfVAF49i4FmhsMOG9LW4PGB3s=";
-+    sha256 = "sha256-d0c0043kssPvGxs6FygDkTKZoYtFge2cH4MIhz2vVYk=";
+-    sha256 = "sha256-d0c0043kssPvGxs6FygDkTKZoYtFge2cH4MIhz2vVYk=";
++    hash = "sha256-d0c0043kssPvGxs6FygDkTKZoYtFge2cH4MIhz2vVYk=";
    };
  
    buildInputs = [
