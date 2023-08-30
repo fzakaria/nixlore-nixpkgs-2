@@ -1,41 +1,31 @@
-From: "figsoda" <figsoda@pm.me>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] textplots: 0.8.1 -> 0.8.2
-Date: Wed, 30 Aug 2023 17:45:28 +0000
-Message-ID: <252394.patch.c6aa468fe0df@nixpkgs.nixlore.dev>
-In-Reply-To: <252394@nixpkgs.nixlore.dev>
-References: <252394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bind: use composable service config options
+Date: Wed, 30 Aug 2023 17:54:12 +0000
+Message-ID: <252368.rc1310633394@nixpkgs.nixlore.dev>
+In-Reply-To: <252368.patch.671f88b6d4ae@nixpkgs.nixlore.dev>
+References: <252368@nixpkgs.nixlore.dev> <252368.patch.671f88b6d4ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252394/commits/c6aa468fe0dfed12bbc59f06e12fd03b334e2bc3
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252368#discussion_r1310633394
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/textplots/0.8.1/0.8.2
----
- pkgs/tools/graphics/textplots/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+> @@ -274,12 +274,9 @@ in
+> [...]
+>        '';
+> -
+> -      serviceConfig = {
+> -        ExecStart = "${bindPkg.out}/sbin/named -u ${bindUser} ${optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile} -f";
+> -        ExecReload = "${bindPkg.out}/sbin/rndc -k '/etc/bind/rndc.key' reload";
+> -        ExecStop = "${bindPkg.out}/sbin/rndc -k '/etc/bind/rndc.key' stop";
+> -      };
+> +      script = "${bindPkg.out}/sbin/named -u ${bindUser} ${optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile} -f";
 
-diff --git a/pkgs/tools/graphics/textplots/default.nix b/pkgs/tools/graphics/textplots/default.nix
-index efb6c6cce7efe..689758de2031a 100644
---- a/pkgs/tools/graphics/textplots/default.nix
-+++ b/pkgs/tools/graphics/textplots/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "textplots";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-fzuvJwxU6Vi9hWW0IcRAHUeSoOBpGyebzvgjKiYxAbs=";
-+    hash = "sha256-NBUp5kFiODqoJrg/JBPhtaVsOikppqt2jbd3C3RQ7qg=";
-   };
- 
--  cargoHash = "sha256-QH27BjS75jZOQBBflGapAjg49LpG12DxWZo8TjLoXmI=";
-+  cargoHash = "sha256-hHj3Da399gbRbgHgHcBE53HJusWoPbRA184tcCSJ4fc=";
- 
-   meta = with lib; {
-     description = "Terminal plotting written in Rust";
+Be aware that, because you are calling `named` with the `-f` option, it means, that this script will run in the foreground. If you append something to this script, it will essentially wait until `named` stops, for example because of a SIGTERM signal and then run the appended lines. I would say, that that can cause some confusion.
+
+In sysmted there is a notioni for prepending scripts with `ExecStartPre` . Could this help with your use-case?
+
+https://man7.org/linux/man-pages/man5/systemd.service.5.html
