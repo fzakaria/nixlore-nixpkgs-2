@@ -1,42 +1,50 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-doc: 0.5.10 -> 0.6.0
-Date: Wed, 30 Aug 2023 00:40:05 +0000
-Message-ID: <252241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-doc: 0.5.10 -> 0.6.0
+Date: Wed, 30 Aug 2023 00:40:06 +0000
+Message-ID: <252241.patch.90f5c4ea8ea1@nixpkgs.nixlore.dev>
+In-Reply-To: <252241@nixpkgs.nixlore.dev>
+References: <252241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252241/commits/90f5c4ea8ea1dbf7c35bdc80e624a325b35de896
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Adds a max-cardinality filter to the tags file to remove extremely
 common tags. This reduces the tags file size for nixpkgs from 170MB (!)
 to 28MB on the default max-cardinality of 500.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252241
-base-commit: a63a64b593dcf2fe05f7c5d666eb395950f36bc9
+ pkgs/tools/package-management/nix-doc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
+index f3983b0cd760a..2166184eb6da3 100644
+--- a/pkgs/tools/package-management/nix-doc/default.nix
++++ b/pkgs/tools/package-management/nix-doc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-doc";
+-  version = "0.5.10";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "lf-";
+     repo = "nix-doc";
+-    sha256 = "sha256-+T4Bz26roTFiXTM8P8FnJLSdFY2hP26X4nChWWUACN8=";
++    sha256 = "sha256-1y4BSdKgsV4WLcaNICVh5rac1ZAtZxFM3BlhL2g/AcI=";
+   };
+ 
+   doCheck = true;
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+     RUSTFLAGS = "-Z relro-level=partial";
+   };
+ 
+-  cargoSha256 = "sha256-GylSWo4LIsjKnJE9H6iJHZ99UI6UPhAOnAGXk+v8bko=";
++  cargoSha256 = "sha256-nP03WnXBcwazAi6nVe17CpDSeUxmG84BFFMA5ueey3M=";
+ 
+   meta = with lib; {
+     description = "An interactive Nix documentation tool";
