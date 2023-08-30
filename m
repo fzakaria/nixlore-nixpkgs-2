@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add networking.services overrides for /etc/services
-Date: Wed, 30 Aug 2023 09:40:07 +0000
-Message-ID: <252308.r1602303673@nixpkgs.nixlore.dev>
-In-Reply-To: <252308@nixpkgs.nixlore.dev>
-References: <252308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyswitchbot: 0.39.0 -> 0.39.1
+Date: Wed, 30 Aug 2023 09:40:08 +0000
+Message-ID: <252294.c1698834996@nixpkgs.nixlore.dev>
+In-Reply-To: <252294@nixpkgs.nixlore.dev>
+References: <252294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252308#pullrequestreview-1602303673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252294#issuecomment-1698834996
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks well overhaul, I just found some suggestions to make it even more awesome
+Result of `nixpkgs-review pr 252294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- home-assistant-component-tests.bluetooth
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.switchbot
+- python310Packages.pyswitchbot
+- python310Packages.pyswitchbot.dist
+- python311Packages.pyswitchbot
+- python311Packages.pyswitchbot.dist
