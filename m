@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.blebox-uniapi: 2.1.4 -> 2.2.0
-Date: Wed, 30 Aug 2023 07:50:30 +0000
-Message-ID: <252240.r1602098572@nixpkgs.nixlore.dev>
-In-Reply-To: <252240@nixpkgs.nixlore.dev>
-References: <252240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balena-cli: 16.7.6 -> 17.0.0; Build from source
+Date: Wed, 30 Aug 2023 07:51:43 +0000
+Message-ID: <252281.c1698671337@nixpkgs.nixlore.dev>
+In-Reply-To: <252281@nixpkgs.nixlore.dev>
+References: <252281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252240#pullrequestreview-1602098572
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252281#issuecomment-1698671337
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 252281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- balena-cli
