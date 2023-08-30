@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bpycv: 0.3.6 -> 0.4.0
-Date: Wed, 30 Aug 2023 10:03:53 +0000
-Message-ID: <251904.merged.1693389833@nixpkgs.nixlore.dev>
-In-Reply-To: <251904@nixpkgs.nixlore.dev>
-References: <251904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pip-tools: 7.2.0 -> 7.3.0
+Date: Wed, 30 Aug 2023 10:09:29 +0000
+Message-ID: <251900.merged.1693390169@nixpkgs.nixlore.dev>
+In-Reply-To: <251900@nixpkgs.nixlore.dev>
+References: <251900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251900
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df85a3e2791fb617c72f266225891437c60b1d7e.
+Merged into master as d36b5943ab13c5813526480c6c778b129b51fbe0.
