@@ -1,38 +1,40 @@
-From: "marius david" <marius@mariusdavid.fr>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] gcc: move dll to output
-Date: Wed, 30 Aug 2023 11:55:20 +0000
-Message-ID: <252332.patch.2eeb227d778a@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] libxcrypt: Fix windows cross
+Date: Wed, 30 Aug 2023 11:55:21 +0000
+Message-ID: <252332.patch.cc9ac45f18a8@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/2eeb227d778ac0b90e9cae03247b610c2ada8314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/cc9ac45f18a864fc112e8fa35a617722b10f673e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/common/builder.nix | 2 ++
- 1 file changed, 2 insertions(+)
+`pkgsCross.mingwW64.libxcrypt`
 
-diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
-index 6df4e32ddb765..ad3dd5f9b8719 100644
---- a/pkgs/development/compilers/gcc/common/builder.nix
-+++ b/pkgs/development/compilers/gcc/common/builder.nix
-@@ -219,6 +219,7 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
-     moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.la"  "''${!outputLib}"
-     moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.dylib" "''${!outputLib}"
-     moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.dll.a" "''${!outputLib}"
-+    moveToOutput "''${targetConfig+$targetConfig/}lib/lib*.dll" "''${!outputLib}"
-     moveToOutput "share/gcc-*/python" "''${!outputLib}"
+`isWindows` because
+> MinGW does not allow building shared libraries (DLLs) when there are still unresolved symbols, because on Windows each symbol referenced from a DLL must point to something that exists. On other platforms this is not always required.
+
+https://stackoverflow.com/questions/69214347/libtool-error-cant-build-x86-64-w64-mingw32-shared-library-unless-no-undefin
+
+So i presume this is needed for all windows toolchains.
+---
+ pkgs/development/libraries/libxcrypt/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
+index d45155e800299..067141883977d 100644
+--- a/pkgs/development/libraries/libxcrypt/default.nix
++++ b/pkgs/development/libraries/libxcrypt/default.nix
+@@ -28,6 +28,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "--disable-werror"
+   ];
  
-     if [ -z "$enableShared" ]; then
-@@ -233,6 +234,7 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
-         moveToOutput "''${targetConfig+$targetConfig/}lib64/lib*.so*" "''${!outputLib}"
-         moveToOutput "''${targetConfig+$targetConfig/}lib64/lib*.la"  "''${!outputLib}"
-         moveToOutput "''${targetConfig+$targetConfig/}lib64/lib*.dylib" "''${!outputLib}"
-+        moveToOutput "''${targetConfig+$targetConfig/}lib64/lib*.dll" "''${!outputLib}"
- 
-         for i in "''${!outputLib}/''${targetConfig}"/lib64/*.{la,py}; do
-             substituteInPlace "$i" --replace "$out" "''${!outputLib}"
++  # fixes: can't build x86_64-w64-mingw32 shared library unless -no-undefined is specified
++  makeFlags = lib.optionals stdenv.hostPlatform.isWindows [ "LDFLAGS=-no-undefined"] ;
++
+   nativeBuildInputs = [
+     perl
+   ];
