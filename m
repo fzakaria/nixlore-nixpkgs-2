@@ -1,72 +1,43 @@
-From: "bfcns" <bfcns@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hardware.nvidia.prime BusId does not allow other than numeric values
-Date: Wed, 30 Aug 2023 21:09:20 +0000
-Message-ID: <252435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rio: 0.0.16 -> 0.0.18
+Date: Wed, 30 Aug 2023 21:11:49 +0000
+Message-ID: <252436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252435
-X-GitHub-Login: bfcns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252436
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The hardware.nvidia.prime.nvidiaBusId, hardware.nvidia.prime.amdgpuBusId does not allow characters that are not numeric.
-```
-       error: A definition for option `hardware.nvidia.prime.nvidiaBusId' is not of type `string matching the pattern ([[:print:]]+[:@][0-9]{1,3}:[0-9]{1,2}:[0-9])?'. Definition values:
-       - In `/nix/store/a7sj1qaglqyl5ry9kfsgxvvc3b7yb3sp-source/asuspc/system/initsystem/boot.nix': "PCI:c:0:0"
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `sudo lshw -c display`
-```
-  *-display                 
-       product: amdgpudrmfb
-       physical id: 0
-       bus info: pci@0000:0b:00.0
-       logical name: /dev/fb0
-       version: cf
-       width: 64 bits
-       clock: 33MHz
-       capabilities: pm pciexpress msi bus_master cap_list rom fb
-       configuration: depth=32 driver=amdgpu latency=0 resolution=3840,2160
-       resources: irq:43 memory:e0000000-efffffff memory:f0000000-f01fffff ioport:d000(size=256) memory:f6900000-f69fffff memory:c0000-dffff
-  *-display
-       physical id: 0
-       bus info: pci@0000:0c:00.0
-       version: a1
-       width: 64 bits
-       clock: 33MHz
-       capabilities: pm msi pciexpress bus_master cap_list rom
-       configuration: driver=nvidia latency=0
-       resources: irq:151 memory:f5000000-f5ffffff memory:c0000000-cfffffff memory:d0000000-d1ffffff ioport:c000(size=128) memory:f6000000-f607ffff
-```
-3.
-```
-  hardware.nvidia = {
-    prime = {
-      sync.enable = true;
+## Description of changes
+Updating to latest released version.
 
-      # sudo lshw -c display https://nixos.wiki/wiki/Nvidia
-      amdgpuBusId = "PCI:b:0:0";
-      nvidiaBusId = "PCI:c:0:0";
-    };
-```
-### Notify maintainers
-@Gerg-L @getchoo @Kiskae @GoogleBot42 @Artturin @NickCao @pennae
+###### Changelog
+- https://github.com/raphamorim/rio/releases/tag/v0.0.17
+- https://github.com/raphamorim/rio/releases/tag/v0.0.18
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.49, NixOS, 23.11 (Tapir), 23.11.20230830.e7f38be`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+## Things done
 
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252435
+GitHub: https://github.com/NixOS/nixpkgs/pull/252436
+base-commit: e8db8bb6baae0524a54747fc3207aaf8710d95ce
