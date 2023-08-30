@@ -1,27 +1,15 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dae: add configFile option
-Date: Wed, 30 Aug 2023 10:48:21 +0000
-Message-ID: <251161.rc1310074931@nixpkgs.nixlore.dev>
-In-Reply-To: <251161.rc1310061816@nixpkgs.nixlore.dev>
-References: <251161@nixpkgs.nixlore.dev> <251161.rc1310061816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.web3: fix darwin builds
+Date: Wed, 30 Aug 2023 12:17:06 +0000
+Message-ID: <251383.c1699055552@nixpkgs.nixlore.dev>
+In-Reply-To: <251383@nixpkgs.nixlore.dev>
+References: <251383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251161#discussion_r1310074931
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251383#issuecomment-1699055552
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dae.nix b/nixos/modules/services/networking/dae.nix
-> @@ -9,12 +9,24 @@ in
-> [...]
->      };
->    };
->  
->    config = lib.mkIf config.services.dae.enable {
->      networking.firewall.allowedTCPPorts = [ 12345 ];
->      networking.firewall.allowedUDPPorts = [ 12345 ];
-> +    environment.etc."dae/config.dae" = {
-> +      mode = "0600";
-
-maybe just `r` better
+Knock knock
