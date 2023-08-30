@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ccl: 1.12 -> 1.12.2
-Date: Wed, 30 Aug 2023 08:24:10 +0000
-Message-ID: <252042.merged.1693383850@nixpkgs.nixlore.dev>
-In-Reply-To: <252042@nixpkgs.nixlore.dev>
-References: <252042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 12.62 -> 12.65
+Date: Wed, 30 Aug 2023 08:27:17 +0000
+Message-ID: <251927.merged.1693384037@nixpkgs.nixlore.dev>
+In-Reply-To: <251927@nixpkgs.nixlore.dev>
+References: <251927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252042
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251927
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5d2a5f7fe595eacb57ea96815ff6a5c4bf7dd39.
+Merged into master as 9c077b7ad228bfd9b377e27c5ee35c163b1068e0.
