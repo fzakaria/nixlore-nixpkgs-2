@@ -1,40 +1,38 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] semantik: change wafHook to waf.hook
-Date: Wed, 30 Aug 2023 11:54:47 +0000
-Message-ID: <252332.patch.0edf0918bbdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] xfce.xfce4-namebar-plugin: change wafHook to waf.hook
+Date: Wed, 30 Aug 2023 11:54:48 +0000
+Message-ID: <252332.patch.46f28863df90@nixpkgs.nixlore.dev>
 In-Reply-To: <252332@nixpkgs.nixlore.dev>
 References: <252332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/0edf0918bbdbe839ecac69ab575a85d0d344f2f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332/commits/46f28863df90194e75effb56e055381a3b3124c1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/semantik/default.nix | 4 ++--
+ .../xfce/panel-plugins/xfce4-namebar-plugin/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/semantik/default.nix b/pkgs/applications/office/semantik/default.nix
-index 5ceb37b411c1f..7e240823cb428 100644
---- a/pkgs/applications/office/semantik/default.nix
-+++ b/pkgs/applications/office/semantik/default.nix
-@@ -3,7 +3,7 @@
- , mkDerivation
- , fetchFromGitLab
- , fetchpatch
--, wafHook
-+, waf
- , pkg-config
- , cmake
- , qtbase
-@@ -65,7 +65,7 @@ mkDerivation rec {
-       --replace /usr/include/KF5/KDELibs4Support "${lib.getDev kdelibs4support}/include/KF5/KDELibs4Support"
-   '';
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
+index 032b29eaef3d4..6583c8b03a2e3 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-namebar-plugin/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, pkg-config, fetchFromGitHub, python3, vala
+-, gtk3, libwnck, libxfce4util, xfce4-panel, wafHook, xfce
++, gtk3, libwnck, libxfce4util, xfce4-panel, waf, xfce
+ , gitUpdater
+ }:
  
--  nativeBuildInputs = [ (lib.getDev qtsvg) (lib.getLib qtsvg) python3 pkg-config wafHook cmake ];
-+  nativeBuildInputs = [ (lib.getDev qtsvg) (lib.getLib qtsvg) python3 pkg-config waf.hook cmake ];
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-aKrJzf9rwCyXAJsRIXdBzmJBASuXD5I5kZrp+atx4FA=";
+   };
  
-   buildInputs = [
-     qtbase
+-  nativeBuildInputs = [ pkg-config vala wafHook python3 ];
++  nativeBuildInputs = [ pkg-config vala waf.hook python3 ];
+   buildInputs = [ gtk3 libwnck libxfce4util xfce4-panel ];
+ 
+   postPatch = ''
