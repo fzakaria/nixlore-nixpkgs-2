@@ -1,23 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: expose config.h used in the build
-Date: Wed, 30 Aug 2023 01:53:06 +0000
-Message-ID: <252235.rc1309524678@nixpkgs.nixlore.dev>
-In-Reply-To: <252235.rc1309473206@nixpkgs.nixlore.dev>
-References: <252235@nixpkgs.nixlore.dev> <252235.rc1309473206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroscope: init at 1.1.0
+Date: Wed, 30 Aug 2023 02:00:30 +0000
+Message-ID: <252205.c1698379823@nixpkgs.nixlore.dev>
+In-Reply-To: <252205@nixpkgs.nixlore.dev>
+References: <252205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252235#discussion_r1309524678
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252205#issuecomment-1698379823
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-> @@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
->      ./0007-Fix-link-args-on-darwin.patch
->    ];
->  
-> -  outputs = [ "out" "dev" ];
-> +  outputs = [ "out" "dev" "config" ];
+Result of `nixpkgs-review pr 252205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done
+  1 package built:
+
+- pyroscope
