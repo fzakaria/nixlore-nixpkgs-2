@@ -1,42 +1,36 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/45] xrdp: 0.9.22.1 -> 0.9.23
-Date: Thu, 31 Aug 2023 13:42:43 +0000
-Message-ID: <252574.patch.f20cb39b9bc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/45] traceroute: 2.1.2 -> 2.1.3
+Date: Thu, 31 Aug 2023 13:42:44 +0000
+Message-ID: <252574.patch.10dd5ff561df@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/f20cb39b9bc03686fa2bb457ea3d6fac682d28d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/10dd5ff561df881adcbb2e0a16b429dc3f18d59b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neutrinolabs/xrdp/releases/tag/v0.9.23
-Includes fix for https://www.cve.org/CVERecord?id=CVE-2023-40184
 ---
- pkgs/applications/networking/remote/xrdp/default.nix | 4 ++--
+ pkgs/tools/networking/traceroute/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
-index 0fb74488f0bfb..c440b9e5a76ef 100644
---- a/pkgs/applications/networking/remote/xrdp/default.nix
-+++ b/pkgs/applications/networking/remote/xrdp/default.nix
-@@ -34,7 +34,7 @@ let
+diff --git a/pkgs/tools/networking/traceroute/default.nix b/pkgs/tools/networking/traceroute/default.nix
+index 9d092aac560ca..c0171ea5880d9 100644
+--- a/pkgs/tools/networking/traceroute/default.nix
++++ b/pkgs/tools/networking/traceroute/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "traceroute";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/traceroute/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-UHwmjyl3tOIYznPn6+1Fug2XCoykmV3Zy7H/6OmbWx8=";
++    sha256 = "sha256-BevHq6KKkQD5u65Uzuy/dcgsz0a9/Oi11kgGRZp+BBI=";
    };
  
-   xrdp = stdenv.mkDerivation rec {
--    version = "0.9.22.1";
-+    version = "0.9.23";
-     pname = "xrdp";
- 
-     src = fetchFromGitHub {
-@@ -42,7 +42,7 @@ let
-       repo = "xrdp";
-       rev = "v${version}";
-       fetchSubmodules = true;
--      hash = "sha256-8gAP4wOqSmar8JhKRt4qRRwh23coIn0Q8Tt9ClHQSt8=";
-+      hash = "sha256-14qsRfLn+26rm+vyMmOtaBEs8mWfSTIsIVseSC2FjXc=";
-     };
- 
-     nativeBuildInputs = [ pkg-config autoconf automake which libtool nasm perl ];
+   makeFlags = [
