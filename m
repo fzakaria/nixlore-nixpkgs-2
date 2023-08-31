@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vojta001" <vojta001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders: add meta to writeShellApplication
-Date: Thu, 31 Aug 2023 17:43:48 +0000
-Message-ID: <251369.c1701490596@nixpkgs.nixlore.dev>
-In-Reply-To: <251369@nixpkgs.nixlore.dev>
-References: <251369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightworks: 2022.1.1 -> 2023.1
+Date: Thu, 31 Aug 2023 18:54:46 +0000
+Message-ID: <251121.r1605489291@nixpkgs.nixlore.dev>
+In-Reply-To: <251121@nixpkgs.nixlore.dev>
+References: <251121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251369#issuecomment-1701490596
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251121#pullrequestreview-1605489291
+X-GitHub-Login: vojta001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2613
+LGTM 👍 thanks
+
+Reviewed-by: vojta001 <vojta001@users.noreply.github.com>
