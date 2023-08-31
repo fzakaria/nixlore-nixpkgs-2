@@ -1,38 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/45] openmsx: 19.0 -> 19.1
-Date: Thu, 31 Aug 2023 13:42:49 +0000
-Message-ID: <252574.patch.ed62b51675d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/45] mautrix-discord: init at 0.6.1
+Date: Thu, 31 Aug 2023 13:42:50 +0000
+Message-ID: <252574.patch.57838b413399@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/ed62b51675d95e4a2563343f1ff8cef3b0587977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/57838b413399b4e8efbc5603c21651542b37c34e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/openmsx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mautrix-discord/default.nix | 44 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/servers/mautrix-discord/default.nix
 
-diff --git a/pkgs/applications/emulators/openmsx/default.nix b/pkgs/applications/emulators/openmsx/default.nix
-index 9def450b0345b..c9f7827d09ab7 100644
---- a/pkgs/applications/emulators/openmsx/default.nix
-+++ b/pkgs/applications/emulators/openmsx/default.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/servers/mautrix-discord/default.nix b/pkgs/servers/mautrix-discord/default.nix
+new file mode 100644
+index 0000000000000..bad985e818c63
+--- /dev/null
++++ b/pkgs/servers/mautrix-discord/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, olm
++, nix-update-script
++, testers
++, mautrix-discord
++}:
++
++buildGoModule rec {
++  pname = "mautrix-discord";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "discord";
++    rev = "v${version}";
++    hash = "sha256-rs7wWlQMc79Vls+cqPPo+lRzYAGye4WcKKz+9EXlEBo=";
++  };
++
++  vendorSha256 = "sha256-ZI1+Tfru2OfnqLnaaiDL08OtSmbMBiRDvkL39+jhhmI=";
++
++  ldflags = [ "-s" "-w" ];
++
++  buildInputs = [ olm ];
++
++  doCheck = false;
++
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = mautrix-discord;
++    };
++  };
++
++  meta = with lib; {
++    description = "A Matrix-Discord puppeting bridge";
++    homepage = "https://github.com/mautrix/discord";
++    changelog = "https://github.com/mautrix/discord/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ MoritzBoehme ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60f45252c1f18..dbe4792bb5588 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9993,6 +9993,8 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openmsx";
--  version = "19.0";
-+  version = "19.1";
+   matrix-hookshot = callPackage ../servers/matrix-synapse/matrix-hookshot { };
  
-   src = fetchFromGitHub {
-     owner = "openMSX";
-     repo = "openMSX";
-     rev = "RELEASE_${builtins.replaceStrings ["."] ["_"] finalAttrs.version}";
--    sha256 = "sha256-NR0+vOUkbyuVWdHLmKEewDDmR1ibi3dtbSq+6RaxrGo=";
-+    sha256 = "sha256-5ULljLmEDGFp32rnrXKLfL6P3ad2STJUNngBuWlRCbc=";
-     fetchSubmodules = true;
-   };
++  mautrix-discord = callPackage ../servers/mautrix-discord { };
++
+   mautrix-facebook = callPackage ../servers/mautrix-facebook { };
  
+   mautrix-googlechat = callPackage ../servers/mautrix-googlechat { };
