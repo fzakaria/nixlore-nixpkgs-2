@@ -1,41 +1,43 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] rpi-imager: add installCheck
-Date: Thu, 31 Aug 2023 21:02:15 +0000
-Message-ID: <252638.patch.0b328f385689@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] rpi-imager: disable telemetry by default
+Date: Thu, 31 Aug 2023 21:02:16 +0000
+Message-ID: <252638.patch.b9cc02584301@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/0b328f385689499dfdf5a14ffc13229a8eeec225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/b9cc02584301ecde82fc69840892ccc99de72e57
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/rpi-imager/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/tools/misc/rpi-imager/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/tools/misc/rpi-imager/default.nix b/pkgs/tools/misc/rpi-imager/default.nix
-index af921b6b789a5..d62c88716905b 100644
+index d62c88716905b..61ca001563f59 100644
 --- a/pkgs/tools/misc/rpi-imager/default.nix
 +++ b/pkgs/tools/misc/rpi-imager/default.nix
-@@ -50,6 +50,18 @@ stdenv.mkDerivation rec {
-     This patch removes the check. */
-   patches = [ ./lsblkCheckFix.patch ];
+@@ -13,6 +13,7 @@
+ , qtquickcontrols2
+ , qtgraphicaleffects
+ , nix-update-script
++, enableTelemetry ? false
+ }:
  
-+  doInstallCheck = true;
+ stdenv.mkDerivation rec {
+@@ -32,6 +33,12 @@ stdenv.mkDerivation rec {
+     wrapQtAppsHook
+   ];
+ 
++  # Disable telemetry and update check.
++  cmakeFlags = lib.optionals (!enableTelemetry) [
++    "-DENABLE_CHECK_VERSION=OFF"
++    "-DENABLE_TELEMETRY=OFF"
++  ];
 +
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    # Without this, the tests fail because they cannot create the QT Window
-+    export QT_QPA_PLATFORM=offscreen
-+    $out/bin/rpi-imager --version
-+
-+    runHook postInstallCheck
-+  '';
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+   buildInputs = [
+     curl
+     libarchive
