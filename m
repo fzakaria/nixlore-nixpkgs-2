@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] phrase-cli: 2.8.4 -> 2.11.0
-Date: Thu, 31 Aug 2023 21:01:43 +0000
-Message-ID: <252638.patch.32b325e64b02@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] wgo: 0.5.1 -> 0.5.3
+Date: Thu, 31 Aug 2023 21:01:44 +0000
+Message-ID: <252638.patch.7fb143b65ae2@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/32b325e64b02ac2142ffb40e2339335222b51f72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/7fb143b65ae2b190215f3bb59669ea843259f036
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/phrase-cli/default.nix | 6 +++---
+ pkgs/development/tools/wgo/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/phrase-cli/default.nix b/pkgs/tools/misc/phrase-cli/default.nix
-index a4eba4aaf0a40..3de9148c98ab5 100644
---- a/pkgs/tools/misc/phrase-cli/default.nix
-+++ b/pkgs/tools/misc/phrase-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/wgo/default.nix b/pkgs/development/tools/wgo/default.nix
+index bcd8cb7a00444..0213dfcf77956 100644
+--- a/pkgs/development/tools/wgo/default.nix
++++ b/pkgs/development/tools/wgo/default.nix
+@@ -5,7 +5,7 @@
  
- buildGoModule rec {
-   pname = "phrase-cli";
--  version = "2.8.4";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = version;
--    sha256 = "sha256-tYpn93PSvO9g31soDOW0+gOBaypMUlx9Xfo0H3ftJQk=";
-+    sha256 = "sha256-8LhXsrO0sXMu7cXNoLafwNgCO99zGcQBYcCmqJfM2KY=";
+ let
+   pname = "wgo";
+-  version = "0.5.1";
++  version = "0.5.3";
+ in
+ buildGoModule {
+   inherit pname version;
+@@ -14,10 +14,10 @@ buildGoModule {
+     owner = "bokwoon95";
+     repo = "wgo";
+     rev = "v${version}";
+-    hash = "sha256-kfa3Lm2oJomhoHbtSPLylRr+BFGV/y7xqSIv3xHHg3Q=";
++    hash = "sha256-Uny5FiMox0oIaJ+WE7p3kw4guSzktEF+WzuxjgFXh2I=";
    };
  
--  vendorHash = "sha256-SooYBVXcll8QciK8J68wUAsAH6kN+lWlmPS8h0Hw4e0=";
-+  vendorHash = "sha256-lbJetTERQKnDKmM1VqRWU0OjZPm+bfeQ9ZThs/TzxIU=";
+-  vendorHash = "sha256-jxyO3MGrC+y/jJuwur/+tLIsbxGnT57ZXYzaf1lCv7A=";
++  vendorHash = "sha256-w6UJxZToHbbQmuXkyqFzyssFcE+7uVNqOuIF/XKdEsU=";
  
-   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
+   ldflags = [ "-s" "-w" ];
  
