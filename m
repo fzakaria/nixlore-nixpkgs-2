@@ -1,40 +1,36 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "Kiran Ostrolenk" <kiran@ostrolenk.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] metals: 1.0.0 -> 1.0.1
-Date: Thu, 31 Aug 2023 21:01:58 +0000
-Message-ID: <252638.patch.522585bb4231@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] maintainers: update CardboardTurkey's email and key
+Date: Thu, 31 Aug 2023 21:01:59 +0000
+Message-ID: <252638.patch.311d66d37d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/522585bb42318720f2e93d5c8970209d72d05c52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/311d66d37d8df8ff8056d098c2bc4cceb91dfb81
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/language-servers/metals/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/language-servers/metals/default.nix b/pkgs/development/tools/language-servers/metals/default.nix
-index 10ff9bfd4b86c..df78ed497d2f3 100644
---- a/pkgs/development/tools/language-servers/metals/default.nix
-+++ b/pkgs/development/tools/language-servers/metals/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metals";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   deps = stdenv.mkDerivation {
-     name = "${pname}-deps-${version}";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     '';
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-futBxdMEJN0UdDvlk5FLUUmcG7r7P7D81IhbC2oYn5s=";
-+    outputHash = "sha256-AamUE6mr9fwjbDndQtzO2Yscu2T6zUW/DiXMYwv35YE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b89f1c5661346..05ff4b9617fbc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2732,9 +2732,12 @@
    };
- 
-   nativeBuildInputs = [ makeWrapper setJavaClassPath ];
+   CardboardTurkey = {
+     name = "Kiran Ostrolenk";
+-    email = "kostrolenk@gmail.com";
++    email = "kiran@ostrolenk.co.uk";
+     github = "CardboardTurkey";
+     githubId = 34030186;
++    keys = [{
++      fingerprint = "8BC7 74E4 A2EC 7507 3B61  A647 0BBB 1C8B 1C36 39EE";
++    }];
+   };
+   carlosdagos = {
+     email = "m@cdagostino.io";
