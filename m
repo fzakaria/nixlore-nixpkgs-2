@@ -1,41 +1,41 @@
-From: "Babeuh" <babeuh@rlglr.fr>
+From: "Janik H" <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] multiviewer-for-f1: 1.26.2 -> 1.26.4
-Date: Thu, 31 Aug 2023 21:01:51 +0000
-Message-ID: <252638.patch.ba55bb520585@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] containerlab: 0.44.2 -> 0.44.3
+Date: Thu, 31 Aug 2023 21:01:52 +0000
+Message-ID: <252638.patch.628935356d54@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/ba55bb52058512eb1cb0050cbff244fd679fb3ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/628935356d5423df3ead063be6757ba3d8dae1a7
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/multiviewer-for-f1/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/srl-labs/containerlab/compare/v0.44.2...v0.44.3
 
-diff --git a/pkgs/applications/video/multiviewer-for-f1/default.nix b/pkgs/applications/video/multiviewer-for-f1/default.nix
-index 7a51720ec5d85..5dd929fcbaa53 100644
---- a/pkgs/applications/video/multiviewer-for-f1/default.nix
-+++ b/pkgs/applications/video/multiviewer-for-f1/default.nix
-@@ -23,15 +23,15 @@
- , xorg
- }:
- let
--  id = "123219506";
-+  id = "123365359";
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "multiviewer-for-f1";
--  version = "1.26.2";
-+  version = "1.26.4";
+Changelog: https://github.com/srl-labs/containerlab/releases/tag/v0.44.3
+---
+ pkgs/tools/networking/containerlab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/containerlab/default.nix b/pkgs/tools/networking/containerlab/default.nix
+index 51879351fd818..ca9b54c5135a9 100644
+--- a/pkgs/tools/networking/containerlab/default.nix
++++ b/pkgs/tools/networking/containerlab/default.nix
+@@ -6,13 +6,13 @@
  
-   src = fetchurl {
-     url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
--    sha256 = "sha256-nibPVqc4B3PHF/3wR5FsYZGVkkReQjy+4glfdnBysSU=";
-+    sha256 = "sha256-VKpEE1o24Wc4IOagIC62kzPf7nCkgAWsXbeOQXNN4O4=";
+ buildGoModule rec {
+   pname = "containerlab";
+-  version = "0.44.2";
++  version = "0.44.3";
+ 
+   src = fetchFromGitHub {
+     owner = "srl-labs";
+     repo = "containerlab";
+     rev = "v${version}";
+-    hash = "sha256-W05FPyBAKnndrELXytrXzpfTcEtq3Q2RDvOQkKMpvwI=";
++    hash = "sha256-USQULAT1T40eyQHpU3YIdwl2PDG1IHm9ferXKsNVyLg=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ installShellFiles ];
