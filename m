@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.generators: add toTOML
-Date: Wed, 30 Aug 2023 12:13:21 +0000
-Message-ID: <243390.c1699050011@nixpkgs.nixlore.dev>
-In-Reply-To: <243390@nixpkgs.nixlore.dev>
-References: <243390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arandr: 0.1.10 -> 0.1.11
+Date: Thu, 31 Aug 2023 16:26:55 +0000
+Message-ID: <243463.c1701370358@nixpkgs.nixlore.dev>
+In-Reply-To: <243463@nixpkgs.nixlore.dev>
+References: <243463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243390#issuecomment-1699050011
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243463#issuecomment-1701370358
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil Awesome, thanks! I'll update the tests in HM and reference that PR.
+Looks good, but the commits don't follow the convention in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md and don't seem to be associated with your github account -- maybe check that your git identity email address is associated with your github account :)
