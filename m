@@ -1,15 +1,19 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/docs: add a ctags script for nixos options
-Date: Tue, 29 Aug 2023 07:26:41 +0000
-Message-ID: <208173.closed.1693294001@nixpkgs.nixlore.dev>
-In-Reply-To: <208173@nixpkgs.nixlore.dev>
-References: <208173@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: remove overuses of `with lib;`
+Date: Thu, 31 Aug 2023 05:37:31 +0000
+Message-ID: <208242.c1700396671@nixpkgs.nixlore.dev>
+In-Reply-To: <208242@nixpkgs.nixlore.dev>
+References: <208242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208173
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/208242#issuecomment-1700396671
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I am not happy with such uses because it is easy to extrapolate them. with should be regarded as an exception and not a rule.
+
+Then the nixpkgs manual itself should be changed; as it is, it liberally uses `meta = with lib;` - see https://nixos.org/manual/nixpkgs/unstable/#chap-meta.
+
+The nix.dev antipatterns guide warns against using `with` at the top of a Nix file - a reasonable suggestion, but does not mention anything about using `with` in the very predictable/standardised spot of only in `meta`.
