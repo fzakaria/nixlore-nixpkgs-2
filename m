@@ -1,18 +1,15 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: get_iplayer (and possibly other Perl programs) does not start on Mac OS, due to long shebang line
-Date: Tue, 29 Aug 2023 21:00:49 +0000
-Message-ID: <212080.c1698138445@nixpkgs.nixlore.dev>
-In-Reply-To: <212080@nixpkgs.nixlore.dev>
-References: <212080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completions: avoid collision with trashy
+Date: Thu, 31 Aug 2023 01:06:24 +0000
+Message-ID: <212522.c1700150227@nixpkgs.nixlore.dev>
+In-Reply-To: <212522@nixpkgs.nixlore.dev>
+References: <212522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/212080#issuecomment-1698138445
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/212522#issuecomment-1700150227
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A stupid workaround for this is
-```sh
-perl $(nix-build '<nixpkgs>' -A get_iplayer --no-out-link)/bin/.get_iplayer-wrapped <args...>
-```
+A new release is published. Let us make a pr to update.
