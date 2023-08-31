@@ -1,40 +1,41 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Babeuh" <babeuh@rlglr.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] reg: use sri hash
-Date: Thu, 31 Aug 2023 21:01:50 +0000
-Message-ID: <252638.patch.3f0f035b4a58@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] multiviewer-for-f1: 1.26.2 -> 1.26.4
+Date: Thu, 31 Aug 2023 21:01:51 +0000
+Message-ID: <252638.patch.ba55bb520585@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/3f0f035b4a58a53c6c43e0039cbe6a6a543d32c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/ba55bb52058512eb1cb0050cbff244fd679fb3ea
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/virtualization/reg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/multiviewer-for-f1/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/virtualization/reg/default.nix b/pkgs/tools/virtualization/reg/default.nix
-index eaa937f6f3265..84aecc3ff671d 100644
---- a/pkgs/tools/virtualization/reg/default.nix
-+++ b/pkgs/tools/virtualization/reg/default.nix
-@@ -12,7 +12,7 @@ buildGoModule rec {
-     owner = "genuinetools";
-     repo = "reg";
-     rev = "v${version}";
--    sha256 = "1jlza1czfssssi3y9zi6kr8k9msfa7vp215ibhwbz4h97av5xw5m";
-+    hash = "sha256-tfBetjoJkr84XLEEcfdRTtc0UZ4m/uRH1Fpr91lQn8o=";
+diff --git a/pkgs/applications/video/multiviewer-for-f1/default.nix b/pkgs/applications/video/multiviewer-for-f1/default.nix
+index 7a51720ec5d85..5dd929fcbaa53 100644
+--- a/pkgs/applications/video/multiviewer-for-f1/default.nix
++++ b/pkgs/applications/video/multiviewer-for-f1/default.nix
+@@ -23,15 +23,15 @@
+ , xorg
+ }:
+ let
+-  id = "123219506";
++  id = "123365359";
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "multiviewer-for-f1";
+-  version = "1.26.2";
++  version = "1.26.4";
+ 
+   src = fetchurl {
+     url = "https://releases.multiviewer.dev/download/${id}/multiviewer-for-f1_${version}_amd64.deb";
+-    sha256 = "sha256-nibPVqc4B3PHF/3wR5FsYZGVkkReQjy+4glfdnBysSU=";
++    sha256 = "sha256-VKpEE1o24Wc4IOagIC62kzPf7nCkgAWsXbeOQXNN4O4=";
    };
  
-   patches = [
-@@ -29,7 +29,7 @@ buildGoModule rec {
-     })
-   ];
- 
--  vendorSha256 = null;
-+  vendorHash = null;
-   doCheck = false;
- 
-   meta = with lib; {
+   nativeBuildInputs = [
