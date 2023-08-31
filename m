@@ -1,40 +1,46 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "Alexandre Esteves" <alexandre.fmp.esteves@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] tautulli: 2.12.5 -> 2.13.1
-Date: Thu, 31 Aug 2023 21:02:03 +0000
-Message-ID: <252638.patch.2271ceee9517@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] ispc: 1.20.0 -> 1.21.0
+Date: Thu, 31 Aug 2023 21:02:04 +0000
+Message-ID: <252638.patch.001ab4ad0cb1@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/2271ceee95178b95ee2b832b631cf04a6f5bbbfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/001ab4ad0cb19734599318ed45f372917d0fa406
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tautulli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ispc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index 10f92e38a0411..3872b7783529e 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/compilers/ispc/default.nix b/pkgs/development/compilers/ispc/default.nix
+index 4137847f47db6..606d77c1737ff 100644
+--- a/pkgs/development/compilers/ispc/default.nix
++++ b/pkgs/development/compilers/ispc/default.nix
+@@ -6,13 +6,13 @@
  
- buildPythonApplication rec {
-   pname = "Tautulli";
--  version = "2.12.5";
-+  version = "2.13.1";
-   format = "other";
+ stdenv.mkDerivation rec {
+   pname   = "ispc";
+-  version = "1.20.0";
++  version = "1.21.0";
  
-   pythonPath = [ setuptools ];
-@@ -12,7 +12,7 @@ buildPythonApplication rec {
-     owner = "Tautulli";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ruCTmLmAsDzrNUZAeu0NjgPZRG1ZEOFUdprMvO6ZWbc=";
-+    sha256 = "sha256-+uVBvtwMJRqPWJKQ0Tn9wLiuR02Btsbxd9+rl9tAlgg=";
+   src = fetchFromGitHub {
+     owner  = pname;
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "sha256:06wgvfbc6nh5c7yili47h2gzl0ykcwnvyizy499kb6gsplflf9gh";
++    sha256 = "sha256:029rlkh7vh8hxg8ygpspxb9hvw5q97m460zbxwb7xnx1jnq8msh4";
    };
  
-   installPhase = ''
+   nativeBuildInputs = [ cmake which m4 bison flex python3 llvmPackages.libllvm.dev tbb ] ++ lib.lists.optionals stdenv.isDarwin [ xcode ];
+@@ -71,6 +71,6 @@ stdenv.mkDerivation rec {
+     description = "Intel 'Single Program, Multiple Data' Compiler, a vectorised language";
+     license     = licenses.bsd3;
+     platforms   = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ]; # TODO: buildable on more platforms?
+-    maintainers = with maintainers; [ aristid thoughtpolice athas ];
++    maintainers = with maintainers; [ aristid thoughtpolice athas alexfmpe ];
+   };
+ }
