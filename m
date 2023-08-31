@@ -1,40 +1,38 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: wayland support
-Date: Thu, 31 Aug 2023 20:03:43 +0000
-Message-ID: <252632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: wayland support
+Date: Thu, 31 Aug 2023 20:03:44 +0000
+Message-ID: <252632.patch.9c6b83001df2@nixpkgs.nixlore.dev>
+In-Reply-To: <252632@nixpkgs.nixlore.dev>
+References: <252632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252632/commits/9c6b83001df255b402638fc3f49f961b9b3ac267
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds wayland support to anytype.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252632
-base-commit: 5d2328ebb262d9fc3e928ecda428570705787166
+ pkgs/applications/misc/anytype/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
+index 090d1d5dca6b0..c7cfbe53d2de1 100644
+--- a/pkgs/applications/misc/anytype/default.nix
++++ b/pkgs/applications/misc/anytype/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, appimageTools }:
++{ lib, fetchurl, appimageTools, makeWrapper }:
+ 
+ let
+   pname = "anytype";
+@@ -20,6 +20,9 @@ appimageTools.wrapType2 {
+ 
+   extraInstallCommands = ''
+     mv $out/bin/${name} $out/bin/${pname}
++    source "${makeWrapper}/nix-support/setup-hook"
++    wrapProgram $out/bin/${pname} \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+     install -m 444 -D ${appimageContents}/anytype.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/anytype.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'
