@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python310Packages.oci: 2.110.2 -> 2.111.0
-Date: Thu, 31 Aug 2023 21:02:52 +0000
-Message-ID: <252638.patch.63ae5129a2bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] moar: 1.15.4 -> 1.16.0
+Date: Thu, 31 Aug 2023 21:02:53 +0000
+Message-ID: <252638.patch.5f3f63922cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/63ae5129a2bc722b7dcbcffc3e8cd76217a4c966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/5f3f63922cc55d896959639671ae5ed4ef9a54c7
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oci/default.nix | 4 ++--
+ pkgs/tools/misc/moar/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index 2cf9223978bdd..13f5819a6ef34 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
+index 4f6e7671878d3..7c163859dfdb8 100644
+--- a/pkgs/tools/misc/moar/default.nix
++++ b/pkgs/tools/misc/moar/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.110.2";
-+  version = "2.111.0";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "moar";
+-  version = "1.15.4";
++  version = "1.16.0";
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4+qP/eCd3xy0Q3Nrwbj2VpyNWqiKL82nrX7Od0yHToo=";
-+    hash = "sha256-7lkxk/oFb5DPH3LcOJLJByMaf4xQB8L6FLKrXOn+HsM=";
+   src = fetchFromGitHub {
+     owner = "walles";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-jZ5CqTs38WotATYyptje3oVszD5ztHbAFRzUMchyK+U=";
++    hash = "sha256-m3IG5xZITh+iAE233NFMI+25VRt6GvK694oVd1wU5jA=";
    };
  
-   pythonRelaxDeps = [
+   vendorHash = "sha256-aFCv6VxHD1bOLhCHXhy4ubik8Z9uvU6AeqcMqIZI2Oo=";
