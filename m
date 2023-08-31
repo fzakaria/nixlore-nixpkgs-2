@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CuboCore.corepad: 4.4.0 -> 4.5.0
-Date: Thu, 31 Aug 2023 10:39:38 +0000
-Message-ID: <252538.patch.9b19b9b65479@nixpkgs.nixlore.dev>
-In-Reply-To: <252538@nixpkgs.nixlore.dev>
-References: <252538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swc: 0.91.19 -> 0.91.67
+Date: Thu, 31 Aug 2023 10:42:04 +0000
+Message-ID: <252534.c1700798175@nixpkgs.nixlore.dev>
+In-Reply-To: <252534@nixpkgs.nixlore.dev>
+References: <252534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252538/commits/9b19b9b654790bd6bb0f287ad5449123c88d72d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252534#issuecomment-1700798175
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cubocore-packages/corepad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 252534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/cubocore-packages/corepad/default.nix b/pkgs/applications/misc/cubocore-packages/corepad/default.nix
-index d1856445ab3c1..be9b8597235b6 100644
---- a/pkgs/applications/misc/cubocore-packages/corepad/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/corepad/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "corepad";
--  version = "4.4.0";
-+  version = "4.5.0";
- 
-   src = fetchFromGitLab {
-     owner = "cubocore/coreapps";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-MZdEdGfCaQp5DuDDYRNXi37O+O/aRS8XgAN0Jma/J3k=";
-+    sha256 = "sha256-qiw6P+I9iAcFcBWiMKAzyxM6waXx/2TPVQHLcLjAnoY=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- swc
