@@ -1,36 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] gretl: 2023a -> 2023b
-Date: Thu, 31 Aug 2023 22:00:34 +0000
-Message-ID: <252643.patch.3aa19ca341b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gretl: reformat files using `nixpkgs-fmt`
+Date: Thu, 31 Aug 2023 22:00:35 +0000
+Message-ID: <252643.patch.b8dcdcc45aa3@nixpkgs.nixlore.dev>
 In-Reply-To: <252643@nixpkgs.nixlore.dev>
 References: <252643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252643/commits/3aa19ca341b3deea3aa756cd72f2a82a67682fa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252643/commits/b8dcdcc45aa39a1e5587b80930cd17ef15f3424b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/gretl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../science/math/gretl/default.nix            | 35 ++++++++++++++-----
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/science/math/gretl/default.nix b/pkgs/applications/science/math/gretl/default.nix
-index 64e2b9f913139..23abe67354e74 100644
+index 23abe67354e74..16a4d71e051fb 100644
 --- a/pkgs/applications/science/math/gretl/default.nix
 +++ b/pkgs/applications/science/math/gretl/default.nix
-@@ -3,11 +3,11 @@
+@@ -1,5 +1,20 @@
+-{ lib, stdenv, fetchurl, curl, fftw, gmp, gnuplot, gtk3, gtksourceview3, json-glib
+-, lapack, libxml2, mpfr, openblas, pkg-config, readline }:
++{ lib
++, stdenv
++, fetchurl
++, curl
++, fftw
++, gmp
++, gnuplot
++, gtk3
++, gtksourceview3
++, json-glib
++, lapack
++, libxml2
++, mpfr
++, openblas
++, readline
++, pkg-config
++}:
  
  stdenv.mkDerivation rec {
    pname = "gretl";
--  version = "2023a";
-+  version = "2023b";
+@@ -7,7 +22,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "mirror://sourceforge/gretl/${pname}-${version}.tar.xz";
--    sha256 = "sha256-T1UwQhw/Tr/juYqVJBkst2LRBCIXPLvVd0N+QCJcVtM=";
-+    sha256 = "sha256-Hf025JjFxde43TN/1m9PeA1uHqxKTZMI8+1qf3XJLGs=";
+-    sha256 = "sha256-Hf025JjFxde43TN/1m9PeA1uHqxKTZMI8+1qf3XJLGs=";
++    hash = "sha256-Hf025JjFxde43TN/1m9PeA1uHqxKTZMI8+1qf3XJLGs=";
    };
  
    buildInputs = [
+@@ -25,7 +40,9 @@ stdenv.mkDerivation rec {
+     readline
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++  ];
+ 
+   enableParallelBuilding = true;
+   # Missing install depends:
+@@ -33,15 +50,15 @@ stdenv.mkDerivation rec {
+   #  make[1]: *** [Makefile:73: install_datafiles] Error 1
+   enableParallelInstalling = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A software package for econometric analysis";
++    homepage = "https://gretl.sourceforge.net";
++    license = lib.licenses.gpl3;
+     longDescription = ''
+       gretl is a cross-platform software package for econometric analysis,
+       written in the C programming language.
+     '';
+-    homepage = "https://gretl.sourceforge.net";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ dmrauh ];
+-    platforms = with platforms; all;
++    maintainers = with lib.maintainers; [ dmrauh ];
++    platforms = lib.platforms.all;
+   };
+ }
