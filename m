@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: 12.5.2 -> 12.5.3
-Date: Thu, 31 Aug 2023 08:50:42 +0000
-Message-ID: <252316.c1700627425@nixpkgs.nixlore.dev>
-In-Reply-To: <252316@nixpkgs.nixlore.dev>
-References: <252316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balena-cli: 16.7.6 -> 17.0.0; Build from source
+Date: Thu, 31 Aug 2023 09:34:08 +0000
+Message-ID: <252281.c1700696731@nixpkgs.nixlore.dev>
+In-Reply-To: <252281@nixpkgs.nixlore.dev>
+References: <252281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252316#issuecomment-1700627425
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252281#issuecomment-1700696731
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+We've reached some progress!
+```
+../src/darwin/REDiskList.h:21:9: fatal error: 'Foundation/Foundation.h' file not found
+npm ERR! #import <Foundation/Foundation.h>
+npm ERR!         ^~~~~~~~~~~~~~~~~~~~~~~~~
+npm ERR! 1 error generated.
+```
+I pushed another fix attempt. Perhaps more Darwin specific `buildInputs` will be needed now. Naturally it will be much easier with 1st hand access to a Darwin machine. Until then:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1082
+@ofborg build balena-cli
