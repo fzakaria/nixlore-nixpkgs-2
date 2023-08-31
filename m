@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: postgresql12Packages.repmgr
-Date: Wed, 30 Aug 2023 12:02:13 +0000
-Message-ID: <248935.closed.1693396933@nixpkgs.nixlore.dev>
-In-Reply-To: <248935@nixpkgs.nixlore.dev>
-References: <248935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blackbox-terminal: support sixel
+Date: Thu, 31 Aug 2023 06:48:44 +0000
+Message-ID: <248682.c1700460162@nixpkgs.nixlore.dev>
+In-Reply-To: <248682@nixpkgs.nixlore.dev>
+References: <248682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248935
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248682#issuecomment-1700460162
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1080
