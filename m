@@ -1,15 +1,17 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: build on LLVM 14
-Date: Thu, 31 Aug 2023 17:50:35 +0000
-Message-ID: <252244.c1701503228@nixpkgs.nixlore.dev>
-In-Reply-To: <252244@nixpkgs.nixlore.dev>
-References: <252244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.5.2 -> 12.5.3
+Date: Thu, 31 Aug 2023 18:10:54 +0000
+Message-ID: <252211.r1605392469@nixpkgs.nixlore.dev>
+In-Reply-To: <252211@nixpkgs.nixlore.dev>
+References: <252211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252244#issuecomment-1701503228
-X-GitHub-Login: tnytown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252211#pullrequestreview-1605392469
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, it's because the `env.NIX_CFLAGS_COMPILE` definition overwrites the `env = { ... }` through the merge.
+Approved.
+
+Reviewed-by: joachifm <joachifm@users.noreply.github.com>
