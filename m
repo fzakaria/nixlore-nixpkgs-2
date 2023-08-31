@@ -1,44 +1,47 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k6: 0.45.1 -> 0.46.0
-Date: Thu, 31 Aug 2023 03:19:32 +0000
-Message-ID: <252486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k6: 0.45.1 -> 0.46.0
+Date: Thu, 31 Aug 2023 03:19:33 +0000
+Message-ID: <252486.patch.91bc672ca18a@nixpkgs.nixlore.dev>
+In-Reply-To: <252486@nixpkgs.nixlore.dev>
+References: <252486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252486/commits/91bc672ca18ab31d39a44a1868d8a68d82982085
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/grafana/k6/releases/tag/v0.46.0
-
-diff: https://github.com/grafana/k6/compare/v0.45.1...v0.46.0
-
-added myself as a maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+k6: added kashw2 maintainer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252486
-base-commit: 45e71bfb9d7ef5792a9b7e4476a54c54210bd736
+ pkgs/development/tools/k6/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/k6/default.nix b/pkgs/development/tools/k6/default.nix
+index 5c45cfc29a74a..6f00c9d93269a 100644
+--- a/pkgs/development/tools/k6/default.nix
++++ b/pkgs/development/tools/k6/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "k6";
+-  version = "0.45.1";
++  version = "0.46.0";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-TeZ4nAU5SorIrGeQ1zM8YWcDWPt3F2rhPLoKx2Vvl+Q=";
++    sha256 = "sha256-4ucnq/FTvdDpzf1RWRY+U5A+BCaaQWMTEaZtmU0JD90=";
+   };
+ 
+   subPackages = [ "./" ];
+@@ -34,6 +34,6 @@ buildGoModule rec {
+     homepage = "https://k6.io/";
+     changelog = "https://github.com/grafana/k6/releases/tag/v${version}";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ offline bryanasdev000 ];
++    maintainers = with maintainers; [ offline bryanasdev000 kashw2 ];
+   };
+ }
