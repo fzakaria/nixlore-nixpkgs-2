@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Doppler Terraform provider
-Date: Thu, 31 Aug 2023 22:38:30 +0000
-Message-ID: <250556.merged.1693521510@nixpkgs.nixlore.dev>
-In-Reply-To: <250556@nixpkgs.nixlore.dev>
-References: <250556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-scarlett-gui: add alsa-utils to PATH
+Date: Thu, 31 Aug 2023 23:06:56 +0000
+Message-ID: <250825.c1701892852@nixpkgs.nixlore.dev>
+In-Reply-To: <250825@nixpkgs.nixlore.dev>
+References: <250825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250556
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250825#issuecomment-1701892852
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ddac5f5e2eb6b15173a5f4ce7054aeb216cdd9a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1083
