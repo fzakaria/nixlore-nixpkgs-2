@@ -1,43 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python311Packages.pysigma-backend-opensearch: 1.0.0 -> 1.0.1
-Date: Thu, 31 Aug 2023 07:34:22 +0000
-Message-ID: <252511.patch.76e826d0b17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python311Packages.pysigma-backend-splunk: 1.0.2 -> 1.0.3
+Date: Thu, 31 Aug 2023 07:34:23 +0000
+Message-ID: <252511.patch.153f0fd87f0b@nixpkgs.nixlore.dev>
 In-Reply-To: <252511@nixpkgs.nixlore.dev>
 References: <252511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252511/commits/76e826d0b17ad44be3b90f3ea94605959787cffd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252511/commits/153f0fd87f0bee2d7e26c1fcc067aa62f3f5df26
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SigmaHQ/pySigma-backend-opensearch/compare/refs/tags/v1.0.0...v1.0.1
-
-Changelog: https://github.com/SigmaHQ/pySigma-backend-opensearch/releases/tag/v1.0.1
+Diff: https://github.com/SigmaHQ/pySigma-backend-splunk/compare/refs/tags/v1.0.2...v1.0.3
 ---
- .../python-modules/pysigma-backend-opensearch/default.nix     | 4 ++--
+ .../python-modules/pysigma-backend-splunk/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-index 2252d619d0308..3fdfd2bfdd6dc 100644
---- a/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-opensearch/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
+index 7fcd0092a7d45..bf939afd646c9 100644
+--- a/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-splunk/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "pysigma-backend-opensearch";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "pysigma-backend-splunk";
+-  version = "1.0.2";
++  version = "1.0.3";
    format = "pyproject";
  
    disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "SigmaHQ";
-     repo = "pySigma-backend-opensearch";
+     repo = "pySigma-backend-splunk";
      rev = "refs/tags/v${version}";
--    hash = "sha256-erqKAtTNMQQy/zUkpOd0LoQT2MY2mgz5yGuSQJ0QTjI=";
-+    hash = "sha256-g3kGaNq07yMu3mnRDeZB3Ck8wwzK3HcOIzkl36cNOs8=";
+-    hash = "sha256-SWD3Jw1wehWLvWkLA7rotweExYCrabq7men22D0zN5w=";
++    hash = "sha256-ZDRHCzNLwBx8cugNVSkk7lZhE7MzariX0OS4pHv0f1s=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
