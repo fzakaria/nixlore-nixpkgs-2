@@ -1,39 +1,18 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsebcli: 3.20.7 -> 3.20.9
-Date: Thu, 31 Aug 2023 20:12:15 +0000
-Message-ID: <252634.patch.c9766c533506@nixpkgs.nixlore.dev>
-In-Reply-To: <252634@nixpkgs.nixlore.dev>
-References: <252634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dorion: init at 1.0.1
+Date: Thu, 31 Aug 2023 20:13:32 +0000
+Message-ID: <252627.c1701719014@nixpkgs.nixlore.dev>
+In-Reply-To: <252627@nixpkgs.nixlore.dev>
+References: <252627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252634/commits/c9766c533506b94294bbdd34fa96df0001c4f986
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252627#issuecomment-1701719014
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/awsebcli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
-index 73d3157c4cf28..64d5022c2de8c 100644
---- a/pkgs/tools/virtualization/awsebcli/default.nix
-+++ b/pkgs/tools/virtualization/awsebcli/default.nix
-@@ -23,14 +23,14 @@ let
- in
- with localPython.pkgs; buildPythonApplication rec {
-   pname = "awsebcli";
--  version = "3.20.7";
-+  version = "3.20.9";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-elastic-beanstalk-cli";
-     rev = "refs/tags/${version}";
--    hash = "sha256-DxjoEkFnY4aSfxVKPpnJLmnjLtZnlM74XXd0K8mcdoY=";
-+    hash = "sha256-tnBDEeR+SCHb9UT3pTO7ISm4TVICvVfrV5cfz/60YQY=";
-   };
- 
-   postPatch = ''
+Seems to need this on Nvidia, not sure doesn't work for me:
+```
+export WEBKIT_DISABLE_COMPOSITING_MODE=1
+```
