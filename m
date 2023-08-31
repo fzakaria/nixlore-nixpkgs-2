@@ -1,49 +1,40 @@
-From: "Sagi Sarussi" <39622904+tuxiqae@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/45] nixos/kanidm: fix broken doc links
-Date: Thu, 31 Aug 2023 13:42:47 +0000
-Message-ID: <252574.patch.f3cf8b679b13@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/45] python310Packages.mashumaro: 3.9 -> 3.9.1
+Date: Thu, 31 Aug 2023 13:42:48 +0000
+Message-ID: <252574.patch.843cdb6f18c3@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/f3cf8b679b13adc28b12488850c6b3fa87832258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/843cdb6f18c3445229c69425c2acbad8c355d86f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/security/kanidm.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mashumaro/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
-index d8a99dee59f44..6f4d1dc382ab8 100644
---- a/nixos/modules/services/security/kanidm.nix
-+++ b/nixos/modules/services/security/kanidm.nix
-@@ -137,7 +137,7 @@ in
-       default = { };
-       description = lib.mdDoc ''
-         Settings for Kanidm, see
--        [the documentation](https://github.com/kanidm/kanidm/blob/master/kanidm_book/src/server_configuration.md)
-+        [the documentation](https://kanidm.github.io/kanidm/stable/server_configuration.html)
-         and [example configuration](https://github.com/kanidm/kanidm/blob/master/examples/server.toml)
-         for possible values.
-       '';
-@@ -155,7 +155,7 @@ in
-       };
-       description = lib.mdDoc ''
-         Configure Kanidm clients, needed for the PAM daemon. See
--        [the documentation](https://github.com/kanidm/kanidm/blob/master/kanidm_book/src/client_tools.md#kanidm-configuration)
-+        [the documentation](https://kanidm.github.io/kanidm/stable/client_tools.html#kanidm-configuration)
-         and [example configuration](https://github.com/kanidm/kanidm/blob/master/examples/config)
-         for possible values.
-       '';
-@@ -173,7 +173,7 @@ in
-       };
-       description = lib.mdDoc ''
-         Configure Kanidm unix daemon.
--        See [the documentation](https://github.com/kanidm/kanidm/blob/master/kanidm_book/src/pam_and_nsswitch.md#the-unix-daemon)
-+        See [the documentation](https://kanidm.github.io/kanidm/stable/integrations/pam_and_nsswitch.html#the-unix-daemon)
-         and [example configuration](https://github.com/kanidm/kanidm/blob/master/examples/unixd)
-         for possible values.
-       '';
+diff --git a/pkgs/development/python-modules/mashumaro/default.nix b/pkgs/development/python-modules/mashumaro/default.nix
+index 13bee5c38958b..97eeb09d7b8a8 100644
+--- a/pkgs/development/python-modules/mashumaro/default.nix
++++ b/pkgs/development/python-modules/mashumaro/default.nix
+@@ -17,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mashumaro";
+-  version = "3.9";
++  version = "3.9.1";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
+ 
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "Fatal1ty";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-oH44poFVnoM831dJuA9KcHCsuW6gh5B2EHrnKwza6A4=";
++    hash = "sha256-VDB6313lvKuLJFOnuzEaiiRLUBOvbdjfowgl3nvG8Y0=";
+   };
+ 
+   nativeBuildInputs = [
