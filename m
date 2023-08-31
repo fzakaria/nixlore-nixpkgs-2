@@ -1,49 +1,40 @@
-From: "JB Gosselin" <1536838+jbgosselin@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.twisted: fix tests on Darwin
-Date: Thu, 31 Aug 2023 17:13:52 +0000
-Message-ID: <252604.patch.aaaa44d12965@nixpkgs.nixlore.dev>
-In-Reply-To: <252604@nixpkgs.nixlore.dev>
-References: <252604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Linux kernel updates 2023-08-30
+Date: Thu, 31 Aug 2023 17:15:20 +0000
+Message-ID: <252605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252604/commits/aaaa44d12965c0b209e8e5e10682dbca2f87e563
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252605
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/twisted/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 582a9e0f56364..7fe0bbdb83309 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -140,14 +140,9 @@ buildPythonPackage rec {
-     # twisted.python.runtime.platform.supportsINotify() == False
-     substituteInPlace src/twisted/python/_inotify.py --replace \
-       "ctypes.util.find_library(\"c\")" "'${stdenv.cc.libc}/lib/libc.so.6'"
--  '' + lib.optionalString (stdenv.isAarch64 && stdenv.isDarwin) ''
--    echo 'AbortConnectionTests_AsyncioSelectorReactorTests.test_fullWriteBufferAfterByteExchange.skip = "Timeout after 120 seconds"' >> src/twisted/internet/test/test_tcp.py
--    echo 'AbortConnectionTests_AsyncioSelectorReactorTests.test_resumeProducingAbort.skip = "Timeout after 120 seconds"' >> src/twisted/internet/test/test_tcp.py
--
--    echo 'PosixReactorBaseTests.test_removeAllSkipsInternalReaders.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
--    echo 'PosixReactorBaseTests.test_wakerIsInternalReader.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
--
--    echo 'TCPPortTests.test_connectionLostFailed.skip = "Fails due to unclosed event loop"' >> src/twisted/internet/test/test_posixbase.py
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    echo 'ProcessTestsBuilder_AsyncioSelectorReactorTests.test_openFileDescriptors.skip = "invalid syntax"'>> src/twisted/internet/test/test_process.py
-+    echo 'ProcessTestsBuilder_SelectReactorTests.test_openFileDescriptors.skip = "invalid syntax"'>> src/twisted/internet/test/test_process.py
-   '';
- 
-   # Generate Twisted's plug-in cache. Twisted users must do it as well. See
-@@ -171,7 +166,7 @@ buildPythonPackage rec {
-     export SOURCE_DATE_EPOCH=315532800
-     export PATH=$out/bin:$PATH
-     # race conditions when running in paralell
--    ${python.interpreter} -m twisted.trial twisted
-+    ${python.interpreter} -m twisted.trial -j1 twisted
-   '';
- 
-   passthru = {
+Update all to the latest version available.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252605
+base-commit: 5d2328ebb262d9fc3e928ecda428570705787166
