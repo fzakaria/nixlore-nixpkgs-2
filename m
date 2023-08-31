@@ -1,40 +1,83 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-discord: init at 0.6.1
-Date: Thu, 31 Aug 2023 11:54:24 +0000
-Message-ID: <252550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-discord: init at 0.6.1
+Date: Thu, 31 Aug 2023 11:54:25 +0000
+Message-ID: <252550.patch.57838b413399@nixpkgs.nixlore.dev>
+In-Reply-To: <252550@nixpkgs.nixlore.dev>
+References: <252550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252550/commits/57838b413399b4e8efbc5603c21651542b37c34e
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Initializes `mautrix-discord` at `0.6.1`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252550
-base-commit: c1cbbf19c22e8c746a5f629d60bc46c039a5cc41
+ pkgs/servers/mautrix-discord/default.nix | 44 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/servers/mautrix-discord/default.nix
+
+diff --git a/pkgs/servers/mautrix-discord/default.nix b/pkgs/servers/mautrix-discord/default.nix
+new file mode 100644
+index 0000000000000..bad985e818c63
+--- /dev/null
++++ b/pkgs/servers/mautrix-discord/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, olm
++, nix-update-script
++, testers
++, mautrix-discord
++}:
++
++buildGoModule rec {
++  pname = "mautrix-discord";
++  version = "0.6.1";
++
++  src = fetchFromGitHub {
++    owner = "mautrix";
++    repo = "discord";
++    rev = "v${version}";
++    hash = "sha256-rs7wWlQMc79Vls+cqPPo+lRzYAGye4WcKKz+9EXlEBo=";
++  };
++
++  vendorSha256 = "sha256-ZI1+Tfru2OfnqLnaaiDL08OtSmbMBiRDvkL39+jhhmI=";
++
++  ldflags = [ "-s" "-w" ];
++
++  buildInputs = [ olm ];
++
++  doCheck = false;
++
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = mautrix-discord;
++    };
++  };
++
++  meta = with lib; {
++    description = "A Matrix-Discord puppeting bridge";
++    homepage = "https://github.com/mautrix/discord";
++    changelog = "https://github.com/mautrix/discord/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ MoritzBoehme ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 60f45252c1f18..dbe4792bb5588 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9993,6 +9993,8 @@ with pkgs;
+ 
+   matrix-hookshot = callPackage ../servers/matrix-synapse/matrix-hookshot { };
+ 
++  mautrix-discord = callPackage ../servers/mautrix-discord { };
++
+   mautrix-facebook = callPackage ../servers/mautrix-facebook { };
+ 
+   mautrix-googlechat = callPackage ../servers/mautrix-googlechat { };
