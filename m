@@ -1,40 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python310Packages.jupyter-collaboration: 1.0.1 -> 1.1.0
-Date: Thu, 31 Aug 2023 21:02:43 +0000
-Message-ID: <252638.patch.bcf2739d35dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python310Packages.jupyter-collaboration: update meta
+Date: Thu, 31 Aug 2023 21:02:44 +0000
+Message-ID: <252638.patch.fc84d4265991@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/bcf2739d35dcfa2ec68ffc4d0dde7f348af0c56b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/fc84d42659917b2d36fc762ff751a51d4834e4d4
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter-collaboration/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../jupyter-collaboration/default.nix           | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-index 0038f57b114d9..57289da89a861 100644
+index 57289da89a861..de73ea621b479 100644
 --- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
 +++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -19,7 +19,7 @@
- 
+@@ -20,11 +20,10 @@
  buildPythonPackage rec {
    pname = "jupyter-collaboration";
--  version = "1.0.1";
-+  version = "1.1.0";
+   version = "1.1.0";
++  format = "pyproject";
  
    disabled = pythonOlder "3.8";
  
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+-  format = "pyproject";
+-
    src = fetchPypi {
      pname = "jupyter_collaboration";
      inherit version;
--    hash = "sha256-cf7BpF6WSoHQJQW0IXdpCAGTdkX9RNWZ4JovTHvcPho=";
-+    hash = "sha256-3OxduJ93TmbS/fKSKmVXs5vj2IZMX5MqKPTeGklFCbM=";
-   };
+@@ -55,14 +54,16 @@ buildPythonPackage rec {
+     ypy-websocket
+   ];
  
-   postPatch = ''
+-  pythonImportsCheck = [ "jupyter_collaboration" ];
+-
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-jupyter
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [
++    "jupyter_collaboration"
++  ];
++
+   pytestFlagsArray = [
+     "-W" "ignore::DeprecationWarning"
+   ];
+@@ -71,11 +72,11 @@ buildPythonPackage rec {
+     export HOME=$TEMP
+   '';
+ 
+-  meta = {
+-    changelog = "https://github.com/jupyterlab/jupyter_collaboration/blob/v${version}/CHANGELOG.md";
++  meta = with lib; {
+     description = "JupyterLab Extension enabling Real-Time Collaboration";
+     homepage = "https://github.com/jupyterlab/jupyter_collaboration";
+-    license = lib.licenses.bsd3;
+-    maintainers = lib.teams.jupyter.members;
++    changelog = "https://github.com/jupyterlab/jupyter_collaboration/blob/v${version}/CHANGELOG.md";
++    license = licenses.bsd3;
++    maintainers = teams.jupyter.members;
+   };
+ }
