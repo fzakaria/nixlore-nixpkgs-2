@@ -1,56 +1,40 @@
-From: "farnoy" <farnoy@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SDDM not loading /etc/sddm.conf
-Date: Thu, 31 Aug 2023 13:45:21 +0000
-Message-ID: <252577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notes: 2.2.0 -> 2.2.1
+Date: Thu, 31 Aug 2023 13:50:22 +0000
+Message-ID: <252578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252577
-X-GitHub-Login: farnoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252578
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-SDDM is not using the configuration file that the NixOS module has prepared for it.
+https://github.com/nuttyartist/notes/compare/v2.2.0...v2.2.1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. My setup using NixOS 23.05
-```nix
-  services.xserver.enable = true;
-  services.xserver.displayManager.sddm = {
-    enable = true;
-    settings = {
-      General.DisplayServer = "wayland";
-    };
-  };
-  programs.xwayland.enable = true;
-  programs.sway.enable = true;
-```
-2. `$ grep DisplayServer /etc/sddm.conf` outputs `DisplayServer=wayland` as expected
-3. `sytemctl status display-manager.service` shows `xorg-server` running, also includes a log line that says `sddm[23833]: Loading theme configuration from ""`
+## Things done
 
-### Expected behavior
-
-I expected it to use wayland as prescribed.
-
-### Additional context
-
-I tried switching from lightdm to a wayland display manager, as having xserver running claims my GPUs which then Oops the kernel when I try to use VFIO passthrough on them. VFIO and device rebinding seems to work fine with wayland, so I need to use a display manager running on it as opposed to X.
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.12, NixOS, 23.05 (Stoat), 23.05.20230829.2ab91c8`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"home-manager, nixos"`
- - channels(kuba): `"home-manager, nixpkgs"`
- - nixpkgs: `not found`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252577
+GitHub: https://github.com/NixOS/nixpkgs/pull/252578
+base-commit: 4d7cf3a396e506992b7c55a662b789b6316a8a7d
