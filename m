@@ -1,15 +1,19 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.1.0 -> 0.2.0
-Date: Thu, 31 Aug 2023 11:52:16 +0000
-Message-ID: <252391.merged.1693482736@nixpkgs.nixlore.dev>
-In-Reply-To: <252391@nixpkgs.nixlore.dev>
-References: <252391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 16.7.6 -> 16.8.0
+Date: Thu, 31 Aug 2023 11:52:39 +0000
+Message-ID: <252407.c1700894850@nixpkgs.nixlore.dev>
+In-Reply-To: <252407@nixpkgs.nixlore.dev>
+References: <252407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252407#issuecomment-1700894850
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1cbbf19c22e8c746a5f629d60bc46c039a5cc41.
+Result of `nixpkgs-review pr 252407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- balena-cli
