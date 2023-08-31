@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chickenPackages: turn into scope, update
-Date: Wed, 30 Aug 2023 23:05:51 +0000
-Message-ID: <249982.merged.1693436751@nixpkgs.nixlore.dev>
-In-Reply-To: <249982@nixpkgs.nixlore.dev>
-References: <249982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.39.1 -> 2.39.2
+Date: Thu, 31 Aug 2023 15:19:32 +0000
+Message-ID: <249924.c1701248316@nixpkgs.nixlore.dev>
+In-Reply-To: <249924@nixpkgs.nixlore.dev>
+References: <249924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249982
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249924#issuecomment-1701248316
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30c071bebb01ce521ce6a2b02ea1ca035b03214b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2612
