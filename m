@@ -1,21 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: build from source
-Date: Thu, 31 Aug 2023 10:20:46 +0000
-Message-ID: <252307.c1700769088@nixpkgs.nixlore.dev>
-In-Reply-To: <252307@nixpkgs.nixlore.dev>
-References: <252307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird*: 115.1.1 -> 115.2.0
+Date: Thu, 31 Aug 2023 11:04:30 +0000
+Message-ID: <252274.merged.1693479870@nixpkgs.nixlore.dev>
+In-Reply-To: <252274@nixpkgs.nixlore.dev>
+References: <252274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252307#issuecomment-1700769088
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252274
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyinstarlight Also try this branch (`tidal-hifi-from-source-patch-src`), different problem, seems to have solved the first.
-
-<https://github.com/spikespaz/nixpkgs/tree/tidal-hifi-from-source-patch-src/pkgs/applications/audio/tidal-hifi>
-
-I have moved the `package-lock.json` patch to the `src` of each derivation instead of using `postPatch`. This seems to fix the error I mentioned on Discord, but results in other problems.
-
-If possible I would like to do this with as few wrappers as is feasible.
+Merged into master as 6ab68029fc60f0011b3aca5c29918cc47deb9e4b.
