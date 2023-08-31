@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aiobiketrax: 1.1.0 -> 1.1.1
-Date: Thu, 31 Aug 2023 07:36:16 +0000
-Message-ID: <252512.patch.fa309425fa73@nixpkgs.nixlore.dev>
-In-Reply-To: <252512@nixpkgs.nixlore.dev>
-References: <252512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 16.1.33 -> 16.1.35
+Date: Thu, 31 Aug 2023 07:40:42 +0000
+Message-ID: <252485.c1700525608@nixpkgs.nixlore.dev>
+In-Reply-To: <252485@nixpkgs.nixlore.dev>
+References: <252485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252512/commits/fa309425fa73944b92a08c3736ad469f2778d302
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252485#issuecomment-1700525608
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/basilfx/aiobiketrax/compare/refs/tags/v1.1.0...v1.1.1
+Result of `nixpkgs-review pr 252485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/basilfx/aiobiketrax/blob/v1.1.1/CHANGELOG.md
----
- pkgs/development/python-modules/aiobiketrax/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/development/python-modules/aiobiketrax/default.nix b/pkgs/development/python-modules/aiobiketrax/default.nix
-index b64c7e103a7e1..757c9c1915d5a 100644
---- a/pkgs/development/python-modules/aiobiketrax/default.nix
-+++ b/pkgs/development/python-modules/aiobiketrax/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiobiketrax";
--  version = "1.1.0";
-+  version = "1.1.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "basilfx";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qt2/Wf9qolNF83tf2G5xGFJiLTbOWLPbtCnDfIrKvoI=";
-+    hash = "sha256-YvPWvdA4BslkOLt3IkzSgUgex8h1CjCOVZC6oxNf3ZA=";
-   };
- 
-   postPatch = ''
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- jmol
+- labplot
+- sage
+- sageWithDoc
