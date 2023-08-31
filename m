@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "name_snrl" <Demogorgon-74@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python311Packages.neo4j: 5.11.0 -> 5.12.0
-Date: Thu, 31 Aug 2023 21:02:57 +0000
-Message-ID: <252638.patch.c88a2340b22c@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] where-is-my-sddm-theme: 1.3.0 -> 1.5.0
+Date: Thu, 31 Aug 2023 21:02:58 +0000
+Message-ID: <252638.patch.67b42dc36c97@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/c88a2340b22c4dae260e8fef6a94f8f836d17cd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/67b42dc36c9775cb7d9c2610d3743e3bfae9c2af
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/neo4j/neo4j-python-driver/compare/refs/tags/5.11.0...5.12.0
-
-Changelog: https://github.com/neo4j/neo4j-python-driver/releases/tag/5.12.0
 ---
- pkgs/development/python-modules/neo4j/default.nix | 4 ++--
+ pkgs/data/themes/where-is-my-sddm-theme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
-index 1447ceb9bcf1f..96790c04c4509 100644
---- a/pkgs/development/python-modules/neo4j/default.nix
-+++ b/pkgs/development/python-modules/neo4j/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/data/themes/where-is-my-sddm-theme/default.nix b/pkgs/data/themes/where-is-my-sddm-theme/default.nix
+index 7a683093614c4..8151ca0cc1333 100644
+--- a/pkgs/data/themes/where-is-my-sddm-theme/default.nix
++++ b/pkgs/data/themes/where-is-my-sddm-theme/default.nix
+@@ -23,13 +23,13 @@ in
  
- buildPythonPackage rec {
-   pname = "neo4j";
--  version = "5.11.0";
-+  version = "5.12.0";
-   format = "setuptools";
+ stdenvNoCC.mkDerivation rec {
+   pname = "where-is-my-sddm-theme";
+-  version = "1.3.0";
++  version = "1.5.0";
  
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "neo4j";
-     repo = "neo4j-python-driver";
-     rev = "refs/tags/${version}";
--    hash = "sha256-xPMO1Db1+TwOT+JsBGJcTc7BL2B8Eb1K3kqKMGnsUmE=";
-+    hash = "sha256-feKKBbULkWxEgUaMROvmQph2YTAgSOVDRz/OnpzG9Ac=";
+   src = fetchFromGitHub {
+     owner = "stepanzubkov";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-40XTihp3hYbXzXSmgrmFCQjZUBkDi/NLiGQEs5ZmRIg=";
++    hash = "sha256-kW6W8DELi9Xqn9xWLlcKmxk4tO5FKdApaYTZimQ+7B0=";
    };
  
-   propagatedBuildInputs = [
+   propagatedUserEnvPkgs = [ qtgraphicaleffects ];
