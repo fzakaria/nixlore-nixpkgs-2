@@ -1,40 +1,79 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mu: 1.10.6 -> 1.10.7
-Date: Thu, 31 Aug 2023 06:38:19 +0000
-Message-ID: <252501.patch.a6e6d73769f6@nixpkgs.nixlore.dev>
-In-Reply-To: <252501@nixpkgs.nixlore.dev>
-References: <252501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.datasets: 2.12.0 -> 2.14.4
+Date: Thu, 31 Aug 2023 06:41:52 +0000
+Message-ID: <252434.c1700452590@nixpkgs.nixlore.dev>
+In-Reply-To: <252434@nixpkgs.nixlore.dev>
+References: <252434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252501/commits/a6e6d73769f618b07f5ba14671f9a4482513b266
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252434#issuecomment-1700452590
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/djcb/mu/releases/tag/v1.10.7
-(cherry picked from commit a86b37a5695bc385ae52b97e9b152b49066435a7)
----
- pkgs/tools/networking/mu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 252434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/mu/default.nix b/pkgs/tools/networking/mu/default.nix
-index 3259373c8603c..30f23cbba9a35 100644
---- a/pkgs/tools/networking/mu/default.nix
-+++ b/pkgs/tools/networking/mu/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mu";
--  version = "1.10.6";
-+  version = "1.10.7";
- 
-   src = fetchFromGitHub {
-     owner = "djcb";
-     repo = "mu";
-     rev = "v${version}";
--    hash = "sha256-AGHPczGh4z0bla034FGSTmaRgMIfBNYFBUPevJ9LHqI=";
-+    hash = "sha256-x1TsyTOK5U6/Y3QInm+XQ7T32X49iwa+4UnaHdiyqCI=";
-   };
- 
-   postPatch = ''
+  61 packages built:
+
+- khoj
+- khoj.dist
+- openai-whisper (python310Packages.openai-whisper)
+- openai-whisper.dist (python310Packages.openai-whisper.dist)
+- python310Packages.accelerate
+- python310Packages.accelerate.dist
+- python310Packages.anthropic
+- python310Packages.anthropic.dist
+- python310Packages.datasets
+- python310Packages.datasets.dist
+- python310Packages.evaluate
+- python310Packages.evaluate.dist
+- python310Packages.manifest-ml
+- python310Packages.manifest-ml.dist
+- python310Packages.minichain
+- python310Packages.minichain.dist
+- python310Packages.optimum
+- python310Packages.optimum.dist
+- python310Packages.peft
+- python310Packages.peft.dist
+- python310Packages.sentence-transformers
+- python310Packages.sentence-transformers.dist
+- python310Packages.shap
+- python310Packages.shap.dist
+- python310Packages.stanza
+- python310Packages.stanza.dist
+- python310Packages.tokenizers
+- python310Packages.tokenizers.dist
+- python310Packages.transformers
+- python310Packages.transformers.dist
+- python310Packages.txtai
+- python310Packages.txtai.dist
+- python310Packages.unstructured-inference
+- python310Packages.unstructured-inference.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+- python311Packages.datasets
+- python311Packages.datasets.dist
+- python311Packages.evaluate
+- python311Packages.evaluate.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tokenizers
+- python311Packages.tokenizers.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python311Packages.unstructured-inference
+- python311Packages.unstructured-inference.dist
+- unstructured-api
