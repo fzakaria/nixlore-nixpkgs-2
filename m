@@ -1,43 +1,55 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gretl: use `finalAttrs` pattern
-Date: Thu, 31 Aug 2023 22:00:36 +0000
-Message-ID: <252643.patch.0346e4c01db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gretl: fix compilation on `aarch64-darwin`
+Date: Thu, 31 Aug 2023 22:00:37 +0000
+Message-ID: <252643.patch.ed6e67584431@nixpkgs.nixlore.dev>
 In-Reply-To: <252643@nixpkgs.nixlore.dev>
 References: <252643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252643/commits/0346e4c01db85f93c1f242757cd3d59fc477d014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252643/commits/ed6e675844318bf312e013fed76541ea4dff376c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/gretl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/math/gretl/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix                  | 4 +++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/math/gretl/default.nix b/pkgs/applications/science/math/gretl/default.nix
-index 16a4d71e051fb..e5363d4ec577a 100644
+index e5363d4ec577a..f7ccbf8905c0b 100644
 --- a/pkgs/applications/science/math/gretl/default.nix
 +++ b/pkgs/applications/science/math/gretl/default.nix
-@@ -16,12 +16,12 @@
+@@ -13,6 +13,7 @@
+ , mpfr
+ , openblas
+ , readline
++, Accelerate
  , pkg-config
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gretl";
-   version = "2023b";
+@@ -38,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
+     mpfr
+     openblas
+     readline
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    Accelerate
+   ];
  
-   src = fetchurl {
--    url = "mirror://sourceforge/gretl/${pname}-${version}.tar.xz";
-+    url = "mirror://sourceforge/gretl/gretl-${finalAttrs.version}.tar.xz";
-     hash = "sha256-Hf025JjFxde43TN/1m9PeA1uHqxKTZMI8+1qf3XJLGs=";
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 702c9eec3909a..64f8c31246ae6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -843,7 +843,9 @@ with pkgs;
+     autoreconfHook = buildPackages.autoreconfHook269;
    };
  
-@@ -61,4 +61,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ dmrauh ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+-  gretl = callPackage ../applications/science/math/gretl { };
++  gretl = callPackage ../applications/science/math/gretl {
++    inherit (darwin.apple_sdk.frameworks) Accelerate;
++  };
+ 
+   grsync = callPackage ../applications/misc/grsync { };
+ 
