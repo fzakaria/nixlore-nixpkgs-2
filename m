@@ -1,38 +1,41 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: klatexformula
-Date: Thu, 31 Aug 2023 21:11:33 +0000
-Message-ID: <252640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosign: 2.1.1 -> 2.2.0
+Date: Thu, 31 Aug 2023 21:12:36 +0000
+Message-ID: <252641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252640
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252641
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Personal note**
-I've already done a little work on [trying to package this](https://github.com/mibmo/nixpkgs/commit/9621e16c6365d667602ab5d1854373364db6b972), but Qt is a mystery to me.
+## Description of changes
 
-Also check the installation page, as it was proving pretty useful. It specifies some dependencies (cmake, qt5 devel, etc):
-https://klatexformula.sourceforge.io/doc/install
+Changelog:
+https://github.com/sigstore/cosign/releases/tag/v2.2.0
 
-**Project description**
+## Things done
 
-      This application provides an easy-to-use graphical user interface
-      for generating images from LaTeX equations. These images can be
-      dragged and dropped or copied and pasted into external applications
-      (presentations, text documents, graphics...), or can be saved to
-      disk in a variety of formats (PNG, JPG, BMP, EPS, PDF, etc.). In
-      addition to the graphical user interface, a command-line interface
-      and a C++ library is provided to perform the same job.
-
-
-**Metadata**
-
-* homepage URL: https://klatexformula.sourceforge.io
-* source URL: https://github.com/klatexformula/klatexformula
-* license: gpl2
-* platforms: unix, linux, darwin (i think? windows too technically)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252640
+GitHub: https://github.com/NixOS/nixpkgs/pull/252641
+base-commit: a0b0026bd2c9a05860cd28a99f2c85b60bb83343
