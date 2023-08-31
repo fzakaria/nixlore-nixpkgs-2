@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpfr: 4.2.0 -> 4.2.1
-Date: Thu, 31 Aug 2023 15:19:41 +0000
-Message-ID: <250747.c1701248632@nixpkgs.nixlore.dev>
-In-Reply-To: <250747@nixpkgs.nixlore.dev>
-References: <250747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Doppler Terraform provider
+Date: Thu, 31 Aug 2023 16:58:53 +0000
+Message-ID: <250556.rc1311932029@nixpkgs.nixlore.dev>
+In-Reply-To: <250556.rc1300706462@nixpkgs.nixlore.dev>
+References: <250556@nixpkgs.nixlore.dev> <250556.rc1300706462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250747#issuecomment-1701248632
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250556#discussion_r1311932029
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+> @@ -353,6 +353,15 @@
+> [...]
+>    },
+> +  "doppler": {
+> +    "hash": "sha256-GhJ8wOsl696nBZwoTx7o1JzLP35CiTeUKP/d6LrzOqE",
+> +    "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
+> +    "owner": "DopplerHQ",
+> +    "repo": "terraform-provider-doppler",
+> +    "rev": "v1.2.3",
+> +    "spdx": "MPL-2.0",
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2612
+Ah, I didn't see your comment and have updated my PR to start from v1.2.4 to avoid any ambiguity.
