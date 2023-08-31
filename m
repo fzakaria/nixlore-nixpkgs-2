@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.py-partiql-parser: 0.3.6 -> 0.3.7
-Date: Thu, 31 Aug 2023 19:01:02 +0000
-Message-ID: <252622.patch.bb555fb845fe@nixpkgs.nixlore.dev>
-In-Reply-To: <252622@nixpkgs.nixlore.dev>
-References: <252622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixup of PR #240982
+Date: Thu, 31 Aug 2023 19:11:48 +0000
+Message-ID: <252597.rc1312102827@nixpkgs.nixlore.dev>
+In-Reply-To: <252597.patch.355a9fa04089@nixpkgs.nixlore.dev>
+References: <252597@nixpkgs.nixlore.dev> <252597.patch.355a9fa04089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252622/commits/bb555fb845fe47d47a944cefdebd28a7c3a74682
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252597#discussion_r1312102827
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-partiql-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/jool.nix b/nixos/modules/services/networking/jool.nix
+> @@ -64,157 +134,146 @@ in
+> [...]
+> +              }
+> +            ];
+> +
+> +            pool4 = [
+> +              # Port ranges for dynamic translation
+> +              { protocol =  "TCP";  prefix = "192.0.2.16/32"; "port range" = "40001-65535"; }
+> +              { protocol =  "UDP";  prefix = "192.0.2.16/32"; "port range" = "40001-65535"; }
+> +              { protocol = "ICMP";  prefix = "192.0.2.16/32"; "port range" = "40001-65535"; }
 
-diff --git a/pkgs/development/python-modules/py-partiql-parser/default.nix b/pkgs/development/python-modules/py-partiql-parser/default.nix
-index 481d73134178d..c6c35ebd297d3 100644
---- a/pkgs/development/python-modules/py-partiql-parser/default.nix
-+++ b/pkgs/development/python-modules/py-partiql-parser/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "py-partiql-parser";
--  version = "0.3.6";
-+  version = "0.3.7";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "getmoto";
-     repo = "py-partiql-parser";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wfVADL87ObJbuYQ2MYcRH0DCOGymS6+mrp7pAIKoS4Q=";
-+    hash = "sha256-RObJSvkqD3T8i470po/CayGC/ae8J6rFQROsrQ1EAGs=";
-   };
- 
-   nativeBuildInputs = [
+I accidentally set `"port range" = "10000 - 65535"`, which was accepted and displayed fine in `jool pool4 display`, but actually only used the very first port. This will not configure a range. I would really hope we can catch such an issue.
