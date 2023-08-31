@@ -1,20 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pkutils: replace nose with nose3
-Date: Thu, 31 Aug 2023 02:39:49 +0000
-Message-ID: <252364.c1700288575@nixpkgs.nixlore.dev>
-In-Reply-To: <252364@nixpkgs.nixlore.dev>
-References: <252364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-whiskermenu-plugin: 2.7.3 -> 2.8.0
+Date: Thu, 31 Aug 2023 02:44:47 +0000
+Message-ID: <252350.merged.1693449887@nixpkgs.nixlore.dev>
+In-Reply-To: <252350@nixpkgs.nixlore.dev>
+References: <252350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252364#issuecomment-1700288575
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252350
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe pygogo needs a similar fix.
-
-Yes, thanks for noticing. I've been thinking about this and feel that:
-
-1. It's a good idea to send PRs upstream to migrate from `nose` to `nose3` and pull those patches or updates in.
-2. For Python 3.11 update in a timely way, I want to explore patching our packaged version of `nose` to continue working.
+Merged into master as b0832edc0c5762739ff004c93b42828f5f9609d4.
