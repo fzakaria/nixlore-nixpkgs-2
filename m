@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.5.2 -> 12.5.3
-Date: Thu, 31 Aug 2023 08:50:40 +0000
-Message-ID: <252211.c1700627375@nixpkgs.nixlore.dev>
-In-Reply-To: <252211@nixpkgs.nixlore.dev>
-References: <252211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: 12.5.2 -> 12.5.3
+Date: Thu, 31 Aug 2023 08:50:42 +0000
+Message-ID: <252316.c1700627425@nixpkgs.nixlore.dev>
+In-Reply-To: <252316@nixpkgs.nixlore.dev>
+References: <252316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252211#issuecomment-1700627375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252316#issuecomment-1700627425
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
