@@ -1,104 +1,38 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python3Packages.pyhepmc: init at 2.12.0
-Date: Thu, 31 Aug 2023 21:02:45 +0000
-Message-ID: <252638.patch.1ac2b63e39b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python3Packages.pyhepmc: add changelog to meta
+Date: Thu, 31 Aug 2023 21:02:46 +0000
+Message-ID: <252638.patch.105bf005e957@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/1ac2b63e39b0a4725d74c0efe2612f5c0abce614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/105bf005e957ea09f2885b56cee4996b1ab94bcc
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyhepmc/default.nix        | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyhepmc/default.nix
+ pkgs/development/python-modules/pyhepmc/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyhepmc/default.nix b/pkgs/development/python-modules/pyhepmc/default.nix
-new file mode 100644
-index 0000000000000..966c4ceaf8851
---- /dev/null
+index 966c4ceaf8851..c9acc09b73504 100644
+--- a/pkgs/development/python-modules/pyhepmc/default.nix
 +++ b/pkgs/development/python-modules/pyhepmc/default.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, cmake
-+, setuptools
-+, setuptools-scm
-+, numpy
-+, pybind11
-+, wheel
-+, pytestCheckHook
-+, graphviz
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyhepmc";
-+  version = "2.12.0";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "scikit-hep";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-po1ad02dpY69RRhaRApskH6tdOaSIsCl5PgpjsAzyKo=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    setuptools
-+    setuptools-scm
-+    wheel
-+  ];
-+
-+  buildInputs = [
-+    pybind11
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+  CMAKE_ARGS = [ "-DEXTERNAL_PYBIND11=ON" ];
-+
-+  preBuild = ''
-+    export CMAKE_BUILD_PARALLEL_LEVEL="$NIX_BUILD_CORES"
-+  '';
-+
-+  nativeCheckInputs = [
-+    graphviz
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pyhepmc" ];
-+
-+  meta = {
-+    description = "Easy-to-use Python bindings for HepMC3";
-+    homepage = "https://github.com/scikit-hep/pyhepmc";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ veprbl ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index abcdf8cc3f86a..6564e20ac0f74 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8190,6 +8190,8 @@ self: super: with self; {
+@@ -55,11 +55,12 @@ buildPythonPackage rec {
  
-   pyheos = callPackage ../development/python-modules/pyheos { };
+   pythonImportsCheck = [ "pyhepmc" ];
  
-+  pyhepmc = callPackage ../development/python-modules/pyhepmc { };
-+
-   pyhiveapi = callPackage ../development/python-modules/pyhiveapi { };
+-  meta = {
++  meta = with lib; {
+     description = "Easy-to-use Python bindings for HepMC3";
+     homepage = "https://github.com/scikit-hep/pyhepmc";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ veprbl ];
++    changelog = "https://github.com/scikit-hep/pyhepmc/releases/tag/v${version}";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ veprbl ];
+   };
+ }
  
-   pyhumps = callPackage ../development/python-modules/pyhumps { };
