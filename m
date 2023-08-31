@@ -1,27 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixup of PR #240982
-Date: Thu, 31 Aug 2023 19:11:48 +0000
-Message-ID: <252597.rc1312102827@nixpkgs.nixlore.dev>
-In-Reply-To: <252597.patch.355a9fa04089@nixpkgs.nixlore.dev>
-References: <252597@nixpkgs.nixlore.dev> <252597.patch.355a9fa04089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdoctor: init at 1.0.1
+Date: Thu, 31 Aug 2023 19:14:17 +0000
+Message-ID: <252621.rc1312113083@nixpkgs.nixlore.dev>
+In-Reply-To: <252621.patch.278cba932be2@nixpkgs.nixlore.dev>
+References: <252621@nixpkgs.nixlore.dev> <252621.patch.278cba932be2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252597#discussion_r1312102827
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252621#discussion_r1312113083
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/jool.nix b/nixos/modules/services/networking/jool.nix
-> @@ -64,157 +134,146 @@ in
-> [...]
-> +              }
-> +            ];
-> +
-> +            pool4 = [
-> +              # Port ranges for dynamic translation
-> +              { protocol =  "TCP";  prefix = "192.0.2.16/32"; "port range" = "40001-65535"; }
-> +              { protocol =  "UDP";  prefix = "192.0.2.16/32"; "port range" = "40001-65535"; }
-> +              { protocol = "ICMP";  prefix = "192.0.2.16/32"; "port range" = "40001-65535"; }
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15780,6 +15780,12 @@
+>        fingerprint = "B234 EFD4 2B42 FE81 EE4D  7627 F72C 4A88 7F9A 24CA";
+>      }];
+>    };
+> +  sironheart = {
 
-I accidentally set `"port range" = "10000 - 65535"`, which was accepted and displayed fine in `jool pool4 display`, but actually only used the very first port. This will not configure a range. I would really hope we can catch such an issue.
+Split this in a separate commit (no need for a new PR).
