@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python311Packages.coredis: 4.15.1 -> 4.16.0
-Date: Thu, 31 Aug 2023 21:02:30 +0000
-Message-ID: <252638.patch.9b6df34f1a55@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python311Packages.casbin: 1.25.0 -> 1.26.0
+Date: Thu, 31 Aug 2023 21:02:31 +0000
+Message-ID: <252638.patch.bba0386a8f55@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/9b6df34f1a55f492ecba4513636fa7a73f8873ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/bba0386a8f55748d0d9eac417207476c9f531b97
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/coredis/default.nix | 4 ++--
+ pkgs/development/python-modules/casbin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coredis/default.nix b/pkgs/development/python-modules/coredis/default.nix
-index 13fbe5ab123db..9185fe48bb9d3 100644
---- a/pkgs/development/python-modules/coredis/default.nix
-+++ b/pkgs/development/python-modules/coredis/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
+index ece01851c1a48..9507cad79502f 100644
+--- a/pkgs/development/python-modules/casbin/default.nix
++++ b/pkgs/development/python-modules/casbin/default.nix
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
-   pname = "coredis";
--  version = "4.15.1";
-+  version = "4.16.0";
+   pname = "casbin";
+-  version = "1.25.0";
++  version = "1.26.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "alisaifee";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-9nojHufUt53Ovoos4gaR7qh1xN8D1+gJOEyFsOndXJU=";
-+    hash = "sha256-7qpoNc5/z8/EKtGWULrPPwfH9swYe9TqqUL+zxrFQSk=";
+   disabled = pythonOlder "3.6";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "pycasbin";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-o8pjoVuZLifGOmijJIl2LpjLguYwPLRVB44iFsGe1BM=";
++    hash = "sha256-wM27HW5w8fDjHoGV+OGDTaO5SKJrq8fGKh1EPQt+wlo=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [
