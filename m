@@ -1,43 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python311Packages.hahomematic: 2023.8.13 -> 2023.8.14
-Date: Thu, 31 Aug 2023 21:03:02 +0000
-Message-ID: <252638.patch.4393774128ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] checkov: 2.4.19 -> 2.4.22
+Date: Thu, 31 Aug 2023 21:03:03 +0000
+Message-ID: <252638.patch.124f57082100@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/4393774128edb92a357d8289b5ee5864ecc37825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/124f570821001dccac0642fb79897baa02515b30
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2023.8.13...2023.8.14
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.4.19...2.4.22
 
-Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.8.14
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.4.22
 ---
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
+ pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index a7e141ddf9ffe..9aa76821650b4 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index f78582767b93e..2cdb64b5ae7f2 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -22,14 +22,14 @@ with py.pkgs;
  
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2023.8.13";
-+  version = "2023.8.14";
-   format = "pyproject";
+ buildPythonApplication rec {
+   pname = "checkov";
+-  version = "2.4.19";
++  version = "2.4.22";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
      repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-SZIxZHuw3YLGA3dU73jxCahq2pxTyeflXJxnOfJtyJg=";
-+    hash = "sha256-msN3S7rBYZnCAh2IGBVzHjqiTapzH2kMV5CBFHmtcNE=";
+-    hash = "sha256-A3xKXh2btw+ZUZevbhPOqtTHWNx7ohZILpYM/KInGIg=";
++    hash = "sha256-pbeyv7Ms/7iJUsxEl2YeHjbXJ5ZJZe2OXtDpnnH5ZD8=";
    };
  
-   nativeBuildInputs = [
+   patches = [
