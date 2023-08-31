@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/45] apt: 2.7.2 -> 2.7.3
-Date: Thu, 31 Aug 2023 13:42:51 +0000
-Message-ID: <252574.patch.d1d7cada3ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/45] Merge pull request #252502 from chvp/upd/xrdp
+Date: Thu, 31 Aug 2023 13:42:52 +0000
+Message-ID: <252574.patch.c6ea81c7321d@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/d1d7cada3ed121683ff6c44b12093eacfa8b49ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/c6ea81c7321df8f0ae65151f3cef3e370bb80394
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/apt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/package-management/apt/default.nix b/pkgs/tools/package-management/apt/default.nix
-index 405c269b2239d..74676827fb954 100644
---- a/pkgs/tools/package-management/apt/default.nix
-+++ b/pkgs/tools/package-management/apt/default.nix
-@@ -28,11 +28,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apt";
--  version = "2.7.2";
-+  version = "2.7.3";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/a/apt/apt_${version}.tar.xz";
--    hash = "sha256-CVySyC/O/0zALdrcJHeFm4JjyI0wFdZ5mqcuMwE1my8=";
-+    hash = "sha256-mtLrLE8lzjU12aXYBW4f6TLW27WMJkfNX8jfjJ+N71M=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit c6ea81c7321df8f0ae65151f3cef3e370bb80394 is a merge and has no patch of its own.]
