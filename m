@@ -1,19 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcov2lcov: init at 1.0.6
-Date: Thu, 31 Aug 2023 11:47:13 +0000
-Message-ID: <252376.c1700887812@nixpkgs.nixlore.dev>
-In-Reply-To: <252376@nixpkgs.nixlore.dev>
-References: <252376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ipscan: fix and update broken package
+Date: Thu, 31 Aug 2023 11:47:57 +0000
+Message-ID: <252363.rc1311509847@nixpkgs.nixlore.dev>
+In-Reply-To: <252363.rc1311342284@nixpkgs.nixlore.dev>
+References: <252363@nixpkgs.nixlore.dev> <252363.rc1311342284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252376#issuecomment-1700887812
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252363#discussion_r1311509847
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -81,6 +81,7 @@ mapAliases ({
+>    amuleGui = throw "amuleGui was renamed to amule-gui"; # Added 2022-02-11
+>    amsn = throw "amsn has been removed due to being unmaintained"; # Added 2020-12-09
+>    angelfish = libsForQt5.kdeGear.angelfish; # Added 2021-10-06
+> +  angryipscanner = ipscan; # Added 2023-08-30
 
-  1 package built:
-
-- gcov2lcov
+Yeah, I'm not saying we need to change the package's name, just that an alias would probably be helpful.
