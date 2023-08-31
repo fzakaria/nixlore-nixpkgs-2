@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stgit 2.3.0 -> 2.3.2
-Date: Wed, 30 Aug 2023 11:39:00 +0000
-Message-ID: <245862.r1602504897@nixpkgs.nixlore.dev>
-In-Reply-To: <245862@nixpkgs.nixlore.dev>
-References: <245862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taglib: 0.13.0 -> 0.13.1
+Date: Thu, 31 Aug 2023 15:19:26 +0000
+Message-ID: <245926.c1701248145@nixpkgs.nixlore.dev>
+In-Reply-To: <245926@nixpkgs.nixlore.dev>
+References: <245926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245862#pullrequestreview-1602504897
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245926#issuecomment-1701248145
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2612
