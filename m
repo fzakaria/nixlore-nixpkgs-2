@@ -1,22 +1,30 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traceroute: 2.1.2 -> 2.1.3
-Date: Thu, 31 Aug 2023 12:03:15 +0000
-Message-ID: <252521.c1700908691@nixpkgs.nixlore.dev>
-In-Reply-To: <252521@nixpkgs.nixlore.dev>
-References: <252521@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_=5F86Box_3.11_=E2=86=92_4.0?=
+Date: Thu, 31 Aug 2023 12:03:27 +0000
+Message-ID: <252553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252521#issuecomment-1700908691
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252553
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: _86Box
+- Latest released version: 4.0
 
-  4 packages built:
+- Current version on the unstable channel: 3.11
+- Current version on the stable/release channel: 3.11
 
-- firehol
-- spoofer
-- spoofer-gui
-- traceroute
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@jchv
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252553
