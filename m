@@ -1,15 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys-symbiflow: 1.20230425 -> 1.20230808 (and libraries uhdm 1.57 -> 1.73, surelog 1.57->1.73)
-Date: Thu, 31 Aug 2023 05:45:46 +0000
-Message-ID: <252306.c1700402530@nixpkgs.nixlore.dev>
-In-Reply-To: <252306@nixpkgs.nixlore.dev>
-References: <252306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] balena-cli: 16.7.6 -> 17.0.0; Build from source
+Date: Thu, 31 Aug 2023 06:07:19 +0000
+Message-ID: <252281.c1700419491@nixpkgs.nixlore.dev>
+In-Reply-To: <252281@nixpkgs.nixlore.dev>
+References: <252281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252306#issuecomment-1700402530
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252281#issuecomment-1700419491
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build yosys-symbiflow
+@kalebpace could you try it now? I added the `udev` dependency on the condition `!stdenv.isDarwin`
