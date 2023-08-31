@@ -1,56 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] revive: 1.3.2 -> 1.3.3
-Date: Thu, 31 Aug 2023 15:54:12 +0000
-Message-ID: <252592.patch.66435d7dac34@nixpkgs.nixlore.dev>
-In-Reply-To: <252592@nixpkgs.nixlore.dev>
-References: <252592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tamarin-prover: 1.6.1 -> 1.8.0
+Date: Thu, 31 Aug 2023 15:57:38 +0000
+Message-ID: <252581.merged.1693497458@nixpkgs.nixlore.dev>
+In-Reply-To: <252581@nixpkgs.nixlore.dev>
+References: <252581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252592/commits/66435d7dac3488076065f06d41bbd6658d42d3a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252581
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/revive/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/revive/default.nix b/pkgs/development/tools/revive/default.nix
-index a66a232eb06ed..cd2023ed0a12b 100644
---- a/pkgs/development/tools/revive/default.nix
-+++ b/pkgs/development/tools/revive/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "revive";
--  version = "1.3.2";
-+  version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "mgechev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zv9N5Sw23SalP2keII/WC71uhGU+nr+DG3GJcbUwonQ=";
-+    sha256 = "sha256-+ac/Sq+4Ox/R3N7cMM+QADWf9jZJwYJEOvHDdkB5X9Q=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -18,7 +18,7 @@ buildGoModule rec {
-       rm -rf $out/.git
-     '';
-   };
--  vendorHash = "sha256-7VZcZR04JyNa1a4CpLbE7ig+orML3fhdeBOZGTNACKc=";
-+  vendorHash = "sha256-00w07PgPf+4eclxx6/fY9SbmOEU8FPxIOmg/i9NBboM=";
- 
-   ldflags = [
-     "-s"
-@@ -35,7 +35,7 @@ buildGoModule rec {
- 
-   # The following tests fail when built by nix:
-   #
--  # $ nix log /nix/store/build-revive.1.3.2.drv | grep FAIL
-+  # $ nix log /nix/store/build-revive.1.3.3.drv | grep FAIL
-   #
-   # --- FAIL: TestAll (0.01s)
-   # --- FAIL: TestTimeEqual (0.00s)
+Merged into master as 118a61fadd13b186df175cee2aa16762e9d29724.
