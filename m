@@ -1,79 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.datasets: 2.12.0 -> 2.14.4
-Date: Thu, 31 Aug 2023 06:41:52 +0000
-Message-ID: <252434.c1700452590@nixpkgs.nixlore.dev>
-In-Reply-To: <252434@nixpkgs.nixlore.dev>
-References: <252434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xrdp: 0.9.22.1 -> 0.9.23
+Date: Thu, 31 Aug 2023 06:42:37 +0000
+Message-ID: <252502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252434#issuecomment-1700452590
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252502
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+https://github.com/neutrinolabs/xrdp/releases/tag/v0.9.23
+Includes fix for https://www.cve.org/CVERecord?id=CVE-2023-40184
 
-  61 packages built:
+## Things done
 
-- khoj
-- khoj.dist
-- openai-whisper (python310Packages.openai-whisper)
-- openai-whisper.dist (python310Packages.openai-whisper.dist)
-- python310Packages.accelerate
-- python310Packages.accelerate.dist
-- python310Packages.anthropic
-- python310Packages.anthropic.dist
-- python310Packages.datasets
-- python310Packages.datasets.dist
-- python310Packages.evaluate
-- python310Packages.evaluate.dist
-- python310Packages.manifest-ml
-- python310Packages.manifest-ml.dist
-- python310Packages.minichain
-- python310Packages.minichain.dist
-- python310Packages.optimum
-- python310Packages.optimum.dist
-- python310Packages.peft
-- python310Packages.peft.dist
-- python310Packages.sentence-transformers
-- python310Packages.sentence-transformers.dist
-- python310Packages.shap
-- python310Packages.shap.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python310Packages.tokenizers
-- python310Packages.tokenizers.dist
-- python310Packages.transformers
-- python310Packages.transformers.dist
-- python310Packages.txtai
-- python310Packages.txtai.dist
-- python310Packages.unstructured-inference
-- python310Packages.unstructured-inference.dist
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.anthropic
-- python311Packages.anthropic.dist
-- python311Packages.datasets
-- python311Packages.datasets.dist
-- python311Packages.evaluate
-- python311Packages.evaluate.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.optimum
-- python311Packages.optimum.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.tokenizers
-- python311Packages.tokenizers.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python311Packages.unstructured-inference
-- python311Packages.unstructured-inference.dist
-- unstructured-api
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252502
+base-commit: 6462eba3946064b004984b35c227e3a391c246de
