@@ -1,42 +1,56 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shared-mime-info: 2.2 -> 2.2-37-g9b8ad99
-Date: Thu, 31 Aug 2023 13:44:33 +0000
-Message-ID: <252576.patch.6f0f471649c6@nixpkgs.nixlore.dev>
-In-Reply-To: <252576@nixpkgs.nixlore.dev>
-References: <252576@nixpkgs.nixlore.dev>
+Subject: SDDM not loading /etc/sddm.conf
+Date: Thu, 31 Aug 2023 13:45:21 +0000
+Message-ID: <252577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252576/commits/6f0f471649c67cd628974596752be08fbd756896
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252577
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/shared-mime-info/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
-index 197793db6c66f..2aad5e96b2cc3 100644
---- a/pkgs/data/misc/shared-mime-info/default.nix
-+++ b/pkgs/data/misc/shared-mime-info/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "shared-mime-info";
--  version = "2.2";
-+  version = "2.2-37-g9b8ad99";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -22,8 +22,8 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.freedesktop.org";
-     owner = "xdg";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-QrRe/DcjpTMejHXDSOLbjpJywod8qIjP6/leTZ21rhE=";
-+    rev = "9b8ad99a33973e5ed70ad698f9a89f5779e19f16";
-+    sha256 = "sha256-9nl68gLn+IdBIeUebgCaJ1ZH9RwTnK/xLCRwJJAhXYk=";
-   };
- 
-   nativeBuildInputs = [
+SDDM is not using the configuration file that the NixOS module has prepared for it.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. My setup using NixOS 23.05
+```nix
+  services.xserver.enable = true;
+  services.xserver.displayManager.sddm = {
+    enable = true;
+    settings = {
+      General.DisplayServer = "wayland";
+    };
+  };
+  programs.xwayland.enable = true;
+  programs.sway.enable = true;
+```
+2. `$ grep DisplayServer /etc/sddm.conf` outputs `DisplayServer=wayland` as expected
+3. `sytemctl status display-manager.service` shows `xorg-server` running, also includes a log line that says `sddm[23833]: Loading theme configuration from ""`
+
+### Expected behavior
+
+I expected it to use wayland as prescribed.
+
+### Additional context
+
+I tried switching from lightdm to a wayland display manager, as having xserver running claims my GPUs which then Oops the kernel when I try to use VFIO passthrough on them. VFIO and device rebinding seems to work fine with wayland, so I need to use a display manager running on it as opposed to X.
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.12, NixOS, 23.05 (Stoat), 23.05.20230829.2ab91c8`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"home-manager, nixos"`
+ - channels(kuba): `"home-manager, nixpkgs"`
+ - nixpkgs: `not found`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252577
