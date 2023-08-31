@@ -1,43 +1,65 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.{jax,jaxlib,jaxlib-bin}: 0.4.14 -> 0.4.16
-Date: Thu, 31 Aug 2023 09:43:19 +0000
-Message-ID: <252532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.jaxlib: 0.4.14 -> 0.4.15
+Date: Thu, 31 Aug 2023 09:43:20 +0000
+Message-ID: <252532.patch.043cbacb519d@nixpkgs.nixlore.dev>
+In-Reply-To: <252532@nixpkgs.nixlore.dev>
+References: <252532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252532/commits/043cbacb519d179010042d52f3b5c3af155b178e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update the jax packages to 0.4.16.
-Changelog: https://jax.readthedocs.io/en/latest/changelog.html#jax-0-4-16-sept-18-2023
-
-cc @samuela
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252532
-base-commit: fa6cdce1d77c8c30e7a60ef7726ec06d6376450a
+ pkgs/development/python-modules/jaxlib/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+index 7a9e49a6a2906..6fb960f684c66 100644
+--- a/pkgs/development/python-modules/jaxlib/default.nix
++++ b/pkgs/development/python-modules/jaxlib/default.nix
+@@ -54,7 +54,7 @@ let
+   inherit (cudaPackages) backendStdenv cudatoolkit cudaFlags cudnn nccl;
+ 
+   pname = "jaxlib";
+-  version = "0.4.14";
++  version = "0.4.16";
+ 
+   meta = with lib; {
+     description = "JAX is Autograd and XLA, brought together for high-performance machine learning research.";
+@@ -151,7 +151,7 @@ let
+       repo = "jax";
+       # google/jax contains tags for jax and jaxlib. Only use jaxlib tags!
+       rev = "refs/tags/${pname}-v${version}";
+-      hash = "sha256-0KnILQkahSiA1uuyT+kgy1XaCcZ3cpx1q114e2pecvg=";
++      hash = "sha256-q+8CXGxK8JX0bUMK4KJB3qV/EaLHg68D1B5UrtRz0Eg=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -203,6 +203,10 @@ let
+     GCC_HOST_COMPILER_PREFIX = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin";
+     GCC_HOST_COMPILER_PATH = lib.optionalString cudaSupport "${cudatoolkit_cc_joined}/bin/gcc";
+ 
++    # The version is automatically set to ".dev" if this variable is not set.
++    # https://github.com/google/jax/commit/e01f2617b85c5bdffc5ffb60b3d8d8ca9519a1f3
++    JAXLIB_RELEASE = "1";
++
+     preConfigure = ''
+       # dummy ldconfig
+       mkdir dummy-ldconfig
+@@ -260,10 +264,10 @@ let
+       ];
+ 
+       sha256 = (if cudaSupport then {
+-        x86_64-linux = "sha256-L+d4umcN8eZQJS7NtbyMhFbbGUVd0a73GOYbZx3bW9Q=";
++        x86_64-linux = "sha256-6HkrEWAPjGPj4zRxahl0FLiV7WZO/6zsdCX8STfV5EE=";
+       } else {
+-        x86_64-linux = "sha256-V1giQbu70RYjbNsqudibiCgvtFNRIJ8XG75QtIzjM4g=";
+-        aarch64-linux = "sha256-DRU4aT7kQffhsOllgHtSlIsYOeLF4Sy5o5RR1CaTle0=";
++        x86_64-linux = "sha256-MDnuJwJ/xKnC72Qub0ETYj5uQB2r8/AgGm10oqmzzcc=";
++        aarch64-linux = "sha256-aVUm612VNEsjZLDrtiOPTqSk1t+AhmOx+pOG3bZdOAw=";
+       }).${stdenv.system} or (throw "jaxlib: unsupported system: ${stdenv.system}");
+     };
+ 
