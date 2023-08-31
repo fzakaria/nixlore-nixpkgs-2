@@ -1,44 +1,47 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] insomnia: 2023.5.5 -> 2023.5.7
-Date: Thu, 31 Aug 2023 07:19:07 +0000
-Message-ID: <252506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] insomnia: 2023.5.5 -> 2023.5.7
+Date: Thu, 31 Aug 2023 07:19:08 +0000
+Message-ID: <252506.patch.d4bf5278acae@nixpkgs.nixlore.dev>
+In-Reply-To: <252506@nixpkgs.nixlore.dev>
+References: <252506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252506/commits/d4bf5278acae98bc03f8a7001fc4f4da9b6c5c07
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/Kong/insomnia/releases/tag/core%402023.5.7
-
-diff: https://github.com/Kong/insomnia/compare/core%402023.5.5...core%402023.5.7
-
-added myself as a maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252506
-base-commit: 5bb1f99c4867a019b0355f544906c502a5212b28
+ pkgs/development/web/insomnia/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
+index 99843767d906e..286a0444db59e 100644
+--- a/pkgs/development/web/insomnia/default.nix
++++ b/pkgs/development/web/insomnia/default.nix
+@@ -16,12 +16,11 @@ let
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "insomnia";
+-  version = "2023.5.5";
++  version = "2023.5.7";
+ 
+   src = fetchurl {
+-    url =
+-      "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.deb";
+-    sha256 = "sha256-/SrSpkfF3IrLl6BC4UknsTDraqN8uFKrKQSzQpBaRLY=";
++    url = "https://github.com/Kong/insomnia/releases/download/core%40${version}/Insomnia.Core-${version}.deb";
++    sha256 = "sha256-XB8ktjF6VWj57whbXC0iwH3WpuMkGnRZCCdx86Mj2ZI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -91,7 +90,7 @@ in stdenv.mkDerivation rec {
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = licenses.mit;
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ markus1189 babariviere ];
++    maintainers = with maintainers; [ markus1189 babariviere kashw2 ];
+   };
+ 
+ }
