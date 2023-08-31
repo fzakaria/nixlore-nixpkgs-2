@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valent: unstable-2023-07-31 -> unstable-2023-08-26
-Date: Thu, 31 Aug 2023 13:00:43 +0000
-Message-ID: <252540.merged.1693486843@nixpkgs.nixlore.dev>
-In-Reply-To: <252540@nixpkgs.nixlore.dev>
-References: <252540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ipscan: set alias `angryipscanner` for package
+Date: Thu, 31 Aug 2023 13:01:34 +0000
+Message-ID: <252555.rc1311594858@nixpkgs.nixlore.dev>
+In-Reply-To: <252555.rc1311586282@nixpkgs.nixlore.dev>
+References: <252555@nixpkgs.nixlore.dev> <252555.rc1311586282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252540
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252555#discussion_r1311594858
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 261a387377b81c64910f52d6535fff0687a39c12.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3152,6 +3152,8 @@ with pkgs;
+>  
+>    angle-grinder = callPackage ../tools/text/angle-grinder { };
+>  
+> +  angryipscanner = callPackage ../tools/security/ipscan { };
+
+Duh! Thanks, done!
