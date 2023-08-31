@@ -1,15 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_33/45]_Merge_pull_request_#240498_from_ConnorBaker/feat/?= =?utf-8?q?cuda-redist-multiple=E2=80=A6?=
-Date: Thu, 31 Aug 2023 13:43:07 +0000
-Message-ID: <252574.patch.bd83b4e0521b@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/45] Merge pull request #252540 from Aleksanaa/valent
+Date: Thu, 31 Aug 2023 13:43:08 +0000
+Message-ID: <252574.patch.261a387377b8@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/bd83b4e0521be0c060599f28d68dec524f013509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/261a387377b81c64910f52d6535fff0687a39c12
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bd83b4e0521be0c060599f28d68dec524f013509 is a merge and has no patch of its own.]
+[nixlore: commit 261a387377b81c64910f52d6535fff0687a39c12 is a merge and has no patch of its own.]
