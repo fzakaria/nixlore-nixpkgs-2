@@ -1,15 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.django-admin-datta: 1.0.7 -> 1.0.10
-Date: Thu, 31 Aug 2023 13:24:02 +0000
-Message-ID: <252560.merged.1693488242@nixpkgs.nixlore.dev>
-In-Reply-To: <252560@nixpkgs.nixlore.dev>
-References: <252560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CuboCore.corekeyboard: 4.4.0 -> 4.5.0
+Date: Thu, 31 Aug 2023 13:24:16 +0000
+Message-ID: <252558.merged.1693488256@nixpkgs.nixlore.dev>
+In-Reply-To: <252558@nixpkgs.nixlore.dev>
+References: <252558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252558
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b9558c35ab69accf1fc17e08f2a68b5b39a0546.
+Merged into master as 7eaeec60ef235d3f64b11c94b7d575a3496493a1.
