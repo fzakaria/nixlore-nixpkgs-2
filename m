@@ -1,82 +1,106 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.cose: init at 1.0.1
-Date: Thu, 31 Aug 2023 03:06:05 +0000
-Message-ID: <252483.patch.35e66ea4f690@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pycardano: init at 0.9.0
+Date: Thu, 31 Aug 2023 03:06:06 +0000
+Message-ID: <252483.patch.4810bb105ebb@nixpkgs.nixlore.dev>
 In-Reply-To: <252483@nixpkgs.nixlore.dev>
 References: <252483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252483/commits/35e66ea4f690fd54b78d01e2ded2d32e7c04e5c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252483/commits/4810bb105ebb2295dac27f0c3f1fd9d1a2833176
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cose/default.nix           | 43 +++++++++++++++++++
+ .../python-modules/pycardano/default.nix      | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/cose/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycardano/default.nix
 
-diff --git a/pkgs/development/python-modules/cose/default.nix b/pkgs/development/python-modules/cose/default.nix
+diff --git a/pkgs/development/python-modules/pycardano/default.nix b/pkgs/development/python-modules/pycardano/default.nix
 new file mode 100644
-index 0000000000000..c591677b53160
+index 0000000000000..8345a3da20655
 --- /dev/null
-+++ b/pkgs/development/python-modules/cose/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/pycardano/default.nix
+@@ -0,0 +1,67 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +# Python deps
-+, attrs
++, blockfrost-python
 +, cbor2
-+, certvalidator
-+, cryptography
-+, ecdsa
++, cose
++, ecpy
++, frozendict
++, frozenlist
++, mnemonic
++, poetry-core
++, pprintpp
++, pynacl
 +, setuptools
++, typeguard
++, websocket-client
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "cose";
-+  version = "1.0.1";
++let
++  cose_0_9_dev8 = cose.overridePythonAttrs (old: rec {
++    version = "0.9.dev8";
++    src = (old.src.override {
++      rev = "v${version}";
++      hash = "sha256-/jwq2C2nvHInsgPG4jZCr+XsvlUJdYewAkasrUPVaHM=";
++    });
++    pythonImportsCheck = [ "cose" ];
++  });
++
++in buildPythonPackage rec {
++  pname = "pycardano";
++  version = "0.9.0";
 +
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "TimothyClaeys";
-+    repo = "pycose";
++    owner = "Python-Cardano";
++    repo = "pycardano";
 +    rev = "v${version}";
-+    hash = "sha256-8d6HebWlSKgx7dmOnT7ZZ5mrMfg6mNWhz1hHPv75XF4=";
++    hash = "sha256-KRlpGhEzABBh1YWCDcrpW4hyMOhEA1Rla9nh95qdVik=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    attrs
++    blockfrost-python
 +    cbor2
-+    certvalidator
-+    cryptography
-+    ecdsa
++    cose_0_9_dev8
++    ecpy
++    frozendict
++    frozenlist
++    mnemonic
++    poetry-core
++    pprintpp
++    pynacl
 +    setuptools
++    typeguard
++    websocket-client
 +  ];
 +
-+  pythonImportsCheck = [ "pycose" ];
++  pythonImportsCheck = [ "pycardano" ];
 +
 +  meta = with lib; {
-+    description = "A Python implementation of the COSE specification";
-+    homepage = "https://github.com/TimothyClaeys/pycose";
-+    license = licenses.bsd3;
++    description = "A lightweight Cardano library in Python";
++    homepage = "https://github.com/Python-Cardano/pycardano";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ t4ccer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2403280c6814c..0dffd99b77619 100644
+index 0dffd99b77619..38fa2eede5c33 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2201,6 +2201,8 @@ self: super: with self; {
+@@ -8818,6 +8818,8 @@ self: super: with self; {
  
-   corsair-scan = callPackage ../development/python-modules/corsair-scan { };
+   py-cpuinfo = callPackage ../development/python-modules/py-cpuinfo { };
  
-+  cose = callPackage ../development/python-modules/cose { };
++  pycardano = callPackage ../development/python-modules/pycardano { };
 +
-   cot = callPackage ../development/python-modules/cot { };
+   pycrc = callPackage ../development/python-modules/pycrc { };
  
-   covCore = callPackage ../development/python-modules/cov-core { };
+   pycritty = callPackage ../development/python-modules/pycritty { };
