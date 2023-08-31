@@ -1,40 +1,44 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.pure: 4.7.0 -> 4.8.0
-Date: Thu, 31 Aug 2023 01:56:03 +0000
-Message-ID: <252447.rc1311010700@nixpkgs.nixlore.dev>
-In-Reply-To: <252447.rc1310972214@nixpkgs.nixlore.dev>
-References: <252447@nixpkgs.nixlore.dev> <252447.rc1310972214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tremc: 0.9.2 -> 0.9.3
+Date: Thu, 31 Aug 2023 01:56:15 +0000
+Message-ID: <252473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252447#discussion_r1311010700
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252473
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
-> @@ -1,29 +1,21 @@
-> [...]
-> -  # and https://github.com/pure-fish/pure/pull/275.
-> -  doCheck = false;
-> -
->    nativeCheckInputs = [ git ];
-> -  checkPlugins = [ fishtape ];
-> +  checkPlugins = [ fishtape_3 ];
->    checkPhase = ''
-> -    # https://github.com/rafaelrinaldi/pure/issues/264
+## Description of changes
 
-For the record, adding the `runHook` here results in the following:
+diff: https://github.com/tremc/tremc/compare/0.9.2...0.9.3
 
-```log
-running tests
-fish: Unknown command: runHook
-/nix/store/i93fi9jmzikv4kf6r6xscdf3v763jl03-fishplugin-pure-4.7.0-test (line 1):
-runHook preCheck
-^~~~~~^
-[test...]
-fish: Unknown command: runHook
-/nix/store/i93fi9jmzikv4kf6r6xscdf3v763jl03-fishplugin-pure-4.7.0-test (line 8):
-runHook postCheck
-^~~~~~^
-```
+removed previous string decode patch
+added a patch that introduced support for transmission 4
+added myself as a maintainer
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252473
+base-commit: 5f287352830578a8ec7ef154afb1a3be2a3a8937
