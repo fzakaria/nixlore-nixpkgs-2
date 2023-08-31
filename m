@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python311Packages.opower: 0.0.32 -> 0.0.33
-Date: Thu, 31 Aug 2023 21:01:45 +0000
-Message-ID: <252638.patch.a3ef8f6a5422@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] vsce: 2.20.1 -> 2.21.0
+Date: Thu, 31 Aug 2023 21:01:46 +0000
+Message-ID: <252638.patch.7725e0acf23a@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/a3ef8f6a54229c1839e77c57e9601de9108eeaba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/7725e0acf23aaa0de9abb09bdb202d8f24fdd48f
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/opower/compare/refs/tags/v0.0.32...v0.0.33
-
-Changelog: https://github.com/tronikos/opower/releases/tag/v0.0.33
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/vsce/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 1ad1f902e3c1f..916a4c66b9fc6 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/tools/vsce/default.nix b/pkgs/development/tools/vsce/default.nix
+index 6b35fb3176833..7d80b364c1b62 100644
+--- a/pkgs/development/tools/vsce/default.nix
++++ b/pkgs/development/tools/vsce/default.nix
+@@ -12,16 +12,16 @@
  
- buildPythonPackage rec {
-   pname = "opower";
--  version = "0.0.32";
-+  version = "0.0.33";
-   format = "pyproject";
+ buildNpmPackage rec {
+   pname = "vsce";
+-  version = "2.20.1";
++  version = "2.21.0";
  
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "tronikos";
-     repo = "opower";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zfLulpFEB3KfN2wm1wXYbHZ9opI9k3q0YIWardNPZa0=";
-+    hash = "sha256-YZ9I+Pdfh7i8gtBYnVwIaJSRSG0uU+8hKSCSk391hzc=";
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "vscode-vsce";
+     rev = "v${version}";
+-    hash = "sha256-wwSrECqCNBTfr+Hk0sO6eI64uXCiJuRdCk7HUf5oO4g=";
++    hash = "sha256-iBbKVfkmt8n06JJ8TSO8BDCeiird9gTkOQhlREtZ5Cw=";
    };
  
-   pythonRemoveDeps = [
+-  npmDepsHash = "sha256-eTyeNvI34+x2ymyQc3qD5WTGIwL+7OjUCK3u2QZhJDQ=";
++  npmDepsHash = "sha256-Difk9a9TYmfwzP9SawEuaxm7iHVjdfO+FxFCE7aEMzM=";
+ 
+   postPatch = ''
+     substituteInPlace package.json --replace '"version": "0.0.0"' '"version": "${version}"'
