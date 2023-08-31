@@ -1,54 +1,51 @@
-From: "JB Gosselin" <1536838+jbgosselin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.magic-wormhole: disable some tests darwin
-Date: Thu, 31 Aug 2023 03:20:18 +0000
-Message-ID: <252488.patch.6c94b44f1074@nixpkgs.nixlore.dev>
-In-Reply-To: <252488@nixpkgs.nixlore.dev>
-References: <252488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.optimum: 1.11.1 -> 1.12.0
+Date: Thu, 31 Aug 2023 03:28:32 +0000
+Message-ID: <252489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252488/commits/6c94b44f10745486eaa24d35547506637b719bd3
-X-GitHub-Login: jbgosselin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252489
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/magic-wormhole/default.nix | 25 +++++++++++++++++++
- 1 file changed, 25 insertions(+)
+Diff: https://github.com/huggingface/optimum/compare/refs/tags/v1.11.1...v1.12.0
 
-diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
-index f462793266b97..95635b94d5058 100644
---- a/pkgs/development/python-modules/magic-wormhole/default.nix
-+++ b/pkgs/development/python-modules/magic-wormhole/default.nix
-@@ -56,6 +56,31 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Expected: (<class 'wormhole.errors.WrongPasswordError'>,) Got: Failure instance: Traceback (failure with no frames): <class 'wormhole.errors.LonelyError'>:
-     "test_welcome"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # These tests doesn't work within Darwin's sandbox
-+    "test_version"
-+    "test_text"
-+    "test_receiver"
-+    "test_sender"
-+    "test_sender_allocation"
-+    "test_text_wrong_password"
-+    "test_override"
-+    "test_allocate_port"
-+    "test_allocate_port_no_reuseaddr"
-+    "test_ignore_localhost_hint"
-+    "test_ignore_localhost_hint_orig"
-+    "test_keep_only_localhost_hint"
-+    "test_get_direct_hints"
-+    "test_listener"
-+    "test_success_direct"
-+    "test_direct"
-+    "test_relay"
-+  ];
-+
-+  disabledTestPaths = lib.optionals stdenv.isDarwin [
-+    # These tests doesn't work within Darwin's sandbox
-+    "src/wormhole/test/test_xfer_util.py"
-+    "src/wormhole/test/test_wormhole.py"
-   ];
- 
-   postPatch = lib.optionalString stdenv.isLinux ''
+Changelog: https://github.com/huggingface/optimum/releases/tag/refs/tags/v1.12.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.optimum
+- python310Packages.optimum.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252489
+base-commit: ad1abff502281b7fea02f62276c7af2cb760c23d
