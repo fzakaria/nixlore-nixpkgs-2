@@ -1,27 +1,27 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pycardano: init at 0.9.0
-Date: Thu, 31 Aug 2023 15:12:37 +0000
-Message-ID: <252483.rc1311790225@nixpkgs.nixlore.dev>
-In-Reply-To: <252483.rc1311276778@nixpkgs.nixlore.dev>
-References: <252483@nixpkgs.nixlore.dev> <252483.rc1311276778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.three: drop
+Date: Thu, 31 Aug 2023 15:24:31 +0000
+Message-ID: <252430.rc1311806228@nixpkgs.nixlore.dev>
+In-Reply-To: <252430@nixpkgs.nixlore.dev>
+References: <252430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252483#discussion_r1311790225
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252430#discussion_r1311806228
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycardano/default.nix b/pkgs/development/python-modules/pycardano/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/development/libraries/threejs/default.nix b/pkgs/development/libraries/threejs/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +  cose_0_9_dev8 = cose.overridePythonAttrs (old: rec {
-> +    version = "0.9.dev8";
-> +    src = (old.src.override {
-> +      rev = "v${version}";
-> +      hash = "sha256-/jwq2C2nvHInsgPG4jZCr+XsvlUJdYewAkasrUPVaHM=";
-> +    });
-> +    pythonImportsCheck = [ "cose" ];
-> +  });
+> +
+> +  npmDepsHash = "sha256-1rJkDEwOJCc51OnX4v1pJw7WsunD3ud7UUSs7EC3uck=";
+> +
+> +  meta = with lib; {
+> +    description = "General purpose JavaScript 3D library";
+> +    homepage = "https://threejs.org";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ timokau ];
 
-Yes it's issue with upstream, it cannot work with anything newer
+Can you give a reference for this?
