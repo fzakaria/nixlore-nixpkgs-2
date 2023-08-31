@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] aspectj: 1.9.19 -> 1.9.20
-Date: Thu, 31 Aug 2023 21:02:36 +0000
-Message-ID: <252638.patch.ec7181a1dfea@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] cloudlog: 2.4.5 -> 2.4.8
+Date: Thu, 31 Aug 2023 21:02:37 +0000
+Message-ID: <252638.patch.27c010a1b50f@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/ec7181a1dfeaf2fa04828577578715ee583d7ae8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/27c010a1b50f71353b5ff378742ceb650b8a4894
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/aspectj/default.nix | 4 ++--
+ pkgs/applications/radio/cloudlog/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/aspectj/default.nix b/pkgs/development/compilers/aspectj/default.nix
-index 639ca81227624..46e76e02fca6e 100644
---- a/pkgs/development/compilers/aspectj/default.nix
-+++ b/pkgs/development/compilers/aspectj/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/applications/radio/cloudlog/default.nix b/pkgs/applications/radio/cloudlog/default.nix
+index 680278bf0e710..0a1216ec8a3b6 100644
+--- a/pkgs/applications/radio/cloudlog/default.nix
++++ b/pkgs/applications/radio/cloudlog/default.nix
+@@ -8,13 +8,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "aspectj";
--  version = "1.9.19";
-+  version = "1.9.20";
-   builder = ./builder.sh;
+ stdenvNoCC.mkDerivation rec {
+   pname = "cloudlog";
+-  version = "2.4.5";
++  version = "2.4.8";
  
-   src = let
-     versionSnakeCase = builtins.replaceStrings ["."] ["_"] version;
-   in fetchurl {
-     url = "https://github.com/eclipse/org.aspectj/releases/download/V${versionSnakeCase}/aspectj-${version}.jar";
--    sha256 = "sha256-Oujyg05yvtcyfLmqonc++GX9AyFKwfIzITOHDz0px0M=";
-+    sha256 = "sha256-zrU7JlEyUwoYxQ+sTaJM4YGVW5NucDXDiEao4glJAk0=";
+   src = fetchFromGitHub {
+     owner = "magicbug";
+     repo = "Cloudlog";
+     rev = version;
+-    sha256 = "sha256-L68jk49lGw9LNSqIPlDp2WHoQhn8UBW6VDZwsCtjTQI=";
++    sha256 = "sha256-LY8kTZooBzwrrruCjwdiNhxjrmIDV4N2HcfhbSSe6o4=";
    };
  
-   inherit jre;
+   postPath = ''
