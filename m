@@ -1,86 +1,42 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/45] cudaPackages: split outputs
-Date: Thu, 31 Aug 2023 13:42:42 +0000
-Message-ID: <252574.patch.d5e5246e76a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/45] xrdp: 0.9.22.1 -> 0.9.23
+Date: Thu, 31 Aug 2023 13:42:43 +0000
+Message-ID: <252574.patch.f20cb39b9bc0@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/d5e5246e76a54522a3bf2ff472b2205773f922b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/f20cb39b9bc03686fa2bb457ea3d6fac682d28d7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change which involves creating multiple outputs for CUDA
-redistributable packages.
-
-We use a script to find out, ahead of time, the outputs each redist
-package provides. From that, we are able to create multiple outputs for
-supported redist packages, allowing users to specify exactly which
-components they require.
-
-Beyond the script which finds outputs ahead of time, there is some custom
-code involved in making this happen. For example, the way Nixpkgs
-typically handles multiple outputs involves making `dev` the default
-output when available, and adding `out` to `dev`'s
-`propagatedBuildInputs`.
-
-Instead, we make each output independent of the others. If a user wants
-only to include the headers found in a redist package, they can do so by
-choosing the `dev` output. If they want to include dynamic libraries,
-they can do so by specifying the `lib` output, or `static` for static
-libraries.
-
-To avoid breakages, we continue to provide the `out` output, which
-becomes the union of all other outputs, effectively making the split
-outputs opt-in.
+https://github.com/neutrinolabs/xrdp/releases/tag/v0.9.23
+Includes fix for https://www.cve.org/CVERecord?id=CVE-2023-40184
 ---
- doc/languages-frameworks/cuda.section.md      |   62 +
- .../cudatoolkit/hooks/nvcc-setup-hook.sh      |    2 +-
- .../cudatoolkit/hooks/setup-cuda-hook.sh      |    2 +-
- .../redist/build-cuda-redist-package.nix      |  146 +-
- .../cudatoolkit/redist/extension.nix          |  156 +-
- .../manifests/redistrib_features_11.4.4.json  | 1518 ++++++++++++
- .../manifests/redistrib_features_11.5.2.json  | 1536 ++++++++++++
- .../manifests/redistrib_features_11.6.2.json  | 1546 +++++++++++++
- .../manifests/redistrib_features_11.7.0.json  | 1565 +++++++++++++
- .../manifests/redistrib_features_11.8.0.json  | 1938 ++++++++++++++++
- .../manifests/redistrib_features_12.0.1.json  | 2050 +++++++++++++++++
- .../manifests/redistrib_features_12.1.1.json  | 2050 +++++++++++++++++
- .../manifests/redistrib_features_12.2.0.json  | 2030 ++++++++++++++++
- .../cudatoolkit/redist/overrides.nix          |  104 +-
- .../libraries/science/math/cudnn/generic.nix  |   76 +-
- .../libraries/science/math/magma/generic.nix  |   14 +-
- .../python-modules/torch/default.nix          |    5 +-
- 17 files changed, 14691 insertions(+), 109 deletions(-)
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json
- create mode 100644 pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json
+ pkgs/applications/networking/remote/xrdp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[nixlore: this patch is 326048 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-diff --git a/pkgs/development/compilers/cudatoolkit/hooks/nvcc-setup-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/nvcc-setup-hook.sh
-diff --git a/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh b/pkgs/development/compilers/cudatoolkit/hooks/setup-cuda-hook.sh
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/extension.nix b/pkgs/development/compilers/cudatoolkit/redist/extension.nix
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.4.4.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.5.2.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.6.2.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.7.0.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_11.8.0.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.0.1.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.1.1.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json b/pkgs/development/compilers/cudatoolkit/redist/manifests/redistrib_features_12.2.0.json
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/overrides.nix b/pkgs/development/compilers/cudatoolkit/redist/overrides.nix
-diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/d5e5246e76a54522a3bf2ff472b2205773f922b2.patch
+diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
+index 0fb74488f0bfb..c440b9e5a76ef 100644
+--- a/pkgs/applications/networking/remote/xrdp/default.nix
++++ b/pkgs/applications/networking/remote/xrdp/default.nix
+@@ -34,7 +34,7 @@ let
+   };
+ 
+   xrdp = stdenv.mkDerivation rec {
+-    version = "0.9.22.1";
++    version = "0.9.23";
+     pname = "xrdp";
+ 
+     src = fetchFromGitHub {
+@@ -42,7 +42,7 @@ let
+       repo = "xrdp";
+       rev = "v${version}";
+       fetchSubmodules = true;
+-      hash = "sha256-8gAP4wOqSmar8JhKRt4qRRwh23coIn0Q8Tt9ClHQSt8=";
++      hash = "sha256-14qsRfLn+26rm+vyMmOtaBEs8mWfSTIsIVseSC2FjXc=";
+     };
+ 
+     nativeBuildInputs = [ pkg-config autoconf automake which libtool nasm perl ];
