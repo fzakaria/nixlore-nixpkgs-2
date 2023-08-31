@@ -1,8 +1,8 @@
 From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: linux: 6.4.10 -> 6.4.11 (and higher versions) breaks TPMs on some machines
-Date: Thu, 31 Aug 2023 22:15:34 +0000
-Message-ID: <251967.closed.1693520134@nixpkgs.nixlore.dev>
+Date: Thu, 31 Aug 2023 22:15:50 +0000
+Message-ID: <251967.reopened.1693520150@nixpkgs.nixlore.dev>
 In-Reply-To: <251967@nixpkgs.nixlore.dev>
 References: <251967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
