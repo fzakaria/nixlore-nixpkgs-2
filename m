@@ -1,36 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] unciv: 4.7.17-patch1 -> 4.7.19
-Date: Thu, 31 Aug 2023 21:02:35 +0000
-Message-ID: <252638.patch.4cf7acca63e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] aspectj: 1.9.19 -> 1.9.20
+Date: Thu, 31 Aug 2023 21:02:36 +0000
+Message-ID: <252638.patch.ec7181a1dfea@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/4cf7acca63e9d7881853ab931c6c4008f2748dab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/ec7181a1dfeaf2fa04828577578715ee583d7ae8
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/unciv/default.nix | 4 ++--
+ pkgs/development/compilers/aspectj/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/unciv/default.nix b/pkgs/games/unciv/default.nix
-index d105093f4ef71..b5400752cb815 100644
---- a/pkgs/games/unciv/default.nix
-+++ b/pkgs/games/unciv/default.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "unciv";
--  version = "4.7.17-patch1";
-+  version = "4.7.19";
+diff --git a/pkgs/development/compilers/aspectj/default.nix b/pkgs/development/compilers/aspectj/default.nix
+index 639ca81227624..46e76e02fca6e 100644
+--- a/pkgs/development/compilers/aspectj/default.nix
++++ b/pkgs/development/compilers/aspectj/default.nix
+@@ -2,14 +2,14 @@
  
-   src = fetchurl {
-     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
--    hash = "sha256-0kHeTzA9GnTHHV11aGHq6gATnBsW/jaPqKQYhgb1zqg=";
-+    hash = "sha256-ABPaI7FivP1yl9q0Ne5L4ZJoTlDwHOz0gegtNRi0u2E=";
+ stdenv.mkDerivation rec {
+   pname = "aspectj";
+-  version = "1.9.19";
++  version = "1.9.20";
+   builder = ./builder.sh;
+ 
+   src = let
+     versionSnakeCase = builtins.replaceStrings ["."] ["_"] version;
+   in fetchurl {
+     url = "https://github.com/eclipse/org.aspectj/releases/download/V${versionSnakeCase}/aspectj-${version}.jar";
+-    sha256 = "sha256-Oujyg05yvtcyfLmqonc++GX9AyFKwfIzITOHDz0px0M=";
++    sha256 = "sha256-zrU7JlEyUwoYxQ+sTaJM4YGVW5NucDXDiEao4glJAk0=";
    };
  
-   dontUnpack = true;
+   inherit jre;
