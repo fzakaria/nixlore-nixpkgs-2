@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] balena-cli: 16.7.6 -> 17.0.0; Build from source
-Date: Thu, 31 Aug 2023 12:59:32 +0000
-Message-ID: <252281.c1700994856@nixpkgs.nixlore.dev>
-In-Reply-To: <252281@nixpkgs.nixlore.dev>
-References: <252281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytile: 2023.04.0 -> 2023.08.0
+Date: Thu, 31 Aug 2023 13:27:01 +0000
+Message-ID: <252075.merged.1693488421@nixpkgs.nixlore.dev>
+In-Reply-To: <252075@nixpkgs.nixlore.dev>
+References: <252075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252281#issuecomment-1700994856
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252075
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will merge when CI is green.
+Merged into master as 2f0a48600f5300b3479650160f7cd504f002fe7c.
