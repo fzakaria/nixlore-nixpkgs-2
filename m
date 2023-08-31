@@ -1,31 +1,33 @@
-From: "e-struct" <e-struct@users.noreply.github.com>
+From: "serpent213" <serpent213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linphone: call recording does not work
-Date: Mon, 28 Aug 2023 08:41:25 +0000
-Message-ID: <219551.c1695283226@nixpkgs.nixlore.dev>
-In-Reply-To: <219551@nixpkgs.nixlore.dev>
-References: <219551@nixpkgs.nixlore.dev>
+Subject: Re: 22.11 GUI install on Pinebook Pro fails due to read-only efivarfs / bootctl SIGSEGV
+Date: Thu, 31 Aug 2023 06:27:50 +0000
+Message-ID: <219330.c1700438262@nixpkgs.nixlore.dev>
+In-Reply-To: <219330@nixpkgs.nixlore.dev>
+References: <219330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219551#issuecomment-1695283226
-X-GitHub-Login: e-struct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/219330#issuecomment-1700438262
+X-GitHub-Login: serpent213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same issue on Ubuntu:
-Desktop  - Qt5.15.3
-Core 4.4.21
-Linux 5.15.0-79-generic #86-Ubuntu SMP Mon Jul 10 16:07:21 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+> but it is stuck in a boot loop:
+> 
+> ```
+>     EFI Default Loader
+> [long line of garbled, repeating glyphs]
+>         Boot in 10 s.
+> ```
 
+My PBP is stuck in the same spot. Anyone found a solution?
 
-Log excerpt:
-2023-08-28 10:23:31:108 [linphone/mediastreamer] MESSAGE MSAudioMixer [0x5592ee4e8910] is entering bypass mode.
-2023-08-28 10:23:31:136 [linphone/qt] MESSAGE QT: components/call/CallModel.cpp:244: "Start recording call:" CallModel(0x7f37780094e0)
-2023-08-28 10:23:31:136 [linphone/mediastreamer] ERROR Cannot record in mkv format, not supported in this build.
-2023-08-28 10:23:31:139 [linphone/mediastreamer] MESSAGE Stun packet sent on rtcp for session [0x5592ef0ba190]
-2023-08-28 10:23:31:251 [linphone/belle-sip] MESSAGE channel [0x5592ed4ad2e0]: keep alive sent to [UDP://sip5.ovh.fr:5060]
-2023-08-28 10:23:31:638 [linphone/mediastreamer] MESSAGE Stun packet sent on rtcp for session [0x5592ef0ba190]
-2023-08-28 10:23:31:911 [linphone/liblinphone] MESSAGE Bandwidth usage for CallSession [0x5592eee77a40]:
-	Stream #0 (audio) | cpu: 4.10% | RTP : [d=79.14,u=79.95] RTCP: [d=0.00,u=0.77]  (kbits/sec)
+Edit: Got a little bit further by adding `pine64/pinebook-pro` from the [`nixos-hardware`](https://github.com/NixOS/nixos-hardware) channel. Now it apparently loads the kernel but then crashes when starting it.
 
-Looks like mkv format not available. Not sure if another can be chosen.
+Some screenshots:
+
+![IMG_2903](https://github.com/NixOS/nixpkgs/assets/106662/6e924d42-75a5-4b75-995f-ea326f3f73ff)
+![IMG_2904](https://github.com/NixOS/nixpkgs/assets/106662/2079192a-27e6-498a-8b71-2715e1db19da)
+![IMG_2906](https://github.com/NixOS/nixpkgs/assets/106662/a622bc9b-803a-4ae1-b90d-83593fab3d12)
+
+Booting from internal NVMe.
