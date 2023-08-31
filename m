@@ -1,38 +1,16 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-completions: 0.34.0 -> 0.35.0
-Date: Thu, 31 Aug 2023 10:46:06 +0000
-Message-ID: <252539.patch.ac5d9da732cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completions: 0.34.0 -> 0.35.0
+Date: Thu, 31 Aug 2023 10:47:34 +0000
+Message-ID: <252539.c1700805215@nixpkgs.nixlore.dev>
 In-Reply-To: <252539@nixpkgs.nixlore.dev>
 References: <252539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252539/commits/ac5d9da732cc7d34e0fa69d42f37e9cc558e4116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252539#issuecomment-1700805215
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-completions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/shells/zsh/zsh-completions/default.nix b/pkgs/shells/zsh/zsh-completions/default.nix
-index a108473d373c4..1873c38fb9a16 100644
---- a/pkgs/shells/zsh/zsh-completions/default.nix
-+++ b/pkgs/shells/zsh/zsh-completions/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zsh-completions";
--  version = "0.34.0";
-+  version = "0.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "zsh-users";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-qSobM4PRXjfsvoXY6ENqJGI9NEAaFFzlij6MPeTfT0o=";
-+    sha256 = "sha256-GFHlZjIHUWwyeVoCpszgn4AmLPSSE8UVNfRmisnhkpg=";
-   };
- 
-   strictDeps = true;
+#212522 
+CC: @Artturin
