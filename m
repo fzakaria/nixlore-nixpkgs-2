@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tamarin-prover: 1.6.1 -> 1.8.0
-Date: Thu, 31 Aug 2023 15:57:38 +0000
-Message-ID: <252581.merged.1693497458@nixpkgs.nixlore.dev>
-In-Reply-To: <252581@nixpkgs.nixlore.dev>
-References: <252581@nixpkgs.nixlore.dev>
+Subject: Re: steam-run is unfree, but needed to run random binaries
+Date: Thu, 31 Aug 2023 16:18:51 +0000
+Message-ID: <252568.c1701347024@nixpkgs.nixlore.dev>
+In-Reply-To: <252568@nixpkgs.nixlore.dev>
+References: <252568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252581
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252568#issuecomment-1701347024
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 118a61fadd13b186df175cee2aa16762e9d29724.
+@TheBrainScrambler thanks. I have not found it.
