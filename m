@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] lr: 1.5.1 -> 1.6
-Date: Thu, 31 Aug 2023 21:01:41 +0000
-Message-ID: <252638.patch.fc5236a5474a@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] git-mit: 5.12.146 -> 5.12.147
+Date: Thu, 31 Aug 2023 21:01:42 +0000
+Message-ID: <252638.patch.d1b4b01b8058@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/fc5236a5474a1b883bb0a5d51fb1c9ea6518cd9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/d1b4b01b805804b8b5c83246f551663721931071
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/lr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/PurpleBooth/git-mit/compare/v5.12.146...v5.12.147
 
-diff --git a/pkgs/tools/system/lr/default.nix b/pkgs/tools/system/lr/default.nix
-index 2bb49bf9803d0..806b329196a28 100644
---- a/pkgs/tools/system/lr/default.nix
-+++ b/pkgs/tools/system/lr/default.nix
-@@ -2,13 +2,13 @@
+Changelog: https://github.com/PurpleBooth/git-mit/releases/tag/v5.12.147
+---
+ pkgs/applications/version-management/git-mit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
+index 4c96bc13b44ca..16110a69bb416 100644
+--- a/pkgs/applications/version-management/git-mit/default.nix
++++ b/pkgs/applications/version-management/git-mit/default.nix
+@@ -10,7 +10,7 @@
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "lr";
--  version = "1.5.1";
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner = "chneukirchen";
-     repo = "lr";
+ let
+-  version = "5.12.146";
++  version = "5.12.147";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "git-mit";
+@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage {
+     owner = "PurpleBooth";
+     repo = "git-mit";
      rev = "v${version}";
--    sha256 = "1wv2acm4r5y5gg6f64v2hiwpg1f3lnr4fy1a9zssw77fmdc7ys3j";
-+    sha256 = "sha256-TcP0jLFemdmWzGa4/RX7N6xUUTgKsI7IEOD7GfuuPWI=";
+-    hash = "sha256-VN1TbK9wi5Nt2K3yKx2lYSP30zSpwNETQ4OyHj8zxBg=";
++    hash = "sha256-TaYuxyezegPZPWlkYcZk+YhmHqQ/P1nO5D5JC3LN8bo=";
    };
  
-   makeFlags = [ "PREFIX=$(out)" ];
+-  cargoHash = "sha256-YtUuRLjmehG+5kUiCo4LK0PkKAckr28UahlrAjm9MYw=";
++  cargoHash = "sha256-9oqw2rIAhdo5G2GsW7rwHMymgFASKE7OrVqO2ewfG2g=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
