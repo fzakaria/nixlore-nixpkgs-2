@@ -1,42 +1,40 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] copilot-cli: 1.29.1 -> 1.30.0
-Date: Thu, 31 Aug 2023 21:01:57 +0000
-Message-ID: <252638.patch.e53aeaa94082@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] metals: 1.0.0 -> 1.0.1
+Date: Thu, 31 Aug 2023 21:01:58 +0000
+Message-ID: <252638.patch.522585bb4231@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/e53aeaa94082f1c2693b55b6a2ddb44e52ea198c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/522585bb42318720f2e93d5c8970209d72d05c52
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/copilot-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/language-servers/metals/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/copilot-cli/default.nix b/pkgs/tools/admin/copilot-cli/default.nix
-index a9cd2230ed8df..b7176656363ab 100644
---- a/pkgs/tools/admin/copilot-cli/default.nix
-+++ b/pkgs/tools/admin/copilot-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/language-servers/metals/default.nix b/pkgs/development/tools/language-servers/metals/default.nix
+index 10ff9bfd4b86c..df78ed497d2f3 100644
+--- a/pkgs/development/tools/language-servers/metals/default.nix
++++ b/pkgs/development/tools/language-servers/metals/default.nix
+@@ -2,7 +2,7 @@
  
- buildGoModule rec {
-   pname = "copilot-cli";
--  version = "1.29.1";
-+  version = "1.30.0";
+ stdenv.mkDerivation rec {
+   pname = "metals";
+-  version = "1.0.0";
++  version = "1.0.1";
  
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Mfh3Bym9aVvCaRHcSyg68KqA1Zx0tt7x52IOzvC+61M=";
-+    hash = "sha256-Q495MJlvElm5yrX4QWrwvB62Tdzq0W5pTYsTXyw9Idw=";
+   deps = stdenv.mkDerivation {
+     name = "${pname}-deps-${version}";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-futBxdMEJN0UdDvlk5FLUUmcG7r7P7D81IhbC2oYn5s=";
++    outputHash = "sha256-AamUE6mr9fwjbDndQtzO2Yscu2T6zUW/DiXMYwv35YE=";
    };
  
--  vendorHash = "sha256-0QPUvKGuR4fhXUoak6PqkBXsg+WkAOlSluci6/+ULB8=";
-+  vendorHash = "sha256-/2uUiFL2wL+gAzqY2S3sqytPLKB5+QkYXCBNLqSJSWU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   nativeBuildInputs = [ makeWrapper setJavaClassPath ];
