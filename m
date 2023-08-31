@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird*: 115.1.1 -> 115.2.0
-Date: Thu, 31 Aug 2023 05:40:07 +0000
-Message-ID: <252274.c1700398528@nixpkgs.nixlore.dev>
-In-Reply-To: <252274@nixpkgs.nixlore.dev>
-References: <252274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yosys-symbiflow: 1.20230425 -> 1.20230808 (and libraries uhdm 1.57 -> 1.73, surelog 1.57->1.73)
+Date: Thu, 31 Aug 2023 05:45:46 +0000
+Message-ID: <252306.c1700402530@nixpkgs.nixlore.dev>
+In-Reply-To: <252306@nixpkgs.nixlore.dev>
+References: <252306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252274#issuecomment-1700398528
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252306#issuecomment-1700402530
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The security advisory is out now:
-https://www.mozilla.org/en-US/security/advisories/mfsa2023-38/
-(though as usual it doesn't seem very relevant to non-web usage)
+@ofborg build yosys-symbiflow
