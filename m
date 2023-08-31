@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf: enable `perf stat` evens supported by `libpfm`
-Date: Thu, 31 Aug 2023 15:19:36 +0000
-Message-ID: <250180.c1701248469@nixpkgs.nixlore.dev>
-In-Reply-To: <250180@nixpkgs.nixlore.dev>
-References: <250180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angsd: pull patch pending upstream inclusion for parallel build fix
+Date: Thu, 31 Aug 2023 15:19:37 +0000
+Message-ID: <250309.c1701248494@nixpkgs.nixlore.dev>
+In-Reply-To: <250309@nixpkgs.nixlore.dev>
+References: <250309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250180#issuecomment-1701248469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250309#issuecomment-1701248494
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
