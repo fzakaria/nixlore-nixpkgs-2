@@ -1,23 +1,23 @@
 From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Fix 2
-Date: Thu, 31 Aug 2023 19:52:07 +0000
-Message-ID: <252630.patch.1caacf1bc961@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] wait...what
+Date: Thu, 31 Aug 2023 19:52:08 +0000
+Message-ID: <252630.patch.95b244e2cd1e@nixpkgs.nixlore.dev>
 In-Reply-To: <252630@nixpkgs.nixlore.dev>
 References: <252630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252630/commits/1caacf1bc96199b7168b346657460b6035082109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252630/commits/95b244e2cd1e703428356f75341526df78c93b5e
 X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/emilua/default.nix           | 226 +++++++++---------
- 1 file changed, 113 insertions(+), 113 deletions(-)
+ .../interpreters/emilua/default.nix           | 228 +++++++++---------
+ 1 file changed, 114 insertions(+), 114 deletions(-)
 
 diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index 49d3d473edb06..46025290af8a5 100644
+index 46025290af8a5..8e514e6facbf1 100644
 --- a/pkgs/development/interpreters/emilua/default.nix
 +++ b/pkgs/development/interpreters/emilua/default.nix
 @@ -1,114 +1,114 @@
@@ -134,6 +134,8 @@ index 49d3d473edb06..46025290af8a5 100644
 -    maintainers = with maintainers; [ manipuladordedados ];
 -    platforms = platforms.linux;
 -  };
+-}
+\ No newline at end of file
 +{ lib
 +, stdenv
 +, meson
@@ -247,5 +249,4 @@ index 49d3d473edb06..46025290af8a5 100644
 +    maintainers = with maintainers; [ manipuladordedados ];
 +    platforms = platforms.linux;
 +  };
- }
-\ No newline at end of file
++}
