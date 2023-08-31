@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt: 2.7.2 -> 2.7.3
-Date: Thu, 31 Aug 2023 12:28:54 +0000
-Message-ID: <252552.merged.1693484934@nixpkgs.nixlore.dev>
-In-Reply-To: <252552@nixpkgs.nixlore.dev>
-References: <252552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-lsp: 0.9.4 -> 0.9.5
+Date: Thu, 31 Aug 2023 12:30:37 +0000
+Message-ID: <252370.merged.1693485037@nixpkgs.nixlore.dev>
+In-Reply-To: <252370@nixpkgs.nixlore.dev>
+References: <252370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252552
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252370
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f25539f483a7dd6482e8f397b180b4dce01392d.
+Merged into master as b1aa4850b8cd114764bbe7ac7aecc20ed7b816f3.
