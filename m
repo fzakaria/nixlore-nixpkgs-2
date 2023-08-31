@@ -1,44 +1,64 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.elpi:_1.16.5_=E2=86=92_1.17.0?=
-Date: Thu, 31 Aug 2023 16:28:38 +0000
-Message-ID: <252595@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.elpi:_1.16.5_=E2=86=92_1.17.0?=
+Date: Thu, 31 Aug 2023 16:28:39 +0000
+Message-ID: <252595.patch.994fbfc9a289@nixpkgs.nixlore.dev>
+In-Reply-To: <252595@nixpkgs.nixlore.dev>
+References: <252595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252595/commits/994fbfc9a2898e1fb7da7b794a7a2715fca91727
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/LPCIC/elpi/blob/v1.17.0/CHANGES.md
-
-Tested there: https://github.com/coq-community/coq-nix-toolbox/pull/159
-
-cc co-author: @proux01.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252595
-base-commit: 118a61fadd13b186df175cee2aa16762e9d29724
+ pkgs/development/coq-modules/coq-elpi/default.nix | 4 ++--
+ pkgs/development/ocaml-modules/elpi/default.nix   | 5 +++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
+index fb31e88c467e2..9f958e8d1c44a 100644
+--- a/pkgs/development/coq-modules/coq-elpi/default.nix
++++ b/pkgs/development/coq-modules/coq-elpi/default.nix
+@@ -7,8 +7,8 @@ with builtins; with lib; let
+     { case = "8.13"; out = { version = "1.13.7"; };}
+     { case = "8.14"; out = { version = "1.13.7"; };}
+     { case = "8.15"; out = { version = "1.15.0"; };}
+-    { case = "8.16"; out = { version = "1.16.5"; };}
+-    { case = "8.17"; out = { version = "1.16.5"; };}
++    { case = "8.16"; out = { version = "1.17.0"; };}
++    { case = "8.17"; out = { version = "1.17.0"; };}
+   ] {} );
+ in mkCoqDerivation {
+   pname = "elpi";
+diff --git a/pkgs/development/ocaml-modules/elpi/default.nix b/pkgs/development/ocaml-modules/elpi/default.nix
+index ad3130a4ca0f9..0e0adcb0be87d 100644
+--- a/pkgs/development/ocaml-modules/elpi/default.nix
++++ b/pkgs/development/ocaml-modules/elpi/default.nix
+@@ -8,7 +8,7 @@
+ , ppxlib, ppx_deriving
+ , ppxlib_0_15, ppx_deriving_0_15
+ , coqPackages
+-, version ? if lib.versionAtLeast ocaml.version "4.08" then "1.16.5"
++, version ? if lib.versionAtLeast ocaml.version "4.08" then "1.17.0"
+     else if lib.versionAtLeast ocaml.version "4.07" then "1.15.2" else "1.14.1"
+ }:
+ 
+@@ -16,6 +16,7 @@ let p5 = camlp5; in
+ let camlp5 = p5.override { legacy = true; }; in
+ 
+ let fetched = coqPackages.metaFetch ({
++    release."1.17.0".sha256 = "sha256-DTxE8CvYl0et20pxueydI+WzraI6UPHMNvxyp2gU/+w=";
+     release."1.16.5".sha256 = "sha256-tKX5/cVPoBeHiUe+qn7c5FIRYCwY0AAukN7vSd/Nz9A=";
+     release."1.15.2".sha256 = "sha256-XgopNP83POFbMNyl2D+gY1rmqGg03o++Ngv3zJfCn2s=";
+     release."1.15.0".sha256 = "sha256:1ngdc41sgyzyz3i3lkzjhnj66gza5h912virkh077dyv17ysb6ar";
+@@ -34,7 +35,7 @@ buildDunePackage rec {
+   pname = "elpi";
+   inherit (fetched) version src;
+ 
+-  patches = lib.optional (lib.versionAtLeast version "1.16" || version == "dev")
++  patches = lib.optional (version == "1.16.5")
+     ./atd_2_10.patch;
+ 
+   minimalOCamlVersion = "4.04";
