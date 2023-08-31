@@ -1,31 +1,17 @@
-From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Fix 3
-Date: Thu, 31 Aug 2023 19:52:09 +0000
-Message-ID: <252630.patch.14d30deaa277@nixpkgs.nixlore.dev>
-In-Reply-To: <252630@nixpkgs.nixlore.dev>
-References: <252630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Linux kernel updates 2023-08-30
+Date: Thu, 31 Aug 2023 19:53:21 +0000
+Message-ID: <252605.c1701695292@nixpkgs.nixlore.dev>
+In-Reply-To: <252605@nixpkgs.nixlore.dev>
+References: <252605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252630/commits/14d30deaa27763a085b259cc11d699361fd1300e
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252605#issuecomment-1701695292
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/emilua/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Removed the bump of linux-rt to 5.10.192, this fails the same way as 5.10.192 used to: https://github.com/NixOS/nixpkgs/pull/251929#issuecomment-1699817670
 
-diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index 8e514e6facbf1..d818c26933ad0 100644
---- a/pkgs/development/interpreters/emilua/default.nix
-+++ b/pkgs/development/interpreters/emilua/default.nix
-@@ -104,7 +104,7 @@ stdenv.mkDerivation rec {
-   cd ..
-   '';
- 
--  meta = with lib; = {
-+  meta = with lib; {
-     description = "Lua execution engine";
-     homepage = "https://gitlab.com/emilua/emilua";
-     license = licenses.boost;
+5.10.193 seems to have fixed this, at least I can't reproduce this anymore. For linux-rt we should just wait until 5.10.193 or later is available with rt patches.
