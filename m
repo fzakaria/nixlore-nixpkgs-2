@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclear: 0.6.27 -> 0.6.30
-Date: Thu, 31 Aug 2023 22:20:14 +0000
-Message-ID: <249097.merged.1693520414@nixpkgs.nixlore.dev>
-In-Reply-To: <249097@nixpkgs.nixlore.dev>
-References: <249097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: migrate to CUDA redist from CUDA Toolkit
+Date: Thu, 31 Aug 2023 23:09:17 +0000
+Message-ID: <249259.c1701895083@nixpkgs.nixlore.dev>
+In-Reply-To: <249259@nixpkgs.nixlore.dev>
+References: <249259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249097
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249259#issuecomment-1701895083
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d69a9505c1cea3407eff0512d322947a9eae0b54.
+> Carrying on the torch lit by https://github.com/NixOS/nixpkgs/pull/168745.
+
+I see what you did there :)
