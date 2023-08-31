@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] doublecmd: 1.0.11 -> 1.1.1
-Date: Thu, 31 Aug 2023 21:02:24 +0000
-Message-ID: <252638.patch.3a0c5ab78e00@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python310Packages.pulumi-aws: 5.42.0 -> 6.0.3
+Date: Thu, 31 Aug 2023 21:02:25 +0000
+Message-ID: <252638.patch.bf2588de7053@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/3a0c5ab78e0032e2d3aecf26d8ed9624a39fc006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/bf2588de7053341b5fdcced3f50b3c85bc6cc033
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/file-managers/doublecmd/default.nix | 4 ++--
+ pkgs/development/python-modules/pulumi-aws/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/file-managers/doublecmd/default.nix b/pkgs/applications/file-managers/doublecmd/default.nix
-index 35f7855e53aae..6ab8240496835 100644
---- a/pkgs/applications/file-managers/doublecmd/default.nix
-+++ b/pkgs/applications/file-managers/doublecmd/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/python-modules/pulumi-aws/default.nix b/pkgs/development/python-modules/pulumi-aws/default.nix
+index a1cedcaa5ab4c..cad2f1366e187 100644
+--- a/pkgs/development/python-modules/pulumi-aws/default.nix
++++ b/pkgs/development/python-modules/pulumi-aws/default.nix
+@@ -12,7 +12,7 @@
+ buildPythonPackage rec {
+   pname = "pulumi-aws";
+   # Version is independant of pulumi's.
+-  version = "5.42.0";
++  version = "6.0.3";
+   format = "setuptools";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "doublecmd";
--  version = "1.0.11";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "doublecmd";
-     repo = "doublecmd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-UV5LooVkCBzUk9E7dYje6t19HOuMCO8jY+fNGTES0KA=";
-+    hash = "sha256-IccM7AwPiOtGHjAzvjQ99mrLFh8iZu8G7Rf71LJHB/g=";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "pulumi";
+     repo = "pulumi-aws";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-UUUnbByfxBMdJzZRu7EZHa809eshrR4h4poBxJAdTiI=";
++    hash = "sha256-AnyKDoD7hh3iYheUK8RXFfXEi5yChkZNAyWobC2ghmQ=";
    };
  
-   nativeBuildInputs = [
+   sourceRoot = "${src.name}/sdk/python";
