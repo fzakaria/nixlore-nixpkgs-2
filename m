@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.vsc-leetcode-cli: use buildNpmPackage
-Date: Thu, 31 Aug 2023 22:27:04 +0000
-Message-ID: <252441.rc1312344471@nixpkgs.nixlore.dev>
-In-Reply-To: <252441.patch.72ed25bfb71c@nixpkgs.nixlore.dev>
-References: <252441@nixpkgs.nixlore.dev> <252441.patch.72ed25bfb71c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.117.0 -> 0.118.2
+Date: Thu, 31 Aug 2023 23:23:32 +0000
+Message-ID: <252529.merged.1693524212@nixpkgs.nixlore.dev>
+In-Reply-To: <252529@nixpkgs.nixlore.dev>
+References: <252529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252441#discussion_r1312344471
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252529
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vsc-leetcode-cli/default.nix b/pkgs/tools/misc/vsc-leetcode-cli/default.nix
-> @@ -0,0 +1,25 @@
-> +{ buildNpmPackage, fetchFromGitHub, lib }:
-
-Single lines are nicer.
+Merged into master as 94d0957f86fd2a94fdd762cbd2af1457bad9a3f2.
