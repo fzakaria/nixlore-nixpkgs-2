@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Automatically updated nixos channel pins
-Date: Thu, 31 Aug 2023 21:56:12 +0000
-Message-ID: <252057.c1701835520@nixpkgs.nixlore.dev>
-In-Reply-To: <252057@nixpkgs.nixlore.dev>
-References: <252057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] sanoid: 2.1.0 -> 2.2.0
+Date: Thu, 31 Aug 2023 21:56:25 +0000
+Message-ID: <252104.merged.1693518985@nixpkgs.nixlore.dev>
+In-Reply-To: <252104@nixpkgs.nixlore.dev>
+References: <252104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252057#issuecomment-1701835520
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252104
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/is-channels-nix-gsc-io-active-or-is-there-an-alternative/32303/7
+Merged into release-23.05 as d2844e1817397c7be5264fa044eeeb6db321660b.
