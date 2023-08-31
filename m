@@ -1,42 +1,40 @@
-From: "Nick Wilburn" <senior.crepe@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] zarf: 0.29.0 -> 0.29.1
-Date: Thu, 31 Aug 2023 21:02:29 +0000
-Message-ID: <252638.patch.3f2fefc20e5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python311Packages.coredis: 4.15.1 -> 4.16.0
+Date: Thu, 31 Aug 2023 21:02:30 +0000
+Message-ID: <252638.patch.9b6df34f1a55@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/3f2fefc20e5aa7bb1756b9471573d5b28ad162a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/9b6df34f1a55f492ecba4513636fa7a73f8873ca
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/zarf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/coredis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/zarf/default.nix b/pkgs/applications/networking/cluster/zarf/default.nix
-index 6d367587946b2..7d730763c16f8 100644
---- a/pkgs/applications/networking/cluster/zarf/default.nix
-+++ b/pkgs/applications/networking/cluster/zarf/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/coredis/default.nix b/pkgs/development/python-modules/coredis/default.nix
+index 13fbe5ab123db..9185fe48bb9d3 100644
+--- a/pkgs/development/python-modules/coredis/default.nix
++++ b/pkgs/development/python-modules/coredis/default.nix
+@@ -13,7 +13,7 @@
  
- buildGoModule rec {
-   pname = "zarf";
--  version = "0.29.0";
-+  version = "0.29.1";
+ buildPythonPackage rec {
+   pname = "coredis";
+-  version = "4.15.1";
++  version = "4.16.0";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "defenseunicorns";
-     repo = "zarf";
-     rev = "v${version}";
--    hash = "sha256-MpjxyVOouivB1FT8ejKhq3lPSfCaXwxMXpyxoaNxVEk=";
-+    hash = "sha256-m/eyy3MpHHlxlWU9Y7tsQw5jGGZIKCvBkIgoRmvecBI=";
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "alisaifee";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-9nojHufUt53Ovoos4gaR7qh1xN8D1+gJOEyFsOndXJU=";
++    hash = "sha256-7qpoNc5/z8/EKtGWULrPPwfH9swYe9TqqUL+zxrFQSk=";
    };
  
--  vendorHash = "sha256-h/N50x64ROW3KJ5965vauSpkIoeq8Zn26eCEmJqU0Zg=";
-+  vendorHash = "sha256-p1QLNbkNlIwqHzLjGX5YGC2Xxu0nAjmMfGwKXhi9XkU=";
-   proxyVendor = true;
- 
-   preBuild = ''
+   postPatch = ''
