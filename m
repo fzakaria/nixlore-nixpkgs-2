@@ -1,38 +1,41 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "Dominik Ritter" <dritter03@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] josm: 18789 -> 18822
-Date: Thu, 31 Aug 2023 19:29:11 +0000
-Message-ID: <252625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] josm: 18789 -> 18822
+Date: Thu, 31 Aug 2023 19:29:12 +0000
+Message-ID: <252625.patch.86c5c181c3e3@nixpkgs.nixlore.dev>
+In-Reply-To: <252625@nixpkgs.nixlore.dev>
+References: <252625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252625/commits/86c5c181c3e378839292103086c381b4f8313d4b
 X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252625
-base-commit: 0f4255bf112a34a6d4f8a159d2444d176f2d79db
+ pkgs/applications/misc/josm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+index 3a920d191587a..3eff3c3d79f32 100644
+--- a/pkgs/applications/misc/josm/default.nix
++++ b/pkgs/applications/misc/josm/default.nix
+@@ -3,15 +3,15 @@
+ }:
+ let
+   pname = "josm";
+-  version = "18789";
++  version = "18822";
+   srcs = {
+     jar = fetchurl {
+       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
+-      hash = "sha256-0NuCdGqDNY+UCXv9AhX4oT0WJbxMc5ghkL0YvqVWXOs=";
++      hash = "sha256-pzB12lkcWGJ7sVdcfJZC2MnUowfWdElxny0pSQ5vjlw=";
+     };
+     macosx = fetchurl {
+       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java17.zip";
+-      hash = "sha256-f8VoPMF7cR6idzadkXC6/oUfzq4dnKb3UPa2JjsRNsw=";
++      hash = "sha256-MFiWbEU8C6Jvq9wkIKANQeqJh2/yC3y40ANnGEl4IF0=";
+     };
+     pkg = fetchsvn {
+       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
