@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-scarlett-gui: add alsa-utils to PATH
-Date: Thu, 31 Aug 2023 23:06:56 +0000
-Message-ID: <250825.c1701892852@nixpkgs.nixlore.dev>
-In-Reply-To: <250825@nixpkgs.nixlore.dev>
-References: <250825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rpi-imager: 1.7.4 -> 1.7.5
+Date: Thu, 31 Aug 2023 23:55:09 +0000
+Message-ID: <250972.merged.1693526109@nixpkgs.nixlore.dev>
+In-Reply-To: <250972@nixpkgs.nixlore.dev>
+References: <250972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250825#issuecomment-1701892852
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250972
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1083
+Merged into master as e50c0b1ce14944bb8313883090a48e249eaa016a.
