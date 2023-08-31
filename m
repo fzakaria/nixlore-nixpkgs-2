@@ -1,15 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shared-mime-info: 2.2 -> 2.2-37-g9b8ad99
-Date: Thu, 31 Aug 2023 14:25:59 +0000
-Message-ID: <252576.c1701156545@nixpkgs.nixlore.dev>
-In-Reply-To: <252576@nixpkgs.nixlore.dev>
-References: <252576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apptainer: 1.1.7 -> 1.2.2, singularity-ce: 3.11.1 -> 3.11.4
+Date: Thu, 31 Aug 2023 14:28:37 +0000
+Message-ID: <252580.c1701161130@nixpkgs.nixlore.dev>
+In-Reply-To: <252580@nixpkgs.nixlore.dev>
+References: <252580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252576#issuecomment-1701156545
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252580#issuecomment-1701161130
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't switch branches without mass-pinging. I'm not doing it wrong, the bot is the problem, not me.
+Result of `nixpkgs-review pr 252580` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- apptainer
+- apptainer-overriden-nixos
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist
