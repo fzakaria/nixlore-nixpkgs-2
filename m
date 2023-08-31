@@ -1,17 +1,15 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.surge: use buildNpmPackage
-Date: Thu, 31 Aug 2023 10:02:51 +0000
-Message-ID: <252460.r1604403205@nixpkgs.nixlore.dev>
-In-Reply-To: <252460@nixpkgs.nixlore.dev>
-References: <252460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: 16.7.6 -> 16.8.0
+Date: Thu, 31 Aug 2023 10:03:16 +0000
+Message-ID: <252407.c1700742168@nixpkgs.nixlore.dev>
+In-Reply-To: <252407@nixpkgs.nixlore.dev>
+References: <252407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252460#pullrequestreview-1604403205
-X-GitHub-Login: MoritzBoehme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252407#issuecomment-1700742168
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MoritzBoehme <MoritzBoehme@users.noreply.github.com>
+Superseded by #252281.
