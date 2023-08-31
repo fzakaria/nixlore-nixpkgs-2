@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: disable `bash-malloc` everywhere, not just on `musl`
-Date: Thu, 31 Aug 2023 15:19:33 +0000
-Message-ID: <250128.c1701248349@nixpkgs.nixlore.dev>
-In-Reply-To: <250128@nixpkgs.nixlore.dev>
-References: <250128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.2.13 -> 1.3
+Date: Thu, 31 Aug 2023 15:19:34 +0000
+Message-ID: <250131.c1701248389@nixpkgs.nixlore.dev>
+In-Reply-To: <250131@nixpkgs.nixlore.dev>
+References: <250131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250128#issuecomment-1701248349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250131#issuecomment-1701248389
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
