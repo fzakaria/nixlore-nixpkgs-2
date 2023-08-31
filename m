@@ -1,15 +1,17 @@
-From: "Feliix42" <Feliix42@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: virtualbox-modules-7.0.8 with kernel 6.4.10
-Date: Thu, 31 Aug 2023 14:40:30 +0000
-Message-ID: <249138.c1701181150@nixpkgs.nixlore.dev>
-In-Reply-To: <249138@nixpkgs.nixlore.dev>
-References: <249138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam: bind Linux-PAM locales from pam-specific folder
+Date: Thu, 31 Aug 2023 15:19:30 +0000
+Message-ID: <249487.c1701248244@nixpkgs.nixlore.dev>
+In-Reply-To: <249487@nixpkgs.nixlore.dev>
+References: <249487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249138#issuecomment-1701181150
-X-GitHub-Login: Feliix42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249487#issuecomment-1701248244
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any progress on the issue? As far as I can see on my system, the problem still persists as of 3efb0f6f404ec8dae31bdb1a9b17705ce0d6986e
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2612
