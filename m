@@ -1,17 +1,17 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethercalc: use buildNpmPackage
-Date: Thu, 31 Aug 2023 06:22:26 +0000
-Message-ID: <249605.c1700433096@nixpkgs.nixlore.dev>
-In-Reply-To: <249605@nixpkgs.nixlore.dev>
-References: <249605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] prismlauncher: add some missing dependencies
+Date: Thu, 31 Aug 2023 07:02:54 +0000
+Message-ID: <249776.c1700476165@nixpkgs.nixlore.dev>
+In-Reply-To: <249776@nixpkgs.nixlore.dev>
+References: <249776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249605#issuecomment-1700433096
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249776#issuecomment-1700476165
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @iblech Do you know what files I need to install to make this work? The standard install phase doesn't work.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Pretty sure it's this: https://github.com/NixOS/nixpkgs/issues/245439
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1081
