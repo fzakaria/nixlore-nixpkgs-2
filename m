@@ -1,44 +1,49 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailman: remove docutils input
-Date: Thu, 31 Aug 2023 11:02:00 +0000
-Message-ID: <252543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailman: remove docutils input
+Date: Thu, 31 Aug 2023 11:02:01 +0000
+Message-ID: <252543.patch.9c1c09870c4d@nixpkgs.nixlore.dev>
+In-Reply-To: <252543@nixpkgs.nixlore.dev>
+References: <252543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252543/commits/9c1c09870c4df37db1122ce0d0af1c0e251ead51
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+In Nixpkgs, we currently have the strange situation where
+pkgs.docutils (which was being used here) is on a different version
+than pkgs.python3.pkgs.docutils (which is propagated from sphinx).
+This led to a conflict here and a build failure.
 
-In Nixpkgs, we currently have the strange situation where pkgs.docutils (which was being used here) is on a different version than pkgs.python3.pkgs.docutils (which is propagated from sphinx). This led to a conflict here and a build failure.
-
-Since we'd need to provide the same version as propagated by sphinx anyway, let's just remove the explicit docutils check input and only use the version propagated by sphinx, avoiding this kind of conflict in future.
+Since we'd need to provide the same version as propagated by sphinx
+anyway, let's just remove the explicit docutils check input and only
+use the version propagated by sphinx, avoiding this kind of conflict
+in future.
 
 Fixes: 2312861130ec ("docutils: 0.19 -> 0.20.1")
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252543
-base-commit: 2dc5c6ef045ad396ca0e6cce0258108541c78d5b
+ pkgs/servers/mail/mailman/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/mailman/package.nix b/pkgs/servers/mail/mailman/package.nix
+index c92e7a2e39202..20c1771d089fc 100644
+--- a/pkgs/servers/mail/mailman/package.nix
++++ b/pkgs/servers/mail/mailman/package.nix
+@@ -2,7 +2,6 @@
+ , fetchpatch
+ , python3
+ , fetchPypi
+-, docutils
+ , sphinx
+ , postfix
+ , lynx
+@@ -41,7 +40,6 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
+-    docutils
+     sphinx
+   ];
+ 
