@@ -1,17 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qsv: init at 0.112.0
-Date: Wed, 30 Aug 2023 10:27:19 +0000
-Message-ID: <243808.c1698902289@nixpkgs.nixlore.dev>
-In-Reply-To: <243808@nixpkgs.nixlore.dev>
-References: <243808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: adapt and update to 3.0.7
+Date: Thu, 31 Aug 2023 14:34:12 +0000
+Message-ID: <243779.r1604911162@nixpkgs.nixlore.dev>
+In-Reply-To: <243779@nixpkgs.nixlore.dev>
+References: <243779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243808#issuecomment-1698902289
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243779#pullrequestreview-1604911162
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  Can you diff them?
+Approved.
 
-Not sure how to do that. Do I need a mac? I don't have one at the moment.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
