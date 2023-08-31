@@ -1,31 +1,42 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.datasets: 2.12.0 -> 2.14.4
-Date: Thu, 31 Aug 2023 01:06:06 +0000
-Message-ID: <252434.rc1310988421@nixpkgs.nixlore.dev>
-In-Reply-To: <252434.patch.3810cb56813c@nixpkgs.nixlore.dev>
-References: <252434@nixpkgs.nixlore.dev> <252434.patch.3810cb56813c@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transmission_4: 4.0.3 -> 4.0.4
+Date: Thu, 31 Aug 2023 01:07:21 +0000
+Message-ID: <252468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252434#discussion_r1310988421
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252468
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-> @@ -21,7 +21,7 @@
->  
->  buildPythonPackage rec {
->    pname = "datasets";
-> -  version = "2.12.0";
-> +  version = "2.14.4";
->    format = "setuptools";
->  
->    disabled = pythonOlder "3.7";
+## Description of changes
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
-https://github.com/huggingface/datasets/blob/53d55f33bfac9febb0c355e136f2847e5f3e3b53/setup.py#L265
+change log: https://github.com/transmission/transmission/releases/tag/4.0.4
 
-Besides this, LGTM.
+diff: https://github.com/transmission/transmission/compare/4.0.3...4.0.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252468
+base-commit: e35f1fd9763f2b11b3f723b88287949cc2afd37c
