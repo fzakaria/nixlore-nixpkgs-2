@@ -1,38 +1,193 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gabriel Simmer" <g@gmem.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ayatana-ido: 0.10.0 -> 0.10.1
+Subject: [PATCH 1/1] redisinsight: init at 2.30.0
 Date: Thu, 31 Aug 2023 12:16:58 +0000
-Message-ID: <252556.patch.7e48af9e0b32@nixpkgs.nixlore.dev>
-In-Reply-To: <252556@nixpkgs.nixlore.dev>
-References: <252556@nixpkgs.nixlore.dev>
+Message-ID: <252557.patch.5942921df746@nixpkgs.nixlore.dev>
+In-Reply-To: <252557@nixpkgs.nixlore.dev>
+References: <252557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252556/commits/7e48af9e0b32de797448e8107a9fe57a30e0c2a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252557/commits/5942921df7465ff7610f92ae64322d08a759b930
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ayatana-ido/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/redisinsight/default.nix            | 154 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 156 insertions(+)
+ create mode 100644 pkgs/development/tools/redisinsight/default.nix
 
-diff --git a/pkgs/development/libraries/ayatana-ido/default.nix b/pkgs/development/libraries/ayatana-ido/default.nix
-index c618a2ee3b5b2..85c785be3cb37 100644
---- a/pkgs/development/libraries/ayatana-ido/default.nix
-+++ b/pkgs/development/libraries/ayatana-ido/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/tools/redisinsight/default.nix b/pkgs/development/tools/redisinsight/default.nix
+new file mode 100644
+index 0000000000000..20ba4ba18c41a
+--- /dev/null
++++ b/pkgs/development/tools/redisinsight/default.nix
+@@ -0,0 +1,154 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeWrapper
++, makeDesktopItem
++, fixup_yarn_lock
++, yarn
++, nodejs_18
++, python3
++, fetchYarnDeps
++, electron
++, desktopToDarwinBundle
++, nest-cli
++, libsass
++, buildPackages
++, pkg-config
++, sqlite
++, xdg-utils
++}:
++let
++  nodejs = nodejs_18;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "redisinsight-electron";
++  version = "2.30.0";
++
++  src = fetchFromGitHub {
++    owner = "RedisInsight";
++    repo = "RedisInsight";
++    rev = "${finalAttrs.version}";
++    hash = "sha256-TzqbMycKcOlUSKvfghip/KdMRiwstkFP+iJG5/9JVlA=";
++  };
++
++  offlineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/yarn.lock";
++    sha256 = "sha256-aDr5wxM/Rp3Tj09nPpLPJHSG5A73+4rAfrMCcxCr7so=";
++  };
++
++  feOfflineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/redisinsight/yarn.lock";
++    sha256 = "sha256-O+8lNDrqPdxE+tgjpKbgm9Q66VlJaJgZRHlNyaFkumM=";
++  };
++
++  apiOfflineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/redisinsight/api/yarn.lock";
++    sha256 = "sha256-2Tvck+9MDj6s+7jehUEyPfJiFFxbMOYDFD/Qgt2En6c=";
++  };
++
++  nativeBuildInputs = [ yarn fixup_yarn_lock nodejs makeWrapper python3 nest-cli libsass pkg-config ]
++    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle ];
++
++  buildInputs = [ sqlite xdg-utils ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    export HOME=$(mktemp -d)
++    yarn config --offline set yarn-offline-mirror $offlineCache
++    fixup_yarn_lock yarn.lock
++    yarn install --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
++
++    yarn config --offline set yarn-offline-mirror $feOfflineCache
++    fixup_yarn_lock redisinsight/yarn.lock
++    yarn --offline --cwd redisinsight/ --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
++
++    yarn config --offline set yarn-offline-mirror $apiOfflineCache
++    fixup_yarn_lock redisinsight/api/yarn.lock
++    yarn --offline --cwd redisinsight/api/ --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive
++
++    patchShebangs node_modules/
++    patchShebangs redisinsight/node_modules/
++    patchShebangs redisinsight/api/node_modules/
++
++    mkdir -p "$HOME/.node-gyp/${nodejs.version}"
++    echo 9 >"$HOME/.node-gyp/${nodejs.version}/installVersion"
++    ln -sfv "${nodejs}/include" "$HOME/.node-gyp/${nodejs.version}"
++    export npm_config_nodedir=${nodejs}
++
++    pushd redisinsight
++    # Build the sqlite3 package.
++    npm_config_node_gyp="${buildPackages.nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js" npm rebuild --verbose --sqlite=${sqlite.dev} sqlite3
++    popd
++
++    substituteInPlace redisinsight/api/config/default.ts \
++      --replace "process['resourcesPath']" "\"$out/share/redisinsight\"" \
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++    yarn config --offline set yarn-offline-mirror $offlineCache
++
++    pushd node_modules/node-sass
++    LIBSASS_EXT=auto yarn run build --offline
++    popd
++
++    yarn --offline build:prod
++
++    yarn --offline electron-builder \
++      --dir ${if stdenv.isDarwin then "--macos" else "--linux"} ${if stdenv.hostPlatform.isAarch64 then "--arm64" else "--x64"} \
++      -c.electronDist=${electron}/lib/electron \
++      -c.electronVersion=${electron.version}
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    # resources
++    mkdir -p "$out/share/redisinsight"
++    mkdir -p "$out/share/redisinsight/static/resources/plugins"
++    mkdir -p "$out/share/redisinsight/default"
++
++    cp -r release/${if stdenv.isDarwin then "darwin-" else "linux-"}${lib.optionalString stdenv.hostPlatform.isAarch64 "arm64-"}unpacked/resources/{app.asar,app.asar.unpacked} $out/share/redisinsight/
++    cp -r resources/ $out/share/redisinsight
++
++    # icons
++    for icon in "$out/resources/icons/*.png"; do
++      mkdir -p "$out/share/icons/hicolor/$(basename $icon .png)/apps"
++      ln -s "$icon" "$out/share/icons/hicolor/$(basename $icon .png)/apps/redisinsight.png"
++    done
++
++    ln -s "${finalAttrs.desktopItem}/share/applications" "$out/share/applications"
++
++    makeWrapper '${electron}/bin/electron' "$out/bin/redisinsight" \
++      --add-flags "$out/share/redisinsight/app.asar" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --chdir "$out/share/redisinsight" \
++      --argv0 "$out/share/redisinsight/app.asar"
++
++    runHook postInstall
++  '';
++
++  desktopItem = makeDesktopItem {
++    name = "redisinsight";
++    exec = "redisinsight %u";
++    icon = "redisinsight";
++    desktopName = "RedisInsight";
++    genericName = "RedisInsight Redis Client";
++    comment = finalAttrs.meta.description;
++    categories = [ "Development" ];
++    startupWMClass = "redisinsight";
++  };
++
++  meta = with lib; {
++    description = "RedisInsight Redis client powered by Electron";
++    homepage = "https://github.com/RedisInsight/RedisInsight";
++    license = licenses.sspl;
++    maintainers = with maintainers; [ gmemstr ];
++    platforms = [ "x86_64-linux" ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c43fb7f893bbc..06de732ca4f4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20079,6 +20079,8 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "ayatana-ido";
--  version = "0.10.0";
-+  version = "0.10.1";
+   redis-plus-plus = callPackage ../development/libraries/redis-plus-plus { };
  
-   src = fetchFromGitHub {
-     owner = "AyatanaIndicators";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-jpNsH8c5ObnO+/AqsribvyFZhm7mmCFGNx9p4QHZKQE=";
-+    sha256 = "sha256-uecUyqSL02SRdlLbWIy0luHACTFoyMXQ6rOIYuisZsw=";
-   };
++  redisinsight = callPackage ../development/tools/redisinsight { };
++
+   redo = callPackage ../development/tools/build-managers/redo { };
  
-   nativeBuildInputs = [ pkg-config cmake ];
+   redo-apenwarr = callPackage ../development/tools/build-managers/redo-apenwarr { };
