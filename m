@@ -1,47 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] git-mit: 5.12.146 -> 5.12.147
-Date: Thu, 31 Aug 2023 21:01:42 +0000
-Message-ID: <252638.patch.d1b4b01b8058@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] phrase-cli: 2.8.4 -> 2.11.0
+Date: Thu, 31 Aug 2023 21:01:43 +0000
+Message-ID: <252638.patch.32b325e64b02@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/d1b4b01b805804b8b5c83246f551663721931071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/32b325e64b02ac2142ffb40e2339335222b51f72
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PurpleBooth/git-mit/compare/v5.12.146...v5.12.147
-
-Changelog: https://github.com/PurpleBooth/git-mit/releases/tag/v5.12.147
 ---
- pkgs/applications/version-management/git-mit/default.nix | 6 +++---
+ pkgs/tools/misc/phrase-cli/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
-index 4c96bc13b44ca..16110a69bb416 100644
---- a/pkgs/applications/version-management/git-mit/default.nix
-+++ b/pkgs/applications/version-management/git-mit/default.nix
-@@ -10,7 +10,7 @@
- }:
+diff --git a/pkgs/tools/misc/phrase-cli/default.nix b/pkgs/tools/misc/phrase-cli/default.nix
+index a4eba4aaf0a40..3de9148c98ab5 100644
+--- a/pkgs/tools/misc/phrase-cli/default.nix
++++ b/pkgs/tools/misc/phrase-cli/default.nix
+@@ -2,16 +2,16 @@
  
- let
--  version = "5.12.146";
-+  version = "5.12.147";
- in
- rustPlatform.buildRustPackage {
-   pname = "git-mit";
-@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage {
-     owner = "PurpleBooth";
-     repo = "git-mit";
-     rev = "v${version}";
--    hash = "sha256-VN1TbK9wi5Nt2K3yKx2lYSP30zSpwNETQ4OyHj8zxBg=";
-+    hash = "sha256-TaYuxyezegPZPWlkYcZk+YhmHqQ/P1nO5D5JC3LN8bo=";
+ buildGoModule rec {
+   pname = "phrase-cli";
+-  version = "2.8.4";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "phrase";
+     repo = "phrase-cli";
+     rev = version;
+-    sha256 = "sha256-tYpn93PSvO9g31soDOW0+gOBaypMUlx9Xfo0H3ftJQk=";
++    sha256 = "sha256-8LhXsrO0sXMu7cXNoLafwNgCO99zGcQBYcCmqJfM2KY=";
    };
  
--  cargoHash = "sha256-YtUuRLjmehG+5kUiCo4LK0PkKAckr28UahlrAjm9MYw=";
-+  cargoHash = "sha256-9oqw2rIAhdo5G2GsW7rwHMymgFASKE7OrVqO2ewfG2g=";
+-  vendorHash = "sha256-SooYBVXcll8QciK8J68wUAsAH6kN+lWlmPS8h0Hw4e0=";
++  vendorHash = "sha256-lbJetTERQKnDKmM1VqRWU0OjZPm+bfeQ9ZThs/TzxIU=";
  
-   nativeBuildInputs = [ pkg-config ];
+   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
  
