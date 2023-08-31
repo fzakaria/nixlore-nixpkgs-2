@@ -1,15 +1,15 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/mautrix-whatsapp: init
-Date: Thu, 31 Aug 2023 18:08:15 +0000
-Message-ID: <246842.c1701529669@nixpkgs.nixlore.dev>
-In-Reply-To: <246842@nixpkgs.nixlore.dev>
-References: <246842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qtstyleplugin-kvantum: fix loading builtin themes on Qt 6
+Date: Thu, 31 Aug 2023 19:28:28 +0000
+Message-ID: <246977.c1701665792@nixpkgs.nixlore.dev>
+In-Reply-To: <246977@nixpkgs.nixlore.dev>
+References: <246977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246842#issuecomment-1701529669
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246977#issuecomment-1701665792
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant Hi and please excuse the delay. Thank you for spotting this. I created a PR: https://github.com/NixOS/nixpkgs/pull/252615
+@romildo as you already approved this, do you want to merge this?
