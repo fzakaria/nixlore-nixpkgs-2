@@ -1,52 +1,84 @@
-From: "tnytown" <tnytown@users.noreply.github.com>
+From: "Andrew Pan" <a@tny.town>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: merge `env` in body of derivation
-Date: Thu, 31 Aug 2023 17:57:28 +0000
-Message-ID: <252611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: fix `env` shallow merge
+Date: Thu, 31 Aug 2023 17:57:29 +0000
+Message-ID: <252611.patch.dc56cbd50915@nixpkgs.nixlore.dev>
+In-Reply-To: <252611@nixpkgs.nixlore.dev>
+References: <252611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252611/commits/dc56cbd5091549b6b14751e97e61044b6b4582ca
 X-GitHub-Login: tnytown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Fixes regression caused by #252244.
 
-`env` was defined on its own in the first attrset and merged into the second attrset:
+`env` was first defined in its own attrset, which was merged with a
+second attrset:
 
-https://github.com/NixOS/nixpkgs/blob/c7bb13c661e20f49cbe3af71e61e66968ec803bf/pkgs/applications/editors/emacs/generic.nix#L143-L148
+```nix
+...
+{
+   env = {
+     NATIVE_FULL_AOT = "1";
+     LIBRARY_PATH = lib.concatStringsSep ":" libGccJitLibraryPaths;
+   };
+} // {
+...
+   env.NIX_CFLAGS_COMPILE = ...
+...
+}
+```
 
-... which was overwritten when `env.NIX_CFLAGS_COMPILE` was specified in the second attrset.
+In this situation, the `env` from the first attrset is not preserved,
+since `//` does a shallow merge.
 
-https://github.com/NixOS/nixpkgs/blob/c7bb13c661e20f49cbe3af71e61e66968ec803bf/pkgs/applications/editors/emacs/generic.nix#L344-L347
-
-https://github.com/NixOS/nixpkgs/pull/252244#issuecomment-1701454930
-
-CC @alyssais, @Atemu, @AndersonTorres
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Andrew Pan <a@tny.town>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252611
-base-commit: e919958b42b090606b8d070a676de62d832db67a
+ pkgs/applications/editors/emacs/generic.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index 494355b4353e7..77adcd27f5001 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -140,12 +140,7 @@ let
+            then llvmPackages_14.stdenv
+            else stdenv) mkDerivation;
+ in
+-mkDerivation (finalAttrs: (lib.optionalAttrs withNativeCompilation {
+-  env = {
+-    NATIVE_FULL_AOT = "1";
+-    LIBRARY_PATH = lib.concatStringsSep ":" libGccJitLibraryPaths;
+-  };
+-} // {
++mkDerivation (finalAttrs: {
+   pname = pname
+           + (if noGui then "-nox"
+              else if variant == "macport" then "-macport"
+@@ -341,10 +336,14 @@ mkDerivation (finalAttrs: (lib.optionalAttrs withNativeCompilation {
+   ++ lib.optional withXwidgets "--with-xwidgets"
+   ;
+ 
+-  # Fixes intermittent segfaults when compiled with LLVM >= 7.0.
+-  # See https://github.com/NixOS/nixpkgs/issues/127902
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString (variant == "macport")
+-    "-include ${./macport_noescape_noop.h}";
++  env = lib.optionalAttrs withNativeCompilation {
++    NATIVE_FULL_AOT = "1";
++    LIBRARY_PATH = lib.concatStringsSep ":" libGccJitLibraryPaths;
++  } // lib.optionalAttrs (variant == "macport") {
++    # Fixes intermittent segfaults when compiled with LLVM >= 7.0.
++    # See https://github.com/NixOS/nixpkgs/issues/127902
++    NIX_CFLAGS_COMPILE = "-include ${./macport_noescape_noop.h}";
++  };
+ 
+   enableParallelBuilding = true;
+ 
+@@ -405,4 +404,4 @@ mkDerivation (finalAttrs: (lib.optionalAttrs withNativeCompilation {
+   meta = meta // {
+     broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+   };
+-}))
++})
