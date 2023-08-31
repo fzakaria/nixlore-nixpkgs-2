@@ -1,36 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/45] traceroute: 2.1.2 -> 2.1.3
-Date: Thu, 31 Aug 2023 13:42:44 +0000
-Message-ID: <252574.patch.10dd5ff561df@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/45] python310Packages.grpc-interceptor: 0.15.2 -> 0.15.3
+Date: Thu, 31 Aug 2023 13:42:45 +0000
+Message-ID: <252574.patch.af74ef4a777e@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/10dd5ff561df881adcbb2e0a16b429dc3f18d59b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/af74ef4a777edffb421f439a40a7e825ca1829b4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/traceroute/default.nix | 4 ++--
+ pkgs/development/python-modules/grpc-interceptor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/traceroute/default.nix b/pkgs/tools/networking/traceroute/default.nix
-index 9d092aac560ca..c0171ea5880d9 100644
---- a/pkgs/tools/networking/traceroute/default.nix
-+++ b/pkgs/tools/networking/traceroute/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/grpc-interceptor/default.nix b/pkgs/development/python-modules/grpc-interceptor/default.nix
+index bfccc74966ae0..a940aa17de741 100644
+--- a/pkgs/development/python-modules/grpc-interceptor/default.nix
++++ b/pkgs/development/python-modules/grpc-interceptor/default.nix
+@@ -12,7 +12,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "traceroute";
--  version = "2.1.2";
-+  version = "2.1.3";
+ buildPythonPackage rec {
+   pname = "grpc-interceptor";
+-  version = "0.15.2";
++  version = "0.15.3";
+   format = "pyproject";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/traceroute/${pname}-${version}.tar.gz";
--    sha256 = "sha256-UHwmjyl3tOIYznPn6+1Fug2XCoykmV3Zy7H/6OmbWx8=";
-+    sha256 = "sha256-BevHq6KKkQD5u65Uzuy/dcgsz0a9/Oi11kgGRZp+BBI=";
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "d5h-foss";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-zulK0SVehzHcrmgIyH0D5sUOiAN53eIg88IoVyF6/DA=";
++    hash = "sha256-tTi1X1r7584ZXa12eLp2G/Am8G6Dnd18eE5wF/Lp/EY=";
    };
  
-   makeFlags = [
+   patches = [
