@@ -1,20 +1,15 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.merlin: 4.9 -> 4.10
-Date: Thu, 31 Aug 2023 09:06:58 +0000
-Message-ID: <252465.c1700653253@nixpkgs.nixlore.dev>
-In-Reply-To: <252465@nixpkgs.nixlore.dev>
-References: <252465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] closurecompiler: 20230502 -> 20230802
+Date: Thu, 31 Aug 2023 09:10:05 +0000
+Message-ID: <252470.merged.1693473005@nixpkgs.nixlore.dev>
+In-Reply-To: <252470@nixpkgs.nixlore.dev>
+References: <252470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252465#issuecomment-1700653253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252470
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252465` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- dot-merlin-reader
-- ligo
+Merged into master as 30670da652bdb72bf49f13b193cd1a321c0f5a9f.
