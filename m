@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pydiscourse: init at 1.4.0
-Date: Thu, 31 Aug 2023 08:50:37 +0000
-Message-ID: <252145.c1700627296@nixpkgs.nixlore.dev>
-In-Reply-To: <252145@nixpkgs.nixlore.dev>
-References: <252145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 12.5.2 -> 12.5.3
+Date: Thu, 31 Aug 2023 08:50:40 +0000
+Message-ID: <252211.c1700627375@nixpkgs.nixlore.dev>
+In-Reply-To: <252211@nixpkgs.nixlore.dev>
+References: <252211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252145#issuecomment-1700627296
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252211#issuecomment-1700627375
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  4 packages built:
-
-- python310Packages.pydiscourse
-- python310Packages.pydiscourse.dist
-- python311Packages.pydiscourse
-- python311Packages.pydiscourse.dist
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1082
