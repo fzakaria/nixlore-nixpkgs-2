@@ -1,15 +1,17 @@
-From: "aaylnx" <aaylnx@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: 3.8.5.50499 -> 3.8.6.50504
-Date: Sun, 27 Aug 2023 12:04:58 +0000
-Message-ID: <233044.c1694650440@nixpkgs.nixlore.dev>
-In-Reply-To: <233044@nixpkgs.nixlore.dev>
-References: <233044@nixpkgs.nixlore.dev>
+Subject: Re: Steam-Run should not depend on Steam
+Date: Thu, 31 Aug 2023 16:29:16 +0000
+Message-ID: <232640.c1701377057@nixpkgs.nixlore.dev>
+In-Reply-To: <232640@nixpkgs.nixlore.dev>
+References: <232640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/233044#issuecomment-1694650440
-X-GitHub-Login: aaylnx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232640#issuecomment-1701377057
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hellwolf, Thanks very much for the reply. Yes, I think the bug that you link to is my issue and not something Silverblue specific. If I run `insync status`, I also get the same reply reported there, "Insync doesn't seem to be running. Start it first." Nevertheless, it is running and I can access it via the kde system tray, however there's simply a blank space for the icon. As you indicate, this is most likely an upstream bug. Thanks!
+The steam-run license issue came up again in a discussion in social media. I support creating a general purpose tool and use it as base for specialized ones!
+
+It's also important to document the tool in a way new users find it when needed and don't have the experience that NixOS is broken (binaries don't work).
