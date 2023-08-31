@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.flet: fix out of the box experience
-Date: Thu, 31 Aug 2023 10:37:48 +0000
-Message-ID: <251877.c1700792416@nixpkgs.nixlore.dev>
-In-Reply-To: <251877@nixpkgs.nixlore.dev>
-References: <251877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-dns: 3.2.9 -> 3.3.0
+Date: Thu, 31 Aug 2023 11:04:31 +0000
+Message-ID: <251969.merged.1693479871@nixpkgs.nixlore.dev>
+In-Reply-To: <251969@nixpkgs.nixlore.dev>
+References: <251969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251877#issuecomment-1700792416
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251969
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the failures
+Merged into master as 19f9b7c898633918cdfbaf56550ddd5e7b4c92ad.
