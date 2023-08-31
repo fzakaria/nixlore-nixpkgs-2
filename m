@@ -1,74 +1,82 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.blockfrost-python: init at 0.5.3
-Date: Thu, 31 Aug 2023 03:06:04 +0000
-Message-ID: <252483.patch.0042d1a59957@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.cose: init at 1.0.1
+Date: Thu, 31 Aug 2023 03:06:05 +0000
+Message-ID: <252483.patch.35e66ea4f690@nixpkgs.nixlore.dev>
 In-Reply-To: <252483@nixpkgs.nixlore.dev>
 References: <252483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252483/commits/0042d1a5995776402522377de809613aa1b3fe04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252483/commits/35e66ea4f690fd54b78d01e2ded2d32e7c04e5c8
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockfrost-python/default.nix             | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/blockfrost-python/default.nix
+ .../python-modules/cose/default.nix           | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cose/default.nix
 
-diff --git a/pkgs/development/python-modules/blockfrost-python/default.nix b/pkgs/development/python-modules/blockfrost-python/default.nix
+diff --git a/pkgs/development/python-modules/cose/default.nix b/pkgs/development/python-modules/cose/default.nix
 new file mode 100644
-index 0000000000000..043384e80bf0e
+index 0000000000000..c591677b53160
 --- /dev/null
-+++ b/pkgs/development/python-modules/blockfrost-python/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/cose/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +# Python deps
-+, requests
++, attrs
++, cbor2
++, certvalidator
++, cryptography
++, ecdsa
 +, setuptools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "blockfrost-python";
-+  version = "0.5.3";
++  pname = "cose";
++  version = "1.0.1";
 +
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "blockfrost";
-+    repo = "blockfrost-python";
-+    rev = "${version}";
-+    hash = "sha256-mQ8avjyLARJONYn18neCyuHEuv3ySyCNMe+P4+Dlxck=";
++    owner = "TimothyClaeys";
++    repo = "pycose";
++    rev = "v${version}";
++    hash = "sha256-8d6HebWlSKgx7dmOnT7ZZ5mrMfg6mNWhz1hHPv75XF4=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    requests
++    attrs
++    cbor2
++    certvalidator
++    cryptography
++    ecdsa
 +    setuptools
 +  ];
 +
-+  pythonImportsCheck = [ "blockfrost" ];
++  pythonImportsCheck = [ "pycose" ];
 +
 +  meta = with lib; {
-+    description = "Python SDK for the Blockfrost.io API";
-+    homepage = "https://github.com/blockfrost/blockfrost-python";
-+    license = licenses.asl20;
++    description = "A Python implementation of the COSE specification";
++    homepage = "https://github.com/TimothyClaeys/pycose";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ t4ccer ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07579855b6645..2403280c6814c 100644
+index 2403280c6814c..0dffd99b77619 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1436,6 +1436,8 @@ self: super: with self; {
+@@ -2201,6 +2201,8 @@ self: super: with self; {
  
-   block-io = callPackage ../development/python-modules/block-io { };
+   corsair-scan = callPackage ../development/python-modules/corsair-scan { };
  
-+  blockfrost-python = callPackage ../development/python-modules/blockfrost-python { };
++  cose = callPackage ../development/python-modules/cose { };
 +
-   blocksat-cli = callPackage ../development/python-modules/blocksat-cli { };
+   cot = callPackage ../development/python-modules/cot { };
  
-   blosc2 = callPackage ../development/python-modules/blosc2 { };
+   covCore = callPackage ../development/python-modules/cov-core { };
