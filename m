@@ -1,47 +1,39 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] grype: 0.65.2 -> 0.66.0
-Date: Thu, 31 Aug 2023 21:03:04 +0000
-Message-ID: <252638.patch.068d8a9591ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python311Packages.celery: 5.3.1 -> 5.3.3
+Date: Thu, 31 Aug 2023 21:03:05 +0000
+Message-ID: <252638.patch.26f13155e615@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/068d8a9591acfa5250920d0b60ec156b010c9068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/26f13155e6156fef73e13752002df1cf3489e17d
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/grype/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/celery/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
-index b1668c1274aa7..1654a903add2e 100644
---- a/pkgs/tools/security/grype/default.nix
-+++ b/pkgs/tools/security/grype/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index 1864b58d92d3a..0874c58c19476 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -28,14 +28,14 @@
  
- buildGoModule rec {
-   pname = "grype";
--  version = "0.65.2";
-+  version = "0.66.0";
+ buildPythonPackage rec {
+   pname = "celery";
+-  version = "5.3.1";
++  version = "5.3.3";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ST+fJfkViQubCWVMY2BbOgE7tOpXjCX1ATLBmLmvMiY=";
-+    hash = "sha256-oZSXUwWucSyd2JYx0TkYfxgP6NZjjA2bhTrlOJSNh8c=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildGoModule rec {
+   disabled = pythonOlder "3.7";
  
-   proxyVendor = true;
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+E0cIaFSDBFsK30mWTkmWBGRQ1oDqnS3fJQbk8ocYhA=";
++    hash = "sha256-uskO+ZtwubW11M/Ov28atRaLhsYSC8fFgUzYI039k4E=";
+   };
  
--  vendorHash = "sha256-HaqJ1Pc0A29D0HielGhP6uxkVccB8JyUrm0Q5nW8teU=";
-+  vendorHash = "sha256-Ur68es1eXsIldXqZjBbtMoK2fjvTIZ+ae2cWaiNzfBg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   propagatedBuildInputs = [
