@@ -1,22 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coconut: 2.2.0 -> 3.0.3
-Date: Thu, 31 Aug 2023 03:43:08 +0000
-Message-ID: <252174.r1603872652@nixpkgs.nixlore.dev>
-In-Reply-To: <252174@nixpkgs.nixlore.dev>
-References: <252174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yambar-hyprland-wses: init at 0.1.0
+Date: Thu, 31 Aug 2023 03:50:37 +0000
+Message-ID: <252319.c1700328642@nixpkgs.nixlore.dev>
+In-Reply-To: <252319@nixpkgs.nixlore.dev>
+References: <252319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252174#pullrequestreview-1603872652
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252319#issuecomment-1700328642
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff lgtm, builds on x86_64-linux:
-
-4 packages built:
-coconut coconut.dist python311Packages.coconut python311Packages.coconut.dist
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2609
