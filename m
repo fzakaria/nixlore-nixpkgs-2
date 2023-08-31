@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CuboCore.coreinfo: 4.4.0 -> 4.5.0
-Date: Thu, 31 Aug 2023 08:21:48 +0000
-Message-ID: <252515.patch.d56dcd376ca1@nixpkgs.nixlore.dev>
-In-Reply-To: <252515@nixpkgs.nixlore.dev>
-References: <252515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pycardano: init at 0.9.0
+Date: Thu, 31 Aug 2023 08:25:12 +0000
+Message-ID: <252483.rc1311276778@nixpkgs.nixlore.dev>
+In-Reply-To: <252483.patch.4810bb105ebb@nixpkgs.nixlore.dev>
+References: <252483@nixpkgs.nixlore.dev> <252483.patch.4810bb105ebb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252515/commits/d56dcd376ca16aa8696059bf4dbf2e0d8545f53b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252483#discussion_r1311276778
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cubocore-packages/coreinfo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pycardano/default.nix b/pkgs/development/python-modules/pycardano/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  cose_0_9_dev8 = cose.overridePythonAttrs (old: rec {
+> +    version = "0.9.dev8";
+> +    src = (old.src.override {
+> +      rev = "v${version}";
+> +      hash = "sha256-/jwq2C2nvHInsgPG4jZCr+XsvlUJdYewAkasrUPVaHM=";
+> +    });
+> +    pythonImportsCheck = [ "cose" ];
+> +  });
 
-diff --git a/pkgs/applications/misc/cubocore-packages/coreinfo/default.nix b/pkgs/applications/misc/cubocore-packages/coreinfo/default.nix
-index bb9e603f06c70..784af76bca18f 100644
---- a/pkgs/applications/misc/cubocore-packages/coreinfo/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/coreinfo/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "coreinfo";
--  version = "4.4.0";
-+  version = "4.5.0";
- 
-   src = fetchFromGitLab {
-     owner = "cubocore/coreapps";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-EWz2FQQzWVeP2qw1pz2Lg3COUo2y7/9a105R1Bj0Aqw=";
-+    sha256 = "sha256-DmvmFMttEvNnIp1zwCe0BLrMx3Wlw1U9LcJwyb4Mx9U=";
-   };
- 
-   nativeBuildInputs = [
+Overriding for Python modules should be avoided by all costs and only used as a last resort. If the pinning `pycardano` for `cose` can't be relaxed then upstream has to fix it.
