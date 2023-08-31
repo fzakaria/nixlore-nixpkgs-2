@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-glob: use buildNpmPackage
-Date: Thu, 31 Aug 2023 15:15:28 +0000
-Message-ID: <250077.c1701241422@nixpkgs.nixlore.dev>
-In-Reply-To: <250077@nixpkgs.nixlore.dev>
-References: <250077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash: disable `bash-malloc` everywhere, not just on `musl`
+Date: Thu, 31 Aug 2023 15:19:33 +0000
+Message-ID: <250128.c1701248349@nixpkgs.nixlore.dev>
+In-Reply-To: <250128@nixpkgs.nixlore.dev>
+References: <250128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250077#issuecomment-1701241422
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250128#issuecomment-1701248349
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda would you like to maintain the package?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2612
