@@ -1,86 +1,40 @@
-From: =?utf-8?q?Dimitrije_Radojevi=C4=87?= <me@dimitrije.website>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.krb: add v0.16
-Date: Thu, 31 Aug 2023 18:05:13 +0000
-Message-ID: <252614.patch.b3cfb91b777b@nixpkgs.nixlore.dev>
-In-Reply-To: <252614@nixpkgs.nixlore.dev>
-References: <252614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: Add frederictobiasc
+Date: Thu, 31 Aug 2023 18:06:09 +0000
+Message-ID: <252615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252614/commits/b3cfb91b777ba46578dc1bc502694222a574076e
-X-GitHub-Login: dimitrijer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252615
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/janestreet/0.16.nix         | 22 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +-
- 2 files changed, 23 insertions(+), 1 deletion(-)
+Adding myself as a maintainer to uphold reference in https://github.com/NixOS/nixpkgs/pull/246842
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.16.nix b/pkgs/development/ocaml-modules/janestreet/0.16.nix
-index 8adec0c53cfad..2df4c08e7d588 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.16.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.16.nix
-@@ -5,6 +5,7 @@
- , lib
- , openssl
- , zstd
-+, krb5
- }:
- 
- with self;
-@@ -426,6 +427,13 @@ with self;
-     '';
-   };
- 
-+  hex_encode = janePackage {
-+    pname = "hex_encode";
-+    hash = "sha256-jnsf5T1D1++AUdrato/NO3gTVXu14klXozHFIG9HH/o=";
-+    meta.description = "Hexadecimal encoding library";
-+    propagatedBuildInputs = [ core ppx_jane ounit ];
-+  };
-+
-   higher_kinded = janePackage {
-     pname = "higher_kinded";
-     hash = "sha256-aCpYc7f4mrPsGp038YabEyw72cA6GbCKsok+5Hej5P0=";
-@@ -525,6 +533,13 @@ with self;
-     buildInputs = [ dune-configurator ppx_assert stdio ];
-   };
- 
-+  krb = janePackage {
-+    pname = "krb";
-+    hash = "sha256-+XwYKwpl668fZ23YEbL1wW9PlaIIjbP/hHwNanf3dAY=";
-+    meta.description = "A library for using Kerberos for both Rpc and Tcp communication";
-+    propagatedBuildInputs = [ async base core env_config hex_encode ppx_jane protocol_version_header username_kernel dune-configurator krb5 ];
-+  };
-+
-   lru_cache = janePackage {
-     pname = "lru_cache";
-     hash = "sha256-FqOBC4kBL9IuFIL4JrVU7iF1AUu+1R/CchR52eyEsa8=";
-@@ -1184,6 +1199,13 @@ with self;
-     propagatedBuildInputs = [ base ];
-   };
- 
-+  username_kernel = janePackage {
-+    pname = "username_kernel";
-+    hash = "sha256-UvFL/M9OsD+SOs9MYMKiKzZilLJHzriop6SPA4bOhZQ=";
-+    meta.description = "An identifier for a user";
-+    propagatedBuildInputs = [ core ppx_jane ];
-+  };
-+
-   variantslib = janePackage {
-     pname = "variantslib";
-     hash = "sha256-8NoNkyIP7iEEiei+Q1zrPoJjnWwhCsLsY1vgua22gnw=";
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 216d490972b00..64e3e12d7dba6 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -730,7 +730,7 @@ let
-       if lib.versionOlder "4.13.1" ocaml.version
-       then import ../development/ocaml-modules/janestreet/0.16.nix {
-         inherit self;
--        inherit (pkgs) bash fetchpatch fzf lib openssl zstd;
-+        inherit (pkgs) bash fetchpatch fzf lib openssl zstd krb5;
-       }
-       else if lib.versionOlder "4.10.2" ocaml.version
-       then import ../development/ocaml-modules/janestreet/0.15.nix {
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252615
+base-commit: c7bb13c661e20f49cbe3af71e61e66968ec803bf
