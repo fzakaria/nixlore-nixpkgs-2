@@ -1,38 +1,48 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anytype: wayland support
-Date: Thu, 31 Aug 2023 20:03:44 +0000
-Message-ID: <252632.patch.9c6b83001df2@nixpkgs.nixlore.dev>
-In-Reply-To: <252632@nixpkgs.nixlore.dev>
-References: <252632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fortify-headers: add patches to improve compatibility
+Date: Thu, 31 Aug 2023 20:06:59 +0000
+Message-ID: <252633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252632/commits/9c6b83001df255b402638fc3f49f961b9b3ac267
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252633
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/anytype/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
-index 090d1d5dca6b0..c7cfbe53d2de1 100644
---- a/pkgs/applications/misc/anytype/default.nix
-+++ b/pkgs/applications/misc/anytype/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, appimageTools }:
-+{ lib, fetchurl, appimageTools, makeWrapper }:
- 
- let
-   pname = "anytype";
-@@ -20,6 +20,9 @@ appimageTools.wrapType2 {
- 
-   extraInstallCommands = ''
-     mv $out/bin/${name} $out/bin/${pname}
-+    source "${makeWrapper}/nix-support/setup-hook"
-+    wrapProgram $out/bin/${pname} \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-     install -m 444 -D ${appimageContents}/anytype.desktop -t $out/share/applications
-     substituteInPlace $out/share/applications/anytype.desktop \
-       --replace 'Exec=AppRun' 'Exec=${pname}'
+Should fix #252149
+
+Firstly the `wchar.h` fix should make the fortify-headers more "invisible" when `_FORTIFY_SOURCE` is not enabled. This should make setting `hardeningDisable = [ "fortify" ]` a more effective potential solution for packages that are having issues with the fortify headers.
+
+Secondly, using `push_macro` and `pop_macro` rather than simply `#undef`'ing any name-colliding macros (as the original does) should reduce problems with projects which themselves do strange header-wrapping shenanigans. Case in point ghostscript #252149.
+
+fortify-headers upstream isn't very responsive to contributions, so alpine (and chimera?) maintain their own patches on top of it. Perhaps we should all gang together at some point and maintain a fork.
+
+cc @yu-re-ka
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252633
+base-commit: 75a4bccfca4d66638c71d73c211f7b78a12fa2e0
