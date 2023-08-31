@@ -1,46 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.dataproperty: 0.55.0 -> 1.0.1
-Date: Thu, 31 Aug 2023 14:39:57 +0000
-Message-ID: <252439.c1701180120@nixpkgs.nixlore.dev>
-In-Reply-To: <252439@nixpkgs.nixlore.dev>
-References: <252439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.stylelint: use buildNpmPackage
+Date: Thu, 31 Aug 2023 14:40:53 +0000
+Message-ID: <252461.rc1311740757@nixpkgs.nixlore.dev>
+In-Reply-To: <252461.patch.db661a558ae8@nixpkgs.nixlore.dev>
+References: <252461@nixpkgs.nixlore.dev> <252461.patch.db661a558ae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252439#issuecomment-1701180120
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252461#discussion_r1311740757
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/analysis/stylelint/default.nix b/pkgs/development/tools/analysis/stylelint/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  dontNpmBuild = true;
+> +
+> +  meta = with lib; {
+> +    description = "CSS linter";
+> +    homepage = "https://stylelint.io";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ SuperSandro2000 ];
 
-  28 packages built:
-
-- python310Packages.dataproperty
-- python310Packages.dataproperty.dist
-- python310Packages.pytablewriter
-- python310Packages.pytablewriter.dist
-- python310Packages.pytest-md-report
-- python310Packages.pytest-md-report.dist
-- python310Packages.riscof
-- python310Packages.riscof.dist
-- python310Packages.riscv-isac
-- python310Packages.riscv-isac.dist
-- python310Packages.tabledata
-- python310Packages.tabledata.dist
-- python310Packages.typepy
-- python310Packages.typepy.dist
-- python311Packages.dataproperty
-- python311Packages.dataproperty.dist
-- python311Packages.pytablewriter
-- python311Packages.pytablewriter.dist
-- python311Packages.pytest-md-report
-- python311Packages.pytest-md-report.dist
-- python311Packages.riscof
-- python311Packages.riscof.dist
-- python311Packages.riscv-isac
-- python311Packages.riscv-isac.dist
-- python311Packages.tabledata
-- python311Packages.tabledata.dist
-- python311Packages.typepy
-- python311Packages.typepy.dist
+Since I just need to lookup what stylelint is, I don't think I should be written here.
