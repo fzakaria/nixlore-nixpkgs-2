@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/45] python310Packages.mashumaro: 3.9 -> 3.9.1
-Date: Thu, 31 Aug 2023 13:42:48 +0000
-Message-ID: <252574.patch.843cdb6f18c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/45] openmsx: 19.0 -> 19.1
+Date: Thu, 31 Aug 2023 13:42:49 +0000
+Message-ID: <252574.patch.ed62b51675d9@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/843cdb6f18c3445229c69425c2acbad8c355d86f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/ed62b51675d95e4a2563343f1ff8cef3b0587977
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mashumaro/default.nix | 4 ++--
+ pkgs/applications/emulators/openmsx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mashumaro/default.nix b/pkgs/development/python-modules/mashumaro/default.nix
-index 13bee5c38958b..97eeb09d7b8a8 100644
---- a/pkgs/development/python-modules/mashumaro/default.nix
-+++ b/pkgs/development/python-modules/mashumaro/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/applications/emulators/openmsx/default.nix b/pkgs/applications/emulators/openmsx/default.nix
+index 9def450b0345b..c9f7827d09ab7 100644
+--- a/pkgs/applications/emulators/openmsx/default.nix
++++ b/pkgs/applications/emulators/openmsx/default.nix
+@@ -20,13 +20,13 @@
  
- buildPythonPackage rec {
-   pname = "mashumaro";
--  version = "3.9";
-+  version = "3.9.1";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openmsx";
+-  version = "19.0";
++  version = "19.1";
  
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "Fatal1ty";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oH44poFVnoM831dJuA9KcHCsuW6gh5B2EHrnKwza6A4=";
-+    hash = "sha256-VDB6313lvKuLJFOnuzEaiiRLUBOvbdjfowgl3nvG8Y0=";
+   src = fetchFromGitHub {
+     owner = "openMSX";
+     repo = "openMSX";
+     rev = "RELEASE_${builtins.replaceStrings ["."] ["_"] finalAttrs.version}";
+-    sha256 = "sha256-NR0+vOUkbyuVWdHLmKEewDDmR1ibi3dtbSq+6RaxrGo=";
++    sha256 = "sha256-5ULljLmEDGFp32rnrXKLfL6P3ad2STJUNngBuWlRCbc=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
