@@ -1,56 +1,51 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/45] risor: 0.15.0 -> 0.17.0
-Date: Thu, 31 Aug 2023 13:42:36 +0000
-Message-ID: <252574.patch.6e7daaa64130@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/45] faketty: 1.0.12 -> 1.0.13
+Date: Thu, 31 Aug 2023 13:42:37 +0000
+Message-ID: <252574.patch.3f68347f93df@nixpkgs.nixlore.dev>
 In-Reply-To: <252574@nixpkgs.nixlore.dev>
 References: <252574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/6e7daaa64130ce302798dea8587f19a7ca9f9204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252574/commits/3f68347f93dfce83e475942af2983316e8a426ec
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/risor-io/risor/compare/v0.15.0...v0.17.0
+Diff: https://diff.rs/faketty/1.0.12/1.0.13
 
-Changelog: https://github.com/risor-io/risor/releases/tag/v0.17.0
+Changelog: https://github.com/dtolnay/faketty/releases/tag/1.0.13
 ---
- pkgs/development/interpreters/risor/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/faketty/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/risor/default.nix b/pkgs/development/interpreters/risor/default.nix
-index f5e44792627c9..149d386fff396 100644
---- a/pkgs/development/interpreters/risor/default.nix
-+++ b/pkgs/development/interpreters/risor/default.nix
-@@ -7,18 +7,21 @@
+diff --git a/pkgs/tools/misc/faketty/default.nix b/pkgs/tools/misc/faketty/default.nix
+index 2c25dc6b6a2ba..6ec144d5d693f 100644
+--- a/pkgs/tools/misc/faketty/default.nix
++++ b/pkgs/tools/misc/faketty/default.nix
+@@ -2,14 +2,14 @@
  
- buildGoModule rec {
-   pname = "risor";
--  version = "0.15.0";
-+  version = "0.17.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "faketty";
+-  version = "1.0.12";
++  version = "1.0.13";
  
-   src = fetchFromGitHub {
-     owner = "risor-io";
-     repo = "risor";
-     rev = "v${version}";
--    hash = "sha256-aBUM/+mAuQ+JUOqeMtRYpOwdKbD6An9/Nc2Q6YDnUmE=";
-+    hash = "sha256-/7jUz2180m+YVyE9z4UKOhVv0DSqrCWdkyAftluMHeo=";
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-1q1TOwKC2Tse/Ct/6Nw7YiOviJyBZAsOBEp3sT4N0ss=";
++    hash = "sha256-jV5b6mB81Nz0Q+Toj5DTQq2QcM+EoQ7jRYV/OXgtemA=";
    };
  
--  sourceRoot = "${src.name}/cmd/risor";
-+  proxyVendor = true;
-+  vendorHash = "sha256-OUQY5yzsbMS81gRb1mIvkRHal4mvOE2Na2HAsqkeWG4=";
+-  cargoSha256 = "sha256-x8+7sZJnA+kEwKAu8DBF8z7JhWjJ6ZFiLaQP8kFOt08=";
++  cargoHash = "sha256-9t1Km/ZXzxyO72CaWM81fWGcFkri7F+wMAVom0GV/YM=";
  
--  vendorHash = "sha256-vlrYmY70nEAI8FSsMzZtuLMt8+aVi0jDX7PGKRMw4r8=";
-+  subPackages = [
-+    "cmd/risor"
-+  ];
- 
-   ldflags = [
-     "-s"
-@@ -41,3 +44,4 @@ buildGoModule rec {
+   postPatch = ''
+     patchShebangs tests/test.sh
+@@ -18,6 +18,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "A wrapper to execute a command in a pty, even if redirecting the output";
+     homepage = "https://github.com/dtolnay/faketty";
++    changelog = "https://github.com/dtolnay/faketty/releases/tag/${version}";
+     license = with licenses; [ asl20 /* or */ mit ];
      maintainers = with maintainers; [ figsoda ];
    };
- }
-+
