@@ -1,47 +1,58 @@
-From: "figsoda" <figsoda@pm.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expr: 1.14.3 -> 1.15.0
-Date: Thu, 31 Aug 2023 12:48:24 +0000
-Message-ID: <252565.patch.2170d37c65b1@nixpkgs.nixlore.dev>
-In-Reply-To: <252565@nixpkgs.nixlore.dev>
-References: <252565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayatana-ido: 0.10.0 -> 0.10.1
+Date: Thu, 31 Aug 2023 12:50:49 +0000
+Message-ID: <252556.c1700981002@nixpkgs.nixlore.dev>
+In-Reply-To: <252556@nixpkgs.nixlore.dev>
+References: <252556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252565/commits/2170d37c65b11a83a004b4ad7f917c855651dcae
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252556#issuecomment-1700981002
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/antonmedv/expr/compare/v1.14.3...v1.15.0
+Result of `nixpkgs-review pr 252556` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/antonmedv/expr/releases/tag/v1.15.0
----
- pkgs/development/interpreters/expr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+  1 package failed to build:
 
-diff --git a/pkgs/development/interpreters/expr/default.nix b/pkgs/development/interpreters/expr/default.nix
-index d2f4816e0ae5c..bc9145bf34033 100644
---- a/pkgs/development/interpreters/expr/default.nix
-+++ b/pkgs/development/interpreters/expr/default.nix
-@@ -5,18 +5,18 @@
- 
- buildGoModule rec {
-   pname = "expr";
--  version = "1.14.3";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "antonmedv";
-     repo = "expr";
-     rev = "v${version}";
--    hash = "sha256-4BYFFuoKI5EdxBrgMi33PgjXL6TI7jOQ8H7jLlNKfks=";
-+    hash = "sha256-UZUy2qZQh5vGWVw08ZSJTTy6Obh2dIHkk7p1G+B0du0=";
-   };
- 
-   sourceRoot = "${src.name}/repl";
- 
--  vendorHash = "sha256-vQmQdPmfZtudnFqqNeMRdbRVytpbcCt/wH1xSTO+cMQ=";
-+  vendorHash = "sha256-RnrM7L1QppUPBi3sJ4xM/UChFHADEpAA36JaURP7Vo4=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+- geph.gui
+
+  36 packages built:
+
+- alarm-clock-applet
+- ayatana-ido
+- ayatana-webmail
+- ayatana-webmail.dist
+- caffeine-ng
+- clash-verge
+- clipit
+- gammastep
+- gxkb
+- gxkb.man
+- headset-charge-indicator
+- indicator-sound-switcher
+- indicator-sound-switcher.dist
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- ledfx
+- ledfx.dist
+- libayatana-appindicator
+- libayatana-appindicator.dev
+- libayatana-indicator
+- localsend
+- modem-manager-gui
+- netbird-ui
+- pasystray
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- pot
+- python310Packages.pystray
+- python310Packages.pystray.dist
+- python311Packages.pystray
+- python311Packages.pystray.dist
+- qq
+- tailscale-systray
+- variety
+- variety.dist
+- whatsapp-for-linux
