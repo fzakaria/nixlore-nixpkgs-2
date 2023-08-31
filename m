@@ -1,58 +1,47 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python310Packages.hdfs: 2.5.8 -> 2.7.2 (#251851)
-Date: Thu, 31 Aug 2023 21:01:30 +0000
-Message-ID: <252638.patch.047c2b8b2a34@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] expr: 1.14.3 -> 1.15.0 (#252565)
+Date: Thu, 31 Aug 2023 21:01:31 +0000
+Message-ID: <252638.patch.a980df761244@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/047c2b8b2a341de5a76d67dbdef1bf3563a5a5a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/a980df761244b285ef81b2f718003ad6cba1e3c0
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* python310Packages.hdfs: 2.5.8 -> 2.7.2
+Diff: https://github.com/antonmedv/expr/compare/v1.14.3...v1.15.0
 
-* python310Packages.hdfs: add changelog to meta
-
-* python310Packages.hdfs: remove obsolete comment
-
----------
-
-Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
-Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
+Changelog: https://github.com/antonmedv/expr/releases/tag/v1.15.0
 ---
- pkgs/development/python-modules/hdfs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/interpreters/expr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdfs/default.nix b/pkgs/development/python-modules/hdfs/default.nix
-index c00bd18640b60..45bd4faf4462f 100644
---- a/pkgs/development/python-modules/hdfs/default.nix
-+++ b/pkgs/development/python-modules/hdfs/default.nix
-@@ -11,14 +11,13 @@
+diff --git a/pkgs/development/interpreters/expr/default.nix b/pkgs/development/interpreters/expr/default.nix
+index d2f4816e0ae5c..bc9145bf34033 100644
+--- a/pkgs/development/interpreters/expr/default.nix
++++ b/pkgs/development/interpreters/expr/default.nix
+@@ -5,18 +5,18 @@
  
- buildPythonPackage rec {
-   pname = "hdfs";
--  # See https://github.com/mtth/hdfs/issues/176.
--  version = "2.5.8";
-+  version = "2.7.2";
+ buildGoModule rec {
+   pname = "expr";
+-  version = "1.14.3";
++  version = "1.15.0";
  
    src = fetchFromGitHub {
-     owner = "mtth";
-     repo = pname;
--    rev = version;
--    hash = "sha256-94Q3IUoX1Cb+uRqvsfpVZJ1koJSx5cQ3/XpYJ0gkQNU=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-KXJDQEc4+T9r8sB41SOgcx8Gth3qAOZceoOpsLbJ+ak=";
+     owner = "antonmedv";
+     repo = "expr";
+     rev = "v${version}";
+-    hash = "sha256-4BYFFuoKI5EdxBrgMi33PgjXL6TI7jOQ8H7jLlNKfks=";
++    hash = "sha256-UZUy2qZQh5vGWVw08ZSJTTy6Obh2dIHkk7p1G+B0du0=";
    };
  
-   propagatedBuildInputs = [ docopt requests six ];
-@@ -30,6 +29,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python API and command line interface for HDFS";
-     homepage = "https://github.com/mtth/hdfs";
-+    changelog = "https://github.com/mtth/hdfs/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ samuela ];
-   };
+   sourceRoot = "${src.name}/repl";
+ 
+-  vendorHash = "sha256-vQmQdPmfZtudnFqqNeMRdbRVytpbcCt/wH1xSTO+cMQ=";
++  vendorHash = "sha256-RnrM7L1QppUPBi3sJ4xM/UChFHADEpAA36JaURP7Vo4=";
+ 
+   ldflags = [ "-s" "-w" ];
+ 
