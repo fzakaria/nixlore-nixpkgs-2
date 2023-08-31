@@ -1,19 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrdp: 0.9.22.1 -> 0.9.23
-Date: Thu, 31 Aug 2023 11:58:05 +0000
-Message-ID: <252502.c1700901898@nixpkgs.nixlore.dev>
-In-Reply-To: <252502@nixpkgs.nixlore.dev>
-References: <252502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valent: unstable-2023-07-31 -> unstable-2023-08-26
+Date: Thu, 31 Aug 2023 11:58:25 +0000
+Message-ID: <252540.r1604590695@nixpkgs.nixlore.dev>
+In-Reply-To: <252540@nixpkgs.nixlore.dev>
+References: <252540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252502#issuecomment-1700901898
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252540#pullrequestreview-1604590695
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- xrdp
+Reviewed-by: ghost <ghost@users.noreply.github.com>
