@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teehee: init at 0.2.8
-Date: Thu, 31 Aug 2023 02:01:18 +0000
-Message-ID: <252034.merged.1693447278@nixpkgs.nixlore.dev>
-In-Reply-To: <252034@nixpkgs.nixlore.dev>
-References: <252034@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.tpm2-pytss
+Date: Thu, 31 Aug 2023 02:40:22 +0000
+Message-ID: <252023.c1700288856@nixpkgs.nixlore.dev>
+In-Reply-To: <252023@nixpkgs.nixlore.dev>
+References: <252023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252034
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252023#issuecomment-1700288856
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 426a058e3d98f21f99242a29342fb1208593ff1d.
+Ok, found the exact PR causing the issue: https://github.com/NixOS/nixpkgs/pull/246244
