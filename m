@@ -1,43 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.procmon-parser: init at 0.3.13
-Date: Thu, 31 Aug 2023 17:48:46 +0000
-Message-ID: <252609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.procmon-parser: init at 0.3.13
+Date: Thu, 31 Aug 2023 17:48:47 +0000
+Message-ID: <252609.patch.c95bbfb81748@nixpkgs.nixlore.dev>
+In-Reply-To: <252609@nixpkgs.nixlore.dev>
+References: <252609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252609/commits/c95bbfb817480450428557b9745d98d072015d40
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Parser to process monitor file formats
-
-https://github.com/eronnen/procmon-parser/
-
-Related to #81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252609
-base-commit: c7bb13c661e20f49cbe3af71e61e66968ec803bf
+ .../python-modules/procmon-parser/default.nix | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/procmon-parser/default.nix
+
+diff --git a/pkgs/development/python-modules/procmon-parser/default.nix b/pkgs/development/python-modules/procmon-parser/default.nix
+new file mode 100644
+index 0000000000000..b45d72f3d07d8
+--- /dev/null
++++ b/pkgs/development/python-modules/procmon-parser/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, construct
++, fetchFromGitHub
++, pytestCheckHook
++, python-dateutil
++, pythonOlder
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "procmon-parser";
++  version = "0.3.13";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "eronnen";
++    repo = "procmon-parser";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-XkMf3MQK4WFRLl60XHDG/j2gRHAiz7XL9MmC6SRg9RE=";
++  };
++
++  propagatedBuildInputs = [
++    construct
++    six
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    python-dateutil
++  ];
++
++  pythonImportsCheck = [
++    "procmon_parser"
++  ];
++
++  meta = with lib; {
++    description = "Parser to process monitor file formats";
++    homepage = "https://github.com/eronnen/procmon-parser/";
++    changelog = "https://github.com/eronnen/procmon-parser/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 446eccfa19551..42656879e7636 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8527,6 +8527,8 @@ self: super: with self; {
+ 
+   process-tests = callPackage ../development/python-modules/process-tests { };
+ 
++  procmon-parser = callPackage ../development/python-modules/procmon-parser { };
++
+   proglog = callPackage ../development/python-modules/proglog { };
+ 
+   progressbar2 = callPackage ../development/python-modules/progressbar2 { };
