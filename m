@@ -1,15 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "marvin-bitterlich" <marvin-bitterlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kikit and kicad package set
-Date: Thu, 31 Aug 2023 05:11:59 +0000
-Message-ID: <249464.c1700377475@nixpkgs.nixlore.dev>
-In-Reply-To: <249464@nixpkgs.nixlore.dev>
-References: <249464@nixpkgs.nixlore.dev>
+Subject: Re: NixOS hangs after shutdown/restart
+Date: Thu, 31 Aug 2023 07:02:51 +0000
+Message-ID: <249388.c1700476107@nixpkgs.nixlore.dev>
+In-Reply-To: <249388@nixpkgs.nixlore.dev>
+References: <249388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249464#issuecomment-1700377475
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249388#issuecomment-1700476107
+X-GitHub-Login: marvin-bitterlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evils have a moment to review?
+I am going to try the acpi one for a bit to see if that helps. Just a note though that it also happens on shutdowns, not just reboots
