@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsearch: 0.2.2 -> 0.2.3
-Date: Thu, 31 Aug 2023 15:00:19 +0000
-Message-ID: <252541.merged.1693494019@nixpkgs.nixlore.dev>
-In-Reply-To: <252541@nixpkgs.nixlore.dev>
-References: <252541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pycardano: init at 0.9.0
+Date: Thu, 31 Aug 2023 15:12:37 +0000
+Message-ID: <252483.rc1311790225@nixpkgs.nixlore.dev>
+In-Reply-To: <252483.rc1311276778@nixpkgs.nixlore.dev>
+References: <252483@nixpkgs.nixlore.dev> <252483.rc1311276778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252541
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252483#discussion_r1311790225
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fca3220c4c58ed7c20fe0a48c93b06de8387adc3.
+> diff --git a/pkgs/development/python-modules/pycardano/default.nix b/pkgs/development/python-modules/pycardano/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  cose_0_9_dev8 = cose.overridePythonAttrs (old: rec {
+> +    version = "0.9.dev8";
+> +    src = (old.src.override {
+> +      rev = "v${version}";
+> +      hash = "sha256-/jwq2C2nvHInsgPG4jZCr+XsvlUJdYewAkasrUPVaHM=";
+> +    });
+> +    pythonImportsCheck = [ "cose" ];
+> +  });
+
+Yes it's issue with upstream, it cannot work with anything newer
