@@ -1,98 +1,86 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: =?utf-8?q?Dimitrije_Radojevi=C4=87?= <me@dimitrije.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] oneshot: 1.5.1 -> 2.0.1
-Date: Thu, 31 Aug 2023 21:02:26 +0000
-Message-ID: <252638.patch.36a0efd96c6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] ocamlPackages.krb: add v0.16
+Date: Thu, 31 Aug 2023 21:02:27 +0000
+Message-ID: <252638.patch.98201479c6e8@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/36a0efd96c6d7341f505e8d516da4cd369f4f31c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/98201479c6e831ba669ef0265592d5280d4dda4f
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/oneshot/default.nix | 42 ++++++++++++++++++-----
- pkgs/top-level/all-packages.nix           |  4 ++-
- 2 files changed, 36 insertions(+), 10 deletions(-)
+ .../ocaml-modules/janestreet/0.16.nix         | 22 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/oneshot/default.nix b/pkgs/tools/networking/oneshot/default.nix
-index 006fd3b259a80..3ecca675e18c9 100644
---- a/pkgs/tools/networking/oneshot/default.nix
-+++ b/pkgs/tools/networking/oneshot/default.nix
-@@ -1,26 +1,50 @@
--{ lib, fetchFromGitHub, buildGoModule }:
-+{ lib, fetchFromGitHub, buildGoModule, testers, oneshot }:
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.16.nix b/pkgs/development/ocaml-modules/janestreet/0.16.nix
+index 8adec0c53cfad..2df4c08e7d588 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.16.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.16.nix
+@@ -5,6 +5,7 @@
+ , lib
+ , openssl
+ , zstd
++, krb5
+ }:
  
- buildGoModule rec {
-   pname = "oneshot";
--  version = "1.5.1";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
--    owner = "raphaelreyna";
-+    owner = "forestnode-io";
-     repo = "oneshot";
-     rev = "v${version}";
--    sha256 = "sha256-5NCGKgmioTOHGJEWMIEsZlA+072XXL9L8KbEH6+caHc=";
-+    hash = "sha256-QReh8wdFeiCAv+XMz4cADNn9QcxlvewFJJuJ+OH7Lgc=";
+ with self;
+@@ -426,6 +427,13 @@ with self;
+     '';
    };
  
--  vendorSha256 = "sha256-rL/NWIIggvngTrdTDm1g1uH3vC55JF3cWllPc6Yb5jc=";
-+  vendorHash = "sha256-z6eOPugSwWEK02lgRu5Oo8LzjXnJlAtQvkzdevjBTVs=";
- 
--  doCheck = false;
-+  subPackages = [ "cmd" ];
- 
--  subPackages = [ "." ];
-+  GOWORK = "off";
-+
-+  modRoot = "v2";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-extldflags=-static"
-+    "-X github.com/forestnode-io/oneshot/v2/pkg/version.Version=${version}"
-+    "-X github.com/forestnode-io/oneshot/v2/pkg/version.APIVersion=v1.0.0"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D -m 555 -T $GOPATH/bin/cmd $out/bin/oneshot
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = oneshot;
-+    command = "oneshot version";
++  hex_encode = janePackage {
++    pname = "hex_encode";
++    hash = "sha256-jnsf5T1D1++AUdrato/NO3gTVXu14klXozHFIG9HH/o=";
++    meta.description = "Hexadecimal encoding library";
++    propagatedBuildInputs = [ core ppx_jane ounit ];
 +  };
- 
-   meta = with lib; {
--    description = "A first-come-first-serve single-fire HTTP server";
--    homepage = "https://github.com/raphaelreyna/oneshot";
-+    description = "A first-come first-served single-fire HTTP server";
-+    homepage = "https://www.oneshot.uno/";
-     license = licenses.mit;
-     maintainers = with maintainers; [ milibopp ];
-+    mainProgram = "oneshot";
++
+   higher_kinded = janePackage {
+     pname = "higher_kinded";
+     hash = "sha256-aCpYc7f4mrPsGp038YabEyw72cA6GbCKsok+5Hej5P0=";
+@@ -525,6 +533,13 @@ with self;
+     buildInputs = [ dune-configurator ppx_assert stdio ];
    };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99b71f2e582c0..014047a794c28 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6105,7 +6105,9 @@ with pkgs;
  
-   onboard = callPackage ../applications/misc/onboard { };
- 
--  oneshot = callPackage ../tools/networking/oneshot { };
-+  oneshot = callPackage ../tools/networking/oneshot {
-+    buildGoModule = buildGo121Module;
++  krb = janePackage {
++    pname = "krb";
++    hash = "sha256-+XwYKwpl668fZ23YEbL1wW9PlaIIjbP/hHwNanf3dAY=";
++    meta.description = "A library for using Kerberos for both Rpc and Tcp communication";
++    propagatedBuildInputs = [ async base core env_config hex_encode ppx_jane protocol_version_header username_kernel dune-configurator krb5 ];
 +  };
++
+   lru_cache = janePackage {
+     pname = "lru_cache";
+     hash = "sha256-FqOBC4kBL9IuFIL4JrVU7iF1AUu+1R/CchR52eyEsa8=";
+@@ -1184,6 +1199,13 @@ with self;
+     propagatedBuildInputs = [ base ];
+   };
  
-   orjail = callPackage ../tools/security/orjail { };
- 
++  username_kernel = janePackage {
++    pname = "username_kernel";
++    hash = "sha256-UvFL/M9OsD+SOs9MYMKiKzZilLJHzriop6SPA4bOhZQ=";
++    meta.description = "An identifier for a user";
++    propagatedBuildInputs = [ core ppx_jane ];
++  };
++
+   variantslib = janePackage {
+     pname = "variantslib";
+     hash = "sha256-8NoNkyIP7iEEiei+Q1zrPoJjnWwhCsLsY1vgua22gnw=";
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 216d490972b00..64e3e12d7dba6 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -730,7 +730,7 @@ let
+       if lib.versionOlder "4.13.1" ocaml.version
+       then import ../development/ocaml-modules/janestreet/0.16.nix {
+         inherit self;
+-        inherit (pkgs) bash fetchpatch fzf lib openssl zstd;
++        inherit (pkgs) bash fetchpatch fzf lib openssl zstd krb5;
+       }
+       else if lib.versionOlder "4.10.2" ocaml.version
+       then import ../development/ocaml-modules/janestreet/0.15.nix {
