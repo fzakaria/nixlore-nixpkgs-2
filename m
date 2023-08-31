@@ -1,42 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] checkov: 2.4.19 -> 2.4.22
-Date: Thu, 31 Aug 2023 21:03:03 +0000
-Message-ID: <252638.patch.124f57082100@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] grype: 0.65.2 -> 0.66.0
+Date: Thu, 31 Aug 2023 21:03:04 +0000
+Message-ID: <252638.patch.068d8a9591ac@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/124f570821001dccac0642fb79897baa02515b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/068d8a9591acfa5250920d0b60ec156b010c9068
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.4.19...2.4.22
-
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/2.4.22
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/grype/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index f78582767b93e..2cdb64b5ae7f2 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -22,14 +22,14 @@ with py.pkgs;
+diff --git a/pkgs/tools/security/grype/default.nix b/pkgs/tools/security/grype/default.nix
+index b1668c1274aa7..1654a903add2e 100644
+--- a/pkgs/tools/security/grype/default.nix
++++ b/pkgs/tools/security/grype/default.nix
+@@ -7,13 +7,13 @@
  
- buildPythonApplication rec {
-   pname = "checkov";
--  version = "2.4.19";
-+  version = "2.4.22";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "grype";
+-  version = "0.65.2";
++  version = "0.66.0";
  
    src = fetchFromGitHub {
-     owner = "bridgecrewio";
+     owner = "anchore";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-A3xKXh2btw+ZUZevbhPOqtTHWNx7ohZILpYM/KInGIg=";
-+    hash = "sha256-pbeyv7Ms/7iJUsxEl2YeHjbXJ5ZJZe2OXtDpnnH5ZD8=";
-   };
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ST+fJfkViQubCWVMY2BbOgE7tOpXjCX1ATLBmLmvMiY=";
++    hash = "sha256-oZSXUwWucSyd2JYx0TkYfxgP6NZjjA2bhTrlOJSNh8c=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -28,7 +28,7 @@ buildGoModule rec {
  
-   patches = [
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-HaqJ1Pc0A29D0HielGhP6uxkVccB8JyUrm0Q5nW8teU=";
++  vendorHash = "sha256-Ur68es1eXsIldXqZjBbtMoK2fjvTIZ+ae2cWaiNzfBg=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
