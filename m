@@ -1,48 +1,37 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] cosign: 2.1.1 -> 2.2.0
-Date: Thu, 31 Aug 2023 21:02:50 +0000
-Message-ID: <252638.patch.33f91ae888ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] clojure: 1.11.1.1405 -> 1.11.1.1413
+Date: Thu, 31 Aug 2023 21:02:51 +0000
+Message-ID: <252638.patch.60b33a87ab19@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/33f91ae888ac1aa07af8819e615f1a0cc1146769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/60b33a87ab19cf7dbcffd8fb9b06a7546617eb7f
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
- pkgs/tools/security/cosign/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/clojure/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
-index f3e58b1e2a331..c08a8cf1dd171 100644
---- a/pkgs/tools/security/cosign/default.nix
-+++ b/pkgs/tools/security/cosign/default.nix
-@@ -13,13 +13,13 @@
- }:
- buildGoModule rec {
-   pname = "cosign";
--  version = "2.1.1";
-+  version = "2.2.0";
+diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
+index 62b9f2d841b93..0008b181fec20 100644
+--- a/pkgs/development/interpreters/clojure/default.nix
++++ b/pkgs/development/interpreters/clojure/default.nix
+@@ -2,12 +2,12 @@
  
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-5dRrq+mV2fDGTi2WZHlCP8+GH3cBJIE8AHGuch7hv/I=";
-+    hash = "sha256-VE/rm85KZs3JWMsidIlUGJ9JrtZ4VBI+Go1yujq7z1s=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "clojure";
+-  version = "1.11.1.1405";
++  version = "1.11.1.1413";
+ 
+   src = fetchurl {
+     # https://github.com/clojure/brew-install/releases
+     url = "https://github.com/clojure/brew-install/releases/download/${finalAttrs.version}/clojure-tools-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-sqKhnddOy2rKcYtM2rSiaHIihoajZ8GBfBfyU4oPtXQ=";
++    hash = "sha256-k8Olo63KUcWFgGNBmr9myD2/JOoV4f2S95v35mI4H+A=";
    };
  
-   buildInputs =
-@@ -28,7 +28,7 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ pkg-config installShellFiles ];
- 
--  vendorHash = "sha256-y9bUwyQMYw4m7JZ6RpTlcYZOiCoxaQRiWYKNmgzEXJA=";
-+  vendorHash = "sha256-mpT4/BS/NofMueBbwhh4v6pNEONEpWM9RDKuYZ+9BtA=";
- 
-   subPackages = [
-     "cmd/cosign"
+   nativeBuildInputs = [
