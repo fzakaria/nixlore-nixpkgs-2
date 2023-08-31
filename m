@@ -1,31 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.pyinsteon: update disabled
-Date: Thu, 31 Aug 2023 07:49:11 +0000
-Message-ID: <252513.patch.d7c9dc08d9d9@nixpkgs.nixlore.dev>
-In-Reply-To: <252513@nixpkgs.nixlore.dev>
-References: <252513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] sigma-cli: 0.7.2 -> 0.7.7
+Date: Thu, 31 Aug 2023 07:50:27 +0000
+Message-ID: <252511.c1700538011@nixpkgs.nixlore.dev>
+In-Reply-To: <252511@nixpkgs.nixlore.dev>
+References: <252511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252513/commits/d7c9dc08d9d9a817dd8611886b1ff2b2f958c812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252511#issuecomment-1700538011
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyinsteon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 252511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pyinsteon/default.nix b/pkgs/development/python-modules/pyinsteon/default.nix
-index d0081b7a106e9..dbf6ab12b44eb 100644
---- a/pkgs/development/python-modules/pyinsteon/default.nix
-+++ b/pkgs/development/python-modules/pyinsteon/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   version = "1.5.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = pname;
+  38 packages built:
+
+- python310Packages.pysigma
+- python310Packages.pysigma-backend-elasticsearch
+- python310Packages.pysigma-backend-elasticsearch.dist
+- python310Packages.pysigma-backend-insightidr
+- python310Packages.pysigma-backend-insightidr.dist
+- python310Packages.pysigma-backend-opensearch
+- python310Packages.pysigma-backend-opensearch.dist
+- python310Packages.pysigma-backend-qradar
+- python310Packages.pysigma-backend-qradar.dist
+- python310Packages.pysigma-backend-splunk
+- python310Packages.pysigma-backend-splunk.dist
+- python310Packages.pysigma-pipeline-crowdstrike
+- python310Packages.pysigma-pipeline-crowdstrike.dist
+- python310Packages.pysigma-pipeline-sysmon
+- python310Packages.pysigma-pipeline-sysmon.dist
+- python310Packages.pysigma-pipeline-windows
+- python310Packages.pysigma-pipeline-windows.dist
+- python310Packages.pysigma.dist
+- python311Packages.pysigma
+- python311Packages.pysigma-backend-elasticsearch
+- python311Packages.pysigma-backend-elasticsearch.dist
+- python311Packages.pysigma-backend-insightidr
+- python311Packages.pysigma-backend-insightidr.dist
+- python311Packages.pysigma-backend-opensearch
+- python311Packages.pysigma-backend-opensearch.dist
+- python311Packages.pysigma-backend-qradar
+- python311Packages.pysigma-backend-qradar.dist
+- python311Packages.pysigma-backend-splunk
+- python311Packages.pysigma-backend-splunk.dist
+- python311Packages.pysigma-pipeline-crowdstrike
+- python311Packages.pysigma-pipeline-crowdstrike.dist
+- python311Packages.pysigma-pipeline-sysmon
+- python311Packages.pysigma-pipeline-sysmon.dist
+- python311Packages.pysigma-pipeline-windows
+- python311Packages.pysigma-pipeline-windows.dist
+- python311Packages.pysigma.dist
+- sigma-cli
+- sigma-cli.dist
