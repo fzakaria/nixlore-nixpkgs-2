@@ -1,17 +1,19 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] xrdp: 0.9.22.1 -> 0.9.23
-Date: Thu, 31 Aug 2023 12:15:10 +0000
-Message-ID: <252554.r1604617861@nixpkgs.nixlore.dev>
-In-Reply-To: <252554@nixpkgs.nixlore.dev>
-References: <252554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmsx: 19.0 -> 19.1
+Date: Thu, 31 Aug 2023 12:16:33 +0000
+Message-ID: <252548.c1700927061@nixpkgs.nixlore.dev>
+In-Reply-To: <252548@nixpkgs.nixlore.dev>
+References: <252548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252554#pullrequestreview-1604617861
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252548#issuecomment-1700927061
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 252548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: chvp <chvp@users.noreply.github.com>
+  1 package built:
+
+- openmsx
