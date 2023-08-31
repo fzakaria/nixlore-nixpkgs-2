@@ -1,85 +1,34 @@
-From: "NotAShelf" <raf@notashelf.dev>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] nuclear: 0.6.27 -> 0.6.30
-Date: Thu, 31 Aug 2023 21:01:53 +0000
-Message-ID: <252638.patch.5f96b83915cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] curl: Fix cross-compilation to Windows by not forcing gssSupport
+Date: Thu, 31 Aug 2023 21:01:54 +0000
+Message-ID: <252638.patch.16f273ae20c8@nixpkgs.nixlore.dev>
 In-Reply-To: <252638@nixpkgs.nixlore.dev>
 References: <252638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/5f96b83915ccdeca5b991dd417e25006f83de0e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638/commits/16f273ae20c89e6ce57f1f4b5c69d874d0b2b29b
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+E.g. `nix build .#pkgsCross.mingwW64.curl` would fail. The params for
+curl already have `gssSupport = !isStatic && …`, so removing this
+doesn’t really have any effect since it’s already `true` when possible
+and `false` for static platforms.
 ---
- pkgs/applications/audio/nuclear/default.nix | 53 +++++++++++----------
- 1 file changed, 29 insertions(+), 24 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/nuclear/default.nix b/pkgs/applications/audio/nuclear/default.nix
-index 6fd277a39adba..605596563e0b6 100644
---- a/pkgs/applications/audio/nuclear/default.nix
-+++ b/pkgs/applications/audio/nuclear/default.nix
-@@ -1,33 +1,38 @@
--{
--  appimageTools,
--  lib,
--  fetchurl,
--}: let
-+{ appimageTools
-+, lib
-+, fetchurl
-+}:
-+let
-   pname = "nuclear";
--  version = "0.6.27";
-+  version = "0.6.30";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 702c9eec3909a..99b71f2e582c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7249,7 +7249,6 @@ with pkgs;
+     idnSupport = true;
+     zstdSupport = true;
+   } // lib.optionalAttrs (!stdenv.hostPlatform.isStatic) {
+-    gssSupport = true;
+     brotliSupport = true;
+   });
  
-   src = fetchurl {
-     url = "https://github.com/nukeop/nuclear/releases/download/v${version}/${pname}-v${version}.AppImage";
--    hash = "sha256-vCtGuId2yMVIQrMZcjN1i2buV4sah2qKupbr4LhqMbA=";
-+    hash = "sha256-he1uGC1M/nFcKpMM9JKY4oeexJcnzV0ZRxhTjtJz6xw=";
-   };
- 
--  appimageContents = appimageTools.extract {inherit pname version src;};
-+  appimageContents = appimageTools.extract { inherit pname version src; };
- in
--  appimageTools.wrapType2 {
--    inherit pname version src;
-+appimageTools.wrapType2 {
-+  inherit pname version src;
- 
--    extraInstallCommands = ''
--      install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
--      substituteInPlace $out/share/applications/${pname}.desktop \
--        --replace 'Exec=AppRun' 'Exec=${pname}'
--      cp -r ${appimageContents}/usr/share/icons $out/share
--    '';
-+  extraInstallCommands = ''
-+    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Exec=AppRun' 'Exec=${pname}'
-+    cp -r ${appimageContents}/usr/share/icons $out/share
- 
--    meta = with lib; {
--      description = "Streaming music player that finds free music for you";
--      homepage = "https://nuclear.js.org/";
--      license = licenses.agpl3Plus;
--      maintainers = with maintainers; [NotAShelf ivar];
--      platforms = ["x86_64-linux"];
--    };
--  }
-+    # unless linked, the binary is placed in $out/bin/nuclear-someVersion
-+    # link it to $out/bin/nuclear
-+    ln -s $out/bin/${pname}-${version} $out/bin/${pname}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Streaming music player that finds free music for you";
-+    homepage = "https://nuclear.js.org/";
-+    license = licenses.agpl3Plus;
-+    maintainers = [ maintainers.NotAShelf ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "nuclear";
-+  };
-+}
