@@ -1,53 +1,40 @@
-From: "borg1622" <borg1622@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud service: erroneous extraOptions parsing/conversion
-Date: Thu, 31 Aug 2023 09:57:21 +0000
-Message-ID: <252445.c1700733454@nixpkgs.nixlore.dev>
-In-Reply-To: <252445@nixpkgs.nixlore.dev>
-References: <252445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zellij: 0.38.0 -> 0.38.1
+Date: Thu, 31 Aug 2023 09:58:53 +0000
+Message-ID: <252533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252445#issuecomment-1700733454
-X-GitHub-Login: borg1622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252533
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we are talking past each other. :see_no_evil: 
+## Description of changes
 
-The problem is that the resulting `config.php` expects PHP syntax and not Nix syntax.
-But `extraConfig` treats the input as Nix syntax which leads to not intended PHP syntax. Thus Nextcloud cannot handle it.
+https://github.com/zellij-org/zellij/releases/tag/v0.38.1
 
-> >   Whereas for example "OC\Preview\MP3" is converted to "OC\Preview\MP3"
+## Things done
 
-> Is this an actual problem? AFAICS it's working fine.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-No, it isn't. 
-Regardless what you define in `services.nextcloud.extraConfig`, you won't get `OC\Preview\MP3` with single `\` in the Nextclouds `config.php`. Again, you will get either double `\\` or no backslashes at all.
-`OC\Preview\MP3` is converted to `OCPreviewMP3`
-and `OC\\Preview\\MP3` is converted to `OC\\Preview\\MP3`
-
-
->> The first issue can be circumvented by an unintuitive rewrite to "filelocking.enabled" = true;
-
-> First of all again, this is how Nix works. When writing nginx config you also specify locations."/" rather than locations./ because / is the attribute name, but not a valid identifier. Same here.
-> In fact, converting memcache.local to "memcache.local" is something I'd consider a very bad idea
-
-We're talking about Nextclouds `config.php` interpreted by PHP. 
-In this config file there are dotted object attribute names like `'memcache.local'` or `'filelocking.enabled'`. 
-- **First:** Whereas Nix access attributes by `.`-syntax. PHP access object attributes by `->`-syntax. 
-- **Second:** PHP treats all strings in single quotes `'string'` literally. That means dots inside the string are not evaluated. 
-
-Let me try to clarify this example
-| Nix extraOption expression | resulting `config.php` | accessed in PHP by |
-|-|-|-|
-| `'filelocking.enabled' = true;` | `'filelocking.enabled' => true, ` |  `$object->{'filelocking.enabled'} = true` |
-| `filelocking.enabled = true;` | `'filelocking' => array (  'enabled' => true,  ),` |  `$object->filelocking['enabled'] = true` |
-
-You see in PHP arrays and object attributes are not the same and **cannot** be used interchangeable.
-PHP does **not** interpret `filelocking.enabled` as nested objects like `$object->filelocking->enabled = true`. 
-
-**Possible solution approach**
-I think `services.nextcloud.extraConfig` should not be parsed as JSON, instead it could be treated (by the Nextcloud module) as `attribute set of string` like in `services.nextcloud.phpOptions`.
-
-But again, I'm not fluent in Nix. 
-At present I can only point out issue. Because by abilities to solve this issues are limited.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252533
+base-commit: 07cd94d103d6418bd661e5c26e192af030046db9
