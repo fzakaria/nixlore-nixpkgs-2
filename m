@@ -1,23 +1,27 @@
-From: "kalebpace" <kalebpace@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] balena-cli: 16.7.6 -> 17.0.0; Build from source
-Date: Thu, 31 Aug 2023 06:46:02 +0000
-Message-ID: <252281.c1700457317@nixpkgs.nixlore.dev>
+Date: Thu, 31 Aug 2023 06:56:16 +0000
+Message-ID: <252281.c1700468270@nixpkgs.nixlore.dev>
 In-Reply-To: <252281@nixpkgs.nixlore.dev>
 References: <252281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252281#issuecomment-1700457317
-X-GitHub-Login: kalebpace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252281#issuecomment-1700468270
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same to you! Will help as quickly as I can.
+Hmmm... First of all, you may find it easier to use, after a build fails:
 
-Attempted another build, similar but different error, as it partially completed installing dependancies
+```
+nix log .#balena-cli | nix run nixpkgs#ansifilter | pbcopy
+```
 
-head
-https://github.com/NixOS/nixpkgs/assets/5586615/a84303fb-0de5-4d5d-842c-286d0b0a9123
+It might require enabling `experimental-features = nix-command flakes` in `~/.config/nix/nix.conf`.
 
-tail
-https://github.com/NixOS/nixpkgs/assets/5586615/969dac91-a276-4b95-9656-49cea8724212
+And as for the error, could you check if `nix build -Lf. darwin.cctools` contains a `libtool` executable in `result/bin/`? I tried to put it in `nativeBuildInputs` now...
+
+@ofborg build balena-cli
+
+^ In case you won't be quick this time :)
