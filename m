@@ -1,29 +1,33 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Discussion: The future of SDKs on Darwin
-Date: Fri, 01 Sep 2023 03:28:15 +0000
-Message-ID: <242666.c1702104414@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2023 03:56:10 +0000
+Message-ID: <242666.c1702120359@nixpkgs.nixlore.dev>
 In-Reply-To: <242666@nixpkgs.nixlore.dev>
 References: <242666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-1702104414
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/242666#issuecomment-1702120359
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The SDK used to build MoltenVK is not necessarily the same as the one used at runtime. It can be newer than the host system.
+> I had assumed we explicitly link it against our frameworks packaged in Nix but, looking at the outputs of `otool -L`, apparently the frameworks are impure; linked against `/System/Library/Frameworks/*.framework/`?! Is it supposed to be like that?
 
-I had assumed we explicitly link it against our frameworks packaged in Nix but, looking at the outputs of `otool -L`, apparently the frameworks are impure; linked against `/System/Library/Frameworks/*.framework/`?! Is it supposed to be like that?
+Yes. We link against stub frameworks, which point to the system frameworks but restrict the symbols to those available in that particular SDK version. Even the source-based SDKs still link against [stubs][1] for system frameworks other than for a handful that can be built from source.
 
-Host platform wouldn't mean much for frameworks then; it'd be more of an intermediate between build and host platform.
+> Host platform wouldn't mean much for frameworks then; it'd be more of an intermediate between build and host platform.
+> 
+> Build and target/host platform might be different at some point, yes but I don't see why host and target platform would be different except for special cases like building a x86_64-darwin to aarch64-darwin compiler and the likes.
 
-> That’s why I assume `targetPlatform` would be different because `buildPlatform` could be something like Linux1.
+That sounds more or less like the current situation with `darwinSdkVersion`, which I think is fine. I’ve been trying to steelman the cross-based approach suggested to suss out the details though I’m skeptical of it.
 
-Build and target/host platform might be different at some point, yes but I don't see why host and target platform would be different except for special cases like building a x86_64-darwin to aarch64-darwin compiler and the likes.
+> Doing that somehow doesn't feel right to me.
 
-> The problem is this has absolutely nothing to do with what you get from `darwin.apple_sdk`. Is it possible to splice the required SDK version when the derivation is evaluated (and is that a good idea), or should the SDK be accessed through an associated attribute like `stdenv.hostPlatform.apple_sdk`?
+The splicing or the attribute?
 
-Doing that somehow doesn't feel right to me.
+> Perhaps the stdenv could do some magic here; taking the correct SDK out of `darwin` based on `hostPlatform.darwinSdkVersion`.
 
-Perhaps the stdenv could do some magic here; taking the correct SDK out of `darwin` based on `hostPlatform.darwinSdkVersion`.
+How would that look in a derivation? Would they continue to use `darwin.apple_sdk` or some other mechanism to access the required frameworks?
+
+[1]: https://github.com/NixOS/darwin-stubs
