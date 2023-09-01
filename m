@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orbiton: 2.63.1 -> 2.64.3
-Date: Fri, 01 Sep 2023 15:16:41 +0000
-Message-ID: <252798.patch.b1c6e8595ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <252798@nixpkgs.nixlore.dev>
-References: <252798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.castor: init at 0.8.0
+Date: Fri, 01 Sep 2023 15:17:35 +0000
+Message-ID: <252778.rc1313171650@nixpkgs.nixlore.dev>
+In-Reply-To: <252778.rc1313058884@nixpkgs.nixlore.dev>
+References: <252778@nixpkgs.nixlore.dev> <252778.rc1313058884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252798/commits/b1c6e8595ebdc650da0b4746eeac38d9c9d3e42c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252778#discussion_r1313171650
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/orbiton/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "castor";
+> +  version = "0.8.0";
+> +
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/jolicode/castor/releases/download/v${finalAttrs.version}/castor.linux-amd64.phar";
+> +    sha256 = "sha256-0lnn4mS1/DgUoRoMFvCjwQ0j9CX9XWlskbtX9roFCfc=";
 
-diff --git a/pkgs/applications/editors/orbiton/default.nix b/pkgs/applications/editors/orbiton/default.nix
-index f3a3e8b023870..41b9d0b1f9da7 100644
---- a/pkgs/applications/editors/orbiton/default.nix
-+++ b/pkgs/applications/editors/orbiton/default.nix
-@@ -4,13 +4,13 @@
- 
- buildGoModule rec {
-   pname = "orbiton";
--  version = "2.63.1";
-+  version = "2.64.3";
- 
-   src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "orbiton";
-     rev = "v${version}";
--    hash = "sha256-ZUbWptE5BckAm/14ZPGJqTbbACC9cDOUUmzzmvuNUSA=";
-+    hash = "sha256-mx6k6OXr3iTCD1FTC7J1fnz7Gs/GyggHXnVywuPo5BY=";
-   };
- 
-   vendorHash = null;
+Rahh I always forget this because I generate the template with nix-init :sweat_smile:
