@@ -1,89 +1,15 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hax11: init at unstable-2022-12-10
-Date: Fri, 01 Sep 2023 19:06:29 +0000
-Message-ID: <252832.patch.4f85540fd365@nixpkgs.nixlore.dev>
-In-Reply-To: <252832@nixpkgs.nixlore.dev>
-References: <252832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tevent: 0.14.1 -> 0.15.0
+Date: Fri, 01 Sep 2023 19:10:14 +0000
+Message-ID: <252754.merged.1693595414@nixpkgs.nixlore.dev>
+In-Reply-To: <252754@nixpkgs.nixlore.dev>
+References: <252754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252832/commits/4f85540fd365a944edbe12e7e3648bec82e5b486
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252754
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hax11/default.nix | 50 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/libraries/hax11/default.nix
-
-diff --git a/pkgs/development/libraries/hax11/default.nix b/pkgs/development/libraries/hax11/default.nix
-new file mode 100644
-index 0000000000000..20533ff91315f
---- /dev/null
-+++ b/pkgs/development/libraries/hax11/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, multiStdenv
-+, fetchFromGitHub
-+, libX11
-+, libXxf86vm
-+, xorgproto
-+, unstableGitUpdater
-+}:
-+
-+multiStdenv.mkDerivation (finalAttrs: {
-+  pname = "hax11";
-+  version = "unstable-2022-12-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "CyberShadow";
-+    repo = "hax11";
-+    rev = "dce456f2b209f1be18d91064be257b66b69b7d9f";
-+    hash = "sha256-e3jYvbglQ5Nzoz/B+WEkCw48Tu+i73t+PNq51mjzmjY=";
-+  };
-+
-+  outputs = [ "out" "doc" ];
-+
-+  buildInputs = [
-+    libX11
-+    libXxf86vm
-+    xorgproto
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 lib32/hax11.so -t $out/lib32/
-+    install -Dm644 lib64/hax11.so -t $out/lib64/
-+    install -Dm644 README.md -t $doc/share/doc/hax11/
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = unstableGitUpdater { };
-+  };
-+
-+  meta = {
-+    homepage = "https://github.com/CyberShadow/hax11";
-+    description = "Hackbrary to Hook and Augment X11 protocol calls";
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e0eec6b066ff5..2161e4ac94b01 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22118,6 +22118,8 @@ with pkgs;
- 
-   hawknl = callPackage ../development/libraries/hawknl { };
- 
-+  hax11 = callPackage ../development/libraries/hax11 { };
-+
-   haxor-news = callPackage ../applications/misc/haxor-news { };
- 
-   hdt = callPackage ../misc/hdt { };
+Merged into master as 6d9e1eb60a37a4dec85623598ec38ac201e846d7.
