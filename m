@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsebcli: 3.20.7 -> 3.20.9
-Date: Fri, 01 Sep 2023 00:35:39 +0000
-Message-ID: <252634.merged.1693528539@nixpkgs.nixlore.dev>
-In-Reply-To: <252634@nixpkgs.nixlore.dev>
-References: <252634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emilua: init at 0.4.3
+Date: Fri, 01 Sep 2023 01:36:27 +0000
+Message-ID: <252630.closed.1693532187@nixpkgs.nixlore.dev>
+In-Reply-To: <252630@nixpkgs.nixlore.dev>
+References: <252630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252634
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252630
+X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f287352830578a8ec7ef154afb1a3be2a3a8937.
+Closed without merging.
