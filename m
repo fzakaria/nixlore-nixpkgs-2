@@ -1,46 +1,86 @@
-From: "networkException" <git@nwex.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ungoogled-chromium: 116.0.5845.110 -> 116.0.5845.140
-Date: Fri, 01 Sep 2023 16:20:13 +0000
-Message-ID: <252809.patch.9d1e13c59cb3@nixpkgs.nixlore.dev>
-In-Reply-To: <252809@nixpkgs.nixlore.dev>
-References: <252809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyramid: 2.0.1 -> 2.0.2
+Date: Fri, 01 Sep 2023 16:23:09 +0000
+Message-ID: <252750.c1703007454@nixpkgs.nixlore.dev>
+In-Reply-To: <252750@nixpkgs.nixlore.dev>
+References: <252750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252809/commits/9d1e13c59cb34029204db39bf65ff3722e7a8fd4
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252750#issuecomment-1703007454
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/08/stable-channel-update-for-desktop_29.html
+Result of `nixpkgs-review pr 252750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This update includes 1 security fix.
+  8 packages marked as broken and skipped:
 
-CVEs:
-CVE-2023-4572
----
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+- devpi-client
+- devpi-client.dist
+- devpi-server
+- devpi-server.dist
+- python310Packages.pyramid_beaker
+- python310Packages.pyramid_beaker.dist
+- python311Packages.pyramid_beaker
+- python311Packages.pyramid_beaker.dist
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 49236753efbcd..81c7c66cb0f02 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -54,12 +54,12 @@
-         version = "2023-06-09";
-       };
-       ungoogled-patches = {
--        rev = "116.0.5845.110-1";
--        sha256 = "1dj8zjnd105lmrfb033hgcvw3a2jaxlp97aqnj0wzx6jw7q9y4p1";
-+        rev = "116.0.5845.140-1";
-+        sha256 = "1ydki4hmrx01q39jprv2drln934b589lgy0j7g0y1df7lp02h95n";
-       };
-     };
--    sha256 = "1afr0shzsxfi72xypr33r9y4rps1yfx9qf1f9pyjz5x4l5wz8pp8";
--    sha256bin64 = "08hqymyzah1wiyag56iivvydy1zph4jzicjjjyh6br07lpfps7nk";
--    version = "116.0.5845.110";
-+    sha256 = "0v3i688wszchyfs10zgax6yyig2wrdb38fhlzmlsbfh5vawpg5pq";
-+    sha256bin64 = "1y442x3n76x9ahsw45m8yw65854h7b5zpmp4ipyvlwm5fx15zn6d";
-+    version = "116.0.5845.140";
-   };
- }
+  57 packages built:
+
+- buildbot
+- buildbot-full
+- buildbot-ui
+- buildbot.dist
+- python310Packages.aiohttp-apispec
+- python310Packages.aiohttp-apispec.dist
+- python310Packages.cornice
+- python310Packages.cornice.dist
+- python310Packages.cypherpunkpay
+- python310Packages.cypherpunkpay.dist
+- python310Packages.deform
+- python310Packages.deform.dist
+- python310Packages.pypugjs
+- python310Packages.pypugjs.dist
+- python310Packages.pyramid
+- python310Packages.pyramid-jinja2
+- python310Packages.pyramid-jinja2.dist
+- python310Packages.pyramid.dist
+- python310Packages.pyramid_chameleon
+- python310Packages.pyramid_chameleon.dist
+- python310Packages.pyramid_exclog
+- python310Packages.pyramid_exclog.dist
+- python310Packages.pyramid_mako
+- python310Packages.pyramid_mako.dist
+- python310Packages.pyramid_multiauth
+- python310Packages.pyramid_multiauth.dist
+- python310Packages.slack-bolt
+- python310Packages.slack-bolt.dist
+- python310Packages.webargs
+- python310Packages.webargs.dist
+- python311Packages.aiohttp-apispec
+- python311Packages.aiohttp-apispec.dist
+- python311Packages.cornice
+- python311Packages.cornice.dist
+- python311Packages.cypherpunkpay
+- python311Packages.cypherpunkpay.dist
+- python311Packages.deform
+- python311Packages.deform.dist
+- python311Packages.pypugjs
+- python311Packages.pypugjs.dist
+- python311Packages.pyramid
+- python311Packages.pyramid-jinja2
+- python311Packages.pyramid-jinja2.dist
+- python311Packages.pyramid.dist
+- python311Packages.pyramid_chameleon
+- python311Packages.pyramid_chameleon.dist
+- python311Packages.pyramid_exclog
+- python311Packages.pyramid_exclog.dist
+- python311Packages.pyramid_mako
+- python311Packages.pyramid_mako.dist
+- python311Packages.pyramid_multiauth
+- python311Packages.pyramid_multiauth.dist
+- python311Packages.slack-bolt
+- python311Packages.slack-bolt.dist
+- python311Packages.webargs
+- python311Packages.webargs.dist
+- tribler
