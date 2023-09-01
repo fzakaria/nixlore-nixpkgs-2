@@ -1,39 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.slack-bolt: disable failing tests
-Date: Fri, 01 Sep 2023 13:59:04 +0000
-Message-ID: <252782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.slack-bolt: disable on unsupported Python releases
+Date: Fri, 01 Sep 2023 13:59:05 +0000
+Message-ID: <252782.patch.b64f57662dd8@nixpkgs.nixlore.dev>
+In-Reply-To: <252782@nixpkgs.nixlore.dev>
+References: <252782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252782/commits/b64f57662dd82843e95f5f110ad1824070a159ce
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/233387715)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252782
-base-commit: a0cec24eb6882e7e255ca863dac6dc1967ed3ca0
+ pkgs/development/python-modules/slack-bolt/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/slack-bolt/default.nix b/pkgs/development/python-modules/slack-bolt/default.nix
+index 30cf185c1aa70..f3c3e155b97cd 100644
+--- a/pkgs/development/python-modules/slack-bolt/default.nix
++++ b/pkgs/development/python-modules/slack-bolt/default.nix
+@@ -25,6 +25,8 @@ buildPythonPackage rec {
+   version = "1.18.0";
+   format = "setuptools";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchFromGitHub {
+     owner = "slackapi";
+     repo = "bolt-python";
