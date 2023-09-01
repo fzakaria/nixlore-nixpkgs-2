@@ -1,43 +1,45 @@
-From: "kilianar" <mail@kilianar.de>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3status-rust: 0.31.9 -> 0.32.0
-Date: Fri, 01 Sep 2023 16:54:23 +0000
-Message-ID: <252815.patch.c0ba71be06e6@nixpkgs.nixlore.dev>
-In-Reply-To: <252815@nixpkgs.nixlore.dev>
-References: <252815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wlroots: move to aliases.nix
+Date: Fri, 01 Sep 2023 16:57:31 +0000
+Message-ID: <252816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252815/commits/c0ba71be06e65ce44af33b1bdf929d5cf62f440a
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252816
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/greshake/i3status-rust/releases/tag/v0.32.0
----
- pkgs/applications/window-managers/i3/status-rust.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/window-managers/i3/status-rust.nix b/pkgs/applications/window-managers/i3/status-rust.nix
-index d779297445969..8988aef12bacc 100644
---- a/pkgs/applications/window-managers/i3/status-rust.nix
-+++ b/pkgs/applications/window-managers/i3/status-rust.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "i3status-rust";
--  version = "0.31.9";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "greshake";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PldCtV979mJSgQtMHx/gfhKrsBByiywLMO9LjyggvCA=";
-+    hash = "sha256-cBcmNeGfVPCdVvXkMe2Vx3zUaWGE1vMSfwmNPapTwBo=";
-   };
- 
--  cargoHash = "sha256-wCBg3qYy9wrsM4eJ1FV4OEI+ZwkbXn5jQZ/m7KMgHCc=";
-+  cargoHash = "sha256-cD4QFrDgwwJIrpSYmoale+2p0xD2JMHcIcuc4sRH4wI=";
- 
-   nativeBuildInputs = [ pkg-config makeWrapper ];
- 
+As suggested by @primeos，moving wlroots  to `pkgs/top-level/aliases.nix`
+
+https://github.com/NixOS/nixpkgs/pull/245704#issuecomment-1692039903
+
+TODO：
+- https://github.com/NixOS/nixpkgs/pull/253103
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252816
+base-commit: 7feaafb5f1dea9eb74186d8c40c2f6c095904429
