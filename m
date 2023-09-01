@@ -1,42 +1,24 @@
-From: "Lucas Franceschino" <lucas.franceschino@inria.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: add missing `libXi` dependency when enabling `withXinput2`
-Date: Fri, 01 Sep 2023 07:43:47 +0000
-Message-ID: <252721.patch.b012df366327@nixpkgs.nixlore.dev>
-In-Reply-To: <252721@nixpkgs.nixlore.dev>
-References: <252721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.neo4j: 5.11.0 -> 5.12.0
+Date: Fri, 01 Sep 2023 07:45:19 +0000
+Message-ID: <252713.c1702318121@nixpkgs.nixlore.dev>
+In-Reply-To: <252713@nixpkgs.nixlore.dev>
+References: <252713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252721/commits/b012df3663277e4d4f8a2a3429f015d0aaf430e4
-X-GitHub-Login: W95Psp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252713#issuecomment-1702318121
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without libXi, the configure flag `--with-xinput2` has no effect.
+Result of `nixpkgs-review pr 252713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This can be verified by looking up the variable `system-configuration-features` in Emacs.
----
- pkgs/applications/editors/emacs/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
+  6 packages built:
 
-diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-index 77adcd27f5001..b322e19098cc2 100644
---- a/pkgs/applications/editors/emacs/generic.nix
-+++ b/pkgs/applications/editors/emacs/generic.nix
-@@ -32,6 +32,7 @@
- , libXaw
- , libXcursor
- , libXft
-+, libXi
- , libXpm
- , libgccjit
- , libjpeg
-@@ -274,6 +275,8 @@ mkDerivation (finalAttrs: {
-     libpng
-     librsvg
-     libtiff
-+  ] ++ lib.optionals withXinput2 [
-+    libXi
-   ] ++ lib.optionals withXwidgets [
-     webkitgtk
-   ] ++ lib.optionals stdenv.isDarwin [
+- crackmapexec
+- crackmapexec.dist
+- python310Packages.neo4j
+- python310Packages.neo4j.dist
+- python311Packages.neo4j
+- python311Packages.neo4j.dist
