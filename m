@@ -1,24 +1,19 @@
-From: "netzack" <netzack@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: exifcleaner
-Date: Fri, 01 Sep 2023 18:16:22 +0000
-Message-ID: <252827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.perlnavigator: init at 0.6.0
+Date: Fri, 01 Sep 2023 18:20:55 +0000
+Message-ID: <252821.c1703160507@nixpkgs.nixlore.dev>
+In-Reply-To: <252821@nixpkgs.nixlore.dev>
+References: <252821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252827
-X-GitHub-Login: netzack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252821#issuecomment-1703160507
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 252821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL:https://exifcleaner.com/
-* source URL:https://github.com/szTheory/exifcleaner/releases
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...linux
-[exifcleaner-3.6.0.zip](https://github.com/NixOS/nixpkgs/files/12500638/exifcleaner-3.6.0.zip)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/252827
+- perlnavigator
