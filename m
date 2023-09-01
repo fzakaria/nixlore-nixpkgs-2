@@ -1,18 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gns3-server Docker resources missing execute permission
-Date: Fri, 01 Sep 2023 08:36:44 +0000
-Message-ID: <252569.c1702380722@nixpkgs.nixlore.dev>
-In-Reply-To: <252569@nixpkgs.nixlore.dev>
-References: <252569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 2.1.1 -> 2.2.0
+Date: Fri, 01 Sep 2023 09:01:09 +0000
+Message-ID: <252641.c1702413492@nixpkgs.nixlore.dev>
+In-Reply-To: <252641@nixpkgs.nixlore.dev>
+References: <252641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252569#issuecomment-1702380722
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252641#issuecomment-1702413492
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @g00pix 
-
-Thanks for reporting this issue.
-I will try to take a look at this issue during the weekend.
+Done in #252702
