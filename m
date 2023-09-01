@@ -1,38 +1,107 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfsmaintenance: init at 0.5
-Date: Fri, 01 Sep 2023 05:48:23 +0000
-Message-ID: <252700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfsmaintenance: init at 0.5
+Date: Fri, 01 Sep 2023 05:48:24 +0000
+Message-ID: <252700.patch.ff86c05edb95@nixpkgs.nixlore.dev>
+In-Reply-To: <252700@nixpkgs.nixlore.dev>
+References: <252700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252700/commits/ff86c05edb95619cc9a552009f0d46c33d787abe
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252700
-base-commit: 62e6823ff1aaa7688424fff7bcadcb7b80d9bc42
+ pkgs/tools/misc/btrfsmaintenance/default.nix | 68 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/tools/misc/btrfsmaintenance/default.nix
+
+diff --git a/pkgs/tools/misc/btrfsmaintenance/default.nix b/pkgs/tools/misc/btrfsmaintenance/default.nix
+new file mode 100644
+index 0000000000000..c40bc4a10f182
+--- /dev/null
++++ b/pkgs/tools/misc/btrfsmaintenance/default.nix
+@@ -0,0 +1,68 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, btrfs-progs
++, coreutils
++, findutils
++, gnugrep
++, gnused
++, makeWrapper
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "btrfsmaintenance";
++  version = "0.5";
++
++  src = fetchFromGitHub {
++    owner = "kdave";
++    repo = "btrfsmaintenance";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-wD9AWOaYtCZqU2YIxO6vEDIHCNQBygvFzRHW3LOQRqk=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  buildInputs = [
++    btrfs-progs
++    coreutils
++    findutils
++    gnused
++    gnugrep
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 sysconfig.btrfsmaintenance "$out/etc/default/btrfsmaintenance"
++    install -dm755 "$out/"{usr/lib/systemd/system,usr/share/btrfsmaintenance}
++    install -Dm755 btrfs-*.sh btrfsmaintenance-{functions,refresh-cron.sh} README.md "$out/usr/share/btrfsmaintenance"
++    install -Dm644 *.service *.timer *.path "$out/usr/lib/systemd/system"
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    for f in $out/usr/share/btrfsmaintenance/*; do
++      substituteInPlace $f \
++        --replace "PATH=/sbin:/bin:/usr/sbin:/usr/bin" "" \
++        --replace "export PATH" "" \
++        --replace "$(dirname $(realpath "$0"))/btrfsmaintenance-functions" ". $out/usr/share/btrfsmaintenance/btrfsmaintenance-functions"
++
++      wrapProgram $f --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}
++    done
++  '';
++
++  # Just a collection of scripts and systemd services
++  dontConfigure = true;
++  dontBuild = true;
++
++  meta = {
++    description = "A set of scripts supplementing the btrfs filesystem and aims to automate a few maintenance tasks";
++    homepage = "https://github.com/kdave/btrfsmaintenance";
++    license = lib.licenses.gpl2;
++    maintainers = with lib.maintainers; [ khaneliman ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0dce69e2545bc..dc0da5adb39b9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3551,6 +3551,8 @@ with pkgs;
+ 
+   btrfs-heatmap = callPackage ../tools/filesystems/btrfs-heatmap { };
+ 
++  btrfsmaintenance = callPackage ../tools/misc/btrfsmaintenance { };
++
+   bucklespring = bucklespring-x11;
+   bucklespring-libinput = callPackage ../applications/audio/bucklespring { };
+   bucklespring-x11 = callPackage ../applications/audio/bucklespring { legacy = true; };
