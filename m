@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdoctor: init at 1.0.1
-Date: Fri, 01 Sep 2023 13:35:50 +0000
-Message-ID: <252621.r1606967055@nixpkgs.nixlore.dev>
-In-Reply-To: <252621@nixpkgs.nixlore.dev>
-References: <252621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxHeaders: 6.4 -> 6.5
+Date: Fri, 01 Sep 2023 13:36:48 +0000
+Message-ID: <252587.c1702762905@nixpkgs.nixlore.dev>
+In-Reply-To: <252587@nixpkgs.nixlore.dev>
+References: <252587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252621#pullrequestreview-1606967055
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252587#issuecomment-1702762905
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Asked `strace` if it's reasonable to cut a new upstream release: https://github.com/strace/strace/issues/266
+
+Otherwise we will need to backport or snapshot.
