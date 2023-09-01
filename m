@@ -1,19 +1,22 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 6.27.1 -> 6.29.1, signal-desktop-beta: 6.24.0-beta.1 -> 6.30.0-beta.2
-Date: Fri, 01 Sep 2023 04:36:00 +0000
-Message-ID: <249089.c1702144570@nixpkgs.nixlore.dev>
-In-Reply-To: <249089@nixpkgs.nixlore.dev>
-References: <249089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pkg-about: init at 1.0.8
+Date: Fri, 01 Sep 2023 08:56:53 +0000
+Message-ID: <249527.c1702408168@nixpkgs.nixlore.dev>
+In-Reply-To: <249527@nixpkgs.nixlore.dev>
+References: <249527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249089#issuecomment-1702144570
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249527#issuecomment-1702408168
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On August 31, 2023 7:44:47 PM CST, Ali Abdel-Qader ***@***.***> wrote:
->Would it be possible to split the work for an update script to a different PR if thats blocking this from being merged in? Many thanks!
->
+Result of `nixpkgs-review pr 249527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh yeah! I thought that was the plan. I'll add the script in a different PR, this one can be merged :)
+  4 packages built:
+
+- python310Packages.pkg-about
+- python310Packages.pkg-about.dist
+- python311Packages.pkg-about
+- python311Packages.pkg-about.dist
