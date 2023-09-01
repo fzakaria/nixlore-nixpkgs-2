@@ -1,15 +1,31 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tevent: 0.14.1 -> 0.15.0
-Date: Fri, 01 Sep 2023 19:10:14 +0000
-Message-ID: <252754.merged.1693595414@nixpkgs.nixlore.dev>
-In-Reply-To: <252754@nixpkgs.nixlore.dev>
-References: <252754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emilua: init at 0.4.3
+Date: Fri, 01 Sep 2023 19:14:58 +0000
+Message-ID: <252781.rc1313418921@nixpkgs.nixlore.dev>
+In-Reply-To: <252781.patch.320c62e840c4@nixpkgs.nixlore.dev>
+References: <252781@nixpkgs.nixlore.dev> <252781.patch.320c62e840c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252754
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252781#discussion_r1313418921
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d9e1eb60a37a4dec85623598ec38ac201e846d7.
+> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +    "-Denable_file_io=true"
+> +    "-Denable_io_uring=true"
+> +    "-Denable_linux_namespaces=true"
+> +    "-Denable_tests=true"
+> +    "-Denable_manpages=true"
+> +  ];
+> +
+> +  postUnpack = ''mv emilua-http emilua/
+
+Can you please indent that block of code?
+
+Also this is ugly as hell. Read the code below and try to adapt it.
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/window-managers/cardboard/default.nix
