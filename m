@@ -1,46 +1,47 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] qbittorrent: 4.5.4 -> 4.5.5
-Date: Fri, 01 Sep 2023 14:29:42 +0000
-Message-ID: <252789.patch.8013349ff938@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] murex: 4.4.9100 -> 4.4.9500
+Date: Fri, 01 Sep 2023 14:29:43 +0000
+Message-ID: <252789.patch.90ddf43816b0@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/8013349ff938b8a94c83606192d9ae1e25b2d0b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/90ddf43816b0ec78704672ce4dec3413504e3c82
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+murex: added kashw2 maintainer
 ---
- pkgs/applications/networking/p2p/qbittorrent/default.nix | 6 +++---
+ pkgs/shells/murex/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index 68b007fa53ef7..a82adc4dc3dea 100644
---- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -11,13 +11,13 @@ assert trackerSearch -> (python3 != null);
+diff --git a/pkgs/shells/murex/default.nix b/pkgs/shells/murex/default.nix
+index 2f47dcc6e171a..386e92defad30 100644
+--- a/pkgs/shells/murex/default.nix
++++ b/pkgs/shells/murex/default.nix
+@@ -5,13 +5,13 @@
  
- mkDerivation rec {
-   pname = "qbittorrent" + lib.optionalString (!guiSupport) "-nox";
--  version = "4.5.4";
-+  version = "4.5.5";
+ buildGoModule rec {
+   pname = "murex";
+-  version = "4.4.9100";
++  version = "4.4.9500";
  
    src = fetchFromGitHub {
-     owner = "qbittorrent";
-     repo = "qBittorrent";
-     rev = "release-${version}";
--    hash = "sha256-c/ZJ83kxxFo/iI7Tjo3ZY0/vmVanjoJXBOu8XTnFm+Q=";
-+    hash = "sha256-rWv+KGw+3385GOKK4MvoSP0CepotUZELiDVFpyDf+9k=";
+     owner = "lmorg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-3YXRjwDEJC4rZdvrgj8Hp8oD+4NN5LOUJmM/9bjwfQw=";
++    sha256 = "sha256-4BtpnGsXgGKIY3+SAZpfUnh+tQWsXyuIfXbvUvEAjy4=";
    };
  
-   enableParallelBuilding = true;
-@@ -53,6 +53,6 @@ mkDerivation rec {
-     changelog   = "https://github.com/qbittorrent/qBittorrent/blob/release-${version}/Changelog";
-     license     = licenses.gpl2Plus;
-     platforms   = platforms.unix;
--    maintainers = with maintainers; [ Anton-Latukha ];
-+    maintainers = with maintainers; [ Anton-Latukha kashw2 ];
+   vendorHash = "sha256-eQfffqNxt6es/3/H59FC5mLn1IU3oMpY/quzgNOgOaU=";
+@@ -22,6 +22,6 @@ buildGoModule rec {
+     description = "Bash-like shell and scripting environment with advanced features designed for safety and productivity";
+     homepage = "https://murex.rocks";
+     license = licenses.gpl2;
+-    maintainers = with maintainers; [ dit7ya ];
++    maintainers = with maintainers; [ dit7ya kashw2 ];
    };
  }
