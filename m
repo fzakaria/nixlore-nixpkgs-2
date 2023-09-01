@@ -1,12 +1,12 @@
 From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Fri, 01 Sep 2023 10:44:07 +0000
-Message-ID: <251687.rc1312873032@nixpkgs.nixlore.dev>
-In-Reply-To: <251687.rc1310588928@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev> <251687.rc1310588928@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2023 11:01:57 +0000
+Message-ID: <251687.rc1312888481@nixpkgs.nixlore.dev>
+In-Reply-To: <251687.rc1306581274@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev> <251687.rc1306581274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1312873032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1312888481
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,18 +15,20 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
 > @@ -0,0 +1,447 @@
 > [...]
-> +        type = types.bool;
-> +        default = true;
-> +        description = mdDoc ''
-> +          Manage cryptpad's nginx configuration.
-> +          The virtual hosts are taken from config.services.cryptpad.config's httpUnsafeOrigin and httpSafeOrigin
-> +        '';
-> +      };
-> +      # TODO: allow configure things like api/file domains?
+> +            type = types.bool;
+> +            default = true;
+> +            description = mdDoc "Whether to log to stdout (will go to systemd service). Level can be changed with logLevel.";
+> +          };
+> +          blockDailyCheck = mkOption {
+> +            type = types.bool;
+> +            default = true;
+> +            description = mdDoc "Disable telemetry. This has priority over the 'Server telemetry' setting in admin panel.";
 
-Right, so, "blockPath" is a setting in the `config/config.example.js` of the cryptpad repo: one can change this through the `services.cryptpad.config` freeform if they want to... But it wouldn't work, because we hardcoded `/var/lib/cryptpad/block` in the nginx config.
-(It's not in the default values because it's not really needed -- we use the implicit defaults in cryptpad itself for the nodejs service)
+hmm, let's forget my complicated and probably incorrect English and try again:
+ - Cryptpad's default has telemetry enabled (this isn't present in the config by default)
+ - I'm torn between "respect upstream choice" and "I don't like telemetry to be opt-out"
 
-Point being, I don't think it's obvious that the nginx config we use depends on the default values, so we probably ought to keep it as a comment somewhere, until someone comes along and parametrizes the config (in case of blockPath it's just a single word to change in the config, so it's not that difficult per se, but there's a dozen fooPath variables in the cryptpad config so doing everything would be a bit of work for little value in my opinion)
+The first version of this patch had this set to true (= telemetry disabled), but thinking it through I gave it and made it as upstream. Having the setting here in the config will hopefully make it easy enough to notice for anyone who cares.
 
-I'll move the comment to the end of the freeform and reword it a bit to make it more clear
+On a side note, I just checked the code and I think I was wrong; the way the setting works in the admin menu, and that has priority alright. This setting is only effective until the admin menu has been clicked (that's a bit hard to fomulate... For example setting this to true (=disabled) will disable telemetry at start, but the menu will be showing telemetry enabled. Clicking to disable telemetry in the menu will check the box but not change anything; clicking again will re-enable telemetry)
+I'll reformulate the comment to say this is the initial value until changed in the admin menu instead.
