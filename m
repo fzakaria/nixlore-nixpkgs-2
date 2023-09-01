@@ -1,48 +1,38 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] ttchat: 0.1.7 -> 0.1.10
-Date: Fri, 01 Sep 2023 14:29:57 +0000
-Message-ID: <252789.patch.c729684136ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] rpm-ostree: 2023.5 -> 2023.7
+Date: Fri, 01 Sep 2023 14:29:58 +0000
+Message-ID: <252789.patch.70da2c2688e1@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/c729684136ee0829325d50fa5d25827e1f1e3289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/70da2c2688e135e088a15dc44d3d0081f334f8aa
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ttchat/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/rpm-ostree/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/ttchat/default.nix b/pkgs/tools/misc/ttchat/default.nix
-index c01a10435528f..46d366dee379d 100644
---- a/pkgs/tools/misc/ttchat/default.nix
-+++ b/pkgs/tools/misc/ttchat/default.nix
-@@ -2,22 +2,21 @@
+diff --git a/pkgs/tools/misc/rpm-ostree/default.nix b/pkgs/tools/misc/rpm-ostree/default.nix
+index aec20c138408c..b84bc955c46af 100644
+--- a/pkgs/tools/misc/rpm-ostree/default.nix
++++ b/pkgs/tools/misc/rpm-ostree/default.nix
+@@ -40,13 +40,13 @@
  
- buildGoModule rec {
-   pname = "ttchat";
--  version = "0.1.7";
-+  version = "0.1.10";
+ stdenv.mkDerivation rec {
+   pname = "rpm-ostree";
+-  version = "2023.5";
++  version = "2023.7";
  
-   src = fetchFromGitHub {
-     owner = "atye";
-     repo = "ttchat";
-     rev = "v${version}";
--    sha256 = "sha256-+fPARVS1ILxrigHpvb+iNqz7Xw7+c/LmHJEeRxhCbhQ=";
-+    hash = "sha256-Ezlqji/j6nyCzc1jrfB1MZR4ugKAa5D5CL6wfuP6PsY=";
+   outputs = [ "out" "dev" "man" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "https://github.com/coreos/${pname}/releases/download/v${version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-vXl7NrTNc0p6wMEmsd7aHs5CjFXkWj8PwR7avZIqnCA=";
++    hash = "sha256-OL1PEXGqPbMWFcCTkjRAUk+7zbGTQiwQqmgmkEgfgHE=";
    };
  
--  vendorSha256 = "sha256-XWCjnHg0P7FCuiMjCV6ijy60h0u776GyiIC/k/KMW38=";
-+  vendorHash = "sha256-6GcbEGC1O+lcTO+GsaVXOO69yIHMPywXJy7OFX15/eI=";
- 
-   meta = with lib; {
-     description = "Connect to a Twitch channel's chat from your terminal";
-     homepage = "https://github.com/atye/ttchat";
-     license = licenses.asl20;
--    platforms = platforms.linux;
-     maintainers = with maintainers; [ wolfangaukang ];
-   };
- }
+   nativeBuildInputs = [
