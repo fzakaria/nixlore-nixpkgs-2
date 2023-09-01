@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "multivac61" <multivac61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mkdocs-swagger-ui-tag: 0.6.2 -> 0.6.4
+Subject: Re: Package request: JUCE
 Date: Fri, 01 Sep 2023 09:24:44 +0000
-Message-ID: <252730.r1606596558@nixpkgs.nixlore.dev>
-In-Reply-To: <252730@nixpkgs.nixlore.dev>
-References: <252730@nixpkgs.nixlore.dev>
+Message-ID: <252737.c1702445806@nixpkgs.nixlore.dev>
+In-Reply-To: <252737@nixpkgs.nixlore.dev>
+References: <252737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252730#pullrequestreview-1606596558
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252737#issuecomment-1702445806
+X-GitHub-Login: multivac61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+[Here is a derivation for macOS](https://github.com/ianacaburian/journix/wiki/3.2-Nixing-Juce#our-juce-derivation).
