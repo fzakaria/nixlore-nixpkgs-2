@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] imlib2: 1.11.1 -> 1.12.0
-Date: Fri, 01 Sep 2023 02:45:56 +0000
-Message-ID: <252675.patch.dfc00b41c6dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] imlib2: update changelog
+Date: Fri, 01 Sep 2023 02:45:57 +0000
+Message-ID: <252675.patch.57446b6d1323@nixpkgs.nixlore.dev>
 In-Reply-To: <252675@nixpkgs.nixlore.dev>
 References: <252675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252675/commits/dfc00b41c6ddaa64fb12f790ebb866fb752cc741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252675/commits/57446b6d132355abce314bfe7e557cabd7312ca3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/imlib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/imlib2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 4f3c956a440dc..21a5fccac30a0 100644
+index 21a5fccac30a0..f85ec4d96b396 100644
 --- a/pkgs/development/libraries/imlib2/default.nix
 +++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -29,11 +29,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imlib2";
--  version = "1.11.1";
-+  version = "1.12.0";
+@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
  
-   src = fetchurl {
-     url = "mirror://sourceforge/enlightenment/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    hash = "sha256-9xK2u53K1G2Lj0rVJhDcu667TMgLX9EvkxJNOjgPpr8=";
-+    hash = "sha256-lf9dTMF92fk0wuetFRw2DzCIgKCnhJpspDt8e5pLshY=";
-   };
- 
-   buildInputs = [
+     homepage = "https://docs.enlightenment.org/api/imlib2/html";
+-    changelog = "https://git.enlightenment.org/legacy/imlib2.git/plain/ChangeLog?h=v${version}";
++    changelog = "https://git.enlightenment.org/old/legacy-imlib2/raw/tag/v${finalAttrs.version}/ChangeLog";
+     license = licenses.imlib2;
+     pkgConfigModules = [ "imlib2" ];
+     platforms = platforms.unix;
