@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: remove broken include/python3.X/python3.Xm symlink
-Date: Thu, 31 Aug 2023 23:55:11 +0000
-Message-ID: <244162.r1605917937@nixpkgs.nixlore.dev>
-In-Reply-To: <244162@nixpkgs.nixlore.dev>
-References: <244162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miriway: unstable-2023-04-25 -> unstable-2023-07-27
+Date: Fri, 01 Sep 2023 12:04:34 +0000
+Message-ID: <244136.c1702640963@nixpkgs.nixlore.dev>
+In-Reply-To: <244136@nixpkgs.nixlore.dev>
+References: <244136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244162#pullrequestreview-1605917937
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244136#issuecomment-1702640963
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+Rebased so CI retriggers & looks less messy.
