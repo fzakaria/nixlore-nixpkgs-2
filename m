@@ -1,54 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] complgen: unstable-2023-08-22 -> 0.1.2
-Date: Fri, 01 Sep 2023 12:35:31 +0000
-Message-ID: <252770.patch.201145aacecc@nixpkgs.nixlore.dev>
-In-Reply-To: <252770@nixpkgs.nixlore.dev>
-References: <252770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: add attrsToList
+Date: Fri, 01 Sep 2023 12:47:00 +0000
+Message-ID: <252771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252770/commits/201145aaceccfeea037108c3e442a8e64189a2d5
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252771
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adaszko/complgen/compare/8c9b9c51f3465c6d858e15f442b63e94b2f5ed1b...v0.1.2
+## Description of changes
 
-Changelog: https://github.com/adaszko/complgen/blob/v0.1.2/CHANGELOG.md
+Add a function whose absence has annoyed me once too often!
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/misc/complgen/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/complgen/default.nix b/pkgs/development/tools/misc/complgen/default.nix
-index c9685d53511ed..bed4dae43f621 100644
---- a/pkgs/development/tools/misc/complgen/default.nix
-+++ b/pkgs/development/tools/misc/complgen/default.nix
-@@ -3,22 +3,23 @@
- , fetchFromGitHub
- }:
- 
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage rec {
-   pname = "complgen";
--  version = "unstable-2023-08-22";
-+  version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "adaszko";
-     repo = "complgen";
--    rev = "8c9b9c51f3465c6d858e15f442b63e94b2f5ed1b";
--    hash = "sha256-oYRaH3FbAFY7QujgFpUDD8gVam4+Gm9qROxCTMYBg9I=";
-+    rev = "v${version}";
-+    hash = "sha256-x6r6sLdPIpf1mLRu8gT94fGoaCtnjpUIlEbMt6uSBR8=";
-   };
- 
--  cargoHash = "sha256-LHnIIkQLuY+A09qhxSiyLmUpX/dES7xBE5m1uRPI0i0=";
-+  cargoHash = "sha256-jljrT8OymXx8OKxWU3rE52Nw5Fw9XFmgXaOMxdzMTe4=";
- 
-   meta = with lib; {
-     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
-     homepage = "https://github.com/adaszko/complgen";
-+    changelog = "https://github.com/adaszko/complgen/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ figsoda ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/252771
+base-commit: c54f4fdf8c4edee65e5ada235922298da1dc396a
