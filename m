@@ -1,50 +1,21 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bcrypt: remove dependency on cffi
-Date: Fri, 01 Sep 2023 19:20:49 +0000
-Message-ID: <252833.patch.8a55aa0604a4@nixpkgs.nixlore.dev>
-In-Reply-To: <252833@nixpkgs.nixlore.dev>
-References: <252833@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python310Packages.pytorch-pfn-extras
+Date: Fri, 01 Sep 2023 19:22:08 +0000
+Message-ID: <252741.c1703225008@nixpkgs.nixlore.dev>
+In-Reply-To: <252741@nixpkgs.nixlore.dev>
+References: <252741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252833/commits/8a55aa0604a425addc9a5d331ee41a772a35489a
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252741#issuecomment-1703225008
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bcrypt has been rewritten in Rust, so no longer depends on cffi. This also
-gets rid of a problematic usage of propagatedNativeBuildInputs.
----
- pkgs/development/python-modules/bcrypt/default.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+Narrowed this down a bit:
+* python3Packages.torch (`propagatedBuildInputs` of pytorch-pfn-extras) depends on python3Packages.protobuf4
+* python3Packages.onnx (`nativeCheckInputs` of pytorch-pfn-extras) depends on python3Packages.protobuf3
 
-diff --git a/pkgs/development/python-modules/bcrypt/default.nix b/pkgs/development/python-modules/bcrypt/default.nix
-index f0e23e713c3a1..fa440cc7fd2d1 100644
---- a/pkgs/development/python-modules/bcrypt/default.nix
-+++ b/pkgs/development/python-modules/bcrypt/default.nix
-@@ -5,10 +5,8 @@
- , rustc
- , setuptools
- , setuptools-rust
--, isPyPy
- , fetchPypi
- , pythonOlder
--, cffi
- , pytestCheckHook
- , libiconv
- , stdenv
-@@ -51,14 +49,6 @@ buildPythonPackage rec {
-   # Remove when https://github.com/NixOS/nixpkgs/pull/190093 lands.
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
- 
--  propagatedBuildInputs = [
--    cffi
--  ];
--
--  propagatedNativeBuildInputs = [
--    cffi
--  ];
--
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+The "right" solution here is to update onnx to build against protobuf4. This is advertised as possible by upstream (https://github.com/onnx/onnx/issues/4239), but I was not immediately able to make it work (https://github.com/onnx/onnx/issues/5563).
+
+Alternatively, we could just drop onnx from nativeCheckInputs and skip the relevant tests until https://github.com/onnx/onnx/issues/5563 is resolved.
