@@ -1,17 +1,17 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.vscode-pylance: 2022.7.11 -> 2023.8.50
-Date: Fri, 01 Sep 2023 03:22:15 +0000
-Message-ID: <252504.c1702100890@nixpkgs.nixlore.dev>
-In-Reply-To: <252504@nixpkgs.nixlore.dev>
-References: <252504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: disable hardening
+Date: Fri, 01 Sep 2023 05:08:31 +0000
+Message-ID: <252525.c1702166121@nixpkgs.nixlore.dev>
+In-Reply-To: <252525@nixpkgs.nixlore.dev>
+References: <252525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252504#issuecomment-1702100890
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252525#issuecomment-1702166121
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @bobby285271 , I hope it's ok to ping you.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It's my first my PR and I was wondering who I should tag for updating a vscode extension?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2617
