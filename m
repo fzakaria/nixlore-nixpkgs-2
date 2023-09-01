@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] multiviewer-for-f1: 1.26.2 -> 1.26.4
-Date: Thu, 31 Aug 2023 23:44:12 +0000
-Message-ID: <252642.merged.1693525452@nixpkgs.nixlore.dev>
-In-Reply-To: <252642@nixpkgs.nixlore.dev>
-References: <252642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awsebcli: 3.20.7 -> 3.20.9
+Date: Fri, 01 Sep 2023 00:33:59 +0000
+Message-ID: <252634.c1701949801@nixpkgs.nixlore.dev>
+In-Reply-To: <252634@nixpkgs.nixlore.dev>
+References: <252634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252642
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252634#issuecomment-1701949801
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 53123c945fd86f6b56af8be011558410bd4444b2.
+Result of `nixpkgs-review pr 252634` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- awsebcli
+- awsebcli.dist
