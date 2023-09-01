@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.wagtail: 5.0.2 -> 5.1.1
-Date: Fri, 01 Sep 2023 08:19:08 +0000
-Message-ID: <252728.patch.aa35e613197c@nixpkgs.nixlore.dev>
-In-Reply-To: <252728@nixpkgs.nixlore.dev>
-References: <252728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dataclasses-json: 0.5.14 -> 0.5.15
+Date: Fri, 01 Sep 2023 08:23:28 +0000
+Message-ID: <252726.c1702364045@nixpkgs.nixlore.dev>
+In-Reply-To: <252726@nixpkgs.nixlore.dev>
+References: <252726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252728/commits/aa35e613197c7e3f6f2ef2a25fd4c33fb1e7a7bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252726#issuecomment-1702364045
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wagtail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 252726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index 54c30dabc7811..c985cca8924d6 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "wagtail";
--  version = "5.0.2";
-+  version = "5.1.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3r0h34el2zRF1l/94S7xTjBqJPWtSQFQvtVW8Mjq0rs=";
-+    hash = "sha256-IR/wzXBZ+Win/EOFUDsg2AHB5otW9YMeCmpPxgCllD8=";
-   };
- 
-   postPatch = ''
+  23 packages built:
+
+- home-assistant-component-tests.sia
+- json-schema-for-humans (python310Packages.json-schema-for-humans)
+- json-schema-for-humans.dist (python310Packages.json-schema-for-humans.dist)
+- python310Packages.dataclasses-json
+- python310Packages.dataclasses-json.dist
+- python310Packages.pysiaalarm
+- python310Packages.pysiaalarm.dist
+- python310Packages.python-youtube
+- python310Packages.python-youtube.dist
+- python310Packages.spyse-python
+- python310Packages.spyse-python.dist
+- python311Packages.dataclasses-json
+- python311Packages.dataclasses-json.dist
+- python311Packages.json-schema-for-humans
+- python311Packages.json-schema-for-humans.dist
+- python311Packages.pysiaalarm
+- python311Packages.pysiaalarm.dist
+- python311Packages.python-youtube
+- python311Packages.python-youtube.dist
+- python311Packages.spyse-python
+- python311Packages.spyse-python.dist
+- sublime-music
+- sublime-music.dist
