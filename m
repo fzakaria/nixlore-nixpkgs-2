@@ -1,15 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jupyter-console: expose as a tool for launching kernels
-Date: Fri, 01 Sep 2023 00:06:31 +0000
-Message-ID: <245340.c1701930765@nixpkgs.nixlore.dev>
-In-Reply-To: <245340@nixpkgs.nixlore.dev>
-References: <245340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ubootOdroidN2: init
+Date: Fri, 01 Sep 2023 08:39:21 +0000
+Message-ID: <245100.c1702384242@nixpkgs.nixlore.dev>
+In-Reply-To: <245100@nixpkgs.nixlore.dev>
+References: <245100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245340#issuecomment-1701930765
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/245100#issuecomment-1702384242
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping @SuperSandro2000  or @natsukium, I think this is ready to go -- can we merge?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1084
