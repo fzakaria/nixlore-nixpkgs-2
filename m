@@ -1,31 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yambar-hyprland-wses: init at 0.1.0
-Date: Fri, 01 Sep 2023 02:52:48 +0000
-Message-ID: <252319.rc1312477611@nixpkgs.nixlore.dev>
-In-Reply-To: <252319.patch.97c5f6389997@nixpkgs.nixlore.dev>
-References: <252319@nixpkgs.nixlore.dev> <252319.patch.97c5f6389997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yosys-symbiflow: 1.20230425 -> 1.20230808 (and libraries uhdm 1.57 -> 1.73, surelog 1.57->1.73)
+Date: Fri, 01 Sep 2023 07:11:32 +0000
+Message-ID: <252306.c1702279106@nixpkgs.nixlore.dev>
+In-Reply-To: <252306@nixpkgs.nixlore.dev>
+References: <252306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252319#discussion_r1312477611
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252306#issuecomment-1702279106
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/yambar-hyprland-wses/default.nix b/pkgs/applications/misc/yambar-hyprland-wses/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-furHj1AAFgNiNHP9RBsVrIvrDckSKU8FXilzH9TQ99c=";
-> +  };
-> +
-> +  cargoHash = "sha256-/ewEgrBxRw5Xii5PX1GLKzBrZjgnzYc/Hz+M1pJpncQ=";
-> +
-> +  meta = {
-> +    description = "Enable Yambar to show Hyprland workspaces.";
-
-```suggestion
-    description = "Enable Yambar to show Hyprland workspaces";
-```
-Please remove the trailing period.
-https://nixos.org/manual/nixpkgs/stable/#var-meta-description
+Adding @thoughtpolice (you LGTM'ed the [last update](https://github.com/NixOS/nixpkgs/pull/226388))
