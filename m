@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hahomematic: 2023.8.13 -> 2023.8.14
-Date: Fri, 01 Sep 2023 07:50:40 +0000
-Message-ID: <252709.c1702324224@nixpkgs.nixlore.dev>
-In-Reply-To: <252709@nixpkgs.nixlore.dev>
-References: <252709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: add vilsol, latvia-eid-middleware: init at 2.1.1, eparakstitajs3: init at 1.7.1
+Date: Fri, 01 Sep 2023 07:50:42 +0000
+Message-ID: <252719.r1606439933@nixpkgs.nixlore.dev>
+In-Reply-To: <252719@nixpkgs.nixlore.dev>
+References: <252719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252709#issuecomment-1702324224
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252719#pullrequestreview-1606439933
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  2 packages built:
-
-- python311Packages.hahomematic
-- python311Packages.hahomematic.dist
+```
+pkgs/applications/misc/eparakstitajs3/default.nix:
+	Wrong line endings or new final newline
+pkgs/tools/misc/latvia-eid-middleware/default.nix:
+	Wrong line endings or new final newline
+```
+https://github.com/NixOS/nixpkgs/actions/runs/6046776686/job/16408953639?pr=252719
