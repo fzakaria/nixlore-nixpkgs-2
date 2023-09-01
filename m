@@ -1,34 +1,20 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbox: 3.5.8 -> 3.5.9
-Date: Fri, 01 Sep 2023 22:12:30 +0000
-Message-ID: <252852.patch.10976a69689a@nixpkgs.nixlore.dev>
-In-Reply-To: <252852@nixpkgs.nixlore.dev>
-References: <252852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nifi: 1.23.0 -> 1.23.2
+Date: Fri, 01 Sep 2023 22:12:50 +0000
+Message-ID: <252853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252852/commits/10976a69689af6715a258f7f4f664e7748ff1a01
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252853
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/netbox-community/netbox/releases/tag/v3.5.9
----
- pkgs/servers/web-apps/netbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #251757.
 
-diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
-index 5ba7efc83eac3..433b974eb411a 100644
---- a/pkgs/servers/web-apps/netbox/default.nix
-+++ b/pkgs/servers/web-apps/netbox/default.nix
-@@ -26,8 +26,8 @@ in
-   };
- 
-   netbox = callPackage generic {
--    version = "3.5.8";
--    hash = "sha256-i8LwMZYItDG5wz0yVn59710R615i81/KYT58og1Ut6A=";
-+    version = "3.5.9";
-+    hash = "sha256-CJbcuCyTuihDXrObSGyJi2XF+zgWAwcJzjxtkX8pmKs=";
-     extraPatches = [
-       # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
-       ./config.patch
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252853
+base-commit: 127c95cea1801b367835f5f00e1f1d272f24f14b
