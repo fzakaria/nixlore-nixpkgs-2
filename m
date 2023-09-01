@@ -1,40 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.schema-salad: 8.4.20230606143604 -> 8.4.20230808163024
-Date: Fri, 01 Sep 2023 14:28:56 +0000
-Message-ID: <252787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.schema-salad: 8.4.20230606143604 -> 8.4.20230808163024
+Date: Fri, 01 Sep 2023 14:28:57 +0000
+Message-ID: <252787.patch.de810abff360@nixpkgs.nixlore.dev>
+In-Reply-To: <252787@nixpkgs.nixlore.dev>
+References: <252787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252787/commits/de810abff360a1c0861d9f3c7b283663ca648aee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/common-workflow-language/schema_salad/releases/tag/8.4.20230808163024
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252787
-base-commit: a0cec24eb6882e7e255ca863dac6dc1967ed3ca0
+ .../python-modules/schema-salad/default.nix        | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
+index 16d6c6120da1a..b61a5e2e7bcef 100644
+--- a/pkgs/development/python-modules/schema-salad/default.nix
++++ b/pkgs/development/python-modules/schema-salad/default.nix
+@@ -1,29 +1,30 @@
+ { lib
+ , black
+ , buildPythonPackage
+-, fetchPypi
+-, setuptools-scm
+ , cachecontrol
++, fetchPypi
++, importlib-resources
+ , lockfile
+ , mistune
+ , mypy
++, pytestCheckHook
++, pythonOlder
+ , rdflib
+ , ruamel-yaml
+ , setuptools
+-, pytestCheckHook
+-, pythonOlder
++, setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "schema-salad";
+-  version = "8.4.20230606143604";
++  version = "8.4.20230808163024";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-8Zo9ZhS0r+zsk7nHEh0x7gHYwaoWmyctQYRMph09mvY=";
++    hash = "sha256-ai4vv6EFX4yTR8sgRspiG+M8a8oa83LIlJPGX7q+Kd0=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     cachecontrol
++    importlib-resources
+     lockfile
+     mistune
+     mypy
