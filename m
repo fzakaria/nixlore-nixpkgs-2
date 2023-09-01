@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tango-controls: init at 9.4.2
-Date: Fri, 01 Sep 2023 02:37:09 +0000
-Message-ID: <247936.rc1312471756@nixpkgs.nixlore.dev>
-In-Reply-To: <247936.patch.097f62ba0881@nixpkgs.nixlore.dev>
-References: <247936@nixpkgs.nixlore.dev> <247936.patch.097f62ba0881@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
+Date: Fri, 01 Sep 2023 05:46:47 +0000
+Message-ID: <247766.c1702198758@nixpkgs.nixlore.dev>
+In-Reply-To: <247766@nixpkgs.nixlore.dev>
+References: <247766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247936#discussion_r1312471756
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1702198758
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/tango-controls/default.nix b/pkgs/applications/system/tango-controls/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    hardeningDisable = [ "format" ];
-> +  };
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "tango-controls";
-> +  version = "9.4.2";
-> +
-> +  src = fetchurl {
+I can't at all see what would change RPATH of some `mesa.drivers` inside this PR, at least by just reading your comments and quick glance on changed .nix files.
 
-Why don't you use fetchFromGitLab?
+BTW, when running on real HW, you'd (almost?) always get different OpenGL drivers than zink.
