@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium: 116.0.5845.110 -> 116.0.5845.140
-Date: Fri, 01 Sep 2023 16:20:12 +0000
-Message-ID: <252809.patch.47a64ec4396f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 116.0.5845.110 -> 116.0.5845.140
+Date: Fri, 01 Sep 2023 16:20:13 +0000
+Message-ID: <252809.patch.9d1e13c59cb3@nixpkgs.nixlore.dev>
 In-Reply-To: <252809@nixpkgs.nixlore.dev>
 References: <252809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252809/commits/47a64ec4396f2f073dfb588d8e550b5eb8b739d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252809/commits/9d1e13c59cb34029204db39bf65ff3722e7a8fd4
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,15 +19,21 @@ This update includes 1 security fix.
 CVEs:
 CVE-2023-4572
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index d7a8d02441301..49236753efbcd 100644
+index 49236753efbcd..81c7c66cb0f02 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -41,9 +41,9 @@
+@@ -54,12 +54,12 @@
          version = "2023-06-09";
+       };
+       ungoogled-patches = {
+-        rev = "116.0.5845.110-1";
+-        sha256 = "1dj8zjnd105lmrfb033hgcvw3a2jaxlp97aqnj0wzx6jw7q9y4p1";
++        rev = "116.0.5845.140-1";
++        sha256 = "1ydki4hmrx01q39jprv2drln934b589lgy0j7g0y1df7lp02h95n";
        };
      };
 -    sha256 = "1afr0shzsxfi72xypr33r9y4rps1yfx9qf1f9pyjz5x4l5wz8pp8";
@@ -37,5 +43,4 @@ index d7a8d02441301..49236753efbcd 100644
 +    sha256bin64 = "1y442x3n76x9ahsw45m8yw65854h7b5zpmp4ipyvlwm5fx15zn6d";
 +    version = "116.0.5845.140";
    };
-   ungoogled-chromium = {
-     deps = {
+ }
