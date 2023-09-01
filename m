@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: 18789 -> 18822
-Date: Fri, 01 Sep 2023 14:19:28 +0000
-Message-ID: <252625.merged.1693577968@nixpkgs.nixlore.dev>
-In-Reply-To: <252625@nixpkgs.nixlore.dev>
-References: <252625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: 12.0.1 -> 13.0.0
+Date: Fri, 01 Sep 2023 15:47:47 +0000
+Message-ID: <252624.c1702959366@nixpkgs.nixlore.dev>
+In-Reply-To: <252624@nixpkgs.nixlore.dev>
+References: <252624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252625
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252624#issuecomment-1702959366
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8055d265f6ef3e8f90827cf44b2b6bb8c1b32fb0.
+Mine is `11th Gen Intel(R) Core(TM) i7-1165G7`, which has some AVX512 extensions. Not sure if arrow makes use of these though. I'll disable that test for now.
