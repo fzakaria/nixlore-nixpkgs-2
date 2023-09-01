@@ -1,26 +1,20 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uftpd: init at 2.15
-Date: Fri, 01 Sep 2023 21:57:45 +0000
-Message-ID: <252836.rc1313569836@nixpkgs.nixlore.dev>
-In-Reply-To: <252836.rc1313555512@nixpkgs.nixlore.dev>
-References: <252836@nixpkgs.nixlore.dev> <252836.rc1313555512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] brave: 1.57.53 -> 1.57.57
+Date: Fri, 01 Sep 2023 21:59:32 +0000
+Message-ID: <252850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252836#discussion_r1313569836
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252850
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libuev/default.nix b/pkgs/development/libraries/libuev/default.nix
-> @@ -0,0 +1,22 @@
-> +{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "libuev";
-> +  version = "2.4.0";
-> +  src = fetchFromGitHub ({
-> +    owner = "troglobit";
-> +    repo = pname;
+Bot-based backport to `release-23.05`, triggered by a label in #252599.
 
-why?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252850
+base-commit: 127c95cea1801b367835f5f00e1f1d272f24f14b
