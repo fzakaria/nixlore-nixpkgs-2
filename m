@@ -1,17 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 6.4 -> 6.5
-Date: Fri, 01 Sep 2023 13:36:48 +0000
-Message-ID: <252587.c1702762905@nixpkgs.nixlore.dev>
-In-Reply-To: <252587@nixpkgs.nixlore.dev>
-References: <252587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: 18789 -> 18822
+Date: Fri, 01 Sep 2023 14:19:13 +0000
+Message-ID: <252625.r1607048315@nixpkgs.nixlore.dev>
+In-Reply-To: <252625@nixpkgs.nixlore.dev>
+References: <252625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252587#issuecomment-1702762905
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252625#pullrequestreview-1607048315
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asked `strace` if it's reasonable to cut a new upstream release: https://github.com/strace/strace/issues/266
+Approved.
 
-Otherwise we will need to backport or snapshot.
+Result of `nixpkgs-review pr 252625` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- josm
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
