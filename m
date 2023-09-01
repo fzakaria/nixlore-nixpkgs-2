@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AbleTheAbove" <AbleTheAbove@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aws-lambda-builders: 1.36.0 -> 1.37.0
-Date: Fri, 01 Sep 2023 11:36:46 +0000
-Message-ID: <252759.patch.106a8401157e@nixpkgs.nixlore.dev>
-In-Reply-To: <252759@nixpkgs.nixlore.dev>
-References: <252759@nixpkgs.nixlore.dev>
+Subject: OpenMW not launching
+Date: Fri, 01 Sep 2023 11:37:09 +0000
+Message-ID: <252760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252759/commits/106a8401157e8248b7785f187a9cc40ec392053f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252760
+X-GitHub-Login: AbleTheAbove
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
+This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
 
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index c716a56dfb248..85a668a2c22e4 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.36.0";
-+  version = "1.37.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cHpeNY0WY4yai/yWw2Oy1QLLjlj8PFNdB3BMbkP31Ds=";
-+    hash = "sha256-ukHDrxx+Jxlp/Ypg1ltz7WN07X16spNdC7YygJhTBJo=";
-   };
- 
-   postPatch = ''
+
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install `openmw`
+2. run openmw-launcher
+
+### Expected behavior
+The openmw launcher opens
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+
+@abbradar 
+@marius851000 
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 23.05 (Stoat), 23.05.730.85bcb95aa83`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.3`
+ - channels(root): `"home-manager, nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252760
