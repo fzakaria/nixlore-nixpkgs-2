@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: 8.72.0 -> 9.0.3
-Date: Fri, 01 Sep 2023 20:57:42 +0000
-Message-ID: <252696.merged.1693601862@nixpkgs.nixlore.dev>
-In-Reply-To: <252696@nixpkgs.nixlore.dev>
-References: <252696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny, cinny-desktop: build from source
+Date: Fri, 01 Sep 2023 20:58:07 +0000
+Message-ID: <252835.c1703312601@nixpkgs.nixlore.dev>
+In-Reply-To: <252835@nixpkgs.nixlore.dev>
+References: <252835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252696
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252835#issuecomment-1703312601
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86949d43b86cbc86a3f34a829507018382c51fe2.
+Result of `nixpkgs-review pr 252835` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cinny
