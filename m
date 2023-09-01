@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.05] dendrite: 0.12.0 -> 0.13.3
-Date: Fri, 01 Sep 2023 03:41:37 +0000
-Message-ID: <251451.c1702112319@nixpkgs.nixlore.dev>
-In-Reply-To: <251451@nixpkgs.nixlore.dev>
-References: <251451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sambamba: 1.0.0 -> 1.0.1
+Date: Fri, 01 Sep 2023 05:30:23 +0000
+Message-ID: <251304.r1606276365@nixpkgs.nixlore.dev>
+In-Reply-To: <251304@nixpkgs.nixlore.dev>
+References: <251304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251451#issuecomment-1702112319
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251304#pullrequestreview-1606276365
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2616
+LGTM, tested fully functional.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
