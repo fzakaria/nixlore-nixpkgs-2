@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.riscv-config: 3.5.2 -> 3.13.1
-Date: Fri, 01 Sep 2023 11:06:19 +0000
-Message-ID: <252757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.riscv-config: 3.5.2 -> 3.13.1
+Date: Fri, 01 Sep 2023 11:06:20 +0000
+Message-ID: <252757.patch.17aee523be01@nixpkgs.nixlore.dev>
+In-Reply-To: <252757@nixpkgs.nixlore.dev>
+References: <252757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252757/commits/17aee523be0198fac7bd2b629c29a681ffb056f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,70 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/riscv-software-src/riscv-config/compare/refs/tags/3.5.2...3.13.1
 
 Changelog: https://github.com/riscv-software-src/riscv-config/blob/3.13.1/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252757
-base-commit: aa8aa7e2ea35ce655297e8322dc82bf77a31d04b
+ .../python-modules/riscv-config/default.nix   | 34 +++++++++++--------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/riscv-config/default.nix b/pkgs/development/python-modules/riscv-config/default.nix
+index 409c3a0d7ed1f..7ded790ec53ec 100644
+--- a/pkgs/development/python-modules/riscv-config/default.nix
++++ b/pkgs/development/python-modules/riscv-config/default.nix
+@@ -1,38 +1,44 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
++, cerberus
+ , fetchFromGitHub
+ , fetchpatch
+-, lib
+-, cerberus
++, pythonOlder
+ , pyyaml
+ , ruamel-yaml
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "riscv-config";
+-  version = "3.5.2";
++  version = "3.13.1";
+   format = "setuptools";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchFromGitHub {
+     owner = "riscv-software-src";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-K7W6yyqy/2c4WHyOojuvw2P/v7bND5K6WFfTujkofBw=";
++    hash = "sha256-SnUt6bsTEC7abdQr0nWyNOAJbW64B1K3yy1McfkdxAc=";
+   };
+ 
+-  patches = [
+-    # Remove when updating to v3.8.0+
+-    (fetchpatch {
+-      name = "remove-dangling-pip-import.patch";
+-      url = "https://github.com/riscv-software-src/riscv-config/commit/f75e7e13fe600b71254b0391be015ec533d3c3ef.patch";
+-      hash = "sha256-oVRynBIJevq3UzlMDRh2rVuBJZoEwEYhDma3Bb/QV2E=";
+-    })
++  propagatedBuildInputs = [
++    cerberus
++    pyyaml
++    ruamel-yaml
+   ];
+ 
+-  propagatedBuildInputs = [ cerberus pyyaml ruamel-yaml ];
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "riscv_config"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/riscv/riscv-config";
+     description = "RISC-V configuration validator";
++    homepage = "https://github.com/riscv/riscv-config";
++    changelog = "https://github.com/riscv-software-src/riscv-config/blob/${version}/CHANGELOG.md";
+     maintainers = with maintainers; [ genericnerdyusername ];
+     license = licenses.bsd3;
+   };
