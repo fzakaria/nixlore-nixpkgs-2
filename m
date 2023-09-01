@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyramid: 2.0.1 -> 2.0.2
-Date: Fri, 01 Sep 2023 16:24:30 +0000
-Message-ID: <252750.merged.1693585470@nixpkgs.nixlore.dev>
-In-Reply-To: <252750@nixpkgs.nixlore.dev>
-References: <252750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.orange3: adjust nativeBuildInputs
+Date: Fri, 01 Sep 2023 16:28:07 +0000
+Message-ID: <252805.c1703013174@nixpkgs.nixlore.dev>
+In-Reply-To: <252805@nixpkgs.nixlore.dev>
+References: <252805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252750
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252805#issuecomment-1703013174
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d14475fa0ad0b7a447e1a515dbef247887c6682c.
+Result of `nixpkgs-review pr 252805` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.orange3
+- python310Packages.orange3.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
