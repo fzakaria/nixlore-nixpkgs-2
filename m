@@ -1,72 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freecad: 0.21.0 -> 0.21.1
-Date: Fri, 01 Sep 2023 03:12:50 +0000
-Message-ID: <252680.patch.12abaa537248@nixpkgs.nixlore.dev>
-In-Reply-To: <252680@nixpkgs.nixlore.dev>
-References: <252680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxlint: init at 0.0.11
+Date: Fri, 01 Sep 2023 03:14:21 +0000
+Message-ID: <252681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252680/commits/12abaa537248b7bdfae1e0f2801d3ea1e6547c6f
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252681
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/graphics/freecad/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+https://github.com/web-infra-dev/oxc
 
-diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index 584ad0e79f4f3..f997f23d43cfd 100644
---- a/pkgs/applications/graphics/freecad/default.nix
-+++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , fmt
- , stdenv
--, mkDerivation
- , fetchFromGitHub
- , cmake
- , doxygen
-@@ -48,15 +47,15 @@
- , zlib
- }:
- 
--mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "freecad";
--  version = "0.21.0";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "FreeCAD";
-     repo = "FreeCAD";
--    rev = version;
--    hash = "sha256-m/0CUVDjlGIkh2AM8qdWAMuH/LVlfILqYybWY0KLT4g=";
-+    rev = finalAttrs.version;
-+    hash = "sha256-rwt81Z+Bp8uZlR4iuGQEDKBu/Dr9Rqg7d9SsCdofTUU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -147,7 +146,7 @@ mkDerivation rec {
-     ln -s $out/bin/FreeCADCmd $out/bin/freecadcmd
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://www.freecad.org";
-     description = "General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler";
-     longDescription = ''
-@@ -166,8 +165,8 @@ mkDerivation rec {
-       programmer, an experienced CAD user, a student or a teacher, you will feel
-       right at home with FreeCAD.
-     '';
--    license = licenses.lgpl2Plus;
--    maintainers = with maintainers; [ viric gebner AndersonTorres ];
--    platforms = platforms.linux;
-+    license = lib.licenses.lgpl2Plus;
-+    maintainers = with lib.maintainers; [ viric gebner AndersonTorres ];
-+    platforms = lib.platforms.linux;
-   };
--}
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252681
+base-commit: 9d33ec806554aa74a6415a9e1e3b5b78e0af26d1
