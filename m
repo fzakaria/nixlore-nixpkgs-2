@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miriway: unstable-2023-04-25 -> unstable-2023-07-27
-Date: Fri, 01 Sep 2023 12:04:34 +0000
-Message-ID: <244136.c1702640963@nixpkgs.nixlore.dev>
-In-Reply-To: <244136@nixpkgs.nixlore.dev>
-References: <244136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: Add VM image and server support for QEMU VMs
+Date: Fri, 01 Sep 2023 21:01:05 +0000
+Message-ID: <244093.c1703315072@nixpkgs.nixlore.dev>
+In-Reply-To: <244093@nixpkgs.nixlore.dev>
+References: <244093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244136#issuecomment-1702640963
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244093#issuecomment-1703315072
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased so CI retriggers & looks less messy.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2624
