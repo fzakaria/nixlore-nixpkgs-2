@@ -1,70 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.jupyter-collaboration: update meta
-Date: Fri, 01 Sep 2023 02:58:30 +0000
-Message-ID: <252677.patch.476ff6eed2b9@nixpkgs.nixlore.dev>
-In-Reply-To: <252677@nixpkgs.nixlore.dev>
-References: <252677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] biome: init at 1.0.0
+Date: Fri, 01 Sep 2023 03:01:13 +0000
+Message-ID: <252678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252677/commits/476ff6eed2b93c1a3c7a77e838d78032d6e598b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252678
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../jupyter-collaboration/default.nix           | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+https://github.com/biomejs/biome
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-index 57289da89a861..de73ea621b479 100644
---- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -20,11 +20,10 @@
- buildPythonPackage rec {
-   pname = "jupyter-collaboration";
-   version = "1.1.0";
-+  format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
--  format = "pyproject";
--
-   src = fetchPypi {
-     pname = "jupyter_collaboration";
-     inherit version;
-@@ -55,14 +54,16 @@ buildPythonPackage rec {
-     ypy-websocket
-   ];
- 
--  pythonImportsCheck = [ "jupyter_collaboration" ];
--
-   nativeCheckInputs = [
-     pytest-asyncio
-     pytest-jupyter
-     pytestCheckHook
-   ];
- 
-+  pythonImportsCheck = [
-+    "jupyter_collaboration"
-+  ];
-+
-   pytestFlagsArray = [
-     "-W" "ignore::DeprecationWarning"
-   ];
-@@ -71,11 +72,11 @@ buildPythonPackage rec {
-     export HOME=$TEMP
-   '';
- 
--  meta = {
--    changelog = "https://github.com/jupyterlab/jupyter_collaboration/blob/v${version}/CHANGELOG.md";
-+  meta = with lib; {
-     description = "JupyterLab Extension enabling Real-Time Collaboration";
-     homepage = "https://github.com/jupyterlab/jupyter_collaboration";
--    license = lib.licenses.bsd3;
--    maintainers = lib.teams.jupyter.members;
-+    changelog = "https://github.com/jupyterlab/jupyter_collaboration/blob/v${version}/CHANGELOG.md";
-+    license = licenses.bsd3;
-+    maintainers = teams.jupyter.members;
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252678
+base-commit: 130e80523f73b8950568246d3b4c294825923448
