@@ -1,15 +1,40 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-pgbouncer-exporter: init at 0.7.0
-Date: Fri, 01 Sep 2023 15:45:10 +0000
-Message-ID: <252800.c1702955865@nixpkgs.nixlore.dev>
-In-Reply-To: <252800@nixpkgs.nixlore.dev>
-References: <252800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblinphone: 5.2.17 -> 5.2.98
+Date: Fri, 01 Sep 2023 15:53:03 +0000
+Message-ID: <252773.c1702966173@nixpkgs.nixlore.dev>
+In-Reply-To: <252773@nixpkgs.nixlore.dev>
+References: <252773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252800#issuecomment-1702955865
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252773#issuecomment-1702966173
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test prometheus-exporters.pgbouncer
+Result of `nixpkgs-review pr 252773` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  22 packages built:
+
+- bctoolbox
+- belcard
+- belle-sip
+- belr
+- bzrtp
+- liblinphone
+- libosmoabis
+- lime
+- linphone
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
+- ortp
+- osmo-bsc
+- osmo-bts
+- osmo-hlr
+- osmo-hnbgw
+- osmo-hnodeb
+- osmo-mgw
+- osmo-msc
+- osmo-sgsn
+- trx
