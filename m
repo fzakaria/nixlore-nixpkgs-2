@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-audit: 0.17.6 -> 0.18.1
-Date: Fri, 01 Sep 2023 13:15:44 +0000
-Message-ID: <252777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-audit: 0.17.6 -> 0.18.1
+Date: Fri, 01 Sep 2023 13:15:45 +0000
+Message-ID: <252777.patch.26265ccd8940@nixpkgs.nixlore.dev>
+In-Reply-To: <252777@nixpkgs.nixlore.dev>
+References: <252777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252777/commits/26265ccd8940823eccfe1c369166601e0abe7001
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,56 @@ Content-Transfer-Encoding: 8bit
 Diff: https://diff.rs/cargo-audit/0.17.6/0.18.1
 
 Changelog: https://github.com/rustsec/rustsec/blob/cargo-audit/v0.18.1/cargo-audit/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252777
-base-commit: 1c1df7f74e38cd208cec3b69d3e2ee9683f4a70a
+ pkgs/development/tools/rust/cargo-audit/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-audit/default.nix b/pkgs/development/tools/rust/cargo-audit/default.nix
+index ed794a22896e6..0de93c3da525e 100644
+--- a/pkgs/development/tools/rust/cargo-audit/default.nix
++++ b/pkgs/development/tools/rust/cargo-audit/default.nix
+@@ -2,28 +2,32 @@
+ , rustPlatform
+ , fetchCrate
+ , pkg-config
++, libgit2_1_5
+ , openssl
++, zlib
+ , stdenv
+ , Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-audit";
+-  version = "0.17.6";
++  version = "0.18.1";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-ICNcBqlkX1k3J5vc/bfoXw/+l2LdHOchv4PfY0G7Y94=";
++    hash = "sha256-XK2SsyT4CyDjCF56v/g7tX5SZKC3krBQNs/ddeFu35A=";
+   };
+ 
+-  cargoSha256 = "sha256-ViqaiSLVfDJhMuHjHGi+NVRLPcRhe2a+oKXl4UNM+K8=";
++  cargoHash = "sha256-1Uifk1W7NCmHAbUl83GpMUBD6WWUl1J/HjtGv4dEuiA=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+   ];
+ 
+   buildInputs = [
++    libgit2_1_5
+     openssl
++    zlib
+   ] ++ lib.optionals stdenv.isDarwin [
+     Security
+   ];
+@@ -36,7 +40,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Audit Cargo.lock files for crates with security vulnerabilities";
+     homepage = "https://rustsec.org";
+-    changelog = "https://github.com/rustsec/rustsec/blob/cargo-audit/${version}/cargo-audit/CHANGELOG.md";
++    changelog = "https://github.com/rustsec/rustsec/blob/cargo-audit/v${version}/cargo-audit/CHANGELOG.md";
+     license = with licenses; [ mit /* or */ asl20 ];
+     maintainers = with maintainers; [ basvandijk figsoda jk ];
+   };
