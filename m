@@ -1,15 +1,22 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.asyncsleepiq: 1.3.6 -> 1.3.7
-Date: Fri, 01 Sep 2023 08:16:56 +0000
-Message-ID: <252705.merged.1693556216@nixpkgs.nixlore.dev>
-In-Reply-To: <252705@nixpkgs.nixlore.dev>
-References: <252705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.auditok: init at 0.1.5
+Date: Fri, 01 Sep 2023 08:17:01 +0000
+Message-ID: <252715.c1702356322@nixpkgs.nixlore.dev>
+In-Reply-To: <252715@nixpkgs.nixlore.dev>
+References: <252715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252715#issuecomment-1702356322
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0e92b5280cdc2b94956b909faf65f2c71340172.
+Result of `nixpkgs-review pr 252715` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.auditok_0_1_5
+- python310Packages.auditok_0_1_5.dist
+- python311Packages.auditok_0_1_5
+- python311Packages.auditok_0_1_5.dist
