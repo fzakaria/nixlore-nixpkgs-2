@@ -1,55 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fh: 0.1.1 -> 0.1.2
-Date: Fri, 01 Sep 2023 22:00:25 +0000
-Message-ID: <252851.patch.cae006e4d01f@nixpkgs.nixlore.dev>
-In-Reply-To: <252851@nixpkgs.nixlore.dev>
-References: <252851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netbox: 3.5.8 -> 3.5.9
+Date: Fri, 01 Sep 2023 22:12:29 +0000
+Message-ID: <252852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252851/commits/cae006e4d01f23fe49b7484a2c42ee3296196350
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252852
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DeterminateSystems/fh/compare/v0.1.1...v0.1.2
----
- pkgs/tools/nix/fh/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/nix/fh/default.nix b/pkgs/tools/nix/fh/default.nix
-index 03c14ccadd6c9..441d63c2befc8 100644
---- a/pkgs/tools/nix/fh/default.nix
-+++ b/pkgs/tools/nix/fh/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fh";
--  version = "0.1.1";
-+  version = "0.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "DeterminateSystems";
-     repo = "fh";
-     rev = "v${version}";
--    hash = "sha256-lTm4C06FtlaIJyhqZ4POubiR4qc0fPHawLS4cpneACg=";
-+    hash = "sha256-4IpfVkmSTMTZKsm+eXPtcenMgbis12RaPrJpM1kYaE8=";
-   };
- 
--  cargoHash = "sha256-CvuQeS+g9bdpYzop63BL0UKQsdOELGt1tR2Xz4FLxpE=";
-+  cargoHash = "sha256-RHUMrA+mzvT9xXOt/flGfvK0uBBUnAtgHOrgvYivTGs=";
- 
-   nativeBuildInputs = [
-     rustPlatform.bindgenHook
-@@ -33,11 +33,6 @@ rustPlatform.buildRustPackage rec {
-     NIX_CFLAGS_COMPILE = "-I${lib.getDev libcxx}/include/c++/v1";
-   };
- 
--  # Cargo.lock is outdated
--  postConfigure = ''
--    cargo metadata --offline
--  '';
--
-   meta = with lib; {
-     description = "The official FlakeHub CLI";
-     homepage = "https://github.com/DeterminateSystems/fh";
+https://github.com/netbox-community/netbox/releases/tag/v3.5.9
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252852
+base-commit: c04f87be38d6244de1081c126e01d8a4e57f81f8
