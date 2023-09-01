@@ -1,15 +1,15 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: Move `pam_fprintd.so` after `pam_unix.so`
-Date: Thu, 31 Aug 2023 09:20:32 +0000
-Message-ID: <171140.c1700675303@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2023 22:52:56 +0000
+Message-ID: <171140.c1703410230@nixpkgs.nixlore.dev>
 In-Reply-To: <171140@nixpkgs.nixlore.dev>
 References: <171140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171140#issuecomment-1700675303
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171140#issuecomment-1703410230
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right, I forgot to mention that I'm using i3 & i3lock.
+I am on vacations so I cannot touch this yet, I recommend to rebase and look for other reviewers on Discourse.
