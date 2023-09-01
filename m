@@ -1,27 +1,19 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
-Date: Fri, 01 Sep 2023 22:43:07 +0000
-Message-ID: <251687.rc1313608191@nixpkgs.nixlore.dev>
-In-Reply-To: <251687.rc1306581684@nixpkgs.nixlore.dev>
-References: <251687@nixpkgs.nixlore.dev> <251687.rc1306581684@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2023 22:44:14 +0000
+Message-ID: <251687.c1703399023@nixpkgs.nixlore.dev>
+In-Reply-To: <251687@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#discussion_r1313608191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#issuecomment-1703399023
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/cryptpad.nix b/nixos/modules/services/web-apps/cryptpad.nix
-> @@ -0,0 +1,446 @@
-> [...]
-> +        }
-> +      ];
-> +      services.nginx.virtualHosts = mkMerge [
-> +        {
-> +          ${nginx_main_domain} = {
-> +            forceSSL = lib.mkDefault true;
-> +            # Probably not wise to automatically enable acme?...
-> +            enableACME = lib.mkDefault config.security.acme.acceptTerms;
+Overall, an awesome news, but there's some work to do in the NixOS module to get its complexity down IMHO :).
 
-Not really, no, I'm not aware of module doing this by default, some people may accept terms and did not set the DNS record yet, so please, just let the user enable ACME explicitly.
+Adopting RFC42 could help drastically here, cutting down NGINX complexity and pushing it on the user might be a good idea here too.
+
+Thank you for doing this and I am available (let's say: starting the 6th) to help you land this.
