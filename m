@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klaus: 2.0.2 -> 2.0.3
-Date: Fri, 01 Sep 2023 07:12:21 +0000
-Message-ID: <252588.merged.1693552341@nixpkgs.nixlore.dev>
-In-Reply-To: <252588@nixpkgs.nixlore.dev>
-References: <252588@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.elpi:_1.16.5_=E2=86=92_1.17.0?=
+Date: Fri, 01 Sep 2023 07:25:47 +0000
+Message-ID: <252595.c1702295062@nixpkgs.nixlore.dev>
+In-Reply-To: <252595@nixpkgs.nixlore.dev>
+References: <252595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252588
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252595#issuecomment-1702295062
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11674e8906eb6ef9946ac2b045412d200c91e6c7.
+Great, thanks, successfully tested on https://github.com/coq-community/coq-nix-toolbox/pull/159
