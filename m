@@ -1,22 +1,19 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.magic-wormhole: fix tests in darwin sandbox
-Date: Fri, 01 Sep 2023 13:14:51 +0000
-Message-ID: <252488.rc1313012734@nixpkgs.nixlore.dev>
-In-Reply-To: <252488.rc1313012212@nixpkgs.nixlore.dev>
-References: <252488@nixpkgs.nixlore.dev> <252488.rc1313012212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completions: 0.34.0 -> 0.35.0
+Date: Fri, 01 Sep 2023 13:22:54 +0000
+Message-ID: <252539.c1702743223@nixpkgs.nixlore.dev>
+In-Reply-To: <252539@nixpkgs.nixlore.dev>
+References: <252539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252488#discussion_r1313012734
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252539#issuecomment-1702743223
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
-> @@ -48,6 +49,12 @@ buildPythonPackage rec {
->      twisted
->    ];
->  
-> +  # Fails in Darwin's sandbox
+Result of `nixpkgs-review pr 252539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also do you have a build log of a failure ot build on Darwin?
+  1 package built:
+
+- zsh-completions
