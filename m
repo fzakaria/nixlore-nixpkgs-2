@@ -1,45 +1,74 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.argon2-cffi: 21.3.0 -> 23.1.0, cleanup
-Date: Fri, 01 Sep 2023 19:30:03 +0000
-Message-ID: <252834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.argon2-cffi: remove unnecessary cffi dependencies
+Date: Fri, 01 Sep 2023 19:30:04 +0000
+Message-ID: <252834.patch.805576cd9ba8@nixpkgs.nixlore.dev>
+In-Reply-To: <252834@nixpkgs.nixlore.dev>
+References: <252834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252834/commits/805576cd9ba841be85066569c3bae7165402855c
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+argon2-cffi-bindings needs cffi at build time and run time, therefore it has
+cffi in nativeBuildInputs and propagatedBuildInputs. argon2-cffi doesn't
+directly use cffi, only transitively through argon2-cffi-bindings. This also
+removes a problematic usage of propagatedNativeBuildInputs.
 
-https://github.com/hynek/argon2-cffi/releases/tag/23.1.0
-
-Also, apply some general cleanups and improvements to the package, notably removing a problematic usage of `propagatedNativeBuildInputs` that was introduced in #142301. See the individual commit messages for more details.
-
-cc @legendofmiracles @ether42 @jonringer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] armv7l-linux (cross)
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, add pythonImportsCheck to verify that we have all the necessary
+dependencies.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252834
-base-commit: f81d859a240d81ca0eda0dc05f81b1a2f0b5c582
+ .../python-modules/argon2-cffi-bindings/default.nix  |  1 +
+ .../python-modules/argon2-cffi/default.nix           | 12 ++++--------
+ 2 files changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/argon2-cffi-bindings/default.nix b/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
+index 3f1f3f86666cf..1dc4337e26e68 100644
+--- a/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
++++ b/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
+@@ -16,6 +16,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [
+     setuptools-scm
++    cffi
+   ];
+ 
+   propagatedBuildInputs = [
+diff --git a/pkgs/development/python-modules/argon2-cffi/default.nix b/pkgs/development/python-modules/argon2-cffi/default.nix
+index 2282a06e5c646..0521efc444cdf 100644
+--- a/pkgs/development/python-modules/argon2-cffi/default.nix
++++ b/pkgs/development/python-modules/argon2-cffi/default.nix
+@@ -1,5 +1,4 @@
+-{ cffi
+-, six
++{ six
+ , enum34
+ , hypothesis
+ , pytest
+@@ -27,14 +26,9 @@ buildPythonPackage rec {
+     flit-core
+   ];
+ 
+-  propagatedBuildInputs = [ cffi six argon2-cffi-bindings ]
++  propagatedBuildInputs = [ six argon2-cffi-bindings ]
+     ++ lib.optional (!isPy3k) enum34;
+ 
+-  propagatedNativeBuildInputs = [
+-    argon2-cffi-bindings
+-    cffi
+-  ];
+-
+   ARGON2_CFFI_USE_SSE2 = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) "0";
+ 
+   nativeCheckInputs = [ hypothesis pytest wheel ];
+@@ -42,6 +36,8 @@ buildPythonPackage rec {
+     pytest tests
+   '';
+ 
++  pythonImportsCheck = [ "argon2" ];
++
+   meta = with lib; {
+     description = "Secure Password Hashes for Python";
+     homepage    = "https://argon2-cffi.readthedocs.io/";
