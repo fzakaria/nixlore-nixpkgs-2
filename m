@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] kics: 1.7.5 -> 1.7.7
-Date: Fri, 01 Sep 2023 14:29:56 +0000
-Message-ID: <252789.patch.d4d94e10f532@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] ttchat: 0.1.7 -> 0.1.10
+Date: Fri, 01 Sep 2023 14:29:57 +0000
+Message-ID: <252789.patch.c729684136ee@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/d4d94e10f53209ccb4993923048a603cd3fe339c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/c729684136ee0829325d50fa5d25827e1f1e3289
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/kics/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/ttchat/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/admin/kics/default.nix b/pkgs/tools/admin/kics/default.nix
-index cebb1f2f072db..64f8ec24251e8 100644
---- a/pkgs/tools/admin/kics/default.nix
-+++ b/pkgs/tools/admin/kics/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/tools/misc/ttchat/default.nix b/pkgs/tools/misc/ttchat/default.nix
+index c01a10435528f..46d366dee379d 100644
+--- a/pkgs/tools/misc/ttchat/default.nix
++++ b/pkgs/tools/misc/ttchat/default.nix
+@@ -2,22 +2,21 @@
  
  buildGoModule rec {
-   pname = "kics";
--  version = "1.7.5";
-+  version = "1.7.7";
+   pname = "ttchat";
+-  version = "0.1.7";
++  version = "0.1.10";
  
    src = fetchFromGitHub {
-     owner = "Checkmarx";
-     repo = "kics";
+     owner = "atye";
+     repo = "ttchat";
      rev = "v${version}";
--    hash = "sha256-+/wqwWRJQKfmh4JuWppcE2444lD1PQ9rDGOsFh57AKs=";
-+    hash = "sha256-qK1lq7jrej4HdM+BUDDPujhbhqEhKcli3CTAmadO5Mg=";
+-    sha256 = "sha256-+fPARVS1ILxrigHpvb+iNqz7Xw7+c/LmHJEeRxhCbhQ=";
++    hash = "sha256-Ezlqji/j6nyCzc1jrfB1MZR4ugKAa5D5CL6wfuP6PsY=";
    };
  
--  vendorHash = "sha256-ipXfxqHdushJ2P//oyGGjZsq5EypDEpHKlW32VHaMXw=";
-+  vendorHash = "sha256-gJu3B30IPp8A/xgtE5fzThQAtnFbbzr8ZwucAsObBxs=";
+-  vendorSha256 = "sha256-XWCjnHg0P7FCuiMjCV6ijy60h0u776GyiIC/k/KMW38=";
++  vendorHash = "sha256-6GcbEGC1O+lcTO+GsaVXOO69yIHMPywXJy7OFX15/eI=";
  
-   subPackages = [ "cmd/console" ];
- 
+   meta = with lib; {
+     description = "Connect to a Twitch channel's chat from your terminal";
+     homepage = "https://github.com/atye/ttchat";
+     license = licenses.asl20;
+-    platforms = platforms.linux;
+     maintainers = with maintainers; [ wolfangaukang ];
+   };
+ }
