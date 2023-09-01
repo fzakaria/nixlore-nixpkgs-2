@@ -1,38 +1,46 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] transmission_4: 4.0.3 -> 4.0.4
-Date: Fri, 01 Sep 2023 14:29:41 +0000
-Message-ID: <252789.patch.dc823a8b2f23@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] qbittorrent: 4.5.4 -> 4.5.5
+Date: Fri, 01 Sep 2023 14:29:42 +0000
+Message-ID: <252789.patch.8013349ff938@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/dc823a8b2f23f7da7ee8e694d2d4d7416d320b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/8013349ff938b8a94c83606192d9ae1e25b2d0b7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/transmission/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/p2p/qbittorrent/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/transmission/4.nix b/pkgs/applications/networking/p2p/transmission/4.nix
-index d388f07e01501..05d757d53a2c9 100644
---- a/pkgs/applications/networking/p2p/transmission/4.nix
-+++ b/pkgs/applications/networking/p2p/transmission/4.nix
-@@ -39,13 +39,13 @@
+diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+index 68b007fa53ef7..a82adc4dc3dea 100644
+--- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
++++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+@@ -11,13 +11,13 @@ assert trackerSearch -> (python3 != null);
  
- stdenv.mkDerivation rec {
-   pname = "transmission";
--  version = "4.0.3";
-+  version = "4.0.4";
+ mkDerivation rec {
+   pname = "qbittorrent" + lib.optionalString (!guiSupport) "-nox";
+-  version = "4.5.4";
++  version = "4.5.5";
  
    src = fetchFromGitHub {
-     owner = "transmission";
-     repo = "transmission";
-     rev = version;
--    hash = "sha256-P7omd49xLmReo9Zrg0liO1msUVzCa5CxH7PGmH4oPzg=";
-+    hash = "sha256-Sz3+5VvfOgET1aiormEnBOrF+yN79tiSQvjLAoGqTLw=";
-     fetchSubmodules = true;
+     owner = "qbittorrent";
+     repo = "qBittorrent";
+     rev = "release-${version}";
+-    hash = "sha256-c/ZJ83kxxFo/iI7Tjo3ZY0/vmVanjoJXBOu8XTnFm+Q=";
++    hash = "sha256-rWv+KGw+3385GOKK4MvoSP0CepotUZELiDVFpyDf+9k=";
    };
  
+   enableParallelBuilding = true;
+@@ -53,6 +53,6 @@ mkDerivation rec {
+     changelog   = "https://github.com/qbittorrent/qBittorrent/blob/release-${version}/Changelog";
+     license     = licenses.gpl2Plus;
+     platforms   = platforms.unix;
+-    maintainers = with maintainers; [ Anton-Latukha ];
++    maintainers = with maintainers; [ Anton-Latukha kashw2 ];
+   };
+ }
