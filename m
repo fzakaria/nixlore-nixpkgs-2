@@ -1,35 +1,55 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] up: use sri hash
-Date: Fri, 01 Sep 2023 14:29:39 +0000
-Message-ID: <252789.patch.c44465d9e3ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] privacyidea: fix build by pinning factory_boy to 3.2.1
+Date: Fri, 01 Sep 2023 14:29:40 +0000
+Message-ID: <252789.patch.29264fdeadeb@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/c44465d9e3ad30439fa3727438ed708885eb6de1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/29264fdeadeb08ca1f006ce83e5e0b85bd44fd39
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/up/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/privacyidea/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/tools/misc/up/default.nix b/pkgs/tools/misc/up/default.nix
-index 7737c67faa23c..d9ce59f965724 100644
---- a/pkgs/tools/misc/up/default.nix
-+++ b/pkgs/tools/misc/up/default.nix
-@@ -8,10 +8,10 @@ buildGoModule rec {
-     owner = "akavel";
-     repo = "up";
-     rev = "v${version}";
--    sha256 = "1j8fi14fiwjscfzdfjqxgavjadwvcm5mqr8fb7hx3jmxs4kl58bp";
-+    hash = "sha256-d6FCJ9G9ytHhWQ5lXEtlmzclt3odS9e+Y1ry6EiIDsk=";
+diff --git a/pkgs/applications/misc/privacyidea/default.nix b/pkgs/applications/misc/privacyidea/default.nix
+index ce6adcef7ff1d..2878b04844634 100644
+--- a/pkgs/applications/misc/privacyidea/default.nix
++++ b/pkgs/applications/misc/privacyidea/default.nix
+@@ -7,6 +7,8 @@ let
+     outputs = lib.filter (x: x != "doc") outputs;
    };
  
--  vendorSha256 = "1q8wfsfl3rz698ck5q5s5z6iw9k134fxxvwipcp2b052n998rcrx";
-+  vendorHash = "sha256-PbOMUrKigCUuu5Hv3h0ZYSYezS+64DIZSubnQZ12HOE=";
++  # Follow issue below for Python 3.11 support
++  # https://github.com/privacyidea/privacyidea/issues/3593
+   python3' = python310.override {
+     packageOverrides = self: super: {
+       django = super.django_3;
+@@ -20,6 +22,15 @@ let
+         };
+         doCheck = false;
+       });
++      # version 3.3.0+ does not support SQLAlchemy 1.3
++      factory_boy = super.factory_boy.overridePythonAttrs (oldAttrs: rec {
++        version = "3.2.1";
++        src = oldAttrs.src.override {
++          inherit version;
++          hash = "sha256-qY0newwEfHXrbkq4UIp/gfsD0sshmG9ieRNUbveipV4=";
++        };
++        postPatch = "";
++      });
+       # fails with `no tests ran in 1.75s`
+       alembic = super.alembic.overridePythonAttrs (lib.const {
+         doCheck = false;
+@@ -180,6 +191,7 @@ in
+ python3'.pkgs.buildPythonPackage rec {
+   pname = "privacyIDEA";
+   version = "3.8.1";
++  format = "setuptools";
  
-   meta = with lib; {
-     description = "Ultimate Plumber is a tool for writing Linux pipes with instant live preview";
+   src = fetchFromGitHub {
+     owner = pname;
