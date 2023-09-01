@@ -1,40 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.botocore-stubs: 1.31.38 -> 1.31.39
-Date: Fri, 01 Sep 2023 06:59:26 +0000
-Message-ID: <252712.patch.31becd13b66a@nixpkgs.nixlore.dev>
-In-Reply-To: <252712@nixpkgs.nixlore.dev>
-References: <252712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 2.4.19 -> 2.4.22
+Date: Fri, 01 Sep 2023 06:59:35 +0000
+Message-ID: <252704.c1702266049@nixpkgs.nixlore.dev>
+In-Reply-To: <252704@nixpkgs.nixlore.dev>
+References: <252704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252712/commits/31becd13b66afa03ef956ee2403ef5ab0c30113c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252704#issuecomment-1702266049
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 252704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index 858d758039d79..be8514f08acd9 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.31.38";
-+  version = "1.31.39";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-ZgduwHPPoW+RPMtudt8GsggJdHhgQNY6mo0pdFnryuc=";
-+    hash = "sha256-pqpGnPXZT5lDnTpXBfsJk0/tBtUovgazAWZf/TZJfNg=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages built:
+
+- checkov
+- checkov.dist
