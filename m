@@ -1,21 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.castor: init at 0.8.0
-Date: Fri, 01 Sep 2023 15:58:24 +0000
-Message-ID: <252778.r1607226627@nixpkgs.nixlore.dev>
-In-Reply-To: <252778@nixpkgs.nixlore.dev>
-References: <252778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.orange3: adjust nativeBuildInputs
+Date: Fri, 01 Sep 2023 16:04:13 +0000
+Message-ID: <252805.c1702979727@nixpkgs.nixlore.dev>
+In-Reply-To: <252805@nixpkgs.nixlore.dev>
+References: <252805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252778#pullrequestreview-1607226627
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252805#issuecomment-1702979727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 252805` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM ! Thanks !
+  4 packages built:
 
-However, I'm still wondering if these should be top-level derivations, like `phpunit`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+- python310Packages.orange3
+- python310Packages.orange3.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
