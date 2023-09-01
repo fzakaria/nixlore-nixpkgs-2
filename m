@@ -1,42 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clairvoyance: 2.0.6 -> 2.5.3
-Date: Fri, 01 Sep 2023 07:04:27 +0000
-Message-ID: <252714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clairvoyance: 2.0.6 -> 2.5.3
+Date: Fri, 01 Sep 2023 07:04:28 +0000
+Message-ID: <252714.patch.f477b3efdbf3@nixpkgs.nixlore.dev>
+In-Reply-To: <252714@nixpkgs.nixlore.dev>
+References: <252714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252714/commits/f477b3efdbf349fc94bb1df957ff8fe84a05bd40
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nikitastupin/clairvoyance/compare/refs/tags/v2.0.6...v2.5.3
+Diff: https://github.com/nikitastupin/clairvoyance/compare/refs/tags/v2.5.3...v2.5.3
 
 Changelog: https://github.com/nikitastupin/clairvoyance/releases/tag/v2.5.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252714
-base-commit: 0edab9b485884d6e287e76f303f4201992ea3ff5
+ pkgs/tools/security/clairvoyance/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/clairvoyance/default.nix b/pkgs/tools/security/clairvoyance/default.nix
+index 2ffc101eb9832..ba88338347fca 100644
+--- a/pkgs/tools/security/clairvoyance/default.nix
++++ b/pkgs/tools/security/clairvoyance/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "clairvoyance";
+-  version = "2.0.6";
++  version = "2.5.3";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "nikitastupin";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Jsb/UjqAppAUz9AGgON6AyVgUdOY6aswjQ9EL939Kro=";
++    hash = "sha256-CVXa2HvX7M0cwqnTeZVETg07j324ATQuMNreEgAC2QA=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
+@@ -21,6 +21,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     aiohttp
++    rich
+   ];
+ 
+   nativeCheckInputs = with python3.pkgs; [
+@@ -45,6 +46,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Tool to obtain GraphQL API schemas";
+     homepage = "https://github.com/nikitastupin/clairvoyance";
++    changelog = "https://github.com/nikitastupin/clairvoyance/releases/tag/v${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
+   };
