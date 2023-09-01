@@ -1,36 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] mpage: 2.5.7 -> 2.5.8
-Date: Fri, 01 Sep 2023 14:30:01 +0000
-Message-ID: <252789.patch.7a98b32e9469@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] complgen: unstable-2023-08-22 -> 0.1.2
+Date: Fri, 01 Sep 2023 14:30:02 +0000
+Message-ID: <252789.patch.201145aacecc@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/7a98b32e9469519778280df3b914e4684a6f1d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/201145aaceccfeea037108c3e442a8e64189a2d5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mpage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/adaszko/complgen/compare/8c9b9c51f3465c6d858e15f442b63e94b2f5ed1b...v0.1.2
 
-diff --git a/pkgs/tools/text/mpage/default.nix b/pkgs/tools/text/mpage/default.nix
-index b48f89d66180b..5033d53fedaa6 100644
---- a/pkgs/tools/text/mpage/default.nix
-+++ b/pkgs/tools/text/mpage/default.nix
-@@ -2,11 +2,11 @@
+Changelog: https://github.com/adaszko/complgen/blob/v0.1.2/CHANGELOG.md
+---
+ pkgs/development/tools/misc/complgen/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/complgen/default.nix b/pkgs/development/tools/misc/complgen/default.nix
+index c9685d53511ed..bed4dae43f621 100644
+--- a/pkgs/development/tools/misc/complgen/default.nix
++++ b/pkgs/development/tools/misc/complgen/default.nix
+@@ -3,22 +3,23 @@
+ , fetchFromGitHub
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "mpage";
--  version = "2.5.7";
-+  version = "2.5.8";
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage rec {
+   pname = "complgen";
+-  version = "unstable-2023-08-22";
++  version = "0.1.2";
  
-   src = fetchurl {
-     url = "https://www.mesa.nl/pub/mpage/mpage-${version}.tgz";
--    sha256 = "1zn37r5xrvjgjbw2bdkc0r7s6q8b1krmcryzj0yf0dyxbx79rasi";
-+    sha256 = "sha256-I1HpHSV5SzWN9mGPF6cBOijTUOwgQI/gb4Ej3EZz/pM=";
+   src = fetchFromGitHub {
+     owner = "adaszko";
+     repo = "complgen";
+-    rev = "8c9b9c51f3465c6d858e15f442b63e94b2f5ed1b";
+-    hash = "sha256-oYRaH3FbAFY7QujgFpUDD8gVam4+Gm9qROxCTMYBg9I=";
++    rev = "v${version}";
++    hash = "sha256-x6r6sLdPIpf1mLRu8gT94fGoaCtnjpUIlEbMt6uSBR8=";
    };
  
-   postPatch = ''
+-  cargoHash = "sha256-LHnIIkQLuY+A09qhxSiyLmUpX/dES7xBE5m1uRPI0i0=";
++  cargoHash = "sha256-jljrT8OymXx8OKxWU3rE52Nw5Fw9XFmgXaOMxdzMTe4=";
+ 
+   meta = with lib; {
+     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
+     homepage = "https://github.com/adaszko/complgen";
++    changelog = "https://github.com/adaszko/complgen/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ figsoda ];
+   };
