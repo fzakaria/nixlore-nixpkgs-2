@@ -1,39 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.requirements-detector: add changelog to meta
-Date: Fri, 01 Sep 2023 11:06:04 +0000
-Message-ID: <252755.patch.261a9473720a@nixpkgs.nixlore.dev>
-In-Reply-To: <252755@nixpkgs.nixlore.dev>
-References: <252755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.rich-argparse: 1.1.0 -> 1.3.0
+Date: Fri, 01 Sep 2023 11:06:10 +0000
+Message-ID: <252756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252755/commits/261a9473720a7aa89f2c68ab6daf062da2052982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252756
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/requirements-detector/default.nix           | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Diff: https://github.com/hamdanal/rich-argparse/compare/v1.1.0...v1.3.0
 
-diff --git a/pkgs/development/python-modules/requirements-detector/default.nix b/pkgs/development/python-modules/requirements-detector/default.nix
-index eb0179526510a..5acc7ae6ae260 100644
---- a/pkgs/development/python-modules/requirements-detector/default.nix
-+++ b/pkgs/development/python-modules/requirements-detector/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "landscapeio";
-     repo = pname;
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-qmrHFQRypBJOI1N6W/Dtc5ss9JGqoPhFlbqrLHcb6vc=";
-   };
- 
-@@ -46,6 +46,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python tool to find and list requirements of a Python project";
-     homepage = "https://github.com/landscapeio/requirements-detector";
-+    changelog = "https://github.com/landscapeio/requirements-detector/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kamadorueda ];
-   };
+Changelog: https://github.com/hamdanal/rich-argparse/blob/v1.3.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252756
+base-commit: aa8aa7e2ea35ce655297e8322dc82bf77a31d04b
