@@ -1,40 +1,40 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] egglog: unstable-2023-08-23 -> unstable-2023-08-29
-Date: Fri, 01 Sep 2023 20:34:43 +0000
-Message-ID: <252841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] egglog: unstable-2023-08-23 -> unstable-2023-08-29
+Date: Fri, 01 Sep 2023 20:34:44 +0000
+Message-ID: <252841.patch.e90c4d8d0153@nixpkgs.nixlore.dev>
+In-Reply-To: <252841@nixpkgs.nixlore.dev>
+References: <252841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252841/commits/e90c4d8d01539239a73298fa0a223cc33f436ad5
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/egraphs-good/egglog/compare/9e530381961a59524f2bbacd89973575b4e036d8...c83fc750878755eb610a314da90f9273b3bfe25d
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252841
-base-commit: a4c4d7f2e995b7b65e1cfcd7d01749a39ec818c0
+ pkgs/applications/science/logic/egglog/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/egglog/default.nix b/pkgs/applications/science/logic/egglog/default.nix
+index c2e46c6801b24..d594034333705 100644
+--- a/pkgs/applications/science/logic/egglog/default.nix
++++ b/pkgs/applications/science/logic/egglog/default.nix
+@@ -5,13 +5,13 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "egglog";
+-  version = "unstable-2023-08-23";
++  version = "unstable-2023-08-29";
+ 
+   src = fetchFromGitHub {
+     owner = "egraphs-good";
+     repo = "egglog";
+-    rev = "9e530381961a59524f2bbacd89973575b4e036d8";
+-    hash = "sha256-xzfa1Z7ibSO4D5zpprC7heaswA7Be5Qmb81XoDwANqw=";
++    rev = "c83fc750878755eb610a314da90f9273b3bfe25d";
++    hash = "sha256-bo3LU7WQ7WWnyL4EVOpzxxSFioXTozCSQFIFXyoxKLg=";
+   };
+ 
+   cargoLock = {
