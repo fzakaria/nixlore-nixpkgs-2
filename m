@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jfrog-cli: 2.45.0 -> 2.46.2
-Date: Fri, 01 Sep 2023 09:28:03 +0000
-Message-ID: <252738.patch.218129bcab86@nixpkgs.nixlore.dev>
-In-Reply-To: <252738@nixpkgs.nixlore.dev>
-References: <252738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.wagtail: 5.0.2 -> 5.1.1
+Date: Fri, 01 Sep 2023 09:28:59 +0000
+Message-ID: <252728.c1702452640@nixpkgs.nixlore.dev>
+In-Reply-To: <252728@nixpkgs.nixlore.dev>
+References: <252728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252738/commits/218129bcab86b73d118bdf71c4f3714b63eef6e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252728#issuecomment-1702452640
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/jfrog-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 252728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/jfrog-cli/default.nix b/pkgs/tools/misc/jfrog-cli/default.nix
-index cfa7ad4f47ba2..d9d4d193f7c0c 100644
---- a/pkgs/tools/misc/jfrog-cli/default.nix
-+++ b/pkgs/tools/misc/jfrog-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "jfrog-cli";
--  version = "2.45.0";
-+  version = "2.46.2";
- 
-   src = fetchFromGitHub {
-     owner = "jfrog";
-     repo = "jfrog-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NSkSE1NZIwCCSlCo7hGWq82JvH48uI8fV2RIZHwS5JI=";
-+    hash = "sha256-NPRxBcXnY1l30RrFTgR+vqvRLdH564Daw/OIqRUhTss=";
-   };
- 
--  vendorHash = "sha256-fk+Lhmb+LgjSuGlDfHkentF10TOgqIxbZ1VVGmAmkME=";
-+  vendorHash = "sha256-dMVXpqIDL6fQc9KYN4Co6vBCrpxocnwA3EkgMEme3aI=";
- 
-   postInstall = ''
-     # Name the output the same way as the original build script does
+  4 packages failed to build:
+
+- python310Packages.wagtail-localize
+- python310Packages.wagtail-localize.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
+
+  8 packages built:
+
+- python310Packages.wagtail
+- python310Packages.wagtail-factories
+- python310Packages.wagtail-factories.dist
+- python310Packages.wagtail.dist
+- python311Packages.wagtail
+- python311Packages.wagtail-factories
+- python311Packages.wagtail-factories.dist
+- python311Packages.wagtail.dist
