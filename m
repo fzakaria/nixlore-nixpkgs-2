@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiolifx-themes: 0.4.7 -> 0.4.8
-Date: Fri, 01 Sep 2023 08:42:10 +0000
-Message-ID: <252725.c1702387997@nixpkgs.nixlore.dev>
-In-Reply-To: <252725@nixpkgs.nixlore.dev>
-References: <252725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.3.0 -> 1.5.0
+Date: Fri, 01 Sep 2023 08:44:08 +0000
+Message-ID: <252722.merged.1693557848@nixpkgs.nixlore.dev>
+In-Reply-To: <252722@nixpkgs.nixlore.dev>
+References: <252722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252725#issuecomment-1702387997
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252722
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trivial diff (sphinx dep bump) so why not
+Merged into master as 66731b69861cd51b94e6a61ef82053df8f214799.
