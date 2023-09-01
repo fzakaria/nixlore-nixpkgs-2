@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ccacheStdenv: support cross compilation
-Date: Fri, 01 Sep 2023 00:06:55 +0000
-Message-ID: <249147.rc1312400522@nixpkgs.nixlore.dev>
-In-Reply-To: <249147.patch.62941d939b66@nixpkgs.nixlore.dev>
-References: <249147@nixpkgs.nixlore.dev> <249147.patch.62941d939b66@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2023 00:11:33 +0000
+Message-ID: <249147.rc1312402917@nixpkgs.nixlore.dev>
+In-Reply-To: <249147.rc1312400522@nixpkgs.nixlore.dev>
+References: <249147@nixpkgs.nixlore.dev> <249147.rc1312400522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249147#discussion_r1312400522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249147#discussion_r1312402917
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        wrap ${binutils.targetPrefix}clang
 > +        wrap ${binutils.targetPrefix}clang++
 
-```suggestion
-        wrap ${stdenv.cc.targetPrefix}cc
-        wrap ${stdenv.cc.targetPrefix}c++
-        wrap ${stdenv.cc.targetPrefix}gcc
-        wrap ${stdenv.cc.targetPrefix}g++
-        wrap ${stdenv.cc.targetPrefix}clang
-        wrap ${stdenv.cc.targetPrefix}clang++
-```
+well this is not really correct either
