@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytorch-lightning: 2.0.6 -> 2.0.7
-Date: Thu, 31 Aug 2023 21:27:43 +0000
-Message-ID: <250366.merged.1693517263@nixpkgs.nixlore.dev>
-In-Reply-To: <250366@nixpkgs.nixlore.dev>
-References: <250366@nixpkgs.nixlore.dev>
+Subject: Re: Package request: typora
+Date: Fri, 01 Sep 2023 01:05:22 +0000
+Message-ID: <250200.c1701970144@nixpkgs.nixlore.dev>
+In-Reply-To: <250200@nixpkgs.nixlore.dev>
+References: <250200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250366
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250200#issuecomment-1701970144
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 030755bf547ebb7ccebb360b3c2d293e26043a50.
+Just checked, It seems to work fine with `steam-run`, so using buildFHSEnv should work.       
+As https://github.com/NixOS/nixpkgs/issues/138329#issuecomment-1562284473 says, there's nothing preventing this from being present in nixpkgs, as long as it works.
