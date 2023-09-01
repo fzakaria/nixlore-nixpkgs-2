@@ -1,47 +1,32 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rio: add desktop file, icon
-Date: Fri, 01 Sep 2023 16:54:13 +0000
-Message-ID: <252814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rio: add desktop file, icon
+Date: Fri, 01 Sep 2023 16:54:14 +0000
+Message-ID: <252814.patch.67e75fdb8fc6@nixpkgs.nixlore.dev>
+In-Reply-To: <252814@nixpkgs.nixlore.dev>
+References: <252814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252814/commits/67e75fdb8fc658b0da0771a327c4fae65eb655a2
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a desktop file and the logo svg to `$out/share` for `rio`.
-
-before: [nothing]
-
-after:
-![20230901_11h53m30s_grim](https://github.com/NixOS/nixpkgs/assets/327028/0f74fc13-321a-4514-96a8-5197bb5bdf2d)
-
-**draft because the icon isn't showing up correctly...** should be: https://github.com/raphamorim/rio/blob/main/misc/logo.svg
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252814
-base-commit: 10481cb0cf0496ca61e5de9fddeffed900390b43
+ pkgs/applications/terminal-emulators/rio/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+index 0de46add83140..49231b06f29c7 100644
+--- a/pkgs/applications/terminal-emulators/rio/default.nix
++++ b/pkgs/applications/terminal-emulators/rio/default.nix
+@@ -78,6 +78,9 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   postInstall = ''
++    install -D misc/rio.desktop -t $out/share/applications
++    install -D misc/logo.svg -t $out/share/icons/hicolor/scalable/apps/rio.svg
++
+     install -dm 755 "$terminfo/share/terminfo/r/"
+     tic -xe rio,rio-direct -o "$terminfo/share/terminfo" misc/rio.terminfo
+     mkdir -p $out/nix-support
