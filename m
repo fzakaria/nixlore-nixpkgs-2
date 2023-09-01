@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.s3transfer: 0.6.1 -> 0.6.2
-Date: Thu, 31 Aug 2023 23:42:34 +0000
-Message-ID: <251694.merged.1693525354@nixpkgs.nixlore.dev>
-In-Reply-To: <251694@nixpkgs.nixlore.dev>
-References: <251694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.json5: 0.9.9 -> 0.9.14
+Date: Fri, 01 Sep 2023 01:59:56 +0000
+Message-ID: <251639.rc1312453439@nixpkgs.nixlore.dev>
+In-Reply-To: <251639.patch.a9b00e91aca4@nixpkgs.nixlore.dev>
+References: <251639@nixpkgs.nixlore.dev> <251639.patch.a9b00e91aca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251694
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251639#discussion_r1312453439
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 22fc795bd0ccae7e6a4f284c6d90b3569984b000.
+> diff --git a/pkgs/development/python-modules/json5/default.nix b/pkgs/development/python-modules/json5/default.nix
+> @@ -7,18 +7,18 @@
+> [...]
+> -    hash = "sha256-0ommoTv5q7YuLNF+ZPWW/Xg/8CwnPrF7rXJ+eS0joUs=";
+> +    hash = "sha256-cshP1kraLENqWuQTlm4HPAP/0ywRRLFOJI8mteWcjR4=";
+>    };
+>  
+>    nativeCheckInputs = [
+> -    hypothesis
+>      pytestCheckHook
+> +    hypothesis
+
+Is this change intended?
