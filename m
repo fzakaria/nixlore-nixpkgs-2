@@ -1,38 +1,55 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] gatekeeper: 3.12.0 -> 3.13.0
-Date: Fri, 01 Sep 2023 14:29:31 +0000
-Message-ID: <252789.patch.ea3df1934f44@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] terraform-compliance: 1.3.34 -> 1.3.43
+Date: Fri, 01 Sep 2023 14:29:32 +0000
+Message-ID: <252789.patch.59bea0616f43@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/ea3df1934f447a126a5a6235953e73b39458c674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/59bea0616f43e3a73b320eb01286f22e7e068388
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/gatekeeper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-compliance/default.nix   | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/gatekeeper/default.nix b/pkgs/applications/networking/cluster/gatekeeper/default.nix
-index 51c5446516548..05fa118e2a074 100644
---- a/pkgs/applications/networking/cluster/gatekeeper/default.nix
-+++ b/pkgs/applications/networking/cluster/gatekeeper/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/networking/cluster/terraform-compliance/default.nix b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
+index c10b43e1f8b8e..3f58f2487e484 100644
+--- a/pkgs/applications/networking/cluster/terraform-compliance/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
+@@ -5,20 +5,21 @@
  
- buildGoModule rec {
-   pname = "gatekeeper";
--  version = "3.12.0";
-+  version = "3.13.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "terraform-compliance";
+-  version = "1.3.34";
++  version = "1.3.43";
+   format = "setuptools";
  
    src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "gatekeeper";
-     rev = "v${version}";
--    sha256 = "sha256-DGLod05gmDzItPOBaGc2X/oMXSzvH932Wa44R+DUt/U=";
-+    hash = "sha256-7ciI8KgkC1NRYP8bFW5RnZ2oLXaCuPHQBd2tvgQ+YO8=";
+     owner = "terraform-compliance";
+     repo = "cli";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-1TFLpBwkpMMdiJJfVvDXlJg4SXWQ8VV605wMFGU+InQ=";
++    sha256 = "sha256-Otz0jXSqqg8u8jVnqHTpPW/oyb+Qq2NywgxYPtIAKEc=";
    };
  
-   vendorHash = null;
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "IPython==7.16.1" "IPython" \
+-      --replace "diskcache==5.1.0" "diskcache>=5.1.0"
++      --replace "diskcache==5.1.0" "diskcache>=5.1.0" \
++      --replace "radish-bdd==0.13.1" "radish-bdd" \
+   '';
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -33,6 +34,7 @@ python3.pkgs.buildPythonApplication rec {
+     netaddr
+     radish-bdd
+     semver
++    orjson
+   ];
+ 
+   nativeCheckInputs = with python3.pkgs; [
