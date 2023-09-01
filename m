@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.21.1 -> 0.22.1
-Date: Fri, 01 Sep 2023 11:57:01 +0000
-Message-ID: <240410.c1702632207@nixpkgs.nixlore.dev>
-In-Reply-To: <240410@nixpkgs.nixlore.dev>
-References: <240410@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2023 13:20:59 +0000
+Message-ID: <240410.rc1313021706@nixpkgs.nixlore.dev>
+In-Reply-To: <240410.patch.2efca809cd1c@nixpkgs.nixlore.dev>
+References: <240410@nixpkgs.nixlore.dev> <240410.patch.2efca809cd1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240410#issuecomment-1702632207
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240410#discussion_r1313021706
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix b/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
+> @@ -121,7 +121,7 @@ buildDotnetModule rec {
+>  
+>    postInstall = ''
+>      mkdir -p $out/lib/space-station-14-launcher/loader
+> -    cp -r SS14.Loader/bin/${buildType}/*/* $out/lib/space-station-14-launcher/loader/
+> +    cp -r SS14.Loader/bin/${buildType}/*/*/* $out/lib/space-station-14-launcher/loader/
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2622
+Why is this necessary?
