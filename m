@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imlib2: 1.11.1 -> 1.12.0
-Date: Fri, 01 Sep 2023 06:24:21 +0000
-Message-ID: <252675.r1606331212@nixpkgs.nixlore.dev>
-In-Reply-To: <252675@nixpkgs.nixlore.dev>
-References: <252675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unciv: 4.7.17-patch1 -> 4.7.19
+Date: Fri, 01 Sep 2023 06:24:23 +0000
+Message-ID: <252671.r1606331246@nixpkgs.nixlore.dev>
+In-Reply-To: <252671@nixpkgs.nixlore.dev>
+References: <252671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252675#pullrequestreview-1606331212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252671#pullrequestreview-1606331246
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
