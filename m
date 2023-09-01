@@ -1,31 +1,36 @@
-From: "quartoxuna" <borowiak.kai@gmail.com>
+From: "Kai Borowiak" <quartoxuna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python/RESTinstnace: update nixos release notes
-Date: Fri, 01 Sep 2023 09:00:30 +0000
-Message-ID: <252734.patch.909dcce96116@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] Update pkgs/development/python-modules/restinstance/default.nix
+Date: Fri, 01 Sep 2023 09:00:31 +0000
+Message-ID: <252734.patch.871ac59c2c32@nixpkgs.nixlore.dev>
 In-Reply-To: <252734@nixpkgs.nixlore.dev>
 References: <252734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252734/commits/909dcce961162b81e26945dbb479b745ce2479e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252734/commits/871ac59c2c32616cf85880189e028f18246cdc48
 X-GitHub-Login: quartoxuna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2305.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+style: linting
 
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index c9da29063e1a6..50c42655051da 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -141,6 +141,8 @@ In addition to numerous new and updated packages, this release has the following
+Co-authored-by: Fabian Affolter <mail@fabian-affolter.ch>
+---
+ pkgs/development/python-modules/restinstance/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/restinstance/default.nix b/pkgs/development/python-modules/restinstance/default.nix
+index 8f04bf66afb55..633ae1031efdd 100644
+--- a/pkgs/development/python-modules/restinstance/default.nix
++++ b/pkgs/development/python-modules/restinstance/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, fetchFromGitHub, buildPythonPackage, jsonschema, nox }:
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, jsonschema
++, nox
++}:
  
- - [ReGreet](https://github.com/rharish101/ReGreet), a clean and customizable greeter for greetd. Available as [programs.regreet](#opt-programs.regreet.enable).
- 
-+- [RESTinstnace](https://github.com/asyrjasalo/RESTinstance), robotframework library for REST interfaces.
-+
- - [rshim](https://github.com/Mellanox/rshim-user-space), the user-space rshim driver for the BlueField SoC. Available as [services.rshim](options.html#opt-services.rshim.enable).
- 
- - [SFTPGo](https://github.com/drakkan/sftpgo), a fully featured and highly configurable SFTP server with optional HTTP/S, FTP/S and WebDAV support. Available as [services.sftpgo](options.html#opt-services.sftpgo.enable).
+ buildPythonPackage rec {
+   pname = "RESTinstance";
