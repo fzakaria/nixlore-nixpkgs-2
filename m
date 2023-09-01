@@ -1,62 +1,55 @@
-From: "happysalada" <raphael@megzari.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] surrealdb: 1.0.0-beta.9 -> 1.0.0-beta.10
-Date: Fri, 01 Sep 2023 16:47:09 +0000
-Message-ID: <252812.patch.b1f0ed0f4622@nixpkgs.nixlore.dev>
-In-Reply-To: <252812@nixpkgs.nixlore.dev>
-References: <252812@nixpkgs.nixlore.dev>
+Subject: khard: passthrough.tests are broken
+Date: Fri, 01 Sep 2023 16:50:57 +0000
+Message-ID: <252813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252812/commits/b1f0ed0f4622bde4212e8582defaa3824e4f2d11
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252813
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/surrealdb/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### Describe the bug
+When trying to run the khard tests (by running something like `nix-build -A khard.tests .`), it fails with an error related to ruamel.yaml.
+Log:
+```console
+khard-0.18.0-test-version> building '/nix/store/3qdzdzwbgly64b25wmcgxcll3259ijf8-khard-0.18.0-test-version.drv'
+khard-0.18.0-test-version> khard --version returned a non-zero exit code.
+khard-0.18.0-test-version> Traceback (most recent call last):
+khard-0.18.0-test-version>   File "/nix/store/pb2b805g3z20rqapna029xim3swcq63w-khard-0.18.0/bin/.khard-wrapped", line 6, in <module>
+khard-0.18.0-test-version>     from khard.khard import main
+khard-0.18.0-test-version>   File "/nix/store/pb2b805g3z20rqapna029xim3swcq63w-khard-0.18.0/lib/python3.10/site-packages/khard/khard.py", line 17, in <module>
+khard-0.18.0-test-version>     from . import helpers
+khard-0.18.0-test-version>   File "/nix/store/pb2b805g3z20rqapna029xim3swcq63w-khard-0.18.0/lib/python3.10/site-packages/khard/helpers/__init__.py", line 9, in <module>
+khard-0.18.0-test-version>     from ruamel.yaml.scalarstring import LiteralScalarString
+khard-0.18.0-test-version> ModuleNotFoundError: No module named 'ruamel.yaml'
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Just build khard.tests
 
-diff --git a/pkgs/servers/nosql/surrealdb/default.nix b/pkgs/servers/nosql/surrealdb/default.nix
-index c610249935534..231b41f896237 100644
---- a/pkgs/servers/nosql/surrealdb/default.nix
-+++ b/pkgs/servers/nosql/surrealdb/default.nix
-@@ -4,7 +4,7 @@
- , fetchFromGitHub
- , pkg-config
- , openssl
--, rocksdb_7_10
-+, rocksdb
- , testers
- , surrealdb
- , SystemConfiguration
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "surrealdb";
--  version = "1.0.0-beta.9";
-+  version = "1.0.0-beta.10";
- 
-   src = fetchFromGitHub {
-     owner = "surrealdb";
-     repo = "surrealdb";
-     rev = "v${version}";
--    sha256 = "sha256-GgRsRGYnaE2TssoXdubEuMEbLjM4woE3vxTxSlufquU=";
-+    hash = "sha256-aNzh1NWfK0K2+ZTTrvFlycK98AjNkKtGdriMtrbaDjA=";
-   };
- 
--  cargoSha256 = "sha256-eLJ+sxsK45pkgNUYrNuUOAqutwIjvEhGGjsvwGzfVKI=";
-+  cargoHash = "sha256-ApjdXY4VZQBL04c0s5jKD1HxBxZdEGPzCKCsPQTLfiQ=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
-@@ -32,8 +32,8 @@ rustPlatform.buildRustPackage rec {
-   PROTOC = "${protobuf}/bin/protoc";
-   PROTOC_INCLUDE = "${protobuf}/include";
- 
--  ROCKSDB_INCLUDE_DIR = "${rocksdb_7_10}/include";
--  ROCKSDB_LIB_DIR = "${rocksdb_7_10}/lib";
-+  ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
-+  ROCKSDB_LIB_DIR = "${rocksdb}/lib";
- 
-   nativeBuildInputs = [
-     pkg-config
+### Expected behavior
+Tests passing without error
+
+### Additional context
+I ran git bisect, and the bug seems to be introduced in 5330b05d9952aad7606d5c0658d65faf1955c659, a commit which updated ruamel.yaml. I also ran hg bisect on that repo, and the tests broke in revision `836:18eb08865c03` of the hg repo, which is a rather big changeset.
+
+### Notify maintainers
+@matthiasbeyer
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.12-1-MANJARO, Manjaro Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixpkgs"`
+ - channels(anton): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252813
