@@ -1,36 +1,78 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timetrap: add shell completions
-Date: Fri, 01 Sep 2023 14:00:00 +0000
-Message-ID: <252783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timetrap: add shell completions
+Date: Fri, 01 Sep 2023 14:00:01 +0000
+Message-ID: <252783.patch.58a476519e58@nixpkgs.nixlore.dev>
+In-Reply-To: <252783@nixpkgs.nixlore.dev>
+References: <252783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252783/commits/58a476519e5878ae1467452e15c77dd913c21fe2
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252783
-base-commit: 9870f334cbf2f822d273eba1cd05ef061d21d46a
+ pkgs/applications/office/timetrap/default.nix | 50 ++++++++++++++++---
+ 1 file changed, 44 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/office/timetrap/default.nix b/pkgs/applications/office/timetrap/default.nix
+index 579c9e115be8d..7ece5e9b4b030 100644
+--- a/pkgs/applications/office/timetrap/default.nix
++++ b/pkgs/applications/office/timetrap/default.nix
+@@ -1,11 +1,49 @@
+-{ lib, bundlerApp, bundlerUpdateScript }:
++{ stdenv
++, lib
++, pkgs
++, bundlerEnv
++, bundlerApp
++, bundlerUpdateScript
++, installShellFiles
++}:
+ 
+-bundlerApp {
+-  pname = "timetrap";
+-  gemdir = ./.;
+-  exes = [ "t" "timetrap" ];
++let
++  ttBundlerApp = bundlerApp {
++    pname = "timetrap";
++    gemdir = ./.;
++    exes = [ "t" "timetrap" ];
+ 
+-  passthru.updateScript = bundlerUpdateScript "timetrap";
++    passthru.updateScript = bundlerUpdateScript "timetrap";
++  };
++
++  ttGem = bundlerEnv {
++    pname = "timetrap";
++    gemdir = ./.;
++  };
++
++in
++
++stdenv.mkDerivation {
++  name = "timetrap";
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  installPhase = ''
++    mkdir $out;
++    cd $out;
++
++    mkdir bin; pushd bin;
++    ln -vs ${ttBundlerApp}/bin/t;
++    ln -vs ${ttBundlerApp}/bin/timetrap;
++    popd;
++
++    for c in t timetrap; do
++      installShellCompletion --cmd $c --bash ${ttGem}/lib/ruby/gems/*/gems/timetrap*/completions/bash/*;
++      installShellCompletion --cmd $c --zsh ${ttGem}/lib/ruby/gems/*/gems/timetrap*/completions/zsh/*;
++    done;
++  '';
+ 
+   meta = with lib; {
+     description = "A simple command line time tracker written in ruby";
