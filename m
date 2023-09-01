@@ -1,39 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.jaraco-logging: 3.1.2 -> 3.2.0
-Date: Fri, 01 Sep 2023 12:28:31 +0000
-Message-ID: <252744.c1702669244@nixpkgs.nixlore.dev>
-In-Reply-To: <252744@nixpkgs.nixlore.dev>
-References: <252744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] complgen: unstable-2023-08-22 -> 0.1.2
+Date: Fri, 01 Sep 2023 12:35:30 +0000
+Message-ID: <252770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252744#issuecomment-1702669244
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252770
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252744` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/adaszko/complgen/compare/8c9b9c51f3465c6d858e15f442b63e94b2f5ed1b...v0.1.2
 
-  21 packages built:
+Changelog: https://github.com/adaszko/complgen/blob/v0.1.2/CHANGELOG.md
 
-- errbot
-- errbot.dist
-- heisenbridge
-- heisenbridge.dist
-- home-assistant-component-tests.abode
-- python310Packages.irc
-- python310Packages.irc.dist
-- python310Packages.jaraco-abode
-- python310Packages.jaraco-abode.dist
-- python310Packages.jaraco-logging
-- python310Packages.jaraco-logging.dist
-- python310Packages.jaraco-net
-- python310Packages.jaraco-net.dist
-- python311Packages.irc
-- python311Packages.irc.dist
-- python311Packages.jaraco-abode
-- python311Packages.jaraco-abode.dist
-- python311Packages.jaraco-logging
-- python311Packages.jaraco-logging.dist
-- python311Packages.jaraco-net
-- python311Packages.jaraco-net.dist
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252770
+base-commit: 8961aaa0a683f265773b041d3226d6b9966922d5
