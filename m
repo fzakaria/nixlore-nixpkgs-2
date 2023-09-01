@@ -1,74 +1,66 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.argon2-cffi: remove unnecessary cffi dependencies
-Date: Fri, 01 Sep 2023 19:30:04 +0000
-Message-ID: <252834.patch.805576cd9ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.argon2-cffi-bindings: use system libargon2
+Date: Fri, 01 Sep 2023 19:30:05 +0000
+Message-ID: <252834.patch.b55e27cc5c8f@nixpkgs.nixlore.dev>
 In-Reply-To: <252834@nixpkgs.nixlore.dev>
 References: <252834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252834/commits/805576cd9ba841be85066569c3bae7165402855c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252834/commits/b55e27cc5c8f71e6f80a8011b36c8383a2087eca
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-argon2-cffi-bindings needs cffi at build time and run time, therefore it has
-cffi in nativeBuildInputs and propagatedBuildInputs. argon2-cffi doesn't
-directly use cffi, only transitively through argon2-cffi-bindings. This also
-removes a problematic usage of propagatedNativeBuildInputs.
-
-Also, add pythonImportsCheck to verify that we have all the necessary
-dependencies.
+argon2-cffi-bindings uses a vendored copy of libargon2 by default, but can
+be configured to use a system installation. This reduces the output size
+avoids issues with the build system mistakenly trying to use SSE2 on
+non-x86 platforms when cross-compiling.
 ---
- .../python-modules/argon2-cffi-bindings/default.nix  |  1 +
- .../python-modules/argon2-cffi/default.nix           | 12 ++++--------
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ .../python-modules/argon2-cffi-bindings/default.nix          | 5 +++++
+ pkgs/development/python-modules/argon2-cffi/default.nix      | 2 --
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/argon2-cffi-bindings/default.nix b/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
-index 3f1f3f86666cf..1dc4337e26e68 100644
+index 1dc4337e26e68..77182cbd6a436 100644
 --- a/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
 +++ b/pkgs/development/python-modules/argon2-cffi-bindings/default.nix
-@@ -16,6 +16,7 @@ buildPythonPackage rec {
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, libargon2
+ , cffi
+ , setuptools-scm
+ }:
+@@ -14,6 +15,8 @@ buildPythonPackage rec {
+     sha256 = "bb89ceffa6c791807d1305ceb77dbfacc5aa499891d2c55661c6459651fc39e3";
+   };
  
++  buildInputs = [ libargon2 ];
++
    nativeBuildInputs = [
      setuptools-scm
-+    cffi
+     cffi
+@@ -23,6 +26,8 @@ buildPythonPackage rec {
+     cffi
    ];
  
-   propagatedBuildInputs = [
++  env.ARGON2_CFFI_USE_SYSTEM = 1;
++
+   # tarball doesn't include tests, but the upstream tests are minimal
+   doCheck = false;
+   pythonImportsCheck = [ "_argon2_cffi_bindings" ];
 diff --git a/pkgs/development/python-modules/argon2-cffi/default.nix b/pkgs/development/python-modules/argon2-cffi/default.nix
-index 2282a06e5c646..0521efc444cdf 100644
+index 0521efc444cdf..9d59b5fbad659 100644
 --- a/pkgs/development/python-modules/argon2-cffi/default.nix
 +++ b/pkgs/development/python-modules/argon2-cffi/default.nix
-@@ -1,5 +1,4 @@
--{ cffi
--, six
-+{ six
- , enum34
- , hypothesis
- , pytest
-@@ -27,14 +26,9 @@ buildPythonPackage rec {
-     flit-core
-   ];
- 
--  propagatedBuildInputs = [ cffi six argon2-cffi-bindings ]
-+  propagatedBuildInputs = [ six argon2-cffi-bindings ]
+@@ -29,8 +29,6 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ six argon2-cffi-bindings ]
      ++ lib.optional (!isPy3k) enum34;
  
--  propagatedNativeBuildInputs = [
--    argon2-cffi-bindings
--    cffi
--  ];
+-  ARGON2_CFFI_USE_SSE2 = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) "0";
 -
-   ARGON2_CFFI_USE_SSE2 = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) "0";
- 
    nativeCheckInputs = [ hypothesis pytest wheel ];
-@@ -42,6 +36,8 @@ buildPythonPackage rec {
+   checkPhase = ''
      pytest tests
-   '';
- 
-+  pythonImportsCheck = [ "argon2" ];
-+
-   meta = with lib; {
-     description = "Secure Password Hashes for Python";
-     homepage    = "https://argon2-cffi.readthedocs.io/";
