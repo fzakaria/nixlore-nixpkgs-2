@@ -1,40 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maui-shell: set platforms
-Date: Fri, 01 Sep 2023 20:42:23 +0000
-Message-ID: <252843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maui-shell: set platforms
+Date: Fri, 01 Sep 2023 20:42:24 +0000
+Message-ID: <252843.patch.7c9f832e38dc@nixpkgs.nixlore.dev>
+In-Reply-To: <252843@nixpkgs.nixlore.dev>
+References: <252843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252843/commits/7c9f832e38dc216eb0da826c28e16d0a9148844e
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-For nixpkgs-review to pick up the package on aarch64-linux.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252843
-base-commit: a4c4d7f2e995b7b65e1cfcd7d01749a39ec818c0
+ pkgs/applications/window-managers/maui-shell/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/window-managers/maui-shell/default.nix b/pkgs/applications/window-managers/maui-shell/default.nix
+index e1abf6676b50e..0da8baef2df73 100644
+--- a/pkgs/applications/window-managers/maui-shell/default.nix
++++ b/pkgs/applications/window-managers/maui-shell/default.nix
+@@ -83,5 +83,6 @@ mkDerivation rec {
+     homepage = "https://github.com/Nitrux/maui-shell";
+     license = licenses.lgpl3;
+     maintainers = with maintainers; [ onny ];
++    platforms = platforms.linux;
+   };
+ }
