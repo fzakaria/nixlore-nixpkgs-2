@@ -1,24 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliases.nix: remove out-dated note
-Date: Fri, 01 Sep 2023 21:10:15 +0000
-Message-ID: <252819.rc1313527842@nixpkgs.nixlore.dev>
-In-Reply-To: <252819.patch.e99332201649@nixpkgs.nixlore.dev>
-References: <252819@nixpkgs.nixlore.dev> <252819.patch.e99332201649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sparrow: 1.7.8 -> 1.7.9
+Date: Fri, 01 Sep 2023 21:12:25 +0000
+Message-ID: <252818.merged.1693602745@nixpkgs.nixlore.dev>
+In-Reply-To: <252818@nixpkgs.nixlore.dev>
+References: <252818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252819#discussion_r1313527842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252818
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1933,7 +1933,6 @@ mapAliases ({
->    zinc = zincsearch; # Added 2023-05-28
->    zq = zed.overrideAttrs (old: { meta = old.meta // { mainProgram = "zq"; }; }); # Added 2023-02-06
->  
-> -  # TODO(ekleog): add ‘wasm’ alias to ‘ocamlPackages.wasm’ after 19.03
->    # branch-off
-
-```suggestion
-```
+Merged into master as 1b2762d16b3e6c3711879178ee2854b53ecd3313.
