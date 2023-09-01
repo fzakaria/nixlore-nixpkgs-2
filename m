@@ -1,19 +1,17 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmvs: 2.1.0 -> 2.2.0
-Date: Fri, 01 Sep 2023 08:12:25 +0000
-Message-ID: <248805.r1606475734@nixpkgs.nixlore.dev>
-In-Reply-To: <248805@nixpkgs.nixlore.dev>
-References: <248805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-move-transition: 2.9.1 -> 2.9.4
+Date: Fri, 01 Sep 2023 08:17:56 +0000
+Message-ID: <248976.c1702357429@nixpkgs.nixlore.dev>
+In-Reply-To: <248976@nixpkgs.nixlore.dev>
+References: <248976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248805#pullrequestreview-1606475734
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248976#issuecomment-1702357429
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-lgtm!
-
-Reviewed-by: bouk <bouk@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2618
