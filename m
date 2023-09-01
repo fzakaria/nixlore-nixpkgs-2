@@ -1,19 +1,15 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2023.2 -> 2023.2.1
-Date: Fri, 01 Sep 2023 10:00:49 +0000
-Message-ID: <251037.r1606651519@nixpkgs.nixlore.dev>
-In-Reply-To: <251037@nixpkgs.nixlore.dev>
-References: <251037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freecad: 0.20.2 -> 0.21.0
+Date: Fri, 01 Sep 2023 13:31:44 +0000
+Message-ID: <250956.closed.1693575104@nixpkgs.nixlore.dev>
+In-Reply-To: <250956@nixpkgs.nixlore.dev>
+References: <250956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251037#pullrequestreview-1606651519
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250956
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested Gateway and (remote) IDEA Ultimate, both seem to work 👍🏻
-
-Reviewed-by: yrd <yrd@users.noreply.github.com>
+Closed without merging.
