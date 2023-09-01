@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: disable hardening
-Date: Fri, 01 Sep 2023 05:08:31 +0000
-Message-ID: <252525.c1702166121@nixpkgs.nixlore.dev>
-In-Reply-To: <252525@nixpkgs.nixlore.dev>
-References: <252525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.vsc-leetcode-cli: use buildNpmPackage
+Date: Fri, 01 Sep 2023 05:40:14 +0000
+Message-ID: <252441.rc1312590604@nixpkgs.nixlore.dev>
+In-Reply-To: <252441.rc1312326003@nixpkgs.nixlore.dev>
+References: <252441@nixpkgs.nixlore.dev> <252441.rc1312326003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252525#issuecomment-1702166121
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252441#discussion_r1312590604
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/misc/vsc-leetcode-cli/default.nix b/pkgs/tools/misc/vsc-leetcode-cli/default.nix
+> @@ -0,0 +1,25 @@
+> +{ buildNpmPackage, fetchFromGitHub, lib }:
+> +
+> +buildNpmPackage {
+> +  pname = "vsc-leetcode-cli";
+> +  version = "unstable-2021-04-11";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2617
+Oh you're right.
