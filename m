@@ -1,42 +1,40 @@
-From: "FrothyMarrow" <FrothyMarrow@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lldb: unable to find support binaries directory on darwin
-Date: Fri, 01 Sep 2023 20:26:35 +0000
-Message-ID: <252838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ztags: unstable-2023-08-03 -> unstable-2023-08-29
+Date: Fri, 01 Sep 2023 20:27:12 +0000
+Message-ID: <252839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252838
-X-GitHub-Login: FrothyMarrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252839
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-On Darwin, lldb is unable to locate the support binaries directory. Trying to run lldb with a target executable results in it failing with `shell expansion failed (reason: could not get support executable directory for lldb-argdumper tool)`.
+Diff: https://github.com/gpanders/ztags/compare/6ef039047f6580772c5ff97e8770d919dc07a4fa...87dbc4ba7993fa1537ddce942c6ce4cf90ce0809
 
-### Steps To Reproduce
-1. Create a target `lldb ./test`
-2. Run the target `(lldb) run`
+## Description of changes
 
-### Expected behavior
-Successfully runs the target executable.
+## Things done
 
-### Additional context
-The problem is Darwin specific because of the way lldb locates the `bin` directory. It expects the `lib` and `bin` to be present in the same directory as indicated in the comment [here](https://github.com/llvm/llvm-project/blob/fa1dc06a1b3997f025b0d81539c31a74e6b6ec79/lldb/source/Host/macosx/objcxx/HostInfoMacOSX.mm#L146_L152). As `lib` part of the derivation is a separate output, it cannot locate the `bin` directory and fails to run the executable.
-
-### Notify maintainers
-@rrbutani @reckenrode
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.6.0, macOS 13.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252838
+GitHub: https://github.com/NixOS/nixpkgs/pull/252839
+base-commit: a4c4d7f2e995b7b65e1cfcd7d01749a39ec818c0
