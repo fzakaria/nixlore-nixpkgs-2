@@ -1,15 +1,22 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_=5F86Box_3.11_=E2=86=92_4.0?=
-Date: Fri, 01 Sep 2023 12:42:12 +0000
-Message-ID: <252553.c1702686103@nixpkgs.nixlore.dev>
-In-Reply-To: <252553@nixpkgs.nixlore.dev>
-References: <252553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.magic-wormhole: fix tests in darwin sandbox
+Date: Fri, 01 Sep 2023 13:14:34 +0000
+Message-ID: <252488.rc1313012212@nixpkgs.nixlore.dev>
+In-Reply-To: <252488.patch.ee4f4ad14c69@nixpkgs.nixlore.dev>
+References: <252488@nixpkgs.nixlore.dev> <252488.patch.ee4f4ad14c69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252553#issuecomment-1702686103
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252488#discussion_r1313012212
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit busy but I'll try to get back to this on the weekend. I want to check the build system and deps to make sure there's nothing I should be updating there beyond swapping the version numbers, it looks like a decently large changelog.
+> diff --git a/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix b/pkgs/development/python-modules/magic-wormhole-mailbox-server/default.nix
+> @@ -48,6 +49,12 @@ buildPythonPackage rec {
+>      twisted
+>    ];
+>  
+> +  # Fails in Darwin's sandbox
+
+What is this doing? I'm wondering if we could use the `disableTests`/`disableTestPaths` attrs you've used in the other package.
