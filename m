@@ -1,105 +1,99 @@
-From: "Kai Borowiak" <kai.borowiak@secunet.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] build: add missing dependencies
-Date: Fri, 01 Sep 2023 09:00:38 +0000
-Message-ID: <252734.patch.f5195c0effb1@nixpkgs.nixlore.dev>
-In-Reply-To: <252734@nixpkgs.nixlore.dev>
-References: <252734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.celery: 5.3.1 -> 5.3.3, python311Packages.kombu: 5.3.1 -> 5.3.2
+Date: Fri, 01 Sep 2023 09:04:20 +0000
+Message-ID: <252717.c1702417654@nixpkgs.nixlore.dev>
+In-Reply-To: <252717@nixpkgs.nixlore.dev>
+References: <252717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252734/commits/f5195c0effb1ae1759a527268fb94bc2173c02ea
-X-GitHub-Login: quartoxuna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252717#issuecomment-1702417654
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/restinstance/default.nix   | 54 +++++++++++++++++--
- 1 file changed, 51 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 252717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/restinstance/default.nix b/pkgs/development/python-modules/restinstance/default.nix
-index e0e14d22d23cc..9decc814f38c0 100644
---- a/pkgs/development/python-modules/restinstance/default.nix
-+++ b/pkgs/development/python-modules/restinstance/default.nix
-@@ -1,8 +1,7 @@
- { lib
- , fetchFromGitHub
- , buildPythonPackage
--, jsonschema
--, nox
-+, python3Packages
- , pythonOlder
- }:
- 
-@@ -13,6 +12,39 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.7";
- 
-+  flex = python3Packages.buildPythonPackage rec {
-+    pname = "flex";
-+    version = "6.14.1";
-+    src = python3Packages.fetchPypi {
-+      inherit pname version;
-+      sha256 = "sha256-KS7Wo38awKEK2GafXOuC6LoxBsFsVAkIIJJ7rIsLKes=";
-+    };
-+    doCheck = false;
-+    propagatedBuildInputs = with python3Packages; [
-+      rfc3987
-+      click
-+      jsonpointer
-+      setuptools
-+      six
-+      strict-rfc3339
-+      pyyaml
-+      requests
-+      validate-email
-+   ];
-+  };
-+
-+  genson = python3Packages.buildPythonPackage rec {
-+      pname = "genson";
-+      version = "v.1.2.2";
-+      src = fetchFromGitHub {
-+          owner = "wolverdude";
-+          repo = "GenSON";
-+          rev = "6bf083488de2804c3ff5bb03b05761ff31fac30c";
-+          sha256 = "sha256-3RaGY/F//Zt3aOH5ZO+jvRc6vn0+yT14MTYg6yCzO3w=";
-+      };
-+      doCheck = false;
-+  };
-+
-   src = fetchFromGitHub {
-     owner = "asyrjasalo";
-     repo = pname;
-@@ -20,15 +52,31 @@ buildPythonPackage rec {
-     hash = "sha256-ed0gJy0ns+Xs7DO0P7c8Jea9qI5A+tImUEG5Xz8Q3Ng=";
-   };
- 
--  nativeCheckInputs = [ jsonschema nox ];
-+  nativeCheckInputs = with python3Packages; [
-+    jsonschema
-+    nox
-+  ];
- 
-   checkPhase = ''
-     nox -s test
-   '';
- 
-+  propagatedBuildInputs = with python3Packages; [
-+    flex
-+    genson
-+    jsonpath-ng
-+    pyyaml
-+    pygments
-+    pytz
-+    requests
-+    robotframework
-+    tzlocal
-+  ];
-+
-   pythonImportsCheck = [
-     "REST"
-   ];
-+
-   meta = with lib; {
-     description = "Robot Framework library for RESTful JSON APIs";
-     homepage = "https://asyrjasalo.github.io/RESTinstance";
+  81 packages built:
+
+- baserow
+- baserow.dist
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- paperless-ngx
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.celery-singleton
+- python310Packages.celery-singleton.dist
+- python310Packages.celery.dist
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-beat.dist
+- python310Packages.django-celery-email
+- python310Packages.django-celery-email.dist
+- python310Packages.django-celery-results
+- python310Packages.django-celery-results.dist
+- python310Packages.django-health-check
+- python310Packages.django-health-check.dist
+- python310Packages.django-raster
+- python310Packages.django-raster.dist
+- python310Packages.djmail
+- python310Packages.djmail.dist
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python310Packages.kombu
+- python310Packages.kombu.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
