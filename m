@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnscrypt-proxy: rename from dnscrypt-proxy2
-Date: Fri, 01 Sep 2023 12:37:14 +0000
-Message-ID: <248669.merged.1693571834@nixpkgs.nixlore.dev>
-In-Reply-To: <248669@nixpkgs.nixlore.dev>
-References: <248669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimbo: 0.2.4 -> 0.3.0
+Date: Fri, 01 Sep 2023 21:27:15 +0000
+Message-ID: <249009.merged.1693603635@nixpkgs.nixlore.dev>
+In-Reply-To: <249009@nixpkgs.nixlore.dev>
+References: <249009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248669
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249009
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c54f4fdf8c4edee65e5ada235922298da1dc396a.
+Merged into master as 653e49de9a4d8e8385e46cd50b6ebfa847284ddd.
