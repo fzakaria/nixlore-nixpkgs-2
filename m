@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] rpm-ostree: 2023.5 -> 2023.7
-Date: Fri, 01 Sep 2023 14:29:58 +0000
-Message-ID: <252789.patch.70da2c2688e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] alfaview: 8.72.0 -> 9.0.3
+Date: Fri, 01 Sep 2023 14:29:59 +0000
+Message-ID: <252789.patch.bb7b8110df6a@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/70da2c2688e135e088a15dc44d3d0081f334f8aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/bb7b8110df6a8502739b97bf083945844b5453f0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/rpm-ostree/default.nix | 4 ++--
+ .../networking/instant-messengers/alfaview/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/rpm-ostree/default.nix b/pkgs/tools/misc/rpm-ostree/default.nix
-index aec20c138408c..b84bc955c46af 100644
---- a/pkgs/tools/misc/rpm-ostree/default.nix
-+++ b/pkgs/tools/misc/rpm-ostree/default.nix
-@@ -40,13 +40,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/alfaview/default.nix b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
+index 3fb24df14f003..843728a098f96 100644
+--- a/pkgs/applications/networking/instant-messengers/alfaview/default.nix
++++ b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
+@@ -5,11 +5,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "rpm-ostree";
--  version = "2023.5";
-+  version = "2023.7";
- 
-   outputs = [ "out" "dev" "man" "devdoc" ];
+   pname = "alfaview";
+-  version = "8.72.0";
++  version = "9.0.3";
  
    src = fetchurl {
-     url = "https://github.com/coreos/${pname}/releases/download/v${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-vXl7NrTNc0p6wMEmsd7aHs5CjFXkWj8PwR7avZIqnCA=";
-+    hash = "sha256-OL1PEXGqPbMWFcCTkjRAUk+7zbGTQiwQqmgmkEgfgHE=";
+     url = "https://assets.alfaview.com/stable/linux/deb/${pname}_${version}.deb";
+-    sha256 = "sha256-8oc3Wy/jI/GKbTnv7IV6q159WmMZSGedMh5EXvf7ZR0=";
++    sha256 = "sha256-Mmw4wWjU1Fr2dqonD3Vin8m6VX2dfDXbMDl+lTT4YT4=";
    };
  
    nativeBuildInputs = [
