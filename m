@@ -1,40 +1,67 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zxing-cpp updates
-Date: Fri, 01 Sep 2023 23:37:10 +0000
-Message-ID: <252861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zxing-cpp: 1.4.0 -> 2.1.0
+Date: Fri, 01 Sep 2023 23:37:11 +0000
+Message-ID: <252861.patch.e2df48a5d12e@nixpkgs.nixlore.dev>
+In-Reply-To: <252861@nixpkgs.nixlore.dev>
+References: <252861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252861/commits/e2df48a5d12e48536842542ccc8dc88831d68559
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/220579
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252861
-base-commit: 0e7c24469cb900726d9a9b47c0ba3c3688fcd865
+ .../libraries/zxing-cpp/default.nix           | 21 +++++--------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/libraries/zxing-cpp/default.nix b/pkgs/development/libraries/zxing-cpp/default.nix
+index bcddfa96552f7..40ea9cb84a976 100644
+--- a/pkgs/development/libraries/zxing-cpp/default.nix
++++ b/pkgs/development/libraries/zxing-cpp/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zxing-cpp";
+-  version = "1.4.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "nu-book";
+-    repo = pname;
++    owner = "zxing-cpp";
++    repo = "zxing-cpp";
+     rev = "v${version}";
+-    hash = "sha256-MTu8tvJXpo6+Z0aSIZ27nmerNtNBOwnL/jDkGedIiM8=";
++    hash = "sha256-B/jGsHImRfj0iEio2b6R6laWBI1LL3OI407O7sren8s=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -27,23 +27,12 @@ stdenv.mkDerivation rec {
+     "-DBUILD_BLACKBOX_TESTS=OFF"
+   ];
+ 
+-  # https://github.com/nu-book/zxing-cpp/issues/335
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace 'configure_file(zxing.pc.in' \
+-                'include(GNUInstallDirs)
+-                 configure_file(zxing.pc.in'
+-    substituteInPlace zxing.pc.in \
+-      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+-  '';
+-
+   passthru.tests = {
+     inherit (python3.pkgs) zxing_cpp;
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/nu-book/zxing-cpp";
++    homepage = "https://github.com/zxing-cpp/zxing-cpp";
+     description = "C++ port of zxing (a Java barcode image processing library)";
+     longDescription = ''
+       ZXing-C++ ("zebra crossing") is an open-source, multi-format 1D/2D barcode
