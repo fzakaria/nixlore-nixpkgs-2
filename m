@@ -1,27 +1,119 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update/fix several python packages
-Date: Fri, 01 Sep 2023 07:22:05 +0000
-Message-ID: <250349.c1702290912@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2023 08:02:44 +0000
+Message-ID: <250349.c1702338968@nixpkgs.nixlore.dev>
 In-Reply-To: <250349@nixpkgs.nixlore.dev>
 References: <250349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#issuecomment-1702290912
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250349#issuecomment-1702338968
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 250349` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  98 packages marked as broken and skipped:
 
+- libretranslate
+- libretranslate.dist
 - manim
 - manim.dist
+- pentestgpt
+- pentestgpt.dist
 - python310Packages.apache-beam
 - python310Packages.apache-beam.dist
+- python310Packages.argos-translate-files
+- python310Packages.argos-translate-files.dist
+- python310Packages.argostranslate
+- python310Packages.argostranslate.dist
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.ctranslate2
+- python310Packages.ctranslate2.dist
+- python310Packages.dalle-mini
+- python310Packages.dalle-mini.dist
+- python310Packages.dask-yarn
+- python310Packages.dask-yarn.dist
+- python310Packages.distrax
+- python310Packages.distrax.dist
+- python310Packages.dm-sonnet
+- python310Packages.dm-sonnet.dist
+- python310Packages.elegy
+- python310Packages.elegy.dist
+- python310Packages.faster-whisper
+- python310Packages.faster-whisper.dist
+- python310Packages.flax
+- python310Packages.flax.dist
+- python310Packages.gradio
+- python310Packages.gradio.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.libretranslate
+- python310Packages.libretranslate.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
+- python310Packages.rlax
+- python310Packages.rlax.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorflow-datasets.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.translatehtml
+- python310Packages.translatehtml.dist
+- python310Packages.treex
+- python310Packages.treex.dist
+- python310Packages.vqgan-jax
+- python310Packages.vqgan-jax.dist
 - python311Packages.apache-beam
 - python311Packages.apache-beam.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dask-yarn
+- python311Packages.dask-yarn.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.treex
+- python311Packages.treex.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
 
   101 packages built:
 
