@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.stylelint: use buildNpmPackage
-Date: Fri, 01 Sep 2023 11:24:45 +0000
-Message-ID: <252461.rc1312908260@nixpkgs.nixlore.dev>
-In-Reply-To: <252461.rc1311740757@nixpkgs.nixlore.dev>
-References: <252461@nixpkgs.nixlore.dev> <252461.rc1311740757@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_=5F86Box_3.11_=E2=86=92_4.0?=
+Date: Fri, 01 Sep 2023 12:42:12 +0000
+Message-ID: <252553.c1702686103@nixpkgs.nixlore.dev>
+In-Reply-To: <252553@nixpkgs.nixlore.dev>
+References: <252553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252461#discussion_r1312908260
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252553#issuecomment-1702686103
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/stylelint/default.nix b/pkgs/development/tools/analysis/stylelint/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  dontNpmBuild = true;
-> +
-> +  meta = with lib; {
-> +    description = "CSS linter";
-> +    homepage = "https://stylelint.io";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ SuperSandro2000 ];
-
-Since we are converting things away from the unmaintainable nodePackages, we could also just keep this empty for now.
+I'm a bit busy but I'll try to get back to this on the weekend. I want to check the build system and deps to make sure there's nothing I should be updating there beyond swapping the version numbers, it looks like a decently large changelog.
