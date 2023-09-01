@@ -1,39 +1,62 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uftpd: init at 2.15
-Date: Fri, 01 Sep 2023 20:04:37 +0000
-Message-ID: <252836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libuev: init at 2.4.0
+Date: Fri, 01 Sep 2023 20:04:38 +0000
+Message-ID: <252836.patch.414b28823caf@nixpkgs.nixlore.dev>
+In-Reply-To: <252836@nixpkgs.nixlore.dev>
+References: <252836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252836/commits/414b28823caf4dd15c0f3475dabad36e9e32b26f
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This is a derivation for uftpd and one of its dependencies by the same author.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252836
-base-commit: 1f8b5a27952d16186c50b25578fdbcc540abe1d2
+ pkgs/development/libraries/libuev/default.nix | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/libuev/default.nix
+
+diff --git a/pkgs/development/libraries/libuev/default.nix b/pkgs/development/libraries/libuev/default.nix
+new file mode 100644
+index 0000000000000..1ec1590428d34
+--- /dev/null
++++ b/pkgs/development/libraries/libuev/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook }:
++
++stdenv.mkDerivation rec {
++  pname = "libuev";
++  version = "2.4.0";
++
++  src = fetchFromGitHub {
++    owner = "troglobit";
++    repo = "libuev";
++    rev = "v${version}";
++    hash = "sha256-x6l7CqlZ82kc8shAf2SxgIa4ESu0fTtnOgGz5joVCEY=";
++  };
++
++  nativeBuildInputs = [ pkg-config autoreconfHook ];
++
++  meta = with lib; {
++    description = "Lightweight event loop library for Linux epoll() family APIs";
++    homepage = "https://codedocs.xyz/troglobit/libuev/";
++    license = licenses.mit;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ vifino ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8453e42e0066f..4d46dc8e183bc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23682,6 +23682,8 @@ with pkgs;
+ 
+   libuecc = callPackage ../development/libraries/libuecc { };
+ 
++  libuev = callPackage ../development/libraries/libuev {};
++
+   libui = callPackage ../development/libraries/libui {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };
