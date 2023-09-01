@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf-archive: 2022.09.03 -> 2023.02.20
-Date: Thu, 31 Aug 2023 15:19:28 +0000
-Message-ID: <247076.c1701248173@nixpkgs.nixlore.dev>
-In-Reply-To: <247076@nixpkgs.nixlore.dev>
-References: <247076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/stage-2-init: Change permission of /etc/nixos only if it exists
+Date: Fri, 01 Sep 2023 23:01:53 +0000
+Message-ID: <247153.r1607738826@nixpkgs.nixlore.dev>
+In-Reply-To: <247153@nixpkgs.nixlore.dev>
+References: <247153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247076#issuecomment-1701248173
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247153#pullrequestreview-1607738826
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2612
+LGTM; untested
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
