@@ -1,17 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Fri, 01 Sep 2023 05:46:47 +0000
-Message-ID: <247766.c1702198758@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tango-controls: init at 9.4.2
+Date: Fri, 01 Sep 2023 06:06:29 +0000
+Message-ID: <247936.rc1312609001@nixpkgs.nixlore.dev>
+In-Reply-To: <247936.rc1312471756@nixpkgs.nixlore.dev>
+References: <247936@nixpkgs.nixlore.dev> <247936.rc1312471756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1702198758
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247936#discussion_r1312609001
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't at all see what would change RPATH of some `mesa.drivers` inside this PR, at least by just reading your comments and quick glance on changed .nix files.
+> diff --git a/pkgs/applications/system/tango-controls/default.nix b/pkgs/applications/system/tango-controls/default.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    hardeningDisable = [ "format" ];
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = "tango-controls";
+> +  version = "9.4.2";
+> +
+> +  src = fetchurl {
 
-BTW, when running on real HW, you'd (almost?) always get different OpenGL drivers than zink.
+Very good question! The thing about tango-controls is that it's assembled from a lot of components, all in different repositories: [starter](https://gitlab.com/tango-controls/starter), [cpptango](https://gitlab.com/tango-controls/cppTango), [tango-database](https://gitlab.com/tango-controls/TangoDatabase), ...
+
+The `TangoSourceDistribution` repository contains an `ant` build script to clone all these repositories and build them. It also contains a package (the tarball that I download here) that has all these repositories with the proper versions (!) pre-cloned, so building is _much_ easier.
+
+Edit: you know what, I'll make this PR into a draft again and try to package these components individually.
