@@ -1,55 +1,47 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: khard: passthrough.tests are broken
-Date: Fri, 01 Sep 2023 16:50:57 +0000
-Message-ID: <252813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rio: add desktop file, icon
+Date: Fri, 01 Sep 2023 16:54:13 +0000
+Message-ID: <252814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252813
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252814
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to run the khard tests (by running something like `nix-build -A khard.tests .`), it fails with an error related to ruamel.yaml.
-Log:
-```console
-khard-0.18.0-test-version> building '/nix/store/3qdzdzwbgly64b25wmcgxcll3259ijf8-khard-0.18.0-test-version.drv'
-khard-0.18.0-test-version> khard --version returned a non-zero exit code.
-khard-0.18.0-test-version> Traceback (most recent call last):
-khard-0.18.0-test-version>   File "/nix/store/pb2b805g3z20rqapna029xim3swcq63w-khard-0.18.0/bin/.khard-wrapped", line 6, in <module>
-khard-0.18.0-test-version>     from khard.khard import main
-khard-0.18.0-test-version>   File "/nix/store/pb2b805g3z20rqapna029xim3swcq63w-khard-0.18.0/lib/python3.10/site-packages/khard/khard.py", line 17, in <module>
-khard-0.18.0-test-version>     from . import helpers
-khard-0.18.0-test-version>   File "/nix/store/pb2b805g3z20rqapna029xim3swcq63w-khard-0.18.0/lib/python3.10/site-packages/khard/helpers/__init__.py", line 9, in <module>
-khard-0.18.0-test-version>     from ruamel.yaml.scalarstring import LiteralScalarString
-khard-0.18.0-test-version> ModuleNotFoundError: No module named 'ruamel.yaml'
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Just build khard.tests
+## Description of changes
 
-### Expected behavior
-Tests passing without error
+Adds a desktop file and the logo svg to `$out/share` for `rio`.
 
-### Additional context
-I ran git bisect, and the bug seems to be introduced in 5330b05d9952aad7606d5c0658d65faf1955c659, a commit which updated ruamel.yaml. I also ran hg bisect on that repo, and the tests broke in revision `836:18eb08865c03` of the hg repo, which is a rather big changeset.
+before: [nothing]
 
-### Notify maintainers
-@matthiasbeyer
+after:
+![20230901_11h53m30s_grim](https://github.com/NixOS/nixpkgs/assets/327028/0f74fc13-321a-4514-96a8-5197bb5bdf2d)
 
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.12-1-MANJARO, Manjaro Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - channels(root): `"nixpkgs"`
- - channels(anton): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+**draft because the icon isn't showing up correctly...** should be: https://github.com/raphamorim/rio/blob/main/misc/logo.svg
 
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252813
+GitHub: https://github.com/NixOS/nixpkgs/pull/252814
+base-commit: 10481cb0cf0496ca61e5de9fddeffed900390b43
