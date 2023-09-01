@@ -1,23 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers: add vilsol, latvia-eid-middleware: init at 2.1.1, eparakstitajs3: init at 1.7.1
-Date: Fri, 01 Sep 2023 07:50:42 +0000
-Message-ID: <252719.r1606439933@nixpkgs.nixlore.dev>
-In-Reply-To: <252719@nixpkgs.nixlore.dev>
-References: <252719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.censys: 2.2.4 -> 2.2.5
+Date: Fri, 01 Sep 2023 07:50:52 +0000
+Message-ID: <252710.c1702324433@nixpkgs.nixlore.dev>
+In-Reply-To: <252710@nixpkgs.nixlore.dev>
+References: <252710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252719#pullrequestreview-1606439933
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252710#issuecomment-1702324433
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 252710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-pkgs/applications/misc/eparakstitajs3/default.nix:
-	Wrong line endings or new final newline
-pkgs/tools/misc/latvia-eid-middleware/default.nix:
-	Wrong line endings or new final newline
-```
-https://github.com/NixOS/nixpkgs/actions/runs/6046776686/job/16408953639?pr=252719
+  6 packages built:
+
+- python310Packages.censys
+- python310Packages.censys.dist
+- python311Packages.censys
+- python311Packages.censys.dist
+- theharvester
+- theharvester.dist
