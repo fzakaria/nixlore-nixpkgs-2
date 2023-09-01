@@ -1,56 +1,43 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: add attrsToList
-Date: Fri, 01 Sep 2023 12:47:01 +0000
-Message-ID: <252771.patch.2e5a18a40575@nixpkgs.nixlore.dev>
-In-Reply-To: <252771@nixpkgs.nixlore.dev>
-References: <252771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcs: 4.8.0 -> 5.15.0
+Date: Fri, 01 Sep 2023 12:53:31 +0000
+Message-ID: <252772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252771/commits/2e5a18a40575b12d108b805527004a582a3a545e
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252772
+X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/attrsets.nix | 13 +++++++++++++
- lib/default.nix  |  2 +-
- 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 77e36d3271f76..04ce7b7bce85d 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -261,6 +261,19 @@ rec {
-   */
-   attrValues = builtins.attrValues or (attrs: attrVals (attrNames attrs) attrs);
- 
-+  /* Return an list of key-value pairs (attribute sets with `name` and `value` attributes) representing the attributes in an attribute set.
-+
-+     Example:
-+     attrsToList { a = 3; b = null; }
-+     => [ { name = "a"; value = 3; } { name = "b"; value = null; } ]
-+
-+     Type:
-+       attrsToList :: AttrSet -> [{ name :: String; value :: Any; }]
-+
-+  */
-+  attrsToList = attrs:
-+    map (name: { inherit name; value = attrs.${name}; }) (builtins.attrNames attrs);
-+
- 
-   /* Given a set of attribute names, return the set of the corresponding
-      attributes from the given set.
-diff --git a/lib/default.nix b/lib/default.nix
-index 509636452b2b5..85c0bafeecf56 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -78,7 +78,7 @@ let
-     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
-       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
-     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
--      getAttrFromPath attrVals attrValues getAttrs catAttrs filterAttrs
-+      getAttrFromPath attrVals attrValues attrsToList getAttrs catAttrs filterAttrs
-       filterAttrsRecursive foldlAttrs foldAttrs collect nameValuePair mapAttrs
-       mapAttrs' mapAttrsToList concatMapAttrs mapAttrsRecursive mapAttrsRecursiveCond
-       genAttrs isDerivation toDerivation optionalAttrs
+## Description of changes
+
+from 4.x to 5.x there was a rewrite of the application to go. https://github.com/richardwilkes/gcs/releases .
+
+## Things done
+
+rewrote the derivation
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252772
+base-commit: b394a3fe1a105757a0ecabfd74721d45ec214416
