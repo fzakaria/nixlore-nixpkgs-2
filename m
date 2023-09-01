@@ -1,22 +1,17 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Init Mobilizon
-Date: Tue, 29 Aug 2023 17:42:00 +0000
-Message-ID: <119132.rc1309161093@nixpkgs.nixlore.dev>
-In-Reply-To: <119132.rc847241203@nixpkgs.nixlore.dev>
-References: <119132@nixpkgs.nixlore.dev> <119132.rc847241203@nixpkgs.nixlore.dev>
+Subject: Re: Flatpak can't access system fonts and icons
+Date: Fri, 01 Sep 2023 20:41:19 +0000
+Message-ID: <119433.c1703298098@nixpkgs.nixlore.dev>
+In-Reply-To: <119433@nixpkgs.nixlore.dev>
+References: <119433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119132#discussion_r1309161093
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119433#issuecomment-1703298098
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mobilizon/default.nix b/pkgs/servers/mobilizon/default.nix
-> @@ -7,17 +7,17 @@
->  , git
->  , cmake
->  , nixosTests
-> +, srcOverride ? null
+@PgBiel I'm also experiencing this same issue; from what I see, this happens when the `icons` bind mountpoint tries to reference `config.system.path`, which fail to evaluate due to it trying to sort the `config.fileSystems` (couldn't debug why `/v` prefix makes it fail though). For me, it's hard to implement the workaround of renaming the key and adding `mountPoint` property, as most of my `/v` filesystems are `/var` folders mounted by `impermanence`'s `directories` option, which doesn't give an option to rename key and add the mount point.
 
-I removed tha `srcOverride` argument here and chose to go for an approach similar to the one I found for the `woodpecker` package.
+Another very ugly, impure approach is to replace `config.system.path + "/share/icons"` with `/run/current-system/sw/share/icons`; notice this doesn't update upon new system activation, so one needs to remount icons manually if willing to reload that mountpoint, but it removes the `config.system.path` evaluation and fix the infinite recursion.
