@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/impure.nix: fix overlay directory check
-Date: Fri, 01 Sep 2023 15:36:07 +0000
-Message-ID: <249165.r1607192754@nixpkgs.nixlore.dev>
-In-Reply-To: <249165@nixpkgs.nixlore.dev>
-References: <249165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] muse: 3.1.1 -> 4.1.0; add meta.mainProgram and other fixes
+Date: Fri, 01 Sep 2023 15:59:38 +0000
+Message-ID: <249245.merged.1693583978@nixpkgs.nixlore.dev>
+In-Reply-To: <249245@nixpkgs.nixlore.dev>
+References: <249245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249165#pullrequestreview-1607192754
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249245
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 46775e0e72afa8a011a269f4e170954a7699052c.
