@@ -1,19 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblinphone: 5.2.17 -> 5.2.98
-Date: Fri, 01 Sep 2023 15:57:28 +0000
-Message-ID: <252773.r1607225324@nixpkgs.nixlore.dev>
-In-Reply-To: <252773@nixpkgs.nixlore.dev>
-References: <252773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.castor: init at 0.8.0
+Date: Fri, 01 Sep 2023 15:58:24 +0000
+Message-ID: <252778.r1607226627@nixpkgs.nixlore.dev>
+In-Reply-To: <252778@nixpkgs.nixlore.dev>
+References: <252778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252773#pullrequestreview-1607225324
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252778#pullrequestreview-1607226627
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-(but let's give @jluttine time to react)
+LGTM ! Thanks !
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+However, I'm still wondering if these should be top-level derivations, like `phpunit`.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
