@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vals: 0.27.0 -> 0.27.1
-Date: Fri, 01 Sep 2023 15:32:21 +0000
-Message-ID: <252802.patch.85906693f1b0@nixpkgs.nixlore.dev>
-In-Reply-To: <252802@nixpkgs.nixlore.dev>
-References: <252802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.heudiconv: relax versioningit constraint
+Date: Fri, 01 Sep 2023 15:32:23 +0000
+Message-ID: <252799.c1702938764@nixpkgs.nixlore.dev>
+In-Reply-To: <252799@nixpkgs.nixlore.dev>
+References: <252799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252802/commits/85906693f1b0ace4b130d5fa6d2c42770c2ee44b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252799#issuecomment-1702938764
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vals/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 252799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/vals/default.nix b/pkgs/tools/security/vals/default.nix
-index c835de3444cb2..cdde5375dc5b8 100644
---- a/pkgs/tools/security/vals/default.nix
-+++ b/pkgs/tools/security/vals/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "vals";
--  version = "0.27.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "variantdev";
-     repo = pname;
--    sha256 = "sha256-EYp+c3MbkdMIyo/2kHsKg9hjByqm6VdNxLcsl4dJrcg=";
-+    sha256 = "sha256-2Wjp1Q7c4CrhCnPTQUyrzVPL89XYOp2bnySQril/RQc=";
-   };
- 
--  vendorHash = "sha256-iNwQUwcF6iKYdqvy4t5xgOvNdhR+Vx+J5UHZzkNOed4=";
-+  vendorHash = "sha256-J0fhxfGDJKZfRWPPockIAUENCPffQlQmwjkgls+ocoE=";
- 
-   ldflags = [
-     "-s"
+  4 packages built:
+
+- python310Packages.heudiconv
+- python310Packages.heudiconv.dist
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist
