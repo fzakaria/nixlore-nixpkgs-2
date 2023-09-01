@@ -1,36 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] alfaview: 8.72.0 -> 9.0.3
-Date: Fri, 01 Sep 2023 14:29:59 +0000
-Message-ID: <252789.patch.bb7b8110df6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] tevent: 0.14.1 -> 0.15.0
+Date: Fri, 01 Sep 2023 14:30:00 +0000
+Message-ID: <252789.patch.8a571a4ea14e@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/bb7b8110df6a8502739b97bf083945844b5453f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/8a571a4ea14ee84dc39f1d1a4272c2e46210988d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/alfaview/default.nix        | 4 ++--
+ pkgs/development/libraries/tevent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/alfaview/default.nix b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-index 3fb24df14f003..843728a098f96 100644
---- a/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/alfaview/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/libraries/tevent/default.nix b/pkgs/development/libraries/tevent/default.nix
+index bdb6eb21ed42c..c5d8d0fd3c498 100644
+--- a/pkgs/development/libraries/tevent/default.nix
++++ b/pkgs/development/libraries/tevent/default.nix
+@@ -15,11 +15,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "alfaview";
--  version = "8.72.0";
-+  version = "9.0.3";
+   pname = "tevent";
+-  version = "0.14.1";
++  version = "0.15.0";
  
    src = fetchurl {
-     url = "https://assets.alfaview.com/stable/linux/deb/${pname}_${version}.deb";
--    sha256 = "sha256-8oc3Wy/jI/GKbTnv7IV6q159WmMZSGedMh5EXvf7ZR0=";
-+    sha256 = "sha256-Mmw4wWjU1Fr2dqonD3Vin8m6VX2dfDXbMDl+lTT4YT4=";
+     url = "mirror://samba/tevent/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-74X8qoD/0jUQNrpLNHYw/vKhrD2pZKfxggRmutA80A0=";
++    sha256 = "sha256-ZiqfJ3KBvPUGtrwKC6oD5EpiIpUW7jS8xwOguCqkaQU=";
    };
  
    nativeBuildInputs = [
