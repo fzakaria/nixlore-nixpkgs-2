@@ -1,38 +1,47 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iproute2: Dont hardcode gcc
-Date: Fri, 01 Sep 2023 03:30:11 +0000
-Message-ID: <252682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kexec-tools: Use gccStdenv
+Date: Fri, 01 Sep 2023 03:30:12 +0000
+Message-ID: <252682.patch.3d68e13d7155@nixpkgs.nixlore.dev>
+In-Reply-To: <252682@nixpkgs.nixlore.dev>
+References: <252682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252682/commits/3d68e13d7155bd25b65c02c298166cfb773ce4ea
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix build --impure --expr 'with import ./. { config = { replaceStdenv = ({ pkgs }: pkgs.clangStdenv); }; }; kexec-tools'`## Description of changes
+openembedded may have a patch for clang but i do not think it is worth
+it to use it because using clangStdenv on linux is rare
 
-## Things done
+https://bugs.gentoo.org/732050
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`nix build --impure --expr 'with import ./. { config = { replaceStdenv = ({ pkgs }: pkgs.clangStdenv); }; }; kexec-tools'`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252682
-base-commit: ff6da4777da03bc39beb7fc25633cac94b48d1d0
+ pkgs/top-level/all-packages.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 702c9eec3909a..96cd86fd8482b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9705,7 +9705,17 @@ with pkgs;
+ 
+   kestrel = callPackage ../tools/security/kestrel { };
+ 
+-  kexec-tools = callPackage ../os-specific/linux/kexec-tools { };
++  kexec-tools = callPackage ../os-specific/linux/kexec-tools {
++    # clangStdenv fails with
++    # purgatory/arch/i386/entry32-16.S:23:2: error: unknown directive
++    #  .arch i386
++    #  ^
++    # purgatory/arch/i386/entry32-16.S:115:11: error: unknown token in expression
++    #  ljmp %cs:*(realdest - entry16)
++    #           ^
++    # make: *** [Makefile:128: purgatory/arch/i386/entry32-16.o] Error 1
++    stdenv = gccStdenv;
++  };
+ 
+   keepkey_agent = with python3Packages; toPythonApplication keepkey_agent;
+ 
