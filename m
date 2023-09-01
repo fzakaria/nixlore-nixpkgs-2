@@ -1,42 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.cmaes: add changelog to meta
-Date: Fri, 01 Sep 2023 12:58:44 +0000
-Message-ID: <252774.patch.e8df7d3247a7@nixpkgs.nixlore.dev>
-In-Reply-To: <252774@nixpkgs.nixlore.dev>
-References: <252774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-generate: 0.18.3 -> 0.18.4
+Date: Fri, 01 Sep 2023 13:00:17 +0000
+Message-ID: <252775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252774/commits/e8df7d3247a70556ec17bdb8c63c368ddc769ee5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252775
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cmaes/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Diff: https://github.com/cargo-generate/cargo-generate/compare/v0.18.3...v0.18.4
 
-diff --git a/pkgs/development/python-modules/cmaes/default.nix b/pkgs/development/python-modules/cmaes/default.nix
-index 4a5338dfc5ad7..88085cd2fdf99 100644
---- a/pkgs/development/python-modules/cmaes/default.nix
-+++ b/pkgs/development/python-modules/cmaes/default.nix
-@@ -11,9 +11,10 @@
- buildPythonPackage rec {
-   pname = "cmaes";
-   version = "0.10.0";
--  disabled = pythonOlder "3.7";
-   format = "pyproject";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "CyberAgentAILab";
-     repo = pname;
-@@ -31,6 +32,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library for CMA evolution strategy";
-     homepage = "https://github.com/CyberAgentAILab/cmaes";
-+    changelog = "https://github.com/CyberAgentAILab/cmaes/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = [ maintainers.bcdarwin ];
-   };
+Changelog: https://github.com/cargo-generate/cargo-generate/blob/v0.18.4/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252775
+base-commit: c54f4fdf8c4edee65e5ada235922298da1dc396a
