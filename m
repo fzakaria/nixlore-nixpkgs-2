@@ -1,54 +1,59 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] complgen: unstable-2023-08-22 -> 0.1.2
-Date: Fri, 01 Sep 2023 14:30:02 +0000
-Message-ID: <252789.patch.201145aacecc@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] cargo-generate: 0.18.3 -> 0.18.4
+Date: Fri, 01 Sep 2023 14:30:03 +0000
+Message-ID: <252789.patch.e57b1ceab32a@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/201145aaceccfeea037108c3e442a8e64189a2d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/e57b1ceab32aeb1a9c3a73b3405f489cc352e26c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adaszko/complgen/compare/8c9b9c51f3465c6d858e15f442b63e94b2f5ed1b...v0.1.2
+Diff: https://github.com/cargo-generate/cargo-generate/compare/v0.18.3...v0.18.4
 
-Changelog: https://github.com/adaszko/complgen/blob/v0.1.2/CHANGELOG.md
+Changelog: https://github.com/cargo-generate/cargo-generate/blob/v0.18.4/CHANGELOG.md
 ---
- pkgs/development/tools/misc/complgen/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/development/tools/rust/cargo-generate/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/complgen/default.nix b/pkgs/development/tools/misc/complgen/default.nix
-index c9685d53511ed..bed4dae43f621 100644
---- a/pkgs/development/tools/misc/complgen/default.nix
-+++ b/pkgs/development/tools/misc/complgen/default.nix
-@@ -3,22 +3,23 @@
+diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
+index 65dc535f71aba..a6ddc95e5326e 100644
+--- a/pkgs/development/tools/rust/cargo-generate/default.nix
++++ b/pkgs/development/tools/rust/cargo-generate/default.nix
+@@ -2,7 +2,7 @@
+ , rustPlatform
  , fetchFromGitHub
- }:
+ , pkg-config
+-, libgit2
++, libgit2_1_6
+ , openssl
+ , stdenv
+ , darwin
+@@ -11,20 +11,20 @@
  
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage rec {
-   pname = "complgen";
--  version = "unstable-2023-08-22";
-+  version = "0.1.2";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-generate";
+-  version = "0.18.3";
++  version = "0.18.4";
  
    src = fetchFromGitHub {
-     owner = "adaszko";
-     repo = "complgen";
--    rev = "8c9b9c51f3465c6d858e15f442b63e94b2f5ed1b";
--    hash = "sha256-oYRaH3FbAFY7QujgFpUDD8gVam4+Gm9qROxCTMYBg9I=";
-+    rev = "v${version}";
-+    hash = "sha256-x6r6sLdPIpf1mLRu8gT94fGoaCtnjpUIlEbMt6uSBR8=";
+     owner = "cargo-generate";
+     repo = "cargo-generate";
+     rev = "v${version}";
+-    sha256 = "sha256-Prue55oe3+NeiOiOYdr41sRqc6WvAVKC9nHD0a6mvrc=";
++    sha256 = "sha256-u4LEE3fDYneKhNU38VeVNvqcbDO0pws6yldgcvwSv6M=";
    };
  
--  cargoHash = "sha256-LHnIIkQLuY+A09qhxSiyLmUpX/dES7xBE5m1uRPI0i0=";
-+  cargoHash = "sha256-jljrT8OymXx8OKxWU3rE52Nw5Fw9XFmgXaOMxdzMTe4=";
+-  cargoSha256 = "sha256-TcJ8DeplbBOx3utdc67xkUg5Z4PYe/lnG+k/X5Zg0FQ=";
++  cargoSha256 = "sha256-pgffaqHWnm3RBE9TGbpRJX35BFpXW/na9wmad9eyCXw=";
  
-   meta = with lib; {
-     description = "Generate {bash,fish,zsh} completions from a single EBNF-like grammar";
-     homepage = "https://github.com/adaszko/complgen";
-+    changelog = "https://github.com/adaszko/complgen/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ figsoda ];
-   };
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ libgit2 openssl ] ++ lib.optionals stdenv.isDarwin [
++  buildInputs = [ libgit2_1_6 openssl ] ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Security
+   ];
+ 
