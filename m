@@ -1,59 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "hatredholder" <hatredholder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-generate: 0.18.3 -> 0.18.4
-Date: Fri, 01 Sep 2023 13:00:18 +0000
-Message-ID: <252775.patch.e57b1ceab32a@nixpkgs.nixlore.dev>
-In-Reply-To: <252775@nixpkgs.nixlore.dev>
-References: <252775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vimPlugins.tabout-nvim: init at 2023-03-29
+Date: Fri, 01 Sep 2023 13:08:32 +0000
+Message-ID: <252776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252775/commits/e57b1ceab32aeb1a9c3a73b3405f489cc352e26c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252776
+X-GitHub-Login: hatredholder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cargo-generate/cargo-generate/compare/v0.18.3...v0.18.4
+## Description of changes
 
-Changelog: https://github.com/cargo-generate/cargo-generate/blob/v0.18.4/CHANGELOG.md
+Add [tabout-nvim](https://github.com/abecodes/tabout.nvim) Neovim plugin.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/cargo-generate/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
-index 65dc535f71aba..a6ddc95e5326e 100644
---- a/pkgs/development/tools/rust/cargo-generate/default.nix
-+++ b/pkgs/development/tools/rust/cargo-generate/default.nix
-@@ -2,7 +2,7 @@
- , rustPlatform
- , fetchFromGitHub
- , pkg-config
--, libgit2
-+, libgit2_1_6
- , openssl
- , stdenv
- , darwin
-@@ -11,20 +11,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-generate";
--  version = "0.18.3";
-+  version = "0.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-generate";
-     repo = "cargo-generate";
-     rev = "v${version}";
--    sha256 = "sha256-Prue55oe3+NeiOiOYdr41sRqc6WvAVKC9nHD0a6mvrc=";
-+    sha256 = "sha256-u4LEE3fDYneKhNU38VeVNvqcbDO0pws6yldgcvwSv6M=";
-   };
- 
--  cargoSha256 = "sha256-TcJ8DeplbBOx3utdc67xkUg5Z4PYe/lnG+k/X5Zg0FQ=";
-+  cargoSha256 = "sha256-pgffaqHWnm3RBE9TGbpRJX35BFpXW/na9wmad9eyCXw=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ libgit2 openssl ] ++ lib.optionals stdenv.isDarwin [
-+  buildInputs = [ libgit2_1_6 openssl ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/252776
+base-commit: c54f4fdf8c4edee65e5ada235922298da1dc396a
