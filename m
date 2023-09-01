@@ -1,23 +1,25 @@
-From: "loispostula" <loispostula@users.noreply.github.com>
+From: "Vormgear" <Vormgear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] feat: vault-ssh-helper
-Date: Fri, 01 Sep 2023 14:03:27 +0000
-Message-ID: <252638.c1702800975@nixpkgs.nixlore.dev>
-In-Reply-To: <252638@nixpkgs.nixlore.dev>
-References: <252638@nixpkgs.nixlore.dev>
+Subject: Package request: sunflow renderer
+Date: Fri, 01 Sep 2023 14:08:21 +0000
+Message-ID: <252784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638#issuecomment-1702800975
-X-GitHub-Login: loispostula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252784
+X-GitHub-Login: Vormgear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252638` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 test built:
+Sunflow is an open source rendering system for photo-realistic image synthesis. It is written in Java and built around a flexible ray tracing core and an extensible object-oriented design.  Sunflow can import and render files from Structure-synth with a higher quality.
 
-- nixosTests.vault-ssh-helper
+**Metadata**
 
-  1 package built:
+* homepage URL:https://sunflow.sourceforge.net/
+* source URL:https://sourceforge.net/projects/sunflow/files/sunflow-src/
+* license: mit
+* platforms: linux, mac, windows
 
-- vault-ssh-helper
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252784
