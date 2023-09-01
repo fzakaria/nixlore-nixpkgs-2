@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.vsc-leetcode-cli: use buildNpmPackage
-Date: Fri, 01 Sep 2023 05:40:14 +0000
-Message-ID: <252441.rc1312590604@nixpkgs.nixlore.dev>
-In-Reply-To: <252441.rc1312326003@nixpkgs.nixlore.dev>
-References: <252441@nixpkgs.nixlore.dev> <252441.rc1312326003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swc: 0.91.19 -> 0.91.67
+Date: Fri, 01 Sep 2023 06:38:00 +0000
+Message-ID: <252534.r1606345117@nixpkgs.nixlore.dev>
+In-Reply-To: <252534@nixpkgs.nixlore.dev>
+References: <252534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252441#discussion_r1312590604
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252534#pullrequestreview-1606345117
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vsc-leetcode-cli/default.nix b/pkgs/tools/misc/vsc-leetcode-cli/default.nix
-> @@ -0,0 +1,25 @@
-> +{ buildNpmPackage, fetchFromGitHub, lib }:
-> +
-> +buildNpmPackage {
-> +  pname = "vsc-leetcode-cli";
-> +  version = "unstable-2021-04-11";
+Approved.
 
-Oh you're right.
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
