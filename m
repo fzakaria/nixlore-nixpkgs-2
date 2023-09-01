@@ -1,38 +1,45 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtr-exporter: 0.1.0 -> 0.3.0
-Date: Fri, 01 Sep 2023 02:06:38 +0000
-Message-ID: <252667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtr-exporter: 0.1.0 -> 0.3.0
+Date: Fri, 01 Sep 2023 02:06:39 +0000
+Message-ID: <252667.patch.89ef1fff0e65@nixpkgs.nixlore.dev>
+In-Reply-To: <252667@nixpkgs.nixlore.dev>
+References: <252667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252667/commits/89ef1fff0e65aaf26605c53c12c8d1032ede2e49
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252667
-base-commit: fd895ebf37599dc4490908291d3078e6a5493173
+ pkgs/tools/networking/mtr-exporter/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/mtr-exporter/default.nix b/pkgs/tools/networking/mtr-exporter/default.nix
+index 62b884fe64753..4dc276c023fca 100644
+--- a/pkgs/tools/networking/mtr-exporter/default.nix
++++ b/pkgs/tools/networking/mtr-exporter/default.nix
+@@ -1,17 +1,17 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoModule {
++buildGoModule rec {
+   pname = "mtr-exporter";
+-  version = "0.1.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mgumz";
+     repo = "mtr-exporter";
+-    rev = "3ce854a53a44780d2294f59284d21b06aeae6940";
+-    sha256 = "sha256-PZCSuvtTBD7yoUE1fR9Z/u3aa1BZgbrcj18smnWRYf4=";
++    rev = version;
++    hash = "sha256-vVYdIfogXHixf1/7+uGKSxbqVmr9NeCUuNVYE07HoBw=";
+   };
+ 
+-  vendorSha256 = "0njn0ac7j3lv8ax6jc3bg3hh96a42jal212qk6zxrd46nb5l1rj8";
++  vendorHash = null;
+ 
+   meta = with lib; {
+     description = ''
