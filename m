@@ -1,17 +1,34 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: migrate to CUDA redist from CUDA Toolkit
-Date: Thu, 31 Aug 2023 23:09:17 +0000
-Message-ID: <249259.c1701895083@nixpkgs.nixlore.dev>
-In-Reply-To: <249259@nixpkgs.nixlore.dev>
-References: <249259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ccacheStdenv: support cross compilation
+Date: Fri, 01 Sep 2023 00:06:55 +0000
+Message-ID: <249147.rc1312400522@nixpkgs.nixlore.dev>
+In-Reply-To: <249147.patch.62941d939b66@nixpkgs.nixlore.dev>
+References: <249147@nixpkgs.nixlore.dev> <249147.patch.62941d939b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249259#issuecomment-1701895083
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249147#discussion_r1312400522
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Carrying on the torch lit by https://github.com/NixOS/nixpkgs/pull/168745.
+> diff --git a/pkgs/development/tools/misc/ccache/default.nix b/pkgs/development/tools/misc/ccache/default.nix
+> @@ -98,12 +98,12 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -        wrap clang
+> -        wrap clang++
+> +        wrap ${binutils.targetPrefix}cc
+> +        wrap ${binutils.targetPrefix}c++
+> +        wrap ${binutils.targetPrefix}gcc
+> +        wrap ${binutils.targetPrefix}g++
+> +        wrap ${binutils.targetPrefix}clang
+> +        wrap ${binutils.targetPrefix}clang++
 
-I see what you did there :)
+```suggestion
+        wrap ${stdenv.cc.targetPrefix}cc
+        wrap ${stdenv.cc.targetPrefix}c++
+        wrap ${stdenv.cc.targetPrefix}gcc
+        wrap ${stdenv.cc.targetPrefix}g++
+        wrap ${stdenv.cc.targetPrefix}clang
+        wrap ${stdenv.cc.targetPrefix}clang++
+```
