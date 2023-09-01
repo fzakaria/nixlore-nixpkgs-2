@@ -1,44 +1,47 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supabase-cli: 1.86.1 -> 1.88.0
-Date: Fri, 01 Sep 2023 04:59:16 +0000
-Message-ID: <252694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supabase-cli: 1.86.1 -> 1.88.0
+Date: Fri, 01 Sep 2023 04:59:17 +0000
+Message-ID: <252694.patch.d73891245eab@nixpkgs.nixlore.dev>
+In-Reply-To: <252694@nixpkgs.nixlore.dev>
+References: <252694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252694/commits/d73891245eabbd230f04e87066d6d614aeac9e0e
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/supabase/cli/releases/tag/v1.88.0
-
-diff: https://github.com/supabase/cli/compare/v1.86.1...v1.88.0
-
-added myself as a maintainer of supabase-cli
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252694
-base-commit: 9d33ec806554aa74a6415a9e1e3b5b78e0af26d1
+ pkgs/development/tools/supabase-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
+index 8f5f8e24add14..f54475ef6db5a 100644
+--- a/pkgs/development/tools/supabase-cli/default.nix
++++ b/pkgs/development/tools/supabase-cli/default.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule rec {
+   pname = "supabase-cli";
+-  version = "1.86.1";
++  version = "1.88.0";
+ 
+   src = fetchFromGitHub {
+     owner = "supabase";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "sha256-JAs0PScCWsE82cxhUWKjl3fB1EqwR9nh/ESbPd63mc0=";
++    hash = "sha256-OgeKr0xSWp83Ri3WBNsY3TL6tAWsMtsEdD6KeKdPdCw=";
+   };
+ 
+   vendorSha256 = "sha256-efcgpxvhHe6KtNfNYYc5fYv93fJPf63V39d+5AcCvPQ=";
+@@ -51,7 +51,7 @@ buildGoModule rec {
+     description = "A CLI for interacting with supabase";
+     homepage = "https://github.com/supabase/cli";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ gerschtli ];
++    maintainers = with maintainers; [ gerschtli kashw2 ];
+     mainProgram = "supabase";
+   };
+ }
