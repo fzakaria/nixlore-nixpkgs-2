@@ -1,29 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maui-shell: set platforms
-Date: Fri, 01 Sep 2023 20:42:24 +0000
-Message-ID: <252843.patch.7c9f832e38dc@nixpkgs.nixlore.dev>
-In-Reply-To: <252843@nixpkgs.nixlore.dev>
-References: <252843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmask-vpn: 0.21.6 -> 0.21.11
+Date: Fri, 01 Sep 2023 20:45:49 +0000
+Message-ID: <252831.c1703302002@nixpkgs.nixlore.dev>
+In-Reply-To: <252831@nixpkgs.nixlore.dev>
+References: <252831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252843/commits/7c9f832e38dc216eb0da826c28e16d0a9148844e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252831#issuecomment-1703302002
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/maui-shell/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 252831` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/window-managers/maui-shell/default.nix b/pkgs/applications/window-managers/maui-shell/default.nix
-index e1abf6676b50e..0da8baef2df73 100644
---- a/pkgs/applications/window-managers/maui-shell/default.nix
-+++ b/pkgs/applications/window-managers/maui-shell/default.nix
-@@ -83,5 +83,6 @@ mkDerivation rec {
-     homepage = "https://github.com/Nitrux/maui-shell";
-     license = licenses.lgpl3;
-     maintainers = with maintainers; [ onny ];
-+    platforms = platforms.linux;
-   };
- }
+  2 packages built:
+
+- calyx-vpn
+- riseup-vpn
