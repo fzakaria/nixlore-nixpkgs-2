@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] nifi: 1.23.0 -> 1.23.2
-Date: Fri, 01 Sep 2023 22:50:50 +0000
-Message-ID: <252853.merged.1693608650@nixpkgs.nixlore.dev>
-In-Reply-To: <252853@nixpkgs.nixlore.dev>
-References: <252853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.3.7 -> 1.4.5
+Date: Fri, 01 Sep 2023 22:53:22 +0000
+Message-ID: <252748.merged.1693608802@nixpkgs.nixlore.dev>
+In-Reply-To: <252748@nixpkgs.nixlore.dev>
+References: <252748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252748
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as a87d9f240dc75efd5205f98500e42256a39bd07b.
+Merged into master as f83656f6a75b01fc35a54fce48bb14a71f94f8ba.
