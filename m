@@ -1,15 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: Fix cross-compilation to Windows by not forcing gssSupport
-Date: Thu, 31 Aug 2023 22:33:50 +0000
-Message-ID: <244873.merged.1693521230@nixpkgs.nixlore.dev>
-In-Reply-To: <244873@nixpkgs.nixlore.dev>
-References: <244873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/immich: init at 1.79.1
+Date: Fri, 01 Sep 2023 06:32:21 +0000
+Message-ID: <244803.rc1312626210@nixpkgs.nixlore.dev>
+In-Reply-To: <244803.patch.6db73f0732e5@nixpkgs.nixlore.dev>
+References: <244803@nixpkgs.nixlore.dev> <244803.patch.6db73f0732e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244873
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244803#discussion_r1312626210
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 34bcc69e2a78b79644a3f4cde9046e3219b177e8.
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -0,0 +1,575 @@
+> [...]
+> +
+> +        openFirewall = mkOption {
+> +          default = false;
+> +          type = types.bool;
+> +          description = "Whether to open the firewall for the specified port.";
+> +        };
+> +
+> +        extraConfig = mkOption {
+
+```suggestion
+        settings = mkOption {
+```
+
+https://github.com/NixOS/rfcs/pull/42
