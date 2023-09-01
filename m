@@ -1,13 +1,13 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [RFC 140] Simple package paths, part 1b: Enabling the directory structure
-Date: Fri, 01 Sep 2023 14:16:58 +0000
-Message-ID: <237439.rc1313087349@nixpkgs.nixlore.dev>
+Date: Fri, 01 Sep 2023 14:54:43 +0000
+Message-ID: <237439.rc1313144820@nixpkgs.nixlore.dev>
 In-Reply-To: <237439.rc1313085345@nixpkgs.nixlore.dev>
 References: <237439@nixpkgs.nixlore.dev> <237439.rc1313085345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1313087349
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237439#discussion_r1313144820
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +libfoo = callPackage ../by-name/so/somePackage/package.nix {
 > +  libbar = libbar_2;
 
-Oh, wait, it's somePackage that's in by-name, not `libbar`. And we're already not using `pkgs.` for versioned packages.
+There's effectively no difference whether something is defined using `pkgs/by-name` or anywhere else. And also in `all-packages.nix`, there's a `with pkgs;` at the top, so `libbar_2 == pkgs.libbar_2` :)
