@@ -1,27 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.json5: 0.9.9 -> 0.9.14
-Date: Fri, 01 Sep 2023 07:11:50 +0000
-Message-ID: <251639.rc1312658142@nixpkgs.nixlore.dev>
-In-Reply-To: <251639.rc1312453439@nixpkgs.nixlore.dev>
-References: <251639@nixpkgs.nixlore.dev> <251639.rc1312453439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cryptpad: init, cryptpad: init at 2024.6.0
+Date: Fri, 01 Sep 2023 07:24:46 +0000
+Message-ID: <251687.c1702293969@nixpkgs.nixlore.dev>
+In-Reply-To: <251687@nixpkgs.nixlore.dev>
+References: <251687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251639#discussion_r1312658142
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251687#issuecomment-1702293969
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/json5/default.nix b/pkgs/development/python-modules/json5/default.nix
-> @@ -7,18 +7,18 @@
-> [...]
-> -    hash = "sha256-0ommoTv5q7YuLNF+ZPWW/Xg/8CwnPrF7rXJ+eS0joUs=";
-> +    hash = "sha256-cshP1kraLENqWuQTlm4HPAP/0ywRRLFOJI8mteWcjR4=";
->    };
->  
->    nativeCheckInputs = [
-> -    hypothesis
->      pytestCheckHook
-> +    hypothesis
+TL;DR: it works!
 
-Actually not. Removed !
+I upgraded my instance from 4.11 to what this PR provides (5.4). Instance is running fine, and documents were conserved.
+However, I got messages akin to "This document has been upgraded. Edit is not possible until a registered user opens it" (or alike, I didn't think of writing it down!), forcing me to create a user to be able to edit existing "anonymous" documents.
