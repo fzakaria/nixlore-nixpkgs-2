@@ -1,42 +1,38 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] juju: 3.2.0 -> 3.2.2
-Date: Fri, 01 Sep 2023 14:29:26 +0000
-Message-ID: <252789.patch.e428868418b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] thonny: 4.1.1 -> 4.1.2
+Date: Fri, 01 Sep 2023 14:29:27 +0000
+Message-ID: <252789.patch.08ca4e08dd53@nixpkgs.nixlore.dev>
 In-Reply-To: <252789@nixpkgs.nixlore.dev>
 References: <252789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/e428868418b170a810f97039ab21f7e9031d0fa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252789/commits/08ca4e08dd53d8986b293ef6d3d57fa6dd13c22b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/juju/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/thonny/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/juju/default.nix b/pkgs/applications/networking/juju/default.nix
-index b4f33a4e0e083..32f5aa9359507 100644
---- a/pkgs/applications/networking/juju/default.nix
-+++ b/pkgs/applications/networking/juju/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
+index 0ef9ac66ecc99..9b6c9a02985da 100644
+--- a/pkgs/applications/editors/thonny/default.nix
++++ b/pkgs/applications/editors/thonny/default.nix
+@@ -4,13 +4,13 @@ with python3.pkgs;
  
- buildGoModule rec {
-   pname = "juju";
--  version = "3.2.0";
-+  version = "3.2.2";
+ buildPythonApplication rec {
+   pname = "thonny";
+-  version = "4.1.1";
++  version = "4.1.2";
  
    src = fetchFromGitHub {
-     owner = "juju";
-     repo = "juju";
-     rev = "juju-${version}";
--    sha256 = "sha256-wm6yWxGFQBlNtFfL1PnUuljy6ODOboiyND4cqPjl1nM=";
-+    sha256 = "sha256-ZmMOQCKQWtzB2O6CNZTRhhj7gkpRRXY9ILN2KdSQoWk=";
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-DlizSm5cDvYXQ8Gok+W/RTSaAWJTkdyTQ4uewOiDVXg=";
++    hash = "sha256-vVDTizU+WDWJ75Ln93TAFYn7PJq5qc3hxVJiNGtK24g=";
    };
  
--  vendorHash = "sha256-ll0qm0noD1Zox8uOlp2Rr/sFFzQlJlpss4Ot3LQn/g4=";
-+  vendorHash = "sha256-rqf5nAXwcW6lm7sidEcxMqatT4KPju4Seo1/Awse5Zs=";
- 
-   # Disable tests because it attempts to use a mongodb instance
-   doCheck = false;
+   nativeBuildInputs = [ copyDesktopItems ];
