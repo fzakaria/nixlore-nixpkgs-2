@@ -1,22 +1,41 @@
-From: "willswats" <willswats@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprshade: init v0.9.3
-Date: Sat, 02 Sep 2023 22:08:26 +0000
-Message-ID: <252822.rc1314008748@nixpkgs.nixlore.dev>
-In-Reply-To: <252822.rc1314005386@nixpkgs.nixlore.dev>
-References: <252822@nixpkgs.nixlore.dev> <252822.rc1314005386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] migra: init at 3.0.1647431138
+Date: Sat, 02 Sep 2023 22:17:25 +0000
+Message-ID: <253004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252822#discussion_r1314008748
-X-GitHub-Login: willswats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253004
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5672,6 +5672,8 @@ with pkgs;
->      wlroots = wlroots_0_15;
->    };
->  
-> +  hyprshade = python311Packages.callPackage ../applications/window-managers/hyprwm/hyprshade { };
+## Description of changes
 
-I was getting errors otherwise. It's defined [here](https://github.com/loqusion/hyprshade/blob/main/pyproject.toml) under `[project]` there is `requires-python = ">=3.11,<4.0"`.
+This adds migra, a diff and migration tool for PostgreSQL schemas, closing package request #196732.
+Additionally I added both the `schemainspect` and `sqlbag` python libraries, as they are requirements for [migra](https://github.com/djrobstep/migra) and written by the same author.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253004
+base-commit: fd81f77f84b3fa89995fc987999216b6f7627309
