@@ -1,40 +1,31 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.intake: fix tests on darwin
-Date: Sat, 02 Sep 2023 20:33:06 +0000
-Message-ID: <252993.patch.33e5abf1ab9b@nixpkgs.nixlore.dev>
-In-Reply-To: <252993@nixpkgs.nixlore.dev>
-References: <252993@nixpkgs.nixlore.dev>
+Subject: Re: Support for building sd-image with a FS other than Ext4
+Date: Sat, 02 Sep 2023 20:33:39 +0000
+Message-ID: <252868.c1703935206@nixpkgs.nixlore.dev>
+In-Reply-To: <252868@nixpkgs.nixlore.dev>
+References: <252868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252993/commits/33e5abf1ab9b03a5b394d89e3658cc2649ea69df
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252868#issuecomment-1703935206
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/intake/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Hi, and welcome! :wave: 
 
-diff --git a/pkgs/development/python-modules/intake/default.nix b/pkgs/development/python-modules/intake/default.nix
-index 32fc92bf666e7..e194cfa06086e 100644
---- a/pkgs/development/python-modules/intake/default.nix
-+++ b/pkgs/development/python-modules/intake/default.nix
-@@ -79,6 +79,8 @@ buildPythonPackage rec {
-       --replace "'pytest-runner'" ""
-   '';
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   preCheck = ''
-     export HOME=$(mktemp -d);
-     export PATH="$PATH:$out/bin";
-@@ -106,7 +108,7 @@ buildPythonPackage rec {
-     "test_ndarray"
-     "test_python"
-     # Timing-based, flaky on darwin and possibly others
--    "TestServerV1Source.test_idle_timer"
-+    "test_idle_timer"
-     # arrow-cpp-13 related
-     "test_read"
-     "test_pickle"
+So first of all, your issue...
+
+... well done! Everything explained as needed, understandable, no problem here.
+
+By the way, in my opinion filing a new issue in case of doubt that any other definitely apply is not a problem. You're making it easier to close any other issue if it ends-up not being exactly the same.
+
+* * *
+
+Now, about the image building. This is a long-standing issue, which has had some discussions happen around it in different avenues, and the general consensus at this point in time is that adding any more is a bad idea due to how they create *de facto* public APIs that people rely on, even if they never were intended to be.
+
+Now, don't let yourself be discouraged *for your own usage*. **You can** edit the repo, make yourself an f2fs image, and it should work even when it references an upstream Nixpkgs commit without your generator ***because the generation derivation is not used by the final system***. So here, thankfully, you can eat your cake and have it too. Add an f2fs builder in your fork, generate your image, and as long as it works, no one is the wiser about whether or not it was generated or hand-crafted.
+
+See also #23052 for the earliest (that I  know of) overall issue about that.
+
+See also #42242 for another discussion especially about f2fs, and a previous PR in #106031.
