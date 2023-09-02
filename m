@@ -1,17 +1,56 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] glibc: 2.37-39 -> 2.38-23
-Date: Sat, 02 Sep 2023 11:14:34 +0000
-Message-ID: <247401.c1703804272@nixpkgs.nixlore.dev>
-In-Reply-To: <247401@nixpkgs.nixlore.dev>
-References: <247401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pysigma: 0.10.4 -> 0.10.5
+Date: Sat, 02 Sep 2023 17:14:27 +0000
+Message-ID: <247217.c1703892028@nixpkgs.nixlore.dev>
+In-Reply-To: <247217@nixpkgs.nixlore.dev>
+References: <247217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247401#issuecomment-1703804272
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247217#issuecomment-1703892028
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amjoseph-nixpkgs thanks a lot for taking such a thorough look and also sanity-checking various platforms! As requested, I rebased onto staging-next again (not staging on purpose, so we can diff against the staging-next jobset in Hydra) and checked that stdenv+hello build fine on `x86_64-linux`.
+Result of `nixpkgs-review pr 247217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My CC was about one thing in particular btw: seems as if we're all not so sure whether glibc has been built w/o fortification so far (where applicable). Though _AFAIU_ this is unfrotunately the case and I wanted to double-check if my assessment is correct (or do you agree because of your :+1: in https://github.com/NixOS/nixpkgs/pull/247401#issuecomment-1666729874?)
+  38 packages built:
+
+- python310Packages.pysigma
+- python310Packages.pysigma-backend-elasticsearch
+- python310Packages.pysigma-backend-elasticsearch.dist
+- python310Packages.pysigma-backend-insightidr
+- python310Packages.pysigma-backend-insightidr.dist
+- python310Packages.pysigma-backend-opensearch
+- python310Packages.pysigma-backend-opensearch.dist
+- python310Packages.pysigma-backend-qradar
+- python310Packages.pysigma-backend-qradar.dist
+- python310Packages.pysigma-backend-splunk
+- python310Packages.pysigma-backend-splunk.dist
+- python310Packages.pysigma-pipeline-crowdstrike
+- python310Packages.pysigma-pipeline-crowdstrike.dist
+- python310Packages.pysigma-pipeline-sysmon
+- python310Packages.pysigma-pipeline-sysmon.dist
+- python310Packages.pysigma-pipeline-windows
+- python310Packages.pysigma-pipeline-windows.dist
+- python310Packages.pysigma.dist
+- python311Packages.pysigma
+- python311Packages.pysigma-backend-elasticsearch
+- python311Packages.pysigma-backend-elasticsearch.dist
+- python311Packages.pysigma-backend-insightidr
+- python311Packages.pysigma-backend-insightidr.dist
+- python311Packages.pysigma-backend-opensearch
+- python311Packages.pysigma-backend-opensearch.dist
+- python311Packages.pysigma-backend-qradar
+- python311Packages.pysigma-backend-qradar.dist
+- python311Packages.pysigma-backend-splunk
+- python311Packages.pysigma-backend-splunk.dist
+- python311Packages.pysigma-pipeline-crowdstrike
+- python311Packages.pysigma-pipeline-crowdstrike.dist
+- python311Packages.pysigma-pipeline-sysmon
+- python311Packages.pysigma-pipeline-sysmon.dist
+- python311Packages.pysigma-pipeline-windows
+- python311Packages.pysigma-pipeline-windows.dist
+- python311Packages.pysigma.dist
+- sigma-cli
+- sigma-cli.dist
