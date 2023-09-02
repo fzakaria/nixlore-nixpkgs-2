@@ -1,43 +1,38 @@
-From: "pio2398" <pio2398@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Different permissions for Hack-Bold.ttf in powerline-fonts and hack-font
-Date: Sat, 02 Sep 2023 09:00:05 +0000
-Message-ID: <252904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {n98-magerun, n98-magerun2}: bump, minor refactoring
+Date: Sat, 02 Sep 2023 09:00:17 +0000
+Message-ID: <252905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252904
-X-GitHub-Login: pio2398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252905
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-[ERROR]   stderr) warning: different permissions in `/nix/store/b3maavkjg6bafcypj7if0n4vinm6n5gn-powerline-fonts-unstable-2018-11-11/share/fonts/truetype/Hack-Bold.ttf' and `/nix/store/27bg3ixyvx1ggzpman0jmn47rhy4xvad-hack-font-3.003/share/fonts/truetype/Hack-Bold.ttf': 0555 <-> 0444 at /nix/store/9k6l1j74nscpjwahlqbdrv3l8gx42qq6-builder.pl line 103.
-[ERROR]   stderr) error: collision between `/nix/store/27bg3ixyvx1ggzpman0jmn47rhy4xvad-hack-font-3.003/share/fonts/truetype/Hack-Bold.ttf' and `/nix/store/b3maavkjg6bafcypj7if0n4vinm6n5gn-powerline-fonts-unstable-2018-11-11/share/fonts/truetype/Hack-Bold.ttf'
-...
-[ERROR]   stderr) error: builder for '/nix/store/d984sc7i3vqvhd5bn21y3c90s8ay8mm2-system-fonts.drv' failed with exit code 2;
-```
-From my understanding one have 444 and other 644. I am not sure which one is more valid.
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Probably just try install dejavu_fonts and hack-font.
+## Description of changes
 
-### Notify maintainers
-@dywedir  (probably this PR: https://github.com/NixOS/nixpkgs/pull/251540)
+## Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- piotrek@Pc1Nix  ~/Projects/nixos-configuration   master ±  nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.4.12, NixOS, 23.11 (Tapir), 23.11pre-git`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `""`
- - channels(piotrek): `""`
- - nixpkgs: `not found`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252904
+GitHub: https://github.com/NixOS/nixpkgs/pull/252905
+base-commit: 1f8b5a27952d16186c50b25578fdbcc540abe1d2
