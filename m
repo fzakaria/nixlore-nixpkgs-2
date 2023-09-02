@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xmedcon : proposals for nix systems without gnome
-Date: Sat, 02 Sep 2023 04:22:22 +0000
-Message-ID: <250800.closed.1693628542@nixpkgs.nixlore.dev>
-In-Reply-To: <250800@nixpkgs.nixlore.dev>
-References: <250800@nixpkgs.nixlore.dev>
+Subject: Re: Quickemu - Unable to Start/Install MacOS Virtual Machine
+Date: Sat, 02 Sep 2023 07:14:22 +0000
+Message-ID: <250849.c1703742936@nixpkgs.nixlore.dev>
+In-Reply-To: <250849@nixpkgs.nixlore.dev>
+References: <250849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250800
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250849#issuecomment-1703742936
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This has been fixed in latest LTS kernel (6.1.49)
