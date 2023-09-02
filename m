@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredwg: 0.12.5 -> 0.12.5.6248
-Date: Sat, 02 Sep 2023 10:30:14 +0000
-Message-ID: <251960.c1703792269@nixpkgs.nixlore.dev>
-In-Reply-To: <251960@nixpkgs.nixlore.dev>
-References: <251960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] echidna: fix build due to brick-1.9
+Date: Sat, 02 Sep 2023 10:44:38 +0000
+Message-ID: <251919.c1703794878@nixpkgs.nixlore.dev>
+In-Reply-To: <251919@nixpkgs.nixlore.dev>
+References: <251919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251960#issuecomment-1703792269
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251919#issuecomment-1703794878
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These releases come out nightly, so they're always going to be "out of date".
+changed base to haskell-updates @cdepillabout
