@@ -1,27 +1,17 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.heudiconv: patch out versioningit build dependency
-Date: Sat, 02 Sep 2023 16:45:42 +0000
-Message-ID: <252264.rc1313903242@nixpkgs.nixlore.dev>
-In-Reply-To: <252264.rc1310097410@nixpkgs.nixlore.dev>
-References: <252264@nixpkgs.nixlore.dev> <252264.rc1310097410@nixpkgs.nixlore.dev>
+Date: Sat, 02 Sep 2023 16:45:53 +0000
+Message-ID: <252264.r1608343848@nixpkgs.nixlore.dev>
+In-Reply-To: <252264@nixpkgs.nixlore.dev>
+References: <252264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252264#discussion_r1313903242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252264#pullrequestreview-1608343848
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/heudiconv/default.nix b/pkgs/development/python-modules/heudiconv/default.nix
-> @@ -23,9 +25,19 @@ buildPythonPackage rec {
-> [...]
->      inherit pname version;
-> -    sha256 = "sha256-UUBRC6RToj4XVbJnxG+EKdue4NVpTAW31RNm9ieF1lU=";
-> +    hash = "sha256-UUBRC6RToj4XVbJnxG+EKdue4NVpTAW31RNm9ieF1lU=";
->    };
->  
-> +  postPatch = ''
-> +    # the package builds without versioningit
-> +    sed -i '/versioningit ~=/d' pyproject.toml
+Approved.
 
-Ah I see, tbh I don't know and guess this is fine then.
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
