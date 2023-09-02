@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Kernel updates for 2023-09-02
-Date: Sat, 02 Sep 2023 08:47:55 +0000
-Message-ID: <252898.c1703767784@nixpkgs.nixlore.dev>
-In-Reply-To: <252898@nixpkgs.nixlore.dev>
-References: <252898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xcffib: 1.2.0 -> 1.5.0
+Date: Sat, 02 Sep 2023 08:48:31 +0000
+Message-ID: <252901.c1703767903@nixpkgs.nixlore.dev>
+In-Reply-To: <252901@nixpkgs.nixlore.dev>
+References: <252901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252898#issuecomment-1703767784
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252901#issuecomment-1703767903
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Run-tested 6.5.1 on the usual hardware.
+`qtile` is already failing but requires `xcffib` > 1.4 to be fixed.
