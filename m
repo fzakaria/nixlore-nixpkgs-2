@@ -1,15 +1,27 @@
-From: "farnoy" <farnoy@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM not loading /etc/sddm.conf
-Date: Sat, 02 Sep 2023 20:16:04 +0000
-Message-ID: <252577.closed.1693685764@nixpkgs.nixlore.dev>
-In-Reply-To: <252577@nixpkgs.nixlore.dev>
-References: <252577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dorion: init at 1.0.1
+Date: Sat, 02 Sep 2023 20:25:10 +0000
+Message-ID: <252627.rc1313977882@nixpkgs.nixlore.dev>
+In-Reply-To: <252627.rc1313963611@nixpkgs.nixlore.dev>
+References: <252627@nixpkgs.nixlore.dev> <252627.rc1313963611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252577
-X-GitHub-Login: farnoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252627#discussion_r1313977882
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/networking/instant-messengers/dorion/default.nix b/pkgs/applications/networking/instant-messengers/dorion/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    mv usr/{bin,lib} $out/usr/lib/dorion/data/usr
+> +    ln -s $out/usr/lib/dorion/data/usr/bin/dorion $out/bin/dorion
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Tiny alternative Discord client with a smaller footprint, themes and plugins, multi-profile, and more!";
+> +    homepage = "https://github.com/SpikeHD/Dorion";
+> +    maintainers = with maintainers; [knarkzel nyanbinary];
+
+I helped during packaging as well
