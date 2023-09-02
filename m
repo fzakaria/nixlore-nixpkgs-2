@@ -1,58 +1,88 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python310Packages.torch-geometric: init at 2.3.1
-Date: Sat, 02 Sep 2023 03:41:59 +0000
-Message-ID: <252880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] parallel-hashmap: init at 1.3.11
+Date: Sat, 02 Sep 2023 03:42:00 +0000
+Message-ID: <252880.patch.02601f61b943@nixpkgs.nixlore.dev>
+In-Reply-To: <252880@nixpkgs.nixlore.dev>
+References: <252880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252880/commits/02601f61b943b53937213b7bcc3f4ac2f8c87c12
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- torch-geometric
-PyG (PyTorch Geometric) is a library built upon [PyTorch](https://pytorch.org/) to easily write and train Graph Neural Networks (GNNs) for a wide range of applications related to structured data.
-https://github.com/pyg-team/pytorch_geometric
-
-- torch-scatter
-PyTorch Extension Library of Optimized Scatter Operations
-https://github.com/rusty1s/pytorch_scatter
-
-- torch-sparse
-PyTorch Extension Library of Optimized Autograd Sparse Matrix Operations
-https://github.com/rusty1s/pytorch_sparse
-
-- torch-cluster
-PyTorch Extension Library of Optimized Graph Cluster Algorithms
-https://github.com/rusty1s/pytorch_cluster
-
-- torch-spline-conv
-Implementation of the Spline-Based Convolution Operator of SplineCNN in PyTorch
-https://github.com/rusty1s/pytorch_spline_conv
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252880
-base-commit: 90aed2409d9b33ecdb86c4799a7554c30a695f8a
+ .../libraries/parallel-hashmap/default.nix    | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/libraries/parallel-hashmap/default.nix
+
+diff --git a/pkgs/development/libraries/parallel-hashmap/default.nix b/pkgs/development/libraries/parallel-hashmap/default.nix
+new file mode 100644
+index 0000000000000..d422ab1d45099
+--- /dev/null
++++ b/pkgs/development/libraries/parallel-hashmap/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, gtest
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "parallel-hashmap";
++  version = "1.3.11";
++
++  src = fetchFromGitHub {
++    owner = "greg7mdp";
++    repo = "parallel-hashmap";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-NxQL+VtWsXwFFcGq6jgn1NQswNveXH5JPyn3STX60oU=";
++  };
++
++  postPatch = ''
++    # don't download googletest, but build it from source
++    # https://github.com/greg7mdp/parallel-hashmap/blob/be6a2c79857c9ea76760ca6ce782e1609713428e/CMakeLists.txt#L98
++    substituteInPlace CMakeLists.txt \
++      --replace "include(cmake/DownloadGTest.cmake)" "add_subdirectory(${gtest.src} ./googletest-build EXCLUDE_FROM_ALL)"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  cmakeFlags = [
++    "-DPHMAP_BUILD_TESTS=${if finalAttrs.doCheck then "ON" else "OFF"}"
++    "-DPHMAP_BUILD_EXAMPLES=OFF"
++  ];
++
++  nativeCheckInputs = [
++    gtest
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A family of header-only, very fast and memory-friendly hashmap and btree containers";
++    homepage = "https://github.com/greg7mdp/parallel-hashmap";
++    changelog = "https://github.com/greg7mdp/parallel-hashmap/releases/tag/${finalAttrs.src.rev}";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ natsukium ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af37e4eb4fee2..aadc9cd3d9ea3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24566,6 +24566,8 @@ with pkgs;
+ 
+   paperkey = callPackage ../tools/security/paperkey { };
+ 
++  parallel-hashmap = callPackage ../development/libraries/parallel-hashmap { };
++
+   parsero = callPackage ../tools/security/parsero { };
+ 
+   pcaudiolib = callPackage ../development/libraries/pcaudiolib { };
