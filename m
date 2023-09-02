@@ -1,15 +1,24 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: init at 0.5.2
-Date: Sat, 02 Sep 2023 19:59:12 +0000
-Message-ID: <252989.c1703925441@nixpkgs.nixlore.dev>
-In-Reply-To: <252989@nixpkgs.nixlore.dev>
-References: <252989@nixpkgs.nixlore.dev>
+Subject: Package request: Salmon
+Date: Sat, 02 Sep 2023 20:03:06 +0000
+Message-ID: <252992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252989#issuecomment-1703925441
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252992
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched to draft, realized the app is running under XWayland so investigating native support for Wayland
+
+Salmon is a bioinformatics tool to produce a highly accurate, transcript level quantification estimates from short-read RNA-seq data.
+It's mostly written in C++. There's a similar tool already in nixpkgs (Kallisto), but they both have a few unique features, so packaging Salmon is still useful. It's also quite a popular tool.
+
+
+* homepage URL: https://salmon.readthedocs.io/en/latest/index.html
+* source URL: https://github.com/COMBINE-lab/salmon
+* license: GLP v3.0
+* platforms: linux, others?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/252992
