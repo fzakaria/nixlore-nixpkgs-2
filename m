@@ -1,38 +1,91 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {n98-magerun, n98-magerun2}: bump, minor refactoring
-Date: Sat, 02 Sep 2023 09:00:17 +0000
-Message-ID: <252905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] n98-magerun: update `src` and minor refactor
+Date: Sat, 02 Sep 2023 09:00:18 +0000
+Message-ID: <252905.patch.4a97379a91be@nixpkgs.nixlore.dev>
+In-Reply-To: <252905@nixpkgs.nixlore.dev>
+References: <252905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252905/commits/4a97379a91bed37e16316084291444366945e44a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252905
-base-commit: 1f8b5a27952d16186c50b25578fdbcc540abe1d2
+ .../tools/misc/n98-magerun/default.nix        | 51 +++++++++++--------
+ 1 file changed, 29 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/n98-magerun/default.nix b/pkgs/development/tools/misc/n98-magerun/default.nix
+index 9b3fb21602cce..1bddef5a038ed 100644
+--- a/pkgs/development/tools/misc/n98-magerun/default.nix
++++ b/pkgs/development/tools/misc/n98-magerun/default.nix
+@@ -1,39 +1,46 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, unzip, lib, php81 }:
++{
++  stdenv
++, fetchurl
++, makeBinaryWrapper
++, php
++, lib
++, unzip
++}:
+ 
+-let
++stdenv.mkDerivation (finalAttrs: {
+   pname = "n98-magerun";
+   version = "2.3.0";
+-in
+-stdenv.mkDerivation {
+-  inherit pname version;
+-
+-  src = fetchFromGitHub {
+-    owner = "netz98";
+-    repo = "n98-magerun1-dist";
+-    rev = version;
+-    sha256 = "sha256-T7wQmEEYMG0J6+9nRt+tiMuihjnjjQ7UWy1C0vKoQY4=";
++
++  src = fetchurl {
++    url = "https://github.com/netz98/n98-magerun/releases/download/${finalAttrs.version}/n98-magerun-${finalAttrs.version}.phar";
++    hash = "sha256-s+Cdr8zU3VBaBzxOh4nXjqPe+JPPxHWiFOEVS/86qOQ=";
+   };
+ 
+   dontUnpack = true;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p $out/bin
+-    install -D $src/n98-magerun $out/libexec/n98-magerun/n98-magerun-${version}.phar
+-    makeWrapper ${php81}/bin/php $out/bin/n98-magerun \
+-      --add-flags "$out/libexec/n98-magerun/n98-magerun-${version}.phar" \
++
++    mkdir -p $out/bin $out/libexec/n98-magerun
++
++    install -D $src $out/libexec/n98-magerun/n98-magerun.phar
++    makeWrapper ${php}/bin/php $out/bin/n98-magerun \
++      --add-flags "$out/libexec/n98-magerun/n98-magerun.phar" \
+       --prefix PATH : ${lib.makeBinPath [ unzip ]}
++
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    broken = true; # Not compatible with PHP 8.1, see https://github.com/netz98/n98-magerun/issues/1275
++    changelog = "https://magerun.net/category/magerun/";
+     description = "The swiss army knife for Magento1/OpenMage developers";
+-    license = licenses.mit;
+     homepage = "https://magerun.net/";
+-    changelog = "https://magerun.net/category/magerun/";
+-    maintainers = teams.php.members;
+-    broken = true; # Not compatible with PHP 8.1, see https://github.com/netz98/n98-magerun/issues/1275
++    license = lib.licenses.mit;
++    maintainers = lib.teams.php.members;
+   };
+-}
++})
