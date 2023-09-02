@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: build on LLVM 14
-Date: Fri, 01 Sep 2023 23:39:30 +0000
-Message-ID: <252244.c1703524731@nixpkgs.nixlore.dev>
-In-Reply-To: <252244@nixpkgs.nixlore.dev>
-References: <252244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.27.4 -> 1.28.1
+Date: Sat, 02 Sep 2023 00:45:40 +0000
+Message-ID: <252229.merged.1693615540@nixpkgs.nixlore.dev>
+In-Reply-To: <252229@nixpkgs.nixlore.dev>
+References: <252229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252244#issuecomment-1703524731
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252229
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is a bit because of the dark magic of splicing.
-
-https://github.com/NixOS/nixpkgs/issues/227327
+Merged into master as 5004fe246c452e4b548ba11f7cf4b086eea97c26.
