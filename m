@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bililiverecorder: 2.6.3 -> 2.8.2
-Date: Sat, 02 Sep 2023 13:24:33 +0000
-Message-ID: <252879.merged.1693661073@nixpkgs.nixlore.dev>
-In-Reply-To: <252879@nixpkgs.nixlore.dev>
-References: <252879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi: 0.1.3 -> 0.1.4
+Date: Sat, 02 Sep 2023 13:25:39 +0000
+Message-ID: <252921.merged.1693661139@nixpkgs.nixlore.dev>
+In-Reply-To: <252921@nixpkgs.nixlore.dev>
+References: <252921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252879
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252921
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4018e18174419fa97e634fe64e6035811b46d106.
+Merged into master as 3f16d5922e29faa09f9959ef670a08a46429a38c.
