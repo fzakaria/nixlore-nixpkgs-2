@@ -1,40 +1,43 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.panel: 0.14.4 -> 1.2.2
-Date: Sat, 02 Sep 2023 20:33:03 +0000
-Message-ID: <252993.patch.611255fd6edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.livelossplot: 0.5.4 -> 0.5.5
+Date: Sat, 02 Sep 2023 20:33:04 +0000
+Message-ID: <252993.patch.f5839272e7a6@nixpkgs.nixlore.dev>
 In-Reply-To: <252993@nixpkgs.nixlore.dev>
 References: <252993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252993/commits/611255fd6edb68774d43a2ac182e26dd91bd85e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252993/commits/f5839272e7a64bc5d6c68c5d999047b615cf394e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/panel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/livelossplot/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/panel/default.nix b/pkgs/development/python-modules/panel/default.nix
-index 0af1060b5d00f..3df9474d37808 100644
---- a/pkgs/development/python-modules/panel/default.nix
-+++ b/pkgs/development/python-modules/panel/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/livelossplot/default.nix b/pkgs/development/python-modules/livelossplot/default.nix
+index 74047e657dd15..dd7a19c22484f 100644
+--- a/pkgs/development/python-modules/livelossplot/default.nix
++++ b/pkgs/development/python-modules/livelossplot/default.nix
+@@ -13,18 +13,15 @@
  
  buildPythonPackage rec {
-   pname = "panel";
--  version = "0.14.4";
-+  version = "1.2.2";
+   pname = "livelossplot";
+-  version = "0.5.4";
++  version = "0.5.5";
  
-   format = "wheel";
+   disabled = pythonOlder "3.6";
  
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   # tries to fetch even more artifacts
-   src = fetchPypi {
-     inherit pname version format;
--    hash = "sha256-3U/PL8cnbNPw3xEM56YZesQEDXTE79yMCSsjdxwfUU0=";
-+    hash = "sha256-RMRjxcUp6MTs001wdNfC/e6diOcgtqrSaVIOSQfPgTs=";
+-  # version number in source is wrong in this release
+-  postPatch = ''substituteInPlace ${pname}/version.py --replace "0.5.3" "0.5.4"'';
+-
+   src = fetchFromGitHub {
+     owner  = "stared";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "IV6YAidoqVoKvpy+LNNHTPpobiDoGX59bHqJcBtaydk=";
++    sha256 = "sha256-YU8vX4SubI6txmC/i5fOjcvWfuDFm8+SPmie8Eb1qRs=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [ bokeh ipython matplotlib numpy ];
