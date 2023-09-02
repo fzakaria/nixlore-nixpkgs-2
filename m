@@ -1,25 +1,27 @@
-From: "bobblkabb" <bobblkabb@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gBar
-Date: Sat, 02 Sep 2023 09:05:51 +0000
-Message-ID: <252906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gns3-server: init
+Date: Sat, 02 Sep 2023 09:08:01 +0000
+Message-ID: <252790.rc1313788462@nixpkgs.nixlore.dev>
+In-Reply-To: <252790.rc1313590486@nixpkgs.nixlore.dev>
+References: <252790@nixpkgs.nixlore.dev> <252790.rc1313590486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252906
-X-GitHub-Login: bobblkabb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252790#discussion_r1313788462
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-wayland status bar + widgets in gtk3
+> diff --git a/nixos/modules/services/networking/gns3.nix b/nixos/modules/services/networking/gns3.nix
+> @@ -0,0 +1,261 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +let
+> +  cfg = config.services.gns3;
+> +
+> +  configFile = pkgs.writeText "gns3-server.conf" ''
 
-Faster than eww and more shiny than waybar - with hyprland workspace support.
+@RaitoBezarius Hello. Thanks for the review!
 
-**Metadata**
-
-* source URL: https://github.com/scorpion-26/gBar
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/252906
+Good point, I didn't know about RFC42.
+I fixed this part of the code to use settings configuration block instead.
