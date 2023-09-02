@@ -1,27 +1,19 @@
-From: "sir4ur0n" <sir4ur0n@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] code-maat: init at 1.0.3
-Date: Sat, 02 Sep 2023 10:49:07 +0000
-Message-ID: <208350.rc1313805013@nixpkgs.nixlore.dev>
-In-Reply-To: <208350.rc1313798699@nixpkgs.nixlore.dev>
-References: <208350@nixpkgs.nixlore.dev> <208350.rc1313798699@nixpkgs.nixlore.dev>
+Date: Sat, 02 Sep 2023 10:58:50 +0000
+Message-ID: <208350.r1608056455@nixpkgs.nixlore.dev>
+In-Reply-To: <208350@nixpkgs.nixlore.dev>
+References: <208350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208350#discussion_r1313805013
-X-GitHub-Login: sir4ur0n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/208350#pullrequestreview-1608056455
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/code-maat/default.nix b/pkgs/development/tools/code-maat/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://github.com/adamtornhill/code-maat/releases/download/v${finalAttrs.version}/code-maat-${finalAttrs.version}-standalone.jar";
-> +    hash = "sha256-cAaGX9BX27Z2GN583YmhagWsBIygVc0ZDkzbspM9OJw=";
-> +  };
-> +
-> +  dontUnpack = true;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
+Approved.
 
-Done
+Thanks for implementing the changes, LGTM now.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
