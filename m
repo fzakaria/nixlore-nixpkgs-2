@@ -1,31 +1,40 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support for building sd-image with a FS other than Ext4
-Date: Sat, 02 Sep 2023 20:33:39 +0000
-Message-ID: <252868.c1703935206@nixpkgs.nixlore.dev>
-In-Reply-To: <252868@nixpkgs.nixlore.dev>
-References: <252868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] _7zz: 22.01 -> 23.01
+Date: Sat, 02 Sep 2023 20:47:44 +0000
+Message-ID: <252994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252868#issuecomment-1703935206
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252994
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, and welcome! :wave: 
+## Description of changes
 
-So first of all, your issue...
+Backport of #249665
 
-... well done! Everything explained as needed, understandable, no problem here.
+## Things done
 
-By the way, in my opinion filing a new issue in case of doubt that any other definitely apply is not a problem. You're making it easier to close any other issue if it ends-up not being exactly the same.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-* * *
-
-Now, about the image building. This is a long-standing issue, which has had some discussions happen around it in different avenues, and the general consensus at this point in time is that adding any more is a bad idea due to how they create *de facto* public APIs that people rely on, even if they never were intended to be.
-
-Now, don't let yourself be discouraged *for your own usage*. **You can** edit the repo, make yourself an f2fs image, and it should work even when it references an upstream Nixpkgs commit without your generator ***because the generation derivation is not used by the final system***. So here, thankfully, you can eat your cake and have it too. Add an f2fs builder in your fork, generate your image, and as long as it works, no one is the wiser about whether or not it was generated or hand-crafted.
-
-See also #23052 for the earliest (that I  know of) overall issue about that.
-
-See also #42242 for another discussion especially about f2fs, and a previous PR in #106031.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252994
+base-commit: 5601118d39ca9105f8e7b39d4c221d3388c0419d
