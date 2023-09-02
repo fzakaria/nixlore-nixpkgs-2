@@ -1,27 +1,30 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] n98-magerun: update `src` and minor refactor
-Date: Sat, 02 Sep 2023 09:00:18 +0000
-Message-ID: <252905.patch.4a97379a91be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] n98-magerun2: 6.1.1 -> 7.1.0
+Date: Sat, 02 Sep 2023 09:00:19 +0000
+Message-ID: <252905.patch.79ffe616fad3@nixpkgs.nixlore.dev>
 In-Reply-To: <252905@nixpkgs.nixlore.dev>
 References: <252905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252905/commits/4a97379a91bed37e16316084291444366945e44a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252905/commits/79ffe616fad39888e807d324133454c10ced6429
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also:
+- update `src` and minor refactor
+- Context: https://github.com/netz98/n98-magerun2/pull/1281
 ---
- .../tools/misc/n98-magerun/default.nix        | 51 +++++++++++--------
- 1 file changed, 29 insertions(+), 22 deletions(-)
+ .../tools/misc/n98-magerun2/default.nix       | 49 +++++++++++--------
+ 1 file changed, 28 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/n98-magerun/default.nix b/pkgs/development/tools/misc/n98-magerun/default.nix
-index 9b3fb21602cce..1bddef5a038ed 100644
---- a/pkgs/development/tools/misc/n98-magerun/default.nix
-+++ b/pkgs/development/tools/misc/n98-magerun/default.nix
-@@ -1,39 +1,46 @@
--{ stdenv, fetchFromGitHub, makeWrapper, unzip, lib, php81 }:
+diff --git a/pkgs/development/tools/misc/n98-magerun2/default.nix b/pkgs/development/tools/misc/n98-magerun2/default.nix
+index d9c138281ed41..80ffef00444fc 100644
+--- a/pkgs/development/tools/misc/n98-magerun2/default.nix
++++ b/pkgs/development/tools/misc/n98-magerun2/default.nix
+@@ -1,38 +1,45 @@
+-{ stdenv, fetchFromGitHub, makeWrapper, unzip, lib, php }:
 +{
 +  stdenv
 +, fetchurl
@@ -33,21 +36,22 @@ index 9b3fb21602cce..1bddef5a038ed 100644
  
 -let
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "n98-magerun";
-   version = "2.3.0";
+   pname = "n98-magerun2";
+-  version = "6.1.1";
 -in
 -stdenv.mkDerivation {
 -  inherit pname version;
 -
 -  src = fetchFromGitHub {
 -    owner = "netz98";
--    repo = "n98-magerun1-dist";
+-    repo = "n98-magerun2-dist";
 -    rev = version;
--    sha256 = "sha256-T7wQmEEYMG0J6+9nRt+tiMuihjnjjQ7UWy1C0vKoQY4=";
+-    sha256 = "sha256-D2U1kLG6sOpBHDzNQ/LbiFUknvFhK+rkOPgWvW0pNmY=";
++  version = "7.1.0";
 +
 +  src = fetchurl {
-+    url = "https://github.com/netz98/n98-magerun/releases/download/${finalAttrs.version}/n98-magerun-${finalAttrs.version}.phar";
-+    hash = "sha256-s+Cdr8zU3VBaBzxOh4nXjqPe+JPPxHWiFOEVS/86qOQ=";
++    url = "https://github.com/netz98/n98-magerun2/releases/download/${finalAttrs.version}/n98-magerun2.phar";
++    hash = "sha256-DE5q1zoWZ4gJSs5JM5cr157oh5ufD1gaNt9X9vtuW/c=";
    };
  
    dontUnpack = true;
@@ -60,15 +64,14 @@ index 9b3fb21602cce..1bddef5a038ed 100644
    installPhase = ''
      runHook preInstall
 -    mkdir -p $out/bin
--    install -D $src/n98-magerun $out/libexec/n98-magerun/n98-magerun-${version}.phar
--    makeWrapper ${php81}/bin/php $out/bin/n98-magerun \
--      --add-flags "$out/libexec/n98-magerun/n98-magerun-${version}.phar" \
+-    install -D $src/n98-magerun2 $out/libexec/n98-magerun2/n98-magerun2-${version}.phar
 +
-+    mkdir -p $out/bin $out/libexec/n98-magerun
++    mkdir -p $out/bin $out/libexec/n98-magerun2
 +
-+    install -D $src $out/libexec/n98-magerun/n98-magerun.phar
-+    makeWrapper ${php}/bin/php $out/bin/n98-magerun \
-+      --add-flags "$out/libexec/n98-magerun/n98-magerun.phar" \
++    install -D $src $out/libexec/n98-magerun2/n98-magerun2.phar
+     makeWrapper ${php}/bin/php $out/bin/n98-magerun2 \
+-      --add-flags "$out/libexec/n98-magerun2/n98-magerun2-${version}.phar" \
++      --add-flags "$out/libexec/n98-magerun2/n98-magerun2.phar" \
        --prefix PATH : ${lib.makeBinPath [ unzip ]}
 +
      runHook postInstall
@@ -76,14 +79,12 @@ index 9b3fb21602cce..1bddef5a038ed 100644
  
 -  meta = with lib; {
 +  meta = {
-+    broken = true; # Not compatible with PHP 8.1, see https://github.com/netz98/n98-magerun/issues/1275
 +    changelog = "https://magerun.net/category/magerun/";
-     description = "The swiss army knife for Magento1/OpenMage developers";
+     description = "The swiss army knife for Magento2 developers";
 -    license = licenses.mit;
      homepage = "https://magerun.net/";
 -    changelog = "https://magerun.net/category/magerun/";
 -    maintainers = teams.php.members;
--    broken = true; # Not compatible with PHP 8.1, see https://github.com/netz98/n98-magerun/issues/1275
 +    license = lib.licenses.mit;
 +    maintainers = lib.teams.php.members;
    };
