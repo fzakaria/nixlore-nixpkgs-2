@@ -1,17 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] garage: 0.8.2 -> 0.8.3
-Date: Sat, 02 Sep 2023 14:47:53 +0000
-Message-ID: <252142.c1703854747@nixpkgs.nixlore.dev>
-In-Reply-To: <252142@nixpkgs.nixlore.dev>
-References: <252142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.heudiconv: patch out versioningit build dependency
+Date: Sat, 02 Sep 2023 16:45:42 +0000
+Message-ID: <252264.rc1313903242@nixpkgs.nixlore.dev>
+In-Reply-To: <252264.rc1310097410@nixpkgs.nixlore.dev>
+References: <252264@nixpkgs.nixlore.dev> <252264.rc1310097410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252142#issuecomment-1703854747
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252264#discussion_r1313903242
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hydra.nixos.org managed to build garage `0.8.3` on `x86_64-darwin` as well, so all good
+> diff --git a/pkgs/development/python-modules/heudiconv/default.nix b/pkgs/development/python-modules/heudiconv/default.nix
+> @@ -23,9 +25,19 @@ buildPythonPackage rec {
+> [...]
+>      inherit pname version;
+> -    sha256 = "sha256-UUBRC6RToj4XVbJnxG+EKdue4NVpTAW31RNm9ieF1lU=";
+> +    hash = "sha256-UUBRC6RToj4XVbJnxG+EKdue4NVpTAW31RNm9ieF1lU=";
+>    };
+>  
+> +  postPatch = ''
+> +    # the package builds without versioningit
+> +    sed -i '/versioningit ~=/d' pyproject.toml
 
-https://hydra.nixos.org/build/233596067
+Ah I see, tbh I don't know and guess this is fine then.
