@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr_3: 3.1.10 -> 3.1.11
-Date: Sat, 02 Sep 2023 19:19:41 +0000
-Message-ID: <252263.merged.1693682381@nixpkgs.nixlore.dev>
-In-Reply-To: <252263@nixpkgs.nixlore.dev>
-References: <252263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yambar-hyprland-wses: init at 0.1.0
+Date: Sat, 02 Sep 2023 20:27:45 +0000
+Message-ID: <252319.r1608375430@nixpkgs.nixlore.dev>
+In-Reply-To: <252319@nixpkgs.nixlore.dev>
+References: <252319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252263
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252319#pullrequestreview-1608375430
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2421ceb377caa3cda31f80e7057ebbf8fcbc17ab.
+Approved.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
