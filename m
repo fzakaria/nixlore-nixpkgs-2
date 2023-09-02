@@ -1,51 +1,33 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_testing: 6.4-rc7 -> 6.5-rc2
-Date: Sat, 02 Sep 2023 05:58:40 +0000
-Message-ID: <252883.patch.929ce3264682@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_testing: 6.5-rc2 -> 6.5-rc3
+Date: Sat, 02 Sep 2023 05:58:41 +0000
+Message-ID: <252883.patch.9d41f0f5dce3@nixpkgs.nixlore.dev>
 In-Reply-To: <252883@nixpkgs.nixlore.dev>
 References: <252883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252883/commits/929ce3264682c52200dceb09a86cf64f31b131d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252883/commits/9d41f0f5dce36b1e736f45e42a778c350822b000
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`VIDEO_STK1160_COMMON` was removed in
- 7f7ac101236bd020681f122089b611eca8e507ac ("media: stk1160: Simplify the build config definition").
-
-This is now guarded for newer kernels.
-
-(cherry picked from commit e881a9cb1a9c172ee1a83268ca31072e83cfa814)
+https://lwn.net/Articles/939013/
+(cherry picked from commit 7fae0116199ee909c0f877619edd91f9bd32d9a3)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
  pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 44997740aea38..96dae8781a93a 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -671,7 +671,7 @@ let
-       MEDIA_PCI_SUPPORT        = yes;
-       MEDIA_USB_SUPPORT        = yes;
-       MEDIA_ANALOG_TV_SUPPORT  = yes;
--      VIDEO_STK1160_COMMON     = module;
-+      VIDEO_STK1160_COMMON     = whenOlder "6.5" module;
-     };
- 
-     "9p" = {
 diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 4e1c34d6ae4bd..28c056092ff86 100644
+index 28c056092ff86..0851a72e010d9 100644
 --- a/pkgs/os-specific/linux/kernel/linux-testing.nix
 +++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "6.4-rc7";
-+  version = "6.5-rc2";
+-  version = "6.5-rc2";
++  version = "6.5-rc3";
    extraMeta.branch = lib.versions.majorMinor version;
  
    # modDirVersion needs to be x.y.z, will always add .0
@@ -53,8 +35,8 @@ index 4e1c34d6ae4bd..28c056092ff86 100644
  
    src = fetchzip {
      url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    hash = "sha256-UDhLrKe8yMvmWbS19Xt1G3SQpAUWyKrfV3v1MJ5Vep8=";
-+    hash = "sha256-QP7xCXl4tNppEH9Rso64n9GJ/SBGDtjA8d1TghTtKfA=";
+-    hash = "sha256-QP7xCXl4tNppEH9Rso64n9GJ/SBGDtjA8d1TghTtKfA=";
++    hash = "sha256-z4y4eNkY458rxebey3eCG0CUDLJP9oQETVlH8Av3Lhs=";
    };
  
    # Should the testing kernels ever be built on Hydra?
