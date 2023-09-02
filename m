@@ -1,102 +1,38 @@
-From: "Egor Lappo" <elappo@stanford.edu>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raxml-ng: init at 1.2.0
-Date: Sat, 02 Sep 2023 01:57:59 +0000
-Message-ID: <252870.patch.63eff29c3ab6@nixpkgs.nixlore.dev>
-In-Reply-To: <252870@nixpkgs.nixlore.dev>
-References: <252870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cordless: use sri hash
+Date: Sat, 02 Sep 2023 02:06:32 +0000
+Message-ID: <252871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252870/commits/63eff29c3ab6240134b4d1a08baa58a72b788d49
-X-GitHub-Login: EgorLappo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252871
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 +++
- .../science/biology/raxml-ng/default.nix      | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/science/biology/raxml-ng/default.nix
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 79cca0e7b0907..a429955f6d255 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4815,6 +4815,12 @@
-     githubId = 1148549;
-     name = "Eelco Dolstra";
-   };
-+  egorlappo = {
-+    email = "egor.lappo.512@gmail.com";
-+    github = "egorlappo";
-+    githubId = 38843345;
-+    name = "Egor Lappo";
-+  };
-   ehegnes = {
-     email = "eric.hegnes@gmail.com";
-     github = "ehegnes";
-diff --git a/pkgs/applications/science/biology/raxml-ng/default.nix b/pkgs/applications/science/biology/raxml-ng/default.nix
-new file mode 100644
-index 0000000000000..fcc0d58564fbf
---- /dev/null
-+++ b/pkgs/applications/science/biology/raxml-ng/default.nix
-@@ -0,0 +1,45 @@
-+{ lib, 
-+  stdenv, 
-+  fetchgit,
-+  cmake, 
-+  bison, 
-+  flex, 
-+  gmp
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "RAxML-NG";
-+  version = "1.2.0";
-+
-+  src = fetchgit {
-+    url = "https://github.com/amkozlov/raxml-ng.git"; 
-+    rev = version;
-+    hash = "sha256-JoVtX4RjMw3ON9iFUzAcJqXj2LD8V3sFZTPZfOIG0iQ=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  buildInputs = [bison flex gmp ];
-+
-+  configurePhase = ''
-+    mkdir build && cd build
-+    cmake ..
-+  '';
-+
-+  buildPhase = ''
-+    make
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv bin/raxml-ng $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    description = "A phylogenetic tree inference tool which uses maximum-likelihood (ML) optimality criterion.";
-+    license = licenses.gpl3;
-+    homepage = "https://github.com/amkozlov/raxml-ng";
-+    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-+    maintainers = [ maintainers.egorlappo ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8453e42e0066f..a378e3aa909f7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39253,6 +39253,8 @@ with pkgs;
- 
-   raxml-mpi = raxml.override { useMpi = true; };
- 
-+  raxml-ng = callPackage ../applications/science/biology/raxml-ng { };
-+
-   sambamba = callPackage ../applications/science/biology/sambamba { };
- 
-   samblaster = callPackage ../applications/science/biology/samblaster { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/252871
+base-commit: f31b3c65e025890f21db9b317ac84edc33d0112f
