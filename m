@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "linuxissuper" <linuxissuper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sirikali: init at 1.5.1
-Date: Sat, 02 Sep 2023 08:15:41 +0000
-Message-ID: <237080.r1608023280@nixpkgs.nixlore.dev>
-In-Reply-To: <237080@nixpkgs.nixlore.dev>
-References: <237080@nixpkgs.nixlore.dev>
+Date: Sat, 02 Sep 2023 12:14:41 +0000
+Message-ID: <237080.rc1313817962@nixpkgs.nixlore.dev>
+In-Reply-To: <237080.rc1313777193@nixpkgs.nixlore.dev>
+References: <237080@nixpkgs.nixlore.dev> <237080.rc1313777193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237080#pullrequestreview-1608023280
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237080#discussion_r1313817962
+X-GitHub-Login: linuxissuper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/security/sirikali/default.nix b/pkgs/tools/security/sirikali/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A Qt/C++ GUI front end to sshfs, ecryptfs-simple, cryfs, gocryptfs, securefs, fscrypt and encfs";
+> +    homepage = "https://github.com/mhogomchungu/sirikali";
+> +    changelog = "https://github.com/mhogomchungu/sirikali/blob/${src.rev}/changelog";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ ];
+
+I've added myself
