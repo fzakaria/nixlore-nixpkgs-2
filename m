@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] cmark-gfm: 0.29.0.gfm.11 -> 0.29.0.gfm.12
-Date: Sat, 02 Sep 2023 15:45:46 +0000
-Message-ID: <252961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmark-gfm: 0.29.0.gfm.11 -> 0.29.0.gfm.12
+Date: Sat, 02 Sep 2023 15:45:47 +0000
+Message-ID: <252961.patch.64f60b3df792@nixpkgs.nixlore.dev>
+In-Reply-To: <252961@nixpkgs.nixlore.dev>
+References: <252961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252961/commits/64f60b3df792d70a1ec63c8a9c8c7bcf4cd9d7b4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #243932.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7e3c16938a31ebe5a51b0c9a9a05b6cc59e3686e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252961
-base-commit: a8cc11ad74f73a465cf3b50294dca5b52b89ba2f
+ pkgs/development/libraries/cmark-gfm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/cmark-gfm/default.nix b/pkgs/development/libraries/cmark-gfm/default.nix
+index 4cf7dec674f35..8c24853e4b074 100644
+--- a/pkgs/development/libraries/cmark-gfm/default.nix
++++ b/pkgs/development/libraries/cmark-gfm/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchFromGitHub, cmake }:
+ stdenv.mkDerivation rec {
+   pname = "cmark-gfm";
+-  version = "0.29.0.gfm.11";
++  version = "0.29.0.gfm.12";
+ 
+   src = fetchFromGitHub {
+     owner = "github";
+     repo = "cmark-gfm";
+     rev = version;
+-    sha256 = "sha256-2jkMJcfcOH5qYP13qS5Hutbyhhzq9WlqlkthmQoJoCM=";
++    sha256 = "sha256-C/aqoifxKWj+VXdsnNTHuAR/cFns0kGpSLstZ/6XPqU=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
