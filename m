@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2: 2.28.2 -> 2.28.3
-Date: Sat, 02 Sep 2023 12:13:30 +0000
-Message-ID: <252830.merged.1693656810@nixpkgs.nixlore.dev>
-In-Reply-To: <252830@nixpkgs.nixlore.dev>
-References: <252830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gns3-server: init
+Date: Sat, 02 Sep 2023 12:36:49 +0000
+Message-ID: <252790.rc1313822968@nixpkgs.nixlore.dev>
+In-Reply-To: <252790.rc1313590949@nixpkgs.nixlore.dev>
+References: <252790@nixpkgs.nixlore.dev> <252790.rc1313590949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252830
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252790#discussion_r1313822968
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 70b66cdfe19a72f461f5e3068a29bf94cd7fe786.
+> diff --git a/nixos/modules/services/networking/gns3.nix b/nixos/modules/services/networking/gns3.nix
+> @@ -0,0 +1,261 @@
+> [...]
+> +        user = lib.mkOption {
+> +          type = lib.types.nullOr lib.types.str;
+> +          default = null;
+> +          example = "gns3";
+> +          description = lib.mdDoc ''Username used to access the GNS3 server.'';
+> +        };
+> +
+> +        password = lib.mkOption {
+
+Fixed, used replace-secret to replace password in config file when systemd service starts.
