@@ -1,23 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.xtensor-python: 0.25.1 -> 0.26.1
-Date: Fri, 25 Aug 2023 08:37:25 +0000
-Message-ID: <225904.c1692987472@nixpkgs.nixlore.dev>
-In-Reply-To: <225904@nixpkgs.nixlore.dev>
-References: <225904@nixpkgs.nixlore.dev>
+Subject: Re: Tracking Issue: Intel MIPI/IPU6 webcam-support
+Date: Sat, 02 Sep 2023 12:32:46 +0000
+Message-ID: <225743.c1703820865@nixpkgs.nixlore.dev>
+In-Reply-To: <225743@nixpkgs.nixlore.dev>
+References: <225743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/225904#issuecomment-1692987472
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/225743#issuecomment-1703820865
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @doronbehar do you mind if I downgrade xsimd [11](https://github.com/NixOS/nixpkgs/pull/246200) to 10? Both xtensor and xtensor-python are failing for me with this message: [xtensor-stack/xtensor@`a948772`/CMakeLists.txt#L61-L75](https://github.com/xtensor-stack/xtensor/blob/a948772beafe18aa01835748ca4859cc643d7211/CMakeLists.txt#L61-L75)
-
-You can create something like:
+This seems to have regressed, maybe with the 6.5 Kernel update.
 
 ```
-xsimd10 = xsimd.overrideAttrs(old: {
-  version = "10.0";
-  src = ...
+hardware.ipu6 = {
+    enable = true;
+    platform = "ipu6ep";
 };
+```
+
+Now fails to build with:
+
+```
+/build/source/drivers/media/pci/intel/ipu6/../ipu-psys.c: In function 'ipu_psys_get_userpages':
+/build/source/drivers/media/pci/intel/ipu6/../ipu-psys.c:214:22: error: too many arguments to function 'get_user_pages'
+  214 |                 nr = get_user_pages(start & PAGE_MASK, npages,
+      |                      ^~~~~~~~~~~~~~
+In file included from /nix/store/wiwjdq2z5r01iw00836j79rama4497vg-linux-6.5-dev/lib/modules/6.5.0/source/include/linux/scatterlist.h:8,
+                 from /nix/store/wiwjdq2z5r01iw00836j79rama4497vg-linux-6.5-dev/lib/modules/6.5.0/source/include/linux/dma-buf.h:19,
+                 from /build/source/drivers/media/pci/intel/ipu6/../ipu-psys.c:7:
+/nix/store/wiwjdq2z5r01iw00836j79rama4497vg-linux-6.5-dev/lib/modules/6.5.0/source/include/linux/mm.h:2430:6: note: declared here
+ 2430 | long get_user_pages(unsigned long start, unsigned long nr_pages,
+      |      ^~~~~~~~~~~~~~
+[ 81%] Building CXX object CMakeFiles/camhal_static.dir/src/v4l2/V4l2DeviceFactory.cpp.o
+[ 82%] Building CXX object CMakeFiles/camhal_static.dir/src/v4l2/SysCall.cpp.o
+[ 83%] Building CXX object CMakeFiles/camhal_static.dir/src/v4l2/NodeInfo.cpp.o
+  LD [M]  /build/source/ljca.o
+make[5]: *** [/nix/store/wiwjdq2z5r01iw00836j79rama4497vg-linux-6.5-dev/lib/modules/6.5.0/source/scripts/Makefile.build:243: /build/source/drivers/media/pci/intel/ipu6/../ipu-psys.o] Error 1
+make[5]: *** Waiting for unfinished jobs....
+[ 84%] Building CXX object CMakeFiles/camhal_static.dir/modules/v4l2/v4l2_device.cc.o
+  LD [M]  /build/source/mei-vsc.o
+```
+
+Edit: Ah, this might be https://github.com/NixOS/nixpkgs/pull/252221. Taking a look there now.
