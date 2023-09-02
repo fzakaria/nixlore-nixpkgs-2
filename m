@@ -1,58 +1,31 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] chia: 1.7.0 -> 2.0.1
-Date: Sat, 02 Sep 2023 09:26:07 +0000
-Message-ID: <252913.patch.cbac543b07aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] bladebit: fix description
+Date: Sat, 02 Sep 2023 09:26:08 +0000
+Message-ID: <252913.patch.2de90cd98e34@nixpkgs.nixlore.dev>
 In-Reply-To: <252913@nixpkgs.nixlore.dev>
 References: <252913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252913/commits/cbac543b07aafc18e32878bc261a32bb445243d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252913/commits/2de90cd98e34f4272442bf9467449dcfc64daac7
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/chia/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/blockchains/bladebit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/blockchains/chia/default.nix b/pkgs/applications/blockchains/chia/default.nix
-index a07a0ea1e2814..698651063438c 100644
---- a/pkgs/applications/blockchains/chia/default.nix
-+++ b/pkgs/applications/blockchains/chia/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/applications/blockchains/bladebit/default.nix b/pkgs/applications/blockchains/bladebit/default.nix
+index fa7b62c5bb88a..ed781e252aa52 100644
+--- a/pkgs/applications/blockchains/bladebit/default.nix
++++ b/pkgs/applications/blockchains/bladebit/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
  
- let chia = python3Packages.buildPythonApplication rec {
-   pname = "chia";
--  version = "1.7.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "Chia-Network";
-     repo = "chia-blockchain";
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-hsh2HHpm103JfUTPwk+8zIkhVrglIP8xMovFIibn8+g=";
-+    hash = "sha256-+diKQAg3UG2GMCUOywSjA5hxn0UDbpwvL8e+GXoVHto=";
-   };
- 
-   postPatch = ''
-@@ -34,7 +34,9 @@ let chia = python3Packages.buildPythonApplication rec {
-     aiofiles
-     aiohttp
-     aiosqlite
-+    anyio
-     bitstring
-+    boto3
-     blspy
-     chiapos
-     chiavdf
-@@ -64,7 +66,7 @@ let chia = python3Packages.buildPythonApplication rec {
-     zstd
-   ];
- 
--  nativeCheckInputs = with python3Packages; [
-+  checkInputs = with python3Packages; [
-     pytestCheckHook
-   ];
- 
+   meta = with lib; {
+     homepage = "https://github.com/Chia-Network/bladebit";
+-    description = "BladeBit - Fast Chia (XCH) k32-only Plotter";
++    description = "Fast Chia (XCH) k32-only Plotter";
+     license = with licenses; [ asl20 ];
+     maintainers = teams.chia.members;
+     platforms = platforms.linux;
