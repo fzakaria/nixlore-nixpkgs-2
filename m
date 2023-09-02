@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyvesync: 2.1.9 -> 2.1.10
-Date: Sat, 02 Sep 2023 10:44:45 +0000
-Message-ID: <252908.merged.1693651485@nixpkgs.nixlore.dev>
-In-Reply-To: <252908@nixpkgs.nixlore.dev>
-References: <252908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgpt: 1.7.4 -> 1.7.5
+Date: Sat, 02 Sep 2023 10:45:42 +0000
+Message-ID: <252902.merged.1693651542@nixpkgs.nixlore.dev>
+In-Reply-To: <252902@nixpkgs.nixlore.dev>
+References: <252902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252902
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ea3f34f2290e91691b3ac824faf3c4e60de651e.
+Merged into master as d2fcb04428be1437b8d9b4e53a4eb2499ae38a59.
