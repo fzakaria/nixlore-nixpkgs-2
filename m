@@ -1,15 +1,15 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emilua: init at 0.4.3
-Date: Sat, 02 Sep 2023 21:02:36 +0000
-Message-ID: <252781.closed.1693688556@nixpkgs.nixlore.dev>
-In-Reply-To: <252781@nixpkgs.nixlore.dev>
-References: <252781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ants: 2.4.4 -> 2.5.0
+Date: Sat, 02 Sep 2023 21:04:55 +0000
+Message-ID: <252932.c1703940291@nixpkgs.nixlore.dev>
+In-Reply-To: <252932@nixpkgs.nixlore.dev>
+References: <252932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252781
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252932#issuecomment-1703940291
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See https://github.com/bcdarwin/nixpkgs/tree/update-ants (but I didn't build it yet).
