@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.castor: init at 0.8.0
-Date: Sat, 02 Sep 2023 10:09:42 +0000
-Message-ID: <252778.c1703788521@nixpkgs.nixlore.dev>
-In-Reply-To: <252778@nixpkgs.nixlore.dev>
-References: <252778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {n98-magerun, n98-magerun2}: bump, minor refactoring
+Date: Sat, 02 Sep 2023 10:13:01 +0000
+Message-ID: <252905.merged.1693649581@nixpkgs.nixlore.dev>
+In-Reply-To: <252905@nixpkgs.nixlore.dev>
+References: <252905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252778#issuecomment-1703788521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252905
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because this is how it's mostly done everywhere in `nixpkgs`.
-
-I would rather ask: "what is the practical reason to nest every single software depending on `php` under `php.packages` ?"
+Merged into master as dc75443818df99139bcc26c1a043461797857d3c.
