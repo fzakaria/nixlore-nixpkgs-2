@@ -1,18 +1,15 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "importantblimp" <importantblimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miru: init at 4.5.10
-Date: Sun, 27 Aug 2023 22:35:34 +0000
-Message-ID: <172872.c1694778368@nixpkgs.nixlore.dev>
-In-Reply-To: <172872@nixpkgs.nixlore.dev>
-References: <172872@nixpkgs.nixlore.dev>
+Subject: Re: jxplorer: A free java ldap client
+Date: Sat, 02 Sep 2023 08:26:36 +0000
+Message-ID: <172879.c1703763578@nixpkgs.nixlore.dev>
+In-Reply-To: <172879@nixpkgs.nixlore.dev>
+References: <172879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172872#issuecomment-1694778368
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172879#issuecomment-1703763578
+X-GitHub-Login: importantblimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed there's another draft PR open to add this package. If you decide to put additional effort into this one, check up on its progress first:
-- #238429
-
-If it bogs down, you can also use the review feedback it received as a reference to help handle some issues before review.
+Hey @benwbooth, it looks like you sorted this out under #210461. Can you please close this issue?
