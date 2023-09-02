@@ -1,37 +1,43 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ttop:_1.0.1_=E2=86=92_1.2.0?=
-Date: Sat, 02 Sep 2023 11:41:11 +0000
-Message-ID: <252928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ttop:_1.0.1_=E2=86=92_1.2.0?=
+Date: Sat, 02 Sep 2023 11:41:12 +0000
+Message-ID: <252928.patch.265e6de15a7f@nixpkgs.nixlore.dev>
+In-Reply-To: <252928@nixpkgs.nixlore.dev>
+References: <252928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252928/commits/265e6de15a7f817a5f21badc79882acfd83e122f
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[Changelog](https://github.com/inv2004/ttop/releases)
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/252928
-base-commit: 0d5eee36d1417f52e5317022ebb3503ba4e5cd14
+ pkgs/tools/system/ttop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/ttop/default.nix b/pkgs/tools/system/ttop/default.nix
+index 06dba46072977..20b28fa7dd0ca 100644
+--- a/pkgs/tools/system/ttop/default.nix
++++ b/pkgs/tools/system/ttop/default.nix
+@@ -2,17 +2,17 @@
+ 
+ nimPackages.buildNimPackage (finalAttrs: {
+   pname = "ttop";
+-  version = "1.0.1";
++  version = "1.2.0";
+   nimBinOnly = true;
+ 
+   src = fetchFromGitHub {
+     owner = "inv2004";
+     repo = "ttop";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-x4Uczksh6p3XX/IMrOFtBxIleVHdAPX9e8n32VAUTC4=";
++    hash = "sha256-4Tjf4Qdpiu0ErH3dkff4cwYyw/8F8+VdFV9NZt8p/3o=";
+   };
+ 
+-  buildInputs = with nimPackages; [ asciigraph illwill parsetoml zippy ];
++  buildInputs = with nimPackages; [ asciigraph illwill jsony parsetoml zippy ];
+ 
+   meta = with lib;
+     finalAttrs.src.meta // {
