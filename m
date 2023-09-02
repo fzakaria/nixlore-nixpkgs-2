@@ -1,31 +1,19 @@
-From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emilua: init at 0.4.3
-Date: Sat, 02 Sep 2023 21:26:30 +0000
-Message-ID: <252998.patch.0f289210877d@nixpkgs.nixlore.dev>
-In-Reply-To: <252998@nixpkgs.nixlore.dev>
-References: <252998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uftpd: init at 2.15
+Date: Sat, 02 Sep 2023 21:33:04 +0000
+Message-ID: <252836.r1608382689@nixpkgs.nixlore.dev>
+In-Reply-To: <252836@nixpkgs.nixlore.dev>
+References: <252836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252998/commits/0f289210877d73089c6dd562ef510cd0857edb51
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252836#pullrequestreview-1608382689
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c21d094ea8749..958fcbef48833 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17871,7 +17871,7 @@ with pkgs;
- 
-   ### LUA interpreters
-   emilua = callPackage ../development/interpreters/emilua { };
--  
-+ 
-   luaInterpreters = callPackage ./../development/interpreters/lua-5 { };
-   inherit (luaInterpreters) lua5_1 lua5_2 lua5_2_compat lua5_3 lua5_3_compat lua5_4 lua5_4_compat luajit_2_1 luajit_2_0 luajit_openresty;
- 
+Ping me 24h to merge
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
