@@ -1,42 +1,42 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] luajit_2_1: 2.1.0-2022-10-04 -> 2.1.1693350652
-Date: Sat, 02 Sep 2023 08:19:18 +0000
-Message-ID: <252900.patch.3691e28cd9ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] luajit_2_0: 2.0.5-2022-09-13 -> 2.0.1693340858
+Date: Sat, 02 Sep 2023 08:19:19 +0000
+Message-ID: <252900.patch.64566a5234b5@nixpkgs.nixlore.dev>
 In-Reply-To: <252900@nixpkgs.nixlore.dev>
 References: <252900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252900/commits/3691e28cd9eeca6f7f0c502fec9fcb2d41db14cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252900/commits/64566a5234b57c0fc528c5f421d8e2ca1f30d054
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/luajit/2.1.nix | 10 ++++++----
+ pkgs/development/interpreters/luajit/2.0.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
-index 8efb86ab01742..cf8531b7352d4 100644
---- a/pkgs/development/interpreters/luajit/2.1.nix
-+++ b/pkgs/development/interpreters/luajit/2.1.nix
+diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
+index 78abb742c407a..29ad88f0ec160 100644
+--- a/pkgs/development/interpreters/luajit/2.0.nix
++++ b/pkgs/development/interpreters/luajit/2.0.nix
 @@ -1,13 +1,15 @@
- { self, callPackage, fetchFromGitHub, passthruFun }:
+ { self, callPackage, fetchFromGitHub, lib, passthruFun }:
  
 -callPackage ./default.nix {
--  version = "2.1.0-2022-10-04";
+-  version = "2.0.5-2022-09-13";
 +callPackage ./default.nix rec {
 +  # The patch version is the timestamp of the git commit,
-+  # obtain via `cat $(nix-build -A luajit_2_1.src)/.relver`
-+  version = "2.1.1693350652";
++  # obtain via `cat $(nix-build -A luajit_2_0.src)/.relver`
++  version = "2.0.1693340858";
  
    src = fetchFromGitHub {
      owner = "LuaJIT";
      repo = "LuaJIT";
--    rev = "6c4826f12c4d33b8b978004bc681eb1eef2be977";
--    hash = "sha256-GMgoSVHrfIuLdk8mW9XgdemNFsAkkQR4wiGGjaAXAKg=";
-+    rev = "41fb94defa8f830ce69a8122b03f6ac3216d392a";
-+    hash = "sha256-iY80CA97RqJ9gF1Kl7ms/lC6m6KScjxWmljh5Gy7Brg=";
+-    rev = "46e62cd963a426e83a60f691dcbbeb742c7b3ba2";
+-    hash = "sha256-/XR9+6NjXs2TrUVKJNkH2h970BkDNFqMDJTWcy/bswU=";
++    rev = "c6ee7e19d107b4f9a140bb2ccf99162e26318c69";
++    hash = "sha256-3/7ASZRniytw5RkOy0F9arHkZevq6dxmya+Ba3A5IIA=";
    };
  
-   inherit self passthruFun;
+   extraMeta = { # this isn't precise but it at least stops the useless Hydra build
