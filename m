@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enhancement request: hash as atribute for fetchsvn
-Date: Thu, 20 Jul 2023 15:08:54 +0000
-Message-ID: <116357.closed.1689865734@nixpkgs.nixlore.dev>
-In-Reply-To: <116357@nixpkgs.nixlore.dev>
-References: <116357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv
+Date: Sat, 02 Sep 2023 04:11:28 +0000
+Message-ID: <116274.c1703683166@nixpkgs.nixlore.dev>
+In-Reply-To: <116274@nixpkgs.nixlore.dev>
+References: <116274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116357
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#issuecomment-1703683166
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing this as sadly abandoned.
