@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cava: add pipewire support
-Date: Thu, 31 Aug 2023 20:17:28 +0000
-Message-ID: <250025.c1701723624@nixpkgs.nixlore.dev>
-In-Reply-To: <250025@nixpkgs.nixlore.dev>
-References: <250025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: 0.10.11 -> 0.11.0
+Date: Sat, 02 Sep 2023 08:43:40 +0000
+Message-ID: <249863.merged.1693644220@nixpkgs.nixlore.dev>
+In-Reply-To: <249863@nixpkgs.nixlore.dev>
+References: <249863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250025#issuecomment-1701723624
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249863
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2614
+Merged into master as fafa4f5650d530eb257692066c2a1bd017a5c342.
