@@ -1,87 +1,76 @@
 From: "lois.postula" <lois.postula@foresightmining.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vault-ssh-helper: init at 0.2.1
-Date: Sat, 02 Sep 2023 16:46:43 +0000
-Message-ID: <252973.patch.9d6b538bfd37@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixosTests.vault-ssh-helper: init
+Date: Sat, 02 Sep 2023 16:46:44 +0000
+Message-ID: <252973.patch.3470680efaae@nixpkgs.nixlore.dev>
 In-Reply-To: <252973@nixpkgs.nixlore.dev>
 References: <252973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252973/commits/9d6b538bfd37898bcb64be3abfe3bb02781f4868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252973/commits/3470680efaae9be8b433eb51ecca14a95fd2179e
 X-GitHub-Login: loispostula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../security/vault-ssh-helper/default.nix     | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/tools/security/vault-ssh-helper/default.nix
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/vault-ssh-helper.nix | 38 ++++++++++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+)
+ create mode 100644 nixos/tests/vault-ssh-helper.nix
 
-diff --git a/pkgs/tools/security/vault-ssh-helper/default.nix b/pkgs/tools/security/vault-ssh-helper/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c1e124bda5c7a..940ed07c8a28c 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -846,6 +846,7 @@ in {
+   vault-agent = handleTest ./vault-agent.nix {};
+   vault-dev = handleTest ./vault-dev.nix {};
+   vault-postgresql = handleTest ./vault-postgresql.nix {};
++  vault-ssh-helper = handleTest ./vault-ssh-helper.nix {};
+   vaultwarden = handleTest ./vaultwarden.nix {};
+   vector = handleTest ./vector.nix {};
+   vengi-tools = handleTest ./vengi-tools.nix {};
+diff --git a/nixos/tests/vault-ssh-helper.nix b/nixos/tests/vault-ssh-helper.nix
 new file mode 100644
-index 0000000000000..7e5d3dee75ac0
+index 0000000000000..67edd819a1b33
 --- /dev/null
-+++ b/pkgs/tools/security/vault-ssh-helper/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, lib, fetchFromGitHub, buildGoModule, installShellFiles, nixosTests
-+, makeWrapper
-+, gawk
-+, glibc
-+}:
++++ b/nixos/tests/vault-ssh-helper.nix
+@@ -0,0 +1,38 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++{
++  name = "vault-ssh-helper";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ lpostula ];
++  };
++  nodes.machine = { pkgs, config, ... }: {
++    environment.systemPackages = [ pkgs.vault pkgs.vault-ssh-helper ];
++    environment.variables.VAULT_ADDR = "http://127.0.0.1:8200";
++    environment.variables.VAULT_TOKEN = "phony-secret";
 +
-+buildGoModule rec {
-+  pname = "vault-ssh-helper";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "hashicorp";
-+    repo = "vault-ssh-helper";
-+    rev = "v${version}";
-+    sha256 = "sha256-TY+0EqQW2vUh6JIDHI+98leOwBT9ZhsVTJL0FpZrXjo=";
++    services.vault = {
++      enable = true;
++      dev = true;
++      devRootTokenID = config.environment.variables.VAULT_TOKEN;
++    };
 +  };
 +
-+  vendorHash = null;
-+
-+  nativeBuildInputs = [ installShellFiles makeWrapper ];
-+
-+  tags = [ "vault-ssh-helper" ];
-+
-+  ldflags = [
-+    "-s" "-w"
-+    "-X github.com/hashicorp/vault-ssh-helper/sdk/version.GitCommit=${src.rev}"
-+    "-X github.com/hashicorp/vault-ssh-helper/sdk/version.Version=${version}"
-+    "-X github.com/hashicorp/vault-ssh-helper/sdk/version.VersionPrerelease="
-+  ];
-+
-+  postInstall = ''
-+    echo "complete -C $out/bin/vault-ssh-helper vault-ssh-helper" > vault-ssh-helper.bash
-+    installShellCompletion vault-ssh-helper.bash
-+  '' + lib.optionalString stdenv.isLinux ''
-+    wrapProgram $out/bin/vault-ssh-helper \
-+      --prefix PATH ${lib.makeBinPath [ gawk glibc ]}
++  testScript = let
++    config = pkgs.writeText "config.hcl" ''
++      vault_addr = "http://127.0.0.1:8200"
++      tls_skip_verify = false
++      ssh_mount_point = "ssh"
++      allowed_roles = "*"
++    '';
++  in ''
++    import json
++    start_all()
++    machine.wait_for_unit("multi-user.target")
++    machine.wait_for_unit("vault.service")
++    machine.wait_for_open_port(8200)
++    out = machine.succeed("vault status -format=json")
++    status = json.loads(out)
++    assert status.get("initialized") == True
++    machine.succeed("vault secrets enable ssh")
++    machine.succeed("vault-ssh-helper -dev -verify-only -config=${config}")
 +  '';
-+
-+  passthru.tests = { inherit (nixosTests) vault-ssh-helper; };
-+
-+  meta = with lib; {
-+    description = "Vault SSH Agent is used to enable one time keys and passwords ";
-+    homepage = "https://github.com/hashicorp/vault-ssh-helper";
-+    license = licenses.mpl20;
-+    changelog = "https://github.com/hashicorp/vault-ssh-helper/blob/v${version}/CHANGELOG.md";
-+    maintainers = with maintainers; [ lpostula ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 707bc0064fa39..0a1af6754ba9d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41465,6 +41465,8 @@ with pkgs;
- 
-   vault-medusa = callPackage ../tools/security/vault-medusa { };
- 
-+  vault-ssh-helper = callPackage ../tools/security/vault-ssh-helper { };
-+
-   vault-ssh-plus = callPackage ../tools/security/vault-ssh-plus { };
- 
-   vault-bin = callPackage ../tools/security/vault/vault-bin.nix { };
++})
