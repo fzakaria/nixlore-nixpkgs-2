@@ -1,36 +1,24 @@
-From: "Icy-Thought" <icy-thought@pm.me>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upscayl: 2.5.5 -> 2.7.5
-Date: Sat, 02 Sep 2023 14:05:49 +0000
-Message-ID: <252943.patch.6486bfb81e50@nixpkgs.nixlore.dev>
-In-Reply-To: <252943@nixpkgs.nixlore.dev>
-References: <252943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] feat: vault-ssh-helper
+Date: Sat, 02 Sep 2023 14:10:40 +0000
+Message-ID: <252638.rc1313839775@nixpkgs.nixlore.dev>
+In-Reply-To: <252638.patch.ef2e3e30ce5b@nixpkgs.nixlore.dev>
+References: <252638@nixpkgs.nixlore.dev> <252638.patch.ef2e3e30ce5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252943/commits/6486bfb81e50c72fa090a7409560942de84c6afa
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252638#discussion_r1313839775
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/upscayl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-diff --git a/pkgs/applications/graphics/upscayl/default.nix b/pkgs/applications/graphics/upscayl/default.nix
-index 84d33fa741ae4..87315bae2cacc 100644
---- a/pkgs/applications/graphics/upscayl/default.nix
-+++ b/pkgs/applications/graphics/upscayl/default.nix
-@@ -4,11 +4,11 @@
-   lib,
- }: let
-   pname = "upscayl";
--  version = "2.5.5";
-+  version = "2.7.5";
- 
-   src = fetchurl {
-     url = "https://github.com/upscayl/upscayl/releases/download/v${version}/upscayl-${version}-linux.AppImage";
--    hash = "sha256-qpLxOGphR9iHvtb8AZZaMict/g8wLkL7Dhr4mt3LZdk=";
-+    hash = "sha256-vJDpwf/N3rk5Bd9hBNpoNtlIAgn+Y77MF231ZOhLNeI=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Please split this change into a separate commit titled `maintainers: add lpostula`.
+Meaning, three commits in total:
+1. `maintainers: add lpostula`
+1. `vault-ssh-helper: init at 0.2.1` 
+1. `nixosTests.vault-ssh-helper: init` (or `nixos/tests/vault-ssh-helper: init`)
+
+to comply with the contribution guidelines.
+Thanks!
