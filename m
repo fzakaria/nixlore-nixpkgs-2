@@ -1,233 +1,159 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] bladebit: init at 3.0.0
-Date: Sat, 02 Sep 2023 09:26:03 +0000
-Message-ID: <252913.patch.87962046ccee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.blspy: 1.0.16 -> 2.0.2
+Date: Sat, 02 Sep 2023 09:26:04 +0000
+Message-ID: <252913.patch.ac36ab1f41b0@nixpkgs.nixlore.dev>
 In-Reply-To: <252913@nixpkgs.nixlore.dev>
 References: <252913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252913/commits/87962046ccee17adc836d8989368bc76edf110f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252913/commits/ac36ab1f41b0e6ba5a301b3f6bbcd8082ffdb4f2
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchains/bladebit/default.nix          |  49 ++++++++
- .../bladebit/dont_fetch_dependencies.patch    |  14 +++
- .../blockchains/bladebit/find_bls.patch       | 115 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 4 files changed, 180 insertions(+)
- create mode 100644 pkgs/applications/blockchains/bladebit/default.nix
- create mode 100644 pkgs/applications/blockchains/bladebit/dont_fetch_dependencies.patch
- create mode 100644 pkgs/applications/blockchains/bladebit/find_bls.patch
+ .../python-modules/blspy/default.nix          | 18 ++++----
+ .../blspy/dont_fetch_dependencies.patch       | 46 ++++++++++---------
+ 2 files changed, 33 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/bladebit/default.nix b/pkgs/applications/blockchains/bladebit/default.nix
-new file mode 100644
-index 0000000000000..fa7b62c5bb88a
---- /dev/null
-+++ b/pkgs/applications/blockchains/bladebit/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, applyPatches
-+, cmake
-+, numactl
-+, substituteAll
-+, python3Packages
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bladebit";
-+  version = "3.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Chia-Network";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-CEpyaWI0FhDUnMJG0IFpWWrjVRlNKEOLPzUBBjQLkTw=";
-+  };
-+
-+  patches = [
-+    # prevent CMake from trying to get libraries on the Internet
-+    (substituteAll {
-+      src = ./dont_fetch_dependencies.patch;
-+      blspy_src = applyPatches { inherit (python3Packages.blspy) src patches; };
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ numactl ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D -m 755 bladebit $out/bin/bladebit
-+
-+    runHook postInstall
-+  '';
-+
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Chia-Network/bladebit";
-+    description = "BladeBit - Fast Chia (XCH) k32-only Plotter";
-+    license = with licenses; [ asl20 ];
-+    maintainers = teams.chia.members;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/applications/blockchains/bladebit/dont_fetch_dependencies.patch b/pkgs/applications/blockchains/bladebit/dont_fetch_dependencies.patch
-new file mode 100644
-index 0000000000000..8db14f6084566
---- /dev/null
-+++ b/pkgs/applications/blockchains/bladebit/dont_fetch_dependencies.patch
-@@ -0,0 +1,14 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 56595d7..4856d6f 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -100,8 +100,7 @@ if(NOT ${BB_HARVESTER_ONLY})
-+     # BLS
-+     FetchContent_Declare(
-+     bls
-+-    GIT_REPOSITORY https://github.com/Chia-Network/bls-signatures.git
-+-    GIT_TAG        2.0.2
-++    SOURCE_DIR @blspy_src@
-+     EXCLUDE_FROM_ALL ${BB_IS_DEPENDENCY}
-+     )
-+ 
-diff --git a/pkgs/applications/blockchains/bladebit/find_bls.patch b/pkgs/applications/blockchains/bladebit/find_bls.patch
-new file mode 100644
-index 0000000000000..6bcc8bd134319
---- /dev/null
-+++ b/pkgs/applications/blockchains/bladebit/find_bls.patch
-@@ -0,0 +1,115 @@
-+diff --git a/.gitignore b/.gitignore
-+index 76391d1..21f14bf 100644
-+--- a/.gitignore
-++++ b/.gitignore
-+@@ -19,3 +19,5 @@ park*_hash.txt
-+ lib/*
-+ build*/
-+ cmake-build*/
-++
-++.idea/
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index a802237..3adb4fb 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -14,6 +14,7 @@ endif()
-+ 
-+ set(CMAKE_OSX_DEPLOYMENT_TARGET "10.14" CACHE STRING "macOS minimum supported version.")
-+ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" CACHE STRING "MSVC Runtime Library")
-++set(BUILD_BLADEBIT_TESTS "1" CACHE STRING "")
-+ 
-+ project(bladebit C CXX ASM)
-+ 
-+@@ -36,23 +37,11 @@ set(CMAKE_MODULE_PATH
-+ #
-+ set(platform_libs)
-+ 
-+-# BLS
-+-include(FetchContent)
-+-
-+-FetchContent_Declare(
-+-  bls
-+-  GIT_REPOSITORY https://github.com/Chia-Network/bls-signatures.git
-+-  GIT_TAG        1.0.10
-+-)
-+-
-+-set(BUILD_BLS_PYTHON_BINDINGS "0" CACHE STRING "0")
-+-set(BUILD_BLS_TESTS "0" CACHE STRING "")
-+-set(BUILD_BLS_BENCHMARKS "0" CACHE STRING "")
-+-FetchContent_MakeAvailable(bls)
-+-
-+ # Threads
-+ find_package(Threads REQUIRED)
-+ 
-++
-++
-+ # NUMA
-+ if(${CMAKE_SYSTEM_NAME} MATCHES "Linux")
-+     find_package(NUMA REQUIRED)
-+@@ -61,9 +50,11 @@ endif()
-+ 
-+ # Catch
-+ # TODO: Add configuration var to disable this
-+-include(cmake_modules/FindCatch2.cmake)
-+-set_target_properties(Catch2 PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-+-set_target_properties(Catch2WithMain PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-++if(BUILD_BLADEBIT_TESTS)
-++    include(cmake_modules/FindCatch2.cmake)
-++    set_target_properties(Catch2 PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-++    set_target_properties(Catch2WithMain PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-++endif()
-+ 
-+ 
-+ # Config
-+@@ -196,15 +187,15 @@ if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
-+ 
-+     # Dependency config
-+     target_compile_options(bls     PRIVATE /MP)
-+-    target_compile_options(relic_s PRIVATE /MP)
-++    target_compile_options(relic_s   PRIVATE /MP)
-+     target_compile_options(sodium  PRIVATE /MP)
-+ 
-+     target_compile_options(bls     PRIVATE $<$<CONFIG:Release>:/MT>)
-+-    target_compile_options(relic_s PRIVATE $<$<CONFIG:Release>:/MT>)
-++    target_compile_options(relic_s   PRIVATE $<$<CONFIG:Release>:/MT>)
-+     target_compile_options(sodium  PRIVATE $<$<CONFIG:Release>:/MT>)
-+ 
-+     target_compile_options(bls     PRIVATE $<$<CONFIG:Debug>:/MTd>)
-+-    target_compile_options(relic_s PRIVATE $<$<CONFIG:Debug>:/MTd>)
-++    target_compile_options(relic_s   PRIVATE $<$<CONFIG:Debug>:/MTd>)
-+     target_compile_options(sodium  PRIVATE $<$<CONFIG:Debug>:/MTd>)
-+     
-+ else()
-+@@ -380,6 +371,7 @@ set(bb_include_dirs
-+ #     target_include_directories(${tgt} PRIVATE ${bb_include_dirs})
-+ # endmacro()
-+ 
-++
-+ # BladeBit
-+ add_library(lib_bladebit ${bb_sources} ${bb_headers} src/plotdisk/k32/FpMatchBounded.inl src/plotdisk/k32/F1Bounded.inl)
-+ 
-+@@ -387,8 +379,8 @@ set_target_properties(lib_bladebit PROPERTIES
-+         OUTPUT_NAME bladebit
-+         MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>"
-+ )
-+-target_link_libraries(lib_bladebit PUBLIC Threads::Threads bls ${platform_libs})
-+-target_include_directories(lib_bladebit PUBLIC ${bb_include_dirs})
-++target_link_libraries(lib_bladebit PUBLIC Threads::Threads @gmp@/lib/libgmp.so  @bls@/lib/libbls.a @relic@/lib/librelic_s.a @sodium@/lib/libsodium.so ${platform_libs})
-++target_include_directories(lib_bladebit PUBLIC ${bb_include_dirs} @gmpdev@/include/ @relic@/include/relic @bls@/include/chiabls)
-+ 
-+ target_compile_options(lib_bladebit PUBLIC $<$<CONFIG:Release>:${c_opts} ${release_c_opts}>)
-+ target_compile_options(lib_bladebit PUBLIC $<$<CONFIG:Debug>:${c_opts} ${debug_c_opts}>)
-+@@ -415,11 +407,13 @@ target_link_libraries(fsegen PRIVATE lib_bladebit)
-+ # target_link_libraries(plot_tool PRIVATE lib_bladebit)
-+ 
-+ # Tests
-++if(BUILD_BLADEBIT_TESTS)
-+ add_executable(tests ${src_tests} ${bb_headers})
-+ target_compile_options(tests PUBLIC $<$<CONFIG:Release>:${c_opts} ${release_c_opts} ${tests_c_opts}>)
-+ target_compile_options(tests PUBLIC $<$<CONFIG:Debug>:${c_opts} ${debug_c_opts} ${tests_c_opts}>)
-+ set_target_properties(tests PROPERTIES MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-+ target_link_libraries(tests PRIVATE lib_bladebit Catch2::Catch2WithMain)
-++endif()
-+ 
-+ # Pretty source view for IDE projects
-+ source_group(TREE ${CMAKE_CURRENT_SOURCE_DIR}/src 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a7ff9b291293..02345cf899a99 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37015,6 +37015,8 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/blspy/default.nix b/pkgs/development/python-modules/blspy/default.nix
+index 929f1c90b7ce7..03dc30f0fbbef 100644
+--- a/pkgs/development/python-modules/blspy/default.nix
++++ b/pkgs/development/python-modules/blspy/default.nix
+@@ -13,12 +13,12 @@
  
-   cgminer = callPackage ../applications/blockchains/cgminer { };
+ buildPythonPackage rec {
+   pname = "blspy";
+-  version = "1.0.16";
++  version = "2.0.2";
+   disabled = pythonOlder "3.7";
  
-+  bladebit = callPackage ../applications/blockchains/bladebit { };
-+
-   chia = callPackage ../applications/blockchains/chia { };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-XABdS6CCUJpZ9N1Vra078V0HoDU32u1l3yz96ZKHwFc=";
++    hash = "sha256-mxLWhfPBBNP+D682GPa4JCctExuOo4QxkK1nBhhzZ3U=";
+   };
  
-   chia-dev-tools = callPackage ../applications/blockchains/chia-dev-tools { };
+   patches = [
+@@ -26,11 +26,11 @@ buildPythonPackage rec {
+     (substituteAll {
+       src = ./dont_fetch_dependencies.patch;
+       pybind11_src = pybind11.src;
+-      relic_src = fetchFromGitHub {
+-        owner = "Chia-Network";
+-        repo = "relic";
+-        rev = "215c69966cb78b255995f0ee9c86bbbb41c3c42b"; # pinned by blspy
+-        hash = "sha256-wivK18Cp7BMZJvrYxJgSHInRZgFgsgSzd0YIy5IWoYA=";
++      blst_src = fetchFromGitHub {
++        owner = "supranational";
++        repo = "blst";
++        rev = "6b837a0921cf41e501faaee1976a4035ae29d893"; # pinned by blspy
++        hash = "sha256-6iNpxaMRy438XoC0wk/c/tInNg1I0VuyGFV9sUFk5sc=";
+       };
+       sodium_src = fetchFromGitHub {
+         owner = "AmineKhaldi";
+@@ -42,8 +42,8 @@ buildPythonPackage rec {
+       catch2_src = fetchFromGitHub {
+         owner = "catchorg";
+         repo = "Catch2";
+-        rev = "v3.0.0-preview5"; # pinned by blspy
+-        hash = "sha256-IQ1yGZo3nKHTqScUoq3i3Njxqvk7uW8hQ3GT0/SxGaw=";
++        rev = "v3.3.2"; # pinned by blspy
++        hash = "sha256-t/4iCrzPeDZNNlgibVqx5rhe+d3lXwm1GmBMDDId0VQ=";
+       };
+     })
+   ];
+diff --git a/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
+index 6acc6f878f51a..73f6af1a99bee 100644
+--- a/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
++++ b/pkgs/development/python-modules/blspy/dont_fetch_dependencies.patch
+@@ -1,41 +1,43 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 7922652..d85b058 100644
++index cda04d1..9d42fc9 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -31,29 +31,18 @@ set(CMAKE_MODULE_PATH
++@@ -38,31 +38,16 @@ set(CMAKE_MODULE_PATH
+  include(FetchContent)
+  
+  FetchContent_Declare(Sodium
+ -  GIT_REPOSITORY https://github.com/AmineKhaldi/libsodium-cmake.git
++-
+ -  # Latest commit at the moment this was added here
+ -  # Anchored to libsodium v1.0.18
+ -  GIT_TAG f73a3fe1afdc4e37ac5fe0ddd401bf521f6bba65
+-+  URL /nix/store/2nj48a8vb7rzxhwaigdcpa0yyax7yrv7-source
+++  URL @sodium_src@
+  )
+  set(SODIUM_PCH "on" CACHE STRING "")
+  set(SODIUM_DISABLE_TESTS "on" CACHE STRING "")
+  set(SODIUM_CHIA_MINIMAL "on" CACHE STRING "")
+  FetchContent_MakeAvailable(Sodium)
+  
+--if (DEFINED ENV{RELIC_MAIN})
+--  set(RELIC_GIT_TAG "origin/main")
++-if (DEFINED ENV{BLST_MAIN})
++-  set(BLST_GIT_TAG "origin/master")
+ -else ()
+--  # This is currently anchored to upstream aecdcae7956f542fbee2392c1f0feb0a8ac41dc5
+--  set(RELIC_GIT_TAG "215c69966cb78b255995f0ee9c86bbbb41c3c42b")
++-  # This is currently anchored to upstream 6b837a0921cf41e501faaee1976a4035ae29d893 dated 2023-06-16
++-  set(BLST_GIT_TAG "6b837a0921cf41e501faaee1976a4035ae29d893")
+ -endif ()
++-set(BLST_REPOSITORY "https://github.com/supranational/blst.git")
++-
++-message(STATUS "blst will be built from: ${BLST_GIT_TAG} and repository ${BLST_REPOSITORY}")
+ -
+- message(STATUS "Relic will be built from: ${RELIC_GIT_TAG}")
+- 
+  FetchContent_Declare(
+-   relic
+--  GIT_REPOSITORY https://github.com/Chia-Network/relic.git
+--  GIT_TAG ${RELIC_GIT_TAG}
+-+  SOURCE_DIR /nix/store/6r9v1cmmy535q2y0pk0bkjh3ppyzb2ch-source
++   blst
++-  GIT_REPOSITORY ${BLST_REPOSITORY}
++-  GIT_TAG ${BLST_GIT_TAG}
+++  URL @blst_src@
+  )
++ FetchContent_MakeAvailable(blst)
+  
+- # Relic related options
+ diff --git a/python-bindings/CMakeLists.txt b/python-bindings/CMakeLists.txt
+-index 2e331c3..d9aa940 100644
++index 0e77050..3cb6187 100644
+ --- a/python-bindings/CMakeLists.txt
+ +++ b/python-bindings/CMakeLists.txt
+ @@ -1,8 +1,7 @@
+@@ -43,22 +45,22 @@ index 2e331c3..d9aa940 100644
+  FetchContent_Declare(
+    pybind11
+ -  GIT_REPOSITORY https://github.com/pybind/pybind11.git
+--  GIT_TAG        v2.10.0
+-+  SOURCE_DIR @pybind11_src@
++-  GIT_TAG v2.10.0
+++  URL @pybind11_src@
+  )
+- FetchContent_MakeAvailable(pybind11 relic)
++ FetchContent_MakeAvailable(pybind11)
+  
+ diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+-index 3164f7f..15a955e 100644
++index 5d35c78..34192d5 100644
+ --- a/src/CMakeLists.txt
+ +++ b/src/CMakeLists.txt
+-@@ -37,8 +37,7 @@ install(FILES $<TARGET_FILE:bls> DESTINATION lib)
++@@ -60,8 +60,7 @@ install(FILES $<TARGET_FILE:bls> DESTINATION lib)
+  if(BUILD_BLS_TESTS)
+    FetchContent_Declare(
+      Catch2
+ -    GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+--    GIT_TAG        v3.0.0-preview5
++-    GIT_TAG v3.3.2
+ +    URL @catch2_src@
+    )
+    FetchContent_MakeAvailable(Catch2)
+-   add_executable(runtest test.cpp)
++   find_package(Threads REQUIRED)
