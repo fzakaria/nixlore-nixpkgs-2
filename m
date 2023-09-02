@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Dorion
-Date: Sat, 02 Sep 2023 18:29:37 +0000
-Message-ID: <250873.c1703907250@nixpkgs.nixlore.dev>
-In-Reply-To: <250873@nixpkgs.nixlore.dev>
-References: <250873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] citron: init at 0.15.0
+Date: Sat, 02 Sep 2023 20:06:49 +0000
+Message-ID: <250939.c1703926726@nixpkgs.nixlore.dev>
+In-Reply-To: <250939@nixpkgs.nixlore.dev>
+References: <250939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250873#issuecomment-1703907250
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250939#issuecomment-1703926726
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be working now, waiting for merge
+esult of `nixpkgs-review pr 250939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- citron
+
+Tested binary, and works as expected (except `citron network`, but that might be due to my setup).
