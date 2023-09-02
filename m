@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mkNextcloudDerivation: expose generic as function
-Date: Sat, 02 Sep 2023 17:00:41 +0000
-Message-ID: <214840.c1703888677@nixpkgs.nixlore.dev>
+Date: Sat, 02 Sep 2023 17:22:45 +0000
+Message-ID: <214840.c1703893898@nixpkgs.nixlore.dev>
 In-Reply-To: <214840@nixpkgs.nixlore.dev>
 References: <214840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214840#issuecomment-1703888677
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/214840#issuecomment-1703893898
+X-GitHub-Login: CaptainJawZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think it's better to have `nextcloud<Major>` available globally, mostly for discoverability reasons (otherwise it's yet another ad-hoc way of structuring things inside an attribute-set which will worsen discoverability).
+> To what list?
+> 
+> It evaluates fine on master and 23.05. Are you sure your `pkgs` is recent enough for nextcloud27 because the error really seems like that isn't the case.
+
+Sorry for reviving the thread then, I was trying to figure out if there was an open issue before opening my own, regarding the question yeah I am on 23.05, and yet I encounter that log message.
