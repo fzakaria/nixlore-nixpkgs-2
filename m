@@ -1,19 +1,32 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] cjose: 0.6.2.1 -> 0.6.2.2
+Subject: [PATCH 1/4] flyway: fix build
 Date: Sat, 02 Sep 2023 16:50:23 +0000
-Message-ID: <252933.r1608344330@nixpkgs.nixlore.dev>
-In-Reply-To: <252933@nixpkgs.nixlore.dev>
-References: <252933@nixpkgs.nixlore.dev>
+Message-ID: <252974.patch.73e63a6fd968@nixpkgs.nixlore.dev>
+In-Reply-To: <252974@nixpkgs.nixlore.dev>
+References: <252974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252933#pullrequestreview-1608344330
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252974/commits/73e63a6fd9683b39041b26320d8e8f9414682246
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes https://github.com/NixOS/nixpkgs/issues/252926
+---
+ pkgs/development/tools/flyway/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-`nixpkgs-review` happy, macos 10.15, nixos x86_64 & aarch64-linux. `pkgsStatic`, `pkgsCross.aarch64-multiplatform` & `pkgsi686Linux` variants build.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
+index 4fec2ef0c065a..278fc2605d942 100644
+--- a/pkgs/development/tools/flyway/default.nix
++++ b/pkgs/development/tools/flyway/default.nix
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec{
+   installPhase = ''
+     mkdir -p $out/bin $out/share/flyway
+     cp -r sql jars drivers conf $out/share/flyway
+-    install -Dt $out/share/flyway/lib lib/community/*.jar lib/*.jar
++    install -Dt $out/share/flyway/lib lib/community/*.jar lib/*.jar lib/aad/*.jar lib/oracle_wallet/*.jar
+     makeWrapper "${jre_headless}/bin/java" $out/bin/flyway \
+       --add-flags "-Djava.security.egd=file:/dev/../dev/urandom" \
+       --add-flags "-classpath '$out/share/flyway/lib/*:$out/share/flyway/drivers/*'" \
