@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] cmark-gfm: 0.29.0.gfm.11 -> 0.29.0.gfm.12
-Date: Sat, 02 Sep 2023 17:28:15 +0000
-Message-ID: <252961.merged.1693675695@nixpkgs.nixlore.dev>
-In-Reply-To: <252961@nixpkgs.nixlore.dev>
-References: <252961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff-lsp: 0.0.37 -> 0.0.38
+Date: Sat, 02 Sep 2023 17:29:43 +0000
+Message-ID: <252972.merged.1693675783@nixpkgs.nixlore.dev>
+In-Reply-To: <252972@nixpkgs.nixlore.dev>
+References: <252972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252961
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252972
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5601118d39ca9105f8e7b39d4c221d3388c0419d.
+Merged into master as 4d3255b564ccacecaa8cadffc1e1013161388156.
