@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_=5F86Box_3.11_=E2=86=92_4.0?=
-Date: Sat, 02 Sep 2023 08:39:08 +0000
-Message-ID: <252553.closed.1693643948@nixpkgs.nixlore.dev>
-In-Reply-To: <252553@nixpkgs.nixlore.dev>
-References: <252553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager: fix build on darwin
+Date: Sat, 02 Sep 2023 10:42:43 +0000
+Message-ID: <252417.c1703794567@nixpkgs.nixlore.dev>
+In-Reply-To: <252417@nixpkgs.nixlore.dev>
+References: <252417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252553
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252417#issuecomment-1703794567
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for the fix!
