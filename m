@@ -1,18 +1,20 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordic: fix spelling mistake
-Date: Sat, 02 Sep 2023 17:02:21 +0000
-Message-ID: <252966.r1608346094@nixpkgs.nixlore.dev>
-In-Reply-To: <252966@nixpkgs.nixlore.dev>
-References: <252966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff-lsp: 0.0.37 -> 0.0.38
+Date: Sat, 02 Sep 2023 17:03:41 +0000
+Message-ID: <252972.c1703889335@nixpkgs.nixlore.dev>
+In-Reply-To: <252972@nixpkgs.nixlore.dev>
+References: <252972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252966#pullrequestreview-1608346094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252972#issuecomment-1703889335
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 252972` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for your contribution!
-Please read [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and fix your PR. (PR title, commit message and target branch)
+  2 packages built:
+
+- ruff-lsp
+- ruff-lsp.dist
