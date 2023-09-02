@@ -1,22 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: Add note about how to commit new maintainers-list.nix entry
-Date: Sat, 02 Sep 2023 19:31:19 +0000
-Message-ID: <248013.rc1313961642@nixpkgs.nixlore.dev>
-In-Reply-To: <248013.rc1313774767@nixpkgs.nixlore.dev>
-References: <248013@nixpkgs.nixlore.dev> <248013.rc1313774767@nixpkgs.nixlore.dev>
+Date: Sat, 02 Sep 2023 19:45:44 +0000
+Message-ID: <248013.c1703922063@nixpkgs.nixlore.dev>
+In-Reply-To: <248013@nixpkgs.nixlore.dev>
+References: <248013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#discussion_r1313961642
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#issuecomment-1703922063
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -37,6 +37,9 @@ Below is a short excerpt of some points in there:
-> 
->      The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
-> 
-> +  When adding yourself as maintainer, in the same pull request make a separate commit with the message `maintainers: add <handle>`.
+@VuiMuich I'd rather not have it be duplicated. It makes it harder to know which part should be updated, or if you don't know about both parts they could get outdated. I think it's better to improve the linking between the sections.
 
-Ech, no, that was a typo.
+> I agree, that it would be a better fit in the "How to create pull requests" section, probably as part of bullet 4.
+
+Step 4 links to the commit conventions [here](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions), where there's already information about the commit message formatting, it should be added there :)
