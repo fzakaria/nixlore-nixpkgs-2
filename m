@@ -1,15 +1,16 @@
-From: "HarHarLinks" <HarHarLinks@users.noreply.github.com>
+From: "importantblimp" <importantblimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update unifi.nix
-Date: Fri, 25 Aug 2023 13:45:50 +0000
-Message-ID: <202048.closed.1692971150@nixpkgs.nixlore.dev>
-In-Reply-To: <202048@nixpkgs.nixlore.dev>
-References: <202048@nixpkgs.nixlore.dev>
+Subject: Re: Gephi can't initialize graph window
+Date: Sat, 02 Sep 2023 08:15:09 +0000
+Message-ID: <202025.c1703761472@nixpkgs.nixlore.dev>
+In-Reply-To: <202025@nixpkgs.nixlore.dev>
+References: <202025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202048
-X-GitHub-Login: HarHarLinks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202025#issuecomment-1703761472
+X-GitHub-Login: importantblimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Good news: this has been fixed on master since April, under commit ae5b53747bc06f479f1cf8164c7cadb1ee291d92.
+I haven't been able to tell which commit on master/staging/staging-next originally fixed the issue though.
