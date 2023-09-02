@@ -1,48 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux-rt_5_15: 5.15.125-rt66 -> 5.15.129-rt67
-Date: Sat, 02 Sep 2023 08:08:21 +0000
-Message-ID: <252898.patch.3690d7f945bc@nixpkgs.nixlore.dev>
-In-Reply-To: <252898@nixpkgs.nixlore.dev>
-References: <252898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bemenu: 0.6.15 -> 0.6.16
+Date: Sat, 02 Sep 2023 08:10:50 +0000
+Message-ID: <252753.merged.1693642250@nixpkgs.nixlore.dev>
+In-Reply-To: <252753@nixpkgs.nixlore.dev>
+References: <252753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252898/commits/3690d7f945bcd34e10a6e318ce534f9d384f4d54
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252753
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-rt-5.15.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-index d810d64527cbb..6d3955f201283 100644
---- a/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix
-@@ -6,7 +6,7 @@
- , ... } @ args:
- 
- let
--  version = "5.15.125-rt66"; # updated by ./update-rt.sh
-+  version = "5.15.129-rt67"; # updated by ./update-rt.sh
-   branch = lib.versions.majorMinor version;
-   kversion = builtins.elemAt (lib.splitString "-" version) 0;
- in buildLinux (args // {
-@@ -18,14 +18,14 @@ in buildLinux (args // {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
--    sha256 = "1izyv1ibiy4dapwb8745dshfbb9b6xqyz77l6mhkmlkcnx33h3qm";
-+    sha256 = "0ribh1jalbnapfrjzjk5kqg6nypalkn5ayin5cwkwiziwiycj3km";
-   };
- 
-   kernelPatches = let rt-patch = {
-     name = "rt";
-     patch = fetchurl {
-       url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
--      sha256 = "0ildcydqy980b2rw38q07dbf8z61l0dfjddqyvvyfq5gd6qkmcsb";
-+      sha256 = "1qh2v8i2sa334mkfwx9k8jjvqpp21bj2wmvvdib8wfxbnjnj3vzy";
-     };
-   }; in [ rt-patch ] ++ kernelPatches;
- 
+Merged into master as 7f4b779c71ffcfd7d6f768767c31807dca56da5a.
