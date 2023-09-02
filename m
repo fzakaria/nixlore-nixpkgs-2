@@ -1,36 +1,41 @@
 From: "Soispha" <soispha@vhack.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.schemainspect: init at 3.1.1663587362
-Date: Sat, 02 Sep 2023 22:17:27 +0000
-Message-ID: <253004.patch.6f66321bf79e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.sqlbag: init at 0.1.1617247075
+Date: Sat, 02 Sep 2023 22:17:28 +0000
+Message-ID: <253004.patch.2bd1c2653178@nixpkgs.nixlore.dev>
 In-Reply-To: <253004@nixpkgs.nixlore.dev>
 References: <253004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253004/commits/6f66321bf79ed071e7e0c026e6f00884e7ebb8f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253004/commits/2bd1c265317898e953bff5bb1c453942261adf35
 X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/schemainspect/default.nix  | 118 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 120 insertions(+)
- create mode 100644 pkgs/development/python-modules/schemainspect/default.nix
+ .../python-modules/sqlbag/default.nix         | 95 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sqlbag/default.nix
 
-diff --git a/pkgs/development/python-modules/schemainspect/default.nix b/pkgs/development/python-modules/schemainspect/default.nix
+diff --git a/pkgs/development/python-modules/sqlbag/default.nix b/pkgs/development/python-modules/sqlbag/default.nix
 new file mode 100644
-index 0000000000000..1703853f3c925
+index 0000000000000..8b21d89ad5da5
 --- /dev/null
-+++ b/pkgs/development/python-modules/schemainspect/default.nix
-@@ -0,0 +1,118 @@
++++ b/pkgs/development/python-modules/sqlbag/default.nix
+@@ -0,0 +1,95 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, fetchpatch
-+, pythonOlder
++, isPy27
++, psycopg2
++, pymysql
 +, sqlalchemy
-+, sqlbag
++, pathlib
++, six
++, flask
++, pendulum
++, packaging
 +, setuptools
 +, poetry-core
 +, pytestCheckHook
@@ -41,36 +46,34 @@ index 0000000000000..1703853f3c925
 +,
 +}:
 +buildPythonPackage rec {
-+  pname = "schemainspect";
-+  version = "3.1.1663587362";
++  pname = "sqlbag";
++  version = "0.1.1617247075";
 +  format = "pyproject";
-+  disable = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "djrobstep";
 +    repo = pname;
 +    # no tags on github, version patch number is unix time.
-+    rev = "066262d6fb4668f874925305a0b7dbb3ac866882";
-+    hash = "sha256-SYpQQhlvexNc/xEgSIk8L8J+Ta+3OZycGLeZGQ6DWzk=";
++    rev = "eaaeec4158ffa139fba1ec30d7887f4d836f4120";
++    hash = "sha256-lipgnkqrzjzqwbhtVcWDQypBNzq6Dct/qoM8y/FNiNs=";
 +  };
-+
-+  patches = [
-+    # https://github.com/djrobstep/schemainspect/pull/87
-+    (fetchpatch
-+      {
-+        name = "specify_poetry.patch";
-+        url = "https://github.com/djrobstep/schemainspect/commit/bdcd001ef7798236fe0ff35cef52f34f388bfe68.patch";
-+        hash = "sha256-/SEmcV9GjjvzfbszeGPkfd2DvYenl7bZyWdC0aI3M4M=";
-+      })
-+  ];
 +
 +  nativeBuildInputs = [
 +    poetry-core
 +  ];
-+  propagatedBuildInputs = [
-+    setuptools # needed for 'pkg_resources'
-+    sqlalchemy
-+  ];
++
++  propagatedBuildInputs =
++    [
++      sqlalchemy
++      six
++      packaging
++
++      psycopg2
++      pymysql
++
++      setuptools # needed for 'pkg_resources'
++    ]
++    ++ lib.optional isPy27 pathlib;
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -80,45 +83,23 @@ index 0000000000000..1703853f3c925
 +    postgresql
 +    postgresqlTestHook
 +
-+    sqlbag
++    flask
++    pendulum
 +  ];
 +
 +  preCheck = ''
 +    export PGUSER="nixbld";
-+    export postgresqlEnableTCP=1;
 +  '';
 +  disabledTests = [
 +    # These all fail with "List argument must consist only of tuples or dictionaries":
-+    # Related issue: https://github.com/djrobstep/schemainspect/issues/88
-+    "test_can_replace"
-+    "test_collations"
-+    "test_constraints"
-+    "test_dep_order"
-+    "test_enum_deps"
-+    "test_exclusion_constraint"
-+    "test_fk_col_order"
-+    "test_fk_info"
-+    "test_generated_columns"
-+    "test_identity_columns"
-+    "test_indexes"
-+    "test_inherit"
-+    "test_kinds"
-+    "test_lineendings"
-+    "test_long_identifiers"
-+    "test_partitions"
-+    "test_postgres_inspect"
-+    "test_postgres_inspect_excludeschema"
-+    "test_postgres_inspect_sigleschema"
-+    "test_raw_connection"
-+    "test_relationship"
-+    "test_replica_trigger"
-+    "test_rls"
-+    "test_separate_validate"
-+    "test_sequences"
-+    "test_table_dependency_order"
-+    "test_types_and_domains"
-+    "test_view_trigger"
-+    "test_weird_names"
++    # Related issue: https://github.com/djrobstep/sqlbag/issues/14
++    "test_basic"
++    "test_createdrop"
++    "test_errors_and_messages"
++    "test_flask_integration"
++    "test_orm_stuff"
++    "test_pendulum_for_time_types"
++    "test_transaction_separation"
 +  ];
 +
 +  pytestFlagsArray = [
@@ -126,32 +107,28 @@ index 0000000000000..1703853f3c925
 +    "-svv"
 +    "tests"
 +  ];
++
 +  pythonImportsCheck = [
-+    "schemainspect"
++    "sqlbag"
 +  ];
 +
-+  postUnpack = ''
-+    # this dir is used to bump the version number, having it here fails the build
-+    rm -r ./source/deploy
-+  '';
-+
 +  meta = with lib; {
-+    description = "Schema inspection for PostgreSQL, and potentially others";
-+    homepage = "https://github.com/djrobstep/schemainspect";
++    description = "Handy python code for doing database things";
++    homepage = "https://github.com/djrobstep/sqlbag";
 +    license = with licenses; [ unlicense ];
 +    maintainers = with maintainers; [ soispha ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4cf1f0a21474f..75f09aa1581b3 100644
+index 75f09aa1581b3..69818e9fc784d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11576,6 +11576,8 @@ self: super: with self; {
+@@ -12344,6 +12344,8 @@ self: super: with self; {
  
-   schema = callPackage ../development/python-modules/schema { };
+   sqlalchemy-views = callPackage ../development/python-modules/sqlalchemy-views { };
  
-+  schemainspect = callPackage ../development/python-modules/schemainspect { };
++  sqlbag = callPackage ../development/python-modules/sqlbag { };
 +
-   schema-salad = callPackage ../development/python-modules/schema-salad { };
+   sqlglot = callPackage ../development/python-modules/sqlglot { };
  
-   schemdraw = callPackage ../development/python-modules/schemdraw { };
+   sqlitedict = callPackage ../development/python-modules/sqlitedict { };
