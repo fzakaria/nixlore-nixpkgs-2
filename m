@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sudo-rs: init at 0.2.0
-Date: Sat, 02 Sep 2023 00:42:03 +0000
-Message-ID: <252418.c1703590113@nixpkgs.nixlore.dev>
-In-Reply-To: <252418@nixpkgs.nixlore.dev>
-References: <252418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.2.4 -> 1.2.6
+Date: Sat, 02 Sep 2023 08:06:02 +0000
+Message-ID: <252546.merged.1693641962@nixpkgs.nixlore.dev>
+In-Reply-To: <252546@nixpkgs.nixlore.dev>
+References: <252546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418#issuecomment-1703590113
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252546
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind squashing the 3 commits into 1 ? (I don't see a strong reason to have 3 commits here).
+Merged into master as abf6f9b897483fdc24a0b5a4b138285cc4a0383f.
