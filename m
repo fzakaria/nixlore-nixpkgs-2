@@ -1,15 +1,22 @@
-From: "sochotnicky" <sochotnicky@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supersonic: init at 0.5.2
-Date: Sat, 02 Sep 2023 21:14:16 +0000
-Message-ID: <252989.c1703941771@nixpkgs.nixlore.dev>
-In-Reply-To: <252989@nixpkgs.nixlore.dev>
-References: <252989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprshade: init v0.9.3
+Date: Sat, 02 Sep 2023 21:16:47 +0000
+Message-ID: <252822.rc1313993658@nixpkgs.nixlore.dev>
+In-Reply-To: <252822.patch.c6596609692a@nixpkgs.nixlore.dev>
+References: <252822@nixpkgs.nixlore.dev> <252822.patch.c6596609692a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252989#issuecomment-1703941771
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252822#discussion_r1313993658
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So unfortunately the underlying library (go-glfw) doesn't seem to support fallback from Wayland to X11. Compiling with Wayland disables X11. So I created 2 versions of this package and made them installable in parallel (with desktop file having a suffix to distinguish them)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -18380,6 +18380,12 @@
+>      githubId = 20464732;
+>      name = "Willi Butz";
+>    };
+> +  willswats = {
+
+Split this in a separate commit
