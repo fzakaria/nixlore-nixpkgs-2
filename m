@@ -1,22 +1,22 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: Add note about how to commit new maintainers-list.nix entry
-Date: Sat, 02 Sep 2023 08:07:24 +0000
-Message-ID: <248013.rc1313775771@nixpkgs.nixlore.dev>
-In-Reply-To: <248013.rc1313774767@nixpkgs.nixlore.dev>
-References: <248013@nixpkgs.nixlore.dev> <248013.rc1313774767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] spyder: 5.4.2 -> 5.4.5
+Date: Sat, 02 Sep 2023 08:49:41 +0000
+Message-ID: <247752.rc1313783477@nixpkgs.nixlore.dev>
+In-Reply-To: <247752.rc1313643116@nixpkgs.nixlore.dev>
+References: <247752@nixpkgs.nixlore.dev> <247752.rc1313643116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#discussion_r1313775771
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247752#discussion_r1313783477
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -37,6 +37,9 @@ Below is a short excerpt of some points in there:
-> 
->      The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
-> 
-> +  When adding yourself as maintainer, in the same pull request make a separate commit with the message `maintainers: add <handle>`.
+> diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+> @@ -99,6 +92,7 @@ buildPythonPackage rec {
+>      textdistance
+>      three-merge
+>      watchdog
+> +    yapf
 
-Is it intentional, or is the indentation off?
+Probably not, but `lilv` is currently broken on staging, so I will have to wait to rebuild.
