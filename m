@@ -1,15 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "21eleven" <21eleven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chessx: 1.5.8 -> 1.6.0; add meta.mainProgram and other cleanup
-Date: Sat, 02 Sep 2023 21:33:54 +0000
-Message-ID: <250086.c1703946381@nixpkgs.nixlore.dev>
-In-Reply-To: <250086@nixpkgs.nixlore.dev>
-References: <250086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] azeret-mono: init at 1.0
+Date: Sat, 02 Sep 2023 21:35:08 +0000
+Message-ID: <250276.rc1313999224@nixpkgs.nixlore.dev>
+In-Reply-To: <250276.rc1313964103@nixpkgs.nixlore.dev>
+References: <250276@nixpkgs.nixlore.dev> <250276.rc1313964103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250086#issuecomment-1703946381
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250276#discussion_r1313999224
+X-GitHub-Login: 21eleven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed a few things to align with the nixpkgs guidelines, and reenabled parallel building. should be ready for review now
+> diff --git a/pkgs/data/fonts/azeret-mono/default.nix b/pkgs/data/fonts/azeret-mono/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, stdenvNoCC, fetchFromGitHub }:
+> +
+> +stdenvNoCC.mkDerivation rec {
+
+Thank you for this helpful comment. I now realize that my original `rec` was unnecessary. I appreciate the info on `finalAttrs` nonetheless.
