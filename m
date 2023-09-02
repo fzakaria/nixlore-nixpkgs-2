@@ -1,23 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multimon-ng: add sox as dependency
-Date: Sat, 02 Sep 2023 15:11:37 +0000
-Message-ID: <252931.rc1313863513@nixpkgs.nixlore.dev>
-In-Reply-To: <252931.patch.d51aa069bed0@nixpkgs.nixlore.dev>
-References: <252931@nixpkgs.nixlore.dev> <252931.patch.d51aa069bed0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deltachat-desktop: 1.40.0 -> 1.40.1
+Date: Sat, 02 Sep 2023 15:16:43 +0000
+Message-ID: <252887.c1703860899@nixpkgs.nixlore.dev>
+In-Reply-To: <252887@nixpkgs.nixlore.dev>
+References: <252887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252931#discussion_r1313863513
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252887#issuecomment-1703860899
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/multimon-ng/default.nix b/pkgs/applications/radio/multimon-ng/default.nix
-> @@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = lib.optionals stdenv.isLinux [ libpulseaudio libX11 ];
->  
-> +  propagatedBuildInputs = [ sox ];
+Result of `nixpkgs-review pr 252887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Wouldn't it make more sense to wrap the binary and provide sox in the path?
-This solution only works in `nix-shell`, but not when provided through the system environment or home manger.
+  9 packages built:
+
+- deltachat-cursed
+- deltachat-cursed.dist
+- deltachat-desktop
+- kdeltachat
+- libdeltachat
+- python310Packages.deltachat
+- python310Packages.deltachat.dist
+- python311Packages.deltachat
+- python311Packages.deltachat.dist
