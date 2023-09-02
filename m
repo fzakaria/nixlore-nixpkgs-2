@@ -1,52 +1,42 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nodejs_16: work around building with clang 16
-Date: Sat, 02 Sep 2023 23:15:29 +0000
-Message-ID: <253009.patch.3cb5c1189fcb@nixpkgs.nixlore.dev>
-In-Reply-To: <253009@nixpkgs.nixlore.dev>
-References: <253009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smb3-foundry: 1.2 -> 1.3.1
+Date: Sat, 02 Sep 2023 23:15:50 +0000
+Message-ID: <253010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253009/commits/3cb5c1189fcbe3706fd3cab7fdf4ea52053f7e7d
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253010
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Node v16 can’t build with clang 16 due to `-Wenum-constexpr-conversion`
-errors. Since the backport patch from v8 does not apply to Node v14, and
-it is likely this will become a hard error in future versions of clang,
-use clang 15 when the version in the stdenv is newer.
+## Description of changes
 
-The version of libc++ used with the clang is made to match the one used
-in the stdenv to avoid possible issues with mixing multiple versions of
-libc++ in one binary (e.g., icu links against libc++).
+I had to set the python3 version to 3.11, as the package started using a [new feature](https://peps.python.org/pep-0673/)
+I also removed a patch that has been since upstreamed.
+I added `meta.mainProgram`, and reordered the `meta` tags.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/web/nodejs/v16.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index d4bb94c07d3e5..930b648ca5597 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -1,8 +1,20 @@
--{ callPackage, openssl, python3, fetchpatch, enableNpm ? true }:
-+{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python3, fetchpatch, enableNpm ? true }:
- 
- let
-+  # Clang 16+ cannot build Node v14 due to -Wenum-constexpr-conversion errors.
-+  # Use an older version of clang with the current libc++ for compatibility (e.g., with icu).
-+  ensureCompatibleCC = packages:
-+    if packages.stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion packages.stdenv.cc.cc) "16"
-+      then overrideCC packages.llvmPackages_15.stdenv (packages.llvmPackages_15.stdenv.cc.override {
-+        inherit (packages.llvmPackages) libcxx;
-+        extraPackages = [ packages.llvmPackages.libcxxabi ];
-+      })
-+      else packages.stdenv;
-+
-   buildNodejs = callPackage ./nodejs.nix {
-     inherit openssl;
-+    stdenv = ensureCompatibleCC pkgs;
-+    buildPackages = buildPackages // { stdenv = ensureCompatibleCC buildPackages; };
-     python = python3;
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/253010
+base-commit: 3f9e803102d49388de3862e340ac2f9cbe7381e8
