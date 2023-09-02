@@ -1,19 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azeret-mono: init at 1.0
-Date: Sat, 02 Sep 2023 21:42:11 +0000
-Message-ID: <250276.r1608383347@nixpkgs.nixlore.dev>
-In-Reply-To: <250276@nixpkgs.nixlore.dev>
-References: <250276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc: patches: reorganize and simplify
+Date: Sat, 02 Sep 2023 23:32:13 +0000
+Message-ID: <250496.c1703963848@nixpkgs.nixlore.dev>
+In-Reply-To: <250496@nixpkgs.nixlore.dev>
+References: <250496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250276#pullrequestreview-1608383347
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250496#issuecomment-1703963848
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM now, thanks!
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Works on x86_64-linux 
+`nix build -f . "gcc49.cc" "gcc6" "gcc7" "gcc8" "gcc9" "gcc10" "gcc11" "gcc12" "gcc13" "gnat" "gcc_multi" "gcc_debug" "gcc-arm-embedded"`
