@@ -1,26 +1,19 @@
-From: "nalves599" <nalves599@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pixiecore: fix port 4011 from tcp to udp
-Date: Sat, 02 Sep 2023 00:46:46 +0000
-Message-ID: <252117.c1703592689@nixpkgs.nixlore.dev>
-In-Reply-To: <252117@nixpkgs.nixlore.dev>
-References: <252117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.catppuccin: unstable-2023-07-15 -> unstable-2023-08-21
+Date: Sat, 02 Sep 2023 08:49:39 +0000
+Message-ID: <252120.c1703768115@nixpkgs.nixlore.dev>
+In-Reply-To: <252120@nixpkgs.nixlore.dev>
+References: <252120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252117#issuecomment-1703592689
-X-GitHub-Login: nalves599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252120#issuecomment-1703768115
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I typed incorrectly the issue number on my comment but I have already corrected it sorry.
+Result of `nixpkgs-review pr 252120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What I'm trying to fix is to allow PXE boot with `networking.firewall.enable = true;` and `services.pixiecore.openFirewall = true;`.
+  1 package built:
 
-As mentioned in [this document](https://github.com/danderson/netboot/blob/main/pixiecore/README.booting.md):
-> Once the UEFI client has configured its network, it will then send a DHCPREQUEST packet to port 4011 of our ProxyDHCP server. 
-
-And DHCPREQUEST is a broadcast message that uses UDP protocol.
-
-Reference:
-- https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol#Request
-- https://nixos.wiki/wiki/Netboot
+- tmuxPlugins.catppuccin
