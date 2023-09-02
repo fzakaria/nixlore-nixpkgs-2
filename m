@@ -1,67 +1,37 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qemu-ovmf: broken symlink for `OVMF_*.fd` on `aarch64-linux`
-Date: Sat, 02 Sep 2023 11:39:12 +0000
-Message-ID: <252927@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ttop:_1.0.1_=E2=86=92_1.2.0?=
+Date: Sat, 02 Sep 2023 11:41:11 +0000
+Message-ID: <252928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252927
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252928
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Description
-The symlinks for `/run/libvirt/nix-ovmf/OVMF_*.fd` are broken when using `aarch64-linux`.
-```bash
-$ ls -lh /run/libvirt/nix-ovmf
-total 0
-lrwxrwxrwx 1 root root 70 Sep  2 16:36 AAVMF_CODE.fd -> /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/AAVMF_CODE.fd
-lrwxrwxrwx 1 root root 70 Sep  2 16:36 AAVMF_VARS.fd -> /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/AAVMF_VARS.fd
-lrwxrwxrwx 1 root root 69 Sep  2 16:36 OVMF_CODE.fd -> /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/OVMF_CODE.fd
-lrwxrwxrwx 1 root root 69 Sep  2 16:36 OVMF_VARS.fd -> /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/OVMF_VARS.fd
+## Description of changes
+[Changelog](https://github.com/inv2004/ttop/releases)
 
-
-$ file /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/AAVMF_CODE.fd
-/nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/AAVMF_CODE.fd: TTComp archive data, binary, 1K dictionary
-
-$ file /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/AAVMF_VARS.fd
-/nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/AAVMF_VARS.fd: data
-
-$ file /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/OVMF_CODE.fd
-/nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/OVMF_CODE.fd: cannot open `/nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/OVMF_CODE.fd' (No such file or directory)
-
-$ file /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/OVMF_VARS.fd
-/nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/OVMF_VARS.fd: cannot open `/nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf/FV/OVMF_VARS.fd' (No such file or directory)
-```
-### Steps To Reproduce
-I apologize but I have literally no idea why `qemu-ovmf` is installed. However, I can ponder why.
-```bash
-$ nix-store --query --referrers /nix/store/pbsqw1iwkrcwqbi8ja9klqzwkw0g60av-qemu-ovmf
-/nix/store/wrl6f1wkw08cfzpy7gbvl791kc8swmq3-unit-script-libvirtd-config-start
-```
-In my NixOS configuration, I have `virtualisation.libvirtd.enable` set to `true` and if that is enabled, then `virtualisation.libvirtd.qemu.ovmf.enable` defaults to `true`. This is probably what is installing `qemu-ovmf`.
-
-### Expected behavior
-Pedantically speaking, I just expect the symlink to resolve. :)
-
-I don't much care if (on ARM64) `/run/libvirt/nix-ovmf/OVMF_CODE.fd` resolves to `/nix/store/<hash>-qemu-ovmf/FV/OVMF_CODE.fd` or even `/nix/store/<hash>-qemu-ovmf/FV/AAVMF_CODE.fd`. This is really the maintainer's call.
-
-### Notify maintainers
-@adamcstephens @raitobezarius
-
-### Metadata
-
-In case one wants to look at my NixOS config: [gitlab.com:thefossguy/prathams-nixos](https://gitlab.com/thefossguy/prathams-nixos/-/tree/58874930169f691ac567270fcbc0b39aa6c094ce)
-```console
-[pratham@mahadev:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.3103.841889913dfd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/252927
+GitHub: https://github.com/NixOS/nixpkgs/pull/252928
+base-commit: 0d5eee36d1417f52e5317022ebb3503ba4e5cd14
