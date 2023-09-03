@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeaders: 6.4 -> 6.5
-Date: Sun, 03 Sep 2023 18:20:29 +0000
-Message-ID: <252587.c1704368236@nixpkgs.nixlore.dev>
-In-Reply-To: <252587@nixpkgs.nixlore.dev>
-References: <252587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixup of PR #240982
+Date: Sun, 03 Sep 2023 20:09:44 +0000
+Message-ID: <252597.c1704390917@nixpkgs.nixlore.dev>
+In-Reply-To: <252597@nixpkgs.nixlore.dev>
+References: <252597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252587#issuecomment-1704368236
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252597#issuecomment-1704390917
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`strace` update PR: https://github.com/NixOS/nixpkgs/pull/252919
+@GrahamcOfBorg test jool
