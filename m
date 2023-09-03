@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.44.1 -> 0.45.0
-Date: Sun, 03 Sep 2023 13:23:34 +0000
-Message-ID: <253044.merged.1693747414@nixpkgs.nixlore.dev>
-In-Reply-To: <253044@nixpkgs.nixlore.dev>
-References: <253044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: 15.9.0 -> 15.10.0
+Date: Sun, 03 Sep 2023 13:26:01 +0000
+Message-ID: <253025.merged.1693747561@nixpkgs.nixlore.dev>
+In-Reply-To: <253025@nixpkgs.nixlore.dev>
+References: <253025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253025
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb5418cefa4acbe7a5946f2fb7db22f994b3d877.
+Merged into master as 141bd477cd9a82c32749bc6748b32bf2a8d55e5e.
