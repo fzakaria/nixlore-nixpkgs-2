@@ -1,29 +1,23 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.steamship: 2.17.22 -> 2.17.27
-Date: Sun, 03 Sep 2023 18:01:11 +0000
-Message-ID: <253136.c1704364619@nixpkgs.nixlore.dev>
-In-Reply-To: <253136@nixpkgs.nixlore.dev>
-References: <253136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: disable faulty tests
+Date: Sun, 03 Sep 2023 18:05:06 +0000
+Message-ID: <253082.rc1314296479@nixpkgs.nixlore.dev>
+In-Reply-To: <253082.rc1314290234@nixpkgs.nixlore.dev>
+References: <253082@nixpkgs.nixlore.dev> <253082.rc1314290234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253136#issuecomment-1704364619
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253082#discussion_r1314296479
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253136` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+> @@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # https://github.com/neomutt/neomutt/issues/3773#issuecomment-1493295144
+>      ./fix-open-very-large-mailbox.patch
+> +    # Cherry-pick https://github.com/neomutt/neomutt/pull/3933
+> +    ./disable-faulty-char-tests.patch
 
-  4 packages marked as broken and skipped:
-
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-
-  4 packages built:
-
-- python310Packages.steamship
-- python310Packages.steamship.dist
-- python311Packages.steamship
-- python311Packages.steamship.dist
+Ah, I thought this was neater because the patch doesn't cleanly apply (specifically the `.github/workflows/macos.yml` hunk fails to apply)
