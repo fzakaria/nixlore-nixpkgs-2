@@ -1,21 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/yazi: init
-Date: Sun, 03 Sep 2023 08:22:30 +0000
-Message-ID: <253071.rc1314173327@nixpkgs.nixlore.dev>
-In-Reply-To: <253071.rc1314172098@nixpkgs.nixlore.dev>
-References: <253071@nixpkgs.nixlore.dev> <253071.rc1314172098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swc: 0.91.67 -> 0.91.68
+Date: Sun, 03 Sep 2023 08:22:52 +0000
+Message-ID: <253075.c1704046974@nixpkgs.nixlore.dev>
+In-Reply-To: <253075@nixpkgs.nixlore.dev>
+References: <253075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253071#discussion_r1314173327
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253075#issuecomment-1704046974
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/yazi.nix b/nixos/modules/programs/yazi.nix
-> @@ -0,0 +1,49 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +with lib;
+Result of `nixpkgs-review pr 253075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed.
+  1 package built:
+
+- swc
