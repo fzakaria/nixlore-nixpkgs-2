@@ -1,44 +1,44 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bilibili: 1.11.4-1 -> 1.11.4-2
-Date: Sun, 03 Sep 2023 11:27:48 +0000
-Message-ID: <253099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bilibili: 1.11.4-1 -> 1.11.4-2
+Date: Sun, 03 Sep 2023 11:27:49 +0000
+Message-ID: <253099.patch.f514fa8dac25@nixpkgs.nixlore.dev>
+In-Reply-To: <253099@nixpkgs.nixlore.dev>
+References: <253099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253099/commits/f514fa8dac25bfa68f64ed8c498d715e08e10abe
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/msojocs/bilibili-linux/releases/tag/v1.11.4-2
-
-diff: https://github.com/msojocs/bilibili-linux/compare/v1.11.4-1...v1.11.4-2
-
-added myself as a maintainer of this package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253099
-base-commit: f6c8c6ef07e1657bd223fa500c86f88c2ed6301a
+ pkgs/applications/video/bilibili/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/bilibili/default.nix b/pkgs/applications/video/bilibili/default.nix
+index c61d0198c1c77..093db899e4425 100644
+--- a/pkgs/applications/video/bilibili/default.nix
++++ b/pkgs/applications/video/bilibili/default.nix
+@@ -7,10 +7,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bilibili";
+-  version = "1.11.4-1";
++  version = "1.11.4-2";
+   src = fetchurl {
+     url = "https://github.com/msojocs/bilibili-linux/releases/download/v${version}/io.github.msojocs.bilibili_${version}_amd64.deb";
+-    hash = "sha256-fsHPbugjY9GAWrEFZDTNqVaewXDF/NZRmG+N2Pkc4bY=";
++    hash = "sha256-nUixkNZPIqeMUdjJxaNrHODFbShDqHFHVoKRZKAVjyc=";
+   };
+ 
+   unpackPhase = ''
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+     description = "Electron-based bilibili desktop client";
+     homepage = "https://github.com/msojocs/bilibili-linux";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ jedsek ];
++    maintainers = with maintainers; [ jedsek kashw2 ];
+     platforms = platforms.unix;
+   };
+ }
