@@ -1,64 +1,40 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ell: 0.57 -> 0.58
-Date: Sun, 03 Sep 2023 14:47:58 +0000
-Message-ID: <253143.patch.0b72a1e93de6@nixpkgs.nixlore.dev>
-In-Reply-To: <253143@nixpkgs.nixlore.dev>
-References: <253143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boost183: init at 1.83.0
+Date: Sun, 03 Sep 2023 14:49:24 +0000
+Message-ID: <253144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253143/commits/0b72a1e93de66e0e17949b860a057c4cbfcecd7e
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253144
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ell/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/ell/default.nix b/pkgs/os-specific/linux/ell/default.nix
-index bde39a41b525b..bef36ac4a1217 100644
---- a/pkgs/os-specific/linux/ell/default.nix
-+++ b/pkgs/os-specific/linux/ell/default.nix
-@@ -3,18 +3,20 @@
- , autoreconfHook
- , pkg-config
- , dbus
-+, fetchpatch
-+, sysctl
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "ell";
--  version = "0.57";
-+  version = "0.58";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/libs/ell/ell.git";
-     rev = version;
--    sha256 = "sha256-9d9WMCByQ1TKWpzWe5msts1LG+BKKqwCgaMBbD74/+4=";
-+    hash = "sha256-CwUwwvyT541aIvypVMqRhHkVJLna121Cme+v7c0FLWo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -24,8 +26,18 @@ stdenv.mkDerivation rec {
- 
-   nativeCheckInputs = [
-     dbus
-+    # required as the sysctl test works on some machines
-+    sysctl
-   ];
- 
-+  patches = [
-+    # /proc/sys/net/core/somaxconn doesn't always exist in the nix build environment
-+    (fetchpatch {
-+      name = "skip-sysctl-test-if-sysfs-not-available.patch";
-+      url = "https://patchwork.kernel.org/project/ell/patch/526DA75D-01AB-4D85-BF5C-5F25E5C39480@kloenk.dev/raw/";
-+      hash = "sha256-YYGYWQ67cbMLt6RnqZmHt+tpvVIDKPbSCqPIouk6alU=";
-+    })
-+  ];
-   enableParallelBuilding = true;
- 
-   # tests sporadically fail on musl
+https://www.boost.org/users/history/version_1_83_0.html
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253144
+base-commit: f53ec4f6d815f80f7ee6a490a946b1b2b4f9cb09
