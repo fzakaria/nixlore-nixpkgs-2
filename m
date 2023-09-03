@@ -1,19 +1,24 @@
-From: "ktrinh-anduril" <ktrinh-anduril@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: Add pre-switch checks
-Date: Mon, 28 Aug 2023 19:58:59 +0000
-Message-ID: <236375.r1598997790@nixpkgs.nixlore.dev>
-In-Reply-To: <236375@nixpkgs.nixlore.dev>
-References: <236375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openresolv: add gnused and dbus to PATH
+Date: Sun, 03 Sep 2023 22:01:42 +0000
+Message-ID: <236255.rc1314322813@nixpkgs.nixlore.dev>
+In-Reply-To: <236255.patch.17ad94eabdb7@nixpkgs.nixlore.dev>
+References: <236255@nixpkgs.nixlore.dev> <236255.patch.17ad94eabdb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236375#pullrequestreview-1598997790
-X-GitHub-Login: ktrinh-anduril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236255#discussion_r1314322813
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/openresolv/default.nix b/pkgs/tools/networking/openresolv/default.nix
+> @@ -27,7 +27,8 @@ stdenv.mkDerivation rec {
+>    installFlags = [ "SYSCONFDIR=$(out)/etc" ];
+>  
+>    postInstall = ''
+> -    wrapProgram "$out/sbin/resolvconf" --set PATH "${coreutils}/bin"
+> +    wrapProgram "$out/sbin/resolvconf" \
+> +      --set PATH "${coreutils}/bin:${gnused}/bin:${dbus}/bin"
 
-lgtm
-
-Reviewed-by: ktrinh-anduril <ktrinh-anduril@users.noreply.github.com>
+Can you use `lib.makeBinPath` ?
