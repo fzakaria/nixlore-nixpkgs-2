@@ -1,47 +1,43 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stripe-cli: 1.17.1 -> 1.17.2
-Date: Sun, 03 Sep 2023 07:29:11 +0000
-Message-ID: <253068.patch.0bd0eda4d725@nixpkgs.nixlore.dev>
-In-Reply-To: <253068@nixpkgs.nixlore.dev>
-References: <253068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] php: 8.1.23, 8.2.10
+Date: Sun, 03 Sep 2023 07:30:08 +0000
+Message-ID: <253069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253068/commits/0bd0eda4d725fb20b92e598dd2a5f321ae6a23cb
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253069
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/stripe-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+8.1.23: https://www.php.net/ChangeLog-8.php#8.1.23
+8.2.10: https://www.php.net/ChangeLog-8.php#8.2.10
 
-diff --git a/pkgs/tools/admin/stripe-cli/default.nix b/pkgs/tools/admin/stripe-cli/default.nix
-index 727f6f605cbeb..45fdbff603213 100644
---- a/pkgs/tools/admin/stripe-cli/default.nix
-+++ b/pkgs/tools/admin/stripe-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "stripe-cli";
--  version = "1.17.1";
-+  version = "1.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "stripe";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-5j2DHbBLHQWtkQP8qTTxD949alo5mh88Vgv5cus8C/w=";
-+    hash = "sha256-MzzjrGtqbtZMvfL7dPAsKHF2ZTneSdtDuwHQQcyrQDw=";
-   };
-   vendorHash = "sha256-DYA6cu2KzEBZ4wsT7wjcdY1endQQOZlj2aOwu6iGLew=";
- 
-@@ -72,7 +72,7 @@ buildGoModule rec {
-       Create, retrieve, update, or delete API objects.
-     '';
-     license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ RaghavSood jk ];
-+    maintainers = with maintainers; [ RaghavSood jk kashw2 ];
-     mainProgram = "stripe";
-   };
- }
+These are not security releases
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253069
+base-commit: 5e9ff98d1dccbb391a9769b5dc660a5f6e39c18b
