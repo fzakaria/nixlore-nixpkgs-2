@@ -1,43 +1,43 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_083/100]_webkitgtk:_2.42.3_=E2=86=92_2.42.4?=
-Date: Sun, 03 Sep 2023 05:10:24 +0000
-Message-ID: <253047.patch.12fd10ea6af2@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] hut: 0.3.0 -> 0.4.0
+Date: Sun, 03 Sep 2023 05:10:25 +0000
+Message-ID: <253047.patch.87a111552273@nixpkgs.nixlore.dev>
 In-Reply-To: <253047@nixpkgs.nixlore.dev>
 References: <253047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/12fd10ea6af2af0861ee200a47efbe3010c25b51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/87a111552273a541ded011538a78fdfced1c734b
 X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.42.3...webkitgtk-2.42.4
-https://webkitgtk.org/2023/12/15/webkitgtk2.42.4-released.html
-(cherry picked from commit 0438d62639bc1fdc3d043def87c4c3ec288f3aa9)
+(cherry picked from commit e37a3c3b506a5c4bc2e83f4a896dffa1360f86e0)
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/hut/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index c5bf837b3dace..7104f6c3c8516 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -70,7 +70,7 @@
+diff --git a/pkgs/applications/version-management/hut/default.nix b/pkgs/applications/version-management/hut/default.nix
+index 931f85fd45f0b..0a22f17fbf139 100644
+--- a/pkgs/applications/version-management/hut/default.nix
++++ b/pkgs/applications/version-management/hut/default.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.42.3";
-+  version = "2.42.4";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "6.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
+ buildGoModule rec {
+   pname = "hut";
+-  version = "0.3.0";
++  version = "0.4.0";
  
-   outputs = [ "out" "dev" "devdoc" ];
-@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ChpGMARWKLOm/pXactxHhSz/INZr4axv0NZpyIwT2OI=";
-+    hash = "sha256-UiiLML2iI3NELOy4b5yaVprY1HaaH5ezUikO2Spn7YY=";
+   src = fetchFromSourcehut {
+     owner = "~emersion";
+     repo = "hut";
+     rev = "v${version}";
+-    sha256 = "sha256-kr5EWQ3zHUp/oNPZV2d3j9AyoEmHEX8/rETiMKTBi3s=";
++    sha256 = "sha256-9RSJ+SRXYBjdiuHScgFm5i0/Xi81pJfURPKAGCk+l04=";
    };
  
-   patches = lib.optionals stdenv.isLinux [
+-  vendorHash = "sha256-aoqGb7g8UEC/ydmL3GbWGy3HDD1kfDJOMeUP4nO9waA=";
++  vendorHash = "sha256-OxnplvBx2sFctdNSVd0S0tgiRt5Yah3ga4mORT2Kz6U=";
+ 
+   nativeBuildInputs = [
+     scdoc
