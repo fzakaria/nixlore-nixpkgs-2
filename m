@@ -1,23 +1,32 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.8.1 -> 3.8.2
-Date: Sun, 03 Sep 2023 03:43:56 +0000
-Message-ID: <253038.c1703998656@nixpkgs.nixlore.dev>
-In-Reply-To: <253038@nixpkgs.nixlore.dev>
-References: <253038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dae,nixos/dae: 0.2.4 -> 0.3.0
+Date: Sun, 03 Sep 2023 03:44:02 +0000
+Message-ID: <252978.rc1314088102@nixpkgs.nixlore.dev>
+In-Reply-To: <252978.patch.ec0755d5f74a@nixpkgs.nixlore.dev>
+References: <252978@nixpkgs.nixlore.dev> <252978.patch.ec0755d5f74a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253038#issuecomment-1703998656
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252978#discussion_r1314088102
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/dae.nix b/nixos/modules/services/networking/dae.nix
+> @@ -1,41 +1,159 @@
+> [...]
+> +      };
+> +
+> +      configFile = mkOption {
+> +        type = types.path;
+> +        default = "/etc/dae/config.dae";
+> +        example = "/path/to/your/config.dae";
+> +        description = mdDoc ''
+> +          The path of dae config file, end with `.dae`.
 
-  5 packages built:
-
-- mailman
-- mailman-hyperkitty
-- mailman-hyperkitty.dist
-- mailman.dist
-- postfix
+How about adding a link for an example conf here?
+```suggestion
+          The path of dae config file, end with `.dae`.
+          
+          See <https://github.com/daeuniverse/dae/blob/main/example.dae>.
+```
