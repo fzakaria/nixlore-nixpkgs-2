@@ -1,30 +1,40 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/yazi: init
-Date: Sun, 03 Sep 2023 08:29:18 +0000
-Message-ID: <253071.rc1314175909@nixpkgs.nixlore.dev>
-In-Reply-To: <253071.patch.6b2934d6e906@nixpkgs.nixlore.dev>
-References: <253071@nixpkgs.nixlore.dev> <253071.patch.6b2934d6e906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mycli: 1.26.1 -> 1.27.0
+Date: Sun, 03 Sep 2023 08:34:04 +0000
+Message-ID: <253079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253071#discussion_r1314175909
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253079
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/yazi.nix b/nixos/modules/programs/yazi.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
-> +
-> +    environment.variables.YAZI_CONFIG_HOME = pkgs.linkFarm "yazi" (lib.attrsets.mergeAttrsList (map
+## Description of changes
 
+diff: https://github.com/dbcli/mycli/compare/v1.26.1...v1.27.0
 
-> These variables will be set on shell initialisation (e.g. in /etc/profile). 
+## Things done
 
-Each change to `settings` is going to need a relogin/shell restart. Maybe point it to a symlink in `/etc` instead?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253079
+base-commit: aa6dc6cebf1f2bf756e24a06e479d68cc0710b97
