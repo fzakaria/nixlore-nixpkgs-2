@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] postfix: 3.8.1 -> 3.8.2
-Date: Sun, 03 Sep 2023 14:56:01 +0000
-Message-ID: <253114.merged.1693752961@nixpkgs.nixlore.dev>
-In-Reply-To: <253114@nixpkgs.nixlore.dev>
-References: <253114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.mutter43:_43.7_=E2=86=92_43.8?=
+Date: Sun, 03 Sep 2023 14:56:13 +0000
+Message-ID: <253106.merged.1693752973@nixpkgs.nixlore.dev>
+In-Reply-To: <253106@nixpkgs.nixlore.dev>
+References: <253106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253114
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253106
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as c086f94f045a52abc673a311090710cf54a214e4.
+Merged into master as 979b4f4b1b23e3986ab10d389f1ce1971bdccedf.
