@@ -1,21 +1,19 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: indilib: ZWO and QHY cameras aren't recognised
-Date: Fri, 25 Aug 2023 14:34:41 +0000
-Message-ID: <176838.c1693462561@nixpkgs.nixlore.dev>
-In-Reply-To: <176838@nixpkgs.nixlore.dev>
-References: <176838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: cargo: Use rustc and cargo built on Build for cross-compiling
+Date: Sun, 03 Sep 2023 09:21:08 +0000
+Message-ID: <176694.r1608462231@nixpkgs.nixlore.dev>
+In-Reply-To: <176694@nixpkgs.nixlore.dev>
+References: <176694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/176838#issuecomment-1693462561
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176694#pullrequestreview-1608462231
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the `fxload` package to fx3 https://github.com/NixOS/nixpkgs/pull/208253 
- ... but the QHY is disabled in the indilib build ... 
+Approved.
 
-there is an issue specifically for QHY:  
-#217564 and https://github.com/NixOS/nixpkgs/issues/200154
+LGTM
 
-I dropped on it but might pick it up in the future if it's not done.
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>
