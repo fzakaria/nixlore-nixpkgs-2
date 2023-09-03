@@ -1,39 +1,104 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 116.0.3-1 -> 117.0-1
-Date: Sun, 03 Sep 2023 05:52:37 +0000
-Message-ID: <253050.patch.4527f9b7f99b@nixpkgs.nixlore.dev>
-In-Reply-To: <253050@nixpkgs.nixlore.dev>
-References: <253050@nixpkgs.nixlore.dev>
+Subject: ORPort not set in torc, even when set explicitly in `configuration.nix`
+Date: Sun, 03 Sep 2023 06:05:09 +0000
+Message-ID: <253051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253050/commits/4527f9b7f99be466bcc37b7e96d2dbce6f040f59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253051
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Describe the bug
+Despite `ORPort` being set explicitly in `services.tor.settings.ORPort`, it won't show in the resulting `torc` file created in nix store. This issue is caused when `BridgeRelay` is set to `true`.
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index c9ecd3de9219a..dd16dbaffe7c8 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "116.0.3-1",
-+  "packageVersion": "117.0-1",
-   "source": {
--    "rev": "116.0.3-1",
--    "sha256": "19l5nny96p89xm8c9f5m1435sglshn7izmjnj338c8qh217zxiyq"
-+    "rev": "117.0-1",
-+    "sha256": "05d3fkcwv08lavb3r6lwpcyl7nq323j0nirlq0z1l4l2mk56jk8d"
-   },
-   "firefox": {
--    "version": "116.0.3",
--    "sha512": "194c50e9ba5a918c37fbef8cd72ffb98e5e9f51955d8172b6666a758b5f20777ca0a7f79dff0328305fb6dafefb102ab002e326f47d0965a4dc6d3e9287c42b9"
-+    "version": "117.0",
-+    "sha512": "4d2afa9bac9d0724fb3568f77a8103d75e90635802f47f2023127de07d70ff145fb0c19e6a4fd37bfe93a7bbb1ec506955c0d4fe3b07057561ebea82b8d6c8d2"
-   }
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add basic tor config to `configuration.nix`:
+```nix
+services = {
+  tor = {
+    enable = true;
+    settings = {
+      ORPort = 9001;
+      SOCKSPort = 9050;
+      BridgeRelay = true;
+      ServerTransportPlugin = {
+        transports = [ "obfs4" ];
+        exec = "${pkgs.obfs4}/bin/obfs4proxy";
+      };
+      ServerTransportListenAddr = "obfs4 0.0.0.0:9001";
+      ExtORPort = "auto";
+      ContactInfo = "info@tor.org";
+      Nickname = "nickname";
+    };
+  };
+};
+```
+2. Run `nixos-rebuild switch`
+3. View logs with `journalctl -xeu "tor"`:
+```console
+Sep 03 11:32:43 nixos systemd[1]: Starting Tor Daemon...
+░░ Subject: A start job for unit tor.service has begun execution
+░░ Defined-By: systemd
+░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+░░ 
+░░ A start job for unit tor.service has begun execution.
+░░ 
+░░ The job identifier is 49301.
+Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.112 [notice] Tor 0.4.7.13 running on Linux with Libevent 2.1.12-stable, OpenSSL 3.0.10, Zlib 1.2.13, Liblzma 5.4.3, Libzstd 1.5.5 and Glibc 2.37 as libc.
+Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.112 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://support.torproject.org/faq/staying-anonymous/
+Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.112 [notice] Read configuration file "/nix/store/5csczihrlzrhblwl4hcjl91m71ljd0wh-torrc".
+Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.113 [warn] Failed to parse/validate config: BridgeRelay is 1, ORPort is not set. This is an invalid combination.
+Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.113 [err] Reading config failed--see warnings above.
+```
+4. View the generated torc file
+```console
+cat /nix/store/5csczihrlzrhblwl4hcjl91m71ljd0wh-torrc
+AutomapHostsSuffixes .onion,.exit
+BridgeRelay 1
+ContactInfo info@tor.org
+DataDirectory /var/lib/tor
+ExitPolicy reject *:*
+ExtORPort auto
+GeoIPFile /nix/store/i8xlraybgiqr37kw7hhslj60vxjx4jq3-tor-0.4.7.13-geoip/share/tor/geoip
+GeoIPv6File /nix/store/i8xlraybgiqr37kw7hhslj60vxjx4jq3-tor-0.4.7.13-geoip/share/tor/geoip6
+Nickname nickname
+PublishServerDescriptor 0
+SOCKSPort 0
+ServerTransportListenAddr obfs4 0.0.0.0:9001
+ServerTransportPlugin obfs4 exec /nix/store/n792myndals2syg2qc5hkym97xaviny6-obfs4-0.0.14/bin/obfs4proxy
+ShutdownWaitLength 30
+```
+(As you can see, ORPort is missing for some reason)
+
+### Expected behavior
+Tor should work as expected
+
+### Screenshots
+\-
+
+### Additional context
+\-
+
+### Notify maintainers
+@thoughtpolice
+@joachifm
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.3085.2ab91c8d65c0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253051
