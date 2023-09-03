@@ -1,45 +1,40 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quisk: 4.2.17 -> 4.2.22
-Date: Sun, 03 Sep 2023 12:02:23 +0000
-Message-ID: <253102.patch.7f43fba49807@nixpkgs.nixlore.dev>
-In-Reply-To: <253102@nixpkgs.nixlore.dev>
-References: <253102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glpaper: clear up input
+Date: Sun, 03 Sep 2023 12:02:56 +0000
+Message-ID: <253103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253102/commits/7f43fba498070083ff26393fb97cc6201e163f8d
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253103
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/quisk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/radio/quisk/default.nix b/pkgs/applications/radio/quisk/default.nix
-index 86b4db693ca25..785f5cd8d94b8 100644
---- a/pkgs/applications/radio/quisk/default.nix
-+++ b/pkgs/applications/radio/quisk/default.nix
-@@ -8,11 +8,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "quisk";
--  version = "4.2.17";
-+  version = "4.2.22";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-eF/3++wRG0JulVTT+GvtqleBPkzLSZeu+RfHDI1xfOY=";
-+    sha256 = "sha256-F6xSE1EgWlHlrd4W79tmhTg/FS7QUPH3NWzWIljAAg4=";
-   };
- 
-   buildInputs = [
-@@ -45,7 +45,7 @@ python3.pkgs.buildPythonApplication rec {
-     '';
-     license = licenses.gpl2Plus;
-     homepage = "https://james.ahlstrom.name/quisk/";
--    maintainers = with maintainers; [ pulsation ];
-+    maintainers = with maintainers; [ pulsation kashw2 ];
-     platforms = platforms.linux;
-   };
- }
+no wlroots/wayland-protocols in buildinput
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253103
+base-commit: 05a5bbc71991d0b1a105b845af4be9c026151143
