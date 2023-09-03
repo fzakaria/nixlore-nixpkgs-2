@@ -1,15 +1,29 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wonderdraft: init at 1.1.7.3
-Date: Sun, 03 Sep 2023 17:08:45 +0000
-Message-ID: <253035.r1608555150@nixpkgs.nixlore.dev>
-In-Reply-To: <253035@nixpkgs.nixlore.dev>
-References: <253035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liana: init at 2.0
+Date: Sun, 03 Sep 2023 17:09:35 +0000
+Message-ID: <252917.rc1314290040@nixpkgs.nixlore.dev>
+In-Reply-To: <252917.rc1314262063@nixpkgs.nixlore.dev>
+References: <252917@nixpkgs.nixlore.dev> <252917.rc1314262063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253035#pullrequestreview-1608555150
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252917#discussion_r1314290040
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/blockchains/liana/default.nix b/pkgs/applications/blockchains/liana/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    expat
+> +    fontconfig
+> +    freetype
+> +    freetype.dev
+> +    libGL
+> +    pkg-config
+
+Oh yeah, not needed. And I moved the runtime libs into their own variable and made use of `lib.makeLibraryPath`.
+
+Builds and runs fine still :)
