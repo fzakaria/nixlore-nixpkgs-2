@@ -1,27 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dorion: init at 1.0.1
-Date: Sun, 03 Sep 2023 04:51:57 +0000
-Message-ID: <252627.rc1314103332@nixpkgs.nixlore.dev>
-In-Reply-To: <252627.rc1313991878@nixpkgs.nixlore.dev>
-References: <252627@nixpkgs.nixlore.dev> <252627.rc1313991878@nixpkgs.nixlore.dev>
+Date: Sun, 03 Sep 2023 05:04:02 +0000
+Message-ID: <252627.c1704007721@nixpkgs.nixlore.dev>
+In-Reply-To: <252627@nixpkgs.nixlore.dev>
+References: <252627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252627#discussion_r1314103332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252627#issuecomment-1704007721
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/dorion/default.nix b/pkgs/applications/networking/instant-messengers/dorion/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  version = "1.0.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/SpikeHD/Dorion/releases/download/v${version}/Dorion_${version}_amd64.deb";
-> +    sha256 = "sha256-IYqJ5mz+XGHf4GVSW2Mq/z8xWLs4Y4KRWZ6fAtIg2tk=";
-> +  };
-> +
-> +  runtimeDependencies = [
-
-Hmm what do you mean? The hash?
+Is there any way I can combine the commits into one without cloning the repository? :smile:
