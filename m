@@ -1,32 +1,46 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/mautrix-whatsapp: set default homeserver address
-Date: Sun, 03 Sep 2023 23:15:04 +0000
-Message-ID: <253196.patch.5fc70937a127@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/mautrix-whatsapp: log to the journal only
+Date: Sun, 03 Sep 2023 23:15:05 +0000
+Message-ID: <253196.patch.4fb8212162e1@nixpkgs.nixlore.dev>
 In-Reply-To: <253196@nixpkgs.nixlore.dev>
 References: <253196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253196/commits/5fc70937a127092c48645d6f5061c0be9d45c69a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253196/commits/4fb8212162e1e90489412ab2ddabe6fcfdcce341
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without one the bridge won't start.
-Note: localhost:8448 is the default listening address of matrix-synapse.
+Logging outside the journal requires to manually clean/rotate the logs
+and is quite surprising behavior: it should not be the default.
 ---
- nixos/modules/services/matrix/mautrix-whatsapp.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../modules/services/matrix/mautrix-whatsapp.nix  | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.nix b/nixos/modules/services/matrix/mautrix-whatsapp.nix
-index 78d0b616d992e..7e568733b7b7d 100644
+index 7e568733b7b7d..c4dc482134956 100644
 --- a/nixos/modules/services/matrix/mautrix-whatsapp.nix
 +++ b/nixos/modules/services/matrix/mautrix-whatsapp.nix
-@@ -14,6 +14,7 @@
+@@ -37,16 +37,11 @@
+     };
+     logging = {
+       min_level = "info";
+-      writers = [
+-        {
+-          type = "stdout";
+-          format = "pretty-colored";
+-        }
+-        {
+-          type = "file";
+-          format = "json";
+-        }
+-      ];
++      writers = lib.singleton {
++        type = "stdout";
++        format = "pretty-colored";
++        time_format = " ";
++      };
+     };
+   };
  
-   mkDefaults = lib.mapAttrsRecursive (n: v: lib.mkDefault v);
-   defaultConfig = {
-+    homeserver.address = "http://localhost:8448";
-     appservice = {
-       hostname = "[::]";
-       port = appservicePort;
