@@ -1,15 +1,67 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] Merge pull request #273578 from NixOS/backport-255577-to-release-23.11
-Date: Sun, 03 Sep 2023 05:10:40 +0000
-Message-ID: <253047.patch.1e2e384c5b7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] rapidcheck: Use stock installation, multiple outputs
+Date: Sun, 03 Sep 2023 05:10:41 +0000
+Message-ID: <253047.patch.0acb4d6350b8@nixpkgs.nixlore.dev>
 In-Reply-To: <253047@nixpkgs.nixlore.dev>
 References: <253047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/1e2e384c5b7c50dbf8e9c441a9e58d85f408b01f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/0acb4d6350b81f2d8276f1dd22a7ae7cec515a37
 X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1e2e384c5b7c50dbf8e9c441a9e58d85f408b01f is a merge and has no patch of its own.]
+We had neglected to nice `RC_INSTALL_ALL_EXTRAS`, which will take care
+of installing the "extras" for us.
+
+Now that they are in a standard directory, we don't need to smuggle in
+the extra `-I` for Nix's tests either.
+
+(cherry picked from commit ab8cf01579ce0eba0202b0c84a71fd54ccfe4fc2)
+---
+ pkgs/development/libraries/rapidcheck/default.nix | 11 +++--------
+ pkgs/tools/package-management/nix/common.nix      |  2 --
+ 2 files changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/libraries/rapidcheck/default.nix b/pkgs/development/libraries/rapidcheck/default.nix
+index fe94f5dce959f..e4acb5dfef891 100644
+--- a/pkgs/development/libraries/rapidcheck/default.nix
++++ b/pkgs/development/libraries/rapidcheck/default.nix
+@@ -16,20 +16,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-nq2VBDREkAOnvtdYr3m0TYNXx7mv9hbV5HZFVL2uTTg=";
+   };
+ 
++  outputs = [ "out" "dev" ];
++
+   nativeBuildInputs = [ cmake ];
+ 
+   cmakeFlags = [
+     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    (lib.cmakeBool "RC_INSTALL_ALL_EXTRAS" true)
+   ];
+ 
+-  # Install the extras headers
+-  postInstall = ''
+-    cp -r $src/extras $out
+-    chmod -R +w $out/extras
+-    rm $out/extras/CMakeLists.txt
+-    rm $out/extras/**/CMakeLists.txt
+-  '';
+-
+   passthru.updateScript = unstableGitUpdater { };
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+index d61384ec10554..0ea47dd7e17cf 100644
+--- a/pkgs/tools/package-management/nix/common.nix
++++ b/pkgs/tools/package-management/nix/common.nix
+@@ -182,8 +182,6 @@ self = stdenv.mkDerivation {
+     "--enable-gc"
+   ] ++ lib.optionals (!enableDocumentation) [
+     "--disable-doc-gen"
+-  ] ++ lib.optionals atLeast214 [
+-    "CXXFLAGS=-I${lib.getDev rapidcheck}/extras/gtest/include"
+   ] ++ lib.optionals stdenv.isLinux [
+     "--with-sandbox-shell=${busybox-sandbox-shell}/bin/busybox"
+   ] ++ lib.optionals (atLeast210 && stdenv.isLinux && stdenv.hostPlatform.isStatic) [
