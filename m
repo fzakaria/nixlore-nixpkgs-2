@@ -1,47 +1,33 @@
-From: "SharzyL" <me@sharzy.in>
+From: "Tom Vincent" <github@tlvince.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] inter: 3.19 -> 4.0
-Date: Sun, 03 Sep 2023 05:10:00 +0000
-Message-ID: <253047.patch.871b1cbf5cf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] signal-desktop: re-enable wayland
+Date: Sun, 03 Sep 2023 05:10:01 +0000
+Message-ID: <253047.patch.05471be3202b@nixpkgs.nixlore.dev>
 In-Reply-To: <253047@nixpkgs.nixlore.dev>
 References: <253047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/871b1cbf5cf5d5154e2770ed3913492d2cc78098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/05471be3202b630ac1788413af2baf71ad584f23
 X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c6a430429776cf591042557a4a117b485d55ebb2)
+(cherry picked from commit 537bd7e4e67fa440d4431d4487f616fce7e55928)
 ---
- pkgs/data/fonts/inter/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/instant-messengers/signal-desktop/generic.nix   | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
-index 46ab699fd3986..0cbf67902f1c1 100644
---- a/pkgs/data/fonts/inter/default.nix
-+++ b/pkgs/data/fonts/inter/default.nix
-@@ -2,19 +2,19 @@
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+index aec46a8c0f6bb..ffc6298e7466b 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+@@ -152,8 +152,7 @@ stdenv.mkDerivation rec {
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc pipewire ] }"
+-      # Currently crashes see https://github.com/NixOS/nixpkgs/issues/222043
+-      #--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+     )
  
- stdenvNoCC.mkDerivation rec {
-   pname = "inter";
--  version = "3.19";
-+  version = "4.0";
- 
-   src = fetchzip {
-     url = "https://github.com/rsms/inter/releases/download/v${version}/Inter-${version}.zip";
-     stripRoot = false;
--    hash = "sha256-6kUQUTFtxiJEU6sYC6HzMwm1H4wvaKIoxoY3F6GJJa8=";
-+    hash = "sha256-hFK7xFJt69n+98+juWgMvt+zeB9nDkc8nsR8vohrFIc=";
-   };
- 
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/share/fonts/opentype
--    cp */*.otf $out/share/fonts/opentype
-+    mkdir -p $out/share/fonts/truetype
-+    cp Inter.ttc InterVariable*.ttf $out/share/fonts/truetype
- 
-     runHook postInstall
-   '';
