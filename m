@@ -1,40 +1,44 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "tilpner" <git@tilpner.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: add remote{Read, Write}.headers options
-Date: Sun, 03 Sep 2023 21:50:07 +0000
-Message-ID: <253184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: add remote{Read, Write}.headers options
+Date: Sun, 03 Sep 2023 21:50:08 +0000
+Message-ID: <253184.patch.8562dc924d89@nixpkgs.nixlore.dev>
+In-Reply-To: <253184@nixpkgs.nixlore.dev>
+References: <253184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253184/commits/8562dc924d89825ed829ea3f086896871d96fd3c
 X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This allows setting request headers for [remote_read](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#remote_read)/[remote_write](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#remote_write) requests made by prometheus. This is required for e.g. authenticating to a multi-tenant Mimir instance (the X-Scope-OrgID header).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253184
-base-commit: c021404209bb175a2101d8d0683004a173dde6cf
+ nixos/modules/services/monitoring/prometheus/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index 19ee3ae6f7da8..c91328a34e845 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -1430,6 +1430,10 @@ let
+       remote_timeout = mkOpt types.str ''
+         Timeout for requests to the remote write endpoint.
+       '';
++      headers = mkOpt (types.attrsOf types.str) ''
++        Custom HTTP headers to be sent along with each remote write request.
++        Be aware that headers that are set by Prometheus itself can't be overwritten.
++      '';
+       write_relabel_configs = mkOpt (types.listOf promTypes.relabel_config) ''
+         List of remote write relabel configurations.
+       '';
+@@ -1525,6 +1529,10 @@ let
+       remote_timeout = mkOpt types.str ''
+         Timeout for requests to the remote read endpoint.
+       '';
++      headers = mkOpt (types.attrsOf types.str) ''
++        Custom HTTP headers to be sent along with each remote read request.
++        Be aware that headers that are set by Prometheus itself can't be overwritten.
++      '';
+       read_recent = mkOpt types.bool ''
+         Whether reads should be made for queries for time ranges that
+         the local storage should have complete data for.
