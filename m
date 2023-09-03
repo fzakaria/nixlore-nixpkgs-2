@@ -1,15 +1,38 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Quarto_1.2.475_=E2=86=92_1.3.433?=
-Date: Sun, 03 Sep 2023 15:15:23 +0000
-Message-ID: <243341.closed.1693754123@nixpkgs.nixlore.dev>
-In-Reply-To: <243341@nixpkgs.nixlore.dev>
-References: <243341@nixpkgs.nixlore.dev>
+Subject: Re: ccacheStdenv: `replaceStdenv = ccacheStdenv` cause llvmPackages.stdenv could not find clang
+Date: Sun, 03 Sep 2023 19:25:17 +0000
+Message-ID: <243397.c1704381878@nixpkgs.nixlore.dev>
+In-Reply-To: <243397@nixpkgs.nixlore.dev>
+References: <243397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243341
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/243397#issuecomment-1704381878
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`test.nix`
+```nix
+{ pkgs ? import ./. { config.replaceStdenv = ({ pkgs }: pkgs.ccacheStdenv ); } }:
+(pkgs.callPackage ({ llvmPackages }: pkgs.llvmPackages.stdenv.mkDerivation
+{
+  pname = "clang-hello";
+  version = "0";
+  phases = [ "installPhase" ];
+  installPhase = "clang --version > $out";
+})) {}
+```
+
+`nix build -f test.nix --keep-failed`
+
+`/tmp/nix-build.../env-vars` begins with
+
+```
+declare -x AR="ar"
+declare -x AS="as"
+declare -x CC="gcc"
+```
+so it's not a llvm stdenv
+
+maybe something to do with the stages
