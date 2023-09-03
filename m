@@ -1,42 +1,36 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xlights: 2023.11 -> 2023.13
-Date: Sun, 03 Sep 2023 01:34:59 +0000
-Message-ID: <253023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xlights: 2023.11 -> 2023.13
+Date: Sun, 03 Sep 2023 01:35:00 +0000
+Message-ID: <253023.patch.25337a6d1214@nixpkgs.nixlore.dev>
+In-Reply-To: <253023@nixpkgs.nixlore.dev>
+References: <253023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253023/commits/25337a6d1214d66a714565b598f173f554145bc7
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-diff: https://github.com/smeighan/xLights/compare/2023.11...2023.13
-
-xlights 2023.12 was skipped due to https://github.com/NixOS/nixpkgs/pull/247444#issuecomment-1672386457, seems to be fixed in 2023.13
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253023
-base-commit: 3f9e803102d49388de3862e340ac2f9cbe7381e8
+ pkgs/applications/misc/xlights/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xlights/default.nix b/pkgs/applications/misc/xlights/default.nix
+index 4147eca77649a..459a7fd2d1db7 100644
+--- a/pkgs/applications/misc/xlights/default.nix
++++ b/pkgs/applications/misc/xlights/default.nix
+@@ -2,11 +2,11 @@
+ 
+ appimageTools.wrapType2 rec {
+   pname = "xlights";
+-  version = "2023.11";
++  version = "2023.13";
+ 
+   src = fetchurl {
+     url = "https://github.com/smeighan/xLights/releases/download/${version}/xLights-${version}-x86_64.AppImage";
+-    hash = "sha256-WUBN/Gjnsj2eUL03sXIYWgzLA7FNN7h+qpWlnXBdnw8=";
++    hash = "sha256-vNauKG7F7AiSMZrkMPwR9C+Mshot4NOf4oIdEr5Pu3Q=";
+   };
+ 
+   meta = with lib; {
