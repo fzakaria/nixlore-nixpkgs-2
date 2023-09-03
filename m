@@ -1,15 +1,19 @@
-From: "janvotava" <janvotava@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: 0.11.0 -> 0.12.0
-Date: Sun, 03 Sep 2023 14:36:12 +0000
-Message-ID: <253141.c1704322339@nixpkgs.nixlore.dev>
-In-Reply-To: <253141@nixpkgs.nixlore.dev>
-References: <253141@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome.mutter43:_43.7_=E2=86=92_43.8?=
+Date: Sun, 03 Sep 2023 14:42:15 +0000
+Message-ID: <253106.r1608538193@nixpkgs.nixlore.dev>
+In-Reply-To: <253106@nixpkgs.nixlore.dev>
+References: <253106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253141#issuecomment-1704322339
-X-GitHub-Login: janvotava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253106#pullrequestreview-1608538193
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generated using upgrade script in this PR https://github.com/NixOS/nixpkgs/pull/245835
+Approved.
+
+Changes look okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
