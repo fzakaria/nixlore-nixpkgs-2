@@ -1,34 +1,20 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_vala=5F0=5F56:_0.56.9_=E2=86=92_0.56.13?=
-Date: Sun, 03 Sep 2023 08:41:01 +0000
-Message-ID: <253080.patch.6796f05e1e2f@nixpkgs.nixlore.dev>
-In-Reply-To: <253080@nixpkgs.nixlore.dev>
-References: <253080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mycli: 1.26.1 -> 1.27.0
+Date: Sun, 03 Sep 2023 08:44:05 +0000
+Message-ID: <253079.c1704053312@nixpkgs.nixlore.dev>
+In-Reply-To: <253079@nixpkgs.nixlore.dev>
+References: <253079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253080/commits/6796f05e1e2f850e296ad1301fef03ca36208d3e
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253079#issuecomment-1704053312
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/vala/-/compare/0.56.9...0.56.13
----
- pkgs/development/compilers/vala/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 253079` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 9ad5d3b4a3408..f16a075a12196 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -101,8 +101,8 @@ in rec {
-   };
- 
-   vala_0_56 = generic {
--    version = "0.56.9";
--    sha256 = "VVeMfE8Ges4CjlQYBq8kD4CEy2/wzFVMqorAjL+Lzi8=";
-+    version = "0.56.13";
-+    sha256 = "SYgiMDbH4eSHTEdtDei9nL5QDuJe8Zp25WDcC21Wrgc=";
-   };
- 
-   vala = vala_0_56;
+  2 packages built:
+
+- mycli
+- mycli.dist
