@@ -1,27 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] LuaJIT: 2.0.5-2022-09-13, 2.1.0-2022-10-04 -> 2.0.1693340858, 2.1.1693350652
-Date: Sun, 03 Sep 2023 08:03:29 +0000
-Message-ID: <252900.rc1314166125@nixpkgs.nixlore.dev>
-In-Reply-To: <252900.rc1314165876@nixpkgs.nixlore.dev>
-References: <252900@nixpkgs.nixlore.dev> <252900.rc1314165876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wonderdraft: init at 1.1.7.3
+Date: Sun, 03 Sep 2023 08:12:33 +0000
+Message-ID: <253035.r1608451191@nixpkgs.nixlore.dev>
+In-Reply-To: <253035@nixpkgs.nixlore.dev>
+References: <253035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252900#discussion_r1314166125
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253035#pullrequestreview-1608451191
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-> @@ -1,13 +1,13 @@
->  { self, callPackage, fetchFromGitHub, lib, passthruFun }:
->  
-> -callPackage ./default.nix {
-> -  version = "2.0.5-2022-09-13";
-> +callPackage ./default.nix rec {
-> +  version = "2.0.${lib.fileContents ${src}/.relver}";
+Changes requested.
 
-And it fails for me anyway
-```
-error: syntax error, unexpected DOLLAR_CURLY, expecting '}'
-```
+The part in `maintainer-list.nix` needs to be in a separate commit. You can find good examples of the commit message in the history of that file https://github.com/NixOS/nixpkgs/commits/master/maintainers/maintainer-list.nix .
