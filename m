@@ -1,53 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.recordlinkage: add nativeBuildInputs
-Date: Sun, 03 Sep 2023 07:50:04 +0000
-Message-ID: <253074.patch.c846af67f1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <253074@nixpkgs.nixlore.dev>
-References: <253074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-tastypie: 0.14.5 -> 0.14.6
+Date: Sun, 03 Sep 2023 07:50:16 +0000
+Message-ID: <253059.c1704039594@nixpkgs.nixlore.dev>
+In-Reply-To: <253059@nixpkgs.nixlore.dev>
+References: <253059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253074/commits/c846af67f1f292b6a26f047d40f479ccf0f4d20f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253059#issuecomment-1704039594
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/recordlinkage/default.nix           | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 253059` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/recordlinkage/default.nix b/pkgs/development/python-modules/recordlinkage/default.nix
-index 5a4deadb25dba..4d8ab8e8a8c99 100644
---- a/pkgs/development/python-modules/recordlinkage/default.nix
-+++ b/pkgs/development/python-modules/recordlinkage/default.nix
-@@ -10,9 +10,11 @@
- , pandas
- , pyarrow
- , pytest
-+, pythonOlder
- , scikit-learn
- , scipy
--, pythonOlder
-+, setuptools
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-@@ -21,11 +23,17 @@ buildPythonPackage rec {
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-7NoMEN/xOLFwaBXeMysShfZwrn6MzpJZYhNQHVieaqQ=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = [
-     pyarrow
-     jellyfish
+  4 packages built:
+
+- python310Packages.django-tastypie
+- python310Packages.django-tastypie.dist
+- python311Packages.django-tastypie
+- python311Packages.django-tastypie.dist
