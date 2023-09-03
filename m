@@ -1,31 +1,42 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dae,nixos/dae: 0.2.4 -> 0.3.0
-Date: Sun, 03 Sep 2023 03:44:22 +0000
-Message-ID: <252978.rc1314088164@nixpkgs.nixlore.dev>
-In-Reply-To: <252978.patch.ec0755d5f74a@nixpkgs.nixlore.dev>
-References: <252978@nixpkgs.nixlore.dev> <252978.patch.ec0755d5f74a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.sklearn-deap: 0.2.3 -> 0.3.0
+Date: Sun, 03 Sep 2023 03:51:06 +0000
+Message-ID: <253042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252978#discussion_r1314088164
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253042
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/dae.nix b/nixos/modules/services/networking/dae.nix
-> @@ -1,41 +1,159 @@
-> [...]
-> +      config = mkOption {
-> +        type = types.str;
-> +        default = ''
-> +          global{}
-> +          routing{}
-> +        '';
-> +        description = mdDoc ''
-> +          Config text for dae.
+## Description of changes
 
-```suggestion
-          Config text for dae.
-          
-          See <https://github.com/daeuniverse/dae/blob/main/example.dae>.
-```
+Diff: https://github.com/rsteca/sklearn-deap/compare/0.2.3...0.3.0
+
+closes #252825
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253042
+base-commit: 834af2fde59524b307544f36d9e04ccbb2e02fec
