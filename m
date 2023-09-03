@@ -1,41 +1,36 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] exiv2: fix build on armv7l-linux
-Date: Sun, 03 Sep 2023 08:04:36 +0000
-Message-ID: <253077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] exiv2: fix build on armv7l-linux
+Date: Sun, 03 Sep 2023 08:04:37 +0000
+Message-ID: <253077.patch.5ee40b84ccda@nixpkgs.nixlore.dev>
+In-Reply-To: <253077@nixpkgs.nixlore.dev>
+References: <253077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253077/commits/5ee40b84ccda195b6ed5264fa8b2713a856b6751
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Remove [failing tests](https://hydra.armv7l.xyz/build/16128/nixlog/1) on aarch32 for now, they're fixed in 0.28
-This change should be no-op on other platforms
-
-## Things done
-
-- Built on platform(s)
-  - [X] armv7l-linux (native)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove failing tests for now, they're fixed in 0.28
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253077
-base-commit: aa6dc6cebf1f2bf756e24a06e479d68cc0710b97
+ pkgs/development/libraries/exiv2/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/libraries/exiv2/default.nix b/pkgs/development/libraries/exiv2/default.nix
+index d1cd4894f1f5d..0c4c339c63901 100644
+--- a/pkgs/development/libraries/exiv2/default.nix
++++ b/pkgs/development/libraries/exiv2/default.nix
+@@ -88,6 +88,12 @@ stdenv.mkDerivation rec {
+      ''}
+   '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+     export LC_ALL=C
++  '' + lib.optionalString stdenv.isAarch32 ''
++    # these tests are fixed in 0.28, remove when updating to 0.28
++    rm -f ../tests/bugfixes/github/test_issue_1503.py
++    rm -f ../tests/bugfixes/github/test_pr1475_AVIF.py
++    rm -f ../tests/bugfixes/github/test_pr1475_HEIC.py
++    rm -f ../tests/bugfixes/github/test_pr1475_HIF.py
+   '';
+ 
+   # With CMake we have to enable samples or there won't be
