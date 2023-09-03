@@ -1,71 +1,137 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/mautrix-whatsapp: use static user and group
-Date: Sun, 03 Sep 2023 23:15:02 +0000
-Message-ID: <253196.patch.9e0457115e7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/mautrix-whatsapp: fix merging of default settings
+Date: Sun, 03 Sep 2023 23:15:03 +0000
+Message-ID: <253196.patch.035f90512492@nixpkgs.nixlore.dev>
 In-Reply-To: <253196@nixpkgs.nixlore.dev>
 References: <253196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253196/commits/9e0457115e7eb3f106b9ea60ab3ca92daed5b03f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253196/commits/035f90512492114e001f54438a47614d69da23e0
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The DynamicUser mechanism does not allow share the bridge
-registration.yaml file with matrix-synapse in any easy way:
+This implements proper merging of user-provided values and default
+values for the settings option.
 
-1. the mautrix-whatsapp group under which the service runs is not in
-   /etc/group, so you can't add matrix-synapse to this.
-   This makes the group read bit on the file useless as the group is
-   effectively always empty.
-
-2. It's not possible to use ACLs or copy the file during preStart or
-   postStart because the commands are executed with low priviledges.
-
-By using a normal (static) user/group the secret can be shared with
-synapse as follows:
-
-  services.matrix_synapse.settings.app_service_config_files =
-    [ "/var/lib/mautrix-whatsapp/whatsapp-registration.yaml" ];
-
-  users.users.matrix-synapse.extraGroups = [ "mautrix-whatsapp" ];
+Without this, the user must provide a complete configuration file, as
+changing a single setting replaces the entire JSON value, rendering the
+default values completely useless. In fact, the bridge won't even start
+using the default settings.
 ---
- .../modules/services/matrix/mautrix-whatsapp.nix  | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ .../services/matrix/mautrix-whatsapp.nix      | 88 +++++++++----------
+ 1 file changed, 44 insertions(+), 44 deletions(-)
 
 diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.nix b/nixos/modules/services/matrix/mautrix-whatsapp.nix
-index b4d49f6e4257d..4f776bf036449 100644
+index 4f776bf036449..78d0b616d992e 100644
 --- a/nixos/modules/services/matrix/mautrix-whatsapp.nix
 +++ b/nixos/modules/services/matrix/mautrix-whatsapp.nix
-@@ -117,6 +117,16 @@ in {
-   };
- 
-   config = lib.mkIf cfg.enable {
+@@ -11,53 +11,51 @@
+   settingsFileUnsubstituted = settingsFormat.generate "mautrix-whatsapp-config-unsubstituted.json" cfg.settings;
+   settingsFormat = pkgs.formats.json {};
+   appservicePort = 29318;
 +
-+    users.users.mautrix-whatsapp = {
-+      isSystemUser = true;
-+      group = "mautrix-whatsapp";
-+      home = dataDir;
-+      description = "Mautrix-WhatsApp bridge user";
++  mkDefaults = lib.mapAttrsRecursive (n: v: lib.mkDefault v);
++  defaultConfig = {
++    appservice = {
++      hostname = "[::]";
++      port = appservicePort;
++      database.type = "sqlite3";
++      database.uri = "${dataDir}/mautrix-whatsapp.db";
++      id = "whatsapp";
++      bot.username = "whatsappbot";
++      bot.displayname = "WhatsApp Bridge Bot";
++      as_token = "";
++      hs_token = "";
 +    };
++    bridge = {
++      username_template = "whatsapp_{{.}}";
++      displayname_template = "{{if .BusinessName}}{{.BusinessName}}{{else if .PushName}}{{.PushName}}{{else}}{{.JID}}{{end}} (WA)";
++      double_puppet_server_map = {};
++      login_shared_secret_map = {};
++      command_prefix = "!wa";
++      permissions."*" = "relay";
++      relay.enabled = true;
++    };
++    logging = {
++      min_level = "info";
++      writers = [
++        {
++          type = "stdout";
++          format = "pretty-colored";
++        }
++        {
++          type = "file";
++          format = "json";
++        }
++      ];
++    };
++  };
 +
-+    users.groups.mautrix-whatsapp = {};
-+
-     services.mautrix-whatsapp.settings = {
-       homeserver.domain = lib.mkDefault config.services.matrix-synapse.settings.server_name;
-     };
-@@ -158,10 +168,11 @@ in {
-       '';
+ in {
+-  imports = [];
+   options.services.mautrix-whatsapp = {
+     enable = lib.mkEnableOption (lib.mdDoc "mautrix-whatsapp, a puppeting/relaybot bridge between Matrix and WhatsApp.");
  
-       serviceConfig = {
--        DynamicUser = true;
-+        User = "mautrix-whatsapp";
-+        Group = "mautrix-whatsapp";
-         EnvironmentFile = cfg.environmentFile;
-         StateDirectory = baseNameOf dataDir;
--        WorkingDirectory = "${dataDir}";
-+        WorkingDirectory = dataDir;
-         ExecStart = ''
-           ${pkgs.mautrix-whatsapp}/bin/mautrix-whatsapp \
-           --config='${settingsFile}' \
+     settings = lib.mkOption {
+       type = settingsFormat.type;
+-      default = {
+-        appservice = {
+-          address = "http://localhost:${toString appservicePort}";
+-          hostname = "[::]";
+-          port = appservicePort;
+-          database = {
+-            type = "sqlite3";
+-            uri = "${dataDir}/mautrix-whatsapp.db";
+-          };
+-          id = "whatsapp";
+-          bot = {
+-            username = "whatsappbot";
+-            displayname = "WhatsApp Bridge Bot";
+-          };
+-          as_token = "";
+-          hs_token = "";
+-        };
+-        bridge = {
+-          username_template = "whatsapp_{{.}}";
+-          displayname_template = "{{if .BusinessName}}{{.BusinessName}}{{else if .PushName}}{{.PushName}}{{else}}{{.JID}}{{end}} (WA)";
+-          double_puppet_server_map = {};
+-          login_shared_secret_map = {};
+-          command_prefix = "!wa";
+-          permissions."*" = "relay";
+-          relay.enabled = true;
+-        };
+-        logging = {
+-          min_level = "info";
+-          writers = [
+-            {
+-              type = "stdout";
+-              format = "pretty-colored";
+-            }
+-            {
+-              type = "file";
+-              format = "json";
+-            }
+-          ];
+-        };
+-      };
++      default = defaultConfig;
+       description = lib.mdDoc ''
+         {file}`config.yaml` configuration as a Nix attribute set.
+         Configuration options should match those described in
+@@ -127,9 +125,11 @@ in {
+ 
+     users.groups.mautrix-whatsapp = {};
+ 
+-    services.mautrix-whatsapp.settings = {
+-      homeserver.domain = lib.mkDefault config.services.matrix-synapse.settings.server_name;
+-    };
++    services.mautrix-whatsapp.settings = lib.mkMerge (map mkDefaults [
++      defaultConfig
++      # Note: this is defined here to avoid the docs depending on `config`
++      { homeserver.domain = config.services.matrix-synapse.settings.server_name; }
++    ]);
+ 
+     systemd.services.mautrix-whatsapp = {
+       description = "Mautrix-WhatsApp Service - A WhatsApp bridge for Matrix";
