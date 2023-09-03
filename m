@@ -1,104 +1,42 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ORPort not set in torc, even when set explicitly in `configuration.nix`
-Date: Sun, 03 Sep 2023 06:05:09 +0000
-Message-ID: <253051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chatblade: 0.2.3 -> 0.3.1
+Date: Sun, 03 Sep 2023 06:06:36 +0000
+Message-ID: <253052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253051
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253052
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Despite `ORPort` being set explicitly in `services.tor.settings.ORPort`, it won't show in the resulting `torc` file created in nix store. This issue is caused when `BridgeRelay` is set to `true`.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add basic tor config to `configuration.nix`:
-```nix
-services = {
-  tor = {
-    enable = true;
-    settings = {
-      ORPort = 9001;
-      SOCKSPort = 9050;
-      BridgeRelay = true;
-      ServerTransportPlugin = {
-        transports = [ "obfs4" ];
-        exec = "${pkgs.obfs4}/bin/obfs4proxy";
-      };
-      ServerTransportListenAddr = "obfs4 0.0.0.0:9001";
-      ExtORPort = "auto";
-      ContactInfo = "info@tor.org";
-      Nickname = "nickname";
-    };
-  };
-};
-```
-2. Run `nixos-rebuild switch`
-3. View logs with `journalctl -xeu "tor"`:
-```console
-Sep 03 11:32:43 nixos systemd[1]: Starting Tor Daemon...
-░░ Subject: A start job for unit tor.service has begun execution
-░░ Defined-By: systemd
-░░ Support: https://lists.freedesktop.org/mailman/listinfo/systemd-devel
-░░ 
-░░ A start job for unit tor.service has begun execution.
-░░ 
-░░ The job identifier is 49301.
-Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.112 [notice] Tor 0.4.7.13 running on Linux with Libevent 2.1.12-stable, OpenSSL 3.0.10, Zlib 1.2.13, Liblzma 5.4.3, Libzstd 1.5.5 and Glibc 2.37 as libc.
-Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.112 [notice] Tor can't help you if you use it wrong! Learn how to be safe at https://support.torproject.org/faq/staying-anonymous/
-Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.112 [notice] Read configuration file "/nix/store/5csczihrlzrhblwl4hcjl91m71ljd0wh-torrc".
-Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.113 [warn] Failed to parse/validate config: BridgeRelay is 1, ORPort is not set. This is an invalid combination.
-Sep 03 11:32:43 nixos tor[170493]: Sep 03 11:32:43.113 [err] Reading config failed--see warnings above.
-```
-4. View the generated torc file
-```console
-cat /nix/store/5csczihrlzrhblwl4hcjl91m71ljd0wh-torrc
-AutomapHostsSuffixes .onion,.exit
-BridgeRelay 1
-ContactInfo info@tor.org
-DataDirectory /var/lib/tor
-ExitPolicy reject *:*
-ExtORPort auto
-GeoIPFile /nix/store/i8xlraybgiqr37kw7hhslj60vxjx4jq3-tor-0.4.7.13-geoip/share/tor/geoip
-GeoIPv6File /nix/store/i8xlraybgiqr37kw7hhslj60vxjx4jq3-tor-0.4.7.13-geoip/share/tor/geoip6
-Nickname nickname
-PublishServerDescriptor 0
-SOCKSPort 0
-ServerTransportListenAddr obfs4 0.0.0.0:9001
-ServerTransportPlugin obfs4 exec /nix/store/n792myndals2syg2qc5hkym97xaviny6-obfs4-0.0.14/bin/obfs4proxy
-ShutdownWaitLength 30
-```
-(As you can see, ORPort is missing for some reason)
+change log: https://github.com/npiv/chatblade/releases/tag/v0.3.1
 
-### Expected behavior
-Tor should work as expected
+diff: https://github.com/npiv/chatblade/compare/v0.2.3...v0.3.1
 
-### Screenshots
-\-
+## Things done
 
-### Additional context
-\-
-
-### Notify maintainers
-@thoughtpolice
-@joachifm
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.3085.2ab91c8d65c0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253051
+GitHub: https://github.com/NixOS/nixpkgs/pull/253052
+base-commit: d816b5ab44187a2dd84806630ce77a733724f95f
