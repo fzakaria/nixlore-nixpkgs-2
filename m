@@ -1,44 +1,49 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imhex: 1.29.0 -> 1.30.1
-Date: Sun, 03 Sep 2023 22:21:09 +0000
-Message-ID: <253187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imhex: 1.29.0 -> 1.30.1
+Date: Sun, 03 Sep 2023 22:21:10 +0000
+Message-ID: <253187.patch.3727f2536df5@nixpkgs.nixlore.dev>
+In-Reply-To: <253187@nixpkgs.nixlore.dev>
+References: <253187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253187/commits/3727f2536df52d2cc758b11d90452b657a432a13
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/WerWolv/ImHex/releases/tag/v1.30.1
-
-diff: https://github.com/WerWolv/ImHex/compare/v1.29.0...v1.30.1
-
-added myself as a maintainer to imhex
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253187
-base-commit: 4b02fb207a9c8c6b19c225a701c01574a28c8548
+ pkgs/applications/editors/imhex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/imhex/default.nix b/pkgs/applications/editors/imhex/default.nix
+index 62d29cfcc7db8..528723878efdd 100644
+--- a/pkgs/applications/editors/imhex/default.nix
++++ b/pkgs/applications/editors/imhex/default.nix
+@@ -22,7 +22,7 @@
+ }:
+ 
+ let
+-  version = "1.29.0";
++  version = "1.30.1";
+ 
+   patterns_src = fetchFromGitHub {
+     owner = "WerWolv";
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     owner = "WerWolv";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-dghyv7rpqGs5dt51ziAaeb/Ba7rGEcJ54AYKRJ2xXuk=";
++    hash = "sha256-3s9Dgdhl+k2KjMoSHNl59YOoCEwqK+37DOzKdGP88/4=";
+   };
+ 
+   nativeBuildInputs = [ cmake llvm python3 perl pkg-config rsync ];
+@@ -81,7 +81,7 @@ stdenv.mkDerivation rec {
+     description = "Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM";
+     homepage = "https://github.com/WerWolv/ImHex";
+     license = with licenses; [ gpl2Only ];
+-    maintainers = with maintainers; [ luis ];
++    maintainers = with maintainers; [ luis kashw2 ];
+     platforms = platforms.linux;
+   };
+ }
