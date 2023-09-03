@@ -1,12 +1,12 @@
 From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] posy-cursors: init at 1.6
-Date: Sun, 03 Sep 2023 21:40:45 +0000
-Message-ID: <253172.rc1314320559@nixpkgs.nixlore.dev>
+Date: Sun, 03 Sep 2023 21:41:00 +0000
+Message-ID: <253172.rc1314320584@nixpkgs.nixlore.dev>
 In-Reply-To: <253172.r1608581733@nixpkgs.nixlore.dev>
 References: <253172@nixpkgs.nixlore.dev> <253172.r1608581733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253172#discussion_r1314320559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253172#discussion_r1314320584
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/data/icons/posy-cursors/default.nix b/pkgs/data/icons/posy-cursors/default.nix
 > @@ -0,0 +1,24 @@
 > [...]
-> +
 > +  src = fetchgit {
 > +    url = "https://github.com/simtrami/posy-improved-cursor-linux";
 > +    rev = "refs/tags/${version}";
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 > +  installPhase = ''
+> +    install -dm 755 $out/share/icons
 
-Add `runHook preInstall` and `runHook postInstall` respectively.
+You can use `mkdir -p` here.
