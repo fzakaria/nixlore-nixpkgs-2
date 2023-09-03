@@ -1,15 +1,50 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] Merge pull request #274465 from NixOS/backport-274244-to-release-23.11
-Date: Sun, 03 Sep 2023 05:09:40 +0000
-Message-ID: <253047.patch.b40a39cc8ff6@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] signald: build with jdk17
+Date: Sun, 03 Sep 2023 05:09:41 +0000
+Message-ID: <253047.patch.f58ff70d70fd@nixpkgs.nixlore.dev>
 In-Reply-To: <253047@nixpkgs.nixlore.dev>
 References: <253047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/b40a39cc8ff69da3983f053e01ca97f0a609faea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/f58ff70d70fdccea32e18978594c09604ae67c9f
 X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b40a39cc8ff69da3983f053e01ca97f0a609faea is a merge and has no patch of its own.]
+(cherry picked from commit 5f8f3c1250888834410e034c6b5c03ec45821caf)
+---
+ .../networking/instant-messengers/signald/default.nix       | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
+index b15dbbb92bdb2..2f362a4942c92 100644
+--- a/pkgs/applications/networking/instant-messengers/signald/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signald/default.nix
+@@ -16,6 +16,8 @@ let
+     sha256 = "sha256-EofgwZSDp2ZFhlKL2tHfzMr3EsidzuY4pkRZrV2+1bA=";
+   };
+ 
++  gradleWithJdk = gradle.override { java = jdk17_headless; };
++
+   jre' = jre_minimal.override {
+     jdk = jdk17_headless;
+     # from https://gitlab.com/signald/signald/-/blob/0.23.0/build.gradle#L173
+@@ -39,7 +41,7 @@ let
+   deps = stdenv.mkDerivation {
+     pname = "${pname}-deps";
+     inherit src version;
+-    nativeBuildInputs = [ gradle perl ];
++    nativeBuildInputs = [ gradleWithJdk perl ];
+     patches = [ ./0001-Fetch-buildconfig-during-gradle-build-inside-Nix-FOD.patch ];
+     buildPhase = ''
+       export GRADLE_USER_HOME=$(mktemp -d)
+@@ -118,7 +120,7 @@ in stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  nativeBuildInputs = [ git gradle makeWrapper ];
++  nativeBuildInputs = [ git gradleWithJdk makeWrapper ];
+ 
+   doCheck = true;
+ 
