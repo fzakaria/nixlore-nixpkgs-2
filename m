@@ -1,31 +1,40 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/mautrix-telegram: drop removed --base-config flag
-Date: Sun, 03 Sep 2023 13:01:43 +0000
-Message-ID: <253121.patch.69596874f16a@nixpkgs.nixlore.dev>
-In-Reply-To: <253121@nixpkgs.nixlore.dev>
-References: <253121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.csstools.postcss: init at 1.0.9
+Date: Sun, 03 Sep 2023 13:04:33 +0000
+Message-ID: <253122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253121/commits/69596874f16acc9cc93560e05ae5974758afc8ea
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253122
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: https://github.com/mautrix/python/commit/9b67b17ac4927f63cc9a71dc450b9296c849b3ab
----
- nixos/modules/services/matrix/mautrix-telegram.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
-index 17032ed808e93..97a6ba858e004 100644
---- a/nixos/modules/services/matrix/mautrix-telegram.nix
-+++ b/nixos/modules/services/matrix/mautrix-telegram.nix
-@@ -159,7 +159,6 @@ in {
-         if [ ! -f '${registrationFile}' ]; then
-           ${pkgs.mautrix-telegram}/bin/mautrix-telegram \
-             --generate-registration \
--            --base-config='${pkgs.mautrix-telegram}/${pkgs.mautrix-telegram.pythonModule.sitePackages}/mautrix_telegram/example-config.yaml' \
-             --config='${settingsFile}' \
-             --registration='${registrationFile}'
-         fi
+https://marketplace.visualstudio.com/items?itemName=csstools.postcss
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253122
+base-commit: d84972422f99b33ec5f41ac5c19f85ce62d1ff97
