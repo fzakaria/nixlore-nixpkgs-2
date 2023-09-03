@@ -1,45 +1,45 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] anbox: fix `WM_CLASS`
-Date: Sun, 03 Sep 2023 15:06:24 +0000
-Message-ID: <253146.patch.73767bb345c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] anbox: add patch to provide window icon
+Date: Sun, 03 Sep 2023 15:06:25 +0000
+Message-ID: <253146.patch.5adb7395998f@nixpkgs.nixlore.dev>
 In-Reply-To: <253146@nixpkgs.nixlore.dev>
 References: <253146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253146/commits/73767bb345c7d943b2bc1cd213d7cc9b87e03a64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253146/commits/5adb7395998f106b739187f8a93a82d9ad44653e
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SDL defaults to reading the executable from the running app
+Currently the windows don't provide icons. It's rather inconvenient for
+many reasons.
 
- - https://github.com/libsdl-org/SDL/blob/64724db0a1ffac7c3332df66a942d3ba27b2dc0b/src/video/x11/SDL_x11video.c#L69-L71
+This patch forwards the icons from the Android application to the
+window.
 
-Which in turn gives this from xprop:
+Patch origin: https://fjordtek.com/git/Fincer/anbox-install/commit/89226287860cf8ced3d41868c80cfa216b5237af
 
-```
-WM_CLASS(STRING) = ".anbox-wrapped", ".anbox-wrapped"
-```
+Rebased on top of the current tip of anbox master
 
-Meaning that any special casing a window manager does will be broken.
-
-This will also fallback correctly on Wayland:
-
- - https://github.com/libsdl-org/SDL/blob/d956636c85aafc055d37153d52370e9b1c2c5929/src/video/wayland/SDL_waylandvideo.c#L93-L99
+See also: https://github.com/anbox/anbox/issues/1514
 ---
- pkgs/os-specific/linux/anbox/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/anbox/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
-index 67419e8d5c56c..f375e7a52b236 100644
+index f375e7a52b236..515a89d617189 100644
 --- a/pkgs/os-specific/linux/anbox/default.nix
 +++ b/pkgs/os-specific/linux/anbox/default.nix
-@@ -129,6 +129,7 @@ stdenv.mkDerivation rec {
+@@ -125,6 +125,11 @@ stdenv.mkDerivation rec {
+     })
+     # Ensures generated desktop files work on store path change
+     ./0001-NixOS-Use-anbox-from-PATH-in-desktop-files.patch
++    # Provide window icons
++    (fetchpatch {
++      url = "https://github.com/samueldr/anbox/commit/2387f4fcffc0e19e52e58fb6f8264fbe87aafe4d.patch";
++      sha256 = "12lmr0kxw1n68g3abh1ak5awmpczfh75c26f53jc8qpvdvv1ywha";
++    })
+   ];
  
    postInstall = ''
-     wrapProgram $out/bin/anbox \
-+      --set SDL_VIDEO_X11_WMCLASS "anbox" \
-       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libGL libglvnd]} \
-       --prefix PATH : ${git}/bin
- 
