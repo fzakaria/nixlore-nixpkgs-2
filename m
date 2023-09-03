@@ -1,85 +1,116 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.dataclass-factory: init at 2.13
-Date: Sun, 03 Sep 2023 14:02:48 +0000
-Message-ID: <253135.patch.ed12decbebf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.shazamio: init at 0.4.0.1
+Date: Sun, 03 Sep 2023 14:02:49 +0000
+Message-ID: <253135.patch.c032a3d0c888@nixpkgs.nixlore.dev>
 In-Reply-To: <253135@nixpkgs.nixlore.dev>
 References: <253135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253135/commits/ed12decbebf1ceff4f870bb4c9097c1dceda81ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253135/commits/c032a3d0c88822fe4093c1666e711b97bde5a576
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/reagento/dataclass-factory
+https://github.com/dotX12/ShazamIO
 ---
- .../dataclass-factory/default.nix             | 45 +++++++++++++++++++
+ .../python-modules/shazamio/default.nix       | 76 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/dataclass-factory/default.nix
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/development/python-modules/shazamio/default.nix
 
-diff --git a/pkgs/development/python-modules/dataclass-factory/default.nix b/pkgs/development/python-modules/dataclass-factory/default.nix
+diff --git a/pkgs/development/python-modules/shazamio/default.nix b/pkgs/development/python-modules/shazamio/default.nix
 new file mode 100644
-index 0000000000000..28caa864d4560
+index 0000000000000..ee1616f7b775d
 --- /dev/null
-+++ b/pkgs/development/python-modules/dataclass-factory/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/shazamio/default.nix
+@@ -0,0 +1,76 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, nose2
-+, typing-extensions
++, fetchpatch
++, poetry-core
++, wheel
++, aiofiles
++, aiohttp
++, dataclass-factory
++, numpy
++, pydantic
++, pydub
++, ffmpeg
++, pytest-asyncio
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dataclass-factory";
-+  version = "2.13";
-+  format = "setuptools";
++  pname = "shazamio";
++  version = "0.4.0.1";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "reagento";
-+    repo = "dataclass-factory";
++    owner = "dotX12";
++    repo = "ShazamIO";
 +    rev = version;
-+    hash = "sha256-hNPuqs3TvDleIxflCW5rutbXjDotFRLCNJlcTBFxFAw=";
++    hash = "sha256-dfrdfbGkLYNjlS6Qv9Rnywv6nqiKrNXCICLSuAXpQBU=";
 +  };
 +
++  patches = [
++    # remove poetry and virtualenv from build dependencies as they are not used
++    # https://github.com/dotX12/ShazamIO/pull/71
++    (fetchpatch {
++      name = "remove-unused-build-dependencies.patch";
++      url = "https://github.com/dotX12/ShazamIO/commit/5c61e1efe51c2826852da5b6aa6ad8ce3d4012a9.patch";
++      hash = "sha256-KiU5RVBPnSs5qrReFeTe9ePg1fR7y0NchIIHcQwlPaI=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    poetry-core
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    aiofiles
++    aiohttp
++    dataclass-factory
++    numpy
++    pydantic
++    pydub
++  ];
++
 +  nativeCheckInputs = [
-+    nose2
++    ffmpeg
++    pytest-asyncio
++    pytestCheckHook
 +  ];
 +
-+  checkInputs = [
-+    typing-extensions
++  disabledTests = [
++    # requires internet access
++    "test_about_artist"
++    "test_recognize_song_file"
++    "test_recognize_song_bytes"
 +  ];
 +
-+  pythonImportsCheck = [ "dataclass_factory" ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    nose2 -v tests
-+
-+    runHook postCheck
-+  '';
++  pythonImportsCheck = [ "shazamio" ];
 +
 +  meta = with lib; {
-+    description = "Modern way to convert python dataclasses or other objects to and from more common types like dicts or json-like structures";
-+    homepage = "https://github.com/reagento/dataclass-factory";
-+    changelog = "https://github.com/reagento/dataclass-factory/releases/tag/${src.rev}";
-+    license = licenses.asl20;
++    description = "A free asynchronous library from reverse engineered Shazam API";
++    homepage = "https://github.com/dotX12/ShazamIO";
++    changelog = "https://github.com/dotX12/ShazamIO/releases/tag/${src.rev}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ figsoda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f096bc9503d8e..c1f9e166d7b98 100644
+index c1f9e166d7b98..f926a0a525a9c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2475,6 +2475,8 @@ self: super: with self; {
+@@ -11718,6 +11718,8 @@ self: super: with self; {
  
-   databricks-sql-connector = callPackage ../development/python-modules/databricks-sql-connector { };
+   sharkiq = callPackage ../development/python-modules/sharkiq { };
  
-+  dataclass-factory = callPackage ../development/python-modules/dataclass-factory { };
++  shazamio = callPackage ../development/python-modules/shazamio { };
 +
-   dataclass-wizard = callPackage ../development/python-modules/dataclass-wizard { };
+   sh = callPackage ../development/python-modules/sh { };
  
-   dataclasses-json = callPackage ../development/python-modules/dataclasses-json { };
+   shlib = callPackage ../development/python-modules/shlib { };
