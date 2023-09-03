@@ -1,78 +1,42 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "mtoohey31" <mtoohey31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Broken package `spago`
-Date: Sun, 03 Sep 2023 23:18:41 +0000
-Message-ID: <253198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asusctl: 4.7.0 -> 4.7.1
+Date: Sun, 03 Sep 2023 23:21:22 +0000
+Message-ID: <253199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253198
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253199
+X-GitHub-Login: mtoohey31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
+https://gitlab.com/asus-linux/asusctl/-/releases/4.7.1
 
-```
-error: builder for '/nix/store/b5ipclnswinvi5dk47yl0czpwdmzl0xz-spago-0.20.9.drv' failed with exit code 1;
-       last 10 log lines:
-       >    |
-       > 33 |   let config = Watch.defaultConfig { Watch.confDebounce = Watch.NoDebounce }
-       >    |                                      ^^^^^^^^^^^^^^^^^^
-       >
-       > src/Spago/Watch.hs:33:59: error:
-       >     Not in scope: data constructor ‘Watch.NoDebounce’
-       >     Module ‘System.FSNotify’ does not export ‘NoDebounce’.
-       >    |
-       > 33 |   let config = Watch.defaultConfig { Watch.confDebounce = Watch.NoDebounce }
-       >    |                                                           ^^^^^^^^^^^^^^^^
-       For full logs, run 'nix log /nix/store/b5ipclnswinvi5dk47yl0czpwdmzl0xz-spago-0.20.9.drv'.
-```
+My animatrix control seems to be broken on 4.7.0, after #248473. On a GitLab issue filed by someone else about this, the dev recommended updating to 4.7.1: https://gitlab.com/asus-linux/asusctl/-/issues/398#note_1531244828. On 4.7.1 the issue seems to be resolved for me.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+## Things done
 
-```
-nix build github:nixos/nixpkgs#spago 
-```
-
-or
-
-```
-nix build github:nixos/nixpkgs/nixpkgs-unstable#spago 
-```
-
-### Expected behavior
-Successful build
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-
-https://github.com/purescript/spago
-
-https://search.nixos.org/packages?channel=unstable&show=spago&from=0&size=50&sort=relevance&type=packages&query=spago
-
-### Notify maintainers
-
-no maintainers listed
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.0-11-amd64, Debian GNU/Linux, 12 (bookworm), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(peterbecich): `"nixos, nixpkgs"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/home/peterbecich/.nix-defexpr/channels/nixpkgs`
-
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253198
+GitHub: https://github.com/NixOS/nixpkgs/pull/253199
+base-commit: 834f66f1edc6b54d1feab0f99e33051c7d1b8e07
