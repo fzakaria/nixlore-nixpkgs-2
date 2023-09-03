@@ -1,23 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postgresql: move include directory to dev output
-Date: Sun, 03 Sep 2023 17:03:14 +0000
-Message-ID: <253149.rc1314289395@nixpkgs.nixlore.dev>
-In-Reply-To: <253149.rc1314286046@nixpkgs.nixlore.dev>
-References: <253149@nixpkgs.nixlore.dev> <253149.rc1314286046@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_soft-serve:_0.5.5_=E2=86=92_0.6.0?=
+Date: Sun, 03 Sep 2023 17:07:25 +0000
+Message-ID: <253159.c1704354788@nixpkgs.nixlore.dev>
+In-Reply-To: <253159@nixpkgs.nixlore.dev>
+References: <253159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253149#discussion_r1314289395
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253159#issuecomment-1704354788
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psycopg/default.nix b/pkgs/development/python-modules/psycopg/default.nix
-> @@ -173,7 +176,7 @@ buildPythonPackage rec {
->      pytestCheckHook
->      postgresql
->    ]
-> -  ++ lib.optional (stdenv.isLinux) postgresqlTestHook
-> +  ++ lib.optional stdenv.isLinux postgresqlTestHook
+Result of `nixpkgs-review pr 253159` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-same thing :)
+  1 package built:
+
+- soft-serve
