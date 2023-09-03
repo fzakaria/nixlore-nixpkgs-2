@@ -1,40 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.peaqevcore: 19.2.1 -> 19.3.2
-Date: Sun, 03 Sep 2023 20:35:40 +0000
-Message-ID: <253176.patch.467c3fc9c83f@nixpkgs.nixlore.dev>
-In-Reply-To: <253176@nixpkgs.nixlore.dev>
-References: <253176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rot8: init at 0.1.5
+Date: Sun, 03 Sep 2023 20:37:16 +0000
+Message-ID: <253177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253176/commits/467c3fc9c83f0b709166335f00f18c799b1848fa
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253177
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elden1337/peaqev-core/releases/tag/19.3.2
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index b759ccfae4f86..6a2cb70d41798 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "19.2.1";
-+  version = "19.3.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4HLRZSxeRqpe8xutu5sGO63LAStx+3OgkQ1qPH1CUDY=";
-+    hash = "sha256-hVI3syst8F5BNrHcu21OxszPMWuv0wY65yFdfoXLMWM=";
-   };
- 
-   postPatch = ''
+[rot8](https://github.com/efernau/rot8) is a screen rotation daemon for X11 and sway. It rotates display outputs automatically based on built-in accelerometers.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253177
+base-commit: 4c160598a8af79291085a6172a6d349c4cd46460
