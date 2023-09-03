@@ -1,20 +1,19 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Congee" <Congee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Albert not running natively on wayland
-Date: Sun, 03 Sep 2023 10:41:40 +0000
-Message-ID: <246841.c1704147239@nixpkgs.nixlore.dev>
-In-Reply-To: <246841@nixpkgs.nixlore.dev>
-References: <246841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.vadimcn.vscode-lldb: remove custom lldb
+Date: Sun, 03 Sep 2023 16:49:37 +0000
+Message-ID: <246652.c1704351174@nixpkgs.nixlore.dev>
+In-Reply-To: <246652@nixpkgs.nixlore.dev>
+References: <246652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246841#issuecomment-1704147239
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246652#issuecomment-1704351174
+X-GitHub-Login: Congee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the same error as you when I **do not** have `qt6.qtwayland` in the environment.
-But albert works fine for me on wayland with Qt6 qtwayland available.
-```
-environment.systemPackages = with pkgs; [ qt6.qtwayland ];
-programs.sway.extraPackages = with pkgs; [ albert ];
-```
+Result of `nixpkgs-review pr 246652` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- vscode-extensions.vadimcn.vscode-lldb
