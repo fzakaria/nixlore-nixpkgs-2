@@ -1,40 +1,35 @@
-From: "hbjydev" <hbjydev@users.noreply.github.com>
+From: "Hayden Young" <22327045+hbjydev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ticktick: init at 1.0.80
-Date: Sun, 03 Sep 2023 12:37:17 +0000
-Message-ID: <253113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add hbjydev
+Date: Sun, 03 Sep 2023 12:37:18 +0000
+Message-ID: <253113.patch.00f21850c29a@nixpkgs.nixlore.dev>
+In-Reply-To: <253113@nixpkgs.nixlore.dev>
+References: <253113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253113/commits/00f21850c29a125cfece65b6b3dfa9d884ec7736
 X-GitHub-Login: hbjydev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a proprietary task management & time tracking app I use on iOS. It's a repackage of the public-available `.deb` packages they provide for Debian derivatives.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253113
-base-commit: 0bffda19b8af722f8069d09d8b6a24594c80b352
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b993332772135..f391761ebf57e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6711,6 +6711,12 @@
+     githubId = 1379411;
+     name = "Georg Haas";
+   };
++  hbjydev = {
++    email = "hayden@kuraudo.io";
++    github = "hbjydev";
++    githubId = 22327045;
++    name = "Hayden Young";
++  };
+   hbunke = {
+     email = "bunke.hendrik@gmail.com";
+     github = "hbunke";
