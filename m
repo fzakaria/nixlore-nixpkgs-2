@@ -1,27 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ticktick: init at 1.0.80
-Date: Sun, 03 Sep 2023 17:15:32 +0000
-Message-ID: <253113.rc1314290794@nixpkgs.nixlore.dev>
-In-Reply-To: <253113.patch.ee6a7153f8e5@nixpkgs.nixlore.dev>
-References: <253113@nixpkgs.nixlore.dev> <253113.patch.ee6a7153f8e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.3.3 -> 6.5
+Date: Sun, 03 Sep 2023 17:15:44 +0000
+Message-ID: <253085.merged.1693761344@nixpkgs.nixlore.dev>
+In-Reply-To: <253085@nixpkgs.nixlore.dev>
+References: <253085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253113#discussion_r1314290794
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253085
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/ticktick/default.nix b/pkgs/applications/office/ticktick/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  # Needed to make the process get past zygote_linux fork()'ing
-> +  runtimeDependencies = [
-> +    systemd
-> +  ];
-> +
-> +  unpackPhase = ''
-> +    mkdir -p "$out/share" "$out/opt/${final.pname}" "$out/bin"
-
-Please add `runHook preUnpack` here and `runHook postUnpack` at the end.
+Merged into master as 7e8b580293f6207b4c526957587326e9f72aeba9.
