@@ -1,61 +1,40 @@
-From: "Lgmrszd" <Lgmrszd@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: onlykey-cli crashing due to new fido2 version not supported by onlykey-solo-python package
-Date: Sun, 03 Sep 2023 13:25:48 +0000
-Message-ID: <253127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.yoavbls.pretty-ts-errors: init at 0.5.1
+Date: Sun, 03 Sep 2023 13:27:50 +0000
+Message-ID: <253128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253127
-X-GitHub-Login: Lgmrszd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253128
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I tried to run `onlykey-cli` and it crashes on commands like `onlykey-cli credential ls`
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs#onlykey-cli`
-2. `onlykey-cli credential ls`
-3.
-```shell
-PIN: 
-Traceback (most recent call last):
-  File "/nix/store/3akrqg5nnkwlfsffw92j7m4v5apiwiv0-onlykey-cli-1.2.9/bin/.onlykey-cli-wrapped", line 9, in <module>
-    sys.exit(main())
-    
-    ...
-    
-  File "/nix/store/vywnxqfbry5cwmkfhlklmp8rk5cc1nnd-python3.10-onlykey-solo-python-0.0.32/lib/python3.10/site-packages/solo/devices/base.py", line 116, in cred_mgmt
-    token = client.client_pin.get_pin_token(pin)
-AttributeError: 'Fido2Client' object has no attribute 'client_pin'
+https://marketplace.visualstudio.com/items?itemName=yoavbls.pretty-ts-errors
 
-```
-### Expected behavior
-The program works as intended
+## Things done
 
-### Screenshots
-Example of error is in "Steps To Reproduce"
-
-### Additional context
-https://github.com/NixOS/nixpkgs/blob/aa8aa7e2ea35ce655297e8322dc82bf77a31d04b/pkgs/development/python-modules/onlykey-solo-python/default.nix#L24-L34
-I noticed that `onlykey-solo-python` python package in nixpkgs is patched to work with `fido2` package newer than 0.9.3 but it seems that at some point the compatibility broke again. Maybe new patch is needed or `fido2` package should be locked to the version that patch supports.
-
-### Notify maintainers
-
-@dotlambda @mweinelt
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.49, NixOS, 23.11 (Tapir), 23.11.20230830.e7f38be`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253127
+GitHub: https://github.com/NixOS/nixpkgs/pull/253128
+base-commit: 5afe4f2ff0e81439533342ee9e4f0ee8eb8898c4
