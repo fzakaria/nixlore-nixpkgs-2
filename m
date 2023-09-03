@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.mautrix: 0.20.0 -> 0.20.1
-Date: Sun, 03 Sep 2023 13:01:42 +0000
-Message-ID: <253121.patch.57df80f0b43e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mautrix-telegram: drop removed --base-config flag
+Date: Sun, 03 Sep 2023 13:01:43 +0000
+Message-ID: <253121.patch.69596874f16a@nixpkgs.nixlore.dev>
 In-Reply-To: <253121@nixpkgs.nixlore.dev>
 References: <253121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253121/commits/57df80f0b43ee1c18d7146e88ddc3ed8de7ffbab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253121/commits/69596874f16acc9cc93560e05ae5974758afc8ea
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mautrix/python/releases/tag/v0.20.1
-Diff: https://github.com/mautrix/python/compare/v0.20.0...v0.20.1
+See also: https://github.com/mautrix/python/commit/9b67b17ac4927f63cc9a71dc450b9296c849b3ab
 ---
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/matrix/mautrix-telegram.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 4b83afc5d31aa..5a92323dcd1c1 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.20.0";
-+  version = "0.20.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "mautrix";
-     repo = "python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-op28CGpJBcCBiy0WXboaf4JeNRIMX6653QkAV6XW/yI=";
-+    hash = "sha256-Byvwg6WW4b8kRWJkl6DG2Ioz4HYDaJyVEV98tS/ybXQ=";
-   };
- 
-   propagatedBuildInputs = [
+diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
+index 17032ed808e93..97a6ba858e004 100644
+--- a/nixos/modules/services/matrix/mautrix-telegram.nix
++++ b/nixos/modules/services/matrix/mautrix-telegram.nix
+@@ -159,7 +159,6 @@ in {
+         if [ ! -f '${registrationFile}' ]; then
+           ${pkgs.mautrix-telegram}/bin/mautrix-telegram \
+             --generate-registration \
+-            --base-config='${pkgs.mautrix-telegram}/${pkgs.mautrix-telegram.pythonModule.sitePackages}/mautrix_telegram/example-config.yaml' \
+             --config='${settingsFile}' \
+             --registration='${registrationFile}'
+         fi
