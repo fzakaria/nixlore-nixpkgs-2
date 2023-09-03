@@ -1,46 +1,51 @@
-From: "Henri Rosten" <henri.rosten@unikie.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/53] avahi: add patch for CVE-2023-1981
-Date: Sun, 03 Sep 2023 06:13:28 +0000
-Message-ID: <253053.patch.90e570a4e619@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/53] libraw: add patch for CVE-2023-1729
+Date: Sun, 03 Sep 2023 06:13:29 +0000
+Message-ID: <253053.patch.4dd9f5b1820a@nixpkgs.nixlore.dev>
 In-Reply-To: <253053@nixpkgs.nixlore.dev>
 References: <253053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253053/commits/90e570a4e619cec6cb0975e6da37a77f93474cbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253053/commits/4dd9f5b1820a26cc2a05c2f934711539d6cdd2ef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
-(cherry picked from commit ae58f006172cfe982abfc608ba4b31ffbd5aaeb9)
+(cherry picked from commit f40c84b14956cbbfd4da8503a9bf33c1495de4ca)
 ---
- pkgs/development/libraries/avahi/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/libraw/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index ac97871d9ca1a..772650bd3a8a0 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -36,14 +36,21 @@ stdenv.mkDerivation rec {
-   patches = [
-     # CVE-2021-36217 / CVE-2021-3502
-     (fetchpatch {
-+      name = "CVE-2021-3502.patch";
-       url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
-       sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
-     })
-     # CVE-2021-3468
-     (fetchpatch {
-+      name = "CVE-2021-3468.patch";
-       url = "https://github.com/lathiat/avahi/commit/447affe29991ee99c6b9732fc5f2c1048a611d3b.patch";
-       sha256 = "sha256-qWaCU1ZkCg2PmijNto7t8E3pYRN/36/9FrG8okd6Gu8=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2023-1981.patch";
-+      url = "https://github.com/lathiat/avahi/commit/a2696da2f2c50ac43b6c4903f72290d5c3fa9f6f.patch";
-+      sha256 = "sha256-BEYFGCnQngp+OpiKIY/oaKygX7isAnxJpUPCUvg+efc=";
-+    })
-   ];
+diff --git a/pkgs/development/libraries/libraw/default.nix b/pkgs/development/libraries/libraw/default.nix
+index 26d7616ba8f00..bec526af8c1ff 100644
+--- a/pkgs/development/libraries/libraw/default.nix
++++ b/pkgs/development/libraries/libraw/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook, lcms2, pkg-config }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, autoreconfHook
++, lcms2
++, pkg-config
++}:
  
-   depsBuildBuild = [
+ stdenv.mkDerivation rec {
+   pname = "libraw";
+@@ -11,6 +18,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-K9mULf6V/TCl5Vu4iuIdSGF9HzQlgNQLRFHIpNbmAlY";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-1729.patch";
++      url = "https://github.com/LibRaw/LibRaw/commit/9ab70f6dca19229cb5caad7cc31af4e7501bac93.patch";
++      hash = "sha256-OAyqphxvtSM15NI77HwtGTmTmP9YNu3xhZ6D1CceJ7I=";
++    })
++  ];
++
+   outputs = [ "out" "lib" "dev" "doc" ];
+ 
+   propagatedBuildInputs = [ lcms2 ];
