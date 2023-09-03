@@ -1,20 +1,35 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Sun, 03 Sep 2023 15:34:15 +0000
-Message-ID: <247766.c1704335997@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bintools-wrapper: fix dynamic linker for powerpc64 big-endian
+Date: Sun, 03 Sep 2023 17:23:12 +0000
+Message-ID: <247682.rc1314291661@nixpkgs.nixlore.dev>
+In-Reply-To: <247682.patch.5581c0677cb7@nixpkgs.nixlore.dev>
+References: <247682@nixpkgs.nixlore.dev> <247682.patch.5581c0677cb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1704335997
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247682#discussion_r1314291661
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least from the nixosTests results, cairo 1.17.6 looks good (edit: also looks good on my laptop).
+> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+> @@ -80,7 +80,7 @@ let
+>      else if targetPlatform.libc == "nblibc"           then "${sharedLibraryLoader}/libexec/ld.elf_so"
+>      else if targetPlatform.system == "i686-linux"     then "${sharedLibraryLoader}/lib/ld-linux.so.2"
+>      else if targetPlatform.system == "x86_64-linux"   then "${sharedLibraryLoader}/lib/ld-linux-x86-64.so.2"
+> -    else if targetPlatform.system == "powerpc64le-linux" then "${sharedLibraryLoader}/lib/ld64.so.2"
+> +    else if targetPlatform.isPower64                  then "${sharedLibraryLoader}/lib/ld64.so.2"
 
-For the record I intentionally disabled [XML surface](https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/446) and [GL support](https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/287), these are all removed in 1.17.8 in the linked MRs. This also means I dropped expat and libGL from the propagate list. The Tee surface will be moved [from disabled to auto](https://gitlab.freedesktop.org/cairo/cairo/-/commit/77cdde124a250e1ac2a4c6a38a8092c5143c0583) in 1.17.8 so I am building that
+`ld64.so.2` is the linker for ELFv2 ABI only, ELFv1 (which still seems in use on big-endian powerpc64) uses `ld64.so.1`. So if anything, this would seem more correct to me:
 
-My laptop is (finally) now on 58d8361cf9f04f3427b1cc1039784987f313ec1c !
-![](https://github.com/NixOS/nixpkgs/assets/20080233/3fe1b7d4-3b6e-4afc-8985-677b4b9770fe)
+```suggestion
+    else if (targetPlatform.isPower64 && targetPlatform.isAbiElfv2) then "${sharedLibraryLoader}/lib/ld64.so.2"
+```
+
+But the `isAbiElfv2` inspection doesn't match our default `powerpc64le-linux`'s config because we don't explicitly dictate `elfv2` there (we default to it on big-endian). So that would break powerpc64le.
+
+I think using a wildcard + explanation would work here, seems to behave fine in my (slow) testing:
+```suggestion
+    # ELFv1 (.1) or ELFv2 (.2) ABI
+    else if targetPlatform.isPower64                  then "${sharedLibraryLoader}/lib/ld64.so.*"
+```
