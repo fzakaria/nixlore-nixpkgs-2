@@ -1,19 +1,26 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-node-shell: 1.7.0 -> 1.8.0
-Date: Sun, 03 Sep 2023 10:23:33 +0000
-Message-ID: <252858.c1704113098@nixpkgs.nixlore.dev>
-In-Reply-To: <252858@nixpkgs.nixlore.dev>
-References: <252858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.logilab-common: 1.9.7 -> 1.10.0
+Date: Sun, 03 Sep 2023 10:24:36 +0000
+Message-ID: <252873.c1704115061@nixpkgs.nixlore.dev>
+In-Reply-To: <252873@nixpkgs.nixlore.dev>
+References: <252873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252858#issuecomment-1704113098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252873#issuecomment-1704115061
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 252873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  8 packages built:
 
-- kubectl-node-shell
+- python310Packages.logilab-common
+- python310Packages.logilab-common.dist
+- python310Packages.logilab-constraint
+- python310Packages.logilab-constraint.dist
+- python311Packages.logilab-common
+- python311Packages.logilab-common.dist
+- python311Packages.logilab-constraint
+- python311Packages.logilab-constraint.dist
