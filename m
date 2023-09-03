@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.66 -> 1.0.67
-Date: Sun, 03 Sep 2023 22:22:09 +0000
-Message-ID: <253161.merged.1693779729@nixpkgs.nixlore.dev>
-In-Reply-To: <253161@nixpkgs.nixlore.dev>
-References: <253161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edge-runtime: 1.10.0 -> 1.14.0
+Date: Sun, 03 Sep 2023 22:24:33 +0000
+Message-ID: <253180.c1704421143@nixpkgs.nixlore.dev>
+In-Reply-To: <253180@nixpkgs.nixlore.dev>
+References: <253180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253161
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253180#issuecomment-1704421143
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dc149cf8b51bddb28599d26039a90bcdb74460f.
+Result of `nixpkgs-review pr 253180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- edge-runtime
