@@ -1,40 +1,78 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edge-runtime: 1.10.0 -> 1.14.0
-Date: Sun, 03 Sep 2023 21:02:00 +0000
-Message-ID: <253180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edge-runtime: 1.10.0 -> 1.14.0
+Date: Sun, 03 Sep 2023 21:02:01 +0000
+Message-ID: <253180.patch.96106e994ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <253180@nixpkgs.nixlore.dev>
+References: <253180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253180/commits/96106e994ccfad51371b30c536d3a9484a90de07
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-update of the package to fix build with rust 1.72
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253180
-base-commit: b4cc33304856c45c4965127ea2905c7f20cb4eaa
+ pkgs/development/web/edge-runtime/default.nix     |  8 ++++----
+ pkgs/development/web/edge-runtime/librusty_v8.nix | 11 ++++++-----
+ 2 files changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/web/edge-runtime/default.nix b/pkgs/development/web/edge-runtime/default.nix
+index 071d16b5f8f15..a84e232bbb4c4 100644
+--- a/pkgs/development/web/edge-runtime/default.nix
++++ b/pkgs/development/web/edge-runtime/default.nix
+@@ -11,7 +11,7 @@
+ 
+ let
+   pname = "edge-runtime";
+-  version = "1.10.0";
++  version = "1.14.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -20,16 +20,16 @@ rustPlatform.buildRustPackage {
+     owner = "supabase";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-AWdgqL7Io4v3Z4XNS5JDDGuUeSqsNpF/NpJQ7h5oJZs=";
++    hash = "sha256-63XStzO4Jt6ObWuzcBf2QwCIWsStXvhQ0XaJabELhWg=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-AIwMoqbnCl4DFX0gSGblkV8DgtruwXPw8ngHeBDD6Dw=";
++  cargoHash = "sha256-JwwdvvpqgSbl0Xyb5pQ5hzZRrrCnDSjwV+ikdO2pXCk=";
+ 
+   nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook ];
+ 
+   buildInputs = lib.optionals stdenv.isLinux [ openssl ]
+-    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Security CoreFoundation ]);
++    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Security CoreFoundation SystemConfiguration ]);
+ 
+   # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
+   # To avoid this we pre-download the file and export it via RUSTY_V8_ARCHIVE
+diff --git a/pkgs/development/web/edge-runtime/librusty_v8.nix b/pkgs/development/web/edge-runtime/librusty_v8.nix
+index 30f6aebc2960f..6e9fc0a669fd6 100644
+--- a/pkgs/development/web/edge-runtime/librusty_v8.nix
++++ b/pkgs/development/web/edge-runtime/librusty_v8.nix
+@@ -1,3 +1,4 @@
++# auto-generated file -- DO NOT EDIT!
+ { rust, stdenv, fetchurl }:
+ 
+ let
+@@ -10,11 +11,11 @@ let
+   };
+ in
+ fetch_librusty_v8 {
+-  version = "0.68.0";
++  version = "0.74.3";
+   shas = {
+-    x86_64-linux = "sha256-yq7YPD2TM6Uw0EvCqIsZ/lbE1RLgIg7a42qDVrr5fX4=";
+-    aarch64-linux = "sha256-uZFm3hAeyEUUXqRJFLM3OBVfglH3AecjFKVgeJZu3L0=";
+-    x86_64-darwin = "sha256-YkxoggK0I4rT/KNJ30StDPLUc02Mdjwal3JH+s/YTQo=";
+-    aarch64-darwin = "sha256-aXE7W3sSzbhvC661BYTTHyHlihmVVtFSv85nSjGOLkU=";
++    x86_64-linux = "sha256-8pa8nqA6rbOSBVnp2Q8/IQqh/rfYQU57hMgwU9+iz4A=";
++    aarch64-linux = "sha256-3kXOV8rlCNbNBdXgOtd3S94qO+JIKyOByA4WGX+XVP0=";
++    x86_64-darwin = "sha256-iBBVKZiSoo08YEQ8J/Rt1/5b7a+2xjtuS6QL/Wod5nQ=";
++    aarch64-darwin = "sha256-Djnuc3l/jQKvBf1aej8LG5Ot2wPT0m5Zo1B24l1UHsM=";
+   };
+ }
