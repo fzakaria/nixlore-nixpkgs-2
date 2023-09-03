@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.magic-filter: 1.0.10 -> 1.0.11
-Date: Sat, 02 Sep 2023 11:41:24 +0000
-Message-ID: <246881.merged.1693654884@nixpkgs.nixlore.dev>
-In-Reply-To: <246881@nixpkgs.nixlore.dev>
-References: <246881@nixpkgs.nixlore.dev>
+Subject: Re: Albert not running natively on wayland
+Date: Sun, 03 Sep 2023 10:41:40 +0000
+Message-ID: <246841.c1704147239@nixpkgs.nixlore.dev>
+In-Reply-To: <246841@nixpkgs.nixlore.dev>
+References: <246841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246881
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/246841#issuecomment-1704147239
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7f35e03abd06a2faef6684d0de813370e13bda8.
+I get the same error as you when I **do not** have `qt6.qtwayland` in the environment.
+But albert works fine for me on wayland with Qt6 qtwayland available.
+```
+environment.systemPackages = with pkgs; [ qt6.qtwayland ];
+programs.sway.extraPackages = with pkgs; [ albert ];
+```
