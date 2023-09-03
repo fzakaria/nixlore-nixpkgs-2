@@ -1,19 +1,17 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "WickedSmoke" <WickedSmoke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xu4: init at 1.4.3
-Date: Sun, 03 Sep 2023 09:41:47 +0000
-Message-ID: <181866.c1704071426@nixpkgs.nixlore.dev>
+Date: Sun, 03 Sep 2023 16:29:19 +0000
+Message-ID: <181866.c1704347392@nixpkgs.nixlore.dev>
 In-Reply-To: <181866@nixpkgs.nixlore.dev>
 References: <181866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#issuecomment-1704071426
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181866#issuecomment-1704347392
+X-GitHub-Login: WickedSmoke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried updating this. 
+The GLV submodule is a new backend which is the default on Linux that replaces Allegro.  This code is included in the source tarball so I recommend you use that rather than Git.  The dist/xu4.spec file for RPM has been updated and may be the best example of how your could package for your distribution.
 
-v1.1+ adds a dependency on https://github.com/WickedSmoke/faun which isn't currently available on nixpkgs so that would have to be packaged first.
-
-v1.2+ seems to get some git submodule during the build. This isn't allowed in Nix as it strictly separates the phase of getting sources from building things. @WickedSmoke can you shed some light into what this gets exactly, why it was necessary, maybe there's some way to work around it? Many thanks.
+It's still possible to use Allegro for display & audio, but the official builds use GLV & Faun so that's what I would recommend.
