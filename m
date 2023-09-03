@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "rounakdatta" <rounakdatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oculante: 0.7.3 -> 0.7.4
-Date: Sun, 03 Sep 2023 15:52:29 +0000
-Message-ID: <253126.merged.1693756349@nixpkgs.nixlore.dev>
-In-Reply-To: <253126@nixpkgs.nixlore.dev>
-References: <253126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openai: 0.27.9 -> 0.28.0
+Date: Sun, 03 Sep 2023 16:13:35 +0000
+Message-ID: <253110.c1704344399@nixpkgs.nixlore.dev>
+In-Reply-To: <253110@nixpkgs.nixlore.dev>
+References: <253110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253126
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253110#issuecomment-1704344399
+X-GitHub-Login: rounakdatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39104a4d5755d940517483879a3b06b28ef5ff6d.
+Sorry for the obvious miss, I've now fixed the commit and the PR title.
