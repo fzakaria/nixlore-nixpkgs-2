@@ -1,42 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/openrbg: set cpu model based on what microcode updates are enabled
-Date: Sun, 03 Sep 2023 05:15:15 +0000
-Message-ID: <253048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrbg: set default based on what microcode updates are enabled
+Date: Sun, 03 Sep 2023 05:15:16 +0000
+Message-ID: <253048.patch.f6fa02c984f4@nixpkgs.nixlore.dev>
+In-Reply-To: <253048@nixpkgs.nixlore.dev>
+References: <253048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253048/commits/f6fa02c984f46a7157e72feab59608662d740d3a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 nixos-generate-config sets either of these, so lets use them
-
-## Description of changes
-
-https://github.com/NixOS/nixos-hardware/pull/709
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253048
-base-commit: d816b5ab44187a2dd84806630ce77a733724f95f
+ nixos/modules/services/hardware/openrgb.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/openrgb.nix b/nixos/modules/services/hardware/openrgb.nix
+index 310615ecc5396..13b1d07e53b7d 100644
+--- a/nixos/modules/services/hardware/openrgb.nix
++++ b/nixos/modules/services/hardware/openrgb.nix
+@@ -17,7 +17,14 @@ in {
+ 
+     motherboard = mkOption {
+       type = types.nullOr (types.enum [ "amd" "intel" ]);
+-      default = null;
++      default = if config.hardware.cpu.intel.updateMicrocode then "intel"
++        else if config.hardware.cpu.amd.updateMicrocode then "amd"
++        else null;
++      defaultText = literalMD ''
++        if config.hardware.cpu.intel.updateMicrocode then "intel"
++        else if config.hardware.cpu.amd.updateMicrocode then "amd"
++        else null;
++      '';
+       description = lib.mdDoc "CPU family of motherboard. Allows for addition motherboard i2c support.";
+     };
+ 
