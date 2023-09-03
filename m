@@ -1,20 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "MrTarantoga" <MrTarantoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycli: 1.26.1 -> 1.27.0
-Date: Sun, 03 Sep 2023 08:44:05 +0000
-Message-ID: <253079.c1704053312@nixpkgs.nixlore.dev>
-In-Reply-To: <253079@nixpkgs.nixlore.dev>
-References: <253079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: 1.2.478 -> 1.3.450
+Date: Sun, 03 Sep 2023 08:49:28 +0000
+Message-ID: <253065.c1704054389@nixpkgs.nixlore.dev>
+In-Reply-To: <253065@nixpkgs.nixlore.dev>
+References: <253065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253079#issuecomment-1704053312
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253065#issuecomment-1704054389
+X-GitHub-Login: MrTarantoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253079` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Looks good!
 
-  2 packages built:
-
-- mycli
-- mycli.dist
+[Log](https://logs.ofborg.org/?key=nixos/nixpkgs.253065&attempt_id=fc5d7af6-ac0d-4a20-99da-39875dfcc88f)
