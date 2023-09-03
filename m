@@ -1,50 +1,43 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: rust-hypervisor-firmware / cargo-auditable
-Date: Sun, 03 Sep 2023 22:42:35 +0000
-Message-ID: <253193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: ensure `NIX_HARDENING_ENABLE` `fortify3` implies `fortify` too
+Date: Sun, 03 Sep 2023 22:45:28 +0000
+Message-ID: <253194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253193
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253194
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+i.e. even if `fortify3` is in `hardening_unsupported_flags`
 
-Steps to reproduce the behavior:
-1. `nix-build 'https://github.com/NixOS/nixpkgs/archive/41c7605718399dcfa53dd7083793b6ae3bc969ff.tar.gz' -A rust-hypervisor-firmware`
+This fixes a rather obscure piece of behaviour that probably wouldn't have been noticed by anything other than my hardening flag test suite (see #253186).
 
-### Build log
-```
-   Doc-tests auditable-extract
-error: doctest failed, to rerun pass `-p auditable-extract --doc`
+But it makes the clang and gcc paths behave ever so slightly differently due to clang being marked with `hardeningUnsupportedFlags = [ "fortify3" ];`. It currently has the effect of also disabling `fortify` if only `fortify3` is mentioned in `NIX_HARDENING_ENABLE` for some reason, and I think most people would find that behaviour surprising.
 
-Caused by:
-  could not execute process `rustdoc --edition=2018 --crate-type lib --crate-name auditable_extract --test /build/source/auditable-extract/src/lib.rs --target x86_64-unknown-linux-gnu -L dependency=/build/source/target/x86_64-unknown-linux-gnu/release/deps -L dependency=/build/source/target/release/deps --test-args --test-threads=96 --extern auditable_extract=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libauditable_extract-dd1904617e4b78db.rlib --extern binfarce=/build/source/target/x86_64-unknown-linux-gnu/release/deps/libbinfarce-2ba09d21aed0de1a.rlib -C embed-bitcode=no --error-format human` (never executed)
+## Things done
 
-Caused by:
-  No such file or directory (os error 2)
-```
-### Additional context
-
-The build fails when building the `cargo-auditable` dependency, or rather when running its `doCheck` tests. Building `cargo-auditable` directly works fine.
-
-Upon a surface-level inspection this seems to be a situation where we're crosscompiling to some target without host tool support or someething along those lines, but a `doCheck` still attempts to execute those tools (even though it shouldn't be run in the first place.) Either that, or this is the lovely interpreter mismatch kinda deal we're all too familiar with. Interestingly meta for `cargo-auditable` does specify that the package is broken during crosscompile, but the assertion does not fire, so this might not be what I’m guessing it is, after all?
-
-### Notify maintainers
-
-@astro for rust-hypervisor-firmware
-@figsoda for cargo-auditable
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.43, NixOS, 23.11 (Tapir), 23.11.20230808.41c7605`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.15.1`
- - nixpkgs: `/run/current-system/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253193
+GitHub: https://github.com/NixOS/nixpkgs/pull/253194
+base-commit: 7fb0efd757a1e12e51951b6e0f127d3fdabd0e66
