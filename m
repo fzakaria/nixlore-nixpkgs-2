@@ -1,43 +1,58 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "Revert "python3: splice python within python3Packages.callPackage""
-Date: Sun, 03 Sep 2023 23:36:00 +0000
-Message-ID: <247245.c1704435867@nixpkgs.nixlore.dev>
+Date: Sun, 03 Sep 2023 23:40:00 +0000
+Message-ID: <247245.c1704436664@nixpkgs.nixlore.dev>
 In-Reply-To: <247245@nixpkgs.nixlore.dev>
 References: <247245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247245#issuecomment-1704435867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247245#issuecomment-1704436664
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This revert did break musl build for me, I see this.
-> 
-> I'm getting this error when building pydantic with crosssystem set to musl, and arrived to this PR by bisecting:
-> 
-> ```
-> ┃ error: output '/nix/store/bi0795dnsdbib2jqpc9hx16mn68sny36-python3.11-pydantic-1.10.12-x86_64-unknown-linux-musl' is not allowed to refer to the following paths:
-> ┃          /nix/store/b5w9gndxsm7gakddgl6f2ma6lk8x8ivf-python3-3.11.4
-> ```
-
-
-~can't repro with `pkgsMusl.python310Packages.pydantic` and `pkgsMusl.python311Packages.pydantic` fails at flit-core~
-
-was able to repro with p311 and
-```diff
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 3886ae04e492..b35d82d31dc5 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -204,8 +204,7 @@ let
-       overlays = [ (self': super': {
-         pkgsMusl = super';
-       })] ++ overlays;
--      ${if stdenv.hostPlatform == stdenv.buildPlatform
--        then "localSystem" else "crossSystem"} = {
-+        crossSystem = {
-         parsed = makeMuslParsedPlatform stdenv.hostPlatform.parsed;
-       };
-     } else throw "Musl libc only supports 64-bit Linux systems.";
+~What in the output is referring to python3~, it's likely a bug that this pr exposed.
 ```
+$ nix why-depends $(chase result) "/nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4" --all --precise
+/nix/store/fp40l5zz2f1idc2a7na5cvrxb6vjnbvw-python3.11-pydantic-1.10.9-x86_64-unknown-linux-musl
+└───lib/python3.11/site-packages/pydantic/__init__.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/_hypothesis_plugin.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/annotated_types.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/class_validators.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/color.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/config.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/dataclasses.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/datetime_parse.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/decorator.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/env_settings.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/error_wrappers.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/errors.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/fields.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/json.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/main.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/mypy.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/networks.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/parse.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/schema.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/tools.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/types.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/st    → /nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4
+ore/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/typing.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/utils.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/validators.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+    lib/python3.11/site-packages/pydantic/version.cpython-311-x86_64-linux-gnu.so: …preter per process.../nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.…
+```
+![image](https://github.com/NixOS/nixpkgs/assets/56650223/b0c1f309-e0f8-4bd6-bed7-3686d2f760b7)
+```
+Interpreter change detected - this module can only be loaded into one interpreter per process.
+/nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.11/cpython/unicodeobject.h
+/nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.11/cpython/listobject.h
+from-import-* object has no __dict__ and no __all__
+PyTuple_Check(((((void)((PyType_HasFeature(Py_TYPE(((PyObject*)((list)))), (1UL << 25))) || (__assert_fail("PyList_Check(list)", "pydantic/__
+init__.c", 1576, __func__),0))), ((PyListObject*)((list))))->ob_item[i]))
+/nix/store/rfrlbr8h85rlzwrccaqbqilsggs0n9ig-python3-3.11.4/include/python3.11/cpython/bytesobject.h
+Module 'pydantic' has already been imported. Re-initialisation is not supported.
+compiletime version %s of module '%.100s' does not match runtime version %s
+```
+Weird that this isn't an issue in `pkgsCross.aarch64-multiplatform.python311Packages.pydantic`
