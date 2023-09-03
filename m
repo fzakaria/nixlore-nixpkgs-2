@@ -1,67 +1,42 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] rapidcheck: Use stock installation, multiple outputs
-Date: Sun, 03 Sep 2023 05:10:41 +0000
-Message-ID: <253047.patch.0acb4d6350b8@nixpkgs.nixlore.dev>
-In-Reply-To: <253047@nixpkgs.nixlore.dev>
-References: <253047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openrbg: set cpu model based on what microcode updates are enabled
+Date: Sun, 03 Sep 2023 05:15:15 +0000
+Message-ID: <253048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/0acb4d6350b81f2d8276f1dd22a7ae7cec515a37
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253048
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We had neglected to nice `RC_INSTALL_ALL_EXTRAS`, which will take care
-of installing the "extras" for us.
+nixos-generate-config sets either of these, so lets use them
 
-Now that they are in a standard directory, we don't need to smuggle in
-the extra `-I` for Nix's tests either.
+## Description of changes
 
-(cherry picked from commit ab8cf01579ce0eba0202b0c84a71fd54ccfe4fc2)
+https://github.com/NixOS/nixos-hardware/pull/709
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/rapidcheck/default.nix | 11 +++--------
- pkgs/tools/package-management/nix/common.nix      |  2 --
- 2 files changed, 3 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/development/libraries/rapidcheck/default.nix b/pkgs/development/libraries/rapidcheck/default.nix
-index fe94f5dce959f..e4acb5dfef891 100644
---- a/pkgs/development/libraries/rapidcheck/default.nix
-+++ b/pkgs/development/libraries/rapidcheck/default.nix
-@@ -16,20 +16,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-nq2VBDREkAOnvtdYr3m0TYNXx7mv9hbV5HZFVL2uTTg=";
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    (lib.cmakeBool "RC_INSTALL_ALL_EXTRAS" true)
-   ];
- 
--  # Install the extras headers
--  postInstall = ''
--    cp -r $src/extras $out
--    chmod -R +w $out/extras
--    rm $out/extras/CMakeLists.txt
--    rm $out/extras/**/CMakeLists.txt
--  '';
--
-   passthru.updateScript = unstableGitUpdater { };
- 
-   meta = with lib; {
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index d61384ec10554..0ea47dd7e17cf 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -182,8 +182,6 @@ self = stdenv.mkDerivation {
-     "--enable-gc"
-   ] ++ lib.optionals (!enableDocumentation) [
-     "--disable-doc-gen"
--  ] ++ lib.optionals atLeast214 [
--    "CXXFLAGS=-I${lib.getDev rapidcheck}/extras/gtest/include"
-   ] ++ lib.optionals stdenv.isLinux [
-     "--with-sandbox-shell=${busybox-sandbox-shell}/bin/busybox"
-   ] ++ lib.optionals (atLeast210 && stdenv.isLinux && stdenv.hostPlatform.isStatic) [
+GitHub: https://github.com/NixOS/nixpkgs/pull/253048
+base-commit: d816b5ab44187a2dd84806630ce77a733724f95f
