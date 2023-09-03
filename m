@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.jupyter-server: 2.7.0 -> 2.7.3
-Date: Sun, 03 Sep 2023 13:29:50 +0000
-Message-ID: <252949.merged.1693747790@nixpkgs.nixlore.dev>
-In-Reply-To: <252949@nixpkgs.nixlore.dev>
-References: <252949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wonderdraft: init at 1.1.7.3
+Date: Sun, 03 Sep 2023 13:36:34 +0000
+Message-ID: <253035.rc1314260591@nixpkgs.nixlore.dev>
+In-Reply-To: <253035.r1608528528@nixpkgs.nixlore.dev>
+References: <253035@nixpkgs.nixlore.dev> <253035.r1608528528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252949
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253035#discussion_r1314260591
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7458586712b1636d01d36804d8da13d205a789c3.
+> diff --git a/pkgs/applications/graphics/wonderdraft/default.nix b/pkgs/applications/graphics/wonderdraft/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +, libGL
+> +, alsa-lib
+> +, pulseaudio
+> +, fetchurl
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "wonderdraft-${version}";
+
+Use `pname = "wonderdraft";`
