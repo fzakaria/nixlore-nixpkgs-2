@@ -1,39 +1,23 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrbg: set default based on what microcode updates are enabled
-Date: Sun, 03 Sep 2023 05:15:16 +0000
-Message-ID: <253048.patch.f6fa02c984f4@nixpkgs.nixlore.dev>
-In-Reply-To: <253048@nixpkgs.nixlore.dev>
-References: <253048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.8.1 -> 3.8.2
+Date: Sun, 03 Sep 2023 05:24:36 +0000
+Message-ID: <253038.c1704010379@nixpkgs.nixlore.dev>
+In-Reply-To: <253038@nixpkgs.nixlore.dev>
+References: <253038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253048/commits/f6fa02c984f46a7157e72feab59608662d740d3a
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253038#issuecomment-1704010379
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-generate-config sets either of these, so lets use them
----
- nixos/modules/services/hardware/openrgb.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 253038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/hardware/openrgb.nix b/nixos/modules/services/hardware/openrgb.nix
-index 310615ecc5396..13b1d07e53b7d 100644
---- a/nixos/modules/services/hardware/openrgb.nix
-+++ b/nixos/modules/services/hardware/openrgb.nix
-@@ -17,7 +17,14 @@ in {
- 
-     motherboard = mkOption {
-       type = types.nullOr (types.enum [ "amd" "intel" ]);
--      default = null;
-+      default = if config.hardware.cpu.intel.updateMicrocode then "intel"
-+        else if config.hardware.cpu.amd.updateMicrocode then "amd"
-+        else null;
-+      defaultText = literalMD ''
-+        if config.hardware.cpu.intel.updateMicrocode then "intel"
-+        else if config.hardware.cpu.amd.updateMicrocode then "amd"
-+        else null;
-+      '';
-       description = lib.mdDoc "CPU family of motherboard. Allows for addition motherboard i2c support.";
-     };
- 
+  5 packages built:
+
+- mailman
+- mailman-hyperkitty
+- mailman-hyperkitty.dist
+- mailman.dist
+- postfix
