@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeshark: 41.6 -> 50.2
-Date: Sun, 03 Sep 2023 02:09:25 +0000
-Message-ID: <253028.patch.9625107037dc@nixpkgs.nixlore.dev>
-In-Reply-To: <253028@nixpkgs.nixlore.dev>
-References: <253028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ipyvue: 1.9.2 -> 1.10.0
+Date: Sun, 03 Sep 2023 02:10:06 +0000
+Message-ID: <252965.merged.1693707006@nixpkgs.nixlore.dev>
+In-Reply-To: <252965@nixpkgs.nixlore.dev>
+References: <252965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253028/commits/9625107037dc9fade241db8bf3f72e08fabc0bce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252965
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeshark/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kubeshark/default.nix b/pkgs/applications/networking/cluster/kubeshark/default.nix
-index 76d8a0905af3f..23f43688d5c9a 100644
---- a/pkgs/applications/networking/cluster/kubeshark/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeshark/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kubeshark";
--  version = "41.6";
-+  version = "50.2";
- 
-   src = fetchFromGitHub {
-     owner = "kubeshark";
-     repo = "kubeshark";
-     rev = version;
--    sha256 = "sha256-UFBht8H8iOHwMU8PM2FCb+oh7rTkN/XC3/W3EmuTp84=";
-+    sha256 = "sha256-bABPfy790cMIfunKYfZwDbEn07fhq6g0m/yqeFgJg4Y=";
-   };
- 
-   vendorHash = "sha256-rcxnvKkc9zerfULRdU5eGRRqSDQQDNMYaLJ7oEMQghk=";
+Merged into master as 7cf116b6af60b03015ae85ad1a34b1d441af1588.
