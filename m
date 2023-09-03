@@ -1,19 +1,19 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qovery-cli: 0.67.1 -> 0.68.0
-Date: Sun, 03 Sep 2023 07:54:14 +0000
-Message-ID: <253072.c1704040467@nixpkgs.nixlore.dev>
+Date: Sun, 03 Sep 2023 07:57:05 +0000
+Message-ID: <253072.r1608448883@nixpkgs.nixlore.dev>
 In-Reply-To: <253072@nixpkgs.nixlore.dev>
 References: <253072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253072#issuecomment-1704040467
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253072#pullrequestreview-1608448883
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- qovery-cli
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
