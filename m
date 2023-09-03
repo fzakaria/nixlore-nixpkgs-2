@@ -1,59 +1,47 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/53] python3Packages.pymdown-extensions: add patch for CVE-2023-32309
-Date: Sun, 03 Sep 2023 06:13:15 +0000
-Message-ID: <253053.patch.e619c23e3fc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/53] python3Packages.pymdown-extensions: add key reverse dependencies to passthru.tests
+Date: Sun, 03 Sep 2023 06:13:16 +0000
+Message-ID: <253053.patch.91bd58b0e8f2@nixpkgs.nixlore.dev>
 In-Reply-To: <253053@nixpkgs.nixlore.dev>
 References: <253053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253053/commits/e619c23e3fc3b24b3c0a549f6fac4ff458da1ceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253053/commits/91bd58b0e8f27e00ffd24f464e96220363020915
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 4de2a329dbc84b69806d0a13f47f1f11f23a7cac)
 ---
- .../pymdown-extensions/default.nix            | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ .../python-modules/pymdown-extensions/default.nix      | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pymdown-extensions/default.nix b/pkgs/development/python-modules/pymdown-extensions/default.nix
-index 05da3476ea618..d4d1a75b9b6fd 100644
+index d4d1a75b9b6fd..6eda0a4f8092f 100644
 --- a/pkgs/development/python-modules/pymdown-extensions/default.nix
 +++ b/pkgs/development/python-modules/pymdown-extensions/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , hatchling
- , pytestCheckHook
+@@ -7,6 +7,12 @@
  , markdown
-@@ -48,6 +49,28 @@ buildPythonPackage rec {
-     hash = "sha256-ld3NuBTjDJUN4ZK+eTwmmfzcB8XCtg8xaLMECo95+Cg=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-32309.part-1.patch";
-+      url = "https://github.com/facelessuser/pymdown-extensions/commit/b7bb4878d6017c03c8dc97c42d8d3bb6ee81db9d.patch";
-+      excludes = [
-+        "docs/src/markdown/about/changelog.md"
-+        "docs/src/markdown/extensions/snippets.md"
-+        "pymdownx/__meta__.py"
-+      ];
-+      hash = "sha256-JQRgtTfcy9Hrzj84dIxvz7Fpzv3JYKbil6B3BUPIkMw=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2023-32309.part-2.patch";
-+      url = "https://github.com/facelessuser/pymdown-extensions/commit/7c13bda5b7793b172efd1abb6712e156a83fe07d.patch";
-+      excludes = [
-+        "docs/src/markdown/about/changelog.md"
-+        "pymdownx/__meta__.py"
-+      ];
-+      hash = "sha256-3lVz2Ezw0fM2QVA6dfKllwpfDbEKl+YSoy2DHuUGIjY=";
-+    })
-+  ];
+ , pyyaml
+ , pygments
 +
-   nativeBuildInputs = [ hatchling ];
++# for passthru.tests
++, mkdocstrings
++, mkdocs-material
++, mkdocs-mermaid2-plugin
++, hydrus
+ }:
  
-   propagatedBuildInputs = [ markdown pygments ];
+ let
+@@ -82,6 +88,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = map (ext: "pymdownx.${ext}") extensions;
+ 
++  passthru.tests = {
++    inherit mkdocstrings mkdocs-material mkdocs-mermaid2-plugin hydrus;
++  };
++
+   meta = with lib; {
+     description = "Extensions for Python Markdown";
+     homepage = "https://facelessuser.github.io/pymdown-extensions/";
