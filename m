@@ -1,40 +1,79 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gthumb:_3.12.2_=E2=86=92_3.12.3?=
-Date: Sun, 03 Sep 2023 09:33:43 +0000
-Message-ID: <253084@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_gthumb:_3.12.2_=E2=86=92_3.12.3?=
+Date: Sun, 03 Sep 2023 09:33:44 +0000
+Message-ID: <253084.patch.e039ff1d45b7@nixpkgs.nixlore.dev>
+In-Reply-To: <253084@nixpkgs.nixlore.dev>
+References: <253084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253084/commits/e039ff1d45b776688d81483d13369ce868c7b119
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.gnome.org/GNOME/gthumb/-/compare/3.12.2...3.12.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253084
-base-commit: 76f8cf18d19ca79cc740c9b380197bb1245f91ce
+ pkgs/applications/graphics/gthumb/default.nix | 23 ++++---------------
+ 1 file changed, 4 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
+index 603d14b31dcfc..f0f796ed59f32 100644
+--- a/pkgs/applications/graphics/gthumb/default.nix
++++ b/pkgs/applications/graphics/gthumb/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , gnome
+ , pkg-config
+ , meson
+@@ -20,6 +19,7 @@
+ , libchamplain
+ , librsvg
+ , libwebp
++, libX11
+ , json-glib
+ , webkitgtk
+ , lcms2
+@@ -35,29 +35,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gthumb";
+-  version = "3.12.2";
++  version = "3.12.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-l/iv5SJTUhZUHrvx47VG0Spr6zio8OuF8m5naTSq1CU=";
++    sha256 = "sha256-k9s11xQCxIoILVDPQIW7a4DkvVyLmxYaH3tRhBsQBxE=";
+   };
+ 
+-  patches = [
+-    # Fix build with libraw 0.21, can be removed on next update
+-    # https://hydra.nixos.org/build/209327709/nixlog/1
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gthumb/-/commit/da0d3f22a5c3a141211d943e7d963d14090011ec.patch";
+-      sha256 = "sha256-/l9US19rKxIUJjZ+oynGLr/9PKJPg9VUuA/VSuIT5AQ=";
+-    })
+-
+-    # Fix build with exiv2 0.28, can be removed on next update
+-    # https://gitlab.gnome.org/GNOME/gthumb/-/issues/282
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/gthumb/-/commit/3376550ae109286de09ce5f89e05060eb80230a7.patch";
+-      sha256 = "sha256-zHX+kV7RaHXFqbR15RTaRcZJPU/P3uUj03tFUv0DR5o=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     bison
+     desktop-file-utils
+@@ -93,6 +77,7 @@ stdenv.mkDerivation rec {
+     libsoup
+     libtiff
+     libwebp
++    libX11
+     webkitgtk
+   ];
+ 
