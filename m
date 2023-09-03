@@ -1,19 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: Add note about how to commit new maintainers-list.nix entry
-Date: Sat, 02 Sep 2023 19:45:44 +0000
-Message-ID: <248013.c1703922063@nixpkgs.nixlore.dev>
-In-Reply-To: <248013@nixpkgs.nixlore.dev>
-References: <248013@nixpkgs.nixlore.dev>
+Date: Sun, 03 Sep 2023 03:23:00 +0000
+Message-ID: <248013.rc1314083363@nixpkgs.nixlore.dev>
+In-Reply-To: <248013.patch.aa25691630cb@nixpkgs.nixlore.dev>
+References: <248013@nixpkgs.nixlore.dev> <248013.patch.aa25691630cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#issuecomment-1703922063
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248013#discussion_r1314083363
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@VuiMuich I'd rather not have it be duplicated. It makes it harder to know which part should be updated, or if you don't know about both parts they could get outdated. I think it's better to improve the linking between the sections.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -155,6 +155,10 @@ Many Nix packages are designed to run on multiple platforms. As such, it’s imp
+> 
+>  Packages with automated tests are much more likely to be merged in a timely fashion because it doesn’t require as much manual testing by the maintainer to verify the functionality of the package. If there are existing tests for the package, they should be run to verify your changes do not break the tests. Tests can only be run on Linux. For more details on writing and running tests, see the [section in the NixOS manual](https://nixos.org/nixos/manual/index.html#sec-nixos-tests).
+> 
+> +When adding yourself as maintainer, in the same pull request make a separate commit with the message `maintainers: add <handle>`.
 
-> I agree, that it would be a better fit in the "How to create pull requests" section, probably as part of bullet 4.
-
-Step 4 links to the commit conventions [here](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions), where there's already information about the commit message formatting, it should be added there :)
+```suggestion
+When adding yourself as maintainer, in the same pull request, make a separate commit with the message `maintainers: add <handle>`.
+```
