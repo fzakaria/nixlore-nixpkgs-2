@@ -1,43 +1,46 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-wrapper: ensure `NIX_HARDENING_ENABLE` `fortify3` implies `fortify` too
-Date: Sun, 03 Sep 2023 22:45:28 +0000
-Message-ID: <253194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-wrapper: ensure NIX_HARDENING_ENABLE fortify3 implies fortify too
+Date: Sun, 03 Sep 2023 22:45:29 +0000
+Message-ID: <253194.patch.4c6fd59fcd6a@nixpkgs.nixlore.dev>
+In-Reply-To: <253194@nixpkgs.nixlore.dev>
+References: <253194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253194/commits/4c6fd59fcd6a3c5235ed4f946313329cefbed818
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-i.e. even if `fortify3` is in `hardening_unsupported_flags`
-
-This fixes a rather obscure piece of behaviour that probably wouldn't have been noticed by anything other than my hardening flag test suite (see #253186).
-
-But it makes the clang and gcc paths behave ever so slightly differently due to clang being marked with `hardeningUnsupportedFlags = [ "fortify3" ];`. It currently has the effect of also disabling `fortify` if only `fortify3` is mentioned in `NIX_HARDENING_ENABLE` for some reason, and I think most people would find that behaviour surprising.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+even if fortify3 is in hardening_unsupported_flags
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253194
-base-commit: 7fb0efd757a1e12e51951b6e0f127d3fdabd0e66
+ pkgs/build-support/cc-wrapper/add-hardening.sh | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+index 8d02b4e5124d8..8cd63e4609518 100644
+--- a/pkgs/build-support/cc-wrapper/add-hardening.sh
++++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
+@@ -10,6 +10,13 @@ for flag in ${NIX_HARDENING_ENABLE_@suffixSalt@-}; do
+   hardeningEnableMap["$flag"]=1
+ done
+ 
++# fortify3 implies fortify enablement - make explicit before
++# we filter unsupported flags because unsupporting fortify3
++# doesn't mean we should unsupport fortify too
++if [[ -n "${hardeningEnableMap[fortify3]-}" ]]; then
++  hardeningEnableMap["fortify"]=1
++fi
++
+ # Remove unsupported flags.
+ for flag in @hardening_unsupported_flags@; do
+   unset -v "hardeningEnableMap[$flag]"
+@@ -19,7 +26,7 @@ for flag in @hardening_unsupported_flags@; do
+   fi
+ done
+ 
+-# make fortify and fortify3 mutually exclusive
++# now make fortify and fortify3 mutually exclusive
+ if [[ -n "${hardeningEnableMap[fortify3]-}" ]]; then
+   unset -v "hardeningEnableMap['fortify']"
+ fi
