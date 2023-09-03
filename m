@@ -1,15 +1,36 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsclient: 1.6.4 -> 1.6.5
-Date: Sun, 03 Sep 2023 13:16:19 +0000
-Message-ID: <253067.merged.1693746979@nixpkgs.nixlore.dev>
-In-Reply-To: <253067@nixpkgs.nixlore.dev>
-References: <253067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mautrix: 0.20.0 -> 0.20.1
+Date: Sun, 03 Sep 2023 13:16:54 +0000
+Message-ID: <253121.c1704304056@nixpkgs.nixlore.dev>
+In-Reply-To: <253121@nixpkgs.nixlore.dev>
+References: <253121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253121#issuecomment-1704304056
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccbe40477d2217d6c0093ef95ee2f75164f7c7df.
+Result of `nixpkgs-review pr 253121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  14 packages built:
+
+- heisenbridge
+- heisenbridge.dist
+- mautrix-facebook
+- mautrix-facebook.dist
+- mautrix-googlechat
+- mautrix-googlechat.dist
+- mautrix-signal
+- mautrix-signal.dist
+- mautrix-telegram
+- mautrix-telegram.dist
+- python310Packages.mautrix (python310Packages.mautrix-appservice)
+- python310Packages.mautrix.dist (python310Packages.mautrix-appservice.dist)
+- python311Packages.mautrix (python311Packages.mautrix-appservice)
+- python311Packages.mautrix.dist (python311Packages.mautrix-appservice.dist)
