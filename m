@@ -1,38 +1,73 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] maintainers/scripts/haskell: make some hydra perf related workarounds convenient
-Date: Sun, 03 Sep 2023 20:18:45 +0000
-Message-ID: <253170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers/haskell/hydra-report.hs: allow disabling log requesting
+Date: Sun, 03 Sep 2023 20:18:46 +0000
+Message-ID: <253170.patch.00b0824635f1@nixpkgs.nixlore.dev>
+In-Reply-To: <253170@nixpkgs.nixlore.dev>
+References: <253170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253170/commits/00b0824635f1ab030234124d79af4fbea1d0053c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since every failure in the jobset means one request to get the log when
+generating the list of newly broken packages, we need to add an option
+to disable log requesting in case a lot of new breakage needs to be
+entered.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253170
-base-commit: 7511d5bfbf426ddd492e53a5b12cdd7c6bc8d53c
+ maintainers/scripts/haskell/hydra-report.hs | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
+index 5f7e40a28bcd8..3dbd66f2e4c27 100755
+--- a/maintainers/scripts/haskell/hydra-report.hs
++++ b/maintainers/scripts/haskell/hydra-report.hs
+@@ -151,15 +151,18 @@ data Build = Build
+    }
+    deriving (Generic, ToJSON, FromJSON, Show)
+ 
++data RequestLogsFlag = RequestLogs | NoRequestLogs
++
+ main :: IO ()
+ main = do
+    args <- getArgs
+    case args of
+       ["get-report"] -> getBuildReports
+       ["ping-maintainers"] -> printMaintainerPing
+-      ["mark-broken-list"] -> printMarkBrokenList
++      ["mark-broken-list", "--no-request-logs"] -> printMarkBrokenList NoRequestLogs
++      ["mark-broken-list"] -> printMarkBrokenList RequestLogs
+       ["eval-info"] -> printEvalInfo
+-      _ -> putStrLn "Usage: get-report | ping-maintainers | mark-broken-list | eval-info"
++      _ -> putStrLn "Usage: get-report | ping-maintainers | mark-broken-list [--no-request-logs] | eval-info"
+ 
+ reportFileName :: IO FilePath
+ reportFileName = getXdgDirectory XdgCache "haskell-updates-build-report.json"
+@@ -775,16 +778,20 @@ printMaintainerPing = do
+        textBuildSummary = printBuildSummary eval fetchTime buildSum topBrokenRdeps
+    Text.putStrLn textBuildSummary
+ 
+-printMarkBrokenList :: IO ()
+-printMarkBrokenList = do
++printMarkBrokenList :: RequestLogsFlag -> IO ()
++printMarkBrokenList reqLogs = do
+    (_, fetchTime, buildReport) <- readBuildReports
+    runReq defaultHttpConfig $ forM_ buildReport \build@Build{job, id} ->
+       case (getBuildState build, Text.splitOn "." $ unJobName job) of
+          (Failed, ["haskellPackages", name, "x86_64-linux"]) -> do
+-            -- Fetch build log from hydra to figure out the cause of the error.
+-            build_log <- ByteString.lines <$> hydraPlainQuery ["build", showT id, "nixlog", "1", "raw"]
+             -- We use the last probable error cause found in the build log file.
+-            let error_message = fromMaybe " failure " $ safeLast $ mapMaybe probableErrorCause build_log
++            error_message <- fromMaybe "failure" <$>
++              case reqLogs of
++                NoRequestLogs -> pure Nothing
++                RequestLogs -> do
++                  -- Fetch build log from hydra to figure out the cause of the error.
++                  build_log <- ByteString.lines <$> hydraPlainQuery ["build", showT id, "nixlog", "1", "raw"]
++                  pure $ safeLast $ mapMaybe probableErrorCause build_log
+             liftIO $ putStrLn $ "  - " <> Text.unpack name <> " # " <> error_message <> " in job https://hydra.nixos.org/build/" <> show id <> " at " <> formatTime defaultTimeLocale "%Y-%m-%d" fetchTime
+          _ -> pure ()
+ 
