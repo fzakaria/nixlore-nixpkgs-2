@@ -1,27 +1,31 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpfm: Fix windows build
-Date: Sun, 03 Sep 2023 23:05:39 +0000
-Message-ID: <252982.rc1314330482@nixpkgs.nixlore.dev>
-In-Reply-To: <252982.rc1314008159@nixpkgs.nixlore.dev>
-References: <252982@nixpkgs.nixlore.dev> <252982.rc1314008159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stalwart-mail: update package, init module, add vm test
+Date: Sun, 03 Sep 2023 23:07:15 +0000
+Message-ID: <253022.rc1314330655@nixpkgs.nixlore.dev>
+In-Reply-To: <253022.rc1314317885@nixpkgs.nixlore.dev>
+References: <253022@nixpkgs.nixlore.dev> <253022.rc1314317885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252982#discussion_r1314330482
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253022#discussion_r1314330655
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
-> @@ -1,24 +1,34 @@
+> diff --git a/nixos/modules/services/mail/stalwart-mail.nix b/nixos/modules/services/mail/stalwart-mail.nix
+> @@ -0,0 +1,104 @@
 > [...]
 > +
->    makeFlags = [
->      "PREFIX=${placeholder "out"}"
->      "LDCONFIG=true"
->      "ARCH=${stdenv.hostPlatform.uname.processor}"
->      "SYS=${stdenv.hostPlatform.uname.system}"
-> -  ];
-> +  ] ++ lib.optional stdenv.hostPlatform.isWindows "SYS=WINDOWS"; # It must be capitalized
+> +let
+> +  cfg = config.services.stalwart-mail;
+> +  configFormat = pkgs.formats.toml { };
+> +  configFile = configFormat.generate "stalwart-mail.toml" cfg.settings;
+> +  dataDir = "/var/lib/stalwart-mail";
+> +
+> +in {
 
-It seems like we're not hitting [this](https://github.com/wcohen/libpfm4/blob/70b5b4c82912471b43c7ddf0d1e450c4e0ef477e/config.mk#L85-L87) for some reason
+Stalwart may be used just for IMAP and JMAP, not conflicting with the other SMTP servers in that case.
+Same with SMTP and not conflicting with IMAP or JMAP servers,
+Same with LMTP, and so on.
+
+I think we can leave it for the services to fail to reserve the same ports.
