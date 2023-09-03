@@ -1,19 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "IGJoshua" <IGJoshua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ttop: fix version
-Date: Sun, 03 Sep 2023 03:30:44 +0000
-Message-ID: <252944.c1703997223@nixpkgs.nixlore.dev>
-In-Reply-To: <252944@nixpkgs.nixlore.dev>
-References: <252944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dungeondraft: init at 1.1.0.6
+Date: Sun, 03 Sep 2023 03:36:45 +0000
+Message-ID: <253034.c1703997855@nixpkgs.nixlore.dev>
+In-Reply-To: <253034@nixpkgs.nixlore.dev>
+References: <253034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252944#issuecomment-1703997223
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034#issuecomment-1703997855
+X-GitHub-Login: IGJoshua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 252944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ttop
+How would you recommend I handle the two PRs where both need the maintainer but they add different packages?
