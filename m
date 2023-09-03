@@ -1,17 +1,15 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlsclient: 1.6.4 -> 1.6.5
-Date: Sun, 03 Sep 2023 11:55:17 +0000
-Message-ID: <253067.r1608509961@nixpkgs.nixlore.dev>
-In-Reply-To: <253067@nixpkgs.nixlore.dev>
-References: <253067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 8.1.23, 8.2.10
+Date: Sun, 03 Sep 2023 11:56:16 +0000
+Message-ID: <253069.c1704272579@nixpkgs.nixlore.dev>
+In-Reply-To: <253069@nixpkgs.nixlore.dev>
+References: <253069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253067#pullrequestreview-1608509961
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253069#issuecomment-1704272579
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: majiru <majiru@users.noreply.github.com>
+Will file a backport PR later. I still think it's important to also backport bugfixes to stable.
