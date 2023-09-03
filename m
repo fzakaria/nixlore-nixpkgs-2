@@ -1,19 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.beautiful-date: init at 2.2.0
-Date: Sun, 03 Sep 2023 06:07:56 +0000
-Message-ID: <252762.r1608434644@nixpkgs.nixlore.dev>
-In-Reply-To: <252762@nixpkgs.nixlore.dev>
-References: <252762@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/53] staging-next-23.05 iteration 7 - 2023-09-03
+Date: Sun, 03 Sep 2023 06:13:14 +0000
+Message-ID: <253053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252762#pullrequestreview-1608434644
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253053
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- workflow docs: https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.05/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-23.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-23.05 PR: https://github.com/NixOS/nixpkgs/pull/249583
+- - - 
+##### Significant breakages
+(will be edited based on progress)
 
-LGTM
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253053
+base-commit: 5601118d39ca9105f8e7b39d4c221d3388c0419d
