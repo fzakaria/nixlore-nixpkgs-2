@@ -1,40 +1,38 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devspace: 6.3.2 -> 6.3.3
-Date: Sun, 03 Sep 2023 07:48:07 +0000
-Message-ID: <253073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devspace: 6.3.2 -> 6.3.3
+Date: Sun, 03 Sep 2023 07:48:08 +0000
+Message-ID: <253073.patch.940438df8190@nixpkgs.nixlore.dev>
+In-Reply-To: <253073@nixpkgs.nixlore.dev>
+References: <253073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253073/commits/940438df8190a10ec339c936911bbd5d161ef232
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update devspace to the [latest version](https://github.com/devspace-sh/devspace/releases/tag/v6.3.3)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253073
-base-commit: 5e9ff98d1dccbb391a9769b5dc660a5f6e39c18b
+ pkgs/development/tools/misc/devspace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/devspace/default.nix b/pkgs/development/tools/misc/devspace/default.nix
+index 2f0ede781e541..7a099a2258c3d 100644
+--- a/pkgs/development/tools/misc/devspace/default.nix
++++ b/pkgs/development/tools/misc/devspace/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "devspace";
+-  version = "6.3.2";
++  version = "6.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "loft-sh";
+     repo = "devspace";
+     rev = "v${version}";
+-    sha256 = "sha256-TDC4zhsNcU3qwvBSxvaYxlWHXX1YllRX9n6CGKlXOq4=";
++    sha256 = "sha256-xAK06bpl8BGsVUu6O1C2l+tzeiCQoRUMIUtwntUZVvU=";
+   };
+ 
+   vendorSha256 = null;
