@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam-Run should not depend on Steam
-Date: Thu, 31 Aug 2023 16:29:16 +0000
-Message-ID: <232640.c1701377057@nixpkgs.nixlore.dev>
-In-Reply-To: <232640@nixpkgs.nixlore.dev>
-References: <232640@nixpkgs.nixlore.dev>
+Subject: Re: Package request: trrntzip, romvault
+Date: Sun, 03 Sep 2023 13:54:25 +0000
+Message-ID: <233049.c1704312900@nixpkgs.nixlore.dev>
+In-Reply-To: <233049@nixpkgs.nixlore.dev>
+References: <233049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/232640#issuecomment-1701377057
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/233049#issuecomment-1704312900
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The steam-run license issue came up again in a discussion in social media. I support creating a general purpose tool and use it as base for specialized ones!
-
-It's also important to document the tool in a way new users find it when needed and don't have the experience that NixOS is broken (binaries don't work).
+This here at https://github.com/NixOS/nixpkgs/pull/253132 isn't the same Torrentzip implementation as yours, but you might be interested. It was way easier to package than romvault.
