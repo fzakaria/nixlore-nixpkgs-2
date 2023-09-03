@@ -1,15 +1,15 @@
 From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rubiks
-Date: Sun, 03 Sep 2023 06:47:07 +0000
-Message-ID: <252930.closed.1693723627@nixpkgs.nixlore.dev>
-In-Reply-To: <252930@nixpkgs.nixlore.dev>
-References: <252930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fetch sage patches from github instead of now-defunct trac
+Date: Sun, 03 Sep 2023 06:47:10 +0000
+Message-ID: <252962.c1704028047@nixpkgs.nixlore.dev>
+In-Reply-To: <252962@nixpkgs.nixlore.dev>
+References: <252962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252962#issuecomment-1704028047
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for the review!
