@@ -1,66 +1,42 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libunwind: 1.6.2 -> 1.7.2
-Date: Sun, 03 Sep 2023 14:00:33 +0000
-Message-ID: <253133.patch.803ba5276526@nixpkgs.nixlore.dev>
-In-Reply-To: <253133@nixpkgs.nixlore.dev>
-References: <253133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pylyzer: 0.0.41 -> 0.0.42
+Date: Sun, 03 Sep 2023 14:01:09 +0000
+Message-ID: <253134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253133/commits/803ba5276526950f47a520323dd958aebf2b9d8a
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253134
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original upstream no longer publishs new tarballs, switch to GitHub.
+Diff: https://github.com/mtshiba/pylyzer/compare/v0.0.41...v0.0.42
 
-Remove upstreamed patch.
+Changelog: https://github.com/mtshiba/pylyzer/releases/tag/v0.0.42
 
-Add new platforms supported by latest libunwind.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../libraries/libunwind/default.nix           | 22 +++++++------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
-
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index 6f05307381a09..7330e42ff323a 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -1,22 +1,16 @@
--{ stdenv, lib, fetchurl, fetchpatch, autoreconfHook, xz, buildPackages }:
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, autoreconfHook, xz, buildPackages }:
- 
- stdenv.mkDerivation rec {
-   pname = "libunwind";
--  version = "1.6.2";
-+  version = "1.7.2";
- 
--  src = fetchurl {
--    url = "mirror://savannah/libunwind/${pname}-${version}.tar.gz";
--    sha256 = "sha256-SmrsZmmR+0XQiJxErt6K1usQgHHDVU/N/2cfnJR5SXY=";
-+  src = fetchFromGitHub {
-+    owner = "libunwind";
-+    repo = "libunwind";
-+    rev = "v${version}";
-+    hash = "sha256-z5YCue0zadQnMEbGFniFvDjXNy6dSHQDQnXRXS6Uh/Y=";
-   };
- 
--  patches = [
--    # Fix for aarch64 and non-4K pages. Remove once upgraded past 1.6.2.
--    (fetchpatch {
--      url = "https://github.com/libunwind/libunwind/commit/e85b65cec757ef589f28957d0c6c21c498a03bdf.patch";
--      sha256 = "1lnlygvhqrdrjgw303pg2k2k4ms4gaghpjsgmhk47q83vy1yjwfg";
--    })
--  ];
--
-   postPatch = if (stdenv.cc.isClang || stdenv.hostPlatform.isStatic) then ''
-     substituteInPlace configure.ac --replace "-lgcc_s" ""
-   '' else lib.optionalString stdenv.hostPlatform.isMusl ''
-@@ -46,7 +40,7 @@ stdenv.mkDerivation rec {
-     description = "A portable and efficient API to determine the call-chain of a program";
-     maintainers = with maintainers; [ orivej ];
-     # https://github.com/libunwind/libunwind#libunwind
--    platforms = [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-freebsd13" "i686-linux" "mips64el-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv64-linux" "x86_64-freebsd13" "x86_64-linux" "x86_64-solaris" ];
-+    platforms = [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-freebsd13" "i686-linux" "mips64el-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv64-linux" "loongarch64-linux" "x86_64-freebsd13" "x86_64-linux" "x86_64-solaris" ];
-     license = licenses.mit;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/253134
+base-commit: a6650ac9865dfde7018173f1edb87d10ef7bcdf9
