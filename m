@@ -1,31 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] catppuccin-sddm: init unstable-2022-12-03
-Date: Thu, 31 Aug 2023 17:47:06 +0000
-Message-ID: <240990.rc1311988717@nixpkgs.nixlore.dev>
-In-Reply-To: <240990.patch.517edfbaeaad@nixpkgs.nixlore.dev>
-References: <240990@nixpkgs.nixlore.dev> <240990.patch.517edfbaeaad@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwmblocks-async: init at 2773129
+Date: Sun, 03 Sep 2023 21:58:29 +0000
+Message-ID: <240634.rc1314322458@nixpkgs.nixlore.dev>
+In-Reply-To: <240634.patch.0cf61b83d6f5@nixpkgs.nixlore.dev>
+References: <240634@nixpkgs.nixlore.dev> <240634.patch.0cf61b83d6f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240990#discussion_r1311988717
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/240634#discussion_r1314322458
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/catppuccin-sddm/default.nix b/pkgs/data/themes/catppuccin-sddm/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  pname = "sddm-catppuccin-theme";
-> +  version = "unstable-2022-12-03";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "catppuccin";
-> +    repo = "sddm";
-> +    rev = "bde6932e1ae0f8fdda76eff5c81ea8d3b7d653c0";
-> +    sha256 = "ceaK/I5lhFz6c+UafQyQVJIzzPxjmsscBgj8130D4dE=";
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-```suggestion
-    rev = "7fc67d1027cdb7f4d833c5d23a8c34a0029b0661";
-    hash = "sha256-SjYwyUvvx/ageqVH5MmYmHNRKNvvnF3DYMJ/f2/L+Go=";
-```
-Bumped to latest
+The content in this file should be in a separate commit. You can find good examples of the commit message in the history of that file https://github.com/NixOS/nixpkgs/commits/master/maintainers/maintainer-list.nix .
