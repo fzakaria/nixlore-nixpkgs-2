@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maui-shell: 0.5.6 -> 0.6.6
-Date: Thu, 31 Aug 2023 13:16:38 +0000
-Message-ID: <237030.merged.1693487798@nixpkgs.nixlore.dev>
-In-Reply-To: <237030@nixpkgs.nixlore.dev>
-References: <237030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.8.0 -> 3.8.1
+Date: Sun, 03 Sep 2023 03:10:13 +0000
+Message-ID: <236638.c1703994858@nixpkgs.nixlore.dev>
+In-Reply-To: <236638@nixpkgs.nixlore.dev>
+References: <236638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/237030
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/236638#issuecomment-1703994858
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5745f7f15431c34124f7d6f41422370530a232bf.
+Successfully created backport PR for `release-23.05`:
+- #253037
