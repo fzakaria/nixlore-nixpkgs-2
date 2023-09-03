@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "emily-is-my-username" <emily-is-my-username@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-codspeed: init at 2.1.0
-Date: Sun, 03 Sep 2023 14:32:47 +0000
-Message-ID: <252823.merged.1693751567@nixpkgs.nixlore.dev>
-In-Reply-To: <252823@nixpkgs.nixlore.dev>
-References: <252823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `fetchgit`: don't shallow clone if `deepClone` is requested
+Date: Sun, 03 Sep 2023 15:04:28 +0000
+Message-ID: <252865.c1704328969@nixpkgs.nixlore.dev>
+In-Reply-To: <252865@nixpkgs.nixlore.dev>
+References: <252865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252823
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252865#issuecomment-1704328969
+X-GitHub-Login: emily-is-my-username
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dec57ed3d37838e00f5c018a3a3cab69a5a8ce98.
+> but I hope you don't mind @emily-is-my-username!
+
+Not at all! I remembered this patch a few days ago but haven't had time to read the contributor docs yet. Thank you for taking care of it
