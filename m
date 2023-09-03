@@ -1,19 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edge-runtime: 1.10.0 -> 1.14.0
-Date: Sun, 03 Sep 2023 22:24:33 +0000
-Message-ID: <253180.c1704421143@nixpkgs.nixlore.dev>
-In-Reply-To: <253180@nixpkgs.nixlore.dev>
-References: <253180@nixpkgs.nixlore.dev>
+Subject: jack no longer ships with tools
+Date: Sun, 03 Sep 2023 22:26:14 +0000
+Message-ID: <253188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253180#issuecomment-1704421143
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253188
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  1 package built:
+jack2 as of 1.9.22 no longer ships with tools or examples, those now live in a separate repo (https://github.com/jackaudio/jack-example-tools). it doesn't look like these have been packaged yet, removing a bunch of important utilities with no replacement.
 
-- edge-runtime
+### Notify maintainers
+
+@cillianderoiste @matthiasbeyer (approved the bot update) @risicle (merged & tested)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253188
