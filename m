@@ -1,27 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dorion: init at 1.0.1
-Date: Sun, 03 Sep 2023 14:00:51 +0000
-Message-ID: <252627.rc1314264384@nixpkgs.nixlore.dev>
-In-Reply-To: <252627.rc1313991878@nixpkgs.nixlore.dev>
-References: <252627@nixpkgs.nixlore.dev> <252627.rc1313991878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] arrow-cpp: 12.0.1 -> 13.0.0
+Date: Sun, 03 Sep 2023 14:30:49 +0000
+Message-ID: <252624.rc1314269083@nixpkgs.nixlore.dev>
+In-Reply-To: <252624.patch.7964e8a38c95@nixpkgs.nixlore.dev>
+References: <252624@nixpkgs.nixlore.dev> <252624.patch.7964e8a38c95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252627#discussion_r1314264384
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252624#discussion_r1314269083
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/dorion/default.nix b/pkgs/applications/networking/instant-messengers/dorion/default.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  version = "1.0.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/SpikeHD/Dorion/releases/download/v${version}/Dorion_${version}_amd64.deb";
-> +    sha256 = "sha256-IYqJ5mz+XGHf4GVSW2Mq/z8xWLs4Y4KRWZ6fAtIg2tk=";
-> +  };
-> +
-> +  runtimeDependencies = [
+> diff --git a/pkgs/development/python-modules/ibis-framework/default.nix b/pkgs/development/python-modules/ibis-framework/default.nix
+> @@ -181,6 +181,8 @@ buildPythonPackage rec {
+>    };
+>  
+>    meta = with lib; {
+> +    # Not compatible with pyarrow13 yet.
+> +    broken = true;
 
-I need to update my Emacs searching scripts, I suppose.
+Is it possible to simply skip or ignore the failing tests? Most of the ibis backends will work with pyarrow 13.
