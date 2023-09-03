@@ -1,45 +1,42 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pylyzer: 0.0.41 -> 0.0.42
-Date: Sun, 03 Sep 2023 14:01:10 +0000
-Message-ID: <253134.patch.c887a8e3fb99@nixpkgs.nixlore.dev>
-In-Reply-To: <253134@nixpkgs.nixlore.dev>
-References: <253134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] shaq: init at 0.0.1
+Date: Sun, 03 Sep 2023 14:02:47 +0000
+Message-ID: <253135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253134/commits/c887a8e3fb996fcffea1c02ace915eeda9556020
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253135
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mtshiba/pylyzer/compare/v0.0.41...v0.0.42
+## Description of changes
 
-Changelog: https://github.com/mtshiba/pylyzer/releases/tag/v0.0.42
+https://github.com/woodruffw/shaq
+https://github.com/dotX12/ShazamIO
+https://github.com/reagento/dataclass-factory
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/language-servers/pylyzer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/language-servers/pylyzer/default.nix b/pkgs/development/tools/language-servers/pylyzer/default.nix
-index 2d64bf07a7ca1..757eeb2b4d9e6 100644
---- a/pkgs/development/tools/language-servers/pylyzer/default.nix
-+++ b/pkgs/development/tools/language-servers/pylyzer/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pylyzer";
--  version = "0.0.41";
-+  version = "0.0.42";
- 
-   src = fetchFromGitHub {
-     owner = "mtshiba";
-     repo = "pylyzer";
-     rev = "v${version}";
--    hash = "sha256-8pDHCu0cmBDkMc5epVTT1JSKd9dbLsRk3ZyqBM5QJwc=";
-+    hash = "sha256-SZwMgxQUuGq74mca1mgZ41esW/mr+mvlOhHXFALjd8U=";
-   };
- 
--  cargoHash = "sha256-1eAxl9eO6SOTVT4e+kinsDPd2LFmF9+SflUJaFEJE6g=";
-+  cargoHash = "sha256-iPNdkKLvLyJGwdd19tNNwuxVBctp1K+UuQjjLLzkgHg=";
- 
-   nativeBuildInputs = [
-     git
+GitHub: https://github.com/NixOS/nixpkgs/pull/253135
+base-commit: f1c598746ed83aaab765c46e9db6efa87fb31f43
