@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [next] eww: unstable-2023-06-10 -> unstable-2023-08-18
-Date: Sun, 03 Sep 2023 20:54:20 +0000
-Message-ID: <253145.merged.1693774460@nixpkgs.nixlore.dev>
-In-Reply-To: <253145@nixpkgs.nixlore.dev>
-References: <253145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rot8: init at 0.1.5
+Date: Sun, 03 Sep 2023 20:55:56 +0000
+Message-ID: <253177.rc1314315515@nixpkgs.nixlore.dev>
+In-Reply-To: <253177.patch.f07ef496bc46@nixpkgs.nixlore.dev>
+References: <253177@nixpkgs.nixlore.dev> <253177.patch.f07ef496bc46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253145
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253177#discussion_r1314315515
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 1087417b1485d0cf7c50ca894c5624779a291db6.
+> diff --git a/pkgs/tools/misc/rot8/default.nix b/pkgs/tools/misc/rot8/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  cargoSha256 = "sha256-Zz3RK79pMBn9JcpOVHf8vrvQzOJuV7anm136HcTBhJE=";
+> +
+> +  meta = with lib; {
+> +    description = "screen rotation daemon for X11 and sway";
+> +    homepage = "https://github.com/efernau/rot8";
+> +    license = licenses.mit;
+> +    maintainers = [ maintainers.smona ];
+
+please set `meta.platforms` and `meta.mainProgram`
