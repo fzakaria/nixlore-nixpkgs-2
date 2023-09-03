@@ -1,116 +1,15 @@
-From: "Joshua Suskalo" <joshua@suskalo.org>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dungeondraft: init at 1.1.0.6
-Date: Sun, 03 Sep 2023 03:02:32 +0000
-Message-ID: <253034.patch.d6f1141c09a7@nixpkgs.nixlore.dev>
-In-Reply-To: <253034@nixpkgs.nixlore.dev>
-References: <253034@nixpkgs.nixlore.dev>
+Subject: Re: Package request: BalenaEtcher
+Date: Sun, 03 Sep 2023 03:03:00 +0000
+Message-ID: <253020.c1703994046@nixpkgs.nixlore.dev>
+In-Reply-To: <253020@nixpkgs.nixlore.dev>
+References: <253020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034/commits/d6f1141c09a7af7e1f7b447a63d95bc31e8a25aa
-X-GitHub-Login: IGJoshua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253020#issuecomment-1703994046
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/du/dungeondraft/package.nix | 91 ++++++++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/du/dungeondraft/package.nix
-
-diff --git a/pkgs/by-name/du/dungeondraft/package.nix b/pkgs/by-name/du/dungeondraft/package.nix
-new file mode 100644
-index 0000000000000..15c1e7c8007e6
---- /dev/null
-+++ b/pkgs/by-name/du/dungeondraft/package.nix
-@@ -0,0 +1,91 @@
-+{
-+  lib,
-+  stdenv,
-+  requireFile,
-+  dpkg,
-+  xorg,
-+  libGL,
-+  udev,
-+  pulseaudio,
-+  libkrb5,
-+  zenity,
-+  zlib,
-+  makeWrapper,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "dungeondraft";
-+  version = "1.1.0.6";
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  src = requireFile {
-+    name = "Dungeondraft-${finalAttrs.version}-Linux64.deb";
-+    url = "https://dungeondraft.net/";
-+    hash = "sha256-ffT2zOQWKb6W6dQGuKbfejNCl6dondo4CB6JKTReVDs=";
-+  };
-+  sourceRoot = ".";
-+  unpackCmd = "${dpkg}/bin/dpkg-deb -x $curSrc .";
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp -R usr/share opt $out/
-+    substituteInPlace \
-+      $out/share/applications/Dungeondraft.desktop \
-+      --replace /opt/ $out/opt/
-+    ln -s $out/opt/Dungeondraft/Dungeondraft.x86_64 $out/bin/Dungeondraft.x86_64
-+    runHook postInstall
-+  '';
-+  preFixup =
-+    let
-+      binaryLibPath = lib.makeLibraryPath [
-+        xorg.libXcursor
-+        xorg.libXinerama
-+        xorg.libXext
-+        xorg.libXrandr
-+        xorg.libXrender
-+        xorg.libX11
-+        xorg.libXi
-+        libGL
-+        udev
-+        pulseaudio
-+        zenity
-+      ];
-+      libmonoNativeLibPath = lib.makeLibraryPath [ libkrb5 ];
-+      libmonoPosixHelperLibPath = lib.makeLibraryPath [ zlib ];
-+    in
-+    ''
-+      patchelf \
-+        --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+        --set-rpath "${binaryLibPath}" \
-+        $out/opt/Dungeondraft/Dungeondraft.x86_64
-+
-+      chmod +x \
-+        $out/opt/Dungeondraft/data_Dungeondraft/Mono/lib/*
-+
-+      patchelf \
-+        --set-rpath "${libmonoNativeLibPath}" \
-+        $out/opt/Dungeondraft/data_Dungeondraft/Mono/lib/libmono-native.so
-+
-+      patchelf \
-+        --set-rpath "${libmonoPosixHelperLibPath}" \
-+        $out/opt/Dungeondraft/data_Dungeondraft/Mono/lib/libMonoPosixHelper.so
-+    '';
-+  postInstall = ''
-+    wrapProgram $out/bin/Dungeondraft.x86_64 \
-+      --prefix PATH : ${lib.makeBinPath [ zenity ]}
-+  '';
-+
-+  meta = {
-+    homepage = "https://dungeondraft.net/";
-+    description = "A mapmaking tool for Tabletop Roleplaying Games, designed for battlemap scale";
-+    license = lib.licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ jsusk ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+What's the difference?
