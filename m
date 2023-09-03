@@ -1,40 +1,70 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretro.same_cdi: init at unstable-2023-02-28
-Date: Sun, 03 Sep 2023 15:38:10 +0000
-Message-ID: <253150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.same_cdi: init at unstable-2023-02-28
+Date: Sun, 03 Sep 2023 15:38:11 +0000
+Message-ID: <253150.patch.2d23d629d3c0@nixpkgs.nixlore.dev>
+In-Reply-To: <253150@nixpkgs.nixlore.dev>
+References: <253150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253150/commits/2d23d629d3c018cd4e6989ed52e0410bb642a50a
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Trying to get CDI games to be playable in Retroarch, so packaged the `same_cdi` libretro core
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253150
-base-commit: f9c1b42914eae1fcd5df6da12e23df59d4169211
+ pkgs/applications/emulators/retroarch/cores.nix       | 10 ++++++++++
+ pkgs/applications/emulators/retroarch/hashes.json     |  6 ++++++
+ pkgs/applications/emulators/retroarch/update_cores.py |  1 +
+ 3 files changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index a07d899ee7495..7611a8860b91f 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -842,6 +842,16 @@ in
+     };
+   };
+ 
++  same_cdi = mkLibretroCore {
++    core = "same_cdi";
++    extraNativeBuildInputs = [ python3 ];
++    extraBuildInputs = [ alsa-lib libGLU libGL portaudio xorg.libX11 ];
++    meta = {
++      description = "SAME_CDI is a libretro core to play CD-i games";
++      license = with lib.licenses; [ bsd3 gpl2Plus ];
++    };
++  };
++
+   scummvm = mkLibretroCore rec {
+     core = "scummvm";
+     version = "unstable-2022-04-06";
+diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
+index 410e782d0a931..9e38d15cac89e 100644
+--- a/pkgs/applications/emulators/retroarch/hashes.json
++++ b/pkgs/applications/emulators/retroarch/hashes.json
+@@ -412,6 +412,12 @@
+         "rev": "75d501a87ec2074e8d2f7256fb0359513c263c29",
+         "hash": "sha256-yAHVTgOt8SGyPXihp4YNKKAvxl9VBBAvHyzLW86zSCw="
+     },
++    "same_cdi": {
++        "owner": "libretro",
++        "repo": "same_cdi",
++        "rev": "54cf493c2dee4c46666059c452f8aaaa0bd7c8e0",
++        "hash": "sha256-/+4coMzj/o82Q04Z65DQiPaykK6N56W6PRQLtyJOd8E="
++    },
+     "sameboy": {
+         "owner": "libretro",
+         "repo": "sameboy",
+diff --git a/pkgs/applications/emulators/retroarch/update_cores.py b/pkgs/applications/emulators/retroarch/update_cores.py
+index a091958c38b0e..76147ccf20f41 100755
+--- a/pkgs/applications/emulators/retroarch/update_cores.py
++++ b/pkgs/applications/emulators/retroarch/update_cores.py
+@@ -81,6 +81,7 @@ CORES = {
+     "puae": {"repo": "libretro-uae"},
+     "quicknes": {"repo": "QuickNES_Core"},
+     "sameboy": {"repo": "sameboy"},
++    "same_cdi": {"repo": "same_cdi"},
+     "scummvm": {"repo": "scummvm"},
+     "smsplus-gx": {"repo": "smsplus-gx"},
+     "snes9x": {"repo": "snes9x", "owner": "snes9xgit"},
