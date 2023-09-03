@@ -1,116 +1,104 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.shazamio: init at 0.4.0.1
-Date: Sun, 03 Sep 2023 14:02:49 +0000
-Message-ID: <253135.patch.c032a3d0c888@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] shaq: init at 0.0.1
+Date: Sun, 03 Sep 2023 14:02:50 +0000
+Message-ID: <253135.patch.037639761100@nixpkgs.nixlore.dev>
 In-Reply-To: <253135@nixpkgs.nixlore.dev>
 References: <253135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253135/commits/c032a3d0c88822fe4093c1666e711b97bde5a576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253135/commits/037639761100817b4e4a4717c23f1e1266a09db4
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dotX12/ShazamIO
+https://github.com/woodruffw/shaq
 ---
- .../python-modules/shazamio/default.nix       | 76 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/shazamio/default.nix
+ pkgs/tools/audio/shaq/default.nix | 64 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/tools/audio/shaq/default.nix
 
-diff --git a/pkgs/development/python-modules/shazamio/default.nix b/pkgs/development/python-modules/shazamio/default.nix
+diff --git a/pkgs/tools/audio/shaq/default.nix b/pkgs/tools/audio/shaq/default.nix
 new file mode 100644
-index 0000000000000..ee1616f7b775d
+index 0000000000000..5c281e670ee4f
 --- /dev/null
-+++ b/pkgs/development/python-modules/shazamio/default.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/tools/audio/shaq/default.nix
+@@ -0,0 +1,64 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, fetchpatch
-+, poetry-core
-+, wheel
-+, aiofiles
-+, aiohttp
-+, dataclass-factory
-+, numpy
-+, pydantic
-+, pydub
 +, ffmpeg
-+, pytest-asyncio
-+, pytestCheckHook
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "shazamio";
-+  version = "0.4.0.1";
++python3.pkgs.buildPythonApplication rec {
++  pname = "shaq";
++  version = "0.0.1";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "dotX12";
-+    repo = "ShazamIO";
-+    rev = version;
-+    hash = "sha256-dfrdfbGkLYNjlS6Qv9Rnywv6nqiKrNXCICLSuAXpQBU=";
++    owner = "woodruffw";
++    repo = "shaq";
++    rev = "v${version}";
++    hash = "sha256-RF606Aeskqbx94H5ivd+RJ+Hk0iYsds/PUY8TZqirs4=";
 +  };
-+
-+  patches = [
-+    # remove poetry and virtualenv from build dependencies as they are not used
-+    # https://github.com/dotX12/ShazamIO/pull/71
-+    (fetchpatch {
-+      name = "remove-unused-build-dependencies.patch";
-+      url = "https://github.com/dotX12/ShazamIO/commit/5c61e1efe51c2826852da5b6aa6ad8ce3d4012a9.patch";
-+      hash = "sha256-KiU5RVBPnSs5qrReFeTe9ePg1fR7y0NchIIHcQwlPaI=";
-+    })
-+  ];
 +
 +  nativeBuildInputs = [
-+    poetry-core
-+    wheel
++    python3.pkgs.flit-core
 +  ];
 +
-+  propagatedBuildInputs = [
-+    aiofiles
-+    aiohttp
-+    dataclass-factory
-+    numpy
-+    pydantic
++  propagatedBuildInputs = with python3.pkgs; [
++    pyaudio
 +    pydub
++    rich
++    shazamio
 +  ];
 +
-+  nativeCheckInputs = [
-+    ffmpeg
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
++  passthru.optional-dependencies = with python3.pkgs; {
++    dev = [
++      build
++      shaq
++    ];
++    lint = [
++      black
++      mypy
++      ruff
++    ];
++    test = [
++      pretend
++      pytest
++      pytest-cov
++    ];
++  };
 +
-+  disabledTests = [
-+    # requires internet access
-+    "test_about_artist"
-+    "test_recognize_song_file"
-+    "test_recognize_song_bytes"
-+  ];
++  pythonImportsCheck = [ "shaq" ];
 +
-+  pythonImportsCheck = [ "shazamio" ];
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [ ffmpeg ])
++  ];
 +
 +  meta = with lib; {
-+    description = "A free asynchronous library from reverse engineered Shazam API";
-+    homepage = "https://github.com/dotX12/ShazamIO";
-+    changelog = "https://github.com/dotX12/ShazamIO/releases/tag/${src.rev}";
++    description = "A CLI client for Shazam";
++    homepage = "https://github.com/woodruffw/shaq";
++    changelog = "https://github.com/woodruffw/shaq/releases/tag/${src.rev}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ figsoda ];
++    mainProgram = "shaq";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1f9e166d7b98..f926a0a525a9c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11718,6 +11718,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44986968eea25..6b94874194654 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25195,6 +25195,8 @@ with pkgs;
+     inherit (skawarePackages) cleanPackaging;
+   };
  
-   sharkiq = callPackage ../development/python-modules/sharkiq { };
- 
-+  shazamio = callPackage ../development/python-modules/shazamio { };
++  shaq = callPackage ../tools/audio/shaq { };
 +
-   sh = callPackage ../development/python-modules/sh { };
+   slang = callPackage ../development/libraries/slang { };
  
-   shlib = callPackage ../development/python-modules/shlib { };
+   slibGuile = callPackage ../development/libraries/slib {
