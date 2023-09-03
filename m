@@ -1,13 +1,13 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] texlive: transform into overridable scope and extract generic interface
-Date: Sun, 03 Sep 2023 14:19:57 +0000
-Message-ID: <250626.rc1314267373@nixpkgs.nixlore.dev>
+Date: Sun, 03 Sep 2023 16:05:53 +0000
+Message-ID: <250626.rc1314282157@nixpkgs.nixlore.dev>
 In-Reply-To: <250626.rc1307742224@nixpkgs.nixlore.dev>
 References: <250626@nixpkgs.nixlore.dev> <250626.rc1307742224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250626#discussion_r1314267373
-X-GitHub-Login: apfelkuchen6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250626#discussion_r1314282157
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,21 +24,25 @@ Content-Transfer-Encoding: 8bit
 > +, ghostscript_headless, harfbuzz
 > +, tlpdb, tlpdbxzHash, src, version, mirrors, useFixedHashes ? true, fixedHashes ? {}
 
-> Now the binaries are a single derivation that is virtually independent of tlpdbxz, although it cannot be used on its own.
+> I think having a single "real" top level attribute `texliveBin`
 
-But we still have the annoying xindy -> texlive.combined.scheme-small dependency thath needs to be dealt with somehow. I guess we could hardcode the dependency (i.e. also use latex from texlive-2022 to build xindy from texlive-2023, but that's really ugly) or try to move xindy directly to the bin containers and not build it in texliveBin (ugh).
+Yes, I agree actually. I had in mind `texlive` as scheme-infraonly, but that just seems to complicate things. So `texlive` as (uninstallable) binaries and `withPackages` on top?
 
-> With this in mind, top level texliveBin, texlive would allow e.g.
->
-> ```
-> { texlive2023Bin = texliveBin.overrideAttrs (_: { src = /*...*/; version = "2023"; /*...*/; });
->   texlive2023 = texlive.override { texliveBin = texlive2023Bin; tlpdbxz = /*...*/; /*...*/; }; }
-> ```
+I would still prefer for the overrides to look identical to you override a normal derivation, so e.g. we should be using
+```
+texlive.overrideAttrs (_: { src = /*...*/; version = "2020"; })
+```
+In practice, I would prefer `texlive2023 = callPackage ./.../2023.nix { };` with `2023.nix` written using `overrideAttrs`. Not quite the same as the other interpreters, but I would say that it is a good thing here.
 
-I'm not really sure.
+For `tlpdbxz`, I am tempted to say it should be `texlive.passthru.tlpdbxz` and overrideable via `overrideAttrs`, at least until we figure where to fit tlcontrib? Mostly to avoid the `stable.nix` wrapper with its own `override` thing.
 
-I think having a single "real" top level attribute `texliveBin` that could be used as `((texliveBin.override { src = ..; tlpdb = ...; packageOverrides = ...;})).overrideAttrs (old: { patches = old.patches ++ [ ... ]; });.withPackages (p: [ p.scheme-full ])` and a buch of convience aliases is less confusing and more convenient than separating the package set from the package set completely and managing them seperately. And as it is exactly what the other languages do, it's hopefully not be that hard to implement (well, modulo the annoying `xindy` problem).
+At any rate, you are convincing me that `texlive` should just be the binaries with lots of `passthru` – the content of which needs to be spelled out. In the meanwhile, that's enough to finish `buildEnv` and `withPackages`.
 
-> PS: actually, we can make texliveBin work correctly even with the core/core-big/etc split – I just couldn't see that before getting my hands dirty. We could use mkDerivation (finalAttrs: ...) and passthru.xindy, passthru.xpdfopen, passthru.extra so that overrides trickle down correctly. Still awkward, but maybe less awkward than the schemes we have cooked up so far.
-
-I'd rather avoid having half of the binaries in split outputs and the other half attached as passthru attributes. I don't really see the benefit of the separate derivations anyway, so I think Just merging everything (except xindy...) is better.
+Re xindy, which I keep forgetting about (darwin!), we must keep building it separately apparently. I gather it needs a full scheme incl. formats to build the inputenc module so we can't avoid the circular dependency. We could do the equivalent of
+```nix
+xindy = texliveBinaries.overrideAttrs (prev: {
+  configureFlags = prev.configureFlags ++ [ "--disable-all-pkgs" "--enable-xindy" ];
+  nativeBuildInputs = prev.nativeBuildInputs ++ [ scheme-basic.withPackages/*...*/ ];
+}
+```
+within the packages scope, so that `src` and other build configs are consistent in face of overrides.
