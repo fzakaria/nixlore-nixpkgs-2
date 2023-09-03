@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yambar-hyprland-wses: init at 0.1.0
-Date: Sun, 03 Sep 2023 02:14:53 +0000
-Message-ID: <252319.merged.1693707293@nixpkgs.nixlore.dev>
-In-Reply-To: <252319@nixpkgs.nixlore.dev>
-References: <252319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.78 -> 0.3.79
+Date: Sun, 03 Sep 2023 05:25:44 +0000
+Message-ID: <252151.c1704010694@nixpkgs.nixlore.dev>
+In-Reply-To: <252151@nixpkgs.nixlore.dev>
+References: <252151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252319
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252151#issuecomment-1704010694
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 510f6477f8460b41f34a561ff24de41a7dd21a4d.
+@TilCreator: build of `pipecontrol` broke by this update
+https://hydra.nixos.org/build/233452402/nixlog/3/tail
+/cc #252332
