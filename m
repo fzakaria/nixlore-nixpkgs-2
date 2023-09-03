@@ -1,41 +1,36 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nut: fix nut-scanner cross-compilation
-Date: Sun, 03 Sep 2023 00:29:15 +0000
-Message-ID: <253012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nut: fix nut-scanner cross-compilation
+Date: Sun, 03 Sep 2023 00:29:16 +0000
+Message-ID: <253012.patch.81d20b3065df@nixpkgs.nixlore.dev>
+In-Reply-To: <253012@nixpkgs.nixlore.dev>
+References: <253012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253012/commits/81d20b3065dfe1228da115812653e352f61f36e3
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When cross-compiling, `libltdl` is not found and that quietly disables `nut-scanner`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (emulated)
-  - [x] armv7l-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When cross-compiling, libltdl is not found and that quietly disables
+nut-scanner.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253012
-base-commit: 3f9e803102d49388de3862e340ac2f9cbe7381e8
+ pkgs/applications/misc/nut/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
+index 275d6bd3d84b7..49738a3284ee0 100644
+--- a/pkgs/applications/misc/nut/default.nix
++++ b/pkgs/applications/misc/nut/default.nix
+@@ -41,9 +41,9 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  buildInputs = [ neon libusb1 openssl udev avahi freeipmi libmodbus i2c-tools net-snmp gd ];
++  buildInputs = [ neon libusb1 openssl udev avahi freeipmi libmodbus libtool i2c-tools net-snmp gd ];
+ 
+-  nativeBuildInputs = [ autoreconfHook libtool pkg-config makeWrapper ];
++  nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper ];
+ 
+   configureFlags =
+     [ "--with-all"
