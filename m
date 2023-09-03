@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.cwl-upgrader: 1.2.8 -> 1.2.9, python311Packages.cwl-utils: 0.28 -> 0.29
-Date: Sun, 03 Sep 2023 21:33:16 +0000
-Message-ID: <253175.c1704410016@nixpkgs.nixlore.dev>
-In-Reply-To: <253175@nixpkgs.nixlore.dev>
-References: <253175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] posy-cursors: init at 1.6
+Date: Sun, 03 Sep 2023 21:37:23 +0000
+Message-ID: <253172.rc1314320142@nixpkgs.nixlore.dev>
+In-Reply-To: <253172.patch.f22c4e61ac39@nixpkgs.nixlore.dev>
+References: <253172@nixpkgs.nixlore.dev> <253172.patch.f22c4e61ac39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253175#issuecomment-1704410016
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253172#discussion_r1314320142
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-  10 packages built:
-
-- cwltool
-- cwltool.dist
-- python310Packages.cwl-upgrader
-- python310Packages.cwl-upgrader.dist
-- python310Packages.cwl-utils
-- python310Packages.cwl-utils.dist
-- python311Packages.cwl-upgrader
-- python311Packages.cwl-upgrader.dist
-- python311Packages.cwl-utils
-- python311Packages.cwl-utils.dist
+The changes in this file should be in a separate commit. You can find good examples of the commit message in the history of that file https://github.com/NixOS/nixpkgs/commits/master/maintainers/maintainer-list.nix .
