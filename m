@@ -1,34 +1,43 @@
-From: "zzzsyyy" <me@zzzsy.top>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] linux_xanmod_latest: 6.6.5 -> 6.6.7
-Date: Sun, 03 Sep 2023 05:10:23 +0000
-Message-ID: <253047.patch.b149f192b293@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_webkitgtk:_2.42.3_=E2=86=92_2.42.4?=
+Date: Sun, 03 Sep 2023 05:10:24 +0000
+Message-ID: <253047.patch.12fd10ea6af2@nixpkgs.nixlore.dev>
 In-Reply-To: <253047@nixpkgs.nixlore.dev>
 References: <253047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/b149f192b2936fc2ed53a26cbaaa5c76464ad307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047/commits/12fd10ea6af2af0861ee200a47efbe3010c25b51
 X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb899c8d6e59e90ace7c12dd3c1e9ba1d0c5b83f)
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.42.3...webkitgtk-2.42.4
+https://webkitgtk.org/2023/12/15/webkitgtk2.42.4-released.html
+(cherry picked from commit 0438d62639bc1fdc3d043def87c4c3ec288f3aa9)
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 740632dd8b02f..abc4feb79f6d3 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index c5bf837b3dace..7104f6c3c8516 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -70,7 +70,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "webkitgtk";
+-  version = "2.42.3";
++  version = "2.42.4";
+   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "6.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ChpGMARWKLOm/pXactxHhSz/INZr4axv0NZpyIwT2OI=";
++    hash = "sha256-UiiLML2iI3NELOy4b5yaVprY1HaaH5ezUikO2Spn7YY=";
    };
  
-   mainVariant = {
--    version = "6.6.5";
--    hash = "sha256-lmJ5Gix+CEqIu+cyBeqBq6xLZ94PjhU+6SbzAE0D8SY=";
-+    version = "6.6.7";
-+    hash = "sha256-0I+CS4Ithb0euFAO5G7ao3dxA1gq5wqFVsNyYWvRfYc=";
-     variant = "main";
-   };
- 
+   patches = lib.optionals stdenv.isLinux [
