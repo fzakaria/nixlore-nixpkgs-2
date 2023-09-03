@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spatialite_tools: 5.1.0 -> 5.1.0a
-Date: Sun, 03 Sep 2023 02:57:21 +0000
-Message-ID: <249203.merged.1693709841@nixpkgs.nixlore.dev>
-In-Reply-To: <249203@nixpkgs.nixlore.dev>
-References: <249203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.paddleocr: init
+Date: Sun, 03 Sep 2023 05:47:14 +0000
+Message-ID: <249297.c1704013798@nixpkgs.nixlore.dev>
+In-Reply-To: <249297@nixpkgs.nixlore.dev>
+References: <249297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249203
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249297#issuecomment-1704013798
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d405639f3a525bd8e53d2ae4fb7b05f369946aad.
+Why is this not closed?
