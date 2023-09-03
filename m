@@ -1,15 +1,27 @@
 From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gf2x: switch to inria gitlab as predicted before
-Date: Sun, 03 Sep 2023 08:17:59 +0000
-Message-ID: <252997.c1704045887@nixpkgs.nixlore.dev>
-In-Reply-To: <252997@nixpkgs.nixlore.dev>
-References: <252997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Init Treedome Package
+Date: Sun, 03 Sep 2023 08:25:33 +0000
+Message-ID: <253047.rc1314174422@nixpkgs.nixlore.dev>
+In-Reply-To: <253047@nixpkgs.nixlore.dev>
+References: <253047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252997#issuecomment-1704045887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253047#discussion_r1314174422
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we switch to `fetchFromGitLab` maybe ?
+> diff --git a/pkgs/applications/misc/treedome/default.nix b/pkgs/applications/misc/treedome/default.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    runHook preBuild
+> +
+> +    cargo tauri build
+> +
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+
+This needs `runHook preInstall` and `runHook postInstall`.
