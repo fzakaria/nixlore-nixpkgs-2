@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swc: 0.91.67 -> 0.91.68
-Date: Sun, 03 Sep 2023 15:10:49 +0000
-Message-ID: <253075.merged.1693753849@nixpkgs.nixlore.dev>
-In-Reply-To: <253075@nixpkgs.nixlore.dev>
-References: <253075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] try: 0.1.0 -> 0.2.0
+Date: Sun, 03 Sep 2023 15:11:04 +0000
+Message-ID: <253063.r1608542109@nixpkgs.nixlore.dev>
+In-Reply-To: <253063@nixpkgs.nixlore.dev>
+References: <253063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253063#pullrequestreview-1608542109
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3ead536a1b629fcca9cc9f60265354b1763f08c.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
