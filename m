@@ -1,39 +1,38 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "janvotava" <janvotava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tts: fix patching pyproject constraints
-Date: Sun, 03 Sep 2023 14:33:40 +0000
-Message-ID: <253140.patch.1ca97b27418b@nixpkgs.nixlore.dev>
-In-Reply-To: <253140@nixpkgs.nixlore.dev>
-References: <253140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timoni: 0.11.0 -> 0.12.0
+Date: Sun, 03 Sep 2023 14:35:50 +0000
+Message-ID: <253141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253140/commits/1ca97b27418b11cf9fc7eb466fb6d7b449dcf5f3
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253141
+X-GitHub-Login: janvotava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/tts/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-index 6b2863213829c..8609095823543 100644
---- a/pkgs/tools/audio/tts/default.nix
-+++ b/pkgs/tools/audio/tts/default.nix
-@@ -41,9 +41,15 @@ python.pkgs.buildPythonApplication rec {
-   in ''
-     sed -r -i \
-       ${lib.concatStringsSep "\n" (map (package:
--        ''-e 's/${package}.*[<>=]+.*/${package}/g' \''
-+        ''-e 's/${package}\s*[<>=]+.+/${package}/g' \''
-       ) relaxedConstraints)}
-     requirements.txt
-+
-+    sed -r -i \
-+      ${lib.concatStringsSep "\n" (map (package:
-+        ''-e 's/${package}\s*[<>=]+[^"]+/${package}/g' \''
-+      ) relaxedConstraints)}
-+    pyproject.toml
-     # only used for notebooks and visualization
-     sed -r -i -e '/umap-learn/d' requirements.txt
-   '';
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253141
+base-commit: dec57ed3d37838e00f5c018a3a3cab69a5a8ce98
