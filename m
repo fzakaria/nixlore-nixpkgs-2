@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protox: 0.4.1 -> 0.5.0
-Date: Sun, 03 Sep 2023 04:12:56 +0000
-Message-ID: <252940.merged.1693714376@nixpkgs.nixlore.dev>
-In-Reply-To: <252940@nixpkgs.nixlore.dev>
-References: <252940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conftest: 0.44.1 -> 0.45.0
+Date: Sun, 03 Sep 2023 04:13:03 +0000
+Message-ID: <253044.c1704002172@nixpkgs.nixlore.dev>
+In-Reply-To: <253044@nixpkgs.nixlore.dev>
+References: <253044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252940
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253044#issuecomment-1704002172
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59048c403ff49c456fee5a44889cdf9a23ba016f.
+Result of `nixpkgs-review pr 253044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- conftest
