@@ -1,17 +1,19 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codux: 15.9.0 -> 15.10.0
-Date: Sun, 03 Sep 2023 06:33:45 +0000
-Message-ID: <253025.r1608437512@nixpkgs.nixlore.dev>
-In-Reply-To: <253025@nixpkgs.nixlore.dev>
-References: <253025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conceal: 0.3.2 -> 0.4.1
+Date: Sun, 03 Sep 2023 06:39:57 +0000
+Message-ID: <253055.c1704026850@nixpkgs.nixlore.dev>
+In-Reply-To: <253055@nixpkgs.nixlore.dev>
+References: <253055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253025#pullrequestreview-1608437512
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253055#issuecomment-1704026850
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 253055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+  1 package built:
+
+- conceal
