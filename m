@@ -1,17 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] game-rs: init at 0.1.3
-Date: Thu, 31 Aug 2023 20:17:56 +0000
-Message-ID: <218590.r1605644879@nixpkgs.nixlore.dev>
-In-Reply-To: <218590@nixpkgs.nixlore.dev>
-References: <218590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup-hooks/strip: add stripExclude
+Date: Sun, 03 Sep 2023 17:34:19 +0000
+Message-ID: <218783.c1704359892@nixpkgs.nixlore.dev>
+In-Reply-To: <218783@nixpkgs.nixlore.dev>
+References: <218783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218590#pullrequestreview-1605644879
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/218783#issuecomment-1704359892
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Lord-Valen <Lord-Valen@users.noreply.github.com>
+Resolved conflict
