@@ -1,39 +1,37 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "Shogo Takata" <peshogo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] circt: 1.52.0 -> 1.53.0
-Date: Sun, 03 Sep 2023 12:20:24 +0000
-Message-ID: <253109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] circt: 1.52.0 -> 1.53.0
+Date: Sun, 03 Sep 2023 12:20:25 +0000
+Message-ID: <253109.patch.4c635d85728e@nixpkgs.nixlore.dev>
+In-Reply-To: <253109@nixpkgs.nixlore.dev>
+References: <253109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253109/commits/4c635d85728eb75fbea6397fed9abaf0b61a47a3
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-update circt to 1.53.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253109
-base-commit: 05a5bbc71991d0b1a105b845af4be9c026151143
+ pkgs/development/compilers/circt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/circt/default.nix b/pkgs/development/compilers/circt/default.nix
+index 77482b048a8da..1f58859f8a4e4 100644
+--- a/pkgs/development/compilers/circt/default.nix
++++ b/pkgs/development/compilers/circt/default.nix
+@@ -13,12 +13,12 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "circt";
+-  version = "1.52.0";
++  version = "1.53.0";
+   src = fetchFromGitHub {
+     owner = "llvm";
+     repo = "circt";
+     rev = "firtool-${version}";
+-    sha256 = "sha256-ol8inyUrKezv+lhDIq2DhP4LHNJLhZylRbtIfoVAMYk=";
++    sha256 = "sha256-F3pGXZC4jSG9TV2sc5G9bQtKMY6xcPknwO0fqQ6uBoA=";
+     fetchSubmodules = true;
+   };
+ 
