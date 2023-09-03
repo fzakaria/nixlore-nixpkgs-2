@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-08-30
-Date: Sun, 03 Sep 2023 15:04:06 +0000
-Message-ID: <252332.c1704328863@nixpkgs.nixlore.dev>
-In-Reply-To: <252332@nixpkgs.nixlore.dev>
-References: <252332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sudo-rs: init at 0.2.0
+Date: Sun, 03 Sep 2023 17:19:22 +0000
+Message-ID: <252418.c1704357010@nixpkgs.nixlore.dev>
+In-Reply-To: <252418@nixpkgs.nixlore.dev>
+References: <252418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252332#issuecomment-1704328863
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418#issuecomment-1704357010
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-eww: #253145
+Any update on this?
