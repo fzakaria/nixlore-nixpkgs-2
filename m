@@ -1,40 +1,59 @@
-From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
+From: =?utf-8?q?Moritz_B=C3=B6hme?= <mail@moritzboeh.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] commitizen: add shell completions
-Date: Sun, 03 Sep 2023 15:33:51 +0000
-Message-ID: <253148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] commitizen: add shell completions
+Date: Sun, 03 Sep 2023 15:33:52 +0000
+Message-ID: <253148.patch.2a780f557239@nixpkgs.nixlore.dev>
+In-Reply-To: <253148@nixpkgs.nixlore.dev>
+References: <253148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253148/commits/2a780f5572392f8a456b692dc58c0daa2d5f536e
 X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds shell completions for `commitizen`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Artturi <Artturin@artturin.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253148
-base-commit: 6ef5ca47a9c188dfaa59c2bdf7e0a2712986f866
+ .../version-management/commitizen/default.nix     | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/applications/version-management/commitizen/default.nix b/pkgs/applications/version-management/commitizen/default.nix
+index 1db75b0d2d4e3..9c38e05320a9e 100644
+--- a/pkgs/applications/version-management/commitizen/default.nix
++++ b/pkgs/applications/version-management/commitizen/default.nix
+@@ -3,6 +3,8 @@
+ , fetchFromGitHub
+ , git
+ , python3
++, stdenv
++, installShellFiles
+ , testers
+ }:
+ 
+@@ -25,6 +27,7 @@ python3.pkgs.buildPythonApplication rec {
+   nativeBuildInputs = with python3.pkgs; [
+     poetry-core
+     pythonRelaxDepsHook
++    installShellFiles
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -77,6 +80,18 @@ python3.pkgs.buildPythonApplication rec {
+     "test_commitizen_debug_excepthook"
+   ];
+ 
++  postInstall =
++    let
++      argcomplete = lib.getExe' python3.pkgs.argcomplete "register-python-argcomplete";
++    in
++    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
++      ''
++        installShellCompletion --cmd cz \
++          --bash <(${argcomplete} --shell bash $out/bin/cz) \
++          --zsh <(${argcomplete} --shell zsh $out/bin/cz) \
++          --fish <(${argcomplete} --shell fish $out/bin/cz)
++      '';
++
+   passthru = {
+     tests.version = testers.testVersion {
+       package = commitizen;
