@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mame: 0.257 -> 0.258
-Date: Sun, 03 Sep 2023 03:06:01 +0000
-Message-ID: <253036.patch.aa6f4b70af54@nixpkgs.nixlore.dev>
-In-Reply-To: <253036@nixpkgs.nixlore.dev>
-References: <253036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emilua: init at 0.4.3
+Date: Sun, 03 Sep 2023 03:06:18 +0000
+Message-ID: <253005.rc1314079793@nixpkgs.nixlore.dev>
+In-Reply-To: <253005.patch.060fc25461de@nixpkgs.nixlore.dev>
+References: <253005@nixpkgs.nixlore.dev> <253005.patch.060fc25461de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253036/commits/aa6f4b70af54902ec790b65aa613bccb5545aceb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253005#discussion_r1314079793
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/mame/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +  # https://github.com/NixOS/nixpkgs/issues/86131
+> +  env = {
+> +    BOOST_INCLUDEDIR = "${lib.getDev boost182}/include";
+> +    BOOST_LIBRARYDIR = "${lib.getLib boost182}/lib";
+> +  };
+> +
+> +  mesonFlags = [
+> +    "-Dversion_suffix=-nix1"
 
-diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
-index 6fe3e4455d9fc..6edfd2e149d6d 100644
---- a/pkgs/applications/emulators/mame/default.nix
-+++ b/pkgs/applications/emulators/mame/default.nix
-@@ -38,14 +38,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mame";
--  version = "0.257";
-+  version = "0.258";
-   srcVersion = builtins.replaceStrings [ "." ] [ "" ] version;
- 
-   src = fetchFromGitHub {
-     owner = "mamedev";
-     repo = "mame";
-     rev = "mame${srcVersion}";
--    hash = "sha256-iBLHvdqIgF6XkJQX5hFLrP9KkTGWfVvTCs+DRJhsSp4=";
-+    hash = "sha256-5wsPlI3xTCeadxvOjjNSGtaa8F7M6gZobsv2Ks8DSGE=";
-   };
- 
-   outputs = [ "out" "tools" ];
+That being said
+
+```suggestion
+    "-Dversion_suffix=-nixpkgs1"
+```
