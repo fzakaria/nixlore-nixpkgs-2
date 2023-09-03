@@ -1,46 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "rodrgz" <rodrgz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/mautrix-whatsapp: log to the journal only
-Date: Sun, 03 Sep 2023 23:15:05 +0000
-Message-ID: <253196.patch.4fb8212162e1@nixpkgs.nixlore.dev>
-In-Reply-To: <253196@nixpkgs.nixlore.dev>
-References: <253196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mopidy-tidal, tidalapi, bitwarden-menu: drop myself (rodrgz) as maintainer
+Date: Sun, 03 Sep 2023 23:17:22 +0000
+Message-ID: <253197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253196/commits/4fb8212162e1e90489412ab2ddabe6fcfdcce341
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253197
+X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Logging outside the journal requires to manually clean/rotate the logs
-and is quite surprising behavior: it should not be the default.
----
- .../modules/services/matrix/mautrix-whatsapp.nix  | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+I no longer have any interest in keeping these packages updated.
 
-diff --git a/nixos/modules/services/matrix/mautrix-whatsapp.nix b/nixos/modules/services/matrix/mautrix-whatsapp.nix
-index 7e568733b7b7d..c4dc482134956 100644
---- a/nixos/modules/services/matrix/mautrix-whatsapp.nix
-+++ b/nixos/modules/services/matrix/mautrix-whatsapp.nix
-@@ -37,16 +37,11 @@
-     };
-     logging = {
-       min_level = "info";
--      writers = [
--        {
--          type = "stdout";
--          format = "pretty-colored";
--        }
--        {
--          type = "file";
--          format = "json";
--        }
--      ];
-+      writers = lib.singleton {
-+        type = "stdout";
-+        format = "pretty-colored";
-+        time_format = " ";
-+      };
-     };
-   };
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253197
+base-commit: 834f66f1edc6b54d1feab0f99e33051c7d1b8e07
