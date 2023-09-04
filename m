@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.idasen: 0.10.0 -> 0.10.1
-Date: Mon, 04 Sep 2023 23:20:59 +0000
-Message-ID: <253335.patch.a58c29c0ff66@nixpkgs.nixlore.dev>
-In-Reply-To: <253335@nixpkgs.nixlore.dev>
-References: <253335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
+Date: Mon, 04 Sep 2023 23:22:50 +0000
+Message-ID: <253218.rc1315228551@nixpkgs.nixlore.dev>
+In-Reply-To: <253218.rc1315218179@nixpkgs.nixlore.dev>
+References: <253218@nixpkgs.nixlore.dev> <253218.rc1315218179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253335/commits/a58c29c0ff662590f9294a66c1637ad8be4af06a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1315228551
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/idasen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
+> @@ -21,71 +24,83 @@
+> [...]
+>  }:
+> +
+> +assert lib.assertMsg (waylandSupport -> stdenv.isLinux) "waylandSupport is only available on Linux";
+> +assert lib.assertMsg (waylandSupport -> shellWrapper) "waylandSupport requires shellWrapper";
+> +
+>  let
+> -  prismlauncherFinal = prismlauncher-unwrapped.override {
+> +  super = prismlauncher-unwrapped.override {
 
-diff --git a/pkgs/development/python-modules/idasen/default.nix b/pkgs/development/python-modules/idasen/default.nix
-index 8ce6928b90572..6db9033caa3af 100644
---- a/pkgs/development/python-modules/idasen/default.nix
-+++ b/pkgs/development/python-modules/idasen/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "idasen";
--  version = "0.10.0";
-+  version = "0.10.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "newAM";
-     repo = "idasen";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-aCVKnKWJlrlKD+74KL9JKlNpMGOzg/iWmB+1IMn0V/E=";
-+    hash = "sha256-1ZOnEPB3RJ6i3RwvpP3rG/i1M+Oa9fdfVhc3R+iFndQ=";
-   };
- 
-   nativeBuildInputs = [
+`final` is a bad name, because it is not final. In the context of the wrapper, we are evaluating what would be `final` or `self`.
+
+`super` is the most accurate name, because it's the package we're wrapping. `packageSuper` is also another accurate name.
+
+Which of these options do you like best?
+
+- `packageSuper` (super because it is the "original" from the context of the wrapper)
+- `package'` (prime because it is derived from the original)
+- `prismlauncher'` (ditto)
+- `unwrappedPackage`
