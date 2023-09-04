@@ -1,24 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
-Date: Mon, 04 Sep 2023 08:24:46 +0000
-Message-ID: <253218.rc1314600288@nixpkgs.nixlore.dev>
-In-Reply-To: <253218.rc1314553175@nixpkgs.nixlore.dev>
-References: <253218@nixpkgs.nixlore.dev> <253218.rc1314553175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.05] php81: 8.1.20 -> 8.1.23, 8.2.9 -> 8.2.10
+Date: Mon, 04 Sep 2023 08:33:15 +0000
+Message-ID: <253174.c1704842703@nixpkgs.nixlore.dev>
+In-Reply-To: <253174@nixpkgs.nixlore.dev>
+References: <253174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1314600288
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253174#issuecomment-1704842703
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -38,8 +38,8 @@ rec {
->    src = fetchFromGitHub {
->      owner = "PrismLauncher";
->      repo = "PrismLauncher";
-> -    rev = version;
-> -    sha256 = "sha256-RArg60S91YKp1Mt97a5JNfBEOf2cmuX4pK3VAx2WfqM=";
-> +    rev = "caf925cbad6cbd2f09ec2e55526b072b7958c5d5";
-
-That was an accident, I will fix.
+From now on, I'll backport every single PHP release.
