@@ -1,49 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_reason:_3.8.2_=E2=86=92_3.9.0?=
-Date: Mon, 04 Sep 2023 19:49:39 +0000
-Message-ID: <253309.patch.846f9bdf7842@nixpkgs.nixlore.dev>
-In-Reply-To: <253309@nixpkgs.nixlore.dev>
-References: <253309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add virtualxt package at version 0.9
+Date: Mon, 04 Sep 2023 19:50:04 +0000
+Message-ID: <253167.c1705656261@nixpkgs.nixlore.dev>
+In-Reply-To: <253167@nixpkgs.nixlore.dev>
+References: <253167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253309/commits/846f9bdf7842ed00a64c56fa314832a9db9510f7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253167#issuecomment-1705656261
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/reason/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
-index 732d33608e350..675c50142a9b7 100644
---- a/pkgs/development/compilers/reason/default.nix
-+++ b/pkgs/development/compilers/reason/default.nix
-@@ -1,15 +1,16 @@
- { lib, callPackage, stdenv, makeWrapper, fetchurl, ocaml, findlib, dune_3
- , ncurses
- , fix, menhir, menhirLib, menhirSdk, merlin-extend, ppxlib, utop, cppo, ppx_derivers
-+, dune-build-info
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-reason";
--  version = "3.8.2";
-+  version = "3.9.0";
- 
-   src = fetchurl {
-     url = "https://github.com/reasonml/reason/releases/download/${version}/reason-${version}.tbz";
--    sha256 = "sha256-etzEXbILje+CrfJxIhH7jthEMoSJdS6O33QoG8HrLvI=";
-+    hash = "sha256-vPAIHs89Bc5o6Ch2obwqSEl8eCJbizEPLPJLM/NWhBY=";
-   };
- 
-   strictDeps = true;
-@@ -24,6 +25,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    dune-build-info
-     fix
-     menhirSdk
-     ppxlib
+I apologize for any confusion. Upon reviewing the pull request, I inadvertently conflated the PR description with the commit message. The commit message is, of course, perfectly fine as it is.
