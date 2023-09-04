@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nftables: extend check redirects
-Date: Mon, 04 Sep 2023 18:41:15 +0000
-Message-ID: <238846.c1705612090@nixpkgs.nixlore.dev>
+Date: Mon, 04 Sep 2023 18:48:27 +0000
+Message-ID: <238846.c1705616760@nixpkgs.nixlore.dev>
 In-Reply-To: <238846@nixpkgs.nixlore.dev>
 References: <238846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238846#issuecomment-1705612090
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238846#issuecomment-1705616760
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it's really the same thing: yes, can *try* to reference any path on the machine, but they won't work because of the sandbox (even if build==host). The paths essentially must be in the store.
-The only difference is that in the other PR you have a proper option to define more links, here you do that with a piece of shell script in `preCheckRuleset`.
+ok. in that case i prefer the option, as that can be part of the machine config while in this case it's basically an impure input. edit: i got it wrong, this is set via an option aswell. i find it hacky, better have a proper option then.
