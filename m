@@ -1,22 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] anbox: unbreak
-Date: Mon, 04 Sep 2023 07:05:55 +0000
-Message-ID: <253146.rc1314517689@nixpkgs.nixlore.dev>
-In-Reply-To: <253146.rc1314330355@nixpkgs.nixlore.dev>
-References: <253146@nixpkgs.nixlore.dev> <253146.rc1314330355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaniko: 1.14.0 -> 1.15.0
+Date: Mon, 04 Sep 2023 07:06:00 +0000
+Message-ID: <253226.r1608887740@nixpkgs.nixlore.dev>
+In-Reply-To: <253226@nixpkgs.nixlore.dev>
+References: <253226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253146#discussion_r1314517689
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253226#pullrequestreview-1608887740
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4128,6 +4128,8 @@ with pkgs;
->      protobuf = protobuf3_21;
->    };
->  
-> +  anbox-postmarketos-image = callPackage ../os-specific/linux/anbox/postmarketos-image.nix { };
+Approved.
 
-Done.
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
