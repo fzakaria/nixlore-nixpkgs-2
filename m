@@ -1,17 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timetrap: add shell completions
-Date: Mon, 04 Sep 2023 14:22:09 +0000
-Message-ID: <252783.c1705355262@nixpkgs.nixlore.dev>
-In-Reply-To: <252783@nixpkgs.nixlore.dev>
-References: <252783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: enum type for supportedFilesystems
+Date: Mon, 04 Sep 2023 14:38:40 +0000
+Message-ID: <253003.r1609668372@nixpkgs.nixlore.dev>
+In-Reply-To: <253003@nixpkgs.nixlore.dev>
+References: <253003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252783#issuecomment-1705355262
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253003#pullrequestreview-1609668372
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any idea why `nixpkgs-review pr` thinks it has to build all that `linux*` stuff?
+Changes requested.
 
-Timetrap is a dependency of [prl-tools](https://github.com/nixos/nixpkgs/blob/master/pkgs/os-specific/linux/prl-tools/default.nix#L33) which is inside the linux directory. Not sure why are there so many rebuilds though
+This probably should include special filesystems like `tmpfs` or `ramfs` as well. I'm using impermanence, and I've set `fileSystems."/".fsType = "tmpfs";` in my configuration. This breaks in https://github.com/NixOS/nixpkgs/blob/da5adce0ffaff10f6d0fee72a02a5ed9d01b52fc/nixos/modules/tasks/filesystems.nix#L330 with this change.
+
+More generally, how can we be sure that this in an exhaustive list of filesystems?
