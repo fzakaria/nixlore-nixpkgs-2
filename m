@@ -1,15 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ell: 0.57 -> 0.58
-Date: Mon, 04 Sep 2023 08:16:32 +0000
-Message-ID: <253143.c1704818302@nixpkgs.nixlore.dev>
-In-Reply-To: <253143@nixpkgs.nixlore.dev>
-References: <253143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.05] php81: 8.1.20 -> 8.1.23, 8.2.9 -> 8.2.10
+Date: Mon, 04 Sep 2023 08:19:39 +0000
+Message-ID: <253174.merged.1693815579@nixpkgs.nixlore.dev>
+In-Reply-To: <253174@nixpkgs.nixlore.dev>
+References: <253174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253143#issuecomment-1704818302
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253174
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Send a patch upstream that disables the failing test: https://patchwork.kernel.org/project/ell/patch/526DA75D-01AB-4D85-BF5C-5F25E5C39480@kloenk.dev/
+Merged into release-23.05 as 1e409aeb5a9798a36e1cca227b7f8b8f3176e04d.
