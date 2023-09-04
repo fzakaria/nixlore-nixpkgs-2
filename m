@@ -1,27 +1,27 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
-Date: Mon, 04 Sep 2023 23:28:13 +0000
-Message-ID: <253218.rc1315229537@nixpkgs.nixlore.dev>
-In-Reply-To: <253218.rc1315219145@nixpkgs.nixlore.dev>
-References: <253218@nixpkgs.nixlore.dev> <253218.rc1315219145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rot8: init at 0.1.5
+Date: Mon, 04 Sep 2023 23:30:51 +0000
+Message-ID: <253177.rc1315230079@nixpkgs.nixlore.dev>
+In-Reply-To: <253177.rc1314315679@nixpkgs.nixlore.dev>
+References: <253177@nixpkgs.nixlore.dev> <253177.rc1314315679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1315229537
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253177#discussion_r1315230079
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
-> @@ -21,71 +24,83 @@
+> diff --git a/pkgs/tools/misc/rot8/default.nix b/pkgs/tools/misc/rot8/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +    openal
-> +    stdenv.cc.cc.lib
-> +    # oshi
-> +    udev
-> +  ]
-> +  ++ lib.optional gamemodeSupport gamemode.lib
-> +  ++ lib.optional textToSpeechSupport flite
-> +  ++ additionalLibs;
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "rot8";
+> +  version = "0.1.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "efernau";
+> +    repo = pname;
+> +    rev = "7ed926f6d94a999cd2cb702af9f3de0f566095b1";
 
-If you say so... I really hate deeply nested code. I was mildly offended when I first read the original, using `with` unnecessarily, extra concatenation, having deeply-nested `let` blocks, making the reading of `symlinkJoin`'s attrs arg unpleasant. Flat code and simple lists are for sure the way to go. Can you concede on this?
+Ah, good thinking! I added your suggestion. Appreciate you taking the time to figure that out, I can see how it will make future updates a bit easier.
