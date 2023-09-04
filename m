@@ -1,19 +1,27 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldtk: 1.3.3 -> 1.3.4
-Date: Mon, 04 Sep 2023 12:02:08 +0000
-Message-ID: <252479.r1609408201@nixpkgs.nixlore.dev>
-In-Reply-To: <252479@nixpkgs.nixlore.dev>
-References: <252479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.three: drop
+Date: Mon, 04 Sep 2023 13:10:19 +0000
+Message-ID: <252430.rc1314931971@nixpkgs.nixlore.dev>
+In-Reply-To: <252430.rc1311806228@nixpkgs.nixlore.dev>
+References: <252430@nixpkgs.nixlore.dev> <252430.rc1311806228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252479#pullrequestreview-1609408201
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252430#discussion_r1314931971
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/threejs/default.nix b/pkgs/development/libraries/threejs/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +  npmDepsHash = "sha256-1rJkDEwOJCc51OnX4v1pJw7WsunD3ud7UUSs7EC3uck=";
+> +
+> +  meta = with lib; {
+> +    description = "General purpose JavaScript 3D library";
+> +    homepage = "https://threejs.org";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ timokau ];
 
-LGTM. Still works.
-
-Reviewed-by: felschr <felschr@users.noreply.github.com>
+Instead of me this should probably be the sage team (i.e., mostly @collares and @omasanori nowadays) since I added this for sage. I agree however that it is better to remove it since sage doesn't need it anymore.
