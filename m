@@ -1,20 +1,26 @@
-From: "niknetniko" <niknetniko@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gramps: 5.1.4 -> 5.1.6
-Date: Sun, 03 Sep 2023 20:59:30 +0000
-Message-ID: <250953.c1704400368@nixpkgs.nixlore.dev>
-In-Reply-To: <250953@nixpkgs.nixlore.dev>
-References: <250953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] habitat: 1.6.652 -> 1.6.848
+Date: Mon, 04 Sep 2023 05:36:09 +0000
+Message-ID: <250971.c1704639770@nixpkgs.nixlore.dev>
+In-Reply-To: <250971@nixpkgs.nixlore.dev>
+References: <250971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250953#issuecomment-1704400368
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250971#issuecomment-1704639770
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can I set the locale during the testing phase? And what should it be set to?
+> Result of `nixpkgs-review pr 250971` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>
+>   1 package built:
+>
+>
+- habitat
+>
+>
+>
 
-You should be able to fix the tests by using some stuff from #167234, specifically:
-
-1. Set the test inputs: `checkInputs = [ glibcLocales ];`. This will fix the locale-related errors.
-2. Import the patch like in https://github.com/NixOS/nixpkgs/pull/167234/files#diff-8da06f16540aff8fbb95f82568035d2d2182ab057a094759929d4cedc1280f83R43-R50. This is necessary, since the fix is only in Gramps 5.2 (which is currently in beta).
+Hi,
+Thank you for the CR. Since you approved the PR. Can you merge it ? :)
