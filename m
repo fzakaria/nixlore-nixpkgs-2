@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kraft: 0.6.4 -> 0.6.6
-Date: Mon, 04 Sep 2023 14:36:42 +0000
-Message-ID: <253247.merged.1693838202@nixpkgs.nixlore.dev>
-In-Reply-To: <253247@nixpkgs.nixlore.dev>
-References: <253247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsNative: init
+Date: Mon, 04 Sep 2023 14:36:49 +0000
+Message-ID: <253261.rc1315020034@nixpkgs.nixlore.dev>
+In-Reply-To: <253261.rc1314960099@nixpkgs.nixlore.dev>
+References: <253261@nixpkgs.nixlore.dev> <253261.rc1314960099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253247
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253261#discussion_r1315020034
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 238a2f85cf6a2a610acd02791fdf5acc9f1f701a.
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -182,6 +182,14 @@ let
+> [...]
+>                                lib.systems.examples;
+>  
+> +    # The logical inverse of pkgsCross, so that pkgs.pkgsCross.*.pkgsNative == pkgs,
+> +    # (and pkgs.pkgsNative == pkgs).
+> +    # This way, you can cross compile most things; but replace that one specific
+> +    # package that fails to be cross compiled with the native one.
+> +    pkgsNative =
+> +      nixpkgsFun { localSystem = stdenv.hostPlatform; crossSystem = null; }
+
+Oh, it works for hello but for bash it gives different hashes? I get the same as you with bash
