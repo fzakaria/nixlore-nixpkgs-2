@@ -1,20 +1,28 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost183: init at 1.83.0
-Date: Mon, 04 Sep 2023 01:08:36 +0000
-Message-ID: <253144.c1704469789@nixpkgs.nixlore.dev>
-In-Reply-To: <253144@nixpkgs.nixlore.dev>
-References: <253144@nixpkgs.nixlore.dev>
+Subject: Package request: jpterm (jupyter lab in the terminal)
+Date: Mon, 04 Sep 2023 01:16:32 +0000
+Message-ID: <253210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253144#issuecomment-1704469789
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253210
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+> jpterm aims to be the equivalent of JupyterLab in the terminal.
+> It can work either locally, or remotely through a Jupyter server.
 
-- boost183
-- boost183.dev
+(This is a successor of the now deprecated
+[nbterm](https://github.com/davidbrochart/nbterm)).
+
+**Metadata**
+
+* homepage/source URL: <https://github.com/davidbrochart/jpterm>
+* license: mit
+* platforms: unix, linux, others?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253210
