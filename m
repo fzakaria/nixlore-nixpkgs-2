@@ -1,27 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] remnote: refactor code
-Date: Mon, 04 Sep 2023 12:01:59 +0000
-Message-ID: <251774.rc1314858069@nixpkgs.nixlore.dev>
-In-Reply-To: <251774.rc1314309613@nixpkgs.nixlore.dev>
-References: <251774@nixpkgs.nixlore.dev> <251774.rc1314309613@nixpkgs.nixlore.dev>
+Subject: Re: NixOS boots to tty1 instead of graphical session
+Date: Mon, 04 Sep 2023 17:43:07 +0000
+Message-ID: <251974.c1705573906@nixpkgs.nixlore.dev>
+In-Reply-To: <251974@nixpkgs.nixlore.dev>
+References: <251974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251774#discussion_r1314858069
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251974#issuecomment-1705573906
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-> @@ -1,19 +1,47 @@
-> [...]
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    install ${appexec}/bin/remnote-${version} $out/bin/remnote
-> +    mkdir -p $out/share/applications
-> +    install -D "${desktopItem}/share/applications/"* -t $out/share/applications/
-> +    mkdir -p $out/share/pixmaps
-> +    install ${icon} $out/share/pixmaps/remnote.png
-> +    runHook postInstall
-
-Many thanks for the extremely detailed feedback. Much appreciated! I have adopted all suggested changes into 1 new commit.
+I can reproduce the starting on the wrong tty, with the default x11 greeter only, but the switching still works (albeit quite slowly, it takes almost 10 seconds sometimes). It seems there is an upstream issue about the wrong tty issue too: https://github.com/sddm/sddm/issues/1650. Could you also try the x11-user greeter (`services.xserver.displayManager.sddm.settings.General.DisplayServer = "x11-user"`) and report whether that works? It seems to be unaffected by the tty issue on my system.
