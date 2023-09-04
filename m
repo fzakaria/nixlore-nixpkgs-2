@@ -1,38 +1,45 @@
-From: "scm2342" <scm2342@users.noreply.github.com>
+From: "Sven Mattsen" <sven@sven.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubectl-klock: 0.3.2 -> 0.4.0
-Date: Mon, 04 Sep 2023 18:38:15 +0000
-Message-ID: <253300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubectl-klock: 0.3.2 -> 0.4.0
+Date: Mon, 04 Sep 2023 18:38:16 +0000
+Message-ID: <253300.patch.a6f1b66d1100@nixpkgs.nixlore.dev>
+In-Reply-To: <253300@nixpkgs.nixlore.dev>
+References: <253300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253300/commits/a6f1b66d11008c5ff3c6f5d5b25f448498d479b9
 X-GitHub-Login: scm2342
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253300
-base-commit: 6a2fd5e262c552ad8c6b00b86af0a2d58cb7af0a
+ .../networking/cluster/kubectl-klock/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubectl-klock/default.nix b/pkgs/applications/networking/cluster/kubectl-klock/default.nix
+index 6593c7292ce07..d6c84b58a4fc0 100644
+--- a/pkgs/applications/networking/cluster/kubectl-klock/default.nix
++++ b/pkgs/applications/networking/cluster/kubectl-klock/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGo121Module, fetchFromGitHub }:
+ 
+-buildGoModule rec {
++buildGo121Module rec {
+   pname = "kubectl-klock";
+-  version = "0.3.2";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jillejr";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-tXsRifIZRS2W4O4VOONuLsunYGLG5C9KfgnZQQqKACg=";
++    sha256 = "sha256-HO9/hr/CBmJkrbNdX8tp2pNRfZDaWNW8shyCR46G77A=";
+   };
+ 
+-  vendorSha256 = "sha256-r4oAmD/7CXYiWEWR/FC/Ab0LNxehWv6oCWjQ/fGU2rU=";
++  vendorSha256 = "sha256-QvD5yVaisq5Zz/M81HAMKpgQJRB5qPCYveLgldHHGf0=";
+ 
+   meta = with lib; {
+     description = "A kubectl plugin to render watch output in a more readable fashion";
