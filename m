@@ -1,61 +1,36 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "me00001" <me00001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwupd: 1.9.4 -> 1.9.5
-Date: Mon, 04 Sep 2023 12:18:20 +0000
-Message-ID: <253255.patch.bed24e663698@nixpkgs.nixlore.dev>
-In-Reply-To: <253255@nixpkgs.nixlore.dev>
-References: <253255@nixpkgs.nixlore.dev>
+Subject: Package request: Bubblejail
+Date: Mon, 04 Sep 2023 12:25:09 +0000
+Message-ID: <253256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253255/commits/bed24e6636981af532001e783c295566510f258b
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253256
+X-GitHub-Login: me00001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fwupd/fwupd/releases/tag/1.9.5
----
- pkgs/os-specific/linux/firmware/fwupd/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+**Project description**
+Bubblejail's design is based on observations of Firejail's faults.
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index 25bce432bc5f6..5472cce056564 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -54,6 +54,7 @@
- , libcbor
- , xz
- , enableFlashrom ? false
-+, enablePassim ? false
- }:
- 
- let
-@@ -123,7 +124,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwupd";
--  version = "1.9.4";
-+  version = "1.9.5";
- 
-   # libfwupd goes to lib
-   # daemon, plug-ins and libfwupdplugin go to out
-@@ -134,7 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fwupd";
-     repo = "fwupd";
-     rev = finalAttrs.version;
--    hash = "sha256-xjN6nHqg7sQzgojClySQEjLQBdI5291TxPhgLjKzKvk=";
-+    hash = "sha256-dqbFgVgG2RQM5ZHIEIIJOmrjtwlaRXEyY+2OdDs4PGo=";
-   };
- 
-   patches = [
-@@ -220,9 +221,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "-Dsysconfdir_install=${placeholder "out"}/etc"
-     "-Defi_os_dir=nixos"
-     "-Dplugin_modem_manager=enabled"
--
-     # We do not want to place the daemon into lib (cyclic reference)
-     "--libexecdir=${placeholder "out"}/libexec"
-+  ] ++ lib.optionals (!enablePassim) [
-+    "-Dpassim=disabled"
-   ] ++ lib.optionals (!haveDell) [
-     "-Dplugin_dell=disabled"
-     "-Dplugin_synaptics_mst=disabled"
+One of the biggest issues with Firejail is that you can accidentally run unsandboxed applications and not notice.
+
+Bubblejail, instead of trying to transparently overlay an existing home directory, creates a separate home directory.
+
+Every Instance represents a separate home directory. Typically, every sandboxed application has its own home directory.
+
+Each instance has a services.toml file which defines the configuration of the instance such as system resources that the sandbox should have access to.
+
+Service represents some system resources that the sandbox can be given access to. For example, the Pulse Audio service gives access to the Pulse Audio socket so that the application can use sound.
+
+Profile is a predefined set of services that a particular application uses. Using profiles is entirely optional.
+
+**Metadata**
+
+* homepage URL: https://github.com/igo95862/bubblejail
+* source URL: https://github.com/igo95862/bubblejail
+* license:  GPL-3.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253256
