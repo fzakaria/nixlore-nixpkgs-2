@@ -1,42 +1,46 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k8sgpt: 0.3.13 -> 0.3.14
-Date: Mon, 04 Sep 2023 05:09:02 +0000
-Message-ID: <253224.patch.8ccbd9fd3dc6@nixpkgs.nixlore.dev>
-In-Reply-To: <253224@nixpkgs.nixlore.dev>
-References: <253224@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Fix cross-compilation of firefox for powerpc64le-unknown-linux-musl
+Date: Mon, 04 Sep 2023 05:13:05 +0000
+Message-ID: <253225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253224/commits/8ccbd9fd3dc6ba9636ac9b92bea0366b974f3066
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/k8sgpt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/k8sgpt/default.nix b/pkgs/applications/networking/cluster/k8sgpt/default.nix
-index 1cfa5865c3dcf..81e2408528bea 100644
---- a/pkgs/applications/networking/cluster/k8sgpt/default.nix
-+++ b/pkgs/applications/networking/cluster/k8sgpt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "k8sgpt";
--  version = "0.3.13";
-+  version = "0.3.14";
- 
-   src = fetchFromGitHub {
-     owner = "k8sgpt-ai";
-     repo = "k8sgpt";
-     rev = "v${version}";
--    hash = "sha256-JXKM39tODHg5jRE5p0u5xETPFDZrQgFri3FrYJFVUZU=";
-+    hash = "sha256-n1bWAx3BQxgiuhDdTb2HU1DSEBQqOP/ek9bJBZlbWEM=";
-   };
- 
--  vendorHash = "sha256-L8/GLhjCI93R9S1fE+wgXyPObIXRMkj5MF71iWAZVQk=";
-+  vendorHash = "sha256-FUgIziVI99kL3dLJLqVFPEmQqLKXxAMie2q46sp0PeU=";
- 
-   CGO_ENABLED = 0;
- 
+it works!
+
+tested on a raptor blackbird running gentoo (haven't tested hw acceleration; need nixGL)
+
+depends on #251768 and #233470, though the latter needed some fixing up (included as a separate commit here)
+
+draft because i still need to go and document some stuff, maybe split into multiple commits.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253225
+base-commit: d0a5c478f18a80583f5a197740266bc21b0233e3
