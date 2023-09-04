@@ -1,35 +1,30 @@
 From: "Leandro Reina" <leandro.reina@ororatech.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Fix comment's list of package sets
-Date: Mon, 04 Sep 2023 12:44:19 +0000
-Message-ID: <253261.patch.12a76db671f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Add relase note
+Date: Mon, 04 Sep 2023 12:44:20 +0000
+Message-ID: <253261.patch.4d3b50cdf0c7@nixpkgs.nixlore.dev>
 In-Reply-To: <253261@nixpkgs.nixlore.dev>
 References: <253261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253261/commits/12a76db671f0a5d129f04663b7893521b730b344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253261/commits/4d3b50cdf0c74532a69a42ca01248b5937f230f0
 X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/stage.nix | 4 ++++
+ nixos/doc/manual/release-notes/rl-2311.section.md | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 5dcbdcd5c4a44..382738fede8ab 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -177,8 +177,12 @@ let
-   # following package sets are provided:
-   #
-   # - pkgsCross.<system> where system is a member of lib.systems.examples
-+  # - pkgsNative
-+  # - pkgsLLVM
-   # - pkgsMusl
-   # - pkgsi686Linux
-+  # - pkgsx86_64Darwin
-+  # - pkgsStatic
-   otherPackageSets = self: super: {
-     # This maps each entry in lib.systems.examples to its own package
-     # set. Each of these will contain all packages cross compiled for
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 82dbe187d957f..959c758b71b36 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -311,3 +311,7 @@ The module update takes care of the new config syntax and the data itself (user
+   `virtualisation.fileSystems."/".autoFormat = true;`.
+ 
+ - The `electron` packages now places its application files in `$out/libexec/electron` instead of `$out/lib/electron`. Packages using electron-builder will fail to build and need to be adjusted by changing `lib` to `libexec`.
++
++- A new package set called `pkgsNative` was added, which provides access to host native binaries under cross compilation contexts. This adds more flexibility while writing expressions, such as doing lazy cross compilation (the practice of only cross compiling a subset of dependencies of a closure, to take better advantage of the cache).
++
++  In effect this cancels out the cross compilation entirely, so that `(import <nixpkgs> { localSystem.config = "aarch64-unknown-linux-gnu"; }).hello` is equal to `(import <nixpkgs> { localSystem.config = "x86_64-unknown-linux-gnu"; }).pkgsCross.aarch64-multiplatform.pkgsNative.hello`.
