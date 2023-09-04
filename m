@@ -1,22 +1,19 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: allow using as shebang on darwin (`#!/... --script`)
-Date: Mon, 04 Sep 2023 05:23:34 +0000
-Message-ID: <253227.rc1314448848@nixpkgs.nixlore.dev>
-In-Reply-To: <253227.patch.300fa2f8f260@nixpkgs.nixlore.dev>
-References: <253227@nixpkgs.nixlore.dev> <253227.patch.300fa2f8f260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaniko: 1.14.0 -> 1.15.0
+Date: Mon, 04 Sep 2023 05:30:30 +0000
+Message-ID: <253226.c1704635616@nixpkgs.nixlore.dev>
+In-Reply-To: <253226@nixpkgs.nixlore.dev>
+References: <253226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253227#discussion_r1314448848
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253226#issuecomment-1704635616
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/emacs/wrapper.nix b/pkgs/build-support/emacs/wrapper.nix
-> @@ -50,7 +50,7 @@ runCommand
->    (lib.appendToName "with-packages" emacs).name
->    {
->      inherit emacs explicitRequires;
-> -    nativeBuildInputs = [ emacs lndir makeWrapper ];
+Result of `nixpkgs-review pr 253226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-N.B.: `makeWrapper` was already unused.
+  1 package built:
+
+- kaniko
