@@ -1,38 +1,42 @@
-From: "janvotava" <janvotava@users.noreply.github.com>
+From: "Jan Votava" <votava@deployment.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] timoni: 0.11.1 -> 0.12.1
-Date: Mon, 04 Sep 2023 10:08:48 +0000
-Message-ID: <253241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] timoni: 0.11.1 -> 0.12.1
+Date: Mon, 04 Sep 2023 10:08:49 +0000
+Message-ID: <253241.patch.c7c4c1cd93e3@nixpkgs.nixlore.dev>
+In-Reply-To: <253241@nixpkgs.nixlore.dev>
+References: <253241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253241/commits/c7c4c1cd93e39449f187a3bc0c565a313d875c37
 X-GitHub-Login: janvotava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253241
-base-commit: e32a63389adb6ee017f8b344e21c80432bb75c10
+ pkgs/applications/networking/cluster/timoni/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/timoni/default.nix b/pkgs/applications/networking/cluster/timoni/default.nix
+index c0616c6ea3955..7aa077054495e 100644
+--- a/pkgs/applications/networking/cluster/timoni/default.nix
++++ b/pkgs/applications/networking/cluster/timoni/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "timoni";
+-  version = "0.11.1";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "stefanprodan";
+     repo = "timoni";
+     rev = "v${version}";
+-    hash = "sha256-o5s/3c6fi6aYzKIBKq23U6FtzueDN0WVsG/wdCMEjDU=";
++    hash = "sha256-GILJAaid1kSO9281HQx7NI+mjmyJbTYTkwhvX4V/Idc=";
+   };
+ 
+-  vendorHash = "sha256-rMLswgEWWaDupBHDXs/JATaaw4n5D+LjlM72eq8hPAM=";
++  vendorHash = "sha256-nGYAk9dwQ/+3SmNqGzbpptqBDAO/vNT9jhlcJf4y8jg=";
+ 
+   subPackages = [ "cmd/timoni" ];
+   nativeBuildInputs = [ installShellFiles ];
