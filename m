@@ -1,23 +1,38 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
-Date: Mon, 04 Sep 2023 22:11:23 +0000
-Message-ID: <253218.c1705732426@nixpkgs.nixlore.dev>
-In-Reply-To: <253218@nixpkgs.nixlore.dev>
-References: <253218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libredwg: 0.12.5.6248 -> 0.12.5.6313
+Date: Mon, 04 Sep 2023 22:11:28 +0000
+Message-ID: <253327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#issuecomment-1705732426
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253327
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any idea why `postBuild` doesn't include `waylandPreExec` unless it is used in the string? I tried using `qrWrapperArgs = ... ++ lib.optional waylandSupport [ "--run \"$waylandPreExec\"" ]` but it didn't show up in the wrapper.
+## Description of changes
 
-**Edit:** Because the shell variable is expanded and included at build time. Duh.
+## Things done
 
-I cherry-picked your commit @getchoo and agree this is better. Still think `wrapQtAppsHook` ought to only be used for Qt-related things, such as dependencies and flags, not necessarily runtime dependencies related to application functionality. But I reverted that change.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Replaced your `stdenv.isLinux || !waylandSupport` with logical implication (`->`) because that's what it's for. Also added another optional argument, `shellWrapper`, that can be used independently, along with an assert (with the intent of adding more should the need arise) that `waylandSupport` requires `shellWrapper`.
-
-Ready for review.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253327
+base-commit: 9f10c1bb7c102b1a340f11f9e9e1361f97c2ae3a
