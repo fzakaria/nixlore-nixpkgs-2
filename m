@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.s3fs: 2023.6.0 -> 2023.9.0
-Date: Mon, 04 Sep 2023 16:50:40 +0000
-Message-ID: <253290.patch.f5c50d58fb72@nixpkgs.nixlore.dev>
-In-Reply-To: <253290@nixpkgs.nixlore.dev>
-References: <253290@nixpkgs.nixlore.dev>
+Subject: [Tracking] Review package examples from manual
+Date: Mon, 04 Sep 2023 16:53:05 +0000
+Message-ID: <253291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253290/commits/f5c50d58fb72a0bce5f0d2d259eebadb05d08d74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253291
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/s3fs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 80721c039a21a..c66df5ec520f0 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "s3fs";
--  version = "2023.6.0";
-+  version = "2023.9.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Y/2N3wXrci3nhLe1AxlhB/KlGAYSmM8AWopHFbTUkRc=";
-+    hash = "sha256-NQV9TVlyLKuf6RyaMBR+Plvd/FXsFP3od2xRIXnII90=";
-   };
- 
-   postPatch = ''
+We teach packaging using examples, but i think these examples don't follow latest best practices.
+
+https://nixos.org/manual/nixpkgs/stable/#chap-quick-start
+
+One thing is that in `src` it often uses `sha256 =` instead of `hash =` which is used in the Fetching Sources section. The manual should provide consistent information.
+
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/he/hello/package.nix
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/archivers/cpio/default.nix
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gmp/5.1.x.nix
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/newsreaders/pan/default.nix
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/http/apache-httpd/2.4.nix
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox/common.nix
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/jdiskreport/default.nix
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix
+- [ ] https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/adobe-reader/default.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253291
