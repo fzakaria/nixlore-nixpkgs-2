@@ -1,24 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] JetBrains JECF aarch64 linux
-Date: Mon, 04 Sep 2023 19:38:46 +0000
-Message-ID: <250152.rc1315176239@nixpkgs.nixlore.dev>
-In-Reply-To: <250152.patch.14018c016300@nixpkgs.nixlore.dev>
-References: <250152@nixpkgs.nixlore.dev> <250152.patch.14018c016300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geos: pull upstream fix for gcc-13 build failure
+Date: Mon, 04 Sep 2023 21:27:06 +0000
+Message-ID: <250334.merged.1693862826@nixpkgs.nixlore.dev>
+In-Reply-To: <250334@nixpkgs.nixlore.dev>
+References: <250334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250152#discussion_r1315176239
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250334
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/jetbrains-jdk/jcef.nix b/pkgs/development/compilers/jetbrains-jdk/jcef.nix
-> @@ -73,6 +73,25 @@ let rpath = lib.makeLibraryPath [
->  ];
->  
->  buildType = if debugBuild then "Debug" else "Release";
-> +lookupTable = {
-> +  "x86_64-linux" = {
-> +    clang_format_version = "dd736afb28430c9782750fc0fd5f0ed497399263";
-
-It looks like these  (clang_format_*) don't vary by system so didn't need moved.
+Merged into master as 78729face01e1dc36796905ee3cc4e7c0d631ad1.
