@@ -1,46 +1,100 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jack-example-tools: init at 4
-Date: Mon, 04 Sep 2023 18:27:39 +0000
-Message-ID: <253299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jack-example-tools: init at 4
+Date: Mon, 04 Sep 2023 18:27:40 +0000
+Message-ID: <253299.patch.9ee9dfac229a@nixpkgs.nixlore.dev>
+In-Reply-To: <253299@nixpkgs.nixlore.dev>
+References: <253299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253299/commits/9ee9dfac229a2930f13c393c83a67cba5bb19808
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-jack2 dropped its tools from the main package recently. they now live here. examples are included too as previously, and unlike previously we also include `zalsa` plugins. they're tiny though, adding them won't hurt anything.
-
-darwin is marked as broken because we have no clue where to even start with darwin, not because it's actually known to not work.
-
-fixes  #253188
-
-@cillianderoiste @matthiasbeyer  @risicle
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253299
-base-commit: 6a2fd5e262c552ad8c6b00b86af0a2d58cb7af0a
+ pkgs/misc/jackaudio/tools.nix   | 58 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  5 +++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/misc/jackaudio/tools.nix
+
+diff --git a/pkgs/misc/jackaudio/tools.nix b/pkgs/misc/jackaudio/tools.nix
+new file mode 100644
+index 0000000000000..1e3a74e6f6eed
+--- /dev/null
++++ b/pkgs/misc/jackaudio/tools.nix
+@@ -0,0 +1,58 @@
++{ stdenv
++, lib
++
++, fetchFromGitHub
++
++, pkg-config
++, meson
++, ninja
++
++, jack
++, alsa-lib
++, libopus
++, libsamplerate
++, libsndfile
++, readline
++, zita-alsa-pcmi
++, zita-resampler
++}:
++
++stdenv.mkDerivation (final: {
++  pname = "jack-example-tools";
++  version = "4";
++
++  src = fetchFromGitHub {
++    owner = "jackaudio";
++    repo = "jack-example-tools";
++    rev = "tags/${final.version}";
++    hash = "sha256-5jmynNxwNVLxEZ1MaqQUG6kRwipDkjhrdDCbZHtmAHk=";
++  };
++
++  nativeBuildInputs = [ pkg-config meson ninja ];
++  buildInputs = [
++    jack
++    alsa-lib
++    libopus
++    libsamplerate
++    libsndfile
++    readline
++    zita-alsa-pcmi
++    zita-resampler
++  ];
++
++  postPatch = ''
++    patchShebangs scripts
++  '';
++
++  # no tests defined, but prepare for some in the future.
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Official examples and tools from the JACK project";
++    homepage = "https://jackaudio.org";
++    license = licenses.gpl2Plus;
++    platforms = platforms.unix;
++    broken = stdenv.isDarwin;
++    maintainers = with maintainers; [ pennae ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b10ea04b2b45..804658d92f206 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -40551,6 +40551,11 @@ with pkgs;
+ 
+   libjack2 = jack2.override { prefix = "lib"; };
+ 
++  jack-example-tools = callPackage ../misc/jackaudio/tools.nix {
++    libopus = libopus.override { withCustomModes = true; };
++    jack = jack2;
++  };
++
+   jack-autoconnect = libsForQt5.callPackage ../applications/audio/jack-autoconnect { };
+   jack_autoconnect = jack-autoconnect;
+ 
