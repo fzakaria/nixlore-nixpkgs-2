@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TheRealKeto" <TheRealKeto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squoosh-cli: use buildNpmPackage
-Date: Sun, 03 Sep 2023 20:07:16 +0000
-Message-ID: <249793.closed.1693771636@nixpkgs.nixlore.dev>
-In-Reply-To: <249793@nixpkgs.nixlore.dev>
-References: <249793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldid-procursus: install zsh completion
+Date: Mon, 04 Sep 2023 00:00:44 +0000
+Message-ID: <249678.c1704440995@nixpkgs.nixlore.dev>
+In-Reply-To: <249678@nixpkgs.nixlore.dev>
+References: <249678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249793
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249678#issuecomment-1704440995
+X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Artturin Do you mind reviewing this?
