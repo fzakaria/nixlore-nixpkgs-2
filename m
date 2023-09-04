@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "catap" <catap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capstone: 4.0.2 -> 5.0.1
-Date: Mon, 04 Sep 2023 21:04:54 +0000
-Message-ID: <252945.c1705698524@nixpkgs.nixlore.dev>
-In-Reply-To: <252945@nixpkgs.nixlore.dev>
-References: <252945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timetrap: add shell completions
+Date: Mon, 04 Sep 2023 21:12:48 +0000
+Message-ID: <252783.c1705702543@nixpkgs.nixlore.dev>
+In-Reply-To: <252783@nixpkgs.nixlore.dev>
+References: <252783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252945#issuecomment-1705698524
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252783#issuecomment-1705702543
+X-GitHub-Login: catap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures for me, macos 10.15 & nixos x86_64. `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux`, `pkgsLLVM` variants all build. `cstool` binary works.
+@jerith666 the issue that prl-tools is provided as binary files which has hardcoded shell scripts. I did my best to reverse enginere it and to find some setup which works...
+
+So, if you may avoid to touch it, I'll be very appricieted :) it was quite a challenge last time, and you may see that before I did it nix has lack of updated for years.
