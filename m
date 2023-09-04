@@ -1,19 +1,27 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: enum type for supportedFilesystems
-Date: Mon, 04 Sep 2023 18:24:57 +0000
-Message-ID: <253003.c1705601799@nixpkgs.nixlore.dev>
-In-Reply-To: <253003@nixpkgs.nixlore.dev>
-References: <253003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny, cinny-desktop: build from source
+Date: Mon, 04 Sep 2023 18:40:10 +0000
+Message-ID: <252835.rc1315158181@nixpkgs.nixlore.dev>
+In-Reply-To: <252835.rc1315108026@nixpkgs.nixlore.dev>
+References: <252835@nixpkgs.nixlore.dev> <252835.rc1315108026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253003#issuecomment-1705601799
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252835#discussion_r1315158181
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there's a lot more filesystems that are not in this PR, but I'm not sure if we need them.
+> diff --git a/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix b/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
+> @@ -1,45 +1,74 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "https://github.com/cinnyapp/cinny-desktop/releases/download/v${version}/Cinny_desktop-x86_64.deb";
+> -    sha256 = "sha256-Bh7qBlHh2bQ6y2HnI4TtxMU6N3t04tr1Juoul2KMrqs=";
+> +  src = fetchFromGitHub {
+> +    owner = "cinnyapp";
+> +    repo = "cinny-desktop";
+> +    rev = "v${version}";
+> +    hash = "sha256-RYbK2oE60aQJx+Zarwc52T/RAqn33wsmRvdhaLdUscg=";
 
-That's exactly the issue with this in my opinion. If we make this an enum, we have to list all possible filesystems people would want to use, not just the common ones. Of course we could provide an escape hatch using something like `types.either (types.enum [...]) types.str` but then we also wouldn't error out on unknown filesystems like `"ntfs "`.
-
-Another approach might be to use something like `types.either (types.enum [...]) (types.submodule {...})` which would allow something like `boot.supportedFilesystems = [{otherFs = "ceph";}];` to list filesystems not allowed in the enum. This would be somewhat unwieldy and surprising to use though.
+Good catch, I must've forgotten to update the hash after removing fetching submodules. FIxed now!
