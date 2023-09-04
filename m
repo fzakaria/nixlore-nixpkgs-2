@@ -1,13 +1,13 @@
-From: "cdmistman" <cdmistman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coffeescript: use buildNpmPackage
-Date: Mon, 04 Sep 2023 13:12:05 +0000
-Message-ID: <250008.rc1314933760@nixpkgs.nixlore.dev>
+Date: Mon, 04 Sep 2023 14:31:19 +0000
+Message-ID: <250008.rc1315014735@nixpkgs.nixlore.dev>
 In-Reply-To: <250008.rc1314074475@nixpkgs.nixlore.dev>
 References: <250008@nixpkgs.nixlore.dev> <250008.rc1314074475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250008#discussion_r1314933760
-X-GitHub-Login: cdmistman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250008#discussion_r1315014735
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "coffee";
 > +    maintainers = with lib.maintainers; [ ];
 
-sure - i'm not a coffeescript user though :)
+I'm curious. What was your motivation for #252449 then?
