@@ -1,61 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext: 1.197.0 -> 1.198.0
-Date: Mon, 04 Sep 2023 17:49:24 +0000
-Message-ID: <253296.patch.218a9bb2b8ca@nixpkgs.nixlore.dev>
-In-Reply-To: <253296@nixpkgs.nixlore.dev>
-References: <253296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.celery: 5.3.3 -> 5.3.4
+Date: Mon, 04 Sep 2023 18:04:03 +0000
+Message-ID: <253294.c1705587891@nixpkgs.nixlore.dev>
+In-Reply-To: <253294@nixpkgs.nixlore.dev>
+References: <253294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253296/commits/218a9bb2b8cac8811a2a480c31e57d3a8aa02972
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253294#issuecomment-1705587891
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/cudatext/default.nix | 4 ++--
- pkgs/applications/editors/cudatext/deps.json   | 8 ++++----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 253294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/cudatext/default.nix b/pkgs/applications/editors/cudatext/default.nix
-index 38c553d160f74..87e2776f67e0c 100644
---- a/pkgs/applications/editors/cudatext/default.nix
-+++ b/pkgs/applications/editors/cudatext/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "cudatext";
--  version = "1.197.0";
-+  version = "1.198.0";
- 
-   src = fetchFromGitHub {
-     owner = "Alexey-T";
-     repo = "CudaText";
-     rev = version;
--    hash = "sha256-960Ucp2iNDqK2n/sJSIyMWxgCCs0LVyafn8SRRhli4c=";
-+    hash = "sha256-zm5acOTcjQdgKf6cSPP3mE070TVXbV6ixVa/+7g/SFE=";
-   };
- 
-   postPatch = ''
-diff --git a/pkgs/applications/editors/cudatext/deps.json b/pkgs/applications/editors/cudatext/deps.json
-index a76a1c80c42a7..d6b0212014629 100644
---- a/pkgs/applications/editors/cudatext/deps.json
-+++ b/pkgs/applications/editors/cudatext/deps.json
-@@ -11,13 +11,13 @@
-   },
-   "ATFlatControls": {
-     "owner": "Alexey-T",
--    "rev": "2023.08.12",
--    "hash": "sha256-YBIuwiHE83mxxtl9PNrQN3LrEBFHvYY74zhV+UtAbZ4="
-+    "rev": "2023.09.03",
-+    "hash": "sha256-8mopVCqhmDW5MkrOzjt9+iBVgOf7/SbZy0Y40CzuNG0="
-   },
-   "ATSynEdit": {
-     "owner": "Alexey-T",
--    "rev": "2023.08.12",
--    "hash": "sha256-hFDWb7gMQiTkItFC5KfSrpAW3FSkmAhxcc5GOdov3EE="
-+    "rev": "2023.09.03",
-+    "hash": "sha256-Sk7G4dP5703yq26MC/c1EBhphBVWIbanvHJMcFJDqfk="
-   },
-   "ATSynEdit_Cmp": {
-     "owner": "Alexey-T",
+  77 packages built:
+
+- baserow
+- baserow.dist
+- dvc (python310Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python310Packages.dvc.dist)
+- paperless-ngx
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.celery-singleton
+- python310Packages.celery-singleton.dist
+- python310Packages.celery.dist
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-beat.dist
+- python310Packages.django-celery-email
+- python310Packages.django-celery-email.dist
+- python310Packages.django-celery-results
+- python310Packages.django-celery-results.dist
+- python310Packages.django-health-check
+- python310Packages.django-health-check.dist
+- python310Packages.django-raster
+- python310Packages.django-raster.dist
+- python310Packages.djmail
+- python310Packages.djmail.dist
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
