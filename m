@@ -1,36 +1,49 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] herbstluftwm: fix tests with recent X versions
-Date: Mon, 04 Sep 2023 14:32:34 +0000
-Message-ID: <253271.patch.fd80879e01fa@nixpkgs.nixlore.dev>
-In-Reply-To: <253271@nixpkgs.nixlore.dev>
-References: <253271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsNative: init
+Date: Mon, 04 Sep 2023 14:34:12 +0000
+Message-ID: <253261.rc1315017651@nixpkgs.nixlore.dev>
+In-Reply-To: <253261.rc1314960099@nixpkgs.nixlore.dev>
+References: <253261@nixpkgs.nixlore.dev> <253261.rc1314960099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253271/commits/fd80879e01fa8dc9ef4cc342d6ebea1dc61d7fd8
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253261#discussion_r1315017651
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/herbstluftwm/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -182,6 +182,14 @@ let
+> [...]
+>                                lib.systems.examples;
+>  
+> +    # The logical inverse of pkgsCross, so that pkgs.pkgsCross.*.pkgsNative == pkgs,
+> +    # (and pkgs.pkgsNative == pkgs).
+> +    # This way, you can cross compile most things; but replace that one specific
+> +    # package that fails to be cross compiled with the native one.
+> +    pkgsNative =
+> +      nixpkgsFun { localSystem = stdenv.hostPlatform; crossSystem = null; }
 
-diff --git a/pkgs/applications/window-managers/herbstluftwm/default.nix b/pkgs/applications/window-managers/herbstluftwm/default.nix
-index 7bfe0f992746f..e7cde84375ec8 100644
---- a/pkgs/applications/window-managers/herbstluftwm/default.nix
-+++ b/pkgs/applications/window-managers/herbstluftwm/default.nix
-@@ -51,6 +51,13 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/herbstluftwm/herbstluftwm/commit/8678168c7a3307b1271e94974e062799e745ab40.patch";
-       hash = "sha256-uI6ErfDitT2Tw0txx4lMSBn/jjiiyL4Qw6AJa/CTh1E=";
-     })
-+    # Fix tests with recent Xorg, can be removed with the next release (<0.9.5)
-+    # Details here: https://github.com/herbstluftwm/herbstluftwm/issues/1560
-+    (fetchpatch {
-+      url = "https://github.com/herbstluftwm/herbstluftwm/commit/1a6e8ee24eac671569f54bfec22ab47ff285a52c.patch";
-+      hash = "sha256-srulWJQ9zTR4Kdxo40AdHND4nexDe2PDSR69yWsOpVA=";
-+    })
-+
-   ];
- 
-   postPatch = ''
+I'm getting the correct hashes?
+```nix
+# build == host == aarch64-linux
+nix-repl> pkgs = import ./. { localSystem.config = "aarch64-unknown-linux-gnu"; } 
+
+nix-repl> pkgs.hello
+«derivation /nix/store/440grns9r25bhcs6jcw16lr6glszgpw4-hello-2.12.1.drv»
+
+nix-repl> pkgs.pkgsNative.hello
+«derivation /nix/store/440grns9r25bhcs6jcw16lr6glszgpw4-hello-2.12.1.drv»
+
+nix-repl> pkgs.pkgsNative.pkgsNative.hello
+«derivation /nix/store/440grns9r25bhcs6jcw16lr6glszgpw4-hello-2.12.1.drv»
+
+# build == x86_64-linux != host == aarch64-linux
+nix-repl> pkgs = import ./. { }
+
+nix-repl> pkgs.pkgsCross.aarch64-multiplatform.pkgsNative.hello
+«derivation /nix/store/440grns9r25bhcs6jcw16lr6glszgpw4-hello-2.12.1.drv»
+
+nix-repl> pkgs.pkgsCross.aarch64-multiplatform.pkgsNative.pkgsNative.hello
+«derivation /nix/store/440grns9r25bhcs6jcw16lr6glszgpw4-hello-2.12.1.drv»
+```
