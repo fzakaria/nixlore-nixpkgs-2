@@ -1,15 +1,22 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python dependencies are no longer checked
-Date: Mon, 04 Sep 2023 12:48:59 +0000
-Message-ID: <253131.c1705216903@nixpkgs.nixlore.dev>
-In-Reply-To: <253131@nixpkgs.nixlore.dev>
-References: <253131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.resolvelib: 0.5.5 -> 1.0.1
+Date: Mon, 04 Sep 2023 12:56:35 +0000
+Message-ID: <253239.c1705228432@nixpkgs.nixlore.dev>
+In-Reply-To: <253239@nixpkgs.nixlore.dev>
+References: <253239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253131#issuecomment-1705216903
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253239#issuecomment-1705228432
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be a good thing? Since long ago it's been a problem that you need runtime dependencies when building a python package in nixpkgs. You should only need buildtime dependencies, and runtime ones for installing it (not building it). See the whole story in https://github.com/NixOS/nixpkgs/issues/170577 and https://github.com/NixOS/nixpkgs/issues/26400.
+```
+$ ansible-galaxy collection install -r requirements.yml --force
+Starting galaxy collection install process
+Process install dependency map
+
+ERROR! ansible-galaxy requires resolvelib<0.9.0,>=0.5.3
+```
+for both `ansible_2_13` and `ansible_2_14`. Only `ansible_2_15` can remain if we want to bump resolvelib.
