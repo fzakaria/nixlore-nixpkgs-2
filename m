@@ -1,21 +1,34 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libredwg: 0.12.5.6248 -> 0.12.5.6313
-Date: Mon, 04 Sep 2023 23:10:05 +0000
-Message-ID: <253327.c1705757054@nixpkgs.nixlore.dev>
-In-Reply-To: <253327@nixpkgs.nixlore.dev>
-References: <253327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/terminfo: Add missing terminfo outputs
+Date: Mon, 04 Sep 2023 23:10:34 +0000
+Message-ID: <253334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253327#issuecomment-1705757054
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253334
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253327` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  3 packages built:
+- In NixOS' `terminfo` module, added missing pkgs (`rio` and `tmux`) which already had a `terminfo` output.
+  According to `git log`, that list wasn't updated since it was added in 2021.
+- Improved the nixlang snippet used to generate the list.
+- Added missing `terminfo` outputs to `contour`, `st`, and `yaft`.
 
-- libredwg
-- python310Packages.libredwg
-- python311Packages.libredwg
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)
+    - [x] `allTerminfo`
+    - [x] `terminal-emulators.st`
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all new `terminfo` outputs.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253334
+base-commit: 4c160598a8af79291085a6172a6d349c4cd46460
