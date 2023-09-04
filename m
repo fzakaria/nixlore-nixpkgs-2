@@ -1,38 +1,53 @@
 From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] perlPackages.TestFile: 1.443 -> 1.993
-Date: Mon, 04 Sep 2023 05:13:09 +0000
-Message-ID: <253225.patch.1b64bc6920d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] xdg-utils: enable cross compilation
+Date: Mon, 04 Sep 2023 05:13:10 +0000
+Message-ID: <253225.patch.a227fd1fe78e@nixpkgs.nixlore.dev>
 In-Reply-To: <253225@nixpkgs.nixlore.dev>
 References: <253225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/1b64bc6920d009c3f2a6f73aef413a41bd64f41e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/a227fd1fe78ec19e7d823ef808830e86a705fc12
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+native build produces binaries with `#!${bash}/bin/sh` as shebang.
+seems to be a consequence of nixpkgs using bash in the builder, and
+`patchShebangs` sees that. OTOH cross builds would get `#!/bin/sh` because
+the builder's bash isn't eligible as a runtime shebang. i can't say
+which is most "correct" in the context of this tool, but shipping bash
+in `buildInputs` where `patchShebangs` can see it at least gets us *consistency*.
 ---
- pkgs/top-level/perl-packages.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/tools/X11/xdg-utils/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2ed373b4d9bce..86d430f5f3617 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -24105,12 +24105,11 @@ with self; {
+diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+index 35557ce447f18..ed8b1363d5f8c 100644
+--- a/pkgs/tools/X11/xdg-utils/default.nix
++++ b/pkgs/tools/X11/xdg-utils/default.nix
+@@ -2,6 +2,7 @@
+ , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
+ , w3m, gnugrep, gnused, coreutils, xset, perlPackages
+ , mimiSupport ? false, gawk
++, bash
+ , glib
+ , withXdgOpenUsePortalPatch ? true }:
  
-   TestFile = buildPerlPackage {
-     pname = "Test-File";
--    version = "1.443";
-+    version = "1.993";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BD/BDFOY/Test-File-1.443.tar.gz";
--      hash = "sha256-YbSmq49hfIx7WXUWTPYZRo3DBLa6quo1J4KShvpYvNU=";
-+      url = "mirror://cpan/authors/id/B/BD/BDFOY/Test-File-1.993.tar.gz";
-+      hash = "sha256-7y/+Gq7HtC2HStQR7GR1R7m5vC9fuT5J4zmUiEVq/Ho=";
-     };
--    buildInputs = [ Testutf8 ];
-     meta = {
-       description = "Test file attributes";
-       homepage = "https://github.com/briandfoy/test-file";
+@@ -48,6 +49,9 @@ stdenv.mkDerivation rec {
+   # just needed when built from git
+   nativeBuildInputs = [ libxslt docbook_xml_dtd_412 docbook_xsl xmlto w3m ];
+ 
++  # explicitly provide a runtime shell so patchShebangs is consistent across build platforms
++  buildInputs = [ bash ];
++
+   postInstall = lib.optionalString mimiSupport ''
+     cp ${mimisrc}/xdg-open $out/bin/xdg-open
+   '' + ''
+@@ -83,6 +87,5 @@ stdenv.mkDerivation rec {
+     license = if mimiSupport then licenses.gpl2 else licenses.free;
+     maintainers = [ maintainers.eelco ];
+     platforms = platforms.all;
+-    broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+   };
+ }
