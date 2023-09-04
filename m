@@ -1,15 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sudo-rs: package and use as replacement for 'sudo'
-Date: Mon, 04 Sep 2023 02:04:27 +0000
-Message-ID: <252193.c1704512614@nixpkgs.nixlore.dev>
-In-Reply-To: <252193@nixpkgs.nixlore.dev>
-References: <252193@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_cvc5:_1.0.6_=E2=86=92_1.0.7?=
+Date: Mon, 04 Sep 2023 06:32:08 +0000
+Message-ID: <252078.merged.1693809128@nixpkgs.nixlore.dev>
+In-Reply-To: <252078@nixpkgs.nixlore.dev>
+References: <252078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252193#issuecomment-1704512614
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252078
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can just package sudo-rs for the unstable repo too.
+Merged into master as 62441cb5daf98a01b1eab80c2dd5e719fd2bd65d.
