@@ -1,15 +1,15 @@
-From: "Rotaerk" <Rotaerk@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Fri, 18 Aug 2023 21:12:16 +0000
-Message-ID: <177578.c1684440242@nixpkgs.nixlore.dev>
-In-Reply-To: <177578@nixpkgs.nixlore.dev>
-References: <177578@nixpkgs.nixlore.dev>
+Subject: Re: PackageKit remounts /nix/store rw
+Date: Mon, 04 Sep 2023 23:23:39 +0000
+Message-ID: <177946.c1705762331@nixpkgs.nixlore.dev>
+In-Reply-To: <177946@nixpkgs.nixlore.dev>
+References: <177946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#issuecomment-1684440242
-X-GitHub-Login: Rotaerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177946#issuecomment-1705762331
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks @lilyinstarlight and @Janik-Haag for helping me with finalizing this!  And thanks everyone else who has provided feedback throughout the life of this PR.  It's much better than it originally was.
+PackageKit uses Nix as a library. From some searching, it looks like local stores are remounted as read-write under the assumption that `unshare(CLONE_NEWNS)` has been called in `main`, but PackageKit doesn't do that.
