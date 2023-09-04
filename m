@@ -1,55 +1,59 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "LeixB" <abone9999@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] cc-wrapper: fix linking against GCC libs for non-GCC
-Date: Mon, 04 Sep 2023 05:13:06 +0000
-Message-ID: <253225.patch.2946b819c209@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] libyuv: add pkg-config .pc file
+Date: Mon, 04 Sep 2023 05:13:07 +0000
+Message-ID: <253225.patch.4f348cd724fe@nixpkgs.nixlore.dev>
 In-Reply-To: <253225@nixpkgs.nixlore.dev>
 References: <253225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/2946b819c209f4a1a9e87a725fc9e5ed2452c178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/4f348cd724fe69bab111c6d169b7a1a54bb6b763
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, clang++ statically links against libstdc++ instead of
-dynamically links, because the -L path included in the cc-wrapper is
-incorrect. The gccForLibs.lib output only contains the architecture
-subdirectory if the target and host platform are not the same. (See
-targetConfig set in gcc/<version>/default.nix and the gcc/builder.nix)
-
-This fixes the incorrect linking by using the correct path for both the
-cross and native cases. This also matches the cc_solib set above in
-cc-wrapper/default.nix
-
-Tested by compiling a simple cpp binary and noting that it now correctly
-dynamically links against libstdc++, natively on x86_64 and arm64, as
-well as x86_64 -> arm64 cross compilation.
-
-Co-Authored-By: Sebastian Ullrich <sebasti@nullri.ch>
 ---
- pkgs/build-support/cc-wrapper/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libyuv/default.nix |  9 +++++++++
+ pkgs/development/libraries/libyuv/yuv.pc      | 13 +++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/libraries/libyuv/yuv.pc
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index f8e28c452c339..beb213473b6e8 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -70,6 +70,8 @@ let
-     && !(stdenv.targetPlatform.useAndroidPrebuilt or false)
-     && !(stdenv.targetPlatform.isiOS or false)
-     && gccForLibs != null;
-+  gccForLibs_solib = getLib gccForLibs
-+    + optionalString (targetPlatform != hostPlatform) "/${targetPlatform.config}";
+diff --git a/pkgs/development/libraries/libyuv/default.nix b/pkgs/development/libraries/libyuv/default.nix
+index f4415b51f810f..cc9f78ccae6fb 100644
+--- a/pkgs/development/libraries/libyuv/default.nix
++++ b/pkgs/development/libraries/libyuv/default.nix
+@@ -28,6 +28,15 @@ stdenv.mkDerivation rec {
+     ./link-library-against-libjpeg.patch
+   ];
  
-   # older compilers (for example bootstrap's GCC 5) fail with -march=too-modern-cpu
-   isGccArchSupported = arch:
-@@ -311,7 +313,7 @@ stdenv.mkDerivation {
- 
-       echo "-B${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-cflags
-       echo "-L${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-ldflags
--      echo "-L${gccForLibs.lib}/${targetPlatform.config}/lib" >> $out/nix-support/cc-ldflags
-+      echo "-L${gccForLibs_solib}/lib" >> $out/nix-support/cc-ldflags
-     ''
- 
-     # TODO We would like to connect this to `useGccForLibs`, but we cannot yet
++  postPatch = ''
++    mkdir -p $out/lib/pkgconfig
++    cp ${./yuv.pc} $out/lib/pkgconfig/libyuv.pc
++
++    substituteInPlace $out/lib/pkgconfig/libyuv.pc \
++      --replace "@PREFIX@" "$out" \
++      --replace "@VERSION@" "$version"
++  '';
++
+   meta = with lib; {
+     homepage = "https://chromium.googlesource.com/libyuv/libyuv";
+     description = "Open source project that includes YUV scaling and conversion functionality";
+diff --git a/pkgs/development/libraries/libyuv/yuv.pc b/pkgs/development/libraries/libyuv/yuv.pc
+new file mode 100644
+index 0000000000000..ecce62ed0efdb
+--- /dev/null
++++ b/pkgs/development/libraries/libyuv/yuv.pc
+@@ -0,0 +1,13 @@
++prefix=@PREFIX@
++exec_prefix=${prefix}
++libdir=${prefix}/lib
++includedir=${prefix}/include
++
++Name: yuv
++Description: WebM Project Yuv codec implementation
++Version: @VERSION@
++Requires:
++Conflicts:
++Libs: -L${libdir} -lyuv -lm
++Libs.private: -lm -lpthread
++Cflags: -I${includedir}
