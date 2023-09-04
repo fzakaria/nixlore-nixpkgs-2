@@ -1,15 +1,15 @@
-From: "teor2345" <teor2345@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: 5.4.2 -> 5.7.0
-Date: Mon, 04 Sep 2023 00:59:21 +0000
-Message-ID: <229810.c1704465006@nixpkgs.nixlore.dev>
-In-Reply-To: <229810@nixpkgs.nixlore.dev>
-References: <229810@nixpkgs.nixlore.dev>
+Subject: Re: Cannot rebuild: failed to extract archive (truncated gzip input)
+Date: Mon, 04 Sep 2023 17:53:12 +0000
+Message-ID: <229913.c1705580623@nixpkgs.nixlore.dev>
+In-Reply-To: <229913@nixpkgs.nixlore.dev>
+References: <229913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229810#issuecomment-1704465006
-X-GitHub-Login: teor2345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/229913#issuecomment-1705580623
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me on Linux x86_64.
+Related: NixOS/nix#4533
