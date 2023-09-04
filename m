@@ -1,19 +1,20 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers/scripts/haskell: make some hydra perf related workarounds convenient
-Date: Mon, 04 Sep 2023 02:42:09 +0000
-Message-ID: <253170.r1608687303@nixpkgs.nixlore.dev>
-In-Reply-To: <253170@nixpkgs.nixlore.dev>
-References: <253170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resholve: update README
+Date: Mon, 04 Sep 2023 02:43:55 +0000
+Message-ID: <253213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253170#pullrequestreview-1608687303
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253213
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tracking upstream change in:
+abathur/resholve@4f5d9203b57e631b0522ac6309884f381be17557
 
-Thanks for looking into this!
+Closes #252360
 
-Reviewed-by: cdepillabout <cdepillabout@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253213
+base-commit: 12aaefa78d85ac6a3de62e5ac51a4e2d834e5ae5
