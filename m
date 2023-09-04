@@ -1,92 +1,35 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] portfolio-filemanager: 0.9.15 -> 1.0.0
-Date: Mon, 04 Sep 2023 12:25:41 +0000
-Message-ID: <253257.patch.1ec7e3c1401a@nixpkgs.nixlore.dev>
-In-Reply-To: <253257@nixpkgs.nixlore.dev>
-References: <253257@nixpkgs.nixlore.dev>
+Subject: Documentation: Speech Dispatcher for Firefox
+Date: Mon, 04 Sep 2023 12:32:30 +0000
+Message-ID: <253258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253257/commits/1ec7e3c1401ab60a3af39d791e5acc24ad50b1f1
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253258
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../portfolio-filemanager/default.nix         | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+## Problem
 
-diff --git a/pkgs/applications/file-managers/portfolio-filemanager/default.nix b/pkgs/applications/file-managers/portfolio-filemanager/default.nix
-index ef28d8cea340c..3ee1f0c03ebfb 100644
---- a/pkgs/applications/file-managers/portfolio-filemanager/default.nix
-+++ b/pkgs/applications/file-managers/portfolio-filemanager/default.nix
-@@ -7,18 +7,18 @@
- , glib
- , gobject-introspection
- , gtk3
--, libhandy
--, librsvg
-+, gtk4
-+, libadwaita
- , meson
- , ninja
- , pkg-config
--, wrapGAppsHook
-+, wrapGAppsHook4
- , nix-update-script
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "portfolio";
--  version = "0.9.15";
-+  version = "1.0.0";
- 
-   format = "other";
- 
-@@ -26,7 +26,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "tchx84";
-     repo = "Portfolio";
-     rev = "v${version}";
--    hash = "sha256-/OwHeeUjpjm35O7mySoAfKt7Rsp1EK2WE+tfiV3oiQg=";
-+    hash = "sha256-ahVrOyyF/7X19ZJcHQ4YbC+4b96CPEnns7TUAFCvKao=";
-   };
- 
-   postPatch = ''
-@@ -37,20 +37,17 @@ python3.pkgs.buildPythonApplication rec {
-     appstream-glib
-     desktop-file-utils
-     gettext
--    glib
-     gobject-introspection
--    gtk3
-+    gtk3 # For gtk-update-icon-cache
-     meson
-     ninja
-     pkg-config
--    wrapGAppsHook
-+    wrapGAppsHook4
-   ];
- 
-   buildInputs = [
--    glib
--    gtk3
--    libhandy
--    librsvg
-+    gtk4
-+    libadwaita
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -65,6 +62,12 @@ python3.pkgs.buildPythonApplication rec {
-     ln -s dev.tchx84.Portfolio "$out/bin/portfolio"
-   '';
- 
-+  # Prevent double wrapping
-+  dontWrapGApps = true;
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   passthru = {
-     updateScript = nix-update-script { };
-   };
+Speech Dispatcher for Firefox hasn't been documented properly, and may cause confusion for users who want to use speech synthesis.
+
+## Proposal
+
+Add [`nixpkgs.config.firefox.speechSynthesisSupport`](https://github.com/NixOS/nixpkgs/pull/210453#issuecomment-1410035331) option in the Nixpkg manual.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253258
