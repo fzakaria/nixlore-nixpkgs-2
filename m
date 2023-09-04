@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] signal-desktop: 6.27.1 -> 6.29.1, signal-desktop-beta: 6.24.0-beta.1 -> 6.30.0-beta.2
-Date: Mon, 04 Sep 2023 22:01:58 +0000
-Message-ID: <253325.merged.1693864918@nixpkgs.nixlore.dev>
-In-Reply-To: <253325@nixpkgs.nixlore.dev>
-References: <253325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mypy-boto3-cognito-idp: init at 1.28.36
+Date: Mon, 04 Sep 2023 22:02:52 +0000
+Message-ID: <253315.c1705728219@nixpkgs.nixlore.dev>
+In-Reply-To: <253315@nixpkgs.nixlore.dev>
+References: <253315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253325
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253315#issuecomment-1705728219
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 19121d1140ac8ed8a33d011a8825faeddf6cc299.
+@GrahamcOfBorg build python310Packages.mypy-boto3-builder python310Packages.mypy-boto3-cognito-idp python310Packages.mypy-boto3-ebs python310Packages.mypy-boto3-s3 python311Packages.mypy-boto3-builder python311Packages.mypy-boto3-cognito-idp python311Packages.mypy-boto3-ebs python311Packages.mypy-boto3-s3
