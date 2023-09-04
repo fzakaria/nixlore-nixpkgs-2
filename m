@@ -1,36 +1,38 @@
-From: "me00001" <me00001@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Bubblejail
-Date: Mon, 04 Sep 2023 12:25:09 +0000
-Message-ID: <253256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portfolio-filemanager: 0.9.15 -> 1.0.0
+Date: Mon, 04 Sep 2023 12:25:40 +0000
+Message-ID: <253257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253256
-X-GitHub-Login: me00001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253257
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Bubblejail's design is based on observations of Firejail's faults.
+## Description of changes
+https://github.com/tchx84/Portfolio/blob/v1.0.0/CHANGELOG.md
+## Things done
 
-One of the biggest issues with Firejail is that you can accidentally run unsandboxed applications and not notice.
-
-Bubblejail, instead of trying to transparently overlay an existing home directory, creates a separate home directory.
-
-Every Instance represents a separate home directory. Typically, every sandboxed application has its own home directory.
-
-Each instance has a services.toml file which defines the configuration of the instance such as system resources that the sandbox should have access to.
-
-Service represents some system resources that the sandbox can be given access to. For example, the Pulse Audio service gives access to the Pulse Audio socket so that the application can use sound.
-
-Profile is a predefined set of services that a particular application uses. Using profiles is entirely optional.
-
-**Metadata**
-
-* homepage URL: https://github.com/igo95862/bubblejail
-* source URL: https://github.com/igo95862/bubblejail
-* license:  GPL-3.0
-* platforms: linux
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253256
+GitHub: https://github.com/NixOS/nixpkgs/pull/253257
+base-commit: a2dabc3681432875977ae9f8aef0db7cbe6fbdea
