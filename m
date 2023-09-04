@@ -1,65 +1,74 @@
-From: "Colin" <colin@uninsane.org>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] gtk4: compile schemas even when cross compiling
-Date: Mon, 04 Sep 2023 05:13:12 +0000
-Message-ID: <253225.patch.7a1c5e3a5d1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] protobuf: use nixpkgs gtest
+Date: Mon, 04 Sep 2023 05:13:13 +0000
+Message-ID: <253225.patch.81d8fdb6ab47@nixpkgs.nixlore.dev>
 In-Reply-To: <253225@nixpkgs.nixlore.dev>
 References: <253225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/7a1c5e3a5d1ff82c8afa659c7f903d5309d5de6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/81d8fdb6ab4790adc7d85c70e4c58c2a56b0ac93
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+protobuf>3.20 allows to use the system GTest. Therefore, we can safely
+remove the logic to use third_party/gmock from `generic-v3-cmake.nix`
+because it's used only for protobuf>=3.21.
 ---
- pkgs/development/libraries/gtk/4.x.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../libraries/protobuf/generic-v3-cmake.nix   | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index b7e8c13ccca60..0503ac199f90b 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, buildPackages
- , substituteAll
- , fetchurl
- , pkg-config
-@@ -7,6 +8,7 @@
- , graphene
- , gi-docgen
- , meson
-+, mesonEmulatorHook
- , ninja
- , python3
- , makeWrapper
-@@ -45,6 +47,7 @@
- , wayland-scanner
- , xineramaSupport ? stdenv.isLinux
- , cupsSupport ? stdenv.isLinux
-+, compileSchemas ? stdenv.hostPlatform.emulatorAvailable buildPackages
- , cups
- , AppKit
- , Cocoa
-@@ -99,6 +102,8 @@ stdenv.mkDerivation rec {
-     sassc
-     gi-docgen
-     libxml2 # for xmllint
-+  ] ++ lib.optionals (compileSchemas && !stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+    mesonEmulatorHook
-   ] ++ lib.optionals waylandSupport [
-     wayland-scanner
-   ] ++ setupHooks;
-@@ -190,6 +195,10 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+index 384d2d0decb4c..1ad4bc8a11b30 100644
+--- a/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
++++ b/pkgs/development/libraries/protobuf/generic-v3-cmake.nix
+@@ -31,17 +31,7 @@ let
+       inherit sha256;
+     };
  
-   postPatch = ''
-+    # this conditional gates the installation of share/gsettings-schemas/.../glib-2.0/schemas/gschemas.compiled.
-+    substituteInPlace meson.build \
-+      --replace 'if not meson.is_cross_build()' 'if ${lib.boolToString compileSchemas}'
+-    # re-create submodule logic
+-    postPatch = ''
+-      rm -rf gmock
+-      cp -r ${gtest.src}/googlemock third_party/gmock
+-      cp -r ${gtest.src}/googletest third_party/
+-      chmod -R a+w third_party/
+-
+-      ln -s ../googletest third_party/gmock/gtest
+-      ln -s ../gmock third_party/googletest/googlemock
+-      ln -s $(pwd)/third_party/googletest third_party/googletest/googletest
+-    '' + lib.optionalString stdenv.isDarwin ''
++    postPatch = lib.optionalString stdenv.isDarwin ''
+       substituteInPlace src/google/protobuf/testing/googletest.cc \
+         --replace 'tmpnam(b)' '"'$TMPDIR'/foo"'
+     '';
+@@ -68,6 +58,7 @@ let
+     ];
+ 
+     buildInputs = [
++      gtest
+       zlib
+     ];
+ 
+@@ -75,8 +66,11 @@ let
+       abseil-cpp
+     ];
+ 
++    strictDeps = true;
 +
-     files=(
-       build-aux/meson/gen-demo-header.py
-       demos/gtk-demo/geninclude.py
+     cmakeDir = if lib.versionOlder version "3.22" then "../cmake" else null;
+     cmakeFlags = [
++      "-Dprotobuf_USE_EXTERNAL_GTEST=ON"
+       "-Dprotobuf_ABSL_PROVIDER=package"
+     ] ++ lib.optionals (!stdenv.targetPlatform.isStatic) [
+       "-Dprotobuf_BUILD_SHARED_LIBS=ON"
+@@ -87,8 +81,7 @@ let
+       (stdenv.targetPlatform.is32bit && lib.versionOlder version "3.22")
+       "-Dprotobuf_BUILD_TESTS=OFF";
+ 
+-    # unfortunately the shared libraries have yet to been patched by nix, thus tests will fail
+-    doCheck = false;
++    doCheck = true;
+ 
+     passthru = {
+       tests = {
