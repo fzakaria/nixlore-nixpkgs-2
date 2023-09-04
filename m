@@ -1,15 +1,15 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Feliix42" <Feliix42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kikit and kicad package set
-Date: Mon, 04 Sep 2023 07:24:43 +0000
-Message-ID: <249464.c1704748106@nixpkgs.nixlore.dev>
-In-Reply-To: <249464@nixpkgs.nixlore.dev>
-References: <249464@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: virtualbox-modules-7.0.8 with kernel 6.4.10
+Date: Mon, 04 Sep 2023 13:12:15 +0000
+Message-ID: <249138.c1705252463@nixpkgs.nixlore.dev>
+In-Reply-To: <249138@nixpkgs.nixlore.dev>
+References: <249138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249464#issuecomment-1704748106
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/249138#issuecomment-1705252463
+X-GitHub-Login: Feliix42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evils we addressed your feedback.
+Alternatively, you can now also switch to kernel 6.5.
