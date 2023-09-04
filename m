@@ -1,17 +1,31 @@
-From: "arcayr" <arcayr@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] burpsuite: 2023.7.2 -> 2023.10.2.4, add Professional Edition
-Date: Mon, 04 Sep 2023 17:25:11 +0000
-Message-ID: <251397.c1705561467@nixpkgs.nixlore.dev>
-In-Reply-To: <251397@nixpkgs.nixlore.dev>
-References: <251397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-for-linux: 1.3.2 -> 1.3.8
+Date: Mon, 04 Sep 2023 23:43:14 +0000
+Message-ID: <251137.rc1315232765@nixpkgs.nixlore.dev>
+In-Reply-To: <251137.patch.126992bb33f9@nixpkgs.nixlore.dev>
+References: <251137@nixpkgs.nixlore.dev> <251137.patch.126992bb33f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251397#issuecomment-1705561467
-X-GitHub-Login: arcayr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251137#discussion_r1315232765
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That helped me find the problem - it's actually in my personal overlay that I'm using to grab the Professional edition instead of the Community edition. The overlay is nuking the FHS environment's buildCommand. No changes needed on this side.
+> diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+> @@ -91,12 +93,13 @@ stdenv.mkDerivation (finalAttrs: {
+>    })];
+>  
+>    passthru.updateScript = ./update.sh;
+> +  passthru.tests.version = testers.testVersion { package = teams-for-linux; };
 
-I'll bump the version to the latest upstream and mark the PR as RFR. Thanks @buckley310. :)
+```suggestion
+  passthru.tests.version = testers.testVersion rec {
+    package = teams-for-linux;
+    command = "HOME=$TMPDIR ${package.meta.mainProgram or package.pname} --version";
+  };
+```
+
+Okay so it turns out doing `teams-for-linux --version` expects a writable `HOME` set to be able to work and currently it fails
+
+So this diff should do it, and then this PR is good to go. Apologies for the back and forth, but thank you again for working on this!
