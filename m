@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sphinxcontrib-plantuml: 0.25 -> 0.26
-Date: Mon, 04 Sep 2023 22:22:53 +0000
-Message-ID: <253328.patch.01b3a6c894bb@nixpkgs.nixlore.dev>
-In-Reply-To: <253328@nixpkgs.nixlore.dev>
-References: <253328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
+Date: Mon, 04 Sep 2023 22:24:41 +0000
+Message-ID: <253218.c1705738356@nixpkgs.nixlore.dev>
+In-Reply-To: <253218@nixpkgs.nixlore.dev>
+References: <253218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253328/commits/01b3a6c894bb1028e935d78a91fbbbae85b46053
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#issuecomment-1705738356
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinxcontrib-plantuml/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Still think wrapQtAppsHook ought to only be used for Qt-related things, such as dependencies and flags, not necessarily runtime dependencies related to application functionality. But I reverted that change.
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix b/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-index b5d58792477db..cfdfd6de623b7 100644
---- a/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "sphinxcontrib-plantuml";
--  version = "0.25";
-+  version = "0.26";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-j95THZLRz8KBf+Nkez8tB+dmgsSoSInASlPoMffFRDI=";
-+    hash = "sha256-rbM5fVywYTYyzT2teJQ4FCK6wkRkw5PLBQQE3WcSsac=";
-   };
- 
-   propagatedBuildInputs = [
+i'm not really sure why? `wrapQtAppsHook` is only `wrapProgram` with some default arguments. the entire point of that function is to do exactly this - it's even the same one most apps implementing `NIXOS_OZONE_WL` use
+
+> Also added another optional argument, shellWrapper
+
+this option is a little odd to me. by itself it serves no real purpose besides slowing down prism's start up, and for anyone overriding the package or building it off of it, i think adding `makeWrapper` to `nativeBuildInputs` would be ok
