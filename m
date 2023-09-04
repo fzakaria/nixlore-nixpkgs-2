@@ -1,27 +1,15 @@
-From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netclient: init at 0.21.0
-Date: Mon, 04 Sep 2023 18:30:00 +0000
-Message-ID: <244197.rc1315154878@nixpkgs.nixlore.dev>
-In-Reply-To: <244197@nixpkgs.nixlore.dev>
-References: <244197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.qpsolvers: init at 3.4.0
+Date: Mon, 04 Sep 2023 23:22:23 +0000
+Message-ID: <244532.c1705761792@nixpkgs.nixlore.dev>
+In-Reply-To: <244532@nixpkgs.nixlore.dev>
+References: <244532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244197#discussion_r1315154878
-X-GitHub-Login: Lord-Valen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244532#issuecomment-1705761792
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/netclient/default.nix b/pkgs/applications/networking/netclient/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +, libXi
-> +, libXinerama
-> +, libXrandr
-> +}:
-> +
-> +buildGoModule rec {
-> +  pname = "netclient";
-> +  version = "0.20.3";
-
-Latest version is now 0.20.6.
+Done 👍
