@@ -1,38 +1,85 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.gcsa: init at 2.1.0
-Date: Mon, 04 Sep 2023 10:14:59 +0000
-Message-ID: <253242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.gcsa: init at 2.1.0
+Date: Mon, 04 Sep 2023 10:15:00 +0000
+Message-ID: <253242.patch.3774c19728cc@nixpkgs.nixlore.dev>
+In-Reply-To: <253242@nixpkgs.nixlore.dev>
+References: <253242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253242/commits/3774c19728cced8c811ddecd3f77f9d94dfe5963
 X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253242
-base-commit: 7acdac7610eff04fde1f9a013e70acc31c8d4c45
+ .../python-modules/gcsa/default.nix           | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gcsa/default.nix
+
+diff --git a/pkgs/development/python-modules/gcsa/default.nix b/pkgs/development/python-modules/gcsa/default.nix
+new file mode 100644
+index 0000000000000..9dd8b51fd31d2
+--- /dev/null
++++ b/pkgs/development/python-modules/gcsa/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pytestCheckHook
++, pyfakefs
++, tzlocal
++, google-api-python-client
++, google-auth-httplib2
++, google-auth-oauthlib
++, python-dateutil
++, beautiful-date
++}:
++
++buildPythonPackage rec {
++  pname = "gcsa";
++  version = "2.1.0";
++  format = "setuptools";
++  disable = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "kuzmoyev";
++    repo = "google-calendar-simple-api";
++    rev = "v${version}";
++    hash = "sha256-Ye8mQSzgaEZx0vUpt5xiMrJTFh2AmSB7ZZlKaEj/YpM=";
++  };
++
++  propagatedBuildInputs = [
++    tzlocal
++    google-api-python-client
++    google-auth-httplib2
++    google-auth-oauthlib
++    python-dateutil
++    beautiful-date
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook pyfakefs ];
++  pythonImportsCheck = [ "gcsa" ];
++
++  meta = with lib; {
++    description = "Pythonic wrapper for the Google Calendar API";
++    homepage = "https://github.com/kuzmoyev/google-calendar-simple-api";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mbalatsko ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 88312ac297675..c96b57a2b04cf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4175,6 +4175,8 @@ self: super: with self; {
+ 
+   gcs-oauth2-boto-plugin = callPackage ../development/python-modules/gcs-oauth2-boto-plugin { };
+ 
++  gcsa = callPackage ../development/python-modules/gcsa { };
++
+   gcsfs = callPackage ../development/python-modules/gcsfs { };
+ 
+   gdal = toPythonModule (pkgs.gdal.override { python3 = python; });
