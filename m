@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kolide launcher
-Date: Tue, 22 Aug 2023 11:30:36 +0000
-Message-ID: <195965.c1688008245@nixpkgs.nixlore.dev>
-In-Reply-To: <195965@nixpkgs.nixlore.dev>
-References: <195965@nixpkgs.nixlore.dev>
+Subject: Re: networkd just stops managing my wlan0 after some generation changes
+Date: Mon, 04 Sep 2023 18:23:05 +0000
+Message-ID: <195777.c1705600517@nixpkgs.nixlore.dev>
+In-Reply-To: <195777@nixpkgs.nixlore.dev>
+References: <195777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195965#issuecomment-1688008245
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195777#issuecomment-1705600517
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Taneb 
-
-https://github.com/NixOS/nixpkgs/issues/193673#issuecomment-1279013344
+Restarting systemd-udev-trigger causes the running x session to restart on a dual GPU laptop, but not my other devices.
