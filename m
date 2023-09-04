@@ -1,95 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.celery: 5.3.3 -> 5.3.4
-Date: Mon, 04 Sep 2023 18:04:03 +0000
-Message-ID: <253294.c1705587891@nixpkgs.nixlore.dev>
-In-Reply-To: <253294@nixpkgs.nixlore.dev>
-References: <253294@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.night-theme-switcher
+Date: Mon, 04 Sep 2023 18:10:56 +0000
+Message-ID: <253295.c1705592440@nixpkgs.nixlore.dev>
+In-Reply-To: <253295@nixpkgs.nixlore.dev>
+References: <253295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253294#issuecomment-1705587891
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253295#issuecomment-1705592440
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  77 packages built:
-
-- baserow
-- baserow.dist
-- dvc (python310Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python310Packages.dvc.dist)
-- paperless-ngx
-- python310Packages.celery
-- python310Packages.celery-redbeat
-- python310Packages.celery-redbeat.dist
-- python310Packages.celery-singleton
-- python310Packages.celery-singleton.dist
-- python310Packages.celery.dist
-- python310Packages.django-celery-beat
-- python310Packages.django-celery-beat.dist
-- python310Packages.django-celery-email
-- python310Packages.django-celery-email.dist
-- python310Packages.django-celery-results
-- python310Packages.django-celery-results.dist
-- python310Packages.django-health-check
-- python310Packages.django-health-check.dist
-- python310Packages.django-raster
-- python310Packages.django-raster.dist
-- python310Packages.djmail
-- python310Packages.djmail.dist
-- python310Packages.dvc-task
-- python310Packages.dvc-task.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python310Packages.flower
-- python310Packages.flower.dist
-- python311Packages.celery
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.celery-singleton
-- python311Packages.celery-singleton.dist
-- python311Packages.celery.dist
-- python311Packages.django-celery-beat
-- python311Packages.django-celery-beat.dist
-- python311Packages.django-celery-email
-- python311Packages.django-celery-email.dist
-- python311Packages.django-celery-results
-- python311Packages.django-celery-results.dist
-- python311Packages.django-health-check
-- python311Packages.django-health-check.dist
-- python311Packages.django-raster
-- python311Packages.django-raster.dist
-- python311Packages.djmail
-- python311Packages.djmail.dist
-- python311Packages.dvc
-- python311Packages.dvc-task
-- python311Packages.dvc-task.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
+Looks like this was mentioned in #228504. Have you tried [this](https://github.com/NixOS/nixpkgs/issues/228504#issuecomment-1679173047) ? The fix was probably not added to the stable branch, I guess.
