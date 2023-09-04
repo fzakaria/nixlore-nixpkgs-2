@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "gbpdt" <gbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pocket-updater-utility: init at 2.31.0
-Date: Mon, 04 Sep 2023 09:14:14 +0000
-Message-ID: <252026.merged.1693818854@nixpkgs.nixlore.dev>
-In-Reply-To: <252026@nixpkgs.nixlore.dev>
-References: <252026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apache-airflow: 2.6.2 -> 2.7.0
+Date: Mon, 04 Sep 2023 10:22:12 +0000
+Message-ID: <252005.c1705006072@nixpkgs.nixlore.dev>
+In-Reply-To: <252005@nixpkgs.nixlore.dev>
+References: <252005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252026
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252005#issuecomment-1705006072
+X-GitHub-Login: gbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1216b39200d58eb77f7ef7fd7f6faa4fe71ee36d.
+Thanks for the update!
