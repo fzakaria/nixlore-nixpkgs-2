@@ -1,40 +1,94 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire refactor
-Date: Mon, 04 Sep 2023 22:08:27 +0000
-Message-ID: <253326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireplumber: use lib.meson* functions
+Date: Mon, 04 Sep 2023 22:08:28 +0000
+Message-ID: <253326.patch.4ff305a14882@nixpkgs.nixlore.dev>
+In-Reply-To: <253326@nixpkgs.nixlore.dev>
+References: <253326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253326/commits/4ff305a14882aa2aa42821fd2cbe1f6b7fd169bc
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Use `lib.meson*` functions instead of custom code.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253326
-base-commit: 56c409f4a91e83b02f07fc5ba56f274bb4358485
+ .../libraries/pipewire/wireplumber.nix        | 42 +++++++++----------
+ 1 file changed, 20 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
+index 4e249459d7aec..2fbbb2a1c01c5 100644
+--- a/pkgs/development/libraries/pipewire/wireplumber.nix
++++ b/pkgs/development/libraries/pipewire/wireplumber.nix
+@@ -2,28 +2,26 @@
+ , stdenv
+ , fetchFromGitLab
+ , nix-update-script
+-, # base build deps
+-  meson
++# base build deps
++, meson
+ , pkg-config
+ , ninja
+-, # docs build deps
+-  python3
++# docs build deps
++, python3
+ , doxygen
+ , graphviz
+-, # GI build deps
+-  gobject-introspection
+-, # runtime deps
+-  glib
++# GI build deps
++, gobject-introspection
++# runtime deps
++, glib
+ , systemd
+ , lua5_4
+ , pipewire
+-, # options
+-  enableDocs ? true
++# options
++, enableDocs ? true
+ , enableGI ? true
+ }:
+-let
+-  mesonEnableFeature = b: if b then "enabled" else "disabled";
+-in
++
+ stdenv.mkDerivation rec {
+   pname = "wireplumber";
+   version = "0.4.14";
+@@ -49,8 +47,8 @@ stdenv.mkDerivation rec {
+   ] ++ lib.optionals (enableDocs || enableGI) [
+     doxygen
+     (python3.pythonForBuild.withPackages (ps: with ps;
+-    lib.optionals enableDocs [ sphinx sphinx-rtd-theme breathe ] ++
+-      lib.optionals enableGI [ lxml ]
++      lib.optionals enableDocs [ sphinx sphinx-rtd-theme breathe ]
++      ++ lib.optionals enableGI [ lxml ]
+     ))
+   ];
+ 
+@@ -62,13 +60,13 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   mesonFlags = [
+-    "-Dsystem-lua=true"
+-    "-Delogind=disabled"
+-    "-Ddoc=${mesonEnableFeature enableDocs}"
+-    "-Dintrospection=${mesonEnableFeature enableGI}"
+-    "-Dsystemd-system-service=true"
+-    "-Dsystemd-system-unit-dir=${placeholder "out"}/lib/systemd/system"
+-    "-Dsysconfdir=/etc"
++    (lib.mesonBool "system-lua" true)
++    (lib.mesonEnable "elogind" false)
++    (lib.mesonEnable "doc" enableDocs)
++    (lib.mesonEnable "introspection" enableGI)
++    (lib.mesonBool "systemd-system-service" true)
++    (lib.mesonOption "systemd-system-unit-dir" "${placeholder "out"}/lib/systemd/system")
++    (lib.mesonOption "sysconfdir" "/etc")
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
