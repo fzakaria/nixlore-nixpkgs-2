@@ -1,15 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildNpmPackage fails to build pdfkit
-Date: Sun, 03 Sep 2023 20:07:05 +0000
-Message-ID: <244285.closed.1693771625@nixpkgs.nixlore.dev>
-In-Reply-To: <244285@nixpkgs.nixlore.dev>
-References: <244285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxd: Add VM image and server support for QEMU VMs
+Date: Mon, 04 Sep 2023 00:07:16 +0000
+Message-ID: <244093.rc1314339035@nixpkgs.nixlore.dev>
+In-Reply-To: <244093.rc1314090321@nixpkgs.nixlore.dev>
+References: <244093@nixpkgs.nixlore.dev> <244093.rc1314090321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/244285
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/244093#discussion_r1314339035
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
+> @@ -0,0 +1,95 @@
+> +# Edit this configuration file to define what should be installed on
+> +# your system.  Help is available in the configuration.nix(5) man page
+> +# and in the NixOS manual (accessible by running ‘nixos-help’).
+
+Yep, I've stripped the bulk of the comments from the two image inner files.
