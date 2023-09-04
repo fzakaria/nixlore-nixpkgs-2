@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fastrlock: 0.8.1 -> 0.8.2
-Date: Mon, 04 Sep 2023 09:44:38 +0000
-Message-ID: <253240.patch.41408ef86178@nixpkgs.nixlore.dev>
-In-Reply-To: <253240@nixpkgs.nixlore.dev>
-References: <253240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.resolvelib: 0.5.5 -> 1.0.1
+Date: Mon, 04 Sep 2023 09:46:21 +0000
+Message-ID: <253239.c1704954143@nixpkgs.nixlore.dev>
+In-Reply-To: <253239@nixpkgs.nixlore.dev>
+References: <253239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253240/commits/41408ef861782d35cb937d081181f86fe3ec8126
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253239#issuecomment-1704954143
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastrlock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 253239` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/fastrlock/default.nix b/pkgs/development/python-modules/fastrlock/default.nix
-index 98a36d2953d45..26da544933d0f 100644
---- a/pkgs/development/python-modules/fastrlock/default.nix
-+++ b/pkgs/development/python-modules/fastrlock/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastrlock";
--  version = "0.8.1";
-+  version = "0.8.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "scoder";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KYJd1wGJo+z34cY0YfsRbpC9IsQY/VJqycGpMmLmaVk=";
-+    hash = "sha256-2h+rhP/EVMG3IkJVkE74p4GeBTwV3BS7fUkKpwedr2k=";
-   };
- 
-   nativeBuildInputs = [
+  48 packages built:
+
+- ansible (python310Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible.dist (python310Packages.ansible-core.dist)
+- ansible_2_13
+- ansible_2_13.dist
+- ansible_2_14
+- ansible_2_14.dist
+- kargo
+- kargo.dist
+- molecule (python310Packages.molecule)
+- molecule.dist (python310Packages.molecule.dist)
+- pdm
+- pdm.dist
+- python310Packages.ansible-compat
+- python310Packages.ansible-compat.dist
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.ansible-runner
+- python310Packages.ansible-runner.dist
+- python310Packages.ansible-vault-rw
+- python310Packages.ansible-vault-rw.dist
+- python310Packages.pytest-ansible
+- python310Packages.pytest-ansible.dist
+- python310Packages.pytest-testinfra
+- python310Packages.pytest-testinfra.dist
+- python310Packages.resolvelib
+- python310Packages.resolvelib.dist
+- python311Packages.ansible-compat
+- python311Packages.ansible-compat.dist
+- python311Packages.ansible-core
+- python311Packages.ansible-core.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.ansible-runner
+- python311Packages.ansible-runner.dist
+- python311Packages.ansible-vault-rw
+- python311Packages.ansible-vault-rw.dist
+- python311Packages.molecule
+- python311Packages.molecule.dist
+- python311Packages.pytest-ansible
+- python311Packages.pytest-ansible.dist
+- python311Packages.pytest-testinfra
+- python311Packages.pytest-testinfra.dist
+- python311Packages.resolvelib
+- python311Packages.resolvelib.dist
