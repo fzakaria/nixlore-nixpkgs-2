@@ -1,17 +1,27 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sudo-rs: init at 0.2.0
-Date: Mon, 04 Sep 2023 20:51:48 +0000
-Message-ID: <252418.c1705691748@nixpkgs.nixlore.dev>
-In-Reply-To: <252418@nixpkgs.nixlore.dev>
-References: <252418@nixpkgs.nixlore.dev>
+Date: Mon, 04 Sep 2023 20:55:42 +0000
+Message-ID: <252418.rc1315197422@nixpkgs.nixlore.dev>
+In-Reply-To: <252418.rc1313659827@nixpkgs.nixlore.dev>
+References: <252418@nixpkgs.nixlore.dev> <252418.rc1313659827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418#issuecomment-1705691748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418#discussion_r1315197422
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any update on this?
+> diff --git a/pkgs/tools/security/sudo-rs/default.nix b/pkgs/tools/security/sudo-rs/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +, rustPlatform
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "sudo-rs";
+> +  version = "0.2.0";
+> +
+> +  src = fetchCrate {
 
-@Nyabinary Your enthusiasm is noted, but it's rather exhausting to be repeatedly asked the same questions, or asked whether there's been change only 2 days after receiving a review... when I may do other things with my weekend.
+Done
