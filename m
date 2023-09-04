@@ -1,67 +1,83 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] zxing-cpp: 1.4.0 -> 2.1.0
-Date: Mon, 04 Sep 2023 05:13:59 +0000
-Message-ID: <253225.patch.1769609dc0f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] zxing-cpp: refactor
+Date: Mon, 04 Sep 2023 05:14:00 +0000
+Message-ID: <253225.patch.19a58cefaac2@nixpkgs.nixlore.dev>
 In-Reply-To: <253225@nixpkgs.nixlore.dev>
 References: <253225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/1769609dc0f5bb4bab18d2245e28b052f66b7a71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/19a58cefaac2aacb877f08741c326be124e2c4c7
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+- Use rec-less, overlay-style overridable recursive attributes (in effect since
+https://github.com/NixOS/nixpkgs/pull/119942)
+- Add passthru.updateScript
+- Remove nested with under meta.
 ---
- .../libraries/zxing-cpp/default.nix           | 21 +++++--------------
- 1 file changed, 5 insertions(+), 16 deletions(-)
+ .../libraries/zxing-cpp/default.nix           | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/libraries/zxing-cpp/default.nix b/pkgs/development/libraries/zxing-cpp/default.nix
-index bcddfa96552f7..40ea9cb84a976 100644
+index 40ea9cb84a976..9cd78b7b56a18 100644
 --- a/pkgs/development/libraries/zxing-cpp/default.nix
 +++ b/pkgs/development/libraries/zxing-cpp/default.nix
-@@ -8,13 +8,13 @@
+@@ -1,19 +1,20 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, pkg-config
+ , cmake
++, pkg-config
+ , python3
++, gitUpdater
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "zxing-cpp";
--  version = "1.4.0";
-+  version = "2.1.0";
+   version = "2.1.0";
  
    src = fetchFromGitHub {
--    owner = "nu-book";
--    repo = pname;
-+    owner = "zxing-cpp";
-+    repo = "zxing-cpp";
-     rev = "v${version}";
--    hash = "sha256-MTu8tvJXpo6+Z0aSIZ27nmerNtNBOwnL/jDkGedIiM8=";
-+    hash = "sha256-B/jGsHImRfj0iEio2b6R6laWBI1LL3OI407O7sren8s=";
+     owner = "zxing-cpp";
+     repo = "zxing-cpp";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-B/jGsHImRfj0iEio2b6R6laWBI1LL3OI407O7sren8s=";
    };
  
-   nativeBuildInputs = [
-@@ -27,23 +27,12 @@ stdenv.mkDerivation rec {
+@@ -27,11 +28,16 @@ stdenv.mkDerivation rec {
      "-DBUILD_BLACKBOX_TESTS=OFF"
    ];
  
--  # https://github.com/nu-book/zxing-cpp/issues/335
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace 'configure_file(zxing.pc.in' \
--                'include(GNUInstallDirs)
--                 configure_file(zxing.pc.in'
--    substituteInPlace zxing.pc.in \
--      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
--  '';
--
-   passthru.tests = {
-     inherit (python3.pkgs) zxing_cpp;
+-  passthru.tests = {
+-    inherit (python3.pkgs) zxing_cpp;
++  passthru = {
++    tests = {
++      inherit (python3.pkgs) zxing_cpp;
++    };
++    updateScript = gitUpdater {
++      rev-prefix = "v";
++    };
    };
  
-   meta = with lib; {
--    homepage = "https://github.com/nu-book/zxing-cpp";
-+    homepage = "https://github.com/zxing-cpp/zxing-cpp";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/zxing-cpp/zxing-cpp";
      description = "C++ port of zxing (a Java barcode image processing library)";
      longDescription = ''
-       ZXing-C++ ("zebra crossing") is an open-source, multi-format 1D/2D barcode
+@@ -43,8 +49,8 @@ stdenv.mkDerivation rec {
+       and performance. It can both read and write barcodes in a number of
+       formats.
+     '';
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; unix;
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ AndersonTorres lukegb ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})
