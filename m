@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teor2345" <teor2345@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giada: unstable-2021-09-24 -> unstable-2023-05-02
-Date: Tue, 29 Aug 2023 20:36:00 +0000
-Message-ID: <229986.closed.1693341360@nixpkgs.nixlore.dev>
-In-Reply-To: <229986@nixpkgs.nixlore.dev>
-References: <229986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: 5.4.2 -> 5.7.0
+Date: Mon, 04 Sep 2023 00:59:21 +0000
+Message-ID: <229810.c1704465006@nixpkgs.nixlore.dev>
+In-Reply-To: <229810@nixpkgs.nixlore.dev>
+References: <229810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229986
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229810#issuecomment-1704465006
+X-GitHub-Login: teor2345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This works for me on Linux x86_64.
