@@ -1,49 +1,24 @@
-From: "davidak" <git@davidak.de>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: 18.1.4 -> 18.5.1
-Date: Mon, 04 Sep 2023 07:40:48 +0000
-Message-ID: <253231.patch.79cfd230650b@nixpkgs.nixlore.dev>
-In-Reply-To: <253231@nixpkgs.nixlore.dev>
-References: <253231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
+Date: Mon, 04 Sep 2023 07:41:47 +0000
+Message-ID: <253218.rc1314553175@nixpkgs.nixlore.dev>
+In-Reply-To: <253218.r1608944308@nixpkgs.nixlore.dev>
+References: <253218@nixpkgs.nixlore.dev> <253218.r1608944308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253231/commits/79cfd230650b0f2393440ee9408a651384dee0e2
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1314553175
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/davinci-resolve/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
+> @@ -38,8 +38,8 @@ rec {
+>    src = fetchFromGitHub {
+>      owner = "PrismLauncher";
+>      repo = "PrismLauncher";
+> -    rev = version;
+> -    sha256 = "sha256-RArg60S91YKp1Mt97a5JNfBEOf2cmuX4pK3VAx2WfqM=";
+> +    rev = "caf925cbad6cbd2f09ec2e55526b072b7958c5d5";
 
-diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index 928be528ce4eb..76d1685e6bd12 100644
---- a/pkgs/applications/video/davinci-resolve/default.nix
-+++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -28,7 +28,7 @@ let
-   davinci = (
-     stdenv.mkDerivation rec {
-       pname = "davinci-resolve";
--      version = "18.1.4";
-+      version = "18.5.1";
- 
-       nativeBuildInputs = [
-         (appimage-run.override { buildFHSEnv = buildFHSEnvChroot; } )
-@@ -47,7 +47,7 @@ let
-         rec {
-           outputHashMode = "recursive";
-           outputHashAlgo = "sha256";
--          outputHash = "sha256-yUKT1x5LrzdGLDZjZDeTvNgRAzeR+rn18AGY5Mn+5As=";
-+          outputHash = "sha256-AZ869hA/WeCf3sxhdDOzD/q30P1NaD18TheBtS1ammQ=";
- 
-           impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
-@@ -57,7 +57,7 @@ let
-           SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
- 
-           # Get linux.downloadId from HTTP response on https://www.blackmagicdesign.com/products/davinciresolve
--          DOWNLOADID = "6449dc76e0b845bcb7399964b00a3ec4";
-+          DOWNLOADID = "defc1c6789b7475b9ee4a42daf9ba61d";
-           REFERID = "263d62f31cbb49e0868005059abcb0c9";
-           SITEURL = "https://www.blackmagicdesign.com/api/register/us/download/${DOWNLOADID}";
- 
+I don't think there is a need to bump to a development version. If users are interested in development versions, they should just use the flake `github:PrismLauncher/PrismLauncher#prismlauncher`
