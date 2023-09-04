@@ -1,15 +1,15 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace all uses of libappindicator with libayatana-appindicator
-Date: Wed, 17 May 2023 10:26:42 +0000
-Message-ID: <96420.c1551138922@nixpkgs.nixlore.dev>
-In-Reply-To: <96420@nixpkgs.nixlore.dev>
-References: <96420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix: build wkhtmltopdf with patched Qt4
+Date: Mon, 04 Sep 2023 16:52:45 +0000
+Message-ID: <96379.c1705535090@nixpkgs.nixlore.dev>
+In-Reply-To: <96379@nixpkgs.nixlore.dev>
+References: <96379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/96420#issuecomment-1551138922
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96379#issuecomment-1705535090
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still relevant. If I had seen this earlier, I would try libayatana-appindicator in https://github.com/NixOS/nixpkgs/pull/227210
+qt4 has been dropped https://github.com/NixOS/nixpkgs/pull/174634
