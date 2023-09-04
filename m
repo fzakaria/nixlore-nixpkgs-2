@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] imlib2: 1.11.1 -> 1.12.0
-Date: Mon, 04 Sep 2023 05:13:42 +0000
-Message-ID: <253225.patch.dfc00b41c6dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] kexec-tools: Use gccStdenv
+Date: Mon, 04 Sep 2023 05:13:43 +0000
+Message-ID: <253225.patch.3d68e13d7155@nixpkgs.nixlore.dev>
 In-Reply-To: <253225@nixpkgs.nixlore.dev>
 References: <253225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/dfc00b41c6ddaa64fb12f790ebb866fb752cc741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253225/commits/3d68e13d7155bd25b65c02c298166cfb773ce4ea
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/imlib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+openembedded may have a patch for clang but i do not think it is worth
+it to use it because using clangStdenv on linux is rare
 
-diff --git a/pkgs/development/libraries/imlib2/default.nix b/pkgs/development/libraries/imlib2/default.nix
-index 4f3c956a440dc..21a5fccac30a0 100644
---- a/pkgs/development/libraries/imlib2/default.nix
-+++ b/pkgs/development/libraries/imlib2/default.nix
-@@ -29,11 +29,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imlib2";
--  version = "1.11.1";
-+  version = "1.12.0";
+https://bugs.gentoo.org/732050
+
+`nix build --impure --expr 'with import ./. { config = { replaceStdenv = ({ pkgs }: pkgs.clangStdenv); }; }; kexec-tools'`
+---
+ pkgs/top-level/all-packages.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 702c9eec3909a..96cd86fd8482b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9705,7 +9705,17 @@ with pkgs;
  
-   src = fetchurl {
-     url = "mirror://sourceforge/enlightenment/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    hash = "sha256-9xK2u53K1G2Lj0rVJhDcu667TMgLX9EvkxJNOjgPpr8=";
-+    hash = "sha256-lf9dTMF92fk0wuetFRw2DzCIgKCnhJpspDt8e5pLshY=";
-   };
+   kestrel = callPackage ../tools/security/kestrel { };
  
-   buildInputs = [
+-  kexec-tools = callPackage ../os-specific/linux/kexec-tools { };
++  kexec-tools = callPackage ../os-specific/linux/kexec-tools {
++    # clangStdenv fails with
++    # purgatory/arch/i386/entry32-16.S:23:2: error: unknown directive
++    #  .arch i386
++    #  ^
++    # purgatory/arch/i386/entry32-16.S:115:11: error: unknown token in expression
++    #  ljmp %cs:*(realdest - entry16)
++    #           ^
++    # make: *** [Makefile:128: purgatory/arch/i386/entry32-16.o] Error 1
++    stdenv = gccStdenv;
++  };
+ 
+   keepkey_agent = with python3Packages; toPythonApplication keepkey_agent;
+ 
