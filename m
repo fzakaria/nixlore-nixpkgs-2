@@ -1,29 +1,26 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs.formats: Add libconfig format generator
-Date: Mon, 04 Sep 2023 19:11:31 +0000
-Message-ID: <246115.rc1315168140@nixpkgs.nixlore.dev>
-In-Reply-To: <246115.rc1314328637@nixpkgs.nixlore.dev>
-References: <246115@nixpkgs.nixlore.dev> <246115.rc1314328637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nhost: init at 1.5.2
+Date: Mon, 04 Sep 2023 23:30:33 +0000
+Message-ID: <246506.rc1315229987@nixpkgs.nixlore.dev>
+In-Reply-To: <246506.rc1280501423@nixpkgs.nixlore.dev>
+References: <246506@nixpkgs.nixlore.dev> <246506.rc1280501423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246115#discussion_r1315168140
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/246506#discussion_r1315229987
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/libconfig/test/comprehensive.nix b/pkgs/pkgs-lib/formats/libconfig/test/comprehensive.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +        (libconfig.lib.mkHex "0x1FC3")
-> +        (libconfig.lib.mkOctal "0027")
-> +        (libconfig.lib.mkFloat "1.2E-32")
-> +      ];
-> +    };
-> +  };
-> +in
-> +  libconfig.generate "libconfig-test.cfg" expression
+> diff --git a/pkgs/development/web/nhost/default.nix b/pkgs/development/web/nhost/default.nix
+> @@ -0,0 +1,29 @@
+> +{ buildGoModule
+> +, fetchFromGitHub
+> +, lib
+> +}:
 
-Ah, fair (though I think it's still overkill either way)
+> Removing the first element produces a diff in two elements:
 
- +1 for `equalContents`
+`lib` and `stdenv` were always the first elements. Then, at least in Nixpkgs, this particular case never happens.
+
+And I believe this is too ugly and injustifiable for the input attrset.
