@@ -1,27 +1,29 @@
-From: "hbjydev" <hbjydev@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ticktick: init at 1.0.80
-Date: Mon, 04 Sep 2023 10:36:54 +0000
-Message-ID: <253113.rc1314755827@nixpkgs.nixlore.dev>
-In-Reply-To: <253113.rc1314317928@nixpkgs.nixlore.dev>
-References: <253113@nixpkgs.nixlore.dev> <253113.rc1314317928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gcsa: init at 2.1.0
+Date: Mon, 04 Sep 2023 10:38:03 +0000
+Message-ID: <253242.rc1314756783@nixpkgs.nixlore.dev>
+In-Reply-To: <253242.patch.3774c19728cc@nixpkgs.nixlore.dev>
+References: <253242@nixpkgs.nixlore.dev> <253242.patch.3774c19728cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253113#discussion_r1314755827
-X-GitHub-Login: hbjydev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253242#discussion_r1314756783
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/ticktick/default.nix b/pkgs/applications/office/ticktick/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/development/python-modules/gcsa/default.nix b/pkgs/development/python-modules/gcsa/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
 > +}:
-> +stdenv.mkDerivation (final: {
-> +  pname = "ticktick";
-> +  version = "1.0.80";
 > +
-> +  src = fetchurl {
-> +    url = "https://d2atcrkye2ik4e.cloudfront.net/download/linux/linux_deb_x64/${final.pname}-${final.version}-amd64.deb";
-> +    sha256 = "1iyxn9rdv6p8d36swqpxb346arblk00yhv9z2qf6i6r2a4sbrbqh";
+> +buildPythonPackage rec {
+> +  pname = "gcsa";
+> +  version = "2.1.0";
+> +  format = "setuptools";
+> +
+> +   disable = pythonOlder "3.6";
 
-Would that be `hash = "sha256:1iyxn9rdv6p8d36swqpxb346arblk00yhv9z2qf6i6r2a4sbrbqh"`?
+```suggestion
+  disable = pythonOlder "3.6";
+```
