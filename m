@@ -1,17 +1,49 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken package `spago`
-Date: Mon, 04 Sep 2023 03:46:55 +0000
-Message-ID: <253198.c1704568919@nixpkgs.nixlore.dev>
-In-Reply-To: <253198@nixpkgs.nixlore.dev>
-References: <253198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openai: 0.27.9 -> 0.28.0
+Date: Mon, 04 Sep 2023 03:47:29 +0000
+Message-ID: <253110.c1704569213@nixpkgs.nixlore.dev>
+In-Reply-To: <253110@nixpkgs.nixlore.dev>
+References: <253110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253198#issuecomment-1704568919
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253110#issuecomment-1704569213
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed for FSNotify 4 here: https://github.com/purescript/spago/pull/989
+Result of `nixpkgs-review pr 253110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If/when that is merged, I will update https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/tools/purescript/spago/spago.nix#L16
+  8 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- openai-full
+- openai-full.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+
+  20 packages built:
+
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- home-assistant-component-tests.openai_conversation
+- imaginer
+- khoj
+- khoj.dist
+- openai (python310Packages.openai)
+- openai.dist (python310Packages.openai.dist)
+- python310Packages.guidance
+- python310Packages.guidance.dist
+- python310Packages.minichain
+- python310Packages.minichain.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.openai
+- python311Packages.openai.dist
+- shell-genie
+- shell-genie.dist
