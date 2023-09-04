@@ -1,15 +1,34 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "Lord-Valen" <Lord-Valen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS boots to tty1 instead of graphical session
-Date: Mon, 04 Sep 2023 17:43:07 +0000
-Message-ID: <251974.c1705573906@nixpkgs.nixlore.dev>
-In-Reply-To: <251974@nixpkgs.nixlore.dev>
-References: <251974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tau-hydrogen: init at 1.0.11
+Date: Mon, 04 Sep 2023 17:47:39 +0000
+Message-ID: <251846.rc1315141203@nixpkgs.nixlore.dev>
+In-Reply-To: <251846.patch.ef8ed516be80@nixpkgs.nixlore.dev>
+References: <251846@nixpkgs.nixlore.dev> <251846.patch.ef8ed516be80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251974#issuecomment-1705573906
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251846#discussion_r1315141203
+X-GitHub-Login: Lord-Valen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce the starting on the wrong tty, with the default x11 greeter only, but the switching still works (albeit quite slowly, it takes almost 10 seconds sometimes). It seems there is an upstream issue about the wrong tty issue too: https://github.com/sddm/sddm/issues/1650. Could you also try the x11-user greeter (`services.xserver.displayManager.sddm.settings.General.DisplayServer = "x11-user"`) and report whether that works? It seems to be unaffected by the tty issue on my system.
+> diff --git a/pkgs/data/icons/tau-hydrogen/default.nix b/pkgs/data/icons/tau-hydrogen/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  version = "1.0.11";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tau-OS";
+> +    repo = finalAttrs.pname;
+> +    rev = finalAttrs.version;
+> +    sha256 = "sha256-ECrRWWS/Am0lfCIJw/BVZg53oLw79Im8d8KgAYxE+pw=";
+> +  };
+
+```suggestion
+  src = fetchFromGitHub {
+    owner = "tau-OS";
+    repo = "tau-hydrogen";
+    rev = finalAttrs.version;
+    hash = "sha256-ECrRWWS/Am0lfCIJw/BVZg53oLw79Im8d8KgAYxE+pw=";
+  };
+```
