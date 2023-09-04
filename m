@@ -1,40 +1,36 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] herbstluftwm: fix tests with recent X versions
-Date: Mon, 04 Sep 2023 14:32:33 +0000
-Message-ID: <253271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] herbstluftwm: fix tests with recent X versions
+Date: Mon, 04 Sep 2023 14:32:34 +0000
+Message-ID: <253271.patch.fd80879e01fa@nixpkgs.nixlore.dev>
+In-Reply-To: <253271@nixpkgs.nixlore.dev>
+References: <253271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253271/commits/fd80879e01fa8dc9ef4cc342d6ebea1dc61d7fd8
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This cherry-picks a fix that makes the test-suite run through with recent X versions. See https://github.com/herbstluftwm/herbstluftwm/issues/1560 for context. Credit to @ThibautMarty.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253271
-base-commit: 8c603d5a8c9479177c8dd0993e9884eb9cf88ec0
+ pkgs/applications/window-managers/herbstluftwm/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/window-managers/herbstluftwm/default.nix b/pkgs/applications/window-managers/herbstluftwm/default.nix
+index 7bfe0f992746f..e7cde84375ec8 100644
+--- a/pkgs/applications/window-managers/herbstluftwm/default.nix
++++ b/pkgs/applications/window-managers/herbstluftwm/default.nix
+@@ -51,6 +51,13 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/herbstluftwm/herbstluftwm/commit/8678168c7a3307b1271e94974e062799e745ab40.patch";
+       hash = "sha256-uI6ErfDitT2Tw0txx4lMSBn/jjiiyL4Qw6AJa/CTh1E=";
+     })
++    # Fix tests with recent Xorg, can be removed with the next release (<0.9.5)
++    # Details here: https://github.com/herbstluftwm/herbstluftwm/issues/1560
++    (fetchpatch {
++      url = "https://github.com/herbstluftwm/herbstluftwm/commit/1a6e8ee24eac671569f54bfec22ab47ff285a52c.patch";
++      hash = "sha256-srulWJQ9zTR4Kdxo40AdHND4nexDe2PDSR69yWsOpVA=";
++    })
++
+   ];
+ 
+   postPatch = ''
