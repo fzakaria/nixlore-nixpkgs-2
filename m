@@ -1,26 +1,29 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] LuaJIT: 2.0.5-2022-09-13, 2.1.0-2022-10-04 -> 2.0.1693340858, 2.1.1693350652
-Date: Mon, 04 Sep 2023 06:21:49 +0000
-Message-ID: <252900.rc1314481949@nixpkgs.nixlore.dev>
-In-Reply-To: <252900.rc1314165876@nixpkgs.nixlore.dev>
-References: <252900@nixpkgs.nixlore.dev> <252900.rc1314165876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dungeondraft: init at 1.1.0.6
+Date: Mon, 04 Sep 2023 06:44:14 +0000
+Message-ID: <253034.rc1314499145@nixpkgs.nixlore.dev>
+In-Reply-To: <253034.rc1314399521@nixpkgs.nixlore.dev>
+References: <253034@nixpkgs.nixlore.dev> <253034.rc1314399521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252900#discussion_r1314481949
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253034#discussion_r1314499145
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-> @@ -1,13 +1,13 @@
->  { self, callPackage, fetchFromGitHub, lib, passthruFun }:
->  
-> -callPackage ./default.nix {
-> -  version = "2.0.5-2022-09-13";
-> +callPackage ./default.nix rec {
-> +  version = "2.0.${lib.fileContents ${src}/.relver}";
+> diff --git a/pkgs/applications/graphics/dungeondraft/default.nix b/pkgs/applications/graphics/dungeondraft/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +, dpkg
+> +, xorg
+> +, libGL
+> +, udev
+> +, pulseaudio
+> +, libkrb5
+> +, zlib
+> +}:
 
-Sorry about that, looks like I haven't pushed all the changes.
+that has recently been changed
 
-Ok, I don't have better any idea than hard-coding git commit timestamp.
+  * #247424
