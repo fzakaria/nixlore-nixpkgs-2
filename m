@@ -1,57 +1,55 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] contour: Provide terminfo in separate output
-Date: Mon, 04 Sep 2023 23:10:37 +0000
-Message-ID: <253334.patch.91b8537619df@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] st: Provide terminfo in separate output
+Date: Mon, 04 Sep 2023 23:10:38 +0000
+Message-ID: <253334.patch.a4116e928920@nixpkgs.nixlore.dev>
 In-Reply-To: <253334@nixpkgs.nixlore.dev>
 References: <253334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253334/commits/91b8537619df82351e1c6c5a15b0132e46ae6b2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253334/commits/a4116e92892034e2f25036e9033d0f06fbf5b3b1
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/terminfo.nix                        | 1 +
- pkgs/applications/terminal-emulators/contour/default.nix | 8 ++++++++
- 2 files changed, 9 insertions(+)
+ nixos/modules/config/terminfo.nix                   | 1 +
+ pkgs/applications/terminal-emulators/st/default.nix | 6 +++++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
-index c0620c347f661..f795cc4c423c1 100644
+index f795cc4c423c1..f9a2ae6eec421 100644
 --- a/nixos/modules/config/terminfo.nix
 +++ b/nixos/modules/config/terminfo.nix
-@@ -22,6 +22,7 @@ with lib;
-     #  pkgs)
-     environment.systemPackages = mkIf config.environment.enableAllTerminfo (map (x: x.terminfo) (with pkgs; [
-       alacritty
-+      contour
-       foot
-       kitty
-       mtm
-diff --git a/pkgs/applications/terminal-emulators/contour/default.nix b/pkgs/applications/terminal-emulators/contour/default.nix
-index c1eba0e3fe456..9c44946f38269 100644
---- a/pkgs/applications/terminal-emulators/contour/default.nix
-+++ b/pkgs/applications/terminal-emulators/contour/default.nix
-@@ -47,6 +47,8 @@ mkDerivation rec {
-     sha256 = "sha256-TpxVC0GFZD3jGISnDWHKEetgVVpznm5k/Vc2dwVfSG4=";
+@@ -29,6 +29,7 @@ with lib;
+       rio
+       rxvt-unicode-unwrapped
+       rxvt-unicode-unwrapped-emoji
++      st
+       termite
+       tmux
+       wezterm
+diff --git a/pkgs/applications/terminal-emulators/st/default.nix b/pkgs/applications/terminal-emulators/st/default.nix
+index da48550877c7d..9856d1428f971 100644
+--- a/pkgs/applications/terminal-emulators/st/default.nix
++++ b/pkgs/applications/terminal-emulators/st/default.nix
+@@ -23,6 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-82NZeZc06ueFvss3QGPwvoM88i+ItPFpzSUbmTJOCOc=";
    };
  
 +  outputs = [ "out" "terminfo" ];
 +
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -86,6 +88,12 @@ mkDerivation rec {
-     sed -i '/fixup_bundle/d' src/contour/CMakeLists.txt
+   inherit patches;
+ 
+   configFile = lib.optionalString (conf != null)
+@@ -51,7 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ extraLibs;
+ 
+   preInstall = ''
+-    export TERMINFO=$out/share/terminfo
++    export TERMINFO=$terminfo/share/terminfo
++    mkdir -p $TERMINFO $out/nix-support
++    echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
    '';
  
-+  postInstall = ''
-+    mkdir -p $out/nix-support $terminfo/share
-+    mv $out/share/terminfo $terminfo/share/
-+    echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
-+  '';
-+
-   passthru.tests.test = nixosTests.terminal-emulators.contour;
- 
-   meta = with lib; {
+   installFlags = [ "PREFIX=$(out)" ];
