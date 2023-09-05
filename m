@@ -1,42 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maturin: 1.2.2 -> 1.2.3
-Date: Tue, 05 Sep 2023 23:24:57 +0000
-Message-ID: <253540.patch.db8f2d6e5830@nixpkgs.nixlore.dev>
-In-Reply-To: <253540@nixpkgs.nixlore.dev>
-References: <253540@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Nextcloud Talk Desktop
+Date: Tue, 05 Sep 2023 23:29:18 +0000
+Message-ID: <253243.c1707438202@nixpkgs.nixlore.dev>
+In-Reply-To: <253243@nixpkgs.nixlore.dev>
+References: <253243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253540/commits/db8f2d6e5830630f9600e7bb9b904c2ad943bb7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253243#issuecomment-1707438202
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/maturin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I've gotten this most the way there however am now just getting a core dump. If anyone else wants to champion this. My current derivation looks like:
 
-diff --git a/pkgs/development/tools/rust/maturin/default.nix b/pkgs/development/tools/rust/maturin/default.nix
-index 8780b8892fa1f..4b66ecfa4674c 100644
---- a/pkgs/development/tools/rust/maturin/default.nix
-+++ b/pkgs/development/tools/rust/maturin/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maturin";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "PyO3";
-     repo = "maturin";
-     rev = "v${version}";
--    hash = "sha256-uaDTL6dfH+zqjMbLtgLaZRe91mDuyKA0afw+3LFF+1U=";
-+    hash = "sha256-hxtT5cL1PTXkTXGB0nVPhMI8Vlqrk4q2MHW0KGosFwc=";
-   };
- 
--  cargoHash = "sha256-DF8O3YrHr0tBStnmnUUUF4QaZcoXYCCweZoEig4etQA=";
-+  cargoHash = "sha256-IZWh/Bp9TdB+flc1PXVkwrIdOr83TFk6X6O5M0FVaO4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security libiconv ];
- 
+```
+{ lib
+, stdenv
+, fetchzip
+, autoPatchelfHook
+
+, nss
+, cairo
+, xorg
+, libxkbcommon
+, alsa-lib
+, at-spi2-core
+, mesa
+, pango
+, libdrm
+, vivaldi-ffmpeg-codecs
+, gtk3
+}:
+
+stdenv.mkDerivation rec {
+  pname = "talk-desktop";
+  version = "0.10.0";
+
+  src = fetchzip {
+    url = "https://github.com/nextcloud-releases/talk-desktop/releases/download/v${version}/Nextcloud.Talk-linux-x64-${version}.zip";
+    hash = "sha256-s4lvtNYtLGqfIrdHv/tJHXGXM6HUSKfMa9RzqElglBE=";
+    stripRoot = false;
+  };
+
+  nativeBuildInputs = [ autoPatchelfHook ];
+
+  buildInputs = [
+    nss cairo alsa-lib at-spi2-core pango libdrm libxkbcommon gtk3 vivaldi-ffmpeg-codecs mesa
+    (with xorg; [libX11 libXcomposite libXdamage libXrandr libXfixes libXcursor])
+  ];
+
+  preInstall = ''
+    mkdir -p $out/bin
+  '';
+
+  installPhase = ''
+    runHook preInstall
+
+    install -m755 Nextcloud\ Talk-linux-x64/Nextcloud\ Talk $out/bin/
+
+    runHook postInstall
+  '';
+
+  meta = with lib; {
+    description = "Nextcloud Talk Desktop Client Preview";
+    homepage = "https://github.com/nextcloud/talk-desktop";
+    changelog = "https://github.com/nextcloud/talk-desktop/blob/${version}/CHANGELOG.md";
+    license = licenses.agpl3Only;
+    maintainers = with maintainers; [ kashw2 ];
+  };
+}
+```
