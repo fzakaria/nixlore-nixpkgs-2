@@ -1,40 +1,43 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] perlPackages.{ArrayUtils,NetMPD}:init; clerk: unstable-2016-10-14 -> unstable-2023-01-14
-Date: Tue, 05 Sep 2023 15:45:16 +0000
-Message-ID: <253445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.ArrayUtils: init at 0.5
+Date: Tue, 05 Sep 2023 15:45:17 +0000
+Message-ID: <253445.patch.e77d9b7fbcc1@nixpkgs.nixlore.dev>
+In-Reply-To: <253445@nixpkgs.nixlore.dev>
+References: <253445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253445/commits/e77d9b7fbcc196a2525f6f2e728efc7d2f63b0f8
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/carnager/clerk
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253445
-base-commit: 2457551a54ffbd93b7d8f84af8b8fb3aac5cbdd5
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 534839e47b91f..c42e9dc912906 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -1052,6 +1052,20 @@ with self; {
+     };
+   };
+ 
++  ArrayUtils = buildPerlPackage {
++    pname = "ArrayUtils";
++    version = "0.5";
++    src = fetchurl {
++      url = "https://cpan.metacpan.org/authors/id/Z/ZM/ZMIJ/Array/Array-Utils-0.5.tar.gz";
++      hash = "sha256-id0bf82bQ3lJKjp3SW45/mzTebdz/QOmsWDdJu3mN3A=";
++    };
++    meta = {
++      description = "Small utils for array manipulation";
++      homepage = "https://metacpan.org/pod/Array::Utils";
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+   AsyncPing = buildPerlPackage {
+     pname = "AsyncPing";
+     version = "2016.1207";
