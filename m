@@ -1,102 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.tar:_2.2.2_=E2=86=92_2.5.1?=
+Subject: [PATCH 0/1] cargo-pgrx: 0.9.8 -> 0.10.0
 Date: Tue, 05 Sep 2023 19:56:21 +0000
-Message-ID: <253505.patch.90fcbd21f672@nixpkgs.nixlore.dev>
-In-Reply-To: <253505@nixpkgs.nixlore.dev>
-References: <253505@nixpkgs.nixlore.dev>
+Message-ID: <253506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253505/commits/90fcbd21f67203adeb676ea694696c1c115adc18
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253506
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/tar/default.nix | 10 ++--------
- pkgs/development/ocaml-modules/tar/unix.nix    |  6 +++++-
- pkgs/top-level/ocaml-packages.nix              |  4 +++-
- 3 files changed, 10 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/tar/default.nix b/pkgs/development/ocaml-modules/tar/default.nix
-index 031bd4d5b141e..3a21fd21a0c3f 100644
---- a/pkgs/development/ocaml-modules/tar/default.nix
-+++ b/pkgs/development/ocaml-modules/tar/default.nix
-@@ -2,20 +2,18 @@
- , fetchurl
- , buildDunePackage
- , camlp-streams
--, ppx_cstruct
- , cstruct
- , decompress
- }:
- 
- buildDunePackage rec {
-   pname = "tar";
--  version = "2.2.2";
-+  version = "2.5.1";
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-tar/releases/download/v${version}/tar-${version}.tbz";
--    hash = "sha256-Q+41LPFZFHi9sXKFV3F13FZZNO3KXRSElEmr+nH58Uw=";
-+    hash = "sha256-00QPSIZnoFvhZEnDcdEDJUqhE0uKLxNMM2pUE8aMPfQ=";
-   };
- 
--  duneVersion = "3";
-   minimalOCamlVersion = "4.08";
- 
-   propagatedBuildInputs = [
-@@ -24,10 +22,6 @@ buildDunePackage rec {
-     decompress
-   ];
- 
--  buildInputs = [
--    ppx_cstruct
--  ];
--
-   doCheck = true;
- 
-   meta = {
-diff --git a/pkgs/development/ocaml-modules/tar/unix.nix b/pkgs/development/ocaml-modules/tar/unix.nix
-index 9426a6aaf10f0..92b5a9237f5de 100644
---- a/pkgs/development/ocaml-modules/tar/unix.nix
-+++ b/pkgs/development/ocaml-modules/tar/unix.nix
-@@ -3,12 +3,12 @@
- , tar
- , cstruct-lwt
- , lwt
-+, git
- }:
- 
- buildDunePackage rec {
-   pname = "tar-unix";
-   inherit (tar) version src doCheck;
--  duneVersion = "3";
- 
-   propagatedBuildInputs = [
-     tar
-@@ -16,6 +16,10 @@ buildDunePackage rec {
-     lwt
-   ];
- 
-+  nativeCheckInputs = [
-+    git
-+  ];
-+
-   meta = tar.meta // {
-     description = "Decode and encode tar format files from Unix";
-   };
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 64e3e12d7dba6..85bf5a0f81601 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1693,7 +1693,9 @@ let
- 
-     tar = callPackage ../development/ocaml-modules/tar { };
- 
--    tar-unix = callPackage ../development/ocaml-modules/tar/unix.nix { };
-+    tar-unix = callPackage ../development/ocaml-modules/tar/unix.nix {
-+      inherit (pkgs) git;
-+    };
- 
-     tcpip = callPackage ../development/ocaml-modules/tcpip { };
- 
+an update that went through 4 rounds of beta.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253506
+base-commit: 2c9e9de1fe101944a20a5c1ac4e7a9ad8c8f8b6f
