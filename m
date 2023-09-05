@@ -1,41 +1,42 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] net-snmp: update musl patches from alpine
-Date: Tue, 05 Sep 2023 17:18:24 +0000
-Message-ID: <253475.patch.369038b11dc2@nixpkgs.nixlore.dev>
-In-Reply-To: <253475@nixpkgs.nixlore.dev>
-References: <253475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-codspeed: 2.1.0 -> 2.2.0
+Date: Tue, 05 Sep 2023 17:18:25 +0000
+Message-ID: <253476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253475/commits/369038b11dc26b3425610107370e7f3cda0e5576
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253476
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use fetchurl instead of fetchpatch, since the files are static.
-The hashes of the existing patches are verified to be the same.
----
- pkgs/servers/monitoring/net-snmp/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Diff: https://github.com/CodSpeedHQ/codspeed-rust/compare/v2.1.0...v2.2.0
 
-diff --git a/pkgs/servers/monitoring/net-snmp/default.nix b/pkgs/servers/monitoring/net-snmp/default.nix
-index b7d59e0079278..638d7fad330ca 100644
---- a/pkgs/servers/monitoring/net-snmp/default.nix
-+++ b/pkgs/servers/monitoring/net-snmp/default.nix
-@@ -18,13 +18,14 @@ in stdenv.mkDerivation rec {
-   };
- 
-   patches =
--    let fetchAlpinePatch = name: sha256: fetchpatch {
--      url = "https://git.alpinelinux.org/aports/plain/main/net-snmp/${name}?id=f25d3fb08341b60b6ccef424399f060dfcf3f1a5";
-+    let fetchAlpinePatch = name: sha256: fetchurl {
-+      url = "https://git.alpinelinux.org/aports/plain/main/net-snmp/${name}?id=ebb21045c31f4d5993238bcdb654f21d8faf8123";
-       inherit name sha256;
-     };
-   in [
-     (fetchAlpinePatch "fix-includes.patch" "0zpkbb6k366qpq4dax5wknwprhwnhighcp402mlm7950d39zfa3m")
-     (fetchAlpinePatch "netsnmp-swinst-crash.patch" "0gh164wy6zfiwiszh58fsvr25k0ns14r3099664qykgpmickkqid")
-+    (fetchAlpinePatch "fix-fd_mask.patch" "/i9ve61HjDzqZt+u1wajNtSQoizl+KePvhcAt24HKd0=")
-   ];
- 
-   outputs = [ "bin" "out" "dev" "lib" ];
+Changelog: https://github.com/CodSpeedHQ/codspeed-rust/releases/tag/v2.2.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253476
+base-commit: 410b1ef7b3866fffd8169f3c4d2823c05a25b6b1
