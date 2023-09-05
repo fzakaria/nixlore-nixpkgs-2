@@ -1,31 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sssnake: init at 0.3.2
-Date: Tue, 05 Sep 2023 18:21:37 +0000
-Message-ID: <253441.rc1316245400@nixpkgs.nixlore.dev>
-In-Reply-To: <253441.patch.ccc5e0cc3ded@nixpkgs.nixlore.dev>
-References: <253441@nixpkgs.nixlore.dev> <253441.patch.ccc5e0cc3ded@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asciiquarium-transparent: init at unstable-2023-02-19
+Date: Tue, 05 Sep 2023 18:22:56 +0000
+Message-ID: <253439.rc1316247699@nixpkgs.nixlore.dev>
+In-Reply-To: <253439.patch.5b37c583a2f1@nixpkgs.nixlore.dev>
+References: <253439@nixpkgs.nixlore.dev> <253439.patch.5b37c583a2f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253441#discussion_r1316245400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253439#discussion_r1316247699
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sssnake/package.nix b/pkgs/by-name/ss/sssnake/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  version = "0.3.2";
-> +  src = fetchFromGitHub {
-> +    owner = "angeljumbo";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-zkErOV6Az0kJdwyXzMCnVW1997zpAB79TBvf/41Igic=";
-> +  };
-> +  nativeBuildInputs = [ncurses];
+> diff --git a/pkgs/by-name/as/asciiquarium-transparent/package.nix b/pkgs/by-name/as/asciiquarium-transparent/package.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +  perlPackages,
+> +  ...
 
 ```suggestion
-  buildInputs = [ncurses];
 ```
-
-Found this with `strictDeps = true;`.
