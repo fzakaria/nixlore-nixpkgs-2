@@ -1,25 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sssnake: init at 0.3.2
-Date: Tue, 05 Sep 2023 18:17:58 +0000
-Message-ID: <253441.rc1316242165@nixpkgs.nixlore.dev>
-In-Reply-To: <253441.patch.ccc5e0cc3ded@nixpkgs.nixlore.dev>
-References: <253441@nixpkgs.nixlore.dev> <253441.patch.ccc5e0cc3ded@nixpkgs.nixlore.dev>
+Subject: Re: Terraform >= 1.6.0 has a new unfree license and should have metadata updated to reflect this
+Date: Tue, 05 Sep 2023 18:18:35 +0000
+Message-ID: <253470.c1707098715@nixpkgs.nixlore.dev>
+In-Reply-To: <253470@nixpkgs.nixlore.dev>
+References: <253470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253441#discussion_r1316242165
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253470#issuecomment-1707098715
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sssnake/package.nix b/pkgs/by-name/ss/sssnake/package.nix
-> @@ -0,0 +1,30 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  ncurses,
-> +  ...
+terraform 1.5.6 still seems to have MPL 2.0
+https://github.com/hashicorp/terraform/blob/v1.5.6/LICENSE
 
-```suggestion
-```
+The license change happened in https://github.com/hashicorp/terraform/commit/b145fbcaadf0fa7d0e7040eac641d9aef2a26433 which is first tagged in [v1.6.0-alpha20230816](https://github.com/hashicorp/terraform/releases/tag/v1.6.0-alpha20230816) and not yet in a stable release.
