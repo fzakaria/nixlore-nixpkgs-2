@@ -1,41 +1,19 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.1.6 -> 4.1.7
-Date: Tue, 05 Sep 2023 20:46:32 +0000
-Message-ID: <253512.patch.fbd2c21ff03b@nixpkgs.nixlore.dev>
-In-Reply-To: <253512@nixpkgs.nixlore.dev>
-References: <253512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustypaste-cli: 0.7.0 -> 0.8.0
+Date: Tue, 05 Sep 2023 20:46:47 +0000
+Message-ID: <253483.c1707289471@nixpkgs.nixlore.dev>
+In-Reply-To: <253483@nixpkgs.nixlore.dev>
+References: <253483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253512/commits/fbd2c21ff03b75ff828c3caffa15d0fe73b46fcd
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253483#issuecomment-1707289471
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mastodon/source.nix  | 4 ++--
- pkgs/servers/mastodon/version.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 253483` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/mastodon/source.nix b/pkgs/servers/mastodon/source.nix
-index 4456dff25bbe4..e0920eadf5f22 100644
---- a/pkgs/servers/mastodon/source.nix
-+++ b/pkgs/servers/mastodon/source.nix
-@@ -3,8 +3,8 @@
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
--    rev = "v4.1.6";
--    hash = "sha256-UjTN9vEuZX9tDeHnW41TEZtnchNu2IOleHPisrv18Qk=";
-+    rev = "v4.1.7";
-+    hash = "sha256-afGv7/Cl7bxbHvLXrtpZPlG4oJeL7LgQQKXBBt3LRSo=";
-   };
- in applyPatches {
-   inherit src;
-diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
-index 9b1e0114f7eda..2d0483ea06a4b 100644
---- a/pkgs/servers/mastodon/version.nix
-+++ b/pkgs/servers/mastodon/version.nix
-@@ -1 +1 @@
--"4.1.6"
-+"4.1.7"
+  1 package built:
+
+- rustypaste-cli
