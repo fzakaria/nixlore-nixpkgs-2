@@ -1,15 +1,18 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cm256cc: pull fix pending upstream inclusion for gcc-13
-Date: Mon, 04 Sep 2023 21:27:46 +0000
-Message-ID: <250337.merged.1693862866@nixpkgs.nixlore.dev>
-In-Reply-To: <250337@nixpkgs.nixlore.dev>
-References: <250337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: disable redundant scheduler
+Date: Tue, 05 Sep 2023 00:46:42 +0000
+Message-ID: <250308.c1705801751@nixpkgs.nixlore.dev>
+In-Reply-To: <250308@nixpkgs.nixlore.dev>
+References: <250308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250337
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250308#issuecomment-1705801751
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 744af75424da7f145369d4808bd4f6589997d88f.
+The same person did claim that this should not be necessary anymore: https://github.com/openzfs/zfs/pull/9609#issuecomment-557325590
+> These days deadline, mq-deadline, noop, and none all perform well with ZFS, and users should not need to change the scheduler.
+
+On the other hand, this doesn't appear to be always true in practice, and setting the default to `none` probably doesn't hurt. I just wanted to document upstream's advice.
