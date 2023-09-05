@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.7.8 -> 0.7.9
-Date: Tue, 05 Sep 2023 19:19:27 +0000
-Message-ID: <253486.c1707186887@nixpkgs.nixlore.dev>
-In-Reply-To: <253486@nixpkgs.nixlore.dev>
-References: <253486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-08-30 -> 2023-09-05
+Date: Tue, 05 Sep 2023 19:19:28 +0000
+Message-ID: <253478.merged.1693941568@nixpkgs.nixlore.dev>
+In-Reply-To: <253478@nixpkgs.nixlore.dev>
+References: <253478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253486#issuecomment-1707186887
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253478
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253486` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.reolink
-- python310Packages.reolink-aio
-- python310Packages.reolink-aio.dist
-- python311Packages.reolink-aio
-- python311Packages.reolink-aio.dist
+Merged into master as b59e76ec4b782ae14b02ed5ecb3a1f7640beec6e.
