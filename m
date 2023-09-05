@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpulsar: 2.10.2 -> 3.5.0, pythonPackages.pulsar: init at 3.4.1
-Date: Tue, 05 Sep 2023 20:45:15 +0000
-Message-ID: <243288.c1707287866@nixpkgs.nixlore.dev>
-In-Reply-To: <243288@nixpkgs.nixlore.dev>
-References: <243288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gash, gash-utils: init
+Date: Tue, 05 Sep 2023 21:23:15 +0000
+Message-ID: <243255.c1707327617@nixpkgs.nixlore.dev>
+In-Reply-To: <243255@nixpkgs.nixlore.dev>
+References: <243255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243288#issuecomment-1707287866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243255#issuecomment-1707327617
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @CorbanR the python client repository appears to be tested on Python 11, not higher so I guess it is "normal". Should I prevent Python 12 then?
+Result of `nixpkgs-review pr 243255` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-For the time being we should probably not mark packages broken for 3.12 to eagerly.
+  2 packages built:
+
+- gash
+- gash-utils
