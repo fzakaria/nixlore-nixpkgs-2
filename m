@@ -1,32 +1,30 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] thunderbird{,-bin}: set meta.mainProgram=thunderbird
-Date: Tue, 05 Sep 2023 13:21:48 +0000
-Message-ID: <253425.patch.b6f82dd3c72a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] exim: add meta.mainProgram
+Date: Tue, 05 Sep 2023 13:21:49 +0000
+Message-ID: <253425.patch.fca305b300af@nixpkgs.nixlore.dev>
 In-Reply-To: <253425@nixpkgs.nixlore.dev>
 References: <253425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253425/commits/b6f82dd3c72a9c6088fd51c0993b95e61bce480c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253425/commits/fca305b300afe2bc75fc17a921191c1be0508ce7
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...also for `thunderbird-bin`, where it previously defaulted
-to `thunderbird-bin`, which does not exist as binary name.
 ---
- .../networking/mailreaders/thunderbird-bin/default.nix           | 1 +
+ pkgs/servers/mail/exim/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-index 6b71de09abee4..984881508929d 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-@@ -213,6 +213,7 @@ stdenv.mkDerivation {
-     changelog = "https://www.thunderbird.net/en-US/thunderbird/${version}/releasenotes/";
-     description = "Mozilla Thunderbird, a full-featured email client (binary package)";
-     homepage = "http://www.mozilla.org/thunderbird/";
-+    mainProgram = "thunderbird";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.mpl20;
-     maintainers = with lib.maintainers; [ lovesegfault ];
+diff --git a/pkgs/servers/mail/exim/default.nix b/pkgs/servers/mail/exim/default.nix
+index 1a911668a5401..710a018e3adb7 100644
+--- a/pkgs/servers/mail/exim/default.nix
++++ b/pkgs/servers/mail/exim/default.nix
+@@ -122,6 +122,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://exim.org/";
+     description = "A mail transfer agent (MTA)";
+     license = with licenses; [ gpl2Plus bsd3 ];
++    mainProgram = "exim";
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ tv ajs124 das_j ];
+     changelog = "https://github.com/Exim/exim/blob/exim-${version}/doc/doc-txt/ChangeLog";
