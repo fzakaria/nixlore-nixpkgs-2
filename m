@@ -1,38 +1,78 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.postcss: drop
-Date: Tue, 05 Sep 2023 05:02:52 +0000
-Message-ID: <253358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.postcss: drop
+Date: Tue, 05 Sep 2023 05:02:53 +0000
+Message-ID: <253358.patch.42226127af4c@nixpkgs.nixlore.dev>
+In-Reply-To: <253358@nixpkgs.nixlore.dev>
+References: <253358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253358/commits/42226127af4c5f6b3c283b8fc609759cf98eb260
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253358
-base-commit: a8bbd30117fcdf425993c69137aad00a4552e383
+ pkgs/development/node-packages/aliases.nix    |  1 +
+ .../node-packages/node-packages.json          |  1 -
+ .../node-packages/node-packages.nix           | 23 -------------------
+ 3 files changed, 1 insertion(+), 24 deletions(-)
+
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 628f31c61abb5..174aeec07400b 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -93,6 +93,7 @@ mapAliases {
+   musescore-downloader = pkgs.dl-librescore; # added 2023-08-19
+   node-inspector = throw "node-inspector was removed because it was broken"; # added 2023-08-21
+   inherit (pkgs) npm-check-updates; # added 2023-08-22
++  postcss = throw "postcss was removed because it provides no executable"; # added 2023-09-04
+   inherit (pkgs) react-static; # added 2023-08-21
+   readability-cli = pkgs.readability-cli; # Added 2023-06-12
+   reveal-md = pkgs.reveal-md; # added 2023-07-31
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index 59ccb589efadb..617b6bcd5b9e2 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -205,7 +205,6 @@
+ , "pm2"
+ , "pnpm"
+ , "poor-mans-t-sql-formatter-cli"
+-, "postcss"
+ , "postcss-cli"
+ , "prebuild-install"
+ , "prettier"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index 46fb9b7726417..7c46a6d55cf6c 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -104109,29 +104109,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  postcss = nodeEnv.buildNodePackage {
+-    name = "postcss";
+-    packageName = "postcss";
+-    version = "8.4.28";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/postcss/-/postcss-8.4.28.tgz";
+-      sha512 = "Z7V5j0cq8oEKyejIKfpD8b4eBy9cwW2JWPk0+fB1HOAMsfHbnAXLLS+PfVWlzMSLQaWttKDt607I0XHmpE67Vw==";
+-    };
+-    dependencies = [
+-      sources."nanoid-3.3.6"
+-      sources."picocolors-1.0.0"
+-      sources."source-map-js-1.0.2"
+-    ];
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "Tool for transforming styles with JS plugins";
+-      homepage = "https://postcss.org/";
+-      license = "MIT";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   postcss-cli = nodeEnv.buildNodePackage {
+     name = "postcss-cli";
+     packageName = "postcss-cli";
