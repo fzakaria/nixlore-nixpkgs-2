@@ -1,13 +1,13 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kbd: 2.6.1 -> 2.6.2
-Date: Tue, 05 Sep 2023 23:02:51 +0000
-Message-ID: <250173.rc1316500237@nixpkgs.nixlore.dev>
+Date: Tue, 05 Sep 2023 23:07:06 +0000
+Message-ID: <250173.rc1316502395@nixpkgs.nixlore.dev>
 In-Reply-To: <250173.rc1316434358@nixpkgs.nixlore.dev>
 References: <250173@nixpkgs.nixlore.dev> <250173.rc1316434358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250173#discussion_r1316500237
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250173#discussion_r1316502395
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > - 	"",
 >  +	"/etc/kbd/" KEYMAPDIR "/**",
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kbd/search-paths.patch adds `/etc/kbd` search paths. I did not change that fact.
-
-The change only adapts to the context change introduced by https://github.com/legionus/kbd/commit/a770f39f79e6a5fdf8f352d8b26d6a50c6b137ff
-
-Does it make sense?
+I have mixed this up, sorry. Now it makes sense.
