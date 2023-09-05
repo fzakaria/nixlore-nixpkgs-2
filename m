@@ -1,17 +1,27 @@
-From: "dryya" <dryya@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to launch on unstable
-Date: Mon, 04 Sep 2023 01:18:18 +0000
-Message-ID: <238101.c1704475289@nixpkgs.nixlore.dev>
-In-Reply-To: <238101@nixpkgs.nixlore.dev>
-References: <238101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bear: fix
+Date: Tue, 05 Sep 2023 02:39:34 +0000
+Message-ID: <238531.rc1315305285@nixpkgs.nixlore.dev>
+In-Reply-To: <238531.patch.c26b580c8cb6@nixpkgs.nixlore.dev>
+References: <238531@nixpkgs.nixlore.dev> <238531.patch.c26b580c8cb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/238101#issuecomment-1704475289
-X-GitHub-Login: dryya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/238531#discussion_r1315305285
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running sway with xdg-desktop-portal-wlr and xdg-desktop-portal-gtk (working fine), have an nvidia card with 535.104, on linux 6.5.1. I tried all of the above solutions (deleting nvidia cache, trying `-vgui`, and get stuck on steam actually opening (so thus far the furthest I've gotten is "loading user data" after `steam --reset`.)
+> diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
+> @@ -40,11 +52,29 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +    # /usr/bin/env is used in test commands and embedded scripts.
+> +    find test -name '*.sh' \
+> +      -exec sed -ie 's|/usr/bin/env|${coreutils}/bin/env|g' {} +
+> +  '';
+> +
+> +  # Functional tests use loopback networking.
+> +  __darwinAllowLocalNetworking = true;
 
-I would try steam beta to check if this is a steam issue, but I can't actually get into steam to change over unfortunately.
+Is this some env var?
