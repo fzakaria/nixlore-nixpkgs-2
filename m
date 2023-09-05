@@ -1,16 +1,26 @@
-From: "mjjohns1" <mjjohns1@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Jaxlib for aarch64-darwin
-Date: Tue, 05 Sep 2023 18:53:22 +0000
-Message-ID: <253493@nixpkgs.nixlore.dev>
+Subject: Package request: headphones-toolbox
+Date: Tue, 05 Sep 2023 18:56:14 +0000
+Message-ID: <253494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253493
-X-GitHub-Login: mjjohns1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253494
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requesting support for the Jaxlib Nix package on Apple silicon
+**Project description**
+Ploopy headphone manager and updater
+
+Ploopy headphones
+
+**Metadata**
+
+* homepage URL: https://github.com/george-norton/headphones-toolbox
+* source URL: https://github.com/george-norton/headphones-toolbox
+* license: gpl3
+* platforms: linux, darwin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253493
+GitHub: https://github.com/NixOS/nixpkgs/issues/253494
