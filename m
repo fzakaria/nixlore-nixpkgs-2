@@ -1,41 +1,52 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinc: Add `notify` option to make the systemd service of type "notify"
-Date: Tue, 05 Sep 2023 19:06:25 +0000
-Message-ID: <253496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinc: Add `notify` option to make the systemd service of type "notify"
+Date: Tue, 05 Sep 2023 19:06:26 +0000
+Message-ID: <253496.patch.db3cf50b8fbf@nixpkgs.nixlore.dev>
+In-Reply-To: <253496@nixpkgs.nixlore.dev>
+References: <253496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253496/commits/db3cf50b8fbfd9b0edbb7090eedfc682b880cfec
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This makes tinc more practical to use, when writing systemd units that shall start once the VPN is up.
-
-Example:
-```
-    environment.etc."tinc-${cfg.vpnNetworkName}-tincUp" = {
-      target = "tinc/${cfg.vpnNetworkName}/tinc-up";
-      # Note $INTERFACE is a magic tinc keyword.
-      text = ''
-        #!/bin/sh
-        ${pkgs.nettools}/bin/ifconfig $INTERFACE ${cfg.vpnIPAddress} netmask 255.255.0.0
-        ${pkgs.systemd}/bin/systemd-notify --ready
-      '';
-      mode = "0555";
-    };
-```
-Note I'm no longer using `tinc` currently in production, but switched to `nebula`, so this PR is just upstreaming for other Nebula users.
-
-## Things done
-
-- [x] Tested this off-by-default option over a couple years in my production infrastructure.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC NixOS service maintainers @minijackson @mic92
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253496
-base-commit: 965a12af3686c597c74e346f7c3876255392d8f2
+ nixos/modules/services/networking/tinc.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+index 7db83e6a584ba..0fff3d48951ce 100644
+--- a/nixos/modules/services/networking/tinc.nix
++++ b/nixos/modules/services/networking/tinc.nix
+@@ -279,6 +279,16 @@ in
+               '';
+             };
+ 
++            notify = mkOption {
++              default = false;
++              type = types.bool;
++              description = lib.mdDoc ''
++                Whether to set the system service type to "notify"; enable this if you want
++                to use system-notify in your tinc-up hook to tell systemd when the VPN interface
++                is up.
++              '';
++            };
++
+             package = mkOption {
+               type = types.package;
+               default = pkgs.tinc_pre;
+@@ -378,7 +388,11 @@ in
+           reloadTriggers = mkIf (versionAtLeast version "1.1pre") [ (builtins.toJSON etcConfig) ];
+           restartTriggers = mkIf (versionOlder version "1.1pre") [ (builtins.toJSON etcConfig) ];
+           serviceConfig = {
+-            Type = "simple";
++            Type = if data.notify then "notify" else "simple";
++            NotifyAccess = "all";
++            # systemd docs do not state whether `PIDFile` is used when `Type != forking`,
++            # but since we know where Tinc puts its PID file, we might as well set that here.
++            PIDFile = "/run/tinc.${network}.pid";
+             Restart = "always";
+             RestartSec = "3";
+             ExecReload = mkIf (versionAtLeast version "1.1pre") "${data.package}/bin/tinc -n ${network} reload";
