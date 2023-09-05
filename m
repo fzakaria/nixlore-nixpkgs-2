@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.multicursors-nvim: init at 2023-08-30
-Date: Tue, 05 Sep 2023 13:35:07 +0000
-Message-ID: <253381.c1706636182@nixpkgs.nixlore.dev>
-In-Reply-To: <253381@nixpkgs.nixlore.dev>
-References: <253381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptowatch-desktop: 0.5.0 -> 0.7.1
+Date: Tue, 05 Sep 2023 13:35:15 +0000
+Message-ID: <253108.merged.1693920915@nixpkgs.nixlore.dev>
+In-Reply-To: <253108@nixpkgs.nixlore.dev>
+References: <253108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253381#issuecomment-1706636182
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253108
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's wait for https://github.com/Bekaboo/dropbar.nvim/pull/83 to get merged upstream so that everything builds fine.
+Merged into master as 3190208f49f66bf1fe49ac2c105ce79b435d1f22.
