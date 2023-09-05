@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.3.0 -> 4.4.0
-Date: Tue, 05 Sep 2023 19:54:45 +0000
-Message-ID: <249454.c1707226773@nixpkgs.nixlore.dev>
-In-Reply-To: <249454@nixpkgs.nixlore.dev>
-References: <249454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20230730 -> 20230905-3
+Date: Tue, 05 Sep 2023 20:38:40 +0000
+Message-ID: <249181.r1611895767@nixpkgs.nixlore.dev>
+In-Reply-To: <249181@nixpkgs.nixlore.dev>
+References: <249181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249454#issuecomment-1707226773
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249181#pullrequestreview-1611895767
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1087
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
