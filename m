@@ -1,38 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vimPlugins.multicursors-nvim: init at 2023-08-30
-Date: Tue, 05 Sep 2023 08:20:00 +0000
-Message-ID: <253381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vimPlugins.multicursors-nvim: init at 2023-08-30
+Date: Tue, 05 Sep 2023 08:20:01 +0000
+Message-ID: <253381.patch.9ef2b5070197@nixpkgs.nixlore.dev>
+In-Reply-To: <253381@nixpkgs.nixlore.dev>
+References: <253381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253381/commits/9ef2b507019762b785bce934ec38bf5598106b78
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253381
-base-commit: 08f28c415bd5aaa9c09faa3a8fa2e7e82be8e6ac
+ pkgs/applications/editors/vim/plugins/overrides.nix    | 4 ++++
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 7ef054e057fe2..3b948d7987602 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -789,6 +789,10 @@ self: super: {
+     meta.homepage = "https://github.com/jose-elias-alvarez/minsnip.nvim/";
+   };
+ 
++  multicursors-nvim = super.multicursors-nvim.overrideAttrs {
++    dependencies = with self; [ nvim-treesitter hydra-nvim ];
++  };
++
+   ncm2 = super.ncm2.overrideAttrs {
+     dependencies = with self; [ nvim-yarp ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 7a17da0a69e40..4b9ad1d45e08a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -471,6 +471,7 @@ https://github.com/loctvl842/monokai-pro.nvim/,HEAD,
+ https://github.com/shaunsingh/moonlight.nvim/,,pure-lua
+ https://github.com/leafo/moonscript-vim/,HEAD,
+ https://github.com/yegappan/mru/,,
++https://github.com/smoka7/multicursors.nvim/,HEAD,
+ https://github.com/jbyuki/nabla.nvim/,HEAD,
+ https://github.com/ncm2/ncm2/,,
+ https://github.com/ncm2/ncm2-bufword/,,
