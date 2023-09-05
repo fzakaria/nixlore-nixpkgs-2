@@ -1,24 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.aioairzone: 0.6.7 -> 0.6.8
-Date: Tue, 05 Sep 2023 19:19:39 +0000
-Message-ID: <253489.c1707187112@nixpkgs.nixlore.dev>
-In-Reply-To: <253489@nixpkgs.nixlore.dev>
-References: <253489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/emacs: fix name when overrideAttrs is used
+Date: Tue, 05 Sep 2023 19:22:19 +0000
+Message-ID: <253448.c1707189957@nixpkgs.nixlore.dev>
+In-Reply-To: <253448@nixpkgs.nixlore.dev>
+References: <253448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253489#issuecomment-1707187112
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253448#issuecomment-1707189957
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253489` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant-component-tests.airzone
-
-  2 packages built:
-
-- python311Packages.aioairzone
-- python311Packages.aioairzone.dist
+1. Why is ofborg failing?
+2. I don't like that `? null` here :/
