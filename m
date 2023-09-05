@@ -1,43 +1,44 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] perlPackages.ArrayUtils: init at 0.5
-Date: Tue, 05 Sep 2023 15:45:17 +0000
-Message-ID: <253445.patch.e77d9b7fbcc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] perlPackages.NetMPD: init at 0.07
+Date: Tue, 05 Sep 2023 15:45:18 +0000
+Message-ID: <253445.patch.51e79af32849@nixpkgs.nixlore.dev>
 In-Reply-To: <253445@nixpkgs.nixlore.dev>
 References: <253445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253445/commits/e77d9b7fbcc196a2525f6f2e728efc7d2f63b0f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253445/commits/51e79af328496e802fab3e6df3dcbdb0ebf3a541
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 534839e47b91f..c42e9dc912906 100644
+index c42e9dc912906..1db385152d006 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1052,6 +1052,20 @@ with self; {
+@@ -18253,6 +18253,21 @@ with self; {
      };
    };
  
-+  ArrayUtils = buildPerlPackage {
-+    pname = "ArrayUtils";
-+    version = "0.5";
++  NetMPD = buildPerlModule {
++    pname = "Net-MPD";
++    version = "0.07";
++    buildInputs = [ ModuleBuildTiny ];
 +    src = fetchurl {
-+      url = "https://cpan.metacpan.org/authors/id/Z/ZM/ZMIJ/Array/Array-Utils-0.5.tar.gz";
-+      hash = "sha256-id0bf82bQ3lJKjp3SW45/mzTebdz/QOmsWDdJu3mN3A=";
++      url = "https://cpan.metacpan.org/authors/id/A/AB/ABERNDT/Net-MPD-0.07.tar.gz";
++      hash = "sha256-M4L7nG9cJd4mKPVhRCn6igB5FSFnjELaBoyZ57KU6VM=";
 +    };
 +    meta = {
-+      description = "Small utils for array manipulation";
-+      homepage = "https://metacpan.org/pod/Array::Utils";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      description = "Communicate with an MPD server";
++      homepage = "https://metacpan.org/pod/Net::MPD";
++      license = with lib.licenses; [ mit ];
 +    };
 +  };
 +
-   AsyncPing = buildPerlPackage {
-     pname = "AsyncPing";
-     version = "2016.1207";
+   NetMQTTSimple = buildPerlPackage {
+     pname = "Net-MQTT-Simple";
+     version = "1.26";
