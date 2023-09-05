@@ -1,40 +1,37 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: fix configure script with clang 16
-Date: Tue, 05 Sep 2023 00:35:32 +0000
-Message-ID: <253336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: fix configure script with clang 16
+Date: Tue, 05 Sep 2023 00:35:33 +0000
+Message-ID: <253336.patch.0401989eb975@nixpkgs.nixlore.dev>
+In-Reply-To: <253336@nixpkgs.nixlore.dev>
+References: <253336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253336/commits/0401989eb975f53fe7ddb4a8e103c4c5186bc445
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 While zsh builds, the resulting zsh is broken on Darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253336
-base-commit: 4c160598a8af79291085a6172a6d349c4cd46460
+ pkgs/shells/zsh/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index d2bdd5d34d22c..4a05ee9ead57f 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -30,6 +30,13 @@ stdenv.mkDerivation {
+   patches = [
+     # fix location of timezone data for TZ= completion
+     ./tz_completion.patch
++    # Fixes configure misdetection when using clang 16, resulting in broken subshells on Darwin.
++    # This patch can be dropped with the next release of zsh.
++    (fetchpatch {
++      url = "https://github.com/zsh-users/zsh/commit/ab4d62eb975a4c4c51dd35822665050e2ddc6918.patch";
++      hash = "sha256-nXB4w7qqjZJC7/+CDxnNy6wu9qNwmS3ezjj/xK7JfeU=";
++      excludes = [ "ChangeLog" ];
++    })
+   ];
+ 
+   strictDeps = true;
