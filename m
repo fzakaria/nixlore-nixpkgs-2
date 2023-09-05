@@ -1,19 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_44_=E2=86=92_45?=
-Date: Tue, 05 Sep 2023 14:53:31 +0000
-Message-ID: <247766.c1706776308@nixpkgs.nixlore.dev>
-In-Reply-To: <247766@nixpkgs.nixlore.dev>
-References: <247766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: 17.2.5 -> 18.2.0
+Date: Tue, 05 Sep 2023 16:40:59 +0000
+Message-ID: <247849.c1706958430@nixpkgs.nixlore.dev>
+In-Reply-To: <247849@nixpkgs.nixlore.dev>
+References: <247849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247766#issuecomment-1706776308
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247849#issuecomment-1706958430
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, previously e4eb4e630558c483eb0009db2c3ee5c2c05fd125.
+> So far seems to be working fine in our cluster too.
 
-> Why was the Cairo downgrade needed?
+I'd merge it on this second report, but Github is currently degrated as per status.github.com, so the merge button is not available.
 
-Ping me if `nixosTests.gnome{,-xorg}` builds for you with newer cairo (previous attempts are documented in above comments), I do believe it is either a packaging issue or stupid mistake by me. There are no mass build changes in `1.17.6...1.17.8` so in theory bisect is not too painful if `system.replaceRuntimeDependencies` works here.
+![image](https://github.com/NixOS/nixpkgs/assets/399535/b5850871-ed6a-4613-a497-75eb192a1e80)
