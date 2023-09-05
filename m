@@ -1,40 +1,41 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] net-snmp: remove autoreconfHook
-Date: Tue, 05 Sep 2023 17:18:23 +0000
-Message-ID: <253475.patch.667c0f50159a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] net-snmp: update musl patches from alpine
+Date: Tue, 05 Sep 2023 17:18:24 +0000
+Message-ID: <253475.patch.369038b11dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <253475@nixpkgs.nixlore.dev>
 References: <253475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253475/commits/667c0f50159a9c8bb173c40a2b05b20e80084000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253475/commits/369038b11dc26b3425610107370e7f3cda0e5576
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usually we can use the configure scripts included in the release tarball. This
-was added in 552143224a8c0475b116d185a3b67d4cf5e0dfcd almost 10 years ago to
-fix the build, but is no longer necessary.
+Use fetchurl instead of fetchpatch, since the files are static.
+The hashes of the existing patches are verified to be the same.
 ---
- pkgs/servers/monitoring/net-snmp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/net-snmp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/monitoring/net-snmp/default.nix b/pkgs/servers/monitoring/net-snmp/default.nix
-index 2a49eda4530f8..b7d59e0079278 100644
+index b7d59e0079278..638d7fad330ca 100644
 --- a/pkgs/servers/monitoring/net-snmp/default.nix
 +++ b/pkgs/servers/monitoring/net-snmp/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, removeReferencesTo
-+{ lib, stdenv, fetchurl, fetchpatch, removeReferencesTo
- , file, openssl, perl, perlPackages, nettools
- , withPerlTools ? false }: let
+@@ -18,13 +18,14 @@ in stdenv.mkDerivation rec {
+   };
  
-@@ -44,7 +44,7 @@ in stdenv.mkDerivation rec {
-     substituteInPlace testing/fulltests/support/simple_TESTCONF.sh --replace "/bin/netstat" "${nettools}/bin/netstat"
-   '';
+   patches =
+-    let fetchAlpinePatch = name: sha256: fetchpatch {
+-      url = "https://git.alpinelinux.org/aports/plain/main/net-snmp/${name}?id=f25d3fb08341b60b6ccef424399f060dfcf3f1a5";
++    let fetchAlpinePatch = name: sha256: fetchurl {
++      url = "https://git.alpinelinux.org/aports/plain/main/net-snmp/${name}?id=ebb21045c31f4d5993238bcdb654f21d8faf8123";
+       inherit name sha256;
+     };
+   in [
+     (fetchAlpinePatch "fix-includes.patch" "0zpkbb6k366qpq4dax5wknwprhwnhighcp402mlm7950d39zfa3m")
+     (fetchAlpinePatch "netsnmp-swinst-crash.patch" "0gh164wy6zfiwiszh58fsvr25k0ns14r3099664qykgpmickkqid")
++    (fetchAlpinePatch "fix-fd_mask.patch" "/i9ve61HjDzqZt+u1wajNtSQoizl+KePvhcAt24HKd0=")
+   ];
  
--  nativeBuildInputs = [ autoreconfHook nettools removeReferencesTo file ];
-+  nativeBuildInputs = [ nettools removeReferencesTo file ];
-   buildInputs = [ openssl ]
-     ++ lib.optional withPerlTools perlWithPkgs;
- 
+   outputs = [ "bin" "out" "dev" "lib" ];
