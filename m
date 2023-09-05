@@ -1,74 +1,29 @@
-From: "Patsakula Nikita" <nikita.patsakula@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.natasha: init at 1.6.0
-Date: Tue, 05 Sep 2023 12:04:50 +0000
-Message-ID: <253417.patch.b87ea3b156c3@nixpkgs.nixlore.dev>
-In-Reply-To: <253417@nixpkgs.nixlore.dev>
-References: <253417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
+Date: Tue, 05 Sep 2023 12:04:54 +0000
+Message-ID: <253218.rc1315799153@nixpkgs.nixlore.dev>
+In-Reply-To: <253218.rc1315218179@nixpkgs.nixlore.dev>
+References: <253218@nixpkgs.nixlore.dev> <253218.rc1315218179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417/commits/b87ea3b156c303427a884b13198a2814825aed64
-X-GitHub-Login: npatsakula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1315799153
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/natasha/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/natasha/default.nix
+> diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
+> @@ -21,71 +24,83 @@
+> [...]
+>  }:
+> +
+> +assert lib.assertMsg (waylandSupport -> stdenv.isLinux) "waylandSupport is only available on Linux";
+> +assert lib.assertMsg (waylandSupport -> shellWrapper) "waylandSupport requires shellWrapper";
+> +
+>  let
+> -  prismlauncherFinal = prismlauncher-unwrapped.override {
+> +  super = prismlauncher-unwrapped.override {
 
-diff --git a/pkgs/development/python-modules/natasha/default.nix b/pkgs/development/python-modules/natasha/default.nix
-new file mode 100644
-index 0000000000000..ca49c2653b68e
---- /dev/null
-+++ b/pkgs/development/python-modules/natasha/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pymorphy2
-+, razdel
-+, navec
-+, slovnet
-+, yagry
-+, ipymarkup
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "natasha";
-+  version = "1.6.0";
-+  format = "setuptools";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Rgguazgq06a8B9jeRnfHD5VTR+Xrd+8OCsQUfaGLEq0=";
-+  };
-+
-+  propagatedBuildInputs = [ pymorphy2 navec razdel slovnet yagry ipymarkup ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  pytestFlagsArray = [ "tests/" ];
-+  pythonImportCheck = [ "natasha" ];
-+
-+  meta = with lib; {
-+    description = "NLP framework for Russian language";
-+    homepage = "https://github.com/natasha/natasha";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ npatsakula ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 413aa4a72c39f..2a9d1a1a5729b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6993,6 +6993,8 @@ self: super: with self; {
- 
-   navec = callPackage ../development/python-modules/navec { };
- 
-+  natasha = callPackage ../development/python-modules/natasha { };
-+
-   nomadnet = callPackage ../development/python-modules/nomadnet { };
- 
-   nox = callPackage ../development/python-modules/nox { };
+> In the context of the wrapper, we are evaluating what would be final or self.
+
+yes for `prismlauncher`, but not for `prismlauncher-unwrapped`. the post-override version of it we use is the `final` of `prismlauncher-unwrapped` in the context of this expression - just as it would be in an overlay for example. i can see why there could be confusion and debate over this though, so maybe changing it to `prismlauncher-unwrapped'` would be good. it'd make it more apparent what exactly in nixpkgs we're referencing, while also being a pretty unopinionated name
