@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {python3.pkgs.pybind11, cdrtools, nix}: disable fortify hardening on musl
-Date: Tue, 05 Sep 2023 23:47:48 +0000
-Message-ID: <253471.c1707450095@nixpkgs.nixlore.dev>
-In-Reply-To: <253471@nixpkgs.nixlore.dev>
-References: <253471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 0.8.3 -> 0.8.4
+Date: Tue, 05 Sep 2023 23:56:02 +0000
+Message-ID: <253542.r1612105404@nixpkgs.nixlore.dev>
+In-Reply-To: <253542@nixpkgs.nixlore.dev>
+References: <253542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253471#issuecomment-1707450095
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253542#pullrequestreview-1612105404
+X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incidentally, this made me look into the case where the `nix` build was failing - looks like it fails when code tries to get a function pointer for `vsnprintf`, which is of course impossible with "always_inline". So there are clearly some cases which will never work properly with fortify-headers' approach.
+Approved.
+
+Reviewed-by: max-privatevoid <max-privatevoid@users.noreply.github.com>
