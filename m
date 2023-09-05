@@ -1,52 +1,39 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add package field for the Grocy web-app NixOS module
-Date: Tue, 05 Sep 2023 07:06:28 +0000
-Message-ID: <253374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
+Date: Tue, 05 Sep 2023 07:08:39 +0000
+Message-ID: <253218.c1706060714@nixpkgs.nixlore.dev>
+In-Reply-To: <253218@nixpkgs.nixlore.dev>
+References: <253218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253374
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#issuecomment-1706060714
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I think there are some valid concerns from @getchoo further up (https://github.com/NixOS/nixpkgs/pull/253218#issuecomment-1705649731), that haven't been addressed yet.
 
-The Grocy module does not have any package fields : https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/grocy.nix
+- This would seemingly break the game for GNOME Wayland users with NVIDIA hardware https://github.com/NixOS/nixpkgs/pull/243950#issuecomment-1638743704
+- Significant wrapper slowdown 
 
-I wanted to specify which package to use Grocy 4.0.0 (unstable one) similar to this that I do with Jellyfin :
-```nix
-{config, pkgs, ...}:
-let
-  pkgsUnstable = import <nixos-unstable> { config = { allowUnfree = true; }; };
-in {
-    services.jellyfin.package = pkgsUnstable.jellyfin;
-   ...
+I tested this on my workstation (Ryzen 9 3900X, DDR4-3200 CL16-18-18-38, Samsung SSD 970 EVO):
+
+With C-based wrapper:
+
 ```
-### Steps to reproduce
-
-Try to set services.grocy.package, this will resolve into an error at build time because the grocy module does not have a package field.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.45, NixOS, 23.11 (Tapir), 23.11pre522189.3c15feef7770`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos, nixos-unstable, nixpkgs-unstable"`
- - channels(user): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Here are my channel lists :
+1693897300.710495 execve("result/bin/prismlauncher", ["result/bin/prismlauncher"], 0x7ffe38fc2920 /* 156 vars */) = 0
+1693897300.711167 execve("/nix/store/0i0vkaax1iy3jm6l0kxiwynywnnm9gbh-prismlauncher-7.2/bin/.prismlauncher-wrapped", ["result/bin/prismlauncher"], 0x18c62a0 /* 157 vars */) = 0
 ```
-nixos https://nixos.org/channels/nixpkgs-unstable
-nixos-unstable https://nixos.org/channels/nixos-unstable
-nixpkgs-unstable https://nixos.org/channels/nixpkgs-unstable
+about 0.65ms
+
+With Shell-based wrapper:
+
 ```
-Tagging the maintainer of Grocy @n0emis
+1693897393.170955 execve("result/bin/prismlauncher", ["result/bin/prismlauncher"], 0x7fff5ec32c40 /* 156 vars */) = 0
+1693897393.175541 execve("/nix/store/df475fvx0ighrv2vsqgm6hc19nh1b4lb-prismlauncher-7.2/bin/.prismlauncher-wrapped", ["result/bin/prismlauncher"], 0x1f2d010 /* 157 vars */) = 0
+```
 
-I'm not sure exactly how I could work around the absence of this field, but maybe there is a way using overlay or overrides, not really sure.
+about 4.6ms
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/253374
+To replicate this, you can run `strace -ttto strace.log --trace execve result/bin/prismlauncher` and measure the time between the `execve` syscalls
