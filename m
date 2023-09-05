@@ -1,41 +1,42 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] install-grub.pl: Do stat() last to not hang on hanging network FS
-Date: Tue, 05 Sep 2023 18:39:36 +0000
-Message-ID: <253488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] install-grub.pl: Do stat() last to not hang on hanging network FS
+Date: Tue, 05 Sep 2023 18:39:37 +0000
+Message-ID: <253488.patch.b9ba9df3e8e6@nixpkgs.nixlore.dev>
+In-Reply-To: <253488@nixpkgs.nixlore.dev>
+References: <253488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253488/commits/b9ba9df3e8e65b9e9428de86a72b9fa75e565f48
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes `install-grub.pl` (and thus `nixos-rebuild`) hanging indefinitely when there are hanging network file systems.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've tested this on our production servers over the last 6 months.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253488
-base-commit: 624b8aefb3cc727abdfa2f7ad326053d1890a3f3
+ nixos/modules/system/boot/loader/grub/install-grub.pl | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index d1e7a0cb81785..6f0f62546a018 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -136,7 +136,6 @@ sub GetFs {
+         chomp $fs;
+         my @fields = split / /, $fs;
+         my $mountPoint = $fields[4];
+-        next unless -d $mountPoint;
+         my @mountOptions = split /,/, $fields[5];
+ 
+         # Skip the optional fields.
+@@ -155,6 +154,11 @@ sub GetFs {
+ 
+         # Is it better than our current match?
+         if (length($mountPoint) > length($bestFs->mount)) {
++
++            # -d performs a stat, which can hang forever on network file systems,
++            # so we only make this call last, when it's likely that this is the mount point we need.
++            next unless -d $mountPoint;
++
+             $bestFs = Fs->new(device => $device, type => $fsType, mount => $mountPoint);
+         }
+     }
