@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tempo: 2.2.1 -> 2.2.2
-Date: Tue, 05 Sep 2023 07:04:48 +0000
-Message-ID: <253373.patch.1fd248e77da8@nixpkgs.nixlore.dev>
-In-Reply-To: <253373@nixpkgs.nixlore.dev>
-References: <253373@nixpkgs.nixlore.dev>
+Subject: Add package field for the Grocy web-app NixOS module
+Date: Tue, 05 Sep 2023 07:06:28 +0000
+Message-ID: <253374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253373/commits/1fd248e77da8efa2e932130d996ebfb54af971c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253374
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tracing/tempo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/tracing/tempo/default.nix b/pkgs/servers/tracing/tempo/default.nix
-index 9046fb9a96f83..b4788d2dcf4b4 100644
---- a/pkgs/servers/tracing/tempo/default.nix
-+++ b/pkgs/servers/tracing/tempo/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "tempo";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "tempo";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-ols6cYKd1FVRG/fbq+oXst18eCQ3+V2032m03t3DvEc=";
-+    hash = "sha256-FeQTg0EuAwpSMf+rPLFNegXEXfVa6dqR2xjl4MfZnYg=";
-   };
- 
-   vendorHash = null;
+The Grocy module does not have any package fields : https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/web-apps/grocy.nix
+
+I wanted to specify which package to use Grocy 4.0.0 (unstable one) similar to this that I do with Jellyfin :
+```nix
+{config, pkgs, ...}:
+let
+  pkgsUnstable = import <nixos-unstable> { config = { allowUnfree = true; }; };
+in {
+    services.jellyfin.package = pkgsUnstable.jellyfin;
+   ...
+```
+### Steps to reproduce
+
+Try to set services.grocy.package, this will resolve into an error at build time because the grocy module does not have a package field.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.45, NixOS, 23.11 (Tapir), 23.11pre522189.3c15feef7770`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos, nixos-unstable, nixpkgs-unstable"`
+ - channels(user): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Here are my channel lists :
+```
+nixos https://nixos.org/channels/nixpkgs-unstable
+nixos-unstable https://nixos.org/channels/nixos-unstable
+nixpkgs-unstable https://nixos.org/channels/nixpkgs-unstable
+```
+Tagging the maintainer of Grocy @n0emis
+
+I'm not sure exactly how I could work around the absence of this field, but maybe there is a way using overlay or overrides, not really sure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253374
