@@ -1,18 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Terraform >= 1.6.0 has a new unfree license and should have metadata updated to reflect this
-Date: Tue, 05 Sep 2023 18:18:35 +0000
-Message-ID: <253470.c1707098715@nixpkgs.nixlore.dev>
-In-Reply-To: <253470@nixpkgs.nixlore.dev>
-References: <253470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sssnake: init at 0.3.2
+Date: Tue, 05 Sep 2023 18:18:37 +0000
+Message-ID: <253441.c1707098756@nixpkgs.nixlore.dev>
+In-Reply-To: <253441@nixpkgs.nixlore.dev>
+References: <253441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253470#issuecomment-1707098715
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253441#issuecomment-1707098756
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-terraform 1.5.6 still seems to have MPL 2.0
-https://github.com/hashicorp/terraform/blob/v1.5.6/LICENSE
+Result of `nixpkgs-review pr 253441` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The license change happened in https://github.com/hashicorp/terraform/commit/b145fbcaadf0fa7d0e7040eac641d9aef2a26433 which is first tagged in [v1.6.0-alpha20230816](https://github.com/hashicorp/terraform/releases/tag/v1.6.0-alpha20230816) and not yet in a stable release.
+  1 package built:
+
+- sssnake
