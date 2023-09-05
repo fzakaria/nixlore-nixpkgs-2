@@ -1,73 +1,44 @@
-From: "P. R. d. O" <d.ol.rod@tutanota.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ejs: init at 3.1.9
-Date: Tue, 05 Sep 2023 23:30:03 +0000
-Message-ID: <253541.patch.846fcf2cd047@nixpkgs.nixlore.dev>
-In-Reply-To: <253541@nixpkgs.nixlore.dev>
-References: <253541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] garage: 0.8.3 -> 0.8.4
+Date: Tue, 05 Sep 2023 23:32:19 +0000
+Message-ID: <253542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253541/commits/846fcf2cd047fbc09e77fa533336a53709a2c8a9
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253542
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ejs/default.nix | 34 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/tools/ejs/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/tools/ejs/default.nix b/pkgs/development/tools/ejs/default.nix
-new file mode 100644
-index 0000000000000..5392a9c137a2c
---- /dev/null
-+++ b/pkgs/development/tools/ejs/default.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "ejs";
-+  version = "3.1.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "mde";
-+    repo = "ejs";
-+    rev = "v${version}";
-+    hash = "sha256-bOZclhsnV3onxc32ZGfLpuGS5Jz6S12/BmkmwL4M6Dg=";
-+  };
-+
-+  npmDepsHash = "sha256-829eWfJiMw9KRlhdmzD0ha//bgUQ5nPEzO+ayUPLxXY=";
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    ./node_modules/.bin/jake build
-+
-+    runHook postBuild
-+  '';
-+
-+  meta = {
-+    description = "Embedded JavaScript templates";
-+    homepage = "http://ejs.co";
-+    license = lib.licenses.asl20;
-+    mainProgram = "ejs";
-+    maintainers = with lib.maintainers; [ wolfangaukang ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4bd42b046d1b5..7c2e7d0690523 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1711,6 +1711,8 @@ with pkgs;
- 
-   crypto-tracker = callPackage ../tools/misc/crypto-tracker { };
- 
-+  ejs = callPackage ../development/tools/ejs { };
-+
-   ejson2env = callPackage ../tools/admin/ejson2env { };
- 
-   davinci-resolve = callPackage ../applications/video/davinci-resolve { };
+Bugfix release for 0.8.3 not being compatible with a 0.8.2 cluster.
+
+https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v0.8.4
+
+closes #253522
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253542
+base-commit: 4a7f846937eaa5ab5202cd83c8bdad876fce6d18
