@@ -1,24 +1,17 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.onnx-graphsurgeon: init at 0.3.25
-Date: Tue, 05 Sep 2023 21:17:16 +0000
-Message-ID: <213907.rc1316414907@nixpkgs.nixlore.dev>
-In-Reply-To: <213907.patch.5534a65f3577@nixpkgs.nixlore.dev>
-References: <213907@nixpkgs.nixlore.dev> <213907.patch.5534a65f3577@nixpkgs.nixlore.dev>
+Date: Tue, 05 Sep 2023 21:19:08 +0000
+Message-ID: <213907.r1611951353@nixpkgs.nixlore.dev>
+In-Reply-To: <213907@nixpkgs.nixlore.dev>
+References: <213907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213907#discussion_r1316414907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/213907#pullrequestreview-1611951353
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnx-graphsurgeon/default.nix b/pkgs/development/python-modules/onnx-graphsurgeon/default.nix
-> @@ -0,0 +1,40 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, python
+Changes requested.
 
-```suggestion
-, setuptools
-, python
-```
+Looking good! Seems like your PR doesn't merge. As such i cannot build it on top of master. Please rebase.
