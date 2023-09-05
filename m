@@ -1,40 +1,70 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libunarr: 1.0.1 -> 1.1.0
-Date: Tue, 05 Sep 2023 09:31:36 +0000
-Message-ID: <253392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libunarr: 1.0.1 -> 1.1.0
+Date: Tue, 05 Sep 2023 09:31:37 +0000
+Message-ID: <253392.patch.3250c7bd7bdf@nixpkgs.nixlore.dev>
+In-Reply-To: <253392@nixpkgs.nixlore.dev>
+References: <253392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253392/commits/3250c7bd7bdfcac561e651da91b22d5638de7a82
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #253366.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253392
-base-commit: bc901a14315f03cb02d5be6d7e4c8075cd0fe36c
+ .../libraries/libunarr/default.nix            | 30 ++++++++++---------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/libunarr/default.nix b/pkgs/development/libraries/libunarr/default.nix
+index ccf65e64d2935..1feafabfd4df9 100644
+--- a/pkgs/development/libraries/libunarr/default.nix
++++ b/pkgs/development/libraries/libunarr/default.nix
+@@ -1,31 +1,33 @@
+-{ lib, stdenv, fetchurl, fetchpatch, cmake }:
++{ lib
++, stdenv
++, fetchurl
++, cmake
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libunarr";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/selmf/unarr/releases/download/v${version}/unarr-${version}.tar.xz";
+-    sha256 = "1db500k6w90qn6qb4j3zcczailmmv81q9lv4bwq516hbncg5p4sl";
++    hash = "sha256-5wCnhjoj+GTmaeDTCrUnm1Wt9SsWAbQcPSYM//FNeOA=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
+-
+-  # https://github.com/selmf/unarr/issues/23
+-  postPatch = ''
+-    substituteInPlace pkg-config.pc.cmake \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
+-      --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
+-  ''
+-  # ld: unknown option: --no-undefined
+-  + lib.optionalString stdenv.isDarwin ''
++  postPatch = lib.optionalString stdenv.isDarwin ''
+     substituteInPlace CMakeLists.txt \
+-      --replace '-Wl,--no-undefined -Wl,--as-needed' '-Wl,-undefined,error'
++      --replace "-flto" "" \
++      --replace "AppleClang" "Clang"
+   '';
+ 
++  nativeBuildInputs = [
++    cmake
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/selmf/unarr";
+     description = "A lightweight decompression library with support for rar, tar and zip archives";
+     license = licenses.lgpl3Plus;
++    maintainers = with maintainers; [ wegank ];
++    platforms = platforms.unix;
+   };
+ }
