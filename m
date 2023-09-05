@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/chromium: add enablePlasmaBrowserIntegration option
-Date: Mon, 04 Sep 2023 13:30:44 +0000
-Message-ID: <232528.c1705280725@nixpkgs.nixlore.dev>
-In-Reply-To: <232528@nixpkgs.nixlore.dev>
-References: <232528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.pipInstallHook: avoid producing wrong direct_url.json file
+Date: Tue, 05 Sep 2023 11:55:46 +0000
+Message-ID: <232414.c1706482037@nixpkgs.nixlore.dev>
+In-Reply-To: <232414@nixpkgs.nixlore.dev>
+References: <232414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232528#issuecomment-1705280725
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/232414#issuecomment-1706482037
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the current way does not scale but I am not planning do that right now due to the lack of time.
+Does this still make sense after https://github.com/NixOS/nixpkgs/pull/248866 was merged? 🤔
