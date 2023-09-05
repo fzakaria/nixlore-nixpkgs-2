@@ -1,21 +1,15 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-cloud-sdk-gce: install fails on python38 not supported by numpy
-Date: Tue, 05 Sep 2023 22:04:05 +0000
-Message-ID: <252234.c1707366245@nixpkgs.nixlore.dev>
-In-Reply-To: <252234@nixpkgs.nixlore.dev>
-References: <252234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protoc-gen-dart: 2.1.0 -> 3.1.0
+Date: Tue, 05 Sep 2023 22:04:13 +0000
+Message-ID: <252147.merged.1693951453@nixpkgs.nixlore.dev>
+In-Reply-To: <252147@nixpkgs.nixlore.dev>
+References: <252147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252234#issuecomment-1707366245
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252147
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium I am not using it. Here is how this is defined (https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L8721). This is precisely why I opened this issue.
-```
- google-cloud-sdk-gce = google-cloud-sdk.override {
-    python = python38;
-    with-gce = true;
-  };
-```
+Merged into master as 2c6175998707d40d5311031cdf62036119675225.
