@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-markdown-preview: 1.4.1 -> 1.4.2
-Date: Tue, 05 Sep 2023 12:16:56 +0000
-Message-ID: <253414.merged.1693916216@nixpkgs.nixlore.dev>
-In-Reply-To: <253414@nixpkgs.nixlore.dev>
-References: <253414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cytoscape: 3.10.0 -> 3.10.1
+Date: Tue, 05 Sep 2023 12:17:12 +0000
+Message-ID: <253413.r1610917851@nixpkgs.nixlore.dev>
+In-Reply-To: <253413@nixpkgs.nixlore.dev>
+References: <253413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253413#pullrequestreview-1610917851
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0ebb82eae3c1e6af70fa6c963da88f2a14db5b7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
