@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sudo-rs: init at 0.2.0
-Date: Tue, 05 Sep 2023 16:42:50 +0000
-Message-ID: <252418.c1706959764@nixpkgs.nixlore.dev>
-In-Reply-To: <252418@nixpkgs.nixlore.dev>
-References: <252418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailsend-go: init at 1.0.10
+Date: Tue, 05 Sep 2023 18:03:31 +0000
+Message-ID: <252383.c1707068085@nixpkgs.nixlore.dev>
+In-Reply-To: <252383@nixpkgs.nixlore.dev>
+References: <252383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252418#issuecomment-1706959764
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252383#issuecomment-1707068085
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mkg20001 Isn't that just what got merged?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2629
