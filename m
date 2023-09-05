@@ -1,42 +1,45 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lomiri.geonames: Use devdoc for documentation instead
-Date: Tue, 05 Sep 2023 11:10:15 +0000
-Message-ID: <253407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lomiri.geonames: Use devdoc for documentation instead
+Date: Tue, 05 Sep 2023 11:10:16 +0000
+Message-ID: <253407.patch.0bcb16f89702@nixpkgs.nixlore.dev>
+In-Reply-To: <253407@nixpkgs.nixlore.dev>
+References: <253407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253407/commits/0bcb16f897020ab7e5c2a8b981287090523ad0b8
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Which is apparently a thing that already handles gtk-doc documentation moving, and more closely aligns with upstream's feedback on the merge request.
-
-https://gitlab.com/ubports/development/core/geonames/-/merge_requests/3#note_1519432694
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Which is apparently a thing that already handles gtk-doc documentation moving, and
+more closely aligns with upstream's feedback on the merge request.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253407
-base-commit: 77a450f1ccd425bb914346b9f6a49ee60b64a4f9
+ pkgs/desktops/lomiri/development/geonames/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/lomiri/development/geonames/default.nix b/pkgs/desktops/lomiri/development/geonames/default.nix
+index b3ee9dc25ef7b..ee4a3b77b72ba 100644
+--- a/pkgs/desktops/lomiri/development/geonames/default.nix
++++ b/pkgs/desktops/lomiri/development/geonames/default.nix
+@@ -36,16 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ lib.optionals withExamples [
+     "bin"
+   ] ++ lib.optionals withDocumentation [
+-    "doc"
++    "devdoc"
+   ];
+ 
+   patches = [
+     # Improves install locations of demo & docs
+     # Remove when https://gitlab.com/ubports/development/core/geonames/-/merge_requests/3 merged & in release
+     (fetchpatch {
+-      name = "0001-geonames-Use-GNUInstallDirs-more.patch";
+-      url = "https://gitlab.com/OPNA2608/geonames/-/commit/e64a391fc213b2629da1c8bbf975fd62a2973c51.patch";
+-      hash = "sha256-HPYDtIy1WUrZLPzvKh4aezrT/LniZkNX+PeQ9YB85RY=";
++      name = "0001-geonames-Use-CMAKE_INSTALL_BINDIR-for-install.patch";
++      url = "https://gitlab.com/OPNA2608/geonames/-/commit/3bca6d4d02843aed851a0a7480d5cd5ac02b4cda.patch";
++      hash = "sha256-vwffuMKpIqymYaiGEvnNeVXLmnz5e4aBpg55fnNbjKs=";
+     })
+   ];
+ 
