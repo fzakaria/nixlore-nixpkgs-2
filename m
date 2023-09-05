@@ -1,40 +1,58 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-pgrx: 0.9.8 -> 0.10.0
-Date: Tue, 05 Sep 2023 19:56:21 +0000
-Message-ID: <253506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-pgrx: 0.9.8 -> 0.10.0
+Date: Tue, 05 Sep 2023 19:56:22 +0000
+Message-ID: <253506.patch.012eafd7cd06@nixpkgs.nixlore.dev>
+In-Reply-To: <253506@nixpkgs.nixlore.dev>
+References: <253506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253506/commits/012eafd7cd06e84e62650abb1df2b36be5c8c059
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-an update that went through 4 rounds of beta.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253506
-base-commit: 2c9e9de1fe101944a20a5c1ac4e7a9ad8c8f8b6f
+ .../development/tools/rust/cargo-pgrx/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-pgrx/default.nix b/pkgs/development/tools/rust/cargo-pgrx/default.nix
+index ceab49a717805..d6cd2f39b61ba 100644
+--- a/pkgs/development/tools/rust/cargo-pgrx/default.nix
++++ b/pkgs/development/tools/rust/cargo-pgrx/default.nix
+@@ -2,23 +2,32 @@
+ 
+ let
+   pname = "cargo-pgrx";
+-  version = "0.9.8";
++  version = "0.10.0";
+ in
+ rustPlatform.buildRustPackage rec {
+   inherit version pname;
+ 
+   src = fetchCrate {
+     inherit version pname;
+-    hash = "sha256-Sk9fz84EheP+Ohq2e2E1q7dKDPE2Y4QSsHGlNvNb/g0=";
++    hash = "sha256-iqKcYp0dsay3/OE+N6KLjGEnloaImyS5xNaVciOYERc=";
+   };
+ 
+-  cargoHash = "sha256-MSANrOjpcyKuoxyomCspxjYwzlT7BLJE3CseczOfOJY=";
++  cargoHash = "sha256-IWqHt6RL5ICBarmVx7QNjt3JrS0JYi/odEjPkLYMsPI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ]
+     ++ lib.optionals stdenv.isDarwin [ Security ];
+ 
++  preCheck = ''
++    export PGRX_HOME=$(mktemp -d)
++  '';
++
++  checkFlags = [
++    # requires pgrx to be properly initialized with cargo pgrx init
++    "--skip=command::schema::tests::test_parse_managed_postmasters"
++  ];
++
+   meta = with lib; {
+     description = "Build Postgres Extensions with Rust!";
+     homepage = "https://github.com/tcdi/pgrx";
