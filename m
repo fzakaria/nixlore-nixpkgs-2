@@ -1,17 +1,15 @@
-From: "babeuh" <babeuh@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] multiviewer-for-f1: 1.26.4 -> 1.26.6
-Date: Tue, 05 Sep 2023 22:17:40 +0000
-Message-ID: <253524.r1612024396@nixpkgs.nixlore.dev>
-In-Reply-To: <253524@nixpkgs.nixlore.dev>
-References: <253524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "garage: 0.8.2 -> 0.8.3"
+Date: Tue, 05 Sep 2023 22:20:13 +0000
+Message-ID: <253522.c1707389480@nixpkgs.nixlore.dev>
+In-Reply-To: <253522@nixpkgs.nixlore.dev>
+References: <253522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253524#pullrequestreview-1612024396
-X-GitHub-Login: babeuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253522#issuecomment-1707389480
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: babeuh <babeuh@users.noreply.github.com>
+Should we bump to [0.8.4](https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v0.8.4) instead?
