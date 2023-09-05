@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smb3-foundry: 1.2 -> 1.3.1
-Date: Tue, 05 Sep 2023 21:52:53 +0000
-Message-ID: <253010.merged.1693950773@nixpkgs.nixlore.dev>
-In-Reply-To: <253010@nixpkgs.nixlore.dev>
-References: <253010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki: 2.1.65 -> 2.1.66 + refactor
+Date: Tue, 05 Sep 2023 21:54:32 +0000
+Message-ID: <252981.merged.1693950872@nixpkgs.nixlore.dev>
+In-Reply-To: <252981@nixpkgs.nixlore.dev>
+References: <252981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252981
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6322cc618d7f17af0ce8f06b59514f3f86539ead.
+Merged into master as a0fa1b765f40229b2dcd0271ab141f1691b6d547.
