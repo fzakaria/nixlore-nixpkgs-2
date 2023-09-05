@@ -1,100 +1,38 @@
-From: "rck" <rck@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome keyboard selection misses "English (intl., with AltGr dead keys)"
-Date: Tue, 05 Sep 2023 17:16:13 +0000
-Message-ID: <253474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] net-snmp: fix build on musl
+Date: Tue, 05 Sep 2023 17:18:22 +0000
+Message-ID: <253475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253474
-X-GitHub-Login: rck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253475
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-This is a fresh gnome desktop installation as of today (NixOS 23.05). I did set my usual keyboard layout in `configuration.nix`, which looks all good:
+## Description of changes
 
-```
- # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
+## Things done
 
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "de_AT.UTF-8";
-    LC_IDENTIFICATION = "de_AT.UTF-8";
-    LC_MEASUREMENT = "de_AT.UTF-8";
-    LC_MONETARY = "de_AT.UTF-8";
-    LC_NAME = "de_AT.UTF-8";
-    LC_NUMERIC = "de_AT.UTF-8";
-    LC_PAPER = "de_AT.UTF-8";
-    LC_TELEPHONE = "de_AT.UTF-8";
-    LC_TIME = "de_AT.UTF-8";
-  };
-
-  # Enable the X11 windowing system.
-  services.xserver.enable = true;
-  services.xserver.exportConfiguration = true;
-
-  # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
-  services.gnome.core-utilities.enable = false;
-
-  # Configure keymap in X11
-  services.xserver = {
-    layout = "us";
-    xkbVariant = "altgr-intl";
-    xkbModel = "pc105";
-  };
-```
-
-`localectl status` gives me
-
-```
-System Locale: LANG=en_US.UTF-8
-               LC_NUMERIC=de_AT.UTF-8
-               LC_TIME=de_AT.UTF-8
-               LC_MONETARY=de_AT.UTF-8
-               LC_PAPER=de_AT.UTF-8
-               LC_NAME=de_AT.UTF-8
-               LC_ADDRESS=de_AT.UTF-8
-               LC_TELEPHONE=de_AT.UTF-8
-               LC_MEASUREMENT=de_AT.UTF-8
-               LC_IDENTIFICATION=de_AT.UTF-8
-  VC Keymap: us
-  X11 Layout: us
-  X11 Model: pc105
-  X11 Variant: altgr-intl
-  X11 Options: terminate:ctrl_alt_bksp
-```
-
-grepping my nix store for the layout gives me:
-
-```
-grep altgr-intl /nix/store/1gp9xys79qzfbrs148fp6rv68846f1g3-xkeyboard-config-2.39/share/X11/xkb/rules/xorg.lst
-  altgr-intl      us: English (intl., with AltGr dead keys)
-```
-
-The problem is that this layout can not be added in the gnome settings keyboard dialog (see screenshot)
-
-### Expected behavior
-"English (intl., with AltGr dead keys)" is available
-
-### Screenshots
-The black "Add an Input source" dialog on the right is from NixOs, where this particular option is missing (it has some "intl" variants, but the "AltGr" one is missing). The white one on the left is from a Debian Live VM, the layout I want is the one at the bottom of the list.
-
-![gnomebug](https://github.com/NixOS/nixpkgs/assets/42089/b8cb3870-7aa7-437e-bc54-2af4f73a2073)
-
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.3103.841889913dfd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(roland): `"nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253474
+GitHub: https://github.com/NixOS/nixpkgs/pull/253475
+base-commit: 410b1ef7b3866fffd8169f3c4d2823c05a25b6b1
