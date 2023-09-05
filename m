@@ -1,19 +1,21 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hotdoc: 0.13.7 -> 0.15
-Date: Mon, 04 Sep 2023 23:52:52 +0000
-Message-ID: <252196.c1705774529@nixpkgs.nixlore.dev>
+Date: Tue, 05 Sep 2023 00:36:15 +0000
+Message-ID: <252196.r1610019314@nixpkgs.nixlore.dev>
 In-Reply-To: <252196@nixpkgs.nixlore.dev>
 References: <252196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252196#issuecomment-1705774529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252196#pullrequestreview-1610019314
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Triggering the gstreamer tests again since gst_all_1.gstreamer on x86_64-darwin failed with what looks like unrelated errors:
+Approved.
 
-Staging PRs often time out on Darwin due to LLVM rebuilds, and that seems to be what at least happened this most recent run
+Looks good to me and local builds of the entire GStreamer suite pass on `{aarch64,x86_64}-{linux,darwin}`
 
-I'm running my own builds of the entire gstreamer suite right now on a few platforms with this cherry-picked onto nixos-unstable, and I will be merging when they all finish
+Thank you!
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
