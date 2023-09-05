@@ -1,28 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wofi-emoji: 2022-08-19 -> 2023-06-19 officially maintained fork
-Date: Tue, 05 Sep 2023 18:05:26 +0000
-Message-ID: <253449.rc1316228364@nixpkgs.nixlore.dev>
-In-Reply-To: <253449.patch.b9ad65da366e@nixpkgs.nixlore.dev>
-References: <253449@nixpkgs.nixlore.dev> <253449.patch.b9ad65da366e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-logout: init at 1.4
+Date: Tue, 05 Sep 2023 18:07:00 +0000
+Message-ID: <253437.c1707074733@nixpkgs.nixlore.dev>
+In-Reply-To: <253437@nixpkgs.nixlore.dev>
+References: <253437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253449#discussion_r1316228364
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253437#issuecomment-1707074733
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/wofi-emoji/default.nix b/pkgs/applications/misc/wofi-emoji/default.nix
-> @@ -1,19 +1,18 @@
->  { stdenv, lib, fetchurl, fetchFromGitHub, jq, wofi, wtype, wl-clipboard }:
->  
->  let emojiJSON = fetchurl {
-> -  url = "https://raw.githubusercontent.com/muan/emojilib/v3.0.6/dist/emoji-en-US.json";
-> -  sha256 = "sha256-wf7zsIEbX/diLwmVvnN2Goxh2V5D3Z6nbEMSb5pSGt0=";
-> -};
-> +  url = "https://raw.githubusercontent.com/muan/emojilib/v3.0.10/dist/emoji-en-US.json";
-> +  sha256 = "sha256-UhAB5hVp5vV2d1FjIb2TBd2FJ6OPBbiP31HGAEDQFnA=";};
+another thing: why remove the trailing comma for ninja?
 
-```suggestion
-  hash = "sha256-UhAB5hVp5vV2d1FjIb2TBd2FJ6OPBbiP31HGAEDQFnA=";};
+now ninja always has to be the last argument, because any argument added after ninja would need to change 2 lines
+```diff
+- ninja
++ ninja,
++ anotherdependency
 ```
+as far as i know, nix has no problem with trailing commas in function arguments, 
+so even if you remove the `...`, the trailing comma could've stayed
