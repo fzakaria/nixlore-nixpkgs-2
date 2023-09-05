@@ -1,37 +1,41 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xandikos: replace prometheus-client with aiohttp-openmetrics
-Date: Tue, 05 Sep 2023 21:45:56 +0000
-Message-ID: <253523.patch.8cd9d439357d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.dulwich: 0.21.5 -> 0.21.6
+Date: Tue, 05 Sep 2023 21:45:57 +0000
+Message-ID: <253523.patch.be742e31cd1f@nixpkgs.nixlore.dev>
 In-Reply-To: <253523@nixpkgs.nixlore.dev>
 References: <253523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253523/commits/8cd9d439357dc2fa89717259b06ea9bbcf65c41a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253523/commits/be742e31cd1fb242b81ada94270a30c5b0228cf9
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/jelmer/xandikos/commit/d5da74ad098b6fc42462a1c3974c229dcb7a35de
+Changelog: https://github.com/dulwich/dulwich/blob/dulwich-0.21.6/NEWS
 ---
- pkgs/servers/xandikos/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/dulwich/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
-index f6afb09819f8a..562345db9c10e 100644
---- a/pkgs/servers/xandikos/default.nix
-+++ b/pkgs/servers/xandikos/default.nix
-@@ -17,12 +17,12 @@ python3Packages.buildPythonApplication rec {
+diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
+index 3f4b8464cf8fc..3127b3923a5fe 100644
+--- a/pkgs/development/python-modules/dulwich/default.nix
++++ b/pkgs/development/python-modules/dulwich/default.nix
+@@ -17,7 +17,7 @@
+ }:
  
-   propagatedBuildInputs = with python3Packages; [
-     aiohttp
-+    aiohttp-openmetrics
-     dulwich
-     defusedxml
-     icalendar
-     jinja2
-     multidict
--    prometheus-client
-   ];
+ buildPythonPackage rec {
+-  version = "0.21.5";
++  version = "0.21.6";
+   pname = "dulwich";
+   format = "setuptools";
  
-   passthru.tests.xandikos = nixosTests.xandikos;
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cJVeTiSd3abjSkY2uQ906THlWPmTsXxSVw+mFEuZMQM=";
++    hash = "sha256-MPvofotR84E8Ex4oQchtAHQ00WC9FttYa0DUfzHdBbA=";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
