@@ -1,27 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.3.2 -> 0.4.0
-Date: Tue, 05 Sep 2023 22:00:34 +0000
-Message-ID: <252347.rc1316460681@nixpkgs.nixlore.dev>
-In-Reply-To: <252347.patch.38e5440ae42a@nixpkgs.nixlore.dev>
-References: <252347@nixpkgs.nixlore.dev> <252347.patch.38e5440ae42a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] xrdp: 0.9.22.1 -> 0.9.23
+Date: Tue, 05 Sep 2023 22:30:29 +0000
+Message-ID: <252554.merged.1693953029@nixpkgs.nixlore.dev>
+In-Reply-To: <252554@nixpkgs.nixlore.dev>
+References: <252554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252347#discussion_r1316460681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252554
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/dioxus-cli/default.nix b/pkgs/development/tools/rust/dioxus-cli/default.nix
-> @@ -1,29 +1,47 @@
-> [...]
-> +    "--skip=server::web::proxy::test::add_proxy"
-> +    "--skip=server::web::proxy::test::add_proxy_trailing_slash"
->    ];
->  
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    $out/bin/dx --version | grep "dioxus ${version}"
-> +  '';
-
-It's worth trying `passthru.tests.version = testers.testVersion { ... }` here.
+Merged into release-23.05 as 4077a0e4ac3356222bc1f0a070af7939c3098535.
