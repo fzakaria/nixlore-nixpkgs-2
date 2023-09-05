@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dataclasses-json: 0.5.15 -> 0.6.0
-Date: Tue, 05 Sep 2023 15:52:13 +0000
-Message-ID: <253447.patch.0b53a1402668@nixpkgs.nixlore.dev>
-In-Reply-To: <253447@nixpkgs.nixlore.dev>
-References: <253447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] build-support/emacs: fix name when overrideAttrs is used
+Date: Tue, 05 Sep 2023 15:52:52 +0000
+Message-ID: <253448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253447/commits/0b53a1402668071476ce51b20517265596eedcaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253448
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dataclasses-json/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Before:
 
-diff --git a/pkgs/development/python-modules/dataclasses-json/default.nix b/pkgs/development/python-modules/dataclasses-json/default.nix
-index 8b8ca7a7208ba..32328178fa4eb 100644
---- a/pkgs/development/python-modules/dataclasses-json/default.nix
-+++ b/pkgs/development/python-modules/dataclasses-json/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "dataclasses-json";
--  version = "0.5.15";
-+  version = "0.6.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "lidatong";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ADWNB2Eu4TwlAvchyzBwGiw9YT9McPr9lsNfo1lR1WI=";
-+    hash = "sha256-jv00WqSC/KCM+6+LtsCAQcqZTBbV1pavEqsCP/F84VU=";
-   };
- 
-   postPatch = ''
+nix-repl> (pkgs.emacs.pkgs.eglot.overrideAttrs { version = "6.0"; }).name "emacs-eglot-1.15"
+
+After:
+
+nix-repl> (pkgs.emacs.pkgs.eglot.overrideAttrs { version = "6.0"; }).name "emacs-eglot-6.0"
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253448
+base-commit: 62e6823ff1aaa7688424fff7bcadcb7b80d9bc42
