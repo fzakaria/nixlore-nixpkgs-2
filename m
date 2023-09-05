@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vdrPlugins.softhddevice: 1.11.2 -> 1.12.1
-Date: Tue, 05 Sep 2023 15:39:06 +0000
-Message-ID: <253436.merged.1693928346@nixpkgs.nixlore.dev>
-In-Reply-To: <253436@nixpkgs.nixlore.dev>
-References: <253436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoctor-with-extensions: init asciidoctor-reducer at 1.0.5
+Date: Tue, 05 Sep 2023 15:41:38 +0000
+Message-ID: <253332.c1706861711@nixpkgs.nixlore.dev>
+In-Reply-To: <253332@nixpkgs.nixlore.dev>
+References: <253332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253436
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253332#issuecomment-1706861711
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c82e3cf8ee51b35b8194c6c9316c2a442195b092.
+Thanks!
