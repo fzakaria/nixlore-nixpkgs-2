@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "budimanjojo" <budimanjojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pretalx: init at 2.3.2
-Date: Wed, 30 Aug 2023 22:33:22 +0000
-Message-ID: <231684.c1699941679@nixpkgs.nixlore.dev>
-In-Reply-To: <231684@nixpkgs.nixlore.dev>
-References: <231684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mkdocs: 1.4.2 -> 1.5.2
+Date: Tue, 05 Sep 2023 05:57:04 +0000
+Message-ID: <231738.c1705988094@nixpkgs.nixlore.dev>
+In-Reply-To: <231738@nixpkgs.nixlore.dev>
+References: <231738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231684#issuecomment-1699941679
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231738#issuecomment-1705988094
+X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2023-summer-of-nix-program-goals/30376/12
+Hello, wondering if there's any problem with this PR? Maybe you forgot to turn off the draft @fabaff?
