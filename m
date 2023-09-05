@@ -1,19 +1,19 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubefirst: 2.2.9 -> 2.2.17
-Date: Tue, 05 Sep 2023 09:43:04 +0000
-Message-ID: <253386.r1610658902@nixpkgs.nixlore.dev>
-In-Reply-To: <253386@nixpkgs.nixlore.dev>
-References: <253386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] multus-cni: 3.9.3 -> 4.0.2
+Date: Tue, 05 Sep 2023 09:44:21 +0000
+Message-ID: <253393.c1706290892@nixpkgs.nixlore.dev>
+In-Reply-To: <253393@nixpkgs.nixlore.dev>
+References: <253393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253386#pullrequestreview-1610658902
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253393#issuecomment-1706290892
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 253393` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Diff LGTM
+  1 package built:
 
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+- multus-cni
