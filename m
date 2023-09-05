@@ -1,15 +1,16 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Roang-zero1" <Roang-zero1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weggli: init at 0.2.4
-Date: Tue, 05 Sep 2023 06:04:52 +0000
-Message-ID: <251611.merged.1693893892@nixpkgs.nixlore.dev>
-In-Reply-To: <251611@nixpkgs.nixlore.dev>
-References: <251611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: Add docs
+Date: Tue, 05 Sep 2023 07:22:23 +0000
+Message-ID: <251894.c1706078449@nixpkgs.nixlore.dev>
+In-Reply-To: <251894@nixpkgs.nixlore.dev>
+References: <251894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251611
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251894#issuecomment-1706078449
+X-GitHub-Login: Roang-zero1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 526908daa28d43ec6764602f7654987a9be1b725.
+Good point, so it would probably be better to just include the man page in the package so zinit can copy it on init.
+Should we still include it to the nix man pages?
