@@ -1,19 +1,27 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ckb-next: 0.5.0 -> 0.6.0
-Date: Sun, 03 Sep 2023 21:55:55 +0000
-Message-ID: <242590.r1608583546@nixpkgs.nixlore.dev>
-In-Reply-To: <242590@nixpkgs.nixlore.dev>
-References: <242590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maubot: init at 0.4.1
+Date: Tue, 05 Sep 2023 06:37:53 +0000
+Message-ID: <243047.rc1315434024@nixpkgs.nixlore.dev>
+In-Reply-To: <243047.patch.6d643df41ec1@nixpkgs.nixlore.dev>
+References: <243047@nixpkgs.nixlore.dev> <243047.patch.6d643df41ec1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/242590#pullrequestreview-1608583546
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/243047#discussion_r1315434024
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/maubot/default.nix b/pkgs/tools/networking/maubot/default.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +
+> +    patches = [
+> +      # add entry point - https://github.com/maubot/maubot/pull/146
+> +      (fetchpatch {
+> +        url = "https://github.com/maubot/maubot/commit/283f0a3ed5dfae13062b6f0fd153fbdc477f4381.patch";
+> +        sha256 = "0yn5357z346qzy5v5g124mgiah1xsi9yyfq42zg028c8paiw8s8x";
+> +      })
+> +      ./allow-building-plugins-from-nix-store.patch
 
-Code looks ok. I did not test the package.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+Could you add a comment explaining why this is needed?
