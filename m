@@ -1,15 +1,21 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sudo-rs: package and use as replacement for 'sudo'
-Date: Tue, 05 Sep 2023 16:46:25 +0000
-Message-ID: <252193.c1706964396@nixpkgs.nixlore.dev>
-In-Reply-To: <252193@nixpkgs.nixlore.dev>
-References: <252193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protoc-gen-dart: 2.1.0 -> 3.1.0
+Date: Tue, 05 Sep 2023 22:03:32 +0000
+Message-ID: <252147.c1707365752@nixpkgs.nixlore.dev>
+In-Reply-To: <252147@nixpkgs.nixlore.dev>
+References: <252147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252193#issuecomment-1706964396
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252147#issuecomment-1707365752
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created https://github.com/NixOS/nixpkgs/issues/253465 to track the remaining tasks
+Result of `nixpkgs-review pr 252147` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- dart-sass
+- protoc-gen-dart
+- shopware-cli
