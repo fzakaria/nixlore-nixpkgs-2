@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] which: enable 64-bit API on 32-bit systems
-Date: Tue, 05 Sep 2023 08:27:39 +0000
-Message-ID: <253382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] which: enable 64-bit API on 32-bit systems
+Date: Tue, 05 Sep 2023 08:27:40 +0000
+Message-ID: <253382.patch.a25d6143c651@nixpkgs.nixlore.dev>
+In-Reply-To: <253382@nixpkgs.nixlore.dev>
+References: <253382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253382/commits/a25d6143c6517218a470298cf826737ef623fab3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `which` fails to find programs on filesystems with 64-bit inodes when `which` itself is 32-bit.
+Without the change `which` fails to find programs on filesystems with
+64-bit inodes when `which` itself is 32-bit.
 
 In my case it is `btrfs` and `i686-linux`.
 
@@ -38,30 +41,25 @@ But `which` fails to find it:
      Birth: 2023-09-05 04:48:43.772565733 +0100
 
 The change fixes `which` run.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253382
-base-commit: 0b1df30f478aa1b0cbe9a25faf9faf87a37219e4
+ pkgs/tools/system/which/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/system/which/default.nix b/pkgs/tools/system/which/default.nix
+index aecf68e8c7fa1..82316541f4c73 100644
+--- a/pkgs/tools/system/which/default.nix
++++ b/pkgs/tools/system/which/default.nix
+@@ -12,6 +12,13 @@ stdenv.mkDerivation rec {
+   strictDeps = true;
+   enableParallelBuilding = true;
+ 
++  env.NIX_CFLAGS_COMPILE = toString (
++    # Enable 64-bit file API. Otherwise `which` fails to find tools
++    # on filesystems with 64-bit inodes (like `btrfs`) when running
++    # binaries from 32-bit systems (like `i686-linux`).
++    lib.optional stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64"
++  );
++
+   meta = with lib; {
+     homepage = "https://www.gnu.org/software/which/";
+     description = "Shows the full path of (shell) commands";
