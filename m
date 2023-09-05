@@ -1,23 +1,19 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pdk (puppet-development-kit)
-Date: Tue, 05 Sep 2023 12:47:35 +0000
-Message-ID: <253423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: 1.29.0 -> 1.30.1
+Date: Tue, 05 Sep 2023 12:49:41 +0000
+Message-ID: <253187.c1706560144@nixpkgs.nixlore.dev>
+In-Reply-To: <253187@nixpkgs.nixlore.dev>
+References: <253187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253423
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253187#issuecomment-1706560144
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Collection of tools to develop [Puppet](https://www.puppet.com) modules**
+Result of `nixpkgs-review pr 253187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  1 package built:
 
-* homepage URL: https://www.puppet.com/docs/pdk/3.x/pdk.html
-* source URL: https://github.com/puppetlabs/pdk
-* license: apache2.0
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/253423
+- imhex
