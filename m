@@ -1,19 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlnavigator: init at 0.6.0
-Date: Tue, 05 Sep 2023 13:56:04 +0000
-Message-ID: <253163.c1706674577@nixpkgs.nixlore.dev>
-In-Reply-To: <253163@nixpkgs.nixlore.dev>
-References: <253163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] matrix-synapse: 1.91.0 -> 1.91.1
+Date: Tue, 05 Sep 2023 13:57:30 +0000
+Message-ID: <253416.merged.1693922250@nixpkgs.nixlore.dev>
+In-Reply-To: <253416@nixpkgs.nixlore.dev>
+References: <253416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253163#issuecomment-1706674577
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253416
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- perlnavigator
+Merged into release-23.05 as ecfe1efd5ef4286d77d3dc09c598714708798ac8.
