@@ -1,15 +1,17 @@
-From: "iNecas" <iNecas@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gremlin-console: 3.6.4 -> 3.7.0, gremlin-server: 3.5.2 -> 3.7.0
-Date: Tue, 05 Sep 2023 07:09:34 +0000
-Message-ID: <253178.c1706061722@nixpkgs.nixlore.dev>
-In-Reply-To: <253178@nixpkgs.nixlore.dev>
-References: <253178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.opentelemetry: 1.0.0beta6 -> 1.0.0beta7
+Date: Tue, 05 Sep 2023 07:13:59 +0000
+Message-ID: <253369.r1610370385@nixpkgs.nixlore.dev>
+In-Reply-To: <253369@nixpkgs.nixlore.dev>
+References: <253369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253178#issuecomment-1706061722
-X-GitHub-Login: iNecas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253369#pullrequestreview-1610370385
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
