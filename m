@@ -1,27 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prismlauncher: support for glfw-wayland at runtime
-Date: Tue, 05 Sep 2023 06:39:52 +0000
-Message-ID: <253218.rc1315435712@nixpkgs.nixlore.dev>
-In-Reply-To: <253218.rc1315219145@nixpkgs.nixlore.dev>
-References: <253218@nixpkgs.nixlore.dev> <253218.rc1315219145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-node-exporter: Add textfile directory option
+Date: Tue, 05 Sep 2023 06:42:51 +0000
+Message-ID: <253308.rc1315438431@nixpkgs.nixlore.dev>
+In-Reply-To: <253308.patch.5cb7643308ea@nixpkgs.nixlore.dev>
+References: <253308@nixpkgs.nixlore.dev> <253308.patch.5cb7643308ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253218#discussion_r1315435712
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253308#discussion_r1315438431
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
-> @@ -21,71 +24,83 @@
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/node.nix b/nixos/modules/services/monitoring/prometheus/exporters/node.nix
+> @@ -26,17 +26,29 @@ in
 > [...]
-> +    openal
-> +    stdenv.cc.cc.lib
-> +    # oshi
-> +    udev
-> +  ]
-> +  ++ lib.optional gamemodeSupport gamemode.lib
-> +  ++ lib.optional textToSpeechSupport flite
-> +  ++ additionalLibs;
+>        '';
+>      };
+> +    textfileDir = mkOption {
+> +      type = types.path;
+> +      default = "/var/lib/prometheus-node-exporter/textfile";
+> +      description = lib.mdDoc ''
+> +        Path that the textfile collector will read from, if it is not disabled.
+> +        This directory will _not_ automatically be created.
 
-The original code wasn't really deeply nested? The reason for the separated "unnecessary" `with` block was to improve static analysis of the code. I guess it's arguable if `with` was needed at all.
+Why not create the directory automatically? Are users supposed to `mkdir` manually or configure a `systemd.tmpfiles.rules`?
