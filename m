@@ -1,12 +1,12 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/gitlab: Add a warning message
-Date: Tue, 05 Sep 2023 10:18:43 +0000
-Message-ID: <253404.patch.e625cc65f079@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rl-2311: Mention faulty GitLab database schema
+Date: Tue, 05 Sep 2023 10:18:44 +0000
+Message-ID: <253404.patch.81346f1ee6f0@nixpkgs.nixlore.dev>
 In-Reply-To: <253404@nixpkgs.nixlore.dev>
 References: <253404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253404/commits/e625cc65f0793249be759da7947d0f9b4a71dc9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253404/commits/81346f1ee6f0526c760fc9448a99cece8a59e42e
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,22 +21,19 @@ A workaround can be found in the GitLab docs: [2]
 [1]: https://gitlab.com/gitlab-org/gitlab/-/issues/408835
 [2]: https://docs.gitlab.com/ee/update/versions/gitlab_16_changes.html#undefined-column-error-upgrading-to-162-or-later
 ---
- nixos/modules/services/misc/gitlab.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 76c8000a4eadd..b399ccc38f58d 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -1088,6 +1088,11 @@ in {
-         ''Support for container registries other than gitlab-container-registry has ended since GitLab 16.0.0 and is scheduled for removal in a future release.
-           Please back up your data and migrate to the gitlab-container-registry package.''
-       )
-+      (mkIf
-+        (versionAtLeast (getVersion cfg.packages.gitlab) "16.2.0" && versionOlder (getVersion cfg.packages.gitlab) "16.5.0")
-+        ''GitLab instances created or updated between versions [15.11.0, 15.11.2] have an incorrect database schema.
-+        Check the upstream documentation for a workaround: https://docs.gitlab.com/ee/update/versions/gitlab_16_changes.html#undefined-column-error-upgrading-to-162-or-later''
-+      )
-     ];
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 8b6f9a23ff535..3e20cc438969a 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -94,6 +94,8 @@
  
-     assertions = [
+ - `etcd` has been updated to 3.5, you will want to read the [3.3 to 3.4](https://etcd.io/docs/v3.5/upgrades/upgrade_3_4/) and [3.4 to 3.5](https://etcd.io/docs/v3.5/upgrades/upgrade_3_5/) upgrade guides
+ 
++- `gitlab` installations created or updated between versions \[15.11.0, 15.11.2] have an incorrect database schema. This will become a problem when upgrading to `gitlab` >=16.2.0. A workaround for affected users can be found in the [GitLab docs](https://docs.gitlab.com/ee/update/versions/gitlab_16_changes.html#undefined-column-error-upgrading-to-162-or-later).
++
+ - `consul` has been updated to `1.16.0`. See the [release note](https://github.com/hashicorp/consul/releases/tag/v1.16.0) for more details. Once a new Consul version has started and upgraded its data directory, it generally cannot be downgraded to the previous version.
+ 
+ - `himalaya` has been updated to `0.8.0`, which drops the native TLS support (in favor of Rustls) and add OAuth 2.0 support. See the [release note](https://github.com/soywod/himalaya/releases/tag/v0.8.0) for more details.
