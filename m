@@ -1,31 +1,22 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add (pybktree and) umi_tools
-Date: Tue, 05 Sep 2023 21:31:34 +0000
-Message-ID: <197920.rc1316430773@nixpkgs.nixlore.dev>
-In-Reply-To: <197920.patch.0de0359de52b@nixpkgs.nixlore.dev>
-References: <197920@nixpkgs.nixlore.dev> <197920.patch.0de0359de52b@nixpkgs.nixlore.dev>
+Date: Tue, 05 Sep 2023 21:35:11 +0000
+Message-ID: <197920.r1611975470@nixpkgs.nixlore.dev>
+In-Reply-To: <197920@nixpkgs.nixlore.dev>
+References: <197920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197920#discussion_r1316430773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197920#pullrequestreview-1611975470
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/umi_tools/default.nix b/pkgs/development/python-modules/umi_tools/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    extension = "tar.gz";
-> +    sha256 = "07yl14jiziksiplnqyfl08axpg8wrlk13m8szqkx4zpw6070yih4";
-> +  };
-> +
-> +  nativeBuildInputs = [ gcc zlib ];
-> +  propagatedBuildInputs = with pythonPackages; [
+Changes requested.
 
-Please add these inputs to the lambda parameters at the top of the file. Otherwise they are not possible to be overridden by downstream users.
+Looking good!
 
-```suggestion
-  propagatedBuildInputs = [
-```
+Please add yourself as the maintainer for these packages.
+When adding yourself as maintainer, make a separate
+commit with the message `maintainers: add <handle>`.
+Add the commit before those making changes to nixpkgs.
