@@ -1,29 +1,15 @@
-From: "Jacob Moody" <moody@posixcafe.org>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] femtolisp: add meta.mainProgram
-Date: Tue, 05 Sep 2023 20:14:58 +0000
-Message-ID: <253508.patch.3e185fa73a9d@nixpkgs.nixlore.dev>
-In-Reply-To: <253508@nixpkgs.nixlore.dev>
-References: <253508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilt: 0.33.4 -> 0.33.5
+Date: Tue, 05 Sep 2023 20:15:12 +0000
+Message-ID: <253401.merged.1693944912@nixpkgs.nixlore.dev>
+In-Reply-To: <253401@nixpkgs.nixlore.dev>
+References: <253401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253508/commits/3e185fa73a9d99b42cc69c2565237f866647fab7
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253401
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/femtolisp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/interpreters/femtolisp/default.nix b/pkgs/development/interpreters/femtolisp/default.nix
-index 06a4f635b3a6b..ecd3bc1f8fd72 100644
---- a/pkgs/development/interpreters/femtolisp/default.nix
-+++ b/pkgs/development/interpreters/femtolisp/default.nix
-@@ -36,5 +36,6 @@ stdenv.mkDerivation {
-     maintainers = with lib.maintainers; [ moody ];
-     broken = stdenv.isDarwin;
-     platforms = lib.platforms.unix;
-+    mainProgram = "flisp";
-   };
- }
+Merged into master as 36872c005b778ee29706da4f32e50a8a95bb3824.
