@@ -1,41 +1,110 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pyenphase: init at 1.9.1
-Date: Tue, 05 Sep 2023 21:20:02 +0000
-Message-ID: <253516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pyenphase: init at 1.9.1
+Date: Tue, 05 Sep 2023 21:20:03 +0000
+Message-ID: <253516.patch.618e9a86e161@nixpkgs.nixlore.dev>
+In-Reply-To: <253516@nixpkgs.nixlore.dev>
+References: <253516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253516/commits/618e9a86e16117ad0b437b461ba674a6ba97c03e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Library to control enphase envoy
-
 https://github.com/pyenphase/pyenphase
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253516
-base-commit: c9895de25c56a6c307e56a680104e9cc7fb1311d
+ .../python-modules/pyenphase/default.nix      | 70 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyenphase/default.nix
+
+diff --git a/pkgs/development/python-modules/pyenphase/default.nix b/pkgs/development/python-modules/pyenphase/default.nix
+new file mode 100644
+index 0000000000000..9861c376bb645
+--- /dev/null
++++ b/pkgs/development/python-modules/pyenphase/default.nix
+@@ -0,0 +1,70 @@
++{ lib
++, awesomeversion
++, buildPythonPackage
++, envoy-utils
++, fetchFromGitHub
++, httpx
++, lxml
++, orjson
++, poetry-core
++, pyjwt
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++, respx
++, syrupy
++, tenacity
++}:
++
++buildPythonPackage rec {
++  pname = "pyenphase";
++  version = "1.9.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "pyenphase";
++    repo = "pyenphase";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-6ThUly9ITs2UMCCBFTyKSNnD5Y87GmBA+iaTjk/mJWw=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=pyenphase --cov-report=term-missing:skip-covered" ""
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    awesomeversion
++    envoy-utils
++    httpx
++    lxml
++    orjson
++    pyjwt
++    tenacity
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++    respx
++    syrupy
++  ];
++
++  pythonImportsCheck = [
++    "pyenphase"
++  ];
++
++  meta = with lib; {
++    description = "Library to control enphase envoy";
++    homepage = "https://github.com/pyenphase/pyenphase";
++    changelog = "https://github.com/pyenphase/pyenphase/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f096bc9503d8e..6541327376dc7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9046,6 +9046,8 @@ self: super: with self; {
+     inherit (pkgs) enchant2;
+   };
+ 
++  pyenphase = callPackage ../development/python-modules/pyenphase { };
++
+   pyenvisalink = callPackage ../development/python-modules/pyenvisalink { };
+ 
+   pyephember = callPackage ../development/python-modules/pyephember { };
