@@ -1,48 +1,43 @@
-From: "Lin Jian" <me@linj.tech>
+From: "jasoncg" <jasoncg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] build-support/emacs: fix name when overrideAttrs is used
-Date: Tue, 05 Sep 2023 15:52:54 +0000
-Message-ID: <253448.patch.8607b93c6cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <253448@nixpkgs.nixlore.dev>
-References: <253448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wofi-emoji: 2022-08-19 -> 2023-06-19 officially maintained fork
+Date: Tue, 05 Sep 2023 15:54:32 +0000
+Message-ID: <253449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253448/commits/8607b93c6cc9419e9506ade403705b95964f25d3
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253449
+X-GitHub-Login: jasoncg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before:
+## Description of changes
 
-nix-repl> (pkgs.emacs.pkgs.eglot.overrideAttrs { version = "6.0"; }).name
-"emacs-eglot-1.15"
+Updated wofi-emoji to the latest version from the maintained fork, as indicated by the original developer
 
-After:
+Original: https://github.com/dln/wofi-emoji
+Maintained Fork: https://github.com/Zeioth/wofi-emoji
 
-nix-repl> (pkgs.emacs.pkgs.eglot.overrideAttrs { version = "6.0"; }).name
-"emacs-eglot-6.0"
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/emacs/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/build-support/emacs/generic.nix b/pkgs/build-support/emacs/generic.nix
-index 8072e8b47ef59..291f45d513b7f 100644
---- a/pkgs/build-support/emacs/generic.nix
-+++ b/pkgs/build-support/emacs/generic.nix
-@@ -19,8 +19,8 @@ let
-   };
- in
- 
--stdenv.mkDerivation ({
--  name = "emacs-${pname}-${version}";
-+stdenv.mkDerivation (finalAttrs: ({
-+  name = "emacs-${pname}-${finalAttrs.version}";
- 
-   unpackCmd = ''
-     case "$curSrc" in
-@@ -83,4 +83,4 @@ stdenv.mkDerivation ({
-   '';
- }
- 
--// removeAttrs args [ "buildInputs" "packageRequires" "meta" ])
-+// removeAttrs args [ "buildInputs" "packageRequires" "meta" ]))
+GitHub: https://github.com/NixOS/nixpkgs/pull/253449
+base-commit: d65a23c7e6cfee89ea8c841dd54f3bf611727f00
