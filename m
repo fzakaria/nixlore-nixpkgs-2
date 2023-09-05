@@ -1,15 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hotdoc: 0.13.7 -> 0.15
-Date: Tue, 05 Sep 2023 00:36:27 +0000
-Message-ID: <252196.merged.1693874187@nixpkgs.nixlore.dev>
-In-Reply-To: <252196@nixpkgs.nixlore.dev>
-References: <252196@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qtile
+Date: Tue, 05 Sep 2023 05:28:50 +0000
+Message-ID: <252320.c1705966297@nixpkgs.nixlore.dev>
+In-Reply-To: <252320@nixpkgs.nixlore.dev>
+References: <252320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252196
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252320#issuecomment-1705966297
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4a99296ac35f92092120d2323e67b9790ca858b9.
+@arjan-s
+
+It'd be really cool if you can make an overlay flake for it!
