@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rot8: init at 0.1.5
-Date: Tue, 05 Sep 2023 02:00:35 +0000
-Message-ID: <253177.r1610079022@nixpkgs.nixlore.dev>
-In-Reply-To: <253177@nixpkgs.nixlore.dev>
-References: <253177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lxd: add preseed option
+Date: Tue, 05 Sep 2023 02:02:31 +0000
+Message-ID: <253283.c1705843607@nixpkgs.nixlore.dev>
+In-Reply-To: <253283@nixpkgs.nixlore.dev>
+References: <253283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253177#pullrequestreview-1610079022
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253283#issuecomment-1705843607
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> nixosTests.lxd on x86_64-linux — Unexpected error: command failed with exit code 1
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+I desist.
