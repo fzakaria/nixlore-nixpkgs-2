@@ -1,15 +1,27 @@
-From: "tmarkov" <tmarkov@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot use a different xdg desktop portal with hyprland
-Date: Tue, 05 Sep 2023 18:13:54 +0000
-Message-ID: <247952.c1707087700@nixpkgs.nixlore.dev>
-In-Reply-To: <247952@nixpkgs.nixlore.dev>
-References: <247952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.djangorestframework-stubs: init at 3.14.2
+Date: Tue, 05 Sep 2023 19:12:24 +0000
+Message-ID: <247913.rc1316297095@nixpkgs.nixlore.dev>
+In-Reply-To: <247913.rc1298493167@nixpkgs.nixlore.dev>
+References: <247913@nixpkgs.nixlore.dev> <247913.rc1298493167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247952#issuecomment-1707087700
-X-GitHub-Login: tmarkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247913#discussion_r1316297095
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still getting the error `function 'anonymous lambda' called with unexpected argument 'hyprland-share-picker'` when trying to use `xdg-desktop-portal-wlr`, on latest unstable (rev. b12803b6d90e2e583429bb79b859ca53c348b39a).
+> diff --git a/pkgs/development/python-modules/djangorestframework-stubs/default.nix b/pkgs/development/python-modules/djangorestframework-stubs/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    mypy
+> +  ];
+> +
+> +  checkInputs = [
+> +    py
+> +    pytest-mypy-plugins
+
+Thanks, updated!
