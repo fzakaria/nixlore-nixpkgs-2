@@ -1,15 +1,21 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabula: pin jre version
-Date: Tue, 05 Sep 2023 13:23:20 +0000
-Message-ID: <222581.c1706615445@nixpkgs.nixlore.dev>
-In-Reply-To: <222581@nixpkgs.nixlore.dev>
-References: <222581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meteor: 2.7.3 -> 2.11.0
+Date: Tue, 05 Sep 2023 22:04:51 +0000
+Message-ID: <222761.c1707366930@nixpkgs.nixlore.dev>
+In-Reply-To: <222761@nixpkgs.nixlore.dev>
+References: <222761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222581#issuecomment-1706615445
-X-GitHub-Login: virusdave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222761#issuecomment-1707366930
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated PR description to note that this mitigates the problem described here: https://github.com/NixOS/nixpkgs/commit/2b14eec435ad7b4e7a3ca571458b176ef0367039
+Result of `nixpkgs-review pr 222761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- meteor
+
+Logs: https://gist.github.com/pbsds/67d8d9b19759e5b9dd24b53191aff8f8
