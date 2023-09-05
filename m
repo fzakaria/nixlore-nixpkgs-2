@@ -1,68 +1,71 @@
 From: "Patsakula Nikita" <nikita.patsakula@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python311Packages.yargy: init at 0.16.0
-Date: Tue, 05 Sep 2023 12:04:47 +0000
-Message-ID: <253417.patch.9e227c3bbdcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python311Packages.navec: init at 0.10.0
+Date: Tue, 05 Sep 2023 12:04:48 +0000
+Message-ID: <253417.patch.64c24354880f@nixpkgs.nixlore.dev>
 In-Reply-To: <253417@nixpkgs.nixlore.dev>
 References: <253417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417/commits/9e227c3bbdcc2dee1a841ea12ad040a454116e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417/commits/64c24354880f143f25709f39dab2bc4a8ac728e4
 X-GitHub-Login: npatsakula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/yargy/default.nix          | 29 +++++++++++++++++++
+ .../python-modules/navec/default.nix          | 32 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/yargy/default.nix
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/navec/default.nix
 
-diff --git a/pkgs/development/python-modules/yargy/default.nix b/pkgs/development/python-modules/yargy/default.nix
+diff --git a/pkgs/development/python-modules/navec/default.nix b/pkgs/development/python-modules/navec/default.nix
 new file mode 100644
-index 0000000000000..30ada41f87b02
+index 0000000000000..02a55e5d6619f
 --- /dev/null
-+++ b/pkgs/development/python-modules/yargy/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/navec/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pymorphy2
++, numpy
++, razdel
++, gensim
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "yargy";
-+  version = "0.16.0";
++  pname = "navec";
++  version = "0.10.0";
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-yRfu+zKkDCPEa2yojWiScHLdAKuU6Q/V3GqwpitZtZM=";
++    hash = "sha256-TyNHSxwnmvbGBfhOeHPofEfKWLDFOKP50w2QxgnJ/SE=";
 +  };
 +
-+  propagatedBuildInputs = [ pymorphy2 ];
-+  pythonImportCheck = [ "yargy" ];
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  pytestFlagsArray = [ "tests" ];
++  propagatedBuildInputs = [ numpy razdel ];
++  nativeCheckInputs = [ pytestCheckHook gensim ];
++  # TODO: remove when gensim usage will be fixed in `navec`.
++  disabledTests = [ "test_gensim" ];
++  pythonImportCheck = [ "navec" ];
 +
 +  meta = with lib; {
-+    description = "Rule-based facts extraction for Russian language";
-+    homepage = "https://github.com/natasha/yargu";
++    description = "Compact high quality word embeddings for Russian language";
++    homepage = "https://github.com/natasha/navec";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ npatsakula ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df127b167385a..ce68e6de33dca 100644
+index ce68e6de33dca..5b9972533695f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14012,6 +14012,8 @@ self: super: with self; {
+@@ -6991,6 +6991,8 @@ self: super: with self; {
  
-   yarg = callPackage ../development/python-modules/yarg { };
+   nanoleaf = callPackage ../development/python-modules/nanoleaf { };
  
-+  yagry = callPackage ../development/python-modules/yargy { };
++  navec = callPackage ../development/python-modules/navec { };
 +
-   yark = callPackage ../development/python-modules/yark { };
+   nomadnet = callPackage ../development/python-modules/nomadnet { };
  
-   yarl = callPackage ../development/python-modules/yarl { };
+   nox = callPackage ../development/python-modules/nox { };
