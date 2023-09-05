@@ -1,20 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "samueltardieu" <samueltardieu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luigi: 3.0.2 -> 3.3.0
-Date: Tue, 05 Sep 2023 09:22:23 +0000
-Message-ID: <253389.c1706256392@nixpkgs.nixlore.dev>
-In-Reply-To: <253389@nixpkgs.nixlore.dev>
-References: <253389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] which: enable 64-bit API on 32-bit systems
+Date: Tue, 05 Sep 2023 09:29:10 +0000
+Message-ID: <253382.c1706267812@nixpkgs.nixlore.dev>
+In-Reply-To: <253382@nixpkgs.nixlore.dev>
+References: <253382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253389#issuecomment-1706256392
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253382#issuecomment-1706267812
+X-GitHub-Login: samueltardieu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253389` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- luigi
-- luigi.dist
+Good catch!
