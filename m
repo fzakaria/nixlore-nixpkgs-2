@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ipscan: set alias `angryipscanner` for package
-Date: Tue, 05 Sep 2023 21:32:54 +0000
-Message-ID: <252555.merged.1693949574@nixpkgs.nixlore.dev>
-In-Reply-To: <252555@nixpkgs.nixlore.dev>
-References: <252555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: 0.3.2 -> 0.4.0
+Date: Tue, 05 Sep 2023 22:00:34 +0000
+Message-ID: <252347.rc1316460681@nixpkgs.nixlore.dev>
+In-Reply-To: <252347.patch.38e5440ae42a@nixpkgs.nixlore.dev>
+References: <252347@nixpkgs.nixlore.dev> <252347.patch.38e5440ae42a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252347#discussion_r1316460681
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92dff2020a6fe5e09cb622e6bafbdd34bea57e1c.
+> diff --git a/pkgs/development/tools/rust/dioxus-cli/default.nix b/pkgs/development/tools/rust/dioxus-cli/default.nix
+> @@ -1,29 +1,47 @@
+> [...]
+> +    "--skip=server::web::proxy::test::add_proxy"
+> +    "--skip=server::web::proxy::test::add_proxy_trailing_slash"
+>    ];
+>  
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/dx --version | grep "dioxus ${version}"
+> +  '';
+
+It's worth trying `passthru.tests.version = testers.testVersion { ... }` here.
