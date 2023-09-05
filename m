@@ -1,44 +1,40 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luigi: 3.0.2 -> 3.3.0
-Date: Tue, 05 Sep 2023 09:12:12 +0000
-Message-ID: <253389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luigi: 3.0.2 -> 3.3.0
+Date: Tue, 05 Sep 2023 09:12:13 +0000
+Message-ID: <253389.patch.bb8cb540743e@nixpkgs.nixlore.dev>
+In-Reply-To: <253389@nixpkgs.nixlore.dev>
+References: <253389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253389/commits/bb8cb540743e663765b96ad1010812e3e147a890
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-change log: https://github.com/spotify/luigi/releases/tag/3.3.0
-
-diff: https://github.com/spotify/luigi/compare/3.0.2...3.3.0
-
-added tenacity python package as it has been introduced as an upstream dependency of luigi
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253389
-base-commit: 9f10c1bb7c102b1a340f11f9e9e1361f97c2ae3a
+ pkgs/applications/networking/cluster/luigi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/luigi/default.nix b/pkgs/applications/networking/cluster/luigi/default.nix
+index 81ddb68b69e0d..7cbdab0d654b8 100644
+--- a/pkgs/applications/networking/cluster/luigi/default.nix
++++ b/pkgs/applications/networking/cluster/luigi/default.nix
+@@ -2,14 +2,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "luigi";
+-  version = "3.0.2";
++  version = "3.3.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "b4b1ccf086586d041d7e91e68515d495c550f30e4d179d63863fea9ccdbb78eb";
++    sha256 = "sha256-zIZC3rbiLwYB7o34rT3mOagVIbfmY6elBEkZGFrSs1c=";
+   };
+ 
+-  propagatedBuildInputs = with python3.pkgs; [ python-dateutil tornado python-daemon boto3 ];
++  propagatedBuildInputs = with python3.pkgs; [ python-dateutil tornado python-daemon boto3 tenacity ];
+ 
+   # Requires tox, hadoop, and google cloud
+   doCheck = false;
