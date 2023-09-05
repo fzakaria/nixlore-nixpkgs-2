@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krelay: 0.0.5 -> 0.0.6
-Date: Tue, 05 Sep 2023 13:36:08 +0000
-Message-ID: <253384.merged.1693920968@nixpkgs.nixlore.dev>
-In-Reply-To: <253384@nixpkgs.nixlore.dev>
-References: <253384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex: 1.29.0 -> 1.30.1
+Date: Tue, 05 Sep 2023 13:37:02 +0000
+Message-ID: <253187.c1706639893@nixpkgs.nixlore.dev>
+In-Reply-To: <253187@nixpkgs.nixlore.dev>
+References: <253187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253384
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253187#issuecomment-1706639893
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec10e1302442be86f18398cc0f2a45ba3ba605d4.
+Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-23.05
+git worktree add -d .worktree/backport-253187-to-release-23.05 origin/release-23.05
+cd .worktree/backport-253187-to-release-23.05
+git checkout -b backport-253187-to-release-23.05
+ancref=$(git merge-base 4b02fb207a9c8c6b19c225a701c01574a28c8548 3727f2536df52d2cc758b11d90452b657a432a13)
+git cherry-pick -x $ancref..3727f2536df52d2cc758b11d90452b657a432a13
+```
