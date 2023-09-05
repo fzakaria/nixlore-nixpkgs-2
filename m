@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.05] Backport simple package paths: part 1b
-Date: Tue, 05 Sep 2023 18:58:49 +0000
-Message-ID: <253442.r1611741107@nixpkgs.nixlore.dev>
-In-Reply-To: <253442@nixpkgs.nixlore.dev>
-References: <253442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luigi: 3.0.2 -> 3.3.0
+Date: Tue, 05 Sep 2023 18:59:32 +0000
+Message-ID: <253389.merged.1693940372@nixpkgs.nixlore.dev>
+In-Reply-To: <253389@nixpkgs.nixlore.dev>
+References: <253389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253442#pullrequestreview-1611741107
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253389
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into master as e9b8b78affb3e881e33680acfd999697493fd38a.
