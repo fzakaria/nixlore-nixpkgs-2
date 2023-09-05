@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-jena-fuseki: add darwin support
-Date: Tue, 05 Sep 2023 20:56:18 +0000
-Message-ID: <253501.c1707299551@nixpkgs.nixlore.dev>
-In-Reply-To: <253501@nixpkgs.nixlore.dev>
-References: <253501@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacs29-macport
+Date: Tue, 05 Sep 2023 20:58:28 +0000
+Message-ID: <253502.c1707302352@nixpkgs.nixlore.dev>
+In-Reply-To: <253502@nixpkgs.nixlore.dev>
+References: <253502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253501#issuecomment-1707299551
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253502#issuecomment-1707302352
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253501` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Well, I don't have machine to test Darwin things.
 
-  1 package built:
-
-- apache-jena-fuseki
+But, is this a home-manager related thing? Have you tried to run a nix-shell?
