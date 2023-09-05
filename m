@@ -1,19 +1,24 @@
-From: "shnarazk" <shnarazk@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kissat: 3.0.0 -> 3.1.0
-Date: Tue, 05 Sep 2023 09:58:37 +0000
-Message-ID: <253362.r1610686609@nixpkgs.nixlore.dev>
-In-Reply-To: <253362@nixpkgs.nixlore.dev>
-References: <253362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sensible-side-buttons: init at 1.0.6
+Date: Tue, 05 Sep 2023 09:58:42 +0000
+Message-ID: <253352.rc1315670827@nixpkgs.nixlore.dev>
+In-Reply-To: <253352.patch.f41a52de42eb@nixpkgs.nixlore.dev>
+References: <253352@nixpkgs.nixlore.dev> <253352.patch.f41a52de42eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253362#pullrequestreview-1610686609
-X-GitHub-Login: shnarazk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253352#discussion_r1315670827
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29105,6 +29105,8 @@ with pkgs;
+>  
+>    teensy-udev-rules = callPackage ../os-specific/linux/teensy-udev-rules { };
+>  
+> +  sensible-side-buttons-bin = callPackage ../os-specific/darwin/sensible-side-buttons-bin { };
 
-Checked on Darwin.
-
-Reviewed-by: shnarazk <shnarazk@users.noreply.github.com>
+```suggestion
+  sensible-side-buttons = callPackage ../os-specific/darwin/sensible-side-buttons { };
+```
