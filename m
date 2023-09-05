@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gambatte: move package to pkgs/applications/emulators
-Date: Tue, 05 Sep 2023 13:41:55 +0000
-Message-ID: <251064.closed.1693921315@nixpkgs.nixlore.dev>
-In-Reply-To: <251064@nixpkgs.nixlore.dev>
-References: <251064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_19: 1.9.2 -> 1.9.3
+Date: Tue, 05 Sep 2023 14:08:06 +0000
+Message-ID: <251278.c1706696880@nixpkgs.nixlore.dev>
+In-Reply-To: <251278@nixpkgs.nixlore.dev>
+References: <251278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251064
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251278#issuecomment-1706696880
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi @NickCao, what do you think of back-porting this PR to the stable branch?
