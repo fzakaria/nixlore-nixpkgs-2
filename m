@@ -1,71 +1,40 @@
-From: "AndreasZeissner" <AndreasZeissner@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: redpanda-server
-Date: Tue, 05 Sep 2023 22:07:31 +0000
-Message-ID: <253529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grpc: work around clang limitations
+Date: Tue, 05 Sep 2023 22:08:20 +0000
+Message-ID: <253530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253529
-X-GitHub-Login: AndreasZeissner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253530
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. run nix-shell -p redpanda-server
+Clang checks for a deployment target of at least 10.13 when using aligned allocations even though it has an implementaiton using `posix_memalign`, which is available in the 10.12 SDK. Work around this check by lying to clang about what the deployment target is.
 
-### Build log
+## Things done
 
-```
-CMake Error at /nix/store/201j99lxv8i53s946rdgjir9m8npqp44-cmake-3.26.4/share/cmake-3.26/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
-  Could NOT find LibXml2 (missing: LIBXML2_LIBRARY LIBXML2_INCLUDE_DIR)
-Call Stack (most recent call first):
-  /nix/store/201j99lxv8i53s946rdgjir9m8npqp44-cmake-3.26.4/share/cmake-3.26/Modules/FindPackageHandleStandardArgs.cmake:600 (_FPHSA_FAILURE_MESSAGE)
-  /nix/store/201j99lxv8i53s946rdgjir9m8npqp44-cmake-3.26.4/share/cmake-3.26/Modules/FindLibXml2.cmake:108 (FIND_PACKAGE_HANDLE_STANDARD_ARGS)
-  src/v/cloud_storage_clients/CMakeLists.txt:2 (find_package)
-
-
--- Configuring incomplete, errors occurred!
-error: builder for '/nix/store/aicgp05vlfvj38iw5licxmiglyg47a3g-redpanda-23.1.13.drv' failed with exit code 1;
-       last 10 log lines:
-       > -- Found Protobuf: /nix/store/xsdyj4cw24nmmldbmx9f5ibxxczn8dhv-protobuf-3.21.12/lib/libprotobuf.so (found version "3.21.12")
-       > CMake Error at /nix/store/201j99lxv8i53s946rdgjir9m8npqp44-cmake-3.26.4/share/cmake-3.26/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
-       >   Could NOT find LibXml2 (missing: LIBXML2_LIBRARY LIBXML2_INCLUDE_DIR)
-       > Call Stack (most recent call first):
-       >   /nix/store/201j99lxv8i53s946rdgjir9m8npqp44-cmake-3.26.4/share/cmake-3.26/Modules/FindPackageHandleStandardArgs.cmake:600 (_FPHSA_FAILURE_MESSAGE)
-       >   /nix/store/201j99lxv8i53s946rdgjir9m8npqp44-cmake-3.26.4/share/cmake-3.26/Modules/FindLibXml2.cmake:108 (FIND_PACKAGE_HANDLE_STANDARD_ARGS)
-       >   src/v/cloud_storage_clients/CMakeLists.txt:2 (find_package)
-       >
-       > 
-       > -- Configuring incomplete, errors occurred!
-       For full logs, run 'nix log /nix/store/aicgp05vlfvj38iw5licxmiglyg47a3g-redpanda-23.1.13.drv'.
-
-```
-
-### Additional context
-
-I tried to install *redpanda-server* which failed with the error above, I tried to reproduce it on multiple nix machines without success. I would dig into it but need some guidance what's happening here.  
-
-### Notify maintainers
-
-@avakhrenev 
-@happysalada 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.34, NixOS, 23.05 (Stoat), 23.05.1249.ef0bc397634`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.3`
- - channels(user): `"home-manager-23.05.tar.gz, nixpkgs"`
- - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/253529
+GitHub: https://github.com/NixOS/nixpkgs/pull/253530
+base-commit: ebeb6fb7f60747db9b2c0de280df8d774d28fb47
