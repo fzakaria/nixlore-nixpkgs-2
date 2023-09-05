@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lime: 5.2.6 -> 5.2.98
-Date: Tue, 05 Sep 2023 13:53:38 +0000
-Message-ID: <231344.c1706670181@nixpkgs.nixlore.dev>
+Date: Tue, 05 Sep 2023 19:20:21 +0000
+Message-ID: <231344.closed.1693941621@nixpkgs.nixlore.dev>
 In-Reply-To: <231344@nixpkgs.nixlore.dev>
 References: <231344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231344#issuecomment-1706670181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/231344
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #252773.
+Closed without merging.
