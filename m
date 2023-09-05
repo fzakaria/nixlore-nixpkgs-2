@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] praat: 6.3.15 -> 6.3.16
-Date: Tue, 05 Sep 2023 07:57:20 +0000
-Message-ID: <253378.patch.2e6368cd60f4@nixpkgs.nixlore.dev>
-In-Reply-To: <253378@nixpkgs.nixlore.dev>
-References: <253378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] anbox: unbreak
+Date: Tue, 05 Sep 2023 08:10:34 +0000
+Message-ID: <253146.rc1315536437@nixpkgs.nixlore.dev>
+In-Reply-To: <253146.rc1315333050@nixpkgs.nixlore.dev>
+References: <253146@nixpkgs.nixlore.dev> <253146.rc1315333050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253378/commits/2e6368cd60f4ca7d1a7ef06479df8fce05901311
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253146#discussion_r1315536437
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/praat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
+> @@ -133,31 +150,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +  passthru.postmarketos-image = callPackage ./anbox-image.nix { };
+>  
+>    meta = with lib; {
+>      homepage = "https://anbox.io";
+>      description = "Android in a box";
+>      license = licenses.gpl2;
+> -    maintainers = with maintainers; [ edwtjo ];
+> +    maintainers = with maintainers; [ edwtjo samueldr ];
 
-diff --git a/pkgs/applications/audio/praat/default.nix b/pkgs/applications/audio/praat/default.nix
-index e4cb6ecb690b2..8b2770ecd27e9 100644
---- a/pkgs/applications/audio/praat/default.nix
-+++ b/pkgs/applications/audio/praat/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "praat";
--  version = "6.3.15";
-+  version = "6.3.16";
- 
-   src = fetchFromGitHub {
-     owner = "praat";
-     repo = "praat";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Lo0aJ3BbFkZxAJZyOTzso9esYnkTkeKAFNUi7Q2d/hI=";
-+    hash = "sha256-0g16EblefuUU99RgcwtGrPWniGGlOt6GjVjyNdzN3GY=";
-   };
- 
-   nativeBuildInputs = [
+Oh sure, I dropped the patch.
