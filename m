@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-startupitem: fix typo in comment
-Date: Mon, 04 Sep 2023 21:38:53 +0000
-Message-ID: <249567.merged.1693863533@nixpkgs.nixlore.dev>
-In-Reply-To: <249567@nixpkgs.nixlore.dev>
-References: <249567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.irctokens: 2.0.1 -> 2.0.2, python3Packages.ircstates: 0.11.8 -> 0.12.1, python3Packages.ircrobots: 0.4.6 -> 0.6.6
+Date: Tue, 05 Sep 2023 00:47:21 +0000
+Message-ID: <249740.c1705802023@nixpkgs.nixlore.dev>
+In-Reply-To: <249740@nixpkgs.nixlore.dev>
+References: <249740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249567
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/249740#issuecomment-1705802023
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b80a27d04fa08b9215d98ae87b72fc4d097067a2.
+@mweinelt boop
