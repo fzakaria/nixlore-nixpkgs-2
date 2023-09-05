@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.aioairzone: 0.6.7 -> 0.6.8
-Date: Tue, 05 Sep 2023 18:46:01 +0000
-Message-ID: <253489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.millheater: 0.11.1 -> 0.11.2
+Date: Tue, 05 Sep 2023 18:46:24 +0000
+Message-ID: <253490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253490
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Noltari/aioairzone/compare/refs/tags/0.6.7...0.6.8
+Diff: https://github.com/Danielhiversen/pymill/compare/refs/tags/0.11.1...0.11.2
 
-Changelog: https://github.com/Noltari/aioairzone/releases/tag/0.6.8
+Changelog: https://github.com/Danielhiversen/pymill/releases/tag/0.11.2
 
 ## Description of changes
 
@@ -38,5 +38,5 @@ Changelog: https://github.com/Noltari/aioairzone/releases/tag/0.6.8
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253489
-base-commit: b1359ee3cedaaad324b84cfcb0462c3220c3b297
+GitHub: https://github.com/NixOS/nixpkgs/pull/253490
+base-commit: 6fc88c9e840ae063f86b39b1a28887b802b6b8d8
