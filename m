@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MoritzBoehme" <MoritzBoehme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailsend-go: init at 1.0.10
-Date: Tue, 05 Sep 2023 18:03:31 +0000
-Message-ID: <252383.c1707068085@nixpkgs.nixlore.dev>
-In-Reply-To: <252383@nixpkgs.nixlore.dev>
-References: <252383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.surge: use buildNpmPackage
+Date: Tue, 05 Sep 2023 19:15:53 +0000
+Message-ID: <252460.r1611771923@nixpkgs.nixlore.dev>
+In-Reply-To: <252460@nixpkgs.nixlore.dev>
+References: <252460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252383#issuecomment-1707068085
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252460#pullrequestreview-1611771923
+X-GitHub-Login: MoritzBoehme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2629
+Reviewed-by: MoritzBoehme <MoritzBoehme@users.noreply.github.com>
