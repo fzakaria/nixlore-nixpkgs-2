@@ -1,68 +1,66 @@
 From: "Patsakula Nikita" <nikita.patsakula@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python311Packages.ipymarkup: init at 0.9.0
-Date: Tue, 05 Sep 2023 12:04:45 +0000
-Message-ID: <253417.patch.b343fdee84ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python311Packages.razdel: init at 0.5.0
+Date: Tue, 05 Sep 2023 12:04:46 +0000
+Message-ID: <253417.patch.3ed64b73838e@nixpkgs.nixlore.dev>
 In-Reply-To: <253417@nixpkgs.nixlore.dev>
 References: <253417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417/commits/b343fdee84ca283a43fd7d95abbe46d2b3b4b6a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253417/commits/3ed64b73838e4b43ea99ad49d3610550caf35eba
 X-GitHub-Login: npatsakula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipymarkup/default.nix      | 29 +++++++++++++++++++
+ .../python-modules/razdel/default.nix         | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipymarkup/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/razdel/default.nix
 
-diff --git a/pkgs/development/python-modules/ipymarkup/default.nix b/pkgs/development/python-modules/ipymarkup/default.nix
+diff --git a/pkgs/development/python-modules/razdel/default.nix b/pkgs/development/python-modules/razdel/default.nix
 new file mode 100644
-index 0000000000000..1731c3c2075bf
+index 0000000000000..c870ba819ba17
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipymarkup/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/razdel/default.nix
+@@ -0,0 +1,27 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, intervaltree
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ipymarkup";
-+  version = "0.9.0";
++  pname = "razdel";
++  version = "0.5.0";
 +  format = "setuptools";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-P0v6EP1mKTIBr4SEp+a8tyO/LjPZpqoAiCZxr5yiaRE=";
++    hash = "sha256-QzTA/f401OiIzw7YVJaMnfFPClR9+Qmnf0Y0+f/mJuY=";
 +  };
 +
-+  propagatedBuildInputs = [ intervaltree ];
-+  pythonImportCheck = [ "ipymarkup" ];
-+
-+  # Upstream has no tests:
-+  doCheck = false;
++  nativeCheckInputs = [ pytestCheckHook ];
++  pytestFlagsArray = [ "razdel" ];
++  pythonImportCheck = [ "razdel" ];
 +
 +  meta = with lib; {
-+    description = "Collection of NLP visualizations for NER and syntax tree markup";
-+    homepage = "https://github.com/natasha/ipymarkup";
++    description = "Rule-based system for Russian sentence and word tokenization";
++    homepage = "https://github.com/natasha/razdel";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ npatsakula ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 04914a09a0736..ad2b0de16fc2f 100644
+index ad2b0de16fc2f..df127b167385a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5292,6 +5292,8 @@ self: super: with self; {
+@@ -11013,6 +11013,8 @@ self: super: with self; {
  
-   ipykernel = callPackage ../development/python-modules/ipykernel { };
+   ray = callPackage ../development/python-modules/ray { redis = pkgs.redis; };
  
-+  ipymarkup = callPackage ../development/python-modules/ipymarkup { };
++  razdel = callPackage ../development/python-modules/razdel { };
 +
-   ipympl = callPackage ../development/python-modules/ipympl { };
+   rbtools = callPackage ../development/python-modules/rbtools { };
  
-   ipyparallel = callPackage ../development/python-modules/ipyparallel { };
+   rchitect = callPackage ../development/python-modules/rchitect { };
