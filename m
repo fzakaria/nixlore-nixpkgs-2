@@ -1,142 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] llvmPackages.lldb: use substituteAll
+Subject: [PATCH 0/2] python3Packages.{shiboken,pyside}6: 6.5.0 -> 6.5.2
 Date: Tue, 05 Sep 2023 22:17:27 +0000
-Message-ID: <253533.patch.980902465366@nixpkgs.nixlore.dev>
-In-Reply-To: <253533@nixpkgs.nixlore.dev>
-References: <253533@nixpkgs.nixlore.dev>
+Message-ID: <253534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253533/commits/9809024653669a07266ffc7833349b89b5f5aed0
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253534
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/12/default.nix | 13 +++++++------
- pkgs/development/compilers/llvm/13/default.nix | 13 +++++++------
- pkgs/development/compilers/llvm/14/default.nix | 13 +++++++------
- pkgs/development/compilers/llvm/15/default.nix | 13 +++++++------
- pkgs/development/compilers/llvm/16/default.nix | 13 +++++++------
- 5 files changed, 35 insertions(+), 30 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
-index d7fa0517815c4..2aa60ead0eb9e 100644
---- a/pkgs/development/compilers/llvm/12/default.nix
-+++ b/pkgs/development/compilers/llvm/12/default.nix
-@@ -139,12 +139,13 @@ let
-       src = fetch "lldb" "0g3pj1m3chafavpr35r9fynm85y2hdyla6klj0h28khxs2613i78";
-       patches =
-         let
--          resourceDirPatch = callPackage ({ runCommand, libclang }: (runCommand "resource-dir.patch"
--            {
--              clangLibDir = "${libclang.lib}/lib";
--            } ''
--            substitute '${./lldb/resource-dir.patch}' "$out" --subst-var clangLibDir
--          '')) { };
-+          resourceDirPatch = callPackage
-+            ({ substituteAll, libclang }: substituteAll
-+              {
-+                src = ./lldb/resource-dir.patch;
-+                clangLibDir = "${libclang.lib}/lib";
-+              })
-+            { };
-         in
-         [
-           ./lldb/procfs.patch
-diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-index 42dfd25517792..bc7d356b29770 100644
---- a/pkgs/development/compilers/llvm/13/default.nix
-+++ b/pkgs/development/compilers/llvm/13/default.nix
-@@ -138,12 +138,13 @@ let
-     lldb = callPackage ../common/lldb.nix {
-       patches =
-         let
--          resourceDirPatch = callPackage ({ runCommand, libclang }: (runCommand "resource-dir.patch"
--            {
--              clangLibDir = "${libclang.lib}/lib";
--            } ''
--            substitute '${./lldb/resource-dir.patch}' "$out" --subst-var clangLibDir
--          '')) { };
-+          resourceDirPatch = callPackage
-+            ({ substituteAll, libclang }: substituteAll
-+              {
-+                src = ./lldb/resource-dir.patch;
-+                clangLibDir = "${libclang.lib}/lib";
-+              })
-+            { };
-         in
-         [
-           ./lldb/procfs.patch
-diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
-index 5a7651958027f..994d9e98b1ec4 100644
---- a/pkgs/development/compilers/llvm/14/default.nix
-+++ b/pkgs/development/compilers/llvm/14/default.nix
-@@ -139,12 +139,13 @@ let
-     lldb = callPackage ../common/lldb.nix {
-       patches =
-         let
--          resourceDirPatch = callPackage ({ runCommand, libclang }: (runCommand "resource-dir.patch"
--            {
--              clangLibDir = "${libclang.lib}/lib";
--            } ''
--            substitute '${./lldb/resource-dir.patch}' "$out" --subst-var clangLibDir
--          '')) { };
-+          resourceDirPatch = callPackage
-+            ({ substituteAll, libclang }: substituteAll
-+              {
-+                src = ./lldb/resource-dir.patch;
-+                clangLibDir = "${libclang.lib}/lib";
-+              })
-+            { };
-         in
-         [
-           ./lldb/procfs.patch
-diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index a9fee13d12b02..77d33493848a9 100644
---- a/pkgs/development/compilers/llvm/15/default.nix
-+++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -187,12 +187,13 @@ in let
-     lldb = callPackage ../common/lldb.nix {
-       patches =
-         let
--          resourceDirPatch = callPackage ({ runCommand, libclang }: (runCommand "resource-dir.patch"
--            {
--              clangLibDir = "${libclang.lib}/lib";
--            } ''
--            substitute '${./lldb/resource-dir.patch}' "$out" --subst-var clangLibDir
--          '')) { };
-+          resourceDirPatch = callPackage
-+            ({ substituteAll, libclang }: substituteAll
-+              {
-+                src = ./lldb/resource-dir.patch;
-+                clangLibDir = "${libclang.lib}/lib";
-+              })
-+            { };
-         in
-         [
-           ./lldb/procfs.patch
-diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-index d9a363037a920..fe977de235a67 100644
---- a/pkgs/development/compilers/llvm/16/default.nix
-+++ b/pkgs/development/compilers/llvm/16/default.nix
-@@ -192,12 +192,13 @@ in let
-       '') { };
-       patches =
-         let
--          resourceDirPatch = callPackage ({ runCommand, libclang }: (runCommand "resource-dir.patch"
--            {
--              clangLibDir = "${libclang.lib}/lib";
--            } ''
--            substitute '${./lldb/resource-dir.patch}' "$out" --subst-var clangLibDir
--          '')) { };
-+          resourceDirPatch = callPackage
-+            ({ substituteAll, libclang }: substituteAll
-+              {
-+                src = ./lldb/resource-dir.patch;
-+                clangLibDir = "${libclang.lib}/lib";
-+              })
-+            { };
-         in
-         [
-           # FIXME: do we need this? ./procfs.patch
+https://code.qt.io/cgit/pyside/pyside-setup.git/tree/doc/changelogs/changes-6.5.2
+
+Also includes a fix for building with the clang 16 stdenv on Darwin.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253534
+base-commit: cd23e29c71d74e3042b9e05f281268b52efa555e
