@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bracex: 2.3.post1 -> 2.4
-Date: Tue, 05 Sep 2023 10:34:39 +0000
-Message-ID: <253298.merged.1693910079@nixpkgs.nixlore.dev>
-In-Reply-To: <253298@nixpkgs.nixlore.dev>
-References: <253298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yazi: init
+Date: Tue, 05 Sep 2023 10:35:07 +0000
+Message-ID: <253071.c1706366378@nixpkgs.nixlore.dev>
+In-Reply-To: <253071@nixpkgs.nixlore.dev>
+References: <253071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253298
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253071#issuecomment-1706366378
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e567ffa58bb79999b2e85d4b431d9fbfc1edfa47.
+> I thought that's not provided by upstream. https://github.com/nix-community/home-manager/blob/886ea1d213efd1082f419d066e89ef37635dc970/modules/programs/yazi.nix#L9
+
+It's from yazi's [README](https://github.com/sxyazi/yazi#usage)
