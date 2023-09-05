@@ -1,54 +1,91 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixos/tsm-client: migrate to freeform settings (RFC42)
-Date: Tue, 05 Sep 2023 13:28:40 +0000
-Message-ID: <253428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/tsm*: update product name and URLs
+Date: Tue, 05 Sep 2023 13:28:41 +0000
+Message-ID: <253428.patch.cec6d7f51a32@nixpkgs.nixlore.dev>
+In-Reply-To: <253428@nixpkgs.nixlore.dev>
+References: <253428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253428/commits/cec6d7f51a32d6085caa8636ba3003aa1f4c3be6
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+With the tsm-client 8.1.19.0 release,
+IBM renamed the product brand from
+"IBM Spectrum Protect" to "IBM Storage Protect":
+https://www.ibm.com/support/pages/node/6964770 .
 
-This pull request reworks the `tsm-client` module to be compliant with [RFC42](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) a.k.a. freeform settings.
+The package already got updated in commits
+5ff5b2ae4cea8fa54fe14ad38e3bad1c7a226d63 and
+a4b7a6253286337e212da47835fd3785ea861abb .
 
-`tsm-client` uses a global configuration file that must contain coordinates for each server that it is supposed to contact, similar to `Host` entries in `~/.ssh/config`.  Each server section contains several key-value pairs that can easily be represented by a freeform attribute set.  Details of the change are explained in the corresponding commit message.
-
-Adding migration code for existing configurations is not easy, as the migration happens inside an `attrsOf submodule ...` where `mkRemovedOptionModule` and `mkRenamedOptionModule` don't work out of the box.  This pull request adds additional options inside the submodule that are required by the migration modules to work properly.  All this migration code is added in a separate commit so it can easily be reverted later when it is no longer deemed necessary.  Details on how the migration mechanism works are also explained in the commit message.
-
-Besides, this pull request adds some assertions for more thorough checks on the validity of the server configuration settings and performs some minor cleanups.
-
-As soon as this is merged, the `tsm-client` checkbox in https://github.com/NixOS/nixpkgs/issues/144575 can be checked.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
+The commit at hand updates the modules accordingly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253428
-base-commit: f742f2795a2372b55cd2693803061109d2dc26b0
+ nixos/modules/programs/tsm-client.nix | 6 +++---
+ nixos/modules/services/backup/tsm.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
+index 6cb225d102de2..67b9f6d7a3629 100644
+--- a/nixos/modules/programs/tsm-client.nix
++++ b/nixos/modules/programs/tsm-client.nix
+@@ -144,7 +144,7 @@ let
+     };
+     config.name = mkDefault name;
+     # Client system-options file directives are explained here:
+-    # https://www.ibm.com/docs/en/spectrum-protect/8.1.13?topic=commands-processing-options
++    # https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=commands-processing-options
+     config.extraConfig =
+       mapAttrs (lib.trivial.const mkDefault) (
+         {
+@@ -173,7 +173,7 @@ let
+ 
+   options.programs.tsmClient = {
+     enable = mkEnableOption (lib.mdDoc ''
+-      IBM Spectrum Protect (Tivoli Storage Manager, TSM)
++      IBM Storage Protect (Tivoli Storage Manager, TSM)
+       client command line applications with a
+       client system-options file "dsm.sys"
+     '');
+@@ -251,7 +251,7 @@ let
+   ];
+ 
+   dsmSysText = ''
+-    ****  IBM Spectrum Protect (Tivoli Storage Manager)
++    ****  IBM Storage Protect (Tivoli Storage Manager)
+     ****  client system-options file "dsm.sys".
+     ****  Do not edit!
+     ****  This file is generated by NixOS configuration.
+diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
+index c4de0b16d47d2..8968321f3cee5 100644
+--- a/nixos/modules/services/backup/tsm.nix
++++ b/nixos/modules/services/backup/tsm.nix
+@@ -10,7 +10,7 @@ let
+   options.services.tsmBackup = {
+     enable = mkEnableOption (lib.mdDoc ''
+       automatic backups with the
+-      IBM Spectrum Protect (Tivoli Storage Manager, TSM) client.
++      IBM Storage Protect (Tivoli Storage Manager, TSM) client.
+       This also enables
+       {option}`programs.tsmClient.enable`
+     '');
+@@ -81,7 +81,7 @@ in
+     programs.tsmClient.servers.${cfg.servername}.passwdDir =
+       mkDefault "/var/lib/tsm-backup/password";
+     systemd.services.tsm-backup = {
+-      description = "IBM Spectrum Protect (Tivoli Storage Manager) Backup";
++      description = "IBM Storage Protect (Tivoli Storage Manager) Backup";
+       # DSM_LOG needs a trailing slash to have it treated as a directory.
+       # `/var/log` would be littered with TSM log files otherwise.
+       environment.DSM_LOG = "/var/log/tsm-backup/";
+@@ -89,7 +89,7 @@ in
+       environment.HOME = "/var/lib/tsm-backup";
+       serviceConfig = {
+         # for exit status description see
+-        # https://www.ibm.com/docs/en/spectrum-protect/8.1.13?topic=clients-client-return-codes
++        # https://www.ibm.com/docs/en/storage-protect/8.1.20?topic=clients-client-return-codes
+         SuccessExitStatus = "4 8";
+         # The `-se` option must come after the command.
+         # The `-optfile` option suppresses a `dsm.opt`-not-found warning.
