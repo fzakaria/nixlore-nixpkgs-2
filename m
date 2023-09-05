@@ -1,16 +1,26 @@
-From: "shadowcpy" <shadowcpy@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: python-3.10-qtile-0.22.1
-Date: Mon, 04 Sep 2023 23:18:19 +0000
-Message-ID: <252769.c1705760155@nixpkgs.nixlore.dev>
+Date: Tue, 05 Sep 2023 01:00:58 +0000
+Message-ID: <252769.c1705808486@nixpkgs.nixlore.dev>
 In-Reply-To: <252769@nixpkgs.nixlore.dev>
 References: <252769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252769#issuecomment-1705760155
-X-GitHub-Login: shadowcpy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252769#issuecomment-1705808486
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How would that override look like?
-I am struggling right now to replace the packages
+The simplist way to fix this is to set `qtile.package` to the `nixpkgs/nixos-23.05` version of `qtile`.
+
+If you're using flakes you can [add multiple `nixpkgs` channels](https://nixos.wiki/wiki/Flakes#Importing_packages_from_multiple_channels) and do something like:
+```nix
+{
+  services.xserver.windowManager.qtile = {
+    enable = true;
+    package = pkgs.stable.qtile;
+  };
+}
+```
+Or use whatever method you prefer to get `nixpkgs/nixos-23.05`.
