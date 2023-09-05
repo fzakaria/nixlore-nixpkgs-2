@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-credential-manager: 2.2.2 -> 2.3.2
-Date: Tue, 05 Sep 2023 21:37:07 +0000
-Message-ID: <253285.merged.1693949827@nixpkgs.nixlore.dev>
-In-Reply-To: <253285@nixpkgs.nixlore.dev>
-References: <253285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusuma: 1.3.0 -> 3.1.0
+Date: Tue, 05 Sep 2023 21:39:12 +0000
+Message-ID: <253277.c1707344223@nixpkgs.nixlore.dev>
+In-Reply-To: <253277@nixpkgs.nixlore.dev>
+References: <253277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253285
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253277#issuecomment-1707344223
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33cb451ef96444cc32f66dd2673ba27414f8f6fb.
+Result of `nixpkgs-review pr 253277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fusuma
