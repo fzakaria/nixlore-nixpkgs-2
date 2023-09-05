@@ -1,40 +1,65 @@
-From: "star-szr" <star-szr@users.noreply.github.com>
+From: "Scott Zhu Reeves" <327943+star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] carapace: 0.26.0 -> 0.27.0
-Date: Tue, 05 Sep 2023 15:15:22 +0000
-Message-ID: <253444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] carapace: 0.26.0 -> 0.27.0
+Date: Tue, 05 Sep 2023 15:15:23 +0000
+Message-ID: <253444.patch.4e7015605803@nixpkgs.nixlore.dev>
+In-Reply-To: <253444@nixpkgs.nixlore.dev>
+References: <253444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253444/commits/4e70156058034c47c828198bc315f2ed11fca89f
 X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/rsteube/carapace-bin/releases/tag/v0.27.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253444
-base-commit: ff766898cc00e0e9e45e5d12c26a132b93d6cb8d
+ pkgs/shells/carapace/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix  | 4 +++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/shells/carapace/default.nix b/pkgs/shells/carapace/default.nix
+index f6df115124f9c..ee5f254089c48 100644
+--- a/pkgs/shells/carapace/default.nix
++++ b/pkgs/shells/carapace/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "carapace";
+-  version = "0.26.0";
++  version = "0.27.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rsteube";
+     repo = "${pname}-bin";
+     rev = "v${version}";
+-    sha256 = "sha256-1e2hrAoFtnG1lU7evYnJXs65qmLNvO6fO9kPqjv66YE=";
++    hash = "sha256-UcJbWOYkNUJEilJL/LG5o+I1ugqEOEGfs+uvKUMnTMU=";
+   };
+ 
+-  vendorHash = "sha256-T0N6e96F/4HkHKYNiPFME/PUJGh+pbTmmb4SdZiDVgw=";
++  vendorHash = "sha256-PN8ARsJQqRj333ervoy24PZoWkrCIYiGxOovzEhPNZQ=";
+ 
+   ldflags = [
+     "-s"
+@@ -34,5 +34,6 @@ buildGoModule rec {
+     homepage = "https://rsteube.github.io/carapace-bin/";
+     maintainers = with maintainers; [ star-szr ];
+     license = licenses.mit;
++    mainProgram = "carapace";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b95c98b3a3671..85c6b5c2e7685 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15321,7 +15321,9 @@ with pkgs;
+ 
+   undistract-me = callPackage ../shells/bash/undistract-me { };
+ 
+-  carapace = callPackage ../shells/carapace { };
++  carapace = callPackage ../shells/carapace {
++    buildGoModule = buildGo121Module;
++  };
+ 
+   dash = callPackage ../shells/dash { };
+ 
