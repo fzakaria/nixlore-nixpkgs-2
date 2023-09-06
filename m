@@ -1,75 +1,75 @@
 From: "mxmlnkn" <mxmlnkn@github.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.indexed-gzip: init at 1.8.5
-Date: Wed, 06 Sep 2023 21:02:55 +0000
-Message-ID: <253711.patch.1987b350441c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.indexed-zstd: init at 1.6.0
+Date: Wed, 06 Sep 2023 21:02:56 +0000
+Message-ID: <253711.patch.c8976d5878f1@nixpkgs.nixlore.dev>
 In-Reply-To: <253711@nixpkgs.nixlore.dev>
 References: <253711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711/commits/1987b350441c59b49127e9cdd2c2596b8a664edb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711/commits/c8976d5878f1d71ba7dc967dc80b891f4e04b255
 X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/indexed-gzip/default.nix   | 37 +++++++++++++++++++
+ .../python-modules/indexed-zstd/default.nix   | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/indexed-gzip/default.nix
+ create mode 100644 pkgs/development/python-modules/indexed-zstd/default.nix
 
-diff --git a/pkgs/development/python-modules/indexed-gzip/default.nix b/pkgs/development/python-modules/indexed-gzip/default.nix
+diff --git a/pkgs/development/python-modules/indexed-zstd/default.nix b/pkgs/development/python-modules/indexed-zstd/default.nix
 new file mode 100644
-index 000000000000..73ad916f35f8
+index 000000000000..f9d643c8ff49
 --- /dev/null
-+++ b/pkgs/development/python-modules/indexed-gzip/default.nix
++++ b/pkgs/development/python-modules/indexed-zstd/default.nix
 @@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pythonOlder
 +, cython
-+, zlib
++, zstd
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "indexed_gzip";
-+  version = "1.8.5";
++  pname = "indexed_zstd";
++  version = "1.6.0";
 +  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-h9JgYq9KxmknaRuMgq+5YWA8tUaFk+lclkqdNAnr/cI=";
++    hash = "sha256-icCerrv6ihBjSTS4Fsw7qhoA5ha8yegfMVRiIOhTvvY=";
 +  };
 +
 +  nativeBuildInputs = [ cython ];
 +
-+  buildInputs = [ zlib ];
++  buildInputs = [ zstd.dev ];
 +
-+  # Too complicated to get to work, not a simple pytest call.
++  # has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "indexed_gzip" ];
++  pythonImportsCheck = [ "indexed_zstd" ];
 +
 +  meta = with lib; {
-+    description = "Python library to seek within compressed gzip files";
-+    homepage = "https://github.com/pauldmccarthy/indexed_gzip";
-+    license = licenses.zlib;
++    description = "Python library to seek within compressed zstd files";
++    homepage = "https://github.com/martinellimarco/indexed_zstd";
++    license = licenses.mit;
 +    maintainers = with lib.maintainers; [ mxmlnkn ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22dc7d04b589..f0d6e39504ee 100644
+index f0d6e39504ee..5fca01db7674 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5178,6 +5178,8 @@ self: super: with self; {
+@@ -5180,6 +5180,8 @@ self: super: with self; {
  
-   indexed-bzip2 = callPackage ../development/python-modules/indexed-bzip2 { };
+   indexed-gzip = callPackage ../development/python-modules/indexed-gzip { inherit (pkgs) zlib; };
  
-+  indexed-gzip = callPackage ../development/python-modules/indexed-gzip { inherit (pkgs) zlib; };
++  indexed-zstd = callPackage ../development/python-modules/indexed-zstd { inherit (pkgs) zstd; };
 +
    infinity = callPackage ../development/python-modules/infinity { };
  
