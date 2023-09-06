@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.{ArrayUtils,NetMPD}:init; clerk: unstable-2016-10-14 -> unstable-2023-01-14
-Date: Wed, 06 Sep 2023 20:31:11 +0000
-Message-ID: <253445.merged.1694032271@nixpkgs.nixlore.dev>
-In-Reply-To: <253445@nixpkgs.nixlore.dev>
-References: <253445@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacs29-macport
+Date: Wed, 06 Sep 2023 20:48:17 +0000
+Message-ID: <253502.c1709095627@nixpkgs.nixlore.dev>
+In-Reply-To: <253502@nixpkgs.nixlore.dev>
+References: <253502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253445
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253502#issuecomment-1709095627
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1652c8cf87800bdf16a368e92b0163db77689e0f.
+Closed by #253041. Also built on Hydra: https://hydra.nixos.org/job/nixpkgs/trunk/emacs29-macport.x86_64-darwin
