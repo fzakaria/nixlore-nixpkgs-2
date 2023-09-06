@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Shotcut: 21.09.20 -> 23.07.29
-Date: Wed, 06 Sep 2023 21:01:03 +0000
-Message-ID: <250186.closed.1694034063@nixpkgs.nixlore.dev>
-In-Reply-To: <250186@nixpkgs.nixlore.dev>
-References: <250186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python311Packages.aioshelly: 5.4.0 -> 6.0.0
+Date: Wed, 06 Sep 2023 22:22:30 +0000
+Message-ID: <250513.merged.1694038950@nixpkgs.nixlore.dev>
+In-Reply-To: <250513@nixpkgs.nixlore.dev>
+References: <250513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250186
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250513
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into home-assistant as .
