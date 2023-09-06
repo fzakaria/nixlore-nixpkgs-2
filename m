@@ -1,15 +1,23 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_betterbird_102.14.0-bb39_=E2=86=92_102.15.0?= =?utf-8?q?-bb40?=
-Date: Wed, 06 Sep 2023 16:16:50 +0000
-Message-ID: <253589.closed.1694017010@nixpkgs.nixlore.dev>
-In-Reply-To: <253589@nixpkgs.nixlore.dev>
-References: <253589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llvmPackages.libcxxabi: dedupe `wasm.patch`
+Date: Wed, 06 Sep 2023 16:17:28 +0000
+Message-ID: <253573.rc1317533794@nixpkgs.nixlore.dev>
+In-Reply-To: <253573.patch.079fa2f075d5@nixpkgs.nixlore.dev>
+References: <253573@nixpkgs.nixlore.dev> <253573.patch.079fa2f075d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253589
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253573#discussion_r1317533794
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+> @@ -55,7 +55,7 @@ stdenv.mkDerivation {
+>    outputs = [ "out" "dev" ];
+>  
+>    patches = [
+> -    ./codesign.patch # Revert compiler-rt commit that makes codesign mandatory
+> +    ../../common/compiler-rt/7-12-codesign.patch # Revert compiler-rt commit that makes codesign mandatory
+
+The rebuilds are due to changing of the patch name.
