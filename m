@@ -1,22 +1,19 @@
 From: "softinio" <softinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plausible: 1.4.4 -> 1.5.1
-Date: Wed, 06 Sep 2023 22:00:23 +0000
-Message-ID: <229201.rc1317875365@nixpkgs.nixlore.dev>
-In-Reply-To: <229201.rc1299650913@nixpkgs.nixlore.dev>
-References: <229201@nixpkgs.nixlore.dev> <229201.rc1299650913@nixpkgs.nixlore.dev>
+Date: Wed, 06 Sep 2023 22:03:25 +0000
+Message-ID: <229201.c1709187443@nixpkgs.nixlore.dev>
+In-Reply-To: <229201@nixpkgs.nixlore.dev>
+References: <229201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229201#discussion_r1317875365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/229201#issuecomment-1709187443
 X-GitHub-Login: softinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
-> @@ -248,6 +248,7 @@ in {
->              # setup
->              ${cfg.package}/createdb.sh
->              ${cfg.package}/migrate.sh
-> +            ${cfg.package}/bin/plausible eval '(Plausible.Release.prepare() ; Plausible.Auth.create_user("$ADMIN_USER_NAME", "$ADMIN_USER_EMAIL", "$ADMIN_USER_PWD"))'
+@kirillrdy @emilylange FWIW all issues and feedback addressed and tests passing locally. Ready for review and merge.
 
-all working 🎉
+Be nice if this was to me merged before the new upgrade to v2 that has been created. If not it's fine at least a good a reference point to fixing test and I learnt a lot from you all. 
+
+Thank you for all the help and direction you are all awesome.
