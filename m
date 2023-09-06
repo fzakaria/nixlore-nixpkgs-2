@@ -1,15 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "[23.05] gitlab: 16.1.4 -> 16.3.1"
-Date: Wed, 06 Sep 2023 13:46:20 +0000
-Message-ID: <253631.merged.1694007980@nixpkgs.nixlore.dev>
-In-Reply-To: <253631@nixpkgs.nixlore.dev>
-References: <253631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcfan: init at 1.2.1
+Date: Wed, 06 Sep 2023 13:48:38 +0000
+Message-ID: <253579.c1708409644@nixpkgs.nixlore.dev>
+In-Reply-To: <253579@nixpkgs.nixlore.dev>
+References: <253579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253631
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253579#issuecomment-1708409644
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as d706cbb43735abfb7cc038f7bc2ea9f53589aba1.
+Result of `nixpkgs-review pr 253579` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zcfan
