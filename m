@@ -1,27 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jack-example-tools: init at 4
-Date: Wed, 06 Sep 2023 23:05:16 +0000
-Message-ID: <253299.rc1317914235@nixpkgs.nixlore.dev>
-In-Reply-To: <253299.rc1317907780@nixpkgs.nixlore.dev>
-References: <253299@nixpkgs.nixlore.dev> <253299.rc1317907780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rot8: init at 0.1.5
+Date: Wed, 06 Sep 2023 23:18:49 +0000
+Message-ID: <253177.merged.1694042329@nixpkgs.nixlore.dev>
+In-Reply-To: <253177@nixpkgs.nixlore.dev>
+References: <253177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253299#discussion_r1317914235
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253177
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/jackaudio/tools.nix b/pkgs/misc/jackaudio/tools.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    description = "Official examples and tools from the JACK project";
-> +    homepage = "https://jackaudio.org";
-> +    license = licenses.gpl2Plus;
-> +    platforms = platforms.unix;
-> +    broken = stdenv.isDarwin;
-
-fair enough
+Merged into master as 59172a07daca834985afdd91cbf9b8d64fd572e3.
