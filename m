@@ -1,11 +1,11 @@
-From: "CnTeng" <CnTeng@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] vimPlugins.conform-nvim: init at 2023-09-05
-Date: Wed, 06 Sep 2023 03:35:47 +0000
-Message-ID: <253570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-airflow: use fetchYarnDeps
+Date: Wed, 06 Sep 2023 03:36:20 +0000
+Message-ID: <253571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253570
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253571
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -31,8 +31,8 @@ Content-Transfer-Encoding: 8bit
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253570
-base-commit: 1bda1b936541900df1645690430deb5453f261af
+GitHub: https://github.com/NixOS/nixpkgs/pull/253571
+base-commit: 05f82739df7cf884907db8ee9b22c76a7efb6edb
