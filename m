@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmenu-wayland: unstable-2022-11-04 -> unstable-2023-05-18
-Date: Wed, 06 Sep 2023 12:06:18 +0000
-Message-ID: <253603.merged.1694001978@nixpkgs.nixlore.dev>
-In-Reply-To: <253603@nixpkgs.nixlore.dev>
-References: <253603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/zeronsd: init module and package
+Date: Wed, 06 Sep 2023 12:06:55 +0000
+Message-ID: <253610.rc1317180751@nixpkgs.nixlore.dev>
+In-Reply-To: <253610.patch.d093ce26be24@nixpkgs.nixlore.dev>
+References: <253610@nixpkgs.nixlore.dev> <253610.patch.d093ce26be24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253603
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253610#discussion_r1317180751
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 979817e73f62bfd929532c7fad2198b66aa8424a.
+> diff --git a/nixos/modules/services/networking/zeronsd.nix b/nixos/modules/services/networking/zeronsd.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +    type = types.package;
+> +    description = lib.mdDoc ''
+> +      ZeroNSD package to use.
+> +    '';
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services = builtins.listToAttrs (builtins.map (net: {
+
+why doesn't this just use `lib.mapListToAttrs`?
