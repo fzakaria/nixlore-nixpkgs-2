@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysstat: 12.6.2 -> 12.7.4
-Date: Sat, 02 Sep 2023 11:14:05 +0000
-Message-ID: <248751.c1703804180@nixpkgs.nixlore.dev>
-In-Reply-To: <248751@nixpkgs.nixlore.dev>
-References: <248751@nixpkgs.nixlore.dev>
+Subject: Re: Many Haskell packages depend on GHC and GCC
+Date: Wed, 06 Sep 2023 18:12:20 +0000
+Message-ID: <248620.c1708866293@nixpkgs.nixlore.dev>
+In-Reply-To: <248620@nixpkgs.nixlore.dev>
+References: <248620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/248751#issuecomment-1703804180
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/248620#issuecomment-1708866293
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the alternative would be to use the patch from #248788. Really don't know which is preferable.
+I will close this issue as resolved. Feel free to reach out if there is still a problem or if you need help.
