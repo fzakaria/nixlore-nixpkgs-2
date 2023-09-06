@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_akkoma:_3.9.3_=E2=86=92_3.10.4?=
-Date: Wed, 06 Sep 2023 14:03:52 +0000
-Message-ID: <251987.merged.1694009032@nixpkgs.nixlore.dev>
-In-Reply-To: <251987@nixpkgs.nixlore.dev>
-References: <251987@nixpkgs.nixlore.dev>
+Subject: Re: Package request: quarto for darwin
+Date: Wed, 06 Sep 2023 14:48:32 +0000
+Message-ID: <251957.c1708519726@nixpkgs.nixlore.dev>
+In-Reply-To: <251957@nixpkgs.nixlore.dev>
+References: <251957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251987
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/251957#issuecomment-1708519726
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67160d51febe0e1c99bbcc0cfb58e38f5cfd153b.
+hi @sagikazarmark did you manage to update the package ?
