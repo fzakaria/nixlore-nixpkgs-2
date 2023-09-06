@@ -1,17 +1,22 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgsNative: init
-Date: Wed, 06 Sep 2023 14:31:09 +0000
-Message-ID: <253261.c1708488533@nixpkgs.nixlore.dev>
-In-Reply-To: <253261@nixpkgs.nixlore.dev>
-References: <253261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-qt5-theme: init at unstable-2022-05-21
+Date: Wed, 06 Sep 2023 14:45:16 +0000
+Message-ID: <253233.rc1317402315@nixpkgs.nixlore.dev>
+In-Reply-To: <253233.patch.3c3cb142f122@nixpkgs.nixlore.dev>
+References: <253233@nixpkgs.nixlore.dev> <253233.patch.3c3cb142f122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253261#issuecomment-1708488533
-X-GitHub-Login: kip93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253233#discussion_r1317402315
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I think it makes sense if we look at it as an extension of the build/host/target matrix, since this is allowing to get host native binaries; or it can be seen as just complementing `pkgsCross`, by allowing to go one step further.
+> diff --git a/pkgs/data/themes/dracula-qt5-theme/default.nix b/pkgs/data/themes/dracula-qt5-theme/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib, stdenvNoCC, fetchFromGitHub }:
+> +
+> +let
+> +  themeName = "Dracula";
 
-But if we don't want to go this way, maybe somehow making the `nixpkgsFun` available so that one does not need to hack around things or need to import nixpkgs multiple times manually could be another solution (though `nixpkgsFun` does feel like a hack on its own, and can be problematic if one does not use it properly).
+Should unused?
