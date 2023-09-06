@@ -1,16 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: Bumps August 2023
-Date: Sun, 03 Sep 2023 20:39:22 +0000
-Message-ID: <247080.c1704396368@nixpkgs.nixlore.dev>
-In-Reply-To: <247080@nixpkgs.nixlore.dev>
-References: <247080@nixpkgs.nixlore.dev>
+Subject: Re: IntelliJ Bundled Markdown Plugin Broken
+Date: Wed, 06 Sep 2023 12:07:44 +0000
+Message-ID: <247148.c1708223742@nixpkgs.nixlore.dev>
+In-Reply-To: <247148@nixpkgs.nixlore.dev>
+References: <247148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/247080#issuecomment-1704396368
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/247148#issuecomment-1708223742
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May I ask why the security release in here wasn't backported? Done in #253174.
-Also, it's generally alright to backport bugfixes to stable, nixpkgs-stable is neither a time capsule or Debian stable.
+Hmm. This should AFAIR be fixed by #245717 (which is already merged and in [unstable](https://nixpk.gs/pr-tracker.html?pr=245717)).
