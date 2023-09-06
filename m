@@ -1,65 +1,40 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mrtrix: unstable-2021-11-25 -> 3.0.4
-Date: Wed, 06 Sep 2023 16:44:33 +0000
-Message-ID: <253659.patch.5bbcb4840bab@nixpkgs.nixlore.dev>
-In-Reply-To: <253659@nixpkgs.nixlore.dev>
-References: <253659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: add pipewire support (8.1 feature)
+Date: Wed, 06 Sep 2023 16:48:17 +0000
+Message-ID: <253660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253659/commits/5bbcb4840bab905dff109f0bd4ee974cf010532b
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253660
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/mrtrix/default.nix        | 34 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/biology/mrtrix/default.nix b/pkgs/applications/science/biology/mrtrix/default.nix
-index 4cb130296aec..64eafa0f6968 100644
---- a/pkgs/applications/science/biology/mrtrix/default.nix
-+++ b/pkgs/applications/science/biology/mrtrix/default.nix
-@@ -1,17 +1,33 @@
--{ stdenv, lib, fetchFromGitHub, python, makeWrapper
--, eigen, fftw, libtiff, libpng, zlib, ants, bc
--, qt5, libGL, libGLU, libX11, libXext
--, withGui ? true, less }:
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, python
-+, makeWrapper
-+, eigen
-+, fftw
-+, libtiff
-+, libpng
-+, zlib
-+, ants
-+, bc
-+, qt5
-+, libGL
-+, libGLU
-+, libX11
-+, libXext
-+, less
-+, withGui ? true
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "mrtrix";
--  version = "unstable-2021-11-25";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
--    owner  = "MRtrix3";
--    repo   = "mrtrix3";
--    rev    = "994498557037c9e4f7ba67f255820ef84ea899d9";
--    sha256 = "sha256-8eFDS5z4ZxMzi9Khk90KAS4ndma/Syd6JDXM2Fpr0M8=";
-+    owner = "MRtrix3";
-+    repo = "mrtrix3";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-87zBAoBLWQPccGS37XyQ8H0GhL01k8GQFgcLL6IwbcM=";
-     fetchSubmodules = true;
-   };
- 
+Enable PipeWire audio backend `-audiodev pipewire` support, available since [qemu 8.1](https://wiki.qemu.org/ChangeLog/8.1) (#251154).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253660
+base-commit: ac4f5079f7e668afa312458d621dad7fc0320f9b
