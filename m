@@ -1,42 +1,37 @@
-From: "toyo-chi" <toyo-chi@users.noreply.github.com>
+From: "toaru yousei" <52622517+toyo-chi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trackma: 0.8.5 -> 0.8.6
-Date: Wed, 06 Sep 2023 12:33:32 +0000
-Message-ID: <253623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trackma: switch to pydbus for MPRIS tracker
+Date: Wed, 06 Sep 2023 12:33:33 +0000
+Message-ID: <253623.patch.ca34abab702c@nixpkgs.nixlore.dev>
+In-Reply-To: <253623@nixpkgs.nixlore.dev>
+References: <253623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253623/commits/ca34abab702c7f95e1fdbca1338cc691d6edf340
 X-GitHub-Login: toyo-chi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Trackma uses pydbus since v0.8.5:  https://github.com/z411/trackma/pull/529
-0.8.6 release: https://github.com/z411/trackma/releases/tag/v0.8.6
-Switch to pyproject: https://github.com/z411/trackma/pull/653
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Trackma uses pydbus since v0.8.5:
+https://github.com/z411/trackma/releases/tag/v0.8.5
+https://github.com/z411/trackma/pull/529
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253623
-base-commit: 7cbc8215fdaa0bee878327f8edebbef2c19e62a9
+ pkgs/tools/misc/trackma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
+index 17bd117b22e9..41682dcfcaa3 100644
+--- a/pkgs/tools/misc/trackma/default.nix
++++ b/pkgs/tools/misc/trackma/default.nix
+@@ -42,9 +42,9 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3.pkgs; ([ urllib3 ]
+     ++ lib.optionals withQT [ pyqt5 ]
+-    ++ lib.optionals withGTK [ pycairo ]
++    ++ lib.optionals withGTK [ pycairo pygobject3 ]
+     ++ lib.optionals withCurses [ urwid ]
+-    ++ lib.optionals stdenv.isLinux [ dbus-python pygobject3 pyinotify ]
++    ++ lib.optionals stdenv.isLinux [ pydbus pyinotify ]
+     ++ lib.optionals (withGTK || withQT) [ pillow ]);
+ 
+   dontWrapQtApps = true;
