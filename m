@@ -1,42 +1,37 @@
 From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.dulwich: 0.21.5 -> 0.21.6
-Date: Wed, 06 Sep 2023 10:50:06 +0000
-Message-ID: <253612.patch.481363f9a896@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] xandikos: replace prometheus-client with aiohttp-openmetrics
+Date: Wed, 06 Sep 2023 10:50:07 +0000
+Message-ID: <253612.patch.b52d40b86713@nixpkgs.nixlore.dev>
 In-Reply-To: <253612@nixpkgs.nixlore.dev>
 References: <253612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253612/commits/481363f9a8964b284ba24b1dd093232d99012435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253612/commits/b52d40b8671322a492676fd07eaa8bbabc886123
 X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/dulwich/dulwich/blob/dulwich-0.21.6/NEWS
+see https://github.com/jelmer/xandikos/commit/d5da74ad098b6fc42462a1c3974c229dcb7a35de
 ---
- pkgs/development/python-modules/dulwich/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/xandikos/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index 3f4b8464cf8f..2e1c93f89c04 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -17,15 +17,15 @@
- }:
+diff --git a/pkgs/servers/xandikos/default.nix b/pkgs/servers/xandikos/default.nix
+index f6afb09819f8..562345db9c10 100644
+--- a/pkgs/servers/xandikos/default.nix
++++ b/pkgs/servers/xandikos/default.nix
+@@ -17,12 +17,12 @@ python3Packages.buildPythonApplication rec {
  
- buildPythonPackage rec {
--  version = "0.21.5";
-+  version = "0.21.6";
-   pname = "dulwich";
-   format = "setuptools";
+   propagatedBuildInputs = with python3Packages; [
+     aiohttp
++    aiohttp-openmetrics
+     dulwich
+     defusedxml
+     icalendar
+     jinja2
+     multidict
+-    prometheus-client
+   ];
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cJVeTiSd3abjSkY2uQ906THlWPmTsXxSVw+mFEuZMQM=";
-+    hash = "sha256-MPvofotR84E8Ex4oQchtAHQ00WC9FttYa0DUfzHdBbA=";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
+   passthru.tests.xandikos = nixosTests.xandikos;
