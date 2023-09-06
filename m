@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irods: 4.2.11 -> 4.3.0
-Date: Wed, 06 Sep 2023 16:10:11 +0000
-Message-ID: <253632.merged.1694016611@nixpkgs.nixlore.dev>
-In-Reply-To: <253632@nixpkgs.nixlore.dev>
-References: <253632@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_betterbird_102.14.0-bb39_=E2=86=92_102.15.0?= =?utf-8?q?-bb40?=
+Date: Wed, 06 Sep 2023 16:16:50 +0000
+Message-ID: <253589.c1708697928@nixpkgs.nixlore.dev>
+In-Reply-To: <253589@nixpkgs.nixlore.dev>
+References: <253589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253632
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253589#issuecomment-1708697928
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c6e02a6836de29351e21323fda29071a4e35c70.
+Thank you!
