@@ -1,25 +1,23 @@
-From: "chrisguida" <chrisguida@users.noreply.github.com>
+From: "malvex" <malvex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 23.05.2 -> 23.08
-Date: Wed, 06 Sep 2023 03:21:19 +0000
-Message-ID: <253310.c1707596481@nixpkgs.nixlore.dev>
-In-Reply-To: <253310@nixpkgs.nixlore.dev>
-References: <253310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-telegram: add pysocks dependency
+Date: Wed, 06 Sep 2023 03:26:38 +0000
+Message-ID: <253528.rc1316671601@nixpkgs.nixlore.dev>
+In-Reply-To: <253528.rc1316579875@nixpkgs.nixlore.dev>
+References: <253528@nixpkgs.nixlore.dev> <253528.rc1316579875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253310#issuecomment-1707596481
-X-GitHub-Login: chrisguida
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253528#discussion_r1316671601
+X-GitHub-Login: malvex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shebang updated here https://github.com/NixOS/nixpkgs/pull/253539
+> diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+> @@ -60,6 +60,8 @@ python.pkgs.buildPythonPackage rec {
+>      prometheus-client
+>      # sqlite
+>      aiosqlite
+> +    # proxy support
+> +    pysocks
 
-clnrest doesn't start, but at least it doesn't take down your whole node now.
-
-we need a better solution for python dependencies.
-
-this seems promising https://github.com/nix-community/poetry2nix
-
-but we'd need to convert clnrest's requirements.txt file into a poetry project
-
-also see: https://github.com/ElementsProject/lightning/issues/6637#issuecomment-1707595266
+I have verified manually that it works, the bridge contacts telegram servers through http_proxy, I was able to log-in and send and receive messages just fine
