@@ -1,46 +1,30 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mercurial: 6.5.1 -> 6.5.2
-Date: Wed, 06 Sep 2023 18:14:24 +0000
-Message-ID: <253677.patch.a463c1294411@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mercurial: add changelog to meta attrs
+Date: Wed, 06 Sep 2023 18:14:25 +0000
+Message-ID: <253677.patch.5d9e03bdcc08@nixpkgs.nixlore.dev>
 In-Reply-To: <253677@nixpkgs.nixlore.dev>
 References: <253677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253677/commits/a463c1294411bc522a9788ed0f6a7ebddd44b15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253677/commits/5d9e03bdcc08ca9ac6571fbdfc315c87f2a65f2b
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://wiki.mercurial-scm.org/Release6.5
 ---
- pkgs/applications/version-management/mercurial/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/version-management/mercurial/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index f347ed884eff..c6916f00281c 100644
+index c6916f00281c..01dc3efcd6e0 100644
 --- a/pkgs/applications/version-management/mercurial/default.nix
 +++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -21,11 +21,11 @@ let
- 
-   self = python3Packages.buildPythonApplication rec {
-     pname = "mercurial${lib.optionalString fullBuild "-full"}";
--    version = "6.5.1";
-+    version = "6.5.2";
- 
-     src = fetchurl {
-       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      sha256 = "sha256-M/fejYs2B/orQIzeS4cl4RfrCtQZJqeH6qtAnKik/C8=";
-+      sha256 = "sha256-r8OdcGeXZZPIMyuOl6Eq/Tk7VQN8X7nDyrGkLHVg9go=";
-     };
- 
-     format = "other";
-@@ -35,7 +35,7 @@ let
-     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
-       inherit src;
-       name = "mercurial-${version}";
--      sha256 = "sha256-tPv0UeZOsHDGKzXWeA/fFio7d3EN+KGioDu/1WH1drc=";
-+      sha256 = "sha256-dcyHmLkRadNK30Vv0XsCEaZGTIcF/L29lLe58ggB3Lg=";
-       sourceRoot = "mercurial-${version}/rust";
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
+@@ -90,6 +90,7 @@ let
+       description = "A fast, lightweight SCM system for very large distributed projects";
+       homepage = "https://www.mercurial-scm.org";
+       downloadPage = "https://www.mercurial-scm.org/release/";
++      changelog = "https://wiki.mercurial-scm.org/Release${versions.majorMinor version}";
+       license = licenses.gpl2Plus;
+       maintainers = with maintainers; [ eelco lukegb pacien techknowlogick ];
+       platforms = platforms.unix;
