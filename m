@@ -1,25 +1,62 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "v1kko" <v1kko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad: fix on wayland systems
-Date: Fri, 01 Sep 2023 06:49:31 +0000
-Message-ID: <181418.c1702255610@nixpkgs.nixlore.dev>
-In-Reply-To: <181418@nixpkgs.nixlore.dev>
-References: <181418@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: voms-clients
+Date: Wed, 06 Sep 2023 11:35:28 +0000
+Message-ID: <181134.c1708172751@nixpkgs.nixlore.dev>
+In-Reply-To: <181134@nixpkgs.nixlore.dev>
+References: <181134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181418#issuecomment-1702255610
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181134#issuecomment-1708172751
+X-GitHub-Login: v1kko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+I have wrapped the conda package to create a nix derivation, perhaps it can be of use to someone else as well:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-181418-to-release-23.05 origin/release-23.05
-cd .worktree/backport-181418-to-release-23.05
-git checkout -b backport-181418-to-release-23.05
-ancref=$(git merge-base 8d28fdd57af396b622beeaf22450996e7c824bcd 38f8a4d71c05f41bbe6193d340777a317bed5171)
-git cherry-pick -x $ancref..38f8a4d71c05f41bbe6193d340777a317bed5171
+```nix
+{ lib, stdenv, fetchurl, openjdk, makeWrapper, coreutils }:
+
+let
+  archive = "voms-clients-3.3.2-h27aab58_1.tar.bz2";
+in
+stdenv.mkDerivation rec{
+  pname = "voms-clients";
+  version = "3.3.2";
+
+  src = fetchurl {
+    url = "https://anaconda.org/conda-forge/${pname}/${version}/download/linux-64/${archive}";
+    sha256="a76b6c6aff840fb599585018dc8c96416646c5da73a82e2bce79189d2f3f0708";
+  };
+
+  sourceRoot = ".";
+
+  nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [ openjdk ];
+
+  buildPhase = ''sed -i '/placehold_placehold/d' ./bin/*'';
+
+  installPhase = ''
+    mkdir -p $out
+    cp -r bin $out
+    cp -r share $out
+  '';
+
+  postFixup = ''
+   wrapProgram $out/bin/voms-proxy-init --set PATH ${lib.makeBinPath [ openjdk coreutils]} \
+   --set VOMSCLIENTS_LIBS $out/share/voms-clients/lib/voms-clients
+   wrapProgram $out/bin/voms-proxy-destroy --set PATH ${lib.makeBinPath [ openjdk coreutils]} \
+   --set VOMSCLIENTS_LIBS $out/share/voms-clients/lib/voms-clients
+   wrapProgram $out/bin/voms-proxy-info --set PATH ${lib.makeBinPath [ openjdk coreutils]} \
+   --set VOMSCLIENTS_LIBS $out/share/voms-clients/lib/voms-clients
+  '';
+
+  meta = with lib; {
+    description = "Command-line clients for Virtual Organization Membership Service (VOMS)";
+    homepage = "https://italiangrid.github.io/voms-clients/";
+    license = licenses.asl20;
+    maintainers = [ ];
+  };
+}
 ```
