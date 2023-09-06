@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.epson-projector: 0.5.0 -> 0.5.1
-Date: Wed, 06 Sep 2023 14:58:47 +0000
-Message-ID: <253643.patch.2fe19d73d633@nixpkgs.nixlore.dev>
-In-Reply-To: <253643@nixpkgs.nixlore.dev>
-References: <253643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trackma: 0.8.5 -> 0.8.6
+Date: Wed, 06 Sep 2023 15:01:55 +0000
+Message-ID: <253623.merged.1694012515@nixpkgs.nixlore.dev>
+In-Reply-To: <253623@nixpkgs.nixlore.dev>
+References: <253623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253643/commits/2fe19d73d633b5baa43835af31990c8a53f51863
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253623
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/epson-projector/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/epson-projector/default.nix b/pkgs/development/python-modules/epson-projector/default.nix
-index 8054757dd0ab..66fb7964e53e 100644
---- a/pkgs/development/python-modules/epson-projector/default.nix
-+++ b/pkgs/development/python-modules/epson-projector/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "epson-projector";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchPypi {
-     pname = "epson_projector";
-     inherit version;
--    hash = "sha256-a9pRncC22DCKX+7ObC8PORpR+RGbOBor2lbwzfrU8tk=";
-+    hash = "sha256-LwsdMuwvLifIP1PRNhfLi4TTZRp/cw9Bcf57vrsNrbI=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 66dfbb2ed21f3abc168cefa9abaa2f06df38f88f.
