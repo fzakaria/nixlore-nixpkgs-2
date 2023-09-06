@@ -1,29 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add headphones-toolbox to nixpkgs
-Date: Wed, 06 Sep 2023 20:20:46 +0000
-Message-ID: <253680.rc1317791651@nixpkgs.nixlore.dev>
-In-Reply-To: <253680.patch.afc4e83f6caa@nixpkgs.nixlore.dev>
-References: <253680@nixpkgs.nixlore.dev> <253680.patch.afc4e83f6caa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plausible: 1.4.4 -> 2.0.0
+Date: Wed, 06 Sep 2023 20:21:05 +0000
+Message-ID: <253687.c1709048738@nixpkgs.nixlore.dev>
+In-Reply-To: <253687@nixpkgs.nixlore.dev>
+References: <253687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253680#discussion_r1317791651
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253687#issuecomment-1709048738
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/headphones-toolbox/default.nix b/pkgs/applications/audio/headphones-toolbox/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A UI for configuring Ploopy Headphones";
-> +    homepage = "https://github.com/george-norton/headphones-toolbox";
-> +    maintainers = with maintainers; [ knarkzel nyanbinary ];
-> +    license = licenses.gpl3Only;
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    platforms = platforms.linux;
+> @dotlambda what's the rush if you are not using plausible?
 
-```suggestion
-    platforms = [ "x86_64-linux" ];
-```
+2.0.0 allows using `npmConfigHook` and thus I was able to delete thousands of lines of vendored code.
