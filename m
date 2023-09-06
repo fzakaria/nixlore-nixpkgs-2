@@ -1,21 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meteor: 2.7.3 -> 2.11.0
-Date: Tue, 05 Sep 2023 22:04:51 +0000
-Message-ID: <222761.c1707366930@nixpkgs.nixlore.dev>
-In-Reply-To: <222761@nixpkgs.nixlore.dev>
-References: <222761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] [WIP] File set combinators
+Date: Wed, 06 Sep 2023 11:51:53 +0000
+Message-ID: <222981.c1708194541@nixpkgs.nixlore.dev>
+In-Reply-To: <222981@nixpkgs.nixlore.dev>
+References: <222981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222761#issuecomment-1707366930
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/222981#issuecomment-1708194541
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 222761` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> a more composable datatype
 
-  1 package failed to build:
+Which doesn't compose with the existing source library except through explicit conversions, and the conversion isn't isomorphic.
 
-- meteor
-
-Logs: https://gist.github.com/pbsds/67d8d9b19759e5b9dd24b53191aff8f8
+It's not really the composability that improves (comparatively). Rather the meaning of the operations is more set-like, to a large degree. Instead of two somewhat unintuitive attributes, we now have just one - and I'll note that in both designs we do get good behavior almost all the time.
