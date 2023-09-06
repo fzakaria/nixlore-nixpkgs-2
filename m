@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jack-link: init at latest commit
-Date: Wed, 06 Sep 2023 07:56:11 +0000
-Message-ID: <241830.c1707852756@nixpkgs.nixlore.dev>
-In-Reply-To: <241830@nixpkgs.nixlore.dev>
-References: <241830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: 11 -> 16 on Darwin and Linux
+Date: Wed, 06 Sep 2023 20:24:12 +0000
+Message-ID: <241692.c1709052365@nixpkgs.nixlore.dev>
+In-Reply-To: <241692@nixpkgs.nixlore.dev>
+References: <241692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241830#issuecomment-1707852756
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/241692#issuecomment-1709052365
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2630
+I’ve started looking at the failing builds on Hydra for ones that weren’t already caught by the open PRs linked in #234710 and submitting PRs to fix them.
