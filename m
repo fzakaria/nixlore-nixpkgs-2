@@ -1,73 +1,87 @@
 From: "mxmlnkn" <mxmlnkn@github.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.python-xz: init at 0.4.0
-Date: Wed, 06 Sep 2023 21:02:57 +0000
-Message-ID: <253711.patch.be9536a65210@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.rapidgzip: init at 0.10.3
+Date: Wed, 06 Sep 2023 21:02:58 +0000
+Message-ID: <253711.patch.25c3d229c7c6@nixpkgs.nixlore.dev>
 In-Reply-To: <253711@nixpkgs.nixlore.dev>
 References: <253711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711/commits/be9536a65210441e6c86dd755378ae58d53cb065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253711/commits/25c3d229c7c6558ad86b692a78313abb148453fb
 X-GitHub-Login: mxmlnkn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-xz/default.nix      | 34 +++++++++++++++++++
+ .../python-modules/rapidgzip/default.nix      | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-xz/default.nix
+ 3 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rapidgzip/default.nix
 
-diff --git a/pkgs/development/python-modules/python-xz/default.nix b/pkgs/development/python-modules/python-xz/default.nix
+diff --git a/pkgs/development/python-modules/rapidgzip/default.nix b/pkgs/development/python-modules/rapidgzip/default.nix
 new file mode 100644
-index 000000000000..b5a2ed4e21f9
+index 000000000000..ace2bad62016
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-xz/default.nix
++++ b/pkgs/development/python-modules/rapidgzip/default.nix
 @@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, pythonOlder
-+, setuptools-scm
++, nasm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-xz";
-+  version = "0.4.0";
++  pname = "rapidgzip";
++  version = "0.10.3";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-OYdGWTtwb6n6xZuMmI6rhgPh/iupGVERwLRSJ6OnfbM=";
++    hash = "sha256-gtxF9V7OQb34Z0cCuTh/Lbe1ttCbdaY0zpM3KHHGGuw=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [ nasm ];
 +
 +  # has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "xz" ];
++  pythonImportsCheck = [ "rapidgzip" ];
 +
 +  meta = with lib; {
-+    description = "Pure Python library for seeking within compressed xz files";
-+    homepage = "https://github.com/Rogdham/python-xz";
-+    license = licenses.mit;
++    description = "Python library for parallel decompression and seeking within compressed gzip files";
++    homepage = "https://github.com/mxmlnkn/rapidgzip";
++    license = licenses.mit; # dual MIT and asl20, https://internals.rust-lang.org/t/rationale-of-apache-dual-licensing/8952
 +    maintainers = with lib.maintainers; [ mxmlnkn ];
 +    platforms = platforms.all;
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb124caf2c07..e346d3c525c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12527,6 +12527,8 @@ with pkgs;
+ 
+   ramfetch = callPackage ../tools/misc/ramfetch { };
+ 
++  rapidgzip = with python3Packages; toPythonApplication rapidgzip;
++
+   rar = callPackage ../tools/archivers/rar { };
+ 
+   rarcrack = callPackage ../tools/security/rarcrack { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5fca01db7674..7c3063bcfd9c 100644
+index 7c3063bcfd9c..8c117f7230cc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10623,6 +10623,8 @@ self: super: with self; {
+@@ -11001,6 +11001,8 @@ self: super: with self; {
  
-   python-xmp-toolkit = callPackage ../development/python-modules/python-xmp-toolkit { };
+   rapidfuzz-capi = callPackage ../development/python-modules/rapidfuzz-capi { };
  
-+  python-xz = callPackage ../development/python-modules/python-xz { };
++  rapidgzip = callPackage ../development/python-modules/rapidgzip { inherit (pkgs) nasm; };
 +
-   python-zbar = callPackage ../development/python-modules/python-zbar { };
+   rapt-ble = callPackage ../development/python-modules/rapt-ble { };
  
-   pythran = callPackage ../development/python-modules/pythran {
+   rarfile = callPackage ../development/python-modules/rarfile {
