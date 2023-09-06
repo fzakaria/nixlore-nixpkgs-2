@@ -1,40 +1,56 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Tk: fix build with clang 16
-Date: Wed, 06 Sep 2023 22:41:07 +0000
-Message-ID: <253730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Tk: fix build with clang 16
+Date: Wed, 06 Sep 2023 22:41:08 +0000
+Message-ID: <253730.patch.42f749145d29@nixpkgs.nixlore.dev>
+In-Reply-To: <253730@nixpkgs.nixlore.dev>
+References: <253730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253730/commits/42f749145d296d6106634e0104c857a05426f20a
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The jpeg `configure` script fails to detect clang as a functioning C compiler because it uses a test with a `main` that returns an implicit `int`, which results in an error with clang 16.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The jpeg `configure` script fails to detect clang as a functioning C
+compiler because it uses a test with a `main` that returns an implicit
+`int`, which results in an error with clang 16.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253730
-base-commit: 347b5fb808805277b7797529d518a363fd8483e7
+ .../perl-modules/tk-configure-implicit-int-fix.patch  | 11 +++++++++++
+ pkgs/top-level/perl-packages.nix                      |  5 +++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/tk-configure-implicit-int-fix.patch
+
+diff --git a/pkgs/development/perl-modules/tk-configure-implicit-int-fix.patch b/pkgs/development/perl-modules/tk-configure-implicit-int-fix.patch
+new file mode 100644
+index 000000000000..215bf864cfe4
+--- /dev/null
++++ b/pkgs/development/perl-modules/tk-configure-implicit-int-fix.patch
+@@ -0,0 +1,11 @@
++--- a/JPEG/jpeg/configure	2013-11-15 18:50:03.000000000 -0500
+++++ b/JPEG/jpeg/configure	2023-09-05 23:36:12.675151164 -0400
++@@ -623,7 +623,7 @@
++ cat > conftest.$ac_ext <<EOF
++ #line 625 "configure"
++ #include "confdefs.h"
++-main(){return(0);}
+++int main(){return(0);}
++ EOF
++ if { (eval echo configure:629: \"$ac_link\") 1>&5; (eval $ac_link) 2>&5; } && test -s conftest; then
++   ac_cv_prog_cc_works=yes
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index e720a70fafc3..35fff6aa5969 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -26585,6 +26585,11 @@ with self; {
+       url = "mirror://cpan/authors/id/S/SR/SREZIC/Tk-804.036.tar.gz";
+       hash = "sha256-Mqpycaa9/twzMBGbOCXa3dCqS1yTb4StdOq7kyogCl4=";
+     };
++    patches = [
++      # Fix failing configure test due to implicit int return value of main, which results
++      # in an error with clang 16.
++      ../development/perl-modules/tk-configure-implicit-int-fix.patch
++    ];
+     makeMakerFlags = [ "X11INC=${pkgs.xorg.libX11.dev}/include" "X11LIB=${pkgs.xorg.libX11.out}/lib" ];
+     buildInputs = [ pkgs.xorg.libX11 pkgs.libpng ];
+     doCheck = false;            # Expects working X11.
