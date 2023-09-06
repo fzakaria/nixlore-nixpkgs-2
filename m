@@ -1,27 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "musjj" <musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix multiple issues with lldb 15-17
-Date: Wed, 06 Sep 2023 03:11:03 +0000
-Message-ID: <252015.rc1316664633@nixpkgs.nixlore.dev>
-In-Reply-To: <252015.patch.3c049266e7ae@nixpkgs.nixlore.dev>
-References: <252015@nixpkgs.nixlore.dev> <252015.patch.3c049266e7ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] mozc: init at unstable-2024-02-09, fcitx5-mozc: 2.26.4220.102 -> unstable-2024-02-09
+Date: Wed, 06 Sep 2023 10:00:42 +0000
+Message-ID: <251706.c1708041430@nixpkgs.nixlore.dev>
+In-Reply-To: <251706@nixpkgs.nixlore.dev>
+References: <251706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252015#discussion_r1316664633
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251706#issuecomment-1708041430
+X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
-> @@ -160,6 +160,9 @@ stdenv.mkDerivation (rec {
->      ln -s $out/bin/${if (lib.versionOlder release_version "12") then "llvm-vscode" else "lldb-vscode"} $out/share/vscode/extensions/llvm-org.lldb-vscode-0.1.0/bin
->    '';
->  
-> +  # TODO: Hack to make dynamic linking work again. Find a better way to do this using the build-system machinery
-> +  postFixup = if (lib.versions.major release_version) == "16" then ''patchelf --add-rpath ${libclang.lib}/lib $out/bin/.lldb-wrapped'' else null;
+I'm struggling to keep the dependency hash stable. I'm not really sure what's causing the inconsistency though. 
 
-```suggestion
-  postFixup = lib.optionalString (lib.versionAtLeast release_version "16") "patchelf --add-rpath ${libclang.lib}/lib $out/bin/.lldb-wrapped";
-```
+I first thought it was caused by the zip code archives, so I mirrored the archive to a tracked git repository to ensure that it's reproducible, but it still breaks anyways.
 
-and target staging
+Anyone have any ideas? 
+@abbradar Sorry for pinging, but I heard that you're good with Bazel :).
