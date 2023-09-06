@@ -1,43 +1,49 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "blueOkiris" <blueOkiris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_4: fix crash with clang 16
-Date: Wed, 06 Sep 2023 20:21:57 +0000
-Message-ID: <253704.patch.f2e1dad58bb2@nixpkgs.nixlore.dev>
-In-Reply-To: <253704@nixpkgs.nixlore.dev>
-References: <253704@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Fightcade
+Date: Wed, 06 Sep 2023 20:22:49 +0000
+Message-ID: <253698.c1709050825@nixpkgs.nixlore.dev>
+In-Reply-To: <253698@nixpkgs.nixlore.dev>
+References: <253698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253704/commits/f2e1dad58bb2a441e062420990e9a3cdaf963550
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253698#issuecomment-1709050825
+X-GitHub-Login: blueOkiris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ffmpeg_4 crashes in `ff_seek_frame_binary` due to UB and optimizations
-clang 16 performs. This is fixed upstream in ffmpeg_5, but the patch can
-be made to apply to ffmpeg_4.
----
- pkgs/development/libraries/ffmpeg/4.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+I tried to hack together something to throw into my configuration.nix for now:
 
-diff --git a/pkgs/development/libraries/ffmpeg/4.nix b/pkgs/development/libraries/ffmpeg/4.nix
-index 905e93de7a7f..5e380a1fc08d 100644
---- a/pkgs/development/libraries/ffmpeg/4.nix
-+++ b/pkgs/development/libraries/ffmpeg/4.nix
-@@ -7,5 +7,17 @@ import ./generic.nix rec {
-       url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/031f1561cd286596cdb374da32f8aa816ce3b135";
-       hash = "sha256-mSnmAkoNikDpxcN+A/hpB7mUbbtcMvm4tG6gZFuroe8=";
-     }
-+    # The upstream patch isn’t for ffmpeg 4, but it will apply with a few tweaks.
-+    # Fixes a crash when built with clang 16 due to UB in ff_seek_frame_binary.
-+    {
-+      name = "utils-fix_crash_in_ff_seek_frame_binary.patch";
-+      url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/ab792634197e364ca1bb194f9abe36836e42f12d";
-+      hash = "sha256-UxZ4VneZpw+Q/UwkEUDNdb2nOx1QnMrZ40UagspNTxI=";
-+      postFetch = ''
-+        substituteInPlace "$out" \
-+          --replace libavformat/seek.c libavformat/utils.c \
-+          --replace 'const AVInputFormat *const ' 'const AVInputFormat *'
-+      '';
-+    }
-   ];
- }
+```
+let
+    fightcade = pkgs.stdenv.mkDerivation rec {
+        name = "fightcade";
+        src = builtins.fetchTarball {
+            url = "https://web.fightcade.com/download/Fightcade-linux-latest.tar.gz";
+            sha256 = "0680q7j6lk13cd7kf2by029lxvbxr7hzh8g44pnm23ywfrfgh4qs";
+        };
+        buildPhase = ''
+            mkdir -p $out/bin
+            cp -ra *.sh $out/bin
+            cp -ra *.desktop $out/bin
+            cp -ra emulator/ $out/bin
+            cp -ra fc2-electron/ $out/bin
+            cp -ra ROMs/ $out/bin
+            cp -ra fcade-upd $out/bin
+        '';
+        installPhase = ''
+        '';
+    };
+```
+
+But when trying to run `Fightcade2.sh`, it tries to modify itself, which obv it can't from the store, so that may be an issue when trying to create the package.
+
+If you look in the flatpak yaml:
+
+```
+# A lot of things need to be symlinked to writable files. Fightcade
+# expects to be able to write to files in its subdirectories,
+# /app/fightcade/Fightcade is r/o in Flatpak.
+```
+
+Idk how you'd go about making this where it can modify itself, but that's one challenge to packaging Fightcade
