@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oras: 1.0.1 -> 1.1.0
-Date: Wed, 06 Sep 2023 14:49:29 +0000
-Message-ID: <253371.merged.1694011769@nixpkgs.nixlore.dev>
-In-Reply-To: <253371@nixpkgs.nixlore.dev>
-References: <253371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.django-jinja: 2.10.2 -> 2.11.0
+Date: Wed, 06 Sep 2023 14:50:56 +0000
+Message-ID: <253251.rc1317410872@nixpkgs.nixlore.dev>
+In-Reply-To: <253251.patch.75eaca6958d6@nixpkgs.nixlore.dev>
+References: <253251@nixpkgs.nixlore.dev> <253251.patch.75eaca6958d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253251#discussion_r1317410872
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d918143ef757c8e7c7565b2c55c8169caa1517e1.
+> diff --git a/pkgs/development/python-modules/django-jinja2/default.nix b/pkgs/development/python-modules/django-jinja2/default.nix
+> @@ -9,7 +9,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "django-jinja";
+> -  version = "2.10.2";
+> +  version = "2.11.0";
+>  
+>    disabled = pythonOlder "3.6";
+
+```suggestion
+  disabled = pythonOlder "3.8";
+```
