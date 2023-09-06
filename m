@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iptsd: 1.3.1 -> 1.3.2
-Date: Wed, 06 Sep 2023 16:08:15 +0000
-Message-ID: <253654.patch.c5ddeee8f826@nixpkgs.nixlore.dev>
-In-Reply-To: <253654@nixpkgs.nixlore.dev>
-References: <253654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irods: 4.2.11 -> 4.3.0
+Date: Wed, 06 Sep 2023 16:10:11 +0000
+Message-ID: <253632.merged.1694016611@nixpkgs.nixlore.dev>
+In-Reply-To: <253632@nixpkgs.nixlore.dev>
+References: <253632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253654/commits/c5ddeee8f826c381d22734867afc28d21bb1d5f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253632
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/iptsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/iptsd/default.nix b/pkgs/applications/misc/iptsd/default.nix
-index 833ea7203d11..1c26194770b4 100644
---- a/pkgs/applications/misc/iptsd/default.nix
-+++ b/pkgs/applications/misc/iptsd/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iptsd";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "linux-surface";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-06KGMXkp5lR05iNQOll1h0q+Z+XWMberqG1C9Cs7VfA=";
-+    hash = "sha256-iVxxlblwrZ4SPbVR0kIG+ePExk4qT6gExgvHS1Ksp6A=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 4c6e02a6836de29351e21323fda29071a4e35c70.
