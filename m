@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.3.2 -> 0.4.0
-Date: Wed, 06 Sep 2023 13:57:18 +0000
-Message-ID: <252347.merged.1694008638@nixpkgs.nixlore.dev>
-In-Reply-To: <252347@nixpkgs.nixlore.dev>
-References: <252347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss_latest: 3.92 -> 3.93
+Date: Wed, 06 Sep 2023 13:58:18 +0000
+Message-ID: <252547.c1708429668@nixpkgs.nixlore.dev>
+In-Reply-To: <252547@nixpkgs.nixlore.dev>
+References: <252547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252347
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252547#issuecomment-1708429668
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca2e8e14f32f75b45845844cb9fdef65e802c3ff.
+What about adding this commit into the same PR then?
+https://github.com/vcunat/nixpkgs/commit/ebd9a9127a11248f380c54c4a51affb2c915929a
+(I'm not allowed to, apparently.)
