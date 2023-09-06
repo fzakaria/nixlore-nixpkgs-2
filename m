@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad_1_4: 1.4.6 -> 1.4.12, nomad_1_3, nomad_1_2: remove
-Date: Wed, 06 Sep 2023 02:39:41 +0000
-Message-ID: <252996.c1707569867@nixpkgs.nixlore.dev>
-In-Reply-To: <252996@nixpkgs.nixlore.dev>
-References: <252996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: enum type for supportedFilesystems
+Date: Wed, 06 Sep 2023 07:40:28 +0000
+Message-ID: <253003.c1707831289@nixpkgs.nixlore.dev>
+In-Reply-To: <253003@nixpkgs.nixlore.dev>
+References: <253003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/252996#issuecomment-1707569867
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253003#issuecomment-1707831289
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @risicle 🙏
+At least `ceph` and `overlayfs` are still missing. I still think we need some kind of escape so arbitrary filesystems not listed here can be used.
