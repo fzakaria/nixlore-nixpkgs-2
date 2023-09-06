@@ -1,42 +1,70 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] szyszka: 2.0.0 -> 3.0.0, and cleanup
-Date: Wed, 06 Sep 2023 14:01:31 +0000
-Message-ID: <253633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] szyszka: 2.0.0 -> 3.0.0
+Date: Wed, 06 Sep 2023 14:01:32 +0000
+Message-ID: <253633.patch.f50963bbfa15@nixpkgs.nixlore.dev>
+In-Reply-To: <253633@nixpkgs.nixlore.dev>
+References: <253633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253633/commits/f50963bbfa159257733ed1d87290801e822ecf89
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Changelog: https://github.com/qarmin/szyszka/releases/tag/3.0.0
-- Update the package
-- Change to SRI Hash
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/253633
-base-commit: 396f572d64db4f806708799f3fd5e3a1ba065304
+ pkgs/tools/misc/szyszka/default.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/szyszka/default.nix b/pkgs/tools/misc/szyszka/default.nix
+index 61bc41b269ba..58d839acf078 100755
+--- a/pkgs/tools/misc/szyszka/default.nix
++++ b/pkgs/tools/misc/szyszka/default.nix
+@@ -7,24 +7,26 @@
+ , pango
+ , atk
+ , gdk-pixbuf
+-, gtk3
++, gtk4
++, wrapGAppsHook
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "szyszka";
+-  version = "2.0.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "qarmin";
+-    repo = pname;
++    repo = "szyszka";
+     rev = version;
+-    sha256 = "sha256-TQwDvkWWlk09kVVaVI56isJi+X9UXWnoz+2PVyK9BGc=";
++    hash = "sha256-LkXGKDFKaY+mg53ZEO4h2br/4eRle/QbSQJTVEMpAoY=";
+   };
+ 
+-  cargoSha256 = "sha256-2uyMA2nIOPkc5+qImFn3eUVq2AxHu3Xj91TpkKswjao=";
++  cargoHash = "sha256-WJR1BogNnQoZeOt5yBFzjYNZS8OmE84R1FbQpHTb7V0=";
+ 
+   nativeBuildInputs = [
+     pkg-config
++    wrapGAppsHook
+   ];
+ 
+   buildInputs = [
+@@ -33,13 +35,13 @@ rustPlatform.buildRustPackage rec {
+     pango
+     atk
+     gdk-pixbuf
+-    gtk3
++    gtk4
+   ];
+ 
+   meta = with lib; {
+     description = "A simple but powerful and fast bulk file renamer";
+     homepage = "https://github.com/qarmin/szyszka";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ kranzes ];
+   };
+ }
