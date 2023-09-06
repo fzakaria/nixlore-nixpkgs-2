@@ -1,16 +1,17 @@
-From: "Lgmrszd" <Lgmrszd@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: onlykey-cli crashing due to new fido2 version not supported by onlykey-solo-python package
-Date: Wed, 06 Sep 2023 06:54:08 +0000
-Message-ID: <253127.c1707773771@nixpkgs.nixlore.dev>
-In-Reply-To: <253127@nixpkgs.nixlore.dev>
-References: <253127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 0.8.3 -> 0.8.4
+Date: Wed, 06 Sep 2023 07:06:01 +0000
+Message-ID: <253542.r1612632818@nixpkgs.nixlore.dev>
+In-Reply-To: <253542@nixpkgs.nixlore.dev>
+References: <253542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253127#issuecomment-1707773771
-X-GitHub-Login: Lgmrszd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253542#pullrequestreview-1612632818
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies.
-@kalbasit can you take a look at this?
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
