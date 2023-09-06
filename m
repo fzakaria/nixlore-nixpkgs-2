@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages.libcxxabi: dedupe `wasm.patch`
-Date: Wed, 06 Sep 2023 18:15:53 +0000
-Message-ID: <253573.merged.1694024153@nixpkgs.nixlore.dev>
-In-Reply-To: <253573@nixpkgs.nixlore.dev>
-References: <253573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.uritools: 4.0.1 -> 4.0.2
+Date: Wed, 06 Sep 2023 18:18:14 +0000
+Message-ID: <253662.merged.1694024294@nixpkgs.nixlore.dev>
+In-Reply-To: <253662@nixpkgs.nixlore.dev>
+References: <253662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253573
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253662
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0d16a6b6a59e490a0b18d3a8a17ceca6267e1b44.
+Merged into master as 75a30b898f2df2ea9d6f8cc115866c63a7a66f72.
