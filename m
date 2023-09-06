@@ -1,20 +1,42 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2_mixer_2_0: fix build with clang 16
-Date: Wed, 06 Sep 2023 22:54:21 +0000
-Message-ID: <253701.c1709229648@nixpkgs.nixlore.dev>
-In-Reply-To: <253701@nixpkgs.nixlore.dev>
-References: <253701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elixir-ls: 0.15.1 -> 0.16.0
+Date: Wed, 06 Sep 2023 22:56:36 +0000
+Message-ID: <253733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253701#issuecomment-1709229648
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253733
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 253701` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  2 packages built:
+update version to [0.16.0](https://github.com/elixir-lsp/elixir-ls/releases/tag/v0.16.0)
 
-- SDL2_mixer_2_0
-- SDL2_mixer_2_0.dev
+It seems like nixpkgs-update doesn't know how to update the FOD deps hash, so it couldn't generate an automatic PR.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253733
+base-commit: 0e95d29bf36c484f10334369bdb7dce2deb3561c
