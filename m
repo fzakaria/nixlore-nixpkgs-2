@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] valhalla: fix build with gcc 12
-Date: Wed, 06 Sep 2023 14:19:26 +0000
-Message-ID: <251331.merged.1694009966@nixpkgs.nixlore.dev>
-In-Reply-To: <251331@nixpkgs.nixlore.dev>
-References: <251331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 2.19.0 -> 2.20.0
+Date: Wed, 06 Sep 2023 17:58:56 +0000
+Message-ID: <251266.c1708847961@nixpkgs.nixlore.dev>
+In-Reply-To: <251266@nixpkgs.nixlore.dev>
+References: <251266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251331
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251266#issuecomment-1708847961
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08418afb397f08a3c5822baa9d74ea81209c5995.
+Successfully created backport PR for `release-23.05`:
+- #253675
