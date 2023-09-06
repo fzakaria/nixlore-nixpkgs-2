@@ -1,15 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: enum type for supportedFilesystems
-Date: Wed, 06 Sep 2023 07:40:28 +0000
-Message-ID: <253003.c1707831289@nixpkgs.nixlore.dev>
-In-Reply-To: <253003@nixpkgs.nixlore.dev>
-References: <253003@nixpkgs.nixlore.dev>
+Subject: Re: systemd-mkswap mkswap binary not available
+Date: Wed, 06 Sep 2023 08:49:07 +0000
+Message-ID: <252991.c1707931668@nixpkgs.nixlore.dev>
+In-Reply-To: <252991@nixpkgs.nixlore.dev>
+References: <252991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253003#issuecomment-1707831289
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/252991#issuecomment-1707931668
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least `ceph` and `overlayfs` are still missing. I still think we need some kind of escape so arbitrary filesystems not listed here can be used.
+@LotusIodid did it work for you on master? We could probably backport it.
