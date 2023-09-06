@@ -1,27 +1,19 @@
-From: "gr4phite" <gr4phite@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Min Browser
-Date: Wed, 06 Sep 2023 10:51:47 +0000
-Message-ID: <253613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iso-image: disable graphical GRUB on GNOME ISOs too
+Date: Wed, 06 Sep 2023 10:59:25 +0000
+Message-ID: <253608.r1613059850@nixpkgs.nixlore.dev>
+In-Reply-To: <253608@nixpkgs.nixlore.dev>
+References: <253608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253613
-X-GitHub-Login: gr4phite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253608#pullrequestreview-1613059850
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-From the [GitHub repo](https://github.com/minbrowser/min):
+ah yeah the graphical grub is very buggy. better to disable it I guess
 
-> Min is a fast, minimal browser that protects your privacy.
-
-**Metadata**
-
-* homepage URL: https://minbrowser.org/
-* source URL: https://github.com/minbrowser/min
-* license: apache-2.0
-* platforms: linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/253613
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
