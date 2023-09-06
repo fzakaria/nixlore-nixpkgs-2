@@ -1,23 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minor contrib docs improvements
-Date: Wed, 06 Sep 2023 12:56:04 +0000
-Message-ID: <253621.rc1317241532@nixpkgs.nixlore.dev>
-In-Reply-To: <253621.rc1317199578@nixpkgs.nixlore.dev>
-References: <253621@nixpkgs.nixlore.dev> <253621.rc1317199578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dulwich: 0.21.5 -> 0.21.6
+Date: Wed, 06 Sep 2023 12:57:57 +0000
+Message-ID: <253611.c1708303598@nixpkgs.nixlore.dev>
+In-Reply-To: <253611@nixpkgs.nixlore.dev>
+References: <253611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253621#discussion_r1317241532
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253611#issuecomment-1708303598
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -31,5 +31,5 @@ jobs:
->            pull_description: |-
->              Bot-based backport to `${target_branch}`, triggered by a label in #${pull_number}.
->  
-> -            * [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-> +            * [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-
-Nice idea, did that!
+Mass rebuilds should target staging.
