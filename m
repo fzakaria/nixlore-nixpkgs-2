@@ -1,17 +1,35 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "dwmunster" <dwmunster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] _1password: 2.18.0 -> 2.19.0
-Date: Wed, 06 Sep 2023 15:49:32 +0000
-Message-ID: <253649.c1708648094@nixpkgs.nixlore.dev>
-In-Reply-To: <253649@nixpkgs.nixlore.dev>
-References: <253649@nixpkgs.nixlore.dev>
+Subject: nginx.virtualhosts.<name>.enableACME requires HTTP Listener despite DNS-based defaults
+Date: Wed, 06 Sep 2023 15:52:27 +0000
+Message-ID: <253651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253649#issuecomment-1708648094
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/253651
+X-GitHub-Login: dwmunster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible follow-up PRs:
-https://github.com/NixOS/nixpkgs/pull/244697
-https://github.com/NixOS/nixpkgs/pull/251266
+### Describe the bug
+Configurations will fail an assertion when no HTTP listener is available for responding to HTTP-based ACME challenges and `enableACME` is enabled on a virtual host. However, if DNS-based challenges are [configured as the default](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/acme/default.md#using-dns-validation-with-web-server-virtual-hosts-module-security-acme-config-dns-with-vhosts), no such listener is required.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Configure `services.nginx` with a `defaultListen` using `proxyProtocol = true`.
+2. Configure `security.acme.defaults` with a `dnsProvider`.
+3. Configure a virtual host with `enableACME = true`;
+
+### Expected behavior
+The configuration is valid and successfully deploys.
+
+### Additional context
+Assertion added in [69bb0f94](https://github.com/NixOS/nixpkgs/commit/69bb0f94dee27c8beddcf786beb89148c51e2e8c#diff-9b5561c4bb76ed61cd945467b6ccacb8343bb8ed8d2ad8a1e43505db34352722R1162).
+
+### Notify maintainers
+
+@RaitoBezarius
+@fpletz
+@ajs124
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/253651
