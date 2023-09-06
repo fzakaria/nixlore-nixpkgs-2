@@ -1,22 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: remove assumption of exactly two cross stages
-Date: Wed, 06 Sep 2023 06:48:31 +0000
-Message-ID: <251299.rc1316813058@nixpkgs.nixlore.dev>
-In-Reply-To: <251299.rc1316813003@nixpkgs.nixlore.dev>
-References: <251299@nixpkgs.nixlore.dev> <251299.rc1316813003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/buildbot: support reload, buildbot-www-react: init 3.9
+Date: Wed, 06 Sep 2023 07:39:41 +0000
+Message-ID: <251302.rc1316866611@nixpkgs.nixlore.dev>
+In-Reply-To: <251302.rc1313618522@nixpkgs.nixlore.dev>
+References: <251302@nixpkgs.nixlore.dev> <251302.rc1313618522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251299#discussion_r1316813058
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/251302#discussion_r1316866611
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-> @@ -34,6 +33,12 @@ in lib.init bootStages ++ [
->      allowCustomOverrides = true;
->    })
->  
-> +  # Prevent assumptions about the number of stage from creeping back in.
+> diff --git a/pkgs/development/tools/continuous-integration/buildbot/plugins.nix b/pkgs/development/tools/continuous-integration/buildbot/plugins.nix
+> @@ -29,6 +29,42 @@
+> [...]
+> +
+> +    # No tests
+> +    doCheck = false;
+> +
+> +    meta = with lib; {
+> +      homepage = "https://buildbot.net/";
+> +      description = "Buildbot UI (React)";
+> +      maintainers = with maintainers; [ ryansydnor lopsided98 ];
 
-Not exactly sure why this works. Could you elaborate on that?
+Added myself instead.
