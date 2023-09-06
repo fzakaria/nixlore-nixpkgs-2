@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gawkextlib: unstable-2019-11-21 -> unstable-2022-10-20
-Date: Wed, 06 Sep 2023 14:38:38 +0000
-Message-ID: <250000.merged.1694011118@nixpkgs.nixlore.dev>
-In-Reply-To: <250000@nixpkgs.nixlore.dev>
-References: <250000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srisum: init at 5.0.0
+Date: Wed, 06 Sep 2023 18:21:23 +0000
+Message-ID: <250018.c1708878717@nixpkgs.nixlore.dev>
+In-Reply-To: <250018@nixpkgs.nixlore.dev>
+References: <250018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250000
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250018#issuecomment-1708878717
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3398831393fd4510f9cb2d23001389b829982f16.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2631
