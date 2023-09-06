@@ -1,15 +1,15 @@
-From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_flutter_3.10.5_=E2=86=92_3.13.0?=
-Date: Wed, 06 Sep 2023 17:17:24 +0000
-Message-ID: <250519.c1708794555@nixpkgs.nixlore.dev>
-In-Reply-To: <250519@nixpkgs.nixlore.dev>
-References: <250519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Shotcut: 21.09.20 -> 23.07.29
+Date: Wed, 06 Sep 2023 21:01:03 +0000
+Message-ID: <250186.closed.1694034063@nixpkgs.nixlore.dev>
+In-Reply-To: <250186@nixpkgs.nixlore.dev>
+References: <250186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/250519#issuecomment-1708794555
-X-GitHub-Login: I-Want-ToBelieve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/250186
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Flutter  is  3.13.2 now
+Closed without merging.
