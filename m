@@ -1,114 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] plausible: also install tracker
-Date: Wed, 06 Sep 2023 19:05:54 +0000
-Message-ID: <253687.patch.c4574a95c510@nixpkgs.nixlore.dev>
-In-Reply-To: <253687@nixpkgs.nixlore.dev>
-References: <253687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-sliding-sync: 0.99.8 -> 0.99.9
+Date: Wed, 06 Sep 2023 19:06:34 +0000
+Message-ID: <253688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253687/commits/c4574a95c510c6f99051e1c3396aba5e2e6952b1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/253688
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/plausible.nix                   |  2 +
- pkgs/servers/web-apps/plausible/default.nix | 45 ++++++++++++++++-----
- 2 files changed, 36 insertions(+), 11 deletions(-)
+## Description of changes
 
-diff --git a/nixos/tests/plausible.nix b/nixos/tests/plausible.nix
-index ab91e08beb34..ef32bb3a805f 100644
---- a/nixos/tests/plausible.nix
-+++ b/nixos/tests/plausible.nix
-@@ -30,6 +30,8 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
- 
-     machine.succeed("curl -f localhost:8000 >&2")
- 
-+    machine.succeed("curl -f localhost:8000/js/script.js >&2")
-+
-     csrf_token = machine.succeed(
-         "curl -c /tmp/cookies localhost:8000/login | grep '_csrf_token' | sed -E 's,.*value=\"(.*)\".*,\\1,g'"
-     )
-diff --git a/pkgs/servers/web-apps/plausible/default.nix b/pkgs/servers/web-apps/plausible/default.nix
-index 39a2dc09d773..9255a92f280b 100644
---- a/pkgs/servers/web-apps/plausible/default.nix
-+++ b/pkgs/servers/web-apps/plausible/default.nix
-@@ -1,9 +1,8 @@
- { lib
- , beamPackages
-+, buildNpmPackage
- , fetchFromGitHub
- , nodejs
--, npmHooks
--, fetchNpmDeps
- , nixosTests
- }:
- 
-@@ -24,22 +23,40 @@ let
-     inherit src version;
-     hash = "sha256-CAyZLpjmw1JreK3MopqI0XsWhP+fJEMpXlww7CibSaM=";
-   };
-+
-+  assets = buildNpmPackage {
-+    pname = "${pname}-assets";
-+    inherit version;
-+    src = "${src}/assets";
-+    npmDepsHash = "sha256-2t1M6RQhBjZxx36qawVUVC+ob9SvQIq5dy4HgVeY2Eo=";
-+    dontNpmBuild = true;
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r . "$out"
-+      runHook postInstall
-+    '';
-+  };
-+
-+  tracker = buildNpmPackage {
-+    pname = "${pname}-tracker";
-+    inherit version;
-+    src = "${src}/tracker";
-+    npmDepsHash = "sha256-y09jVSwUrxF0nLpLqS1yQweYL+iMF6jVx0sUdQtvrpc=";
-+    dontNpmBuild = true;
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r . "$out"
-+      runHook postInstall
-+    '';
-+  };
- in
- beamPackages.mixRelease {
-   inherit pname version src mixFodDeps;
- 
-   nativeBuildInputs = [
-     nodejs
--    npmHooks.npmConfigHook
-   ];
- 
--  npmDeps = fetchNpmDeps {
--    src = "${src}/assets";
--    hash = "sha256-2t1M6RQhBjZxx36qawVUVC+ob9SvQIq5dy4HgVeY2Eo=";
--  };
--
--  npmRoot = "assets";
--
-   passthru = {
-     tests = { inherit (nixosTests) plausible; };
-     updateScript = ./update.sh;
-@@ -49,10 +66,16 @@ beamPackages.mixRelease {
-     substituteInPlace lib/plausible_release.ex --replace 'defp prepare do' 'def prepare do'
-   '';
- 
-+  preBuild = ''
-+    rm -r assets tracker
-+    cp -r ${assets} assets
-+    cp -r ${tracker} tracker
-+  '';
-+
-   postBuild = ''
--    export HOME=$TMPDIR
-     export NODE_OPTIONS=--openssl-legacy-provider # required for webpack compatibility with OpenSSL 3 (https://github.com/webpack/webpack/issues/14532)
-     npm run deploy --prefix ./assets
-+    npm run deploy --prefix ./tracker
- 
-     # for external task you need a workaround for the no deps check flag
-     # https://github.com/phoenixframework/phoenix/issues/2690
+https://github.com/matrix-org/sliding-sync/releases/tag/v0.99.9
+diff: https://github.com/matrix-org/sliding-sync/compare/v0.99.8...v0.99.9
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/253688
+base-commit: 1d6e2dbb308325686a15055924f8a7da87470d2a
